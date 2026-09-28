@@ -1,0 +1,9 @@
+# User Directives (given directly to executor, not via task files)
+
+| date | instruction (verbatim/paraphrase) | what was done |
+|---|---|---|
+| 2026-09-28 | Provided git identity `Code-Yan-ZX` and GitHub HTTPS token ("the one already recorded"); email `2425784791@qq.com` | configured git identity + `~/.git-credentials` (chmod 600, never committed) |
+| 2026-09-28 | "下载 MMLongBench-Doc 和相关模型,从头重建基线" | started T001 baseline rebuild per then-current spec |
+| 2026-09-28 | "评测直接用子agent就行了。删除这个说法" (judge via subagent, no DeepSeek key) | recorded in T001 spec; **later OVERRIDDEN by brain amendment + CLAUDE.md: judge is ALWAYS DeepSeek API, never a subagent** |
+| 2026-09-28 | "模型权重去modelscope 下载会快一点,不用代理。然后我们肯定是要使用conda呢" | switched model downloads to ModelScope (aria2c multi-conn), recreated env as conda |
+| 2026-09-29 | "我们路线换了 不用跑simpledoc的基线了。现在就需要你把模型下载好就行了" | stopped baseline preparation (chain script killed); superseded by `research/tasks/T001_AMENDMENT_brain.md` which keeps env/data/ColQwen/Qwen3-VL-8B, adds Qwen3.5-9B, drops SimpleDoc+32B steps |
