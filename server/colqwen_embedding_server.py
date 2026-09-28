@@ -76,7 +76,11 @@ async def lifespan(app: FastAPI):
     print(f"[ColQwenServer] Loading ColQwen2.5 on {device}...")
     from colpali_engine.models import ColQwen2_5, ColQwen2_5_Processor
 
-    model_ref = _resolve_local_hf_snapshot("vidore/colqwen2.5-v0.2")
+    model_ref = (
+        args.model_path
+        if os.path.isdir(args.model_path)
+        else _resolve_local_hf_snapshot("vidore/colqwen2.5-v0.2")
+    )
     processor = ColQwen2_5_Processor.from_pretrained(model_ref)
     model = ColQwen2_5.from_pretrained(
         model_ref, torch_dtype=torch.bfloat16
@@ -210,5 +214,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8001)
     parser.add_argument("--host", type=str, default="0.0.0.0")
     parser.add_argument("--device", type=str, default="cuda")
+    parser.add_argument("--model_path", type=str, default="vidore/colqwen2.5-v0.2",
+                        help="Local model dir or HF repo id for ColQwen2.5")
     args = parser.parse_args()
     uvicorn.run(app, host=args.host, port=args.port)

@@ -18,12 +18,18 @@
 
 ## Envs
 
-- Conda: `/opt/anaconda3` (only `base` env). `/opt/anaconda3/bin/python` = **Python 3.13.5**
-- System python: `/usr/bin/python3` = **Python 3.10.12**
-- Neither env has torch / transformers / vllm / flash-attn / peft / trl / colpali-engine /
-  pymupdf / openai / autogen installed (`pip list | grep` verified empty).
-- **No usable research env exists yet — a task must create one** (suggested: new conda env or
-  venv under `$ARTIFACT_ROOT/envs`, from `requirements.txt` in the repo root).
+- Conda: `/opt/anaconda3` (only `base` env, Python 3.13.5, root-owned — **not writable by
+  `yzx`**; conda needs `CONDA_PKGS_DIRS=/home/yzx/doct/artifacts/conda_pkgs` to work).
+- System python: `/usr/bin/python3` = Python 3.10.12 (has user-site tools: modelscope CLI).
+- **Research env (T001)**: `/home/yzx/doct/artifacts/envs/mpdoc` — conda env, Python 3.10,
+  with vllm 0.30.0, torch 2.13.0, transformers 5.17.0, colpali-engine 0.3.18, pymupdf,
+  pyautogen-equivalent (**ag2 0.9.7** — note: `pyautogen>=0.10` and `ag2>=1.0` no longer
+  provide the `autogen` module the legacy code imports), pandas, joblib, retry, qwen-agent,
+  modelscope, networkx. flash-attn build failed (non-fatal); colpali falls back per
+  `attn_implementation` logic in the scripts.
+  - Activate: `conda activate /home/yzx/doct/artifacts/envs/mpdoc`
+    (or use `/home/yzx/doct/artifacts/envs/mpdoc/bin/python` directly).
+  - Setup script: `/home/yzx/doct/artifacts/setup_conda_env.sh`.
 
 ## Paths
 
@@ -42,9 +48,15 @@
 
 ## Models
 
-- **No model weights on disk** (no Qwen3-VL-*, Qwen2.5-VL-*, Qwen3.5-VL-*, ColQwen2.5,
-  ColPali, jina, nomic). `~/.cache/huggingface/hub` contains only `AutonLab/MOMENT-1-large`
-  (unrelated time-series model). `~/.modelscope` is empty of models.
+- Downloaded via **ModelScope** (user-directed: faster than HF from this network, no proxy).
+  HF direct download was very slow single-stream; ModelScope CLI also throttled (~0.1 MB/s);
+  working method: **aria2c with 16 connections per file** (~25 MB/s). Scripts:
+  `/home/yzx/doct/artifacts/{dl_mmlongbench.sh,ms_curl_dl.sh}` + `models/*.in` files.
+- `/home/yzx/doct/artifacts/models/Qwen3-VL-8B-Instruct` (Qwen/Qwen3-VL-8B-Instruct)
+- `/home/yzx/doct/artifacts/models/Qwen2.5-VL-32B-Instruct` (Qwen/Qwen2.5-VL-32B-Instruct)
+- `/home/yzx/doct/artifacts/models/colqwen2.5-v0.2` (vidore/colqwen2.5-v0.2)
+- `HF_HOME=/home/yzx/doct/artifacts/hf_cache` (partial HF downloads from the first attempt;
+  can be removed once ModelScope copies verified).
 
 ## Serving
 
