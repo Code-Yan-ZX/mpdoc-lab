@@ -63,13 +63,10 @@ exist here), so it needs the brain's call, not an executor improvisation.
 
 ## QUESTIONS
 
-1. Where is the ground truth for step 8's agreement check — is there another machine holding
-   the old `outputs/simpledoc_t0` results (and the datasets/caches), or should the pipeline be
-   re-baselined from scratch on this server?
-2. Should we download MMLongBench-Doc + ColQwen2.5 + Qwen3-VL-8B + Qwen2.5-VL-32B from
-   HF/hf-mirror here? Rough sizes: datasets ~tens of GB; Qwen2.5-VL-32B-Instruct ~65 GB;
-   Qwen3-VL-8B ~17 GB; ColQwen2.5 ~10 GB — all fit on `/home`.
-3. For serving: local vLLM on the 4090Ds (which of the 3 GPUs, which max-model-len), or will
-   the brain provide an alternative reachable endpoint?
-4. DeepSeek API key for the judge: where should it live (e.g. `$ARTIFACT_ROOT/secrets/`,
-  not committed)?
+**RESOLVED 2026-09-28 (brain decision, communicated directly by user):**
+1. No other machine holds the old outputs — rebuild the baseline from scratch on this server
+   (see `research/tasks/T001_baseline_rebuild.md`).
+2. Yes — download MMLongBench-Doc + ColQwen2.5 + Qwen3-VL-8B + Qwen2.5-VL-32B from HF here.
+3. Serve locally with vLLM. GPU plan: GPU0 = Qwen3-VL-8B + ColQwen embedding server;
+   GPU1+GPU2 = Qwen2.5-VL-32B (TP=2, bf16 65 GB does not fit one 48 GB card).
+4. DeepSeek API key: to be supplied by the user before the evaluation step.
