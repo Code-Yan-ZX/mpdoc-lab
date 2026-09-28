@@ -69,4 +69,5 @@ exist here), so it needs the brain's call, not an executor improvisation.
 2. Yes — download MMLongBench-Doc + ColQwen2.5 + Qwen3-VL-8B + Qwen2.5-VL-32B from HF here.
 3. Serve locally with vLLM. GPU plan: GPU0 = Qwen3-VL-8B + ColQwen embedding server;
    GPU1+GPU2 = Qwen2.5-VL-32B (TP=2, bf16 65 GB does not fit one 48 GB card).
-4. DeepSeek API key: to be supplied by the user before the evaluation step.
+4. Judge: per user decision, evaluation is done by a subagent applying the judge prompt from
+   `evaluation/evaluate_responses.py` verbatim — no external judge API / key needed.

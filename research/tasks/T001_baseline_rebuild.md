@@ -46,8 +46,11 @@ T000 found: no legacy data, no weights, no env, no reachable old VLM server. Ser
    `--max_iter 4` on the **first 20 samples**; evaluate with
    `evaluation/evaluate_responses.py --add_notanswerable`. Fix integration bugs; report.
 7. **Full run**: all MMLongBench samples, same flags. Resumable per-sample jsonl.
-8. **Evaluate** with the repo's judge (DeepSeek-Chat; needs API key supplied by user into
-   `$ARTIFACT_ROOT/secrets/deepseek_key`, never committed) — or report BLOCKED on the key.
+8. **Evaluate** — the judge is executed by a **subagent** (no external judge API): the
+   subagent applies the judge prompt from `evaluation/evaluate_responses.py::evaluate_response`
+   **verbatim** (temperature 0 semantics: 1 if correct else 0, output `{"binary_correctness": 0|1}`)
+   to each prediction, matching the script's answer-extraction and "Not answerable" handling.
+   Per-sample judgments are written as jsonl so the exact prompt + scores are auditable.
 
 ## Deliverables
 
