@@ -5,4 +5,4 @@ The executor only changes the `state`, `gpus`, and `note` columns.
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T000 | Environment inventory & migration | - | READY | - | |
+| T000 | Environment inventory & migration | - | RUNNING | - | started 2026-09-28 |
