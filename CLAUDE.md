@@ -18,6 +18,11 @@ writes task specs, and audits your results. All communication happens through th
 
 - **Never edit `research/tasks/`.** Specs are read-only for you. If a spec is wrong, ambiguous, or
   impossible, write it under `## QUESTIONS` in your report, set the task `BLOCKED`, and push.
+- **User instructions given to you directly** (not via a task file) are recorded in
+  `research/USER_DIRECTIVES.md` (date + verbatim instruction + what you did). You may act on them,
+  but the brain can override them with an `*_AMENDMENT_brain.md`, which then takes precedence.
+- **The judge is always the DeepSeek API via `evaluation/evaluate_responses.py`.** Never use yourself
+  or a subagent as the judge for any reported number.
 - **No silent deviations.** Any change to the spec (different hyperparameter, skipped step, bug fix
   in shared code, reduced sample count) must be listed under `## DEVIATIONS` in the report.
 - **Every number must be reproducible.** For each metric in the report, give the exact command and
