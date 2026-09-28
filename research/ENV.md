@@ -42,21 +42,36 @@
   MP-DocVQA, SlideVQA, DUDE, ViDoRe, …) found on disk. `/home/Datasets/` holds unrelated data
   (nuScenes 549 GB, VOC 5.6 GB).
 - `REPO_ROOT`: `/home/yzx/doct/mpdoc-lab`
-- `ARTIFACT_ROOT`: `/home/yzx/doct/artifacts` (on `/home`, 63 TB free — created by T000;
-  existing contents: `artifacts/research/T000/`)
+- `ARTIFACT_ROOT`: `/home/yzx/doct/artifacts` (on `/home`, 63 TB free — created by T000)
   - Note: `/home` is a shared multi-user disk; keep artifacts under the `yzx` subtree.
+- `data/MMLongBench` (repo) → symlink → `/home/yzx/doct/artifacts/data/MMLongBench`
+  **(the symlink must point at `.../artifacts/data`, NOT at `.../artifacts/data/MMLongBench`,
+  or every `data/MMLongBench/...` path breaks — this bit us once)**
+  - `samples.json`: 1091 questions (244 "Not answerable"), 135 unique docs, built by
+    `src/build_mmlongbench_samples.py` from the official parquet.
+  - `documents/`: 135 PDFs (symlinks into `$ARTIFACT_ROOT/datasets/MMLongBench-Doc/documents/`,
+    downloaded from HF `yubo2333/MMLongBench-Doc`).
+- `MMLongBench-Doc-V2`: `$ARTIFACT_ROOT/datasets/MMLongBench-Doc-V2` (github clone,
+  commit `3aba3c6`): 1071 questions, 134 docs, 194 not-answerable. **Not used yet** (T001
+  amendment); its PDFs = upstream minus 1, already on disk.
+- `$ARTIFACT_ROOT/DocMemo`: T002 will clone the DocMemo repo here (not yet done).
 
 ## Models
 
-- Downloaded via **ModelScope** (user-directed: faster than HF from this network, no proxy).
-  HF direct download was very slow single-stream; ModelScope CLI also throttled (~0.1 MB/s);
-  working method: **aria2c with 16 connections per file** (~25 MB/s). Scripts:
-  `/home/yzx/doct/artifacts/{dl_mmlongbench.sh,ms_curl_dl.sh}` + `models/*.in` files.
-- `/home/yzx/doct/artifacts/models/Qwen3-VL-8B-Instruct` (Qwen/Qwen3-VL-8B-Instruct)
-- `/home/yzx/doct/artifacts/models/Qwen2.5-VL-32B-Instruct` (Qwen/Qwen2.5-VL-32B-Instruct)
-- `/home/yzx/doct/artifacts/models/colqwen2.5-v0.2` (vidore/colqwen2.5-v0.2)
-- `HF_HOME=/home/yzx/doct/artifacts/hf_cache` (partial HF downloads from the first attempt;
-  can be removed once ModelScope copies verified).
+- All models downloaded from **ModelScope, DIRECT connection (no proxy)** — note
+  `/etc/environment` sets `http(s)_proxy=127.0.0.1:7890` (clash); every download/serving
+  command must strip proxy vars (`env -u http_proxy -u https_proxy ...`). Proxy broke
+  downloads repeatedly (TLS handshake failures). Direct ModelScope is ~3 MB/s here; verified
+  with **sha256 against the ModelScope API manifests** (scripts:
+  `/home/yzx/doct/artifacts/{ms_watchdog.sh,verify_clean.sh,ms_curl_dl.sh}`).
+- `/home/yzx/doct/artifacts/models/Qwen3-VL-8B-Instruct` (17 files, sha256-verified)
+- `/home/yzx/doct/artifacts/models/Qwen3.5-9B` (17 files, sha256-verified) ← **T002 backbone**
+- `/home/yzx/doct/artifacts/models/Qwen2.5-VL-32B-Instruct` (32 files, verified; unused per
+  T001_AMENDMENT_brain.md — kept on disk)
+- `/home/yzx/doct/artifacts/models/colqwen2.5-v0.2` — LoRA adapter; **base** is
+  `/home/yzx/doct/artifacts/models/colqwen2.5-base`; local
+  `adapter_config.json.base_model_name_or_path` patched to the local base path.
+- `HF_HOME=/home/yzx/doct/artifacts/hf_cache` (stale partial HF downloads; safe to delete).
 
 ## Serving
 
