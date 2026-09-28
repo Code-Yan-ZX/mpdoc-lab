@@ -12,7 +12,7 @@ from transformers.utils.import_utils import is_flash_attn_2_available
 from colpali_engine.models import ColQwen2_5, ColQwen2_5_Processor
 from accelerate import Accelerator
 
-processor = ColQwen2_5_Processor.from_pretrained("vidore/colqwen2.5-v0.2")
+processor = ColQwen2_5_Processor.from_pretrained(os.environ.get("COLQWEN_MODEL", "vidore/colqwen2.5-v0.2"))
 
 class PDFPageDataset(Dataset):
     """Dataset for processing PDF pages into images"""
@@ -138,7 +138,7 @@ def main():
     print("[INFO] Loading ColQwen2.5 model...")
     print("is_flash_attn_2_available = ", is_flash_attn_2_available())
     model = ColQwen2_5.from_pretrained(
-        "vidore/colqwen2.5-v0.2",
+        os.environ.get("COLQWEN_MODEL", "vidore/colqwen2.5-v0.2"),
         torch_dtype=torch.bfloat16,
         trust_remote_code=True,
         device_map='cuda',
