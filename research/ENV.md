@@ -75,13 +75,23 @@
 
 ## Serving
 
-- Nothing running: `ss -ltnp | grep -E ":8000|:8001"` → empty; no vllm/colqwen processes.
-- Legacy setup referenced by `scripts/legacy/run_simpledoc.sh`: a remote vLLM OpenAI-compatible
-  server at `http://192.168.180.190:8000/v1` (Qwen/Qwen3-VL-8B-Instruct for retrieval & QA).
-  **Currently unreachable** (`curl` timeout, exit 28). This machine's IPs: 58.198.176.189
-  (public), 172.18.0.1/172.17.0.1 (docker), 100.107.181.41 (tailscale).
-- Implication: future tasks should plan to serve models **locally with vLLM** on the 4090Ds,
-  or the brain must provide a reachable endpoint + API keys.
+- **Qwen3.5-9B on ONE 4090D — VERIFIED 2026-10-03** (vLLM 0.30.0, weights 17.66 GiB,
+  multi-image 5-page request OK). Exact command (`/home/yzx/doct/artifacts/vllm_check_qwen35.sh`):
+
+  ```
+  env -u http_proxy -u https_proxy -u all_proxy VLLM_USE_FLASHINFER_SAMPLER=0 \
+    CUDA_VISIBLE_DEVICES=0 <envs/mpdoc>/bin/vllm serve \
+    /home/yzx/doct/artifacts/models/Qwen3.5-9B \
+    --served-model-name docmemo-model --max-model-len 32768 \
+    --gpu-memory-utilization 0.90 --trust-remote-code --port 8000
+  ```
+
+  ⚠️ `VLLM_USE_FLASHINFER_SAMPLER=0` is REQUIRED: system nvcc is CUDA 11.5, flashinfer JIT
+  compilation of the sampler fails without it.
+- `docmemo` env: `/home/yzx/doct/artifacts/envs/docmemo` (python 3.10, ag2 0.12.3 [ships
+  `autogen`], colpali-engine 0.3.9, transformers 4.50.3, torch 2.6.0, peft 0.14.0) — per
+  DocMemo requirements.txt; used for DocMemo + its ColQwen embedding scoring.
+- Legacy endpoints: none on this server (see T000).
 
 ## Network
 

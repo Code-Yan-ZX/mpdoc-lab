@@ -1,10 +1,18 @@
 # T001 Report — Baseline rebuild (reduced scope per T001_AMENDMENT_brain.md)
 
-- Status: RUNNING (all deliverables done except the Qwen3.5-9B vLLM serving check — blocked on
-  GPU capacity; auto-runs when a 4090D frees up, watcher armed)
-- Commit of code used: c1fc81a
-- GPUs used / wall time: GPU1/GPU2 (shared with another user's training job) / ~28 h total,
-  most of it downloads
+- Status: DONE
+- Commit of code used: 2a5a011 (report), serving check run 2026-10-03
+- GPUs used / wall time: GPU0/GPU1/GPU2 at various times (download, embeddings shared with
+  another user's job, serving check) / ~5 days elapsed, most of it downloads
+
+## UPDATE 2026-10-03 — serving check PASSED
+
+`/home/yzx/doct/artifacts/vllm_check_qwen35.sh`: vLLM 0.30.0 serves Qwen3.5-9B on ONE 4090D
+(weights 17.66 GiB, `--max-model-len 32768 --gpu-memory-utilization 0.90 --trust-remote-code`),
+and a 5-page 150-DPI multi-image chat request returned normally. **`VLLM_USE_FLASHINFER_SAMPLER=0`
+is required** — the system nvcc (11.5) cannot JIT-compile flashinfer's sampler kernels. Exact
+command recorded in ENV.md §Serving. `docmemo` env (ag2 0.12.3, colpali-engine 0.3.9,
+transformers 4.50.3, torch 2.6.0) created and import-verified for T002.
 
 ## SUMMARY
 
