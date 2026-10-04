@@ -27,6 +27,7 @@ import numpy as np  # used inside process() to seed Thompson sampling
 import torch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT))
 
 UPSTREAM = Path("/home/yzx/doct/artifacts/DocMemo")
@@ -37,6 +38,7 @@ import docmemo_trace  # noqa: E402
 def parse_args():
     parser = argparse.ArgumentParser(description="Traced DocMemo runner")
     parser.add_argument("--input-file", required=True)
+    parser.add_argument("--documents-dir", required=True)
     parser.add_argument("--embeddings-dir", required=True)
     parser.add_argument("--summaries-dir", required=True)
     parser.add_argument("--output-file", required=True)
@@ -50,6 +52,10 @@ def parse_args():
     parser.add_argument("--retrieval-base-url", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--qa-base-url", default="http://127.0.0.1:8000/v1")
     parser.add_argument("--api-key", default=None)
+    parser.add_argument("--retrieval-prompt", default=str(
+        Path("/home/yzx/doct/artifacts/DocMemo/prompts/page_retrieval_prompt.txt")))
+    parser.add_argument("--qa-prompt", default=str(
+        Path("/home/yzx/doct/artifacts/DocMemo/prompts/doc_qa_prompt.txt")))
     parser.add_argument("--max-tokens-retrieval", type=int, default=8192)
     parser.add_argument("--max-tokens-qa", type=int, default=2048)
     parser.add_argument("--image-dpi", type=int, default=150)
