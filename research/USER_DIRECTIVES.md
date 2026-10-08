@@ -13,4 +13,4 @@
 | 2026-10-05 | "后面还是用这个api 和apikey来进行评测。但是模型换成gpt-5.6-luna" (keep same relay endpoint+key for judging, switch model to gpt-5.6-luna) | judge model switched to **gpt-5.6-luna** (same relay/key); R1 re-evaluated under it for judge-consistent R1−R2 comparison; GPT-4.1 R1 eval (71.1%, paper-comparable) retained as the reproduction-checkpoint number |
 | 2026-10-05 | Supplied new relay API key ("apikey换成这个"); "github这些外网失败后可以使用7890代理尝试一次,记录到长期记忆" | key rotated at `$ARTIFACT_ROOT/secrets/gpt41_key` (verified 200); network rule recorded to memory: foreign sites direct-first, retry ONCE via 7890 proxy on failure |
 | 2026-10-07 | "今晚补跑一个。clone simpledoc官方的。看看他在这个模型里面表现是不是和DocMemo说的一样" | T003 opened: clone `ag2ai/SimpleDoc` @ `d31a960` (official, EMNLP 2025), run with Qwen3.5-9B (vLLM) on MMLongBench 1091; judge = GPT-4.1 (paper口径) — eval launch pending user OK on API cost |
-sd_finalize.sh + shard runs recorded 2026-10-08: GPU auto-release on completion
+| 2026-10-08 | "要不在用一张卡 并发开高一点呢" + "跑完及时把显卡释放掉呢" | official SimpleDoc parallelized as 3 data shards (GPU1/GPU2/CPU, zero code changes); auto-finalizer merges shards then kills vLLM and frees all GPUs on completion |
