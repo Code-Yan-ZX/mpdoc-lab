@@ -9,3 +9,4 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 | T000 | Environment inventory & migration | - | DONE | - | inventory in ENV.md; smoke-repro step voided by brain decision (rebuild baseline from scratch → T001) |
 | T001 | Baseline rebuild → **reduced scope, see T001_AMENDMENT_brain.md** | - | DONE | - | models (sha256-verified), data v1+V2, embeddings 135/135, Qwen3.5-9B vLLM serving check PASS; see T001_report.md |
 | T002 | Reproduce DocMemo + SimpleDoc (Qwen3.5-9B, MMLongBench) | T001 | DONE | 0 (server GPU0) | R1 64.0 / R2 64.2 / R3 63.6 (gpt-5.6-luna judge); R1@GPT-4.1=71.1 vs paper 71.3; R1-R2=-0.18±2.59; see T002_report.md |
+| T003 | Official SimpleDoc reproduction (user-directed) | - | DONE | 0,1 | official clone @Qwen3.5-9B = 71.0% (GPT-4.1); DocMemo 71.1 → claimed +2.0 advantage absent; legacy SimpleDoc+ 74.3 still best; see T003_report.md |
