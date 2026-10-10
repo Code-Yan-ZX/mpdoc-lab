@@ -48,13 +48,22 @@ Log: `research/results/T003/logs/`.
 
 ## OWN ANALYSIS
 
+**Provenance clarification (important).** SimpleDoc's own paper (EMNLP 2025) never used
+Qwen3.5-9B (their runs: Qwen3-30B-A3B retrieval + Qwen2.5-VL-32B QA). The 69.3 cited in the
+DocMemo paper is the DocMemo authors' own private SimpleDoc-under-Qwen3.5-9B run — details
+unpublished, unauditable. Our 71.0 is therefore not a "reproduction" of 69.3 but the first
+clean measurement of official SimpleDoc under this backbone. A plausible mechanism for their
+lower number: served with a 32768-token context limit, official SimpleDoc's retrieval calls
+(32768 output budget + prompt) exceed the limit and 400-fail — exactly the failure mode we hit
+before raising our server to 65536 — which would systematically depress SimpleDoc's score.
+
 With absolute reproduction of DocMemo confirmed (71.1 vs 71.3) and official SimpleDoc landing
 at 71.0, the "DocMemo > SimpleDoc by 2.0" claim from the paper is not supported here: the two
-systems are statistically tied. The gap in the paper plausibly stems from their (private)
-SimpleDoc configuration rather than the method. Practical takeaway for the next task: our
-legacy SimpleDoc+ (74.3) is the best available baseline — improvement work should measure
-against it, and DocMemo-style memory mechanisms can be tested as add-ons to it (its trace
-sidecar from T002 supports this).
+systems are statistically tied (paired diff +0.09 ± 2.5). The gap in the paper plausibly stems
+from their (private) SimpleDoc configuration rather than the method. Practical takeaway for the
+next task: our legacy SimpleDoc+ (74.3) is the best available baseline — improvement work should
+measure against it, and DocMemo-style memory mechanisms can be tested as add-ons to it (its
+trace sidecar from T002 supports this).
 
 ## QUESTIONS
 
