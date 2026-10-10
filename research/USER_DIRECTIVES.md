@@ -16,3 +16,14 @@
 | 2026-10-08 | "要不在用一张卡 并发开高一点呢" + "跑完及时把显卡释放掉呢" | official SimpleDoc parallelized as 3 data shards (GPU1/GPU2/CPU, zero code changes); auto-finalizer merges shards then kills vLLM and frees all GPUs on completion |
 | 2026-10-10 | "请检查 T002/T003 的 GPT-4.1 评测为何把可答题的空答案判为正确"（确认案例：官方 SimpleDoc Bergen-Brochure 轮椅题，GT=ESCAPE BRYGGEN，predicted_answer=""，score=1）；若日志不足取 3 题×{正确/空/明显错误}共 9 次现场探针，原端点/模型/judge prompt、禁用缓存；保留原始结果，先不全量重评 | investigation in `research/results/judge_empty_probe/`（含 autogen 缓存取证 + 9 次现场探针，全部判分正常唯独空答案 3/3 判 1）；未改动任何已有 eval 结果，未全量重评 |
 | 2026-10-10 | "修正报告的准确率计算：固定 1091 题分母，仅把'GT 可答、predicted_answer 为空且 score=1'的分数改为 0，不删除样本。列出每个系统修正前后的正确数、分母和准确率。三条 score=-1 单独说明处理口径。保留原始结果，无需再调用 API" | added `compute_corrected_accuracy.py` + `corrected_metrics.json` in `judge_empty_probe/`（纯本地重算，eval jsonl 未改动）；README 影响表重写（旧表分母 1086、Δ 方向错误，已注明）；修正前后数字：DocMemo 776→766/1091（71.1→70.2%）、SimpleDoc+ legacy 811→811/1091（74.3% 不变）、官方 SimpleDoc 775→761/1091（71.0→69.8%）；3 条 score=-1（判分输出 JSON 截断、PA 非空）按错误计且保留在分母内，口径不变；T003 报告与 T004 FINDINGS_CN 各加修正注记，原口径数字保留 |
+| 2026-10-11 | 两个研究方向 + 一个诊断，直接交executor跑：(1) 对比式页面摘要——候选页摘要保留"这页与其他候选页的差异"（年份/主体/总额vs增量/表格等易混细节），相同token预算下比较普通短摘要 vs 保留差异摘要的选页与答题表现；(2) 按问题类型判断证据是否找齐（维护已确认证据+未检查候选，决定继续看哪页/何时停止；更有潜力但工作量大）；(3) 小诊断：固定QA原始页面，只交换/移除检索阶段生成的文档摘要，看答案是否被带偏。执行方式：实验跑完自动进DeepSeek评审，不用用户同意；评审模型 `deepseek-flash`（即 DeepSeek-V4.1-Flash，api.deepseek.com 实测可用，`DeepSeek-V4.1-Flash` 为无效名），并发开到最高（实测256并发零错误） | opened user-directed tasks T005 (对比式摘要), T006 (证据找齐 pilot), T007 (摘要交换诊断)；judge=deepseek-flash n_jobs=256；gpu/endpoint检查完毕；实验设计与结果见各 report |
+
+### 2026-10-11 verbatim instruction（两个研究方向 + 诊断）
+
+> 我想了两个研究方向，你帮我跑一下实验呢，跑完直接进评审，不用我同意，后续都自动进deepseek评审，并发开到最高。我们评审使用deepseek-flash,模型名就是这个，对应的模型是DeepSeek-V4.1-Flash。
+>
+> 第一个：让页面摘要保留"这页和其他候选页有什么不同"。……核心假设是：在相同 token 预算下，保留候选间差异，比普通短摘要更容易选对、选齐证据。最先做的实验很简单：固定模型、候选页和预算，比较"普通短摘要"和"保留关键差异的摘要"。如果后者能稳定减少年份、主体、表格之间的误选，就有值得继续研究的机制。
+>
+> 第二个：根据问题类型，判断证据是否已经找齐。……这个 idea 是：让系统维护已经确认的证据，以及尚未检查、可能改变答案的候选，据此决定下一步看哪页、什么时候停止。它更有研究潜力，但需要对象清单、覆盖范围等额外标注，工作量也更大。
+>
+> 另外，有一个适合先做的小诊断：固定输入的原始页面，只交换或移除检索阶段生成的文档摘要。看答案是否因此改变。这能检查摘要中的错误描述是否直接带偏了回答。
