@@ -27,6 +27,13 @@ SimpleDoc+ variant (74.3%, T002-R2) remains the strongest system tested.
 Command: `/home/yzx/doct/artifacts/run_sd_official.sh` (+ `sd_watchdog.sh`), eval `eval_t003.sh`.
 Log: `research/results/T003/logs/`.
 
+**Correction (2026-10-10, see `research/results/judge_empty_probe/README.md`):** the official
+SimpleDoc run has 24 empty predictions on *answerable* questions judged 1 by the GPT-4.1 judge.
+With those forced to 0 (denominator unchanged at 1091): **69.8%** (761/1091, −1.28 pp); DocMemo
+R1 corrects 71.1% → 70.2%. The ordering and the "no DocMemo advantage" conclusion are unchanged.
+The 71.0%/71.1% numbers above are the original-protocol values and are kept for comparability
+with the paper protocol.
+
 ## DEVIATIONS
 
 - vLLM served Qwen3.5-9B with `--max-model-len 65536` (official scripts assume a 131k-context

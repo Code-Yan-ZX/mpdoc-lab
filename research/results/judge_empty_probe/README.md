@@ -75,19 +75,65 @@ All responses report `model="gpt-4.1"` with normal usage/latency (2–9 s, 8 com
 tokens). Correct/wrong discrimination works perfectly; only the empty answers break.
 Full per-call records incl. sanitized request params: `probe_results.jsonl`.
 
-## Impact on reported numbers (original eval files untouched; hypothetical only)
+## Impact on reported numbers (original eval files untouched; corrected 2026-10-10)
 
-Empty-PA-on-answerable items judged 1, and overall accuracy if they were forced to 0:
+**Correction (user directive, 2026-10-10).** The table below replaces the earlier draft table,
+which was wrong: it used a per-file "valid" denominator (1086 for R1, dropping samples) and
+reported the forced-0 deltas in the wrong direction (forcing judged-1 empty answers to 0 can
+only *lower* accuracy). Corrected rule:
 
-| eval file | valid | empty-PA answerable | judged 1 | acc | acc if forced 0 |
-|---|---|---|---|---|---|
-| T002 `full_R1_eval_gpt41.jsonl` | 1086 | 17 | 10 | 71.5% | 71.7% (−0.2 pp) |
-| T002 `full_R2_eval_gpt41.jsonl` | 1091 | 0 | 0 | 74.3% | unchanged |
-| T003 `sd_official_eval_gpt41.jsonl` | 1091 | 24 | 14 | 71.0% | 71.3% (−0.3 pp) |
+- **Denominator fixed at 1091 for every system — no sample is deleted.**
+- Only change: rows with **GT answerable + empty/whitespace `predicted_answer` + `score=1`**
+  have their score forced to **0**.
+- `score=-1` rows (judge output unparseable) are counted as **incorrect** and stay in the
+  denominator — identical to the treatment in the original reports (original accuracy was
+  always `count(score==1) / 1091`). See "score=-1 handling" below.
 
-(The remaining empty-PA rows are "Not answerable" GT items where score 1 is legitimate.)
-So the R1-vs-official comparison (71.1 vs 71.0) shifts by ≤0.3 pp either way — the
-"no advantage" conclusion in T003 is unaffected; both systems enjoy the same judge bias.
+| system | correct before | correct after | denominator | acc before | acc after | Δ | flips |
+|---|---|---|---|---|---|---|---|
+| DocMemo (T002 R1) | 776 | 766 | 1091 | 71.1% (71.13%) | **70.2% (70.21%)** | −0.92 pp | 10 |
+| SimpleDoc+ legacy (T002 R2) | 811 | 811 | 1091 | 74.3% (74.34%) | **74.3% (74.34%)** | 0.00 pp | 0 |
+| SimpleDoc official (T003) | 775 | 761 | 1091 | 71.0% (71.04%) | **69.8% (69.75%)** | −1.28 pp | 14 |
+
+Empty-PA-on-answerable row counts per file (unchanged from the draft table, now on all 1091
+rows): R1 = 22 (10 scored 1 → flipped, 12 already 0), R2 = 0, T003 = 24 (14 → flipped,
+10 already 0). R1 additionally has 5 pipeline-error rows ("Document QA model failed after 3
+attempts", no `predicted_answer` field, already `score=0`) — they are neither empty-answer
+judge errors nor affected by the correction; they stay in the 1091 denominator.
+The remaining empty-PA rows are "Not answerable" GT items where score 1 is legitimate.
+
+Conclusions under the corrected numbers:
+
+- The DocMemo-vs-official-SimpleDoc comparison shifts from 71.1 vs 71.0 (+0.09 pp) to
+  70.2 vs 69.8 (+0.46 pp) — still a tie within the ±2.5 pp CI; **T003's "no advantage"
+  conclusion is unchanged.**
+- SimpleDoc+ legacy (74.3%) is unaffected (it never produced an empty answer on an
+  answerable question) and its advantage over both systems *grows* slightly
+  (+4.13 pp over DocMemo, +4.59 pp over official SimpleDoc).
+
+Reproduce: `python3 research/results/judge_empty_probe/compute_corrected_accuracy.py`
+→ `corrected_metrics.json` (includes the per-item flip list). No API calls; operates on the
+committed eval jsonl only.
+
+### score=-1 handling (3 rows, one per eval file)
+
+Each file has exactly one `score=-1` row — `evaluate_responses.py` assigns −1 when the judge
+reply cannot be parsed as `{"binary_correctness": 0|1}`. In all three cases the judge's raw
+output is a truncated JSON literal (`{"binary_correctness`, `{"binary_correctness":`,
+`{"binary`) with `error=None`; the predicted answers are non-empty but degenerate
+(scratchpad/reasoning text that leaked into the answer field, e.g. the Bergen "WC" map
+question and the SnapNTell QA-pairs question):
+
+| file | doc | GT | predicted_answer |
+|---|---|---|---|
+| `full_R1_eval_gpt41.jsonl` | Bergen-Brochure-en-2022-23.pdf | 19 | `<scratchpad>…` (reasoning text) |
+| `full_R2_eval_gpt41.jsonl` | finalmediafindingspdf-…-conversion-gate02_95.pdf | Not answerable | `` ` option because…`` (reasoning text) |
+| `sd_official_eval_gpt41.jsonl` | SnapNTell.pdf | 71980 | `` ` for the final response…`` (reasoning text) |
+
+Treatment in both the original and corrected numbers: **counted as incorrect (contribute 0 to
+the correct count) and retained in the 1091 denominator.** None of the three qualifies for the
+empty-PA→0 correction (predicted answers are non-empty), so the correction does not touch
+them; their handling is therefore unchanged between "before" and "after".
 
 ## Why this happens (mechanism, best explanation)
 

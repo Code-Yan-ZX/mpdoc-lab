@@ -38,6 +38,14 @@ DocMemo 论文表格:`SimpleDoc (Qwen3.5-9B, ColQwen2.5, Iter3) = 69.3`;`Ours (�
 - legacy − 官方 SimpleDoc:**+3.30 ± 2.5**
 - DocMemo − 官方 SimpleDoc:**+0.09 ± 2.5 → 完全打平**
 
+**修正(2026-10-10,详见 `research/results/judge_empty_probe/README.md`):** GPT-4.1 judge 把
+"GT 可答但预测答案为空"的题判为 1(DocMemo R1 有 10 题、官方 SimpleDoc 有 14 题)。仅把这些题的
+分数改为 0、分母保持 1091 不删样本后:DocMemo **71.1% → 70.2%**(776→766),官方 SimpleDoc
+**71.0% → 69.8%**(775→761),SimpleDoc+ legacy **74.3% 不变**(811/1091,无空答案)。排序与
+"DocMemo 无优势"的结论不变,legacy 领先幅度略扩大(+4.1 / +4.6 pp)。上表保留原口径数字以便与
+论文协议对比;修正明细见 `research/results/judge_empty_probe/corrected_metrics.json`(各文件另含
+1 条 score=-1 判分解析失败样本,按错误计、保留在 1091 分母内,不受本次修正影响)。
+
 ---
 
 ## 三、复现结论(如实)
