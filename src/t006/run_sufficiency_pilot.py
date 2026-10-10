@@ -248,6 +248,34 @@ def main():
 
         # final adjudication for unanswerable_check at budget exhaustion
         last_ledger = ledger_history[-1] if ledger_history else {}
+        consolidation = None
+        if final_type == "original":
+            # QA response was unparseable (thinking truncated): consolidate a clean final
+            # answer from the ledger's confirmed evidence (text-only call).
+            facts = "\n".join(f"- page {e.get('page')}: {e.get('fact', '')}"
+                              for e in (last_ledger.get("confirmed_evidence") or []))
+            cons_prompt = (
+                f"Question: {question}\n\nConfirmed evidence collected so far from the document:\n"
+                f"{facts or '(none)'}\n\n"
+                "Based ONLY on the confirmed evidence above, give the final answer to the question. "
+                "If the evidence does not determine an answer, reply exactly: Not answerable.\n"
+                "Respond with the final answer inside <answer>...</answer> tags and nothing else."
+            )
+            try:
+                cresp = client.chat.completions.create(
+                    model=args.model, messages=[{"role": "user", "content": cons_prompt}],
+                    max_tokens=300, temperature=0.1, top_p=0.001,
+                    extra_body={"repetition_penalty": 1.05,
+                                "chat_template_kwargs": {"enable_thinking": False}})
+                ctext = cresp.choices[0].message.content or ""
+                cans, ctype = postprocess_answer(ctext)
+                if ctype == "answer" and cans:
+                    final_answer, final_type = cans, "answer_consolidated"
+                    consolidation = {"consolidated_answer": cans}
+                else:
+                    consolidation = {"raw": ctext[:200]}
+            except Exception as e:
+                consolidation = {"error": str(e)[:150]}
         if (last_ledger.get("sufficiency") == "insufficient"
                 and last_ledger.get("question_type") == "unanswerable_check"
                 and final_type in ("not_answerable", "no_response", "")):
@@ -258,6 +286,7 @@ def main():
                 "final_answer": final_answer, "response_type": final_type,
                 "pages_used": used_pages, "n_pages": len(used_pages),
                 "n_qa_calls": len([r for r in rounds if "pages" in r]),
+                "consolidation": consolidation,
                 "rounds": rounds}
 
     jobs = [s for s in sel if (s["doc_id"], s["question"]) not in done]
