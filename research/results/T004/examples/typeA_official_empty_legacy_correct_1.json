@@ -1,0 +1,76 @@
+{
+ "doc_id": "2312.09390v1.pdf",
+ "question": "List all the sections that discuss about the experiment setup?",
+ "ground_truth": "['Section 4.1', 'Section 4.2', 'Section 4.3', 'Appendix A']",
+ "evidence_pages": [
+  7,
+  8,
+  9,
+  10,
+  28
+ ],
+ "answer_format": "List",
+ "systems": {
+  "legacy_simpledoc_plus": {
+   "final_answer": "**\n    *   The primary sections discussing the experiment setup are **Section 3 (Methodology)** and **Section 4 (Main Results)**.\n    *   Specifically, Section 3 outlines the general \"weak-to-strong learning\" framework.\n    *   Section 4 details the specific tasks and configurations used in the experiments (Tasks, Naive Finetuning, Bootstrapping, Auxiliary Loss, etc.).\n    *   I need to list these sections based on the text found in the retrieved pages.\n\n    *   **Section 3: Methodology** (Pages 5-6): Describes the core setup of creating weak supervisors and training strong students.\n    *   **Section 4: Main Results** (Pages 7-16):\n        *   **4.1 Tasks**: Describes the datasets.\n        *   **4.2 Naively Finetuning on Weak Labels**: Describes the baseline setup.\n        *   **4.3 (implied by Figure 4 caption/text)**: Bootstrapping setup.\n        *   **4.3.2 (implied by Figure 5 caption/text)**: Auxiliary Confidence Loss setup.\n        *   **Few-shot Prompting** (Page 14): Describes the prompting setup.\n        *   **Generative Supervision** (Page 15): Describes the generative finetuning setup.\n        *   **Linear Probing** (Page 16): Describes the linear probe setup.\n\n    *   Wait, the question asks to \"List all the sections\". I should look for explicit section headers.\n    *   Visible headers:\n        *   \"3 METHODOLOGY\" (Page 5)\n        *   \"4 MAIN RESULTS\" (Page 7)\n        *   \"4.1 TASKS\" (Page 7)\n        *   \"4.2 NAIVELY FINETUNING ON WEAK LABELS\" (Page 7)\n        *   \"4.3.2 AN AUXILIARY CONFIDENCE LOSS CAN DRAMATICALLY IMPROVE GENERALIZATION ON NLP TASKS\" (Page 9 - Note: 4.3 header is likely on page 8 which isn't retrieved, but 4.3.2 is visible).\n        *   \"5 UNDERSTANDING WEAK-TO-STRONG GENERALIZATION\" (Page 10) - This is analysis, not strictly setup, though it discusses methods.\n        *   \"6 DISCUSSION\" (Page 16)\n\n    *   The most direct answer comes from the summary which says \"Key setup information appears in the main experimental results sections... as well as in the appendix sections\".\n    *   Based on the retrieved pages, the sections explicitly detailing the setup are Section 3 and Section 4.\n\n    *   Let's refine the list based *only* on the retrieved pages and summary.\n    *   **Section 3: Methodology** (Pages 5-6).\n    *   **Section 4: Main Results** (Pages 7-16).\n        *   Subsection 4.1: Tasks.\n        *   Subsection 4.2: Naively Finetuning.\n        *   Subsection 4.3.2: Auxiliary Confidence Loss.\n        *   (Implicitly) Sections regarding Bootstrapping (Page 9), Few-shot Prompting (Page 14), Generative Finetuning (Page 15), Linear Probing (Page 16).\n\n    *   The prompt asks to \"List all the sections\". I will list the main section numbers and titles visible or strongly implied by the text.\n\n    *   **Section 3: Methodology**\n    *   **Section 4: Main Results** (specifically subsections 4.1, 4.2, 4.3.2, and others discussed in the text like bootstrapping, few-shot, generative finetuning).\n\n    *   I should also mention the Appendix as per the summary, even though the pages aren't there, because the summary explicitly lists them as containing setup details.\n\n    *   Let's check the text on Page 7 again. \"For more details on our tasks and setup, see Appendix A.\"\n    *   Page 6: \"For more details on how we train each model, see Appendix A.\"\n\n    *   So the answer should highlight Section 3 and Section 4, and mention the Appendix.\n\n    *   Let's construct the final response.\n    *   Start with Section 3 (Methodology).\n    *   Then Section 4 (Main Results) and its subsections.\n    *   Mention Appendix A.\n\n    *   Wait, looking closely at the retrieved pages, I see specific subsections under Section 4.\n    *   Page 7: 4.1 TASKS, 4.2 NAIVELY FINETUNING ON WEAK LABELS.\n    *   Page 9: 4.3.2 AN AUXILIARY CONFIDENCE LOSS...\n    *   Page 14: 5.2.2 GENERATIVE SUPERVISION... (Wait, this is Section 5).\n    *   Page 15: 5.2.3 FINETUNING ON WEAK SUPERVISION... (Section 5).\n    *   Page 10: Section 5 UNDERSTANDING WEAK-TO-STRONG GENERALIZATION.\n\n    *   So, Section 3 and Section 4 are the primary ones for \"experiment setup\". Section 5 seems to be \"Understanding\" or analysis of the results/methods, but it does describe specific techniques like \"Generative Supervision\" and \"Finetuning on Weak Supervision to Increase Concept Salience\" which are experimental setups/methods.\n    *   However, usually",
+   "relevant_pages": [
+    2,
+    5,
+    6,
+    7,
+    9,
+    10,
+    14,
+    15,
+    16,
+    28,
+    29,
+    32,
+    35,
+    36,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    46
+   ],
+   "score_gpt41": 1
+  },
+  "official_simpledoc": {
+   "final_answer": null,
+   "error": "",
+   "relevant_pages": [
+    2,
+    5,
+    6,
+    7,
+    9,
+    10,
+    13,
+    14,
+    15,
+    16,
+    28,
+    29,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44
+   ],
+   "score_gpt41": 0
+  },
+  "docmemo": {
+   "final_answer": "Based on the provided document pages, the following sections discuss the experiment setup:\n\n*   **Section 3 (Page 6):** Titled \"Train a strong model with ground truth labels as a ceiling,\" this section outlines the core experimental setup, defining the \"strong ceiling performance\" and the \"Performance Gap Recovered (PGR)\" metric. It also lists the advantages and limitations of the setup.\n*   **Appendix A: Further Experimental Details (Page 28):** This appendix provides extensive details on the setup, including data preprocessing, models, training hyperparameters, weak label generation, and evaluation metrics for NLP tasks.\n*   **Appendix A.4: Auxiliary Confidence Loss (Page 33):** This section details a specific loss function used in the experimental setup.\n*   **Appendix B (Referenced on Pages 33, 35):** Describes other methods considered during the experimentation process.\n*   **Appendix C: Easy-to-Hard Generalization (Page 36):** Describes a specific experimental setup focusing on training on easy examples and evaluating on hard ones.\n*   **Appendix D: Other Weak-to-Strong Settings (Page 40):** Details alternative experimental setups, including self-supervised vision models (ImageNet) and linear probing.\n*   **Appendix E: The Effects of Weak Label Structure (Page 41):** Describes synthetic experimental setups designed to test the effects of different weak label error structures.",
+   "score_gpt41": 0
+  }
+ }
+}
