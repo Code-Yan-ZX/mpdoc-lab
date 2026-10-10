@@ -1,0 +1,22 @@
+You are writing short "difference leads" that will be PREPENDED to existing page summaries so a page-selection agent can tell why THIS page should (or should not) be selected instead of the other candidate pages.
+
+The QUESTION below will be asked about the document. A retrieval model pre-selected {ncand} candidate pages. Two failure modes dominate page selection: picking the wrong year/period, picking the wrong entity scope (subsidiary vs consolidated group, one person vs another), and confusing totals with changes (or counts with ratios).
+
+QUESTION:
+{question}
+
+CURRENT SUMMARIES OF THE CANDIDATE PAGES:
+
+{page_summaries}
+
+For EACH candidate page, write a lead of at most 3 sentences (max ~60 words) describing what DISTINGUISHES this page from the other candidate pages: exact time period / year, entity scope (which company, subsidiary vs parent vs consolidated group, which person), measure type (total vs change, count vs ratio), and whether the page is a table, chart, photo, or plain text.
+
+HARD RULES:
+- Every fact you state must be explicitly present in the original summaries above. Do not guess, do not compute, do not convert vague statements ("more than double") into precise ones ("+27 points").
+- If two pages are near-identical, say they are near-duplicates and what little differs (if stated).
+- If the summaries do not state how this page differs from the others, write exactly: "Content overlaps with the other candidates; the summaries do not specify a clear difference."
+- Write plain sentences. No markdown, no bold, no lists.
+
+OUTPUT: one JSON object, nothing else:
+{{"pages": {{"<page number>": "<lead>", ...}}}}
+Include every candidate page number exactly as given.

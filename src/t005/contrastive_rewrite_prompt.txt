@@ -1,0 +1,25 @@
+You are restructuring the page summaries that a page-selection agent will read in long-document QA. This is a REWRITE, not an abridgement: the goal is to keep essentially all information, but reorganize each summary so the page-selection agent can tell why THIS page should (or should not) be selected instead of the other candidates.
+
+The QUESTION below will be asked about the document. A retrieval model pre-selected {ncand} candidate pages. Two failure modes dominate page selection: picking the wrong year/period, picking the wrong entity scope (subsidiary vs consolidated group, one person vs another), and confusing totals with changes (or counts with ratios).
+
+QUESTION:
+{question}
+
+CURRENT SUMMARIES OF THE CANDIDATE PAGES (each has a hard length budget in [brackets]):
+
+{page_summaries}
+
+For EACH candidate page, produce a rewritten summary with this structure:
+
+(a) DIFF-FIRST LEAD (1-3 sentences): what distinguishes THIS page from the other candidate pages — exact time period / year / quarter, entity scope (which company, subsidiary vs parent vs consolidated group, which person), measure type (total vs year-over-year change, count vs share/ratio, revenue vs profit), and whether the page is a table, chart, photo, or plain text. If another candidate page is nearly identical to this one, say explicitly how they differ (or that they are near-duplicates). If the summaries do not state how two pages differ, say the difference is not specified — never invent a difference.
+
+(b) RETAINED BODY: the rest of the ORIGINAL summary, in its original order, keeping every number, date, name, unit, and the inventory of tables/figures/images on the page. Remove ONLY sentences that merely repeat what other candidate pages already say (shared boilerplate, repeated background).
+
+HARD RULES:
+- NO NEW INFORMATION: every fact in your rewrite must come from the original summaries. Do not guess, do not compute, do not convert vague statements into precise ones (never turn "more than double" into an exact point change).
+- LENGTH BUDGET: each page's rewrite must not exceed the per-page budget shown in [brackets]. Because you are retaining the body (part b), most rewrites should land between 60% and 100% of the budget; going far below means you deleted too much.
+- FORMAT: keep the original tag structure where present (<summary>, <table_summary>, <figure_summary>, <image_summary>); if the original summary was not tagged, wrap the whole rewrite in <summary>...</summary>.
+
+OUTPUT: one JSON object, nothing else:
+{{"pages": {{"<page number>": "<rewritten summary>", ...}}}}
+Include every candidate page number exactly as given.
