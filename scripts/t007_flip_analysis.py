@@ -18,7 +18,7 @@ r2f = {(r['doc_id'], r['question']): r['score']
 
 
 def norm(s):
-    return re.sub(r'\s+', '', (s or '').lower())[:200]
+    return re.sub(r'\s+', '', (str(s) if s is not None else '').lower())[:200]
 
 
 out = {}
