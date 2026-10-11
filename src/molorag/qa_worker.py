@@ -15,6 +15,7 @@ import base64
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
+from tqdm import tqdm
 from openai import OpenAI
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
