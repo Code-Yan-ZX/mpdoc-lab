@@ -52,7 +52,8 @@ def main():
         per = {f"{m}@{k}": [] for m in ["recall", "precision", "ndcg", "mrr", "irrelevant"] for k in K_LIST}
         n_used = 0
         for shard_file in sorted(os.listdir(f"{T8}/retrieved")):
-            if not shard_file.startswith(arm):
+            # exact arm match: "beamsearch" must NOT swallow "beamsearch_LoRA_*"
+            if not (shard_file.startswith(f"{arm}_shard") and shard_file.endswith(".jsonl")):
                 continue
             for line in open(f"{T8}/retrieved/{shard_file}"):
                 r = json.loads(line)
