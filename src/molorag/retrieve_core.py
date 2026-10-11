@@ -15,7 +15,7 @@ from openai import OpenAI
 
 REPO = "/home/yzx/doct/mpdoc-lab"
 ART = "/home/yzx/doct/artifacts/molorag"
-IMG_DIR = f"{ART}/tmp_imgs/MMLong"
+IMG_DIR = f"{ART}/tmp_imgs"
 EMB_DIR = f"{ART}/tmp_embs/MMLong"
 GRAPH_DIR = f"{ART}/graphs/MMLong"
 DOC_DIR = f"{REPO}/data/MMLongBench/documents"
@@ -153,7 +153,7 @@ class ScorerVLM:
     def _get_response_concat(self, prompt, img_path):
         url = f"data:image/png;base64,{encode_image_to_base64(img_path)}"
         resp = self.client.chat.completions.create(
-            model="scorer",
+            model="docmemo-model",
             messages=[{"role": "user", "content": [
                 {"type": "image_url", "image_url": {"url": url}},
                 {"type": "text", "text": prompt},

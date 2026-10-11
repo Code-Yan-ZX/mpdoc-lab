@@ -97,7 +97,7 @@ def process_one(sample, scorer, processor, encoder, device, pargs):
     query = sample["question"]
     target_doc = sample["doc_id"].replace(".pdf", "")
     target_doc_embedding = load_doc_emb(target_doc)
-    target_graph = graph_cache.get(target_doc)
+    target_graph = _graph_cache.get(target_doc)
     if target_graph is None:
         target_graph = {}
     ranked_pages, page_scores = vlm_retrieve(
