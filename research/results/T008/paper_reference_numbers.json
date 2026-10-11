@@ -1,0 +1,14 @@
+{
+  "source": "MoLoRAG EMNLP 2025 camera-ready (aclanthology.org/2025.emnlp-main.708.pdf), Tables 2-3",
+  "protocol": "official rule-based Acc (GPT-4o answer extraction + eval_qa.py rule scoring); top-3 retrieved pages; their samples_MMLong.json (n=1082)",
+  "qa_mmlongbench_top3": {
+    "Qwen2.5-VL-7B": {"Direct": 32.77, "M3DocRAG": 36.18, "MoLoRAG": 39.28, "MoLoRAG+": 41.01},
+    "Qwen2.5-VL-3B": {"Direct": 26.65, "M3DocRAG": 29.11, "MoLoRAG": 32.11, "MoLoRAG+": 32.47},
+    "DeepSeek-VL-16B": {"Direct": 8.40, "M3DocRAG": 18.12, "MoLoRAG": 20.43, "MoLoRAG+": 25.47}
+  },
+  "retrieval_mmlongbench_top3": {
+    "M3DocRAG": {"recall": 64.17, "precision": 31.62, "ndcg": 54.13, "mrr": 65.36},
+    "MoLoRAG": {"recall": 67.22, "precision": 40.81, "ndcg": 57.34, "mrr": 68.56},
+    "MoLoRAG+": {"recall": 68.87, "precision": 48.67, "ndcg": 64.49, "mrr": 73.50}
+  }
+}

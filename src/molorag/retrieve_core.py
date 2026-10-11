@@ -106,19 +106,26 @@ def construct_page_graph(doc_emb, threshold=0.7, k_value=5, sim_measure="cosine"
 
 
 def get_graph(doc_id, threshold=0.8, k_value=5, sim_measure="cosine"):
-    """construct_page_graph with a per-doc disk cache (pure speed, identical output)."""
+    """construct_page_graph with a per-doc disk cache (pure speed, identical output).
+    Concurrent-safe: atomic tmp+rename writes; corrupted/partial cache files are
+    recomputed instead of crashing the shard."""
     cache = f"{GRAPH_DIR}/{doc_id}.json"
     if os.path.exists(cache):
-        g = json.load(open(cache))
-        return {int(k): v for k, v in g.items()} if g else None
+        try:
+            g = json.load(open(cache))
+            return {int(k): v for k, v in g.items()} if g else None
+        except Exception:
+            pass  # partial/corrupt cache from a concurrent write - recompute below
     import torch
     doc_emb = torch.load(f"{EMB_DIR}/{doc_id}.pt", map_location="cpu",
                          weights_only=True).detach().numpy()
     g = construct_page_graph(doc_emb, threshold=threshold, k_value=k_value,
                              sim_measure=sim_measure)
     os.makedirs(GRAPH_DIR, exist_ok=True)
-    with open(cache, "w") as f:
+    tmp = f"{cache}.tmp{os.getpid()}"
+    with open(tmp, "w") as f:
         json.dump(g if g is not None else {}, f)
+    os.replace(tmp, cache)
     return g
 
 
