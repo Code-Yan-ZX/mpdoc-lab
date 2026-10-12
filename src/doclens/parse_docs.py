@@ -28,7 +28,7 @@ REPO = "/home/yzx/doct/mpdoc-lab"
 DOC_DIR = f"{REPO}/data/MMLongBench/documents"
 PARSE_DIR = "/home/yzx/doct/artifacts/doclens/parse"
 RAW_DIR = "/home/yzx/doct/artifacts/doclens/raw"
-MINERU = "/home/yzx/doct/artifacts/envs/mineru/bin/mineru"
+MINERU = "/home/yzx/doct/artifacts/envs/mineru/bin/mineru"  # pinned 2.5.4 (classic local CLI; 4.x is a cloud-library rework)
 
 FIG_CATS = {3, 8}   # figure, inline-figure
 TAB_CATS = {5, 9}   # table, inline-table
