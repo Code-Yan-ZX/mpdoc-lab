@@ -151,6 +151,13 @@ def parse_prediction(text):
     obj = extract_json_obj(text)
     if obj is not None and isinstance(obj.get("prediction"), str):
         return obj["prediction"].strip(), obj.get("analysis", "")
+    # fallback: regex the prediction field straight out of malformed/truncated JSON
+    m = re.search(r"\"prediction\"\s*:\s*\"((?:[^\"\\]|\\.)*)\"", text or "", re.S)
+    if m:
+        try:
+            return json.loads(f'"{m.group(1)}"').strip(), ""
+        except json.JSONDecodeError:
+            return m.group(1).strip(), ""
     return (text or "").strip(), ""
 
 
