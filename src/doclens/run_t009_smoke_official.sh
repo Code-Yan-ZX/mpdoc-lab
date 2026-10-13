@@ -13,24 +13,10 @@ SERVED="Qwen/Qwen3-VL-8B-Instruct"
 mkdir -p "$LOGS" "$OUT/smoke"
 cd "$DL"
 
-# 1. MinerU-parse the first 1 doc not yet parsed (official script, 1 GPU)
-DOC=$(for d in data/MMLongBenchDoc/documents/*/; do
-  [ -d "$d/MinerU_Page1" ] || { echo "$d"; break; }
-done)
-echo "smoke parsing: $DOC"
-env PATH="$ART/envs/mineru/bin:$PATH" MINERU_MODEL_SOURCE=modelscope CUDA_VISIBLE_DEVICES=0 \
-  "$DP/python" - "$DOC" <<'EOF'
-import sys, subprocess, os, glob
-doc = sys.argv[1].rstrip('/')
-env = dict(os.environ, MINERU_TABLE_ENABLE='false')
-r = subprocess.run(['/home/yzx/doct/artifacts/envs/mineru/bin/mineru', '-p', doc, '-o', doc],
-                   env=env, text=True, capture_output=True)
-print('mineru rc:', r.returncode)
-print(r.stderr[-800:] if r.returncode else 'OK')
-EOF
-echo "--- MinerU output structure:"
-ls "$DOC" | head -8
-ls "$DOC/MinerU_Page1/" 2>/dev/null || echo "MISSING MinerU_Page1"
+# 1. all docs already MinerU-parsed (stage done) -> just verify structure of one
+DOC=$(ls -d data/MMLongBenchDoc/documents/*/MinerU_Page1 2>/dev/null | head -1)
+echo "smoke doc output: $DOC"
+ls "$(dirname "$DOC")/MinerU_Page1/" 2>/dev/null | head -8 || echo "MISSING MinerU_Page1"
 
 # 2. one vLLM server (GPU0)
 if ! curl -s --max-time 2 http://127.0.0.1:8000/v1/models >/dev/null 2>&1; then
@@ -46,13 +32,11 @@ echo "vLLM READY"
 
 # 3. 5-question smoke shard (questions from the parsed doc)
 "$DP/python" - <<'EOF'
-import json
+import json, os, glob
 rows = json.load(open('data/MMLongBenchDoc/samples.json'))
-doc = None
-import os, glob
-for d in sorted(glob.glob('data/MMLongBenchDoc/documents/*/MinerU_Page1')):
-    doc = os.path.basename(os.path.dirname(d)); break
-sub = [r for r in rows if r['doc_id'] == doc][:5]
+doc = os.path.basename(os.path.dirname(sorted(glob.glob('data/MMLongBenchDoc/documents/*/MinerU_Page1'))[0]))
+sub = [r for r in rows if r['doc_id'] in (doc, doc + '.pdf')][:5]
+assert sub, f'no questions matched doc dir {doc}'
 json.dump(sub, open('data/MMLongBenchDoc/samples_smoke.json', 'w'), ensure_ascii=False, indent=1)
 print(f'smoke shard: doc={doc} n={len(sub)}')
 EOF
@@ -67,7 +51,8 @@ env QWEN_BASE_URL=http://127.0.0.1:8000/v1 QWEN_API_KEY=EMPTY QWEN_MODEL_NAME="$
     --exp_name t009_smoke 2>&1 | tail -30
 
 # 4. metrics + judge
-cp results_qwen3.5-9b/MMLongBenchDoc/t009_smoke.json "$OUT/smoke/"
+SMOKE_JSON=$(ls results_qwen3.5-9b/MMLongBenchDoc/*t009_smoke.json | head -1)
+cp "$SMOKE_JSON" "$OUT/smoke/t009_smoke.json"
 "$DP/python" - "$OUT" <<'EOF'
 import json, sys
 from ast import literal_eval
@@ -84,8 +69,9 @@ for r in rows:
     print('   pages:', r.get('pgnav_all_located_pages'), '| gt_pages:', r.get('evidence_pages'))
 EOF
 
-env PYTHONPATH=$REPO "$MP/python" evaluation/evaluate_responses.py \
+env PYTHONPATH=$REPO "$MP/python" "$REPO/evaluation/evaluate_responses.py" \
   --results_file "$OUT/smoke/doclens_results.json" \
+  --ground_truth_file "$REPO/data/MMLongBench/samples.json" \
   --ground_truth_file data/MMLongBench/samples.json \
   --output_file "$OUT/smoke/doclens_eval_gpt6luna.jsonl" \
   --model gpt-6-luna --base_url https://llm-api.net/v1 \

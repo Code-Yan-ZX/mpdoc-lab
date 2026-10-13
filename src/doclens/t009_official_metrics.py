@@ -50,6 +50,7 @@ def main():
             "doc_id": r["doc_id"],
             "question": r["question"],
             "predicted_answer": pred,
+            "final_answer": pred,  # field name expected by evaluation/evaluate_responses.py
             "pages_used": pages,
             "arm": "doclens",
         })
