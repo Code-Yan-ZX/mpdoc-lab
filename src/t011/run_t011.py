@@ -57,15 +57,36 @@ def load_top_pages(path):
     return idx
 
 
+PAGECACHE = os.environ.get(
+    "T011_PAGECACHE",
+    os.path.join(os.environ.get("ARTIFACT_ROOT", "/home/yzx/doct/artifacts"), "pagecache/dpi150"),
+)
+
+
 def render_pages(pdf_path, pages_1idx, dpi):
-    """Render pages (1-indexed, ascending) to base64 PNGs, matching the legacy converter."""
-    doc = fitz.open(pdf_path)
+    """Render pages (1-indexed, ascending) to base64 PNGs, matching the legacy converter.
+    Disk-cached per (doc, page) — arms and later tasks reuse the same renders."""
+    stem = os.path.basename(pdf_path)[: -len(".pdf")]
+    ddir = os.path.join(PAGECACHE, stem)
+    os.makedirs(ddir, exist_ok=True)
     imgs = []
+    missing = []
     for pn in sorted(set(pages_1idx)):
-        if 1 <= pn <= doc.page_count:
-            pix = doc.load_page(pn - 1).get_pixmap(dpi=dpi)
-            imgs.append(base64.b64encode(pix.tobytes("png")).decode())
-    doc.close()
+        fp = os.path.join(ddir, f"page_{pn:04d}.png")
+        if os.path.exists(fp):
+            with open(fp, "rb") as f:
+                imgs.append(base64.b64encode(f.read()).decode())
+        else:
+            missing.append((pn, fp))
+    if missing:
+        doc = fitz.open(pdf_path)
+        for pn, fp in missing:
+            if 1 <= pn <= doc.page_count:
+                data = doc.load_page(pn - 1).get_pixmap(dpi=dpi).tobytes("png")
+                with open(fp, "wb") as f:
+                    f.write(data)
+                imgs.append(base64.b64encode(data).decode())
+        doc.close()
     return imgs
 
 
@@ -105,7 +126,8 @@ async def run_one(sem, client, args, sample, top_pages_idx, doc_pagecount, out_f
         try:
             pdf = os.path.join(args.documents_dir, sample["doc_id"])
             pages, meta = pick_pages(sample, args.arm, top_pages_idx, doc_pagecount, args.seed)
-            imgs = render_pages(pdf, pages, args.image_dpi) if pages else []
+            # NOTE: must run off-loop — fitz rendering blocks; running it inline stalls the event loop
+            imgs = await asyncio.to_thread(render_pages, pdf, pages, args.image_dpi) if pages else []
             # legacy reader call: empty summary, empty page text (R2 parity)
             response = await asyncio.to_thread(
                 query_llm_with_images,

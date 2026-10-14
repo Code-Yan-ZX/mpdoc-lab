@@ -11,13 +11,20 @@
 
 | arm | retriever | agents | question answered |
 |---|---|---|---|
-| S0 | SLEUTH's own retrieval | full SLEUTH (4 agents) | end-to-end SLEUTH number |
-| S1 | **SimpleDoc+ candidates** (same `top_pages_k30_full.json`, capped 9) | full SLEUTH (4 agents) | gain from evidence extraction + input organization alone |
-| ref | SimpleDoc+ (A0) | — | 63.43 (existing, gpt-6-luna) |
+| B | ColQwen top-5 (same pool as SLEUTH's ColPali role) | none — pages fed directly | Base inference (paper's baseline), decomposes SLEUTH gain |
+| S0 | ColQwen top-5 | full SLEUTH (4 agents) | end-to-end SLEUTH number |
+| S1 | **SimpleDoc+ actual pages** (`full_R2_results.json` `relevant_pages`, the exact pages A0's QA saw, cap 9) | full SLEUTH (4 agents) | SLEUTH agents on the system's own candidate set |
 
-- S0 − S1 ⇒ retrieval contribution; S1 − ref ⇒ agent/evidence-organization contribution.
-- Before implementing: read the paper's method + prompts in full; if official code exists,
-  clone it (record commit); otherwise reimplement per paper and log as deviation.
+- B − S0 with the same top-5 candidates ⇒ contribution of evidence extraction + input
+  organization; S0 vs S1 ⇒ sensitivity to candidate quality; S1 − 63.43 (SimpleDoc+ A0)
+  ⇒ what SLEUTH's organization adds over our QA input organization on identical pages.
+- Paper config: Top-5, T=0.1, prompts verbatim from Appendix F (extracted to
+  `src/t012/prompts/`). Retention rule (paper is implicit): drop a page only if
+  Page-Screening says Irrelevant; "none" (pure-text) pages are kept iff Clue Discovery
+  reports relevant evidence — recorded as interpretation in the report.
+- Judge: gpt-6-luna, `--add_notanswerable`; "No answers found!" → "Not answerable".
+- Before implementing: read the paper's method + prompts in full (done — paper HTML +
+  Appendix F extracted at `$ARTIFACT_ROOT/sleuth/`; no official code released).
 - Same judge command as T009; smoke 5 questions per arm first.
 
 ## RULES
