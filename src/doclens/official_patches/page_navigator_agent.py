@@ -134,7 +134,9 @@ class PageNavigator(BaseAgent):
 
             # Only update located_pages with the merged result
             if all_located_pages:
-                unique_pages = sorted(list(set(all_located_pages)))
+                # T009 PATCH (mpdoc-lab): candidates sometimes return page numbers
+                # as strings ("3"); coerce everything to int before sort/dedup.
+                unique_pages = sorted({int(x) for x in all_located_pages})
                 first_chunk_result[f"{cand_key}_located_pages"] = str(unique_pages)
 
             merged.append(first_chunk_result)

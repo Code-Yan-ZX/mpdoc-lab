@@ -61,7 +61,7 @@ for i in 0 1 2; do
   env -u http_proxy -u https_proxy -u all_proxy VLLM_USE_FLASHINFER_SAMPLER=0 \
     CUDA_VISIBLE_DEVICES=$i nohup "$MP/vllm" serve /home/yzx/doct/artifacts/models/Qwen3.5-9B \
       --served-model-name "$SERVED" --max-model-len 131072 \
-      --gpu-memory-utilization 0.92 --trust-remote-code --port "$port" \
+      --gpu-memory-utilization 0.80 --trust-remote-code --port "$port" \
       --limit-mm-per-prompt '{"image":128}' --enable-prefix-caching \
       > "$LOGS/vllm_gpu$i.log" 2>&1 &
 done
