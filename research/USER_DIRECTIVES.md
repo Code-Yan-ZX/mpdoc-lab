@@ -31,3 +31,12 @@
 | 2026-10-12 | "复现 MoLoRAG (github.com/WxxShirley/MoLoRAG) 在我们 simpledoc+ 的同配置，全量 MMLongBench-doc。以后裁判模型使用 gpt-6-luna。可以三卡一起跑，跑完记得释放显卡。先做评判模型的校验，没问题就开始复现" | opened user-directed task **T008**: MoLoRAG 官方代码的三种检索（base/M3DocRAG、MoLoRAG beamsearch、MoLoRAG* beamsearch_LoRA）+ 我们的 Qwen3.5-9B backbone + 我们 1091 题 samples.json；**裁判从此换为 `gpt-6-luna`（同一 llm-api.net relay + gpt41_key）**，先用 9 探针 + 旧结果重评一致性做校验；三卡并行，新增 GPU 自动释放 watchdog；跑完 T008 后统一释放显卡 |
 | 2026-10-12 | "用gpt-6-luna测一下legacy simpledoc+" | T002 R2（legacy SimpleDoc+）全量重评：**63.43%**（1091 行，answerable 65.53 / NA 56.15，0 解析失败）；与 gpt-5.6-luna 判分一致率 97.2%；结果 `research/results/T002/full_R2_eval_gpt6luna.jsonl` |
 | 2026-10-12 | "在复现一下DocLens。和我们本地的simpledoc+ 保持一致。" | opened user-directed task **T009**: 复现 DocLens（ACL 2026, arXiv 2511.11552, Google Cloud AI Research；**无官方代码**，按论文 Appendix A/C 重新实现）：Lens 模块（Page Navigator 全页 T_e=8 采样 τ=0.7 + Element Localizer 版面检测裁剪）+ Reasoning 模块（Answer Sampler T_a=8 采样 + Adjudicator 裁决）；backbone = Qwen3.5-9B（vLLM）、1091 题 samples.json、dpi=144 页图，与 SimpleDoc+ 同配置；裁判 = gpt-6-luna；OCR/版面 = MinerU（论文工具）；三卡跑，跑完释放 |
+| 2026-10-14 | 实验②③④⑤（见下方 verbatim）：② SimpleDoc+ 重试开/关 × 9页限制开/关 消融并解释已有提升来源；③ oracle 证据页 vs +随机无关页 vs +易混淆无关页；④ SLEUTH（arXiv 2511.22850）同口径实现 + 相同候选页对照；⑤ 证据页内遮挡无关区域 / 裁剪放大。全部裁判 = gpt-6-luna | opened user-directed tasks **T010**（②消融，3 个新 arm）、**T011**（③干扰页）、**T012**（④SLEUTH）、**T013**（⑤页内区域）；T011 先跑（最快出答案），T010 随后长时间后台跑；GPU 现状：fjr 训练占每卡 ~12.3GB，vLLM 以低 util 单实例共存 |
+
+### 2026-10-14 verbatim instruction（实验②③④⑤）
+
+> ② SimpleDoc+：重试开/关 × 9 页限制开/关。首先解释我们已有提升从哪里来，摘要等其他因素保持不变。
+> ③ 完整证据页 / 加随机无关页 / 加容易混淆的无关页。直接回答你最关心的"多几页到底会不会明显伤害回答"。
+> ④ SLEUTH 同口径实现，并增加相同候选页的对照。区分它的收益来自检索，还是后续证据提取和输入组织。
+> ⑤ 证据页内遮挡无关区域 / 裁剪放大。区分页内干扰与看不清，再决定是否投入自动区域定位裁判模型。
+> 我们都用 gpt-6-luna。
