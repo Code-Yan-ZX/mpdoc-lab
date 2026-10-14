@@ -49,7 +49,7 @@ def custom_generate_reply(agent, messages, sender, config):
     import time as _time
     import traceback as _tb
     llm_response = None
-    max_retries = 3
+    max_retries = max(1, int(getattr(agent.args, "max_call_retries", 3)))  # T010 PATCH: configurable, default unchanged (3)
     for _attempt in range(max_retries):
         try:
             llm_response = query_llm_with_images(

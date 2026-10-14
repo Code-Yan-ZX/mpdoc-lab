@@ -157,7 +157,7 @@ def custom_generate_reply(agent, messages, sender, config):
 
     import time as _time
     import traceback as _tb
-    max_retries = 3
+    max_retries = max(1, int(getattr(agent.args, "max_call_retries", 3)))  # T010 PATCH: configurable, default unchanged (3)
     llm_response = None
     for _attempt in range(max_retries):
         try:

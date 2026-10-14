@@ -16,9 +16,10 @@ Population: all 1091 questions of `data/MMLongBench/samples.json`. Page budget f
 | E+R | E + random non-evidence pages of the same doc, filling to 9 (seed 42; NA → 9 random) |
 | E+C | E + "confusable" fill: highest-ranked ColQwen pages from `top_pages_k30_full.json` that are NOT evidence (NA → top-9 retrieved = all distractors) |
 
-- Reader: legacy QA prompt (`prompts/doc_qa_prompt.txt`), pages in page-number order,
-  dpi-150 renders cached once per (doc,page). **Greedy decode T=0** (diagnostic, removes
-  sampling noise; deviation from the T=0.6 system setting — recorded).
+- Reader: legacy QA prompt (`prompts/doc_qa_prompt.txt`) **and legacy reader sampling**
+  (T=0.1, top_p=0.001, repetition_penalty=1.05, dpi 150, `query_llm_with_images` verbatim),
+  single call, document_summary empty, page_text empty — **R2 itself ran with empty
+  page_text** (T007 report), so image-only input is the faithful system condition.
 - 3 × 1091 QA calls ≈ cheap; run all three arms through the same vLLM.
 
 ## METRICS
