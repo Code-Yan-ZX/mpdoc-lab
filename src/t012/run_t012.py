@@ -43,6 +43,7 @@ def parse_args():
     p.add_argument("--s1_cap", type=int, default=9)
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--n_jobs", type=int, default=12, help="questions in flight")
+    p.add_argument("--out_tag", default="", help="filename suffix, e.g. _shard0")
     p.add_argument("--temperature", type=float, default=0.1)
     return p.parse_args()
 
@@ -212,7 +213,7 @@ async def main_async():
         cands.append(ranked)
 
     done = set()
-    spath = os.path.join(args.output_dir, f"{args.arm}_samples.jsonl")
+    spath = os.path.join(args.output_dir, f"{args.arm}{args.out_tag}_samples.jsonl")
     if os.path.exists(spath):
         for line in open(spath):
             try:
