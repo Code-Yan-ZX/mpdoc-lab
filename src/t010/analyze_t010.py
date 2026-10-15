@@ -11,16 +11,21 @@ R = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
 
 
 def load(fp):
+    def norm(v):
+        if isinstance(v, list):
+            v = " ".join(str(x) for x in v)
+        return (v or "").strip() if isinstance(v, str) else (str(v) if v else "")
+
     out = {}
     for line in open(fp):
         r = json.loads(line)
-        if "error" in r:
-            out[(r["doc_id"], r["question"])] = {"score": 0, "empty": True}
+        if r.get("error"):  # value-based (rows always carry error=None key)
+            out[(r["doc_id"], r["question"])] = {"score": 0, "empty": True, "na": False}
             continue
         out[(r["doc_id"], r["question"])] = {
-            "score": r.get("score", 0),
-            "empty": not (r.get("predicted_answer") or "").strip(),
-            "na": r.get("is_notanswerable_gt", False),
+            "score": int(r.get("score", 0) or 0),
+            "empty": not norm(r.get("predicted_answer")),
+            "na": bool(r.get("is_notanswerable_gt", False)),
         }
     return out
 
