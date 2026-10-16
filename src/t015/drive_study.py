@@ -84,6 +84,7 @@ def option_value(command: list[str], option: str):
 
 
 def verified_server(record: dict) -> dict | None:
+    server_template(record, record.get("gpu"))
     info = same_process(record)
     if info is None:
         return None
@@ -93,7 +94,60 @@ def verified_server(record: dict) -> dict | None:
         raise RuntimeError(f"Refusing server PID identity mismatch at PID {record.get('pid')}")
     if info["pgid"] != info["pid"]:
         raise RuntimeError(f"Study server PID {info['pid']} does not own an isolated process group")
+    if record.get("pgid") is not None and record["pgid"] != info["pgid"]:
+        raise RuntimeError(f"Recorded server process group differs for PID {info['pid']}")
     return info
+
+
+def server_template(record: dict, gpu: int) -> list[str]:
+    """Accept a study server template independent of its historical PID."""
+    if (not isinstance(gpu, int) or isinstance(gpu, bool) or gpu not in (0, 1, 2)
+            or not isinstance(record, dict) or record.get("gpu") != gpu
+            or record.get("port") != 8030 + gpu or not isinstance(record.get("pid"), int)
+            or isinstance(record.get("pid"), bool) or record["pid"] <= 0):
+        raise RuntimeError(f"Invalid study-owned GPU{gpu} server record")
+    command = record.get("command")
+    if (not isinstance(command, list) or not all(isinstance(token, str) for token in command)
+            or not any(Path(token).name == "vllm" for token in command) or "serve" not in command
+            or MODEL_PATH not in command or option_value(command, "--port") != str(8030 + gpu)
+            or option_value(command, "--served-model-name") != "docmemo-model"
+            or option_value(command, "--host") != "127.0.0.1"):
+        raise RuntimeError(f"GPU{gpu} server template differs from the study model/port/interface")
+    return list(command)
+
+
+def live_generation_jobs(directory: Path) -> list[dict]:
+    """Inspect /proc for this study's runners, including unrecorded survivors."""
+    found = []
+    directory = directory.resolve()
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            command = [token for token in (entry / "cmdline").read_bytes().decode().split("\0") if token]
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+        if not any(Path(token).name == "run_t015.py" for token in command):
+            continue
+        target = Path(option_value(command, "--results-dir") or ROOT / "research/results/T015").resolve()
+        if target != directory and directory not in target.parents:
+            continue
+        info = proc_info(int(entry.name))
+        if info is not None:
+            found.append(info)
+    return found
+
+
+def require_terminal_recovery(*, enabled: bool, server_live: bool, jobs_live: bool, port_busy: bool) -> None:
+    """Pure guard; an observation timeout never qualifies as terminal recovery."""
+    if server_live:
+        raise RuntimeError("Refusing recovery of a live server; continue observing the same process")
+    if not enabled:
+        raise RuntimeError("Study server is terminal; explicit --recover-terminal-servers is required to start a replacement")
+    if jobs_live:
+        raise RuntimeError("Refusing terminal-server recovery while study generation jobs are live")
+    if port_busy:
+        raise RuntimeError("Refusing terminal-server recovery while the original port is occupied")
 
 
 def healthy_server(port: int) -> bool:
@@ -133,6 +187,16 @@ def gate_from_metrics(metrics: dict) -> dict:
         "O1_minus_F1_overall_pp_min": 2, "O1_minus_G1_overall_pp_min": 2,
         "O1_minus_F1_A_pp_min": -2, "O1_minus_G1_A_pp_min": -2,
     }, "interpretation": "diagnostic pilot gate, not significance or held-out generalization"}
+
+
+def expansion_gate(metrics: dict, audit: dict) -> dict:
+    performance = gate_from_metrics(metrics)
+    quality = {"passed": audit.get("status") == "passed" and audit.get("quality_status") == "passed",
+               "structural_status": audit.get("status"), "quality_status": audit.get("quality_status"),
+               "failures": audit.get("quality_failures", []), "thresholds": audit.get("thresholds", {})}
+    return {"passed": performance["passed"] and quality["passed"],
+            "performance_gate": performance, "quality_gate": quality,
+            "rule": "extend only when frozen performance thresholds and pilot run-quality thresholds both pass"}
 
 
 class Driver:
@@ -187,6 +251,8 @@ class Driver:
             "finish_length_rate_max": self.args.max_finish_length_rate,
             "raw_unvisited_support_event_rate_max": self.args.max_raw_unvisited_support_rate,
             "final_parse_invalid_rate_max": self.args.max_final_parse_invalid_rate,
+            "smoke_gate": "hard structural integrity only; stochastic quality rates reported",
+            "full_expansion_gate": "frozen performance gate AND pilot quality_status passed",
         }, "source_sha256": {str(path.relative_to(ROOT)): file_sha(path) for path in paths},
                   "samples_sha256": file_sha(self.args.samples_file),
                   "top_pages_sha256": file_sha(ROOT / "data/MMLongBench/query_top_pages/top_pages_k30_full.json"),
@@ -234,6 +300,9 @@ class Driver:
         atomic_json(directory / "audit.json", result)
         if result["status"] != "passed":
             raise RuntimeError(f"Structural audit failed in {directory}: " + "; ".join(result["failures"][:8]))
+        if result["quality_status"] != "passed":
+            self.event("quality_warning", results_dir=str(directory), expected_n=n,
+                       quality_status=result["quality_status"], quality_failures=result["quality_failures"])
         return result
 
     def save_servers(self):
@@ -244,51 +313,51 @@ class Driver:
     def register_legacy_server(self):
         """Include the already authorized GPU0 server even if smoke audit fails."""
         legacy = read_json(self.directory / "server_gpu0.json")
-        if not isinstance(legacy, dict) or legacy.get("pid") != 2342650 or legacy.get("port") != 8030:
-            raise RuntimeError("Expected study-owned GPU0 server record is missing or differs")
-        if not any(row.get("pid") == legacy["pid"] for row in self.servers):
-            info = verified_server(legacy)
-            if info:
-                self.servers.append(dict(legacy, start_ticks=info["start_ticks"], pgid=info["pgid"],
-                    ownership="adopted study-owned server_gpu0.json", log_path=str(self.directory / "logs/server_gpu0.log")))
-                self.save_servers()
+        server_template(legacy, 0)
+        known = next((row for row in self.servers if row.get("pid") == legacy["pid"] and row.get("port") == 8030), None)
+        # Prefer the already captured start time to detect PID reuse, including
+        # when the legacy record predates start-time bookkeeping.
+        info = verified_server(known or legacy)
+        if known is None:
+            self.servers.append(dict(legacy,
+                start_ticks=info["start_ticks"] if info else legacy.get("start_ticks"),
+                pgid=info["pgid"] if info else legacy.get("pgid", legacy["pid"]),
+                ownership="adopted study-owned server_gpu0.json", log_path=str(self.directory / "logs/server_gpu0.log")))
+            self.save_servers()
 
     def ensure_servers(self):
         self.save("servers")
         legacy = read_json(self.directory / "server_gpu0.json")
-        if not isinstance(legacy, dict) or legacy.get("pid") != 2342650 or legacy.get("port") != 8030:
-            raise RuntimeError("Expected study-owned GPU0 server record is missing or differs")
-        template = legacy["command"]
-        if MODEL_PATH not in template:
-            raise RuntimeError("Server template model differs from frozen Qwen3.5-9B")
-        if not any(row.get("pid") == legacy["pid"] for row in self.servers):
-            info = verified_server(legacy)
-            if not info:
-                raise RuntimeError("Existing GPU0 study server is terminal; refusing to restart it")
-            self.servers.append(dict(legacy, start_ticks=info["start_ticks"], pgid=info["pgid"],
-                                     ownership="adopted study-owned server_gpu0.json", log_path=str(self.directory / "logs/server_gpu0.log")))
-            self.save_servers()
+        template = server_template(legacy, 0)
+        self.register_legacy_server()
         active = []
         for row in self.servers:
             if row.get("gpu") in self.args.gpus:
                 info = verified_server(row)
                 if info:
                     active.append(row)
-        if not any(row["gpu"] == 0 for row in active):
-            raise RuntimeError("GPU0 server no longer live; this driver does not restart servers")
+        if len({row["gpu"] for row in active}) != len(active):
+            raise RuntimeError("Multiple live study-server records claim the same GPU; inspect ownership before continuing")
         free = subprocess.run(["nvidia-smi", "--query-gpu=index,memory.free", "--format=csv,noheader,nounits"],
                               capture_output=True, text=True, check=True)
         free_mb = {int(parts[0]): int(parts[1]) for line in free.stdout.splitlines() if line.strip()
                    for parts in [line.split(",")]}
         for gpu in self.args.gpus:
-            if gpu == 0 or any(row["gpu"] == gpu for row in active):
+            if any(row["gpu"] == gpu for row in active):
                 continue
+            history = [row for row in self.servers if row.get("gpu") == gpu]
+            port = 8030 + gpu
+            if history:
+                require_terminal_recovery(enabled=self.args.recover_terminal_servers,
+                    server_live=any(verified_server(row) is not None for row in history),
+                    jobs_live=bool(live_generation_jobs(self.directory)), port_busy=port_in_use(port))
+            elif port_in_use(port):
+                raise RuntimeError(f"Port {port} is already served by an unrecorded process; refusing adoption")
             if free_mb.get(gpu, 0) <= 38 * 1024:
+                if gpu == 0:
+                    raise RuntimeError("Terminal GPU0 recovery requires >38GiB free; inspect surviving processes without terminating unrelated jobs")
                 self.event("gpu_skipped", gpu=gpu, free_mb=free_mb.get(gpu), reason="requires >38GiB free")
                 continue
-            port = 8030 + gpu
-            if port_in_use(port):
-                raise RuntimeError(f"Port {port} is already served by an unrecorded process; refusing adoption")
             command = list(template)
             command[command.index("--port") + 1] = str(port)
             environment = clean_environment()
@@ -302,8 +371,12 @@ class Driver:
             info = proc_info(child.pid)
             row = dict(pid=child.pid, gpu=gpu, port=port, command=command, ownership="spawned by T015 drive_study",
                        start_ticks=info["start_ticks"] if info else None, pgid=child.pid, log_path=str(log_path))
+            if history:
+                row.update(recovery="explicit --recover-terminal-servers", recovered_from_pids=[old["pid"] for old in history],
+                           recovered_unix=time.time())
             self.servers.append(row)
             active.append(row)
+            atomic_json(self.directory / f"server_gpu{gpu}.json", row)
             self.save_servers()
             self.event("server_started", gpu=gpu, pid=child.pid, port=port, log_path=str(log_path))
         # Server startup may take minutes. There is deliberately no timeout
@@ -531,7 +604,13 @@ class Driver:
     def run(self):
         self.directory.mkdir(parents=True, exist_ok=True)
         self.state.setdefault("started_unix", time.time())
-        self.save("initializing")
+        previous = {key: self.state[key] for key in ("driver_pid", "stage", "outcome", "error", "updated_at", "cleanup_failures")
+                    if key in self.state}
+        if previous:
+            self.state.setdefault("attempt_history", []).append(previous)
+        for key in ("error", "cleanup_failures"):
+            self.state.pop(key, None)
+        self.save("initializing", outcome="running", attempt_started_unix=time.time())
         success = False
         try:
             self.register_legacy_server()
@@ -544,8 +623,10 @@ class Driver:
                 urls = self.ensure_servers()
                 self.generate(self.directory, 240, urls, "pilot")
             metrics = self.evaluate(self.directory, 240, "pilot")
-            gate = gate_from_metrics(metrics)
-            atomic_json(self.directory / "gate.json", dict(gate, metrics_sha256=file_sha(self.directory / "metrics.json")))
+            pilot_audit = read_json(self.directory / "audit.json")
+            gate = expansion_gate(metrics, pilot_audit)
+            atomic_json(self.directory / "gate.json", dict(gate, metrics_sha256=file_sha(self.directory / "metrics.json"),
+                        pilot_audit_sha256=file_sha(self.directory / "audit.json")))
             self.save("pilot_gate", gate=gate)
             self.event("pilot_gate", **gate)
             if gate["passed"]:
@@ -583,8 +664,17 @@ def self_test():
             group: {"status": "complete", "n": 240, "n_expected": 240, "delta_pp": delta}
             for group, delta in (("overall", 2.), ("A", -2.))}
     assert gate_from_metrics(fixture)["passed"]
+    quality = {"status": "passed", "quality_status": "passed", "quality_failures": [], "thresholds": {}}
+    assert expansion_gate(fixture, quality)["passed"]
+    quality["quality_status"] = "failed"
+    assert not expansion_gate(fixture, quality)["passed"]
+    quality["quality_status"] = "passed"
+    quality["status"] = "failed"
+    assert not expansion_gate(fixture, quality)["passed"]
+    quality["status"] = "passed"
     fixture["paired_comparisons"]["O1_minus_G1"]["A"]["delta_pp"] = -2.01
     assert not gate_from_metrics(fixture)["passed"]
+    assert not expansion_gate(fixture, quality)["passed"]
     fixture["status"] = "partial"
     try:
         gate_from_metrics(fixture)
@@ -594,6 +684,29 @@ def self_test():
         raise AssertionError("Partial metrics must never pass the expansion gate")
     from src.t015.validate_smoke import schema_valid
     assert not schema_valid({"action": "answer"})
+    require_terminal_recovery(enabled=True, server_live=False, jobs_live=False, port_busy=False)
+    for invalid in (dict(enabled=False, server_live=False, jobs_live=False, port_busy=False),
+                    dict(enabled=True, server_live=True, jobs_live=False, port_busy=False),
+                    dict(enabled=True, server_live=False, jobs_live=True, port_busy=False),
+                    dict(enabled=True, server_live=False, jobs_live=False, port_busy=True)):
+        try:
+            require_terminal_recovery(**invalid)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError(f"Unsafe server recovery was allowed: {invalid}")
+    template = {"pid": 999999999, "gpu": 0, "port": 8030,
+                "command": ["/env/bin/vllm", "serve", MODEL_PATH, "--served-model-name", "docmemo-model",
+                            "--host", "127.0.0.1", "--port", "8030"]}
+    assert server_template(template, 0) == template["command"]
+    assert verified_server(template) is None
+    bad = dict(template, port=8031)
+    try:
+        server_template(bad, 0)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("Wrong server port must be rejected")
     print("T015 driver no-model self-tests passed.")
 
 
@@ -601,7 +714,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "research/results/T015")
     parser.add_argument("--smoke-dir", type=Path, default=ROOT / "research/results/T015/smoke")
-    parser.add_argument("--gpus", default="0,1,2", help="0 or 0,1,2; GPU0 is reused, never restarted")
+    parser.add_argument("--gpus", default="0,1,2", help="0 or 0,1,2; live servers are always reused")
+    parser.add_argument("--recover-terminal-servers", action="store_true",
+                        help="Explicitly replace terminal study servers only when their ports and study generation jobs are idle")
     parser.add_argument("--python", type=Path, default=DEFAULT_PYTHON)
     parser.add_argument("--samples-file", type=Path, default=ROOT / "data/MMLongBench/samples.json")
     parser.add_argument("--key-file", type=Path, default=Path("/home/yzx/doct/artifacts/secrets/gpt6luna_key"))

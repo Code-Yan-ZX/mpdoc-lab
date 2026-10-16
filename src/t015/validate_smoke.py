@@ -107,7 +107,7 @@ def audit_run(
 ) -> dict:
     """Return an audit report; failures are explicit and never silently repaired."""
     results_dir = Path(results_dir).resolve()
-    failures, files, policies = [], {}, {}
+    failures, quality_failures, files, policies = [], [], {}, {}
     report = {
         "status": "failed", "results_dir": str(results_dir), "expected_n": expected_n,
         "accuracy_examined": False, "thresholds": {
@@ -117,6 +117,7 @@ def audit_run(
             "normalized_unvisited_support_citations_max": 0,
             "final_parse_invalid_rate_max": max_final_parse_invalid_rate,
         }, "policies": policies, "files": files, "failures": failures,
+        "quality_status": "unknown", "quality_failures": quality_failures,
         "limitations": [
             "The runner stores image hashes/order and the citation rule; individual image-label text is not separately persisted.",
             "This audit verifies recorded mappings against rendered PDF page hashes when verify_pdf=true; it does not inspect factual correctness.",
@@ -127,6 +128,10 @@ def audit_run(
     def require(condition: Any, message: str) -> None:
         if not condition:
             failures.append(message)
+
+    def quality_require(condition: Any, message: str) -> None:
+        if not condition:
+            quality_failures.append(message)
 
     try:
         manifest_path = results_dir / "manifest.json"
@@ -342,16 +347,16 @@ def audit_run(
             invalid_rate = counts["raw_schema_invalid"] / count if count else 1.
             raw_unvisited_rate = counts["unvisited_support_raw_events"] / count if count else 1.
             length_rate = sum(length_by_stage.values()) / sum(stage_counts.values()) if stage_counts else 1.
-            require(invalid_rate <= max_invalid_controller_rate, f"{policy}: invalid controller schema rate {invalid_rate:.3f} exceeds threshold")
-            require(length_rate <= max_finish_length_rate, f"{policy}: finish_length rate {length_rate:.3f} exceeds threshold")
-            require(raw_unvisited_rate <= max_raw_unvisited_support_rate,
+            quality_require(invalid_rate <= max_invalid_controller_rate, f"{policy}: invalid controller schema rate {invalid_rate:.3f} exceeds threshold")
+            quality_require(length_rate <= max_finish_length_rate, f"{policy}: finish_length rate {length_rate:.3f} exceeds threshold")
+            quality_require(raw_unvisited_rate <= max_raw_unvisited_support_rate,
                     f"{policy}: raw unvisited-support event rate {raw_unvisited_rate:.3f} exceeds threshold; inspect model citation behavior")
             qa_invalid_rate = counts["qa_parse_invalid"] / stage_counts["qa"] if stage_counts["qa"] else 1.
             cons_invalid_rate = counts["consolidation_parse_invalid"] / stage_counts["consolidation"] if stage_counts["consolidation"] else 1.
             endpoint_invalid_rate = counts["selected_endpoint_invalid"] / counts["selected_endpoint_calls"] if counts["selected_endpoint_calls"] else 0.
-            require(qa_invalid_rate <= max_final_parse_invalid_rate, f"{policy}: QA parse-invalid rate {qa_invalid_rate:.3f} exceeds threshold")
-            require(cons_invalid_rate <= max_final_parse_invalid_rate, f"{policy}: consolidation parse-invalid rate {cons_invalid_rate:.3f} exceeds threshold")
-            require(endpoint_invalid_rate <= max_invalid_controller_rate,
+            quality_require(qa_invalid_rate <= max_final_parse_invalid_rate, f"{policy}: QA parse-invalid rate {qa_invalid_rate:.3f} exceeds threshold")
+            quality_require(cons_invalid_rate <= max_final_parse_invalid_rate, f"{policy}: consolidation parse-invalid rate {cons_invalid_rate:.3f} exceeds threshold")
+            quality_require(endpoint_invalid_rate <= max_invalid_controller_rate,
                     f"{policy}: selected-endpoint invalid rate {endpoint_invalid_rate:.3f} exceeds threshold")
             policies[policy] = {"n_traces": len(traces), "controller_counts": dict(counts),
                                 "parser_notes": dict(note_counts), "raw_schema_invalid_rate": invalid_rate,
@@ -372,14 +377,14 @@ def audit_run(
                             and not pred.get("calls_incomplete"), f"{arm}/{sid}: erroneous/incomplete prediction")
                     require(pred.get("input") == metadata.get(sid), f"{arm}/{sid}: prediction benchmark identity mismatch")
                     field = "final_answer_on" if arm.endswith("1") else "final_answer_off"
-                    require(pred.get("final_answer") == trace.get(field) and bool(str(pred.get("final_answer", "")).strip()),
-                            f"{arm}/{sid}: final answer is empty or differs from trajectory")
+                    require(pred.get("final_answer") == trace.get(field),
+                            f"{arm}/{sid}: final answer differs from trajectory")
                     require(pred.get("selected_round") == trace.get("selected_round")
                             and pred.get("pages_used") == trace.get("pages_used"), f"{arm}/{sid}: prediction leaks a different prefix")
-                    final_invalid += pred.get("parse_valid") is not True
+                    final_invalid += pred.get("parse_valid") is not True or not str(pred.get("final_answer", "")).strip()
                     require(len(pred.get("calls", [])) == (7 if arm.endswith("1") else 6), f"{arm}/{sid}: prediction call budget differs")
                 final_invalid_rate = final_invalid / len(preds) if preds else 1.
-                require(final_invalid_rate <= max_final_parse_invalid_rate,
+                quality_require(final_invalid_rate <= max_final_parse_invalid_rate,
                         f"{arm}: final parse-invalid rate {final_invalid_rate:.3f} exceeds threshold")
                 files[arm] = {"path": str(pred_path), "sha256": sha256(pred_path), "rows": len(preds),
                               "final_parse_invalid": final_invalid, "final_parse_invalid_rate": final_invalid_rate,
@@ -393,6 +398,7 @@ def audit_run(
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         failures.append(f"Audit input failure: {type(exc).__name__}: {exc}")
     report["status"] = "passed" if not failures else "failed"
+    report["quality_status"] = "failed" if quality_failures else "passed" if not failures else "unknown"
     return report
 
 
@@ -465,6 +471,18 @@ def self_test() -> None:
         kwargs = dict(expected_n=1, samples_file=samples_path, pagecache=cache, verify_pdf=False)
         result = audit_run(directory, **kwargs)
         assert result["status"] == "passed", result["failures"]
+        assert result["quality_status"] == "passed", result["quality_failures"]
+        # One formatting failure must remain a judged sample, not masquerade
+        # as a broken image/identity/prefix implementation.
+        prediction_path = directory / "F0_predictions.jsonl"
+        prediction = read_rows(prediction_path)[0]
+        prediction["parse_valid"] = False
+        prediction_path.write_text(json.dumps(prediction) + "\n")
+        stochastic = audit_run(directory, **kwargs)
+        assert stochastic["status"] == "passed" and stochastic["quality_status"] == "failed"
+        assert not stochastic["failures"] and stochastic["quality_failures"]
+        prediction["parse_valid"] = True
+        prediction_path.write_text(json.dumps(prediction) + "\n")
         path = directory / "operator_traces.jsonl"
         trace = read_rows(path)[0]
         trace["calls"][-1]["prompt"] += "\nFuture response leaked here."
@@ -505,7 +523,8 @@ def main() -> None:
                        verify_pdf=not args.skip_pdf_render_verification)
     output = args.output or args.results_dir / "audit.json"
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({"status": result["status"], "failures": len(result["failures"]), "output": str(output)}))
+    print(json.dumps({"status": result["status"], "quality_status": result["quality_status"],
+                      "failures": len(result["failures"]), "quality_failures": len(result["quality_failures"]), "output": str(output)}))
     if result["failures"]:
         for failure in result["failures"][:20]:
             print(failure, file=sys.stderr)

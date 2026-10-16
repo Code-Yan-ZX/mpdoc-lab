@@ -86,6 +86,21 @@ Report actual token/latency budgets and prefix costs; do not claim actual online
   sample IDs and selection rule. This is a diagnostic pilot, not a held-out publication test.
 - If smoke reveals a broken intervention, repair it before the pilot; never interpret no-ops
   as negative method results.
+- Pre-pilot amendment, 2026-10-16: the completed 6-question smoke passed the page/image,
+  input isolation, shared-reader and selected-prefix checks, but the original audit stopped
+  on stochastic output-error rates (one event among six endpoints already exceeds 5%).
+  No new accuracy labels were inspected. Preserve that audit/configuration under
+  `research/results/T015/preflight_failure_20261016/`. Separate structural failures from
+  model-quality flags: structural failures still stop the study; malformed/truncated
+  responses and rejected unvisited-page citations remain in the cohort and are judged.
+  Report all original rate thresholds (5% schema/truncation/parse, 10% raw unvisited-support
+  events); on the 240-question pilot they additionally gate expansion, never sample removal
+  or suppression of accuracy evaluation. The six-question smoke establishes mechanics,
+  not a reliable population error rate. Reader, controller, parser and budgets are unchanged.
+  A terminated study server can be relaunched only through an explicit recovery option after
+  verifying process termination, an unused port and no live generation workers; a live
+  loading server is never restarted because of a timeout. Archive the old source freeze and
+  freeze the amended orchestration before the first pilot prediction.
 - If O1 beats both F1 and G1 by at least 2 percentage points on the pilot with no more than
   a 2-point loss on answerable questions, extend the same frozen configurations to all 1091
   questions. Otherwise report the diagnostic and isolate failure modes before larger runs.
