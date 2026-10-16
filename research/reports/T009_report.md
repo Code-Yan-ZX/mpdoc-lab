@@ -1,5 +1,9 @@
 # T009 Report — Reproduce DocLens (official code) on our SimpleDoc+ config (user-directed 2026-10-12)
 
+> 2026-10-16 reconciliation: **279/410=68.05%** is a subset result. Stored eval GT groups
+> are 315 answerable / 95 NA; one duplicate question still has a GT collision.
+> These groups differ from evidence-page-count groups. See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE (partial coverage — shard1 subset only, per user directive 2026-10-14)
 - Commit of code used: official `dwzhu-pku/DocLens` @ `1d7e6e6452c71b665b9029e5fef374357d9f3788` (`$ARTIFACT_ROOT/DocLens/OFFICIAL_COMMIT.txt`) + our patches (`src/doclens/official_patches/`, all marked `T009 PATCH`)
 - GPUs used / wall time: 3 × RTX 4090D; ~17h for the shard1 arm (retries included); **all GPUs freed 2026-10-14 10:40**
@@ -21,12 +25,12 @@ therefore a **410-question subset accuracy, not comparable to full-benchmark T00
 | metric | value | paper reference (full MMLongBench-Doc, Gemini-2.5-Pro) |
 |---|---|---|
 | QA accuracy (adjudicated answer) | **68.05** | 67.6 (ALL, GPT-4.1-style original protocol) / 75 (LLM-judge variant) |
-| answerable | ~62 | 66.4 |
-| not-answerable | ~80 | 72.2 |
+| answerable (stored eval GT) | 68.25 (215/315) | 66.4 |
+| not-answerable (stored eval GT) | 67.37 (64/95) | 72.2 |
 | Page Navigator recall | 78.61 | 97.3 |
 | Page Navigator precision | 53.97 | 55.1 |
 | mean predicted pages | 3.7 | 3.5 |
-| answerable/NA split n | 314 / 96 | - |
+| answerable/NA split n (stored eval GT) | 315 / 95 | - |
 
 - Subset breakdown by GT evidence-page count: no_pages 66.67% (n=96), single_page 72.97%
   (n=185), multiple_pages 62.02% (n=129).

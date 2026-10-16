@@ -1,5 +1,10 @@
 # T005 Report — Contrastive page summaries vs normal short summaries (user-directed, 2026-10-11)
 
+> 2026-10-16 recount: count only `score == 1`; keep all 1091 rows and count `-1` as wrong.
+> Baseline **665/1091=60.95%**, treatment **645/1091=59.12%**, paired p=0.177.
+> Historical percentages below subtracted parse failures and deduplicated question keys.
+> See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE
 - Commit of code used: a47ddfa (src/t005/gen_contrastive_summaries.py v2, src/t005/run_contrastive_pipeline.py, scripts/t005_selection_metrics.py, scripts/t005_chain_sharded.sh)
 - GPUs used / wall time: GPU0 (vLLM Qwen3.5-9B) — gen 0.6 h (3 shards × ~2.6 h pipeline, overlapped with T006/T007 on GPU1/2)

@@ -1,5 +1,13 @@
 # T013 Report — Within-page region ablation: mask irrelevant / crop-zoom (user-directed 2026-10-14)
 
+> **2026-10-16 audit: INVALID REGION ABLATION.** Execution completed, but all 473 P1 rows
+> have `n_relevant=0, n_masked=0`; all 473 P2 rows have `n_relevant=0, crop_bbox=null,
+> upscale=1.0`. The runner therefore supplied the unchanged full page in every treatment.
+> The 79.28/78.86/79.70% scores measure repeated full-page inference, not masking/cropping.
+> **Withdraw the no-region-benefit and do-not-build-localizer conclusions below.**
+> Original records are preserved for audit. Recount with `python3 scripts/summarize_experiments.py`;
+> see [current review](EXPERIMENT_REVIEW.md) and [intervention counts](../results/experiment_review/metrics.json).
+
 - Status: DONE
 - Runner: `src/t013/run_t013.py`; population = answerable single-GT-evidence-page questions
   (n=478; 473 judged), all with T009 MinerU parses.

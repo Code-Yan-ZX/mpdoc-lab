@@ -1,5 +1,13 @@
 # T010 Report — SimpleDoc+ ablation: retry ON/OFF × 9-page-cap ON/OFF (user-directed 2026-10-14)
 
+> **2026-10-16 correction: the statistics and attribution below are superseded.** Retain
+> all 1091 benchmark rows, count only `score == 1`: A0/A1/A2/A3 =
+> **63.43/62.51/62.60/64.07%**. Old code merged a conflicting duplicate, counted `-1` as
+> correct, and bootstrapped arms independently. Two contrast labels have reversed directions;
+> A0−A3 is not an interaction. Correct average retry/cap effects are −0.27/−0.37 pp,
+> neither significant. This does **not** establish a causal gain from summary density.
+> See [current review](EXPERIMENT_REVIEW.md) and [recount](../results/experiment_review/metrics.json).
+
 - Status: DONE
 - Runner: `pipeline/run_simpledoc_chat.py` + `--max_call_retries` flag (T010 PATCH in
   `agent/retriever_agent.py`, `agent/reasoning_agent.py`; default 3 = A0 unchanged)

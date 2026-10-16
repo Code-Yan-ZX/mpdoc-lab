@@ -1,5 +1,12 @@
 # T011 Report — Oracle evidence pages vs +random vs +confusable distractors (user-directed 2026-10-14)
 
+> **2026-10-16 correction: the numerical tables and oracle interpretation below are superseded.**
+> All 1091 rows, `score == 1`: E/ER/EC = **69.11/64.07/66.82%**; answerable ER−E =
+> **−1.65 pp (p=0.304)**, EC−E = **+5.31 pp (p<0.001)**; NA −16.80/−28.69 pp.
+> Empty input for most NA questions supplies an answerability cue, so E is not a realistic
+> retrieval ceiling. Annotation/budget exceptions also mean not every arm uses the advertised
+> number of pages. See [current review](EXPERIMENT_REVIEW.md) and its paired recount.
+
 - Status: DONE
 - Runner: `src/t011/run_t011.py`; arms E / ER / EC (spec: `research/tasks/T011_distractor_pages.md`)
 - Backbone: Qwen3.5-9B via 3 × vLLM (ports 8000/8001/8002, util 0.55, coexisting with another

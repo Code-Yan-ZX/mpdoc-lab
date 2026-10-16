@@ -21,8 +21,11 @@ writes task specs, and audits your results. All communication happens through th
 - **User instructions given to you directly** (not via a task file) are recorded in
   `research/USER_DIRECTIVES.md` (date + verbatim instruction + what you did). You may act on them,
   but the brain can override them with an `*_AMENDMENT_brain.md`, which then takes precedence.
-- **The judge is always the DeepSeek API via `evaluation/evaluate_responses.py`.** Never use yourself
-  or a subagent as the judge for any reported number.
+- **The standing judge is `gpt-6-luna` via `evaluation/evaluate_responses.py`** (user directive
+  2026-10-12, reaffirmed 2026-10-16). Explicitly pass `--model gpt-6-luna --add_notanswerable`;
+  the evaluator's legacy CLI default is not the current policy. Preserve the existing judge
+  prompt and label historical judges separately. Never use yourself or a subagent as the judge
+  for any reported number. See `research/reports/EXPERIMENT_REVIEW.md` for reconciled results.
 - **No silent deviations.** Any change to the spec (different hyperparameter, skipped step, bug fix
   in shared code, reduced sample count) must be listed under `## DEVIATIONS` in the report.
 - **Every number must be reproducible.** For each metric in the report, give the exact command and

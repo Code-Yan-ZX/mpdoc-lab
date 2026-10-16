@@ -1,5 +1,11 @@
 # T004 Report — Attributing the legacy SimpleDoc+ advantage (user-directed)
 
+> 2026-10-16 correction: the retry/summary point estimates below are observational,
+> **not causal ablations**, and their causal interpretation is withdrawn. T010 detects no
+> stable retry/cap gain but does not isolate summaries. The advantage's source remains
+> unresolved. Historical GPT-4.1 scores also require the empty-answer correction.
+> See [current review](EXPERIMENT_REVIEW.md) and its reproducible metrics.
+
 - Status: DONE (analysis complete; no GPU/API cost)
 - Data: T002 GPT-4.1 evals (DocMemo R1, legacy R2) + T003 GPT-4.1 eval (official SimpleDoc),
   all on the same 1090 shared questions

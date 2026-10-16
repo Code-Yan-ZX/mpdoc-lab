@@ -1,5 +1,10 @@
 # STATUS
 
+**Current interpretation (2026-10-16): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
+Standing judge: **gpt-6-luna**. Historical scores below retain their labelled judges.
+DONE records execution completion, not validation of a method claim; T012 needs a mapping fix
+and T013's region intervention did not execute. Recount: `python3 scripts/summarize_experiments.py`.
+
 State values: `READY` (brain released it) · `RUNNING` · `DONE` · `BLOCKED` · `HOLD` (not released yet).
 The executor only changes the `state`, `gpus`, and `note` columns.
 If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec where they conflict.
@@ -8,15 +13,15 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 |---|---|---|---|---|---|
 | T000 | Environment inventory & migration | - | DONE | - | inventory in ENV.md; smoke-repro step voided by brain decision (rebuild baseline from scratch → T001) |
 | T001 | Baseline rebuild → **reduced scope, see T001_AMENDMENT_brain.md** | - | DONE | - | models (sha256-verified), data v1+V2, embeddings 135/135, Qwen3.5-9B vLLM serving check PASS; see T001_report.md |
-| T002 | Reproduce DocMemo + SimpleDoc (Qwen3.5-9B, MMLongBench) | T001 | DONE | 0 (server GPU0) | R1 64.0 / R2 64.2 / R3 63.6 (gpt-5.6-luna judge); R1@GPT-4.1=71.1 vs paper 71.3; R1-R2=-0.18±2.59; see T002_report.md |
-| T003 | Official SimpleDoc reproduction (user-directed) | - | DONE | 0,1 | official clone @Qwen3.5-9B = 71.0% (GPT-4.1); DocMemo 71.1 → claimed +2.0 advantage absent; legacy SimpleDoc+ 74.3 still best; see T003_report.md |
-| T004 | Attribute legacy SimpleDoc+ advantage (user-directed) | - | DONE | - | retries ~+1.7; denser summaries (1229 vs 1773 chars/page) + page cap → GT coverage 83.4 vs 78.9; DocMemo memory contributes ≈0; see T004_report.md |
-| T005 | Contrastive page summaries vs normal short summaries (user-directed 2026-10-11) | T002 | DONE | 0 | NULL: selection coverage unchanged (57/57/730), acc 58.7 vs 60.7 (p=0.18); ceiling gap is ranking, not summary content; see T005_report.md |
-| T006 | Evidence-sufficiency tracking pilot (user-directed 2026-10-11) | T002 | DONE | 2 | +5.8 overall / +11.5 NA vs R2 (deepseek-flash, paired sign p=0.001/0.0003); multi-evidence n.s.; see T006_report.md |
+| T002 | Reproduce DocMemo + SimpleDoc (Qwen3.5-9B, MMLongBench) | T001 | DONE | 0 (server GPU0) | Historical gpt-5.6-luna R1/R2/R3=63.98/64.16/63.61; GPT-4.1 R1 corrected=70.21. Current gpt-6-luna legacy R2=63.43 (692/1091); R1 not rejudged. See EXPERIMENT_REVIEW.md |
+| T003 | Official SimpleDoc reproduction (user-directed) | - | DONE | 0,1 | GPT-4.1 official raw 71.04→corrected 69.75 (761/1091), DocMemo corrected 70.21, legacy 74.34. Official not rejudged with gpt-6-luna; historical ranking only |
+| T004 | Attribute legacy SimpleDoc+ advantage (user-directed) | - | DONE | - | Observational attribution only: retry/summary gain estimates withdrawn as causal claims. T010 does not isolate summaries; historical advantage remains unexplained |
+| T005 | Contrastive page summaries vs normal short summaries (user-directed 2026-10-11) | T002 | DONE | 0 | Recount deepseek-flash: baseline 60.95 vs contrastive 59.12 (1091 each), p=0.177; no improvement detected; do not infer all summary changes ineffective |
+| T006 | Evidence-sufficiency tracking pilot (user-directed 2026-10-11) | T002 | DONE | 2 | Recount 604-row pilot: 57.78 vs 51.99, NA +11.89 (deepseek-flash); extra calls/consolidation confounded; not yet gpt-6-luna validated |
 | T007 | Summary swap/remove diagnostic (user-directed 2026-10-11) | T002 | DONE | 1 | NULL RESULT: doc-summary swap/remove has no effect on QA acc (all deltas n.s.); control-vs-original agreement 89.7%; see T007_report.md |
-| T008 | Reproduce MoLoRAG (user-directed 2026-10-12): base/MoLoRAG/MoLoRAG* retrieval + Qwen3.5-9B, full MMLongBench 1091; standing judge → gpt-6-luna (validated: 9/9 probes, 95.5% agreement) | - | DONE | 0,1,2 | MoLoRAG* 39.91 > base 38.35 > MoLoRAG 35.60 (gpt-6-luna); base retrieval == paper (Δ≤0.1pp); MoLoRAG* best on both protocols; training-free MoLoRAG below base (repro negative); GPUs freed |
+| T008 | Reproduce MoLoRAG (user-directed 2026-10-12): base/MoLoRAG/MoLoRAG* retrieval + Qwen3.5-9B, full MMLongBench 1091; standing judge → gpt-6-luna (validated: 9/9 probes, 95.5% agreement) | - | DONE | 0,1,2 | Actual eval 1090 rows (duplicate-question merge): MoLoRAG* 39.91, base 38.35, MoLoRAG 35.60 (gpt-6-luna). QA budgets differ from legacy; GPUs freed |
 | T009 | Reproduce DocLens (user-directed 2026-10-12): official code dwzhu-pku/DocLens @1d7e6e64; Qwen3.5-9B + 1091 MMLongBench + gpt-6-luna, same config as SimpleDoc+ | - | DONE | - | **PARTIAL: shard1 subset only (410/1091) per user directive 2026-10-14 — subset acc 68.05 (gpt-6-luna); nav precision 54.0/paper 55.1, recall 78.6/paper 97.3; 4 upstream bugs patched; GPUs freed**; see T009_report.md |
-| T010 | SimpleDoc+ ablation retry ON/OFF × page-cap ON/OFF (user-directed 2026-10-14); attribution of existing gains, summaries fixed | - | DONE | 0,1,2 | **NULL: retry +1.0 / cap +0.6, both n.s.; A3 (both off) best at 64.22** — gains come from summary density (T004), not retry/cap; see T010_report.md |
-| T011 | Oracle evidence pages vs +random vs +confusable distractors (user-directed 2026-10-14); "多几页是否伤害回答" | - | DONE | 0,1,2 | **E 69.17 / ER 64.22 / EC 66.79 (gpt-6-luna)**: answerable unhurt by extra pages (EC +5.2 p=7e-4), ALL damage on NA (85→69→57); see T011_report.md |
-| T012 | SLEUTH (arXiv 2511.22850) same-config repro + same-candidates control (user-directed 2026-10-14) | T011 | DONE | 0,1,2 | **B 62.77 / S0 62.21 / S1 62.40 (all n.s.): agents net ≈0 on identical candidates; BUT NA +14.7 vs answerable −5.1 (conservative-refusal trade); paper gain needs a weak Base; see T012_report.md |
-| T013 | Within-page region ablation: mask irrelevant / crop-zoom (user-directed 2026-10-14) | T011 | DONE | 0,1,2 | **NULL: P0 79.28 / P1 78.86 / P2 79.70 (all n.s.)** — neither in-page interference nor illegibility; do NOT build region-localization component; see T013_report.md |
+| T010 | SimpleDoc+ ablation retry ON/OFF × page-cap ON/OFF (user-directed 2026-10-14); attribution of existing gains, summaries fixed | - | DONE | 0,1,2 | Recount 1091: A0/A1/A2/A3=63.43/62.51/62.60/64.07. Retry/cap no stable gain detected; no causal conclusion about summary density |
+| T011 | Oracle evidence pages vs +random vs +confusable distractors (user-directed 2026-10-14); "多几页是否伤害回答" | - | DONE | 0,1,2 | Recount 1091: E/ER/EC=69.11/64.07/66.82. Answerable ER -1.65 n.s., EC +5.31; NA -16.80/-28.69. E often gives NA empty input, not a realistic oracle ceiling |
+| T012 | SLEUTH (arXiv 2511.22850) same-config repro + same-candidates control (user-directed 2026-10-14) | T011 | DONE | 0,1,2 | **Implementation audit: page/image ordering mismatch; method conclusions suspended.** Raw B/S0/S1=62.88/62.51/62.20 (n=1091/1091/1090); repair and rerun needed |
+| T013 | Within-page region ablation: mask irrelevant / crop-zoom (user-directed 2026-10-14) | T011 | DONE | 0,1,2 | **INVALID region ablation: all 473 P1/P2 rows used full-page fallback (0 masks, 0 crops, no upscale).** Withdraw no-benefit/no-localizer conclusion; see T013_report.md |

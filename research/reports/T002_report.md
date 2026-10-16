@@ -1,5 +1,11 @@
 # T002 Report — Reproduce DocMemo and SimpleDoc on MMLongBench-Doc
 
+> 2026-10-16 reconciliation: this is a historical execution report. R2 is **legacy
+> SimpleDoc+**, not the official SimpleDoc run (T003). GPT-4.1 R1 corrects to 70.21%;
+> legacy R2 is 63.43% under the current gpt-6-luna judge. The original absolute-reproduction
+> and attribution claims below should not be treated as current conclusions.
+> See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE (R1/R2/R3 full runs + evaluations complete)
 - Commits: DocMemo clone `1b5c89a` (upstream, unmodified); executor code `2b5c1f6..` (this repo)
 - GPUs / wall time: GPU0 (vLLM Qwen3.5-9B server, continuous), GPU1 (ColQwen top-30 cache),

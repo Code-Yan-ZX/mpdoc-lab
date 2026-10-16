@@ -1,5 +1,14 @@
 # T012 Report — SLEUTH same-config reproduction + same-candidates control (user-directed 2026-10-14)
 
+> **2026-10-16 implementation audit: method conclusions below are suspended.**
+> `run_t012.py` pairs ranked candidate IDs with images returned in a different order by
+> `run_t011.render_pages`, then rebuilds a sorted page mapping for final QA; screening and
+> final evidence can therefore refer to different images. Raw rates with `score == 1` are
+> **B 686/1091=62.88%, S0 682/1091=62.51%, S1 678/1090=62.20%**.
+> The old 1077-row subset also discarded recovered rows; one duplicated question has a GT
+> collision. This is exploratory implementation evidence, not a clean negative reproduction.
+> See [current review](EXPERIMENT_REVIEW.md); repair and rerun before method claims.
+
 - Status: DONE
 - Paper: SLEUTH, arXiv 2511.22850 (Fudan, CVPR26 poster). No official code — reimplemented
   per paper §3 + Appendix F. Prompts verbatim (extracted from arXiv HTML to

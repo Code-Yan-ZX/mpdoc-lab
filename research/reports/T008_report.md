@@ -1,5 +1,10 @@
 # T008 Report — Reproduce MoLoRAG on our SimpleDoc+ config, full MMLongBench-Doc (user-directed 2026-10-12)
 
+> 2026-10-16 scope correction: actual evaluations contain **1090**, not 1091, rows because
+> the conflicting duplicate question was merged. Reported gpt-6-luna rates are unchanged.
+> QA retains this reproduction's page/output budgets, which differ from legacy SimpleDoc+.
+> See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE
 - Commit of code used: 5508531 (pipeline) + 8028ada/d13643b (src/molorag)
 - GPUs used / wall time: 3 × RTX 4090D (0: ColPali + QA server; 1: QwenVL-3B scorer + QA; 2: MoLoRAG-3B scorer + QA)

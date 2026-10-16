@@ -1,7 +1,11 @@
 # User Directives (given directly to executor, not via task files)
 
+**Current judge policy (reaffirmed 2026-10-16): `gpt-6-luna`.** Older judge instructions
+below are historical. Current reconciled findings: [experiment review](reports/EXPERIMENT_REVIEW.md).
+
 | date | instruction (verbatim/paraphrase) | what was done |
 |---|---|---|
+| 2026-10-16 | “现在我们这里做了很多实验，现在我也觉得裁判模型后续都是用gpt6-luna。然后我们早期跑了我以前做的simpledoc+ 我里面是改动了一些的。然后当时的4.1是比别的方法都好，然后我现在6模型评判 也做了很多消融，好像页面输入控制和重试 其实没有什么收益。然后我们还复现过simpledoc原生的，所以这里面目前有点乱 你需要整理清楚，然后push一个报告给我看，不用太长但是一定要把很多内容说清楚。” | Created concise EXPERIMENT_REVIEW.md and a local reproducible recount; clarified legacy/official identity and historical judges; corrected binary accuracy/paired statistics; flagged T012 image ordering and invalid T013 interventions; updated judge policy and report notices. No model/API calls or raw-result edits. |
 | 2026-09-28 | Provided git identity `Code-Yan-ZX` and GitHub HTTPS token ("the one already recorded"); email `2425784791@qq.com` | configured git identity + `~/.git-credentials` (chmod 600, never committed) |
 | 2026-09-28 | "下载 MMLongBench-Doc 和相关模型,从头重建基线" | started T001 baseline rebuild per then-current spec |
 | 2026-09-28 | "评测直接用子agent就行了。删除这个说法" (judge via subagent, no DeepSeek key) | recorded in T001 spec; **later OVERRIDDEN by brain amendment + CLAUDE.md: judge is ALWAYS DeepSeek API, never a subagent** |

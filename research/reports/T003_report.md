@@ -1,5 +1,10 @@
 # T003 Report — Official SimpleDoc reproduction (user-directed)
 
+> 2026-10-16 reconciliation: GPT-4.1 raw 71.04% → corrected **69.75% (761/1091)**;
+> DocMemo corrects to 70.21%, legacy remains 74.34%. Official SimpleDoc and DocMemo have
+> not been rejudged with gpt-6-luna; the historical ordering is not a current-judge ranking.
+> See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE
 - Commits: SimpleDoc clone `ag2ai/SimpleDoc` @ `d31a960` (unmodified); results `d8e4562`
 - GPUs / wall time: GPU0 (vLLM Qwen3.5-9B, 65536 ctx), GPU1 (ColQwen query encoder) /
@@ -28,8 +33,9 @@ Command: `/home/yzx/doct/artifacts/run_sd_official.sh` (+ `sd_watchdog.sh`), eva
 Log: `research/results/T003/logs/`.
 
 **Correction (2026-10-10, see `research/results/judge_empty_probe/README.md`):** the official
-SimpleDoc run has 24 empty predictions on *answerable* questions judged 1 by the GPT-4.1 judge.
-With those forced to 0 (denominator unchanged at 1091): **69.8%** (761/1091, −1.28 pp); DocMemo
+SimpleDoc run has 24 empty predictions on *answerable* questions, **14** of which were judged
+1 by GPT-4.1. With those 14 forced to 0 (denominator unchanged at 1091): **69.8%**
+(761/1091, −1.28 pp); DocMemo
 R1 corrects 71.1% → 70.2%. The ordering and the "no DocMemo advantage" conclusion are unchanged.
 The 71.0%/71.1% numbers above are the original-protocol values and are kept for comparability
 with the paper protocol.

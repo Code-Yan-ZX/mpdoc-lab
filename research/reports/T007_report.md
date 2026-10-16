@@ -1,5 +1,11 @@
 # T007 Report — Document-summary swap/remove diagnostic (user-directed, 2026-10-11)
 
+> 2026-10-16 recount: retain all 1061 eval rows and count only `score == 1`:
+> control/swap/none = **666/666/672 correct = 62.77/62.77/63.34%**.
+> Historical percentages below mix parse-failure subtraction and question-key deduplication.
+> The diagnostic concerns QA document summaries with fixed images, not retrieval summaries.
+> See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE
 - Commit of code used: a47ddfa (src/t007/run_summary_swap_diag.py, scripts/t007_flip_analysis.py)
 - GPUs used / wall time: GPU1 (vLLM Qwen3.5-9B, port 8010) / ~4.5 h run + ~4 min judging

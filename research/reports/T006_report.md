@@ -1,5 +1,11 @@
 # T006 Report — Evidence-sufficiency tracking pilot (user-directed, 2026-10-11)
 
+> 2026-10-16 recount: on the same 604 pilot samples, count only `score == 1`:
+> loop **349/604=57.78%**, R2 **314/604=51.99%**; NA improvement **11.89 pp**.
+> Historical percentages below subtracted parse failures. This remains a deepseek-flash
+> pilot with extra calls and consolidation, not a gpt-6-luna result or isolated ledger gain.
+> See [current review](EXPERIMENT_REVIEW.md).
+
 - Status: DONE (pilot on 604-sample subset)
 - Commit of code used: a47ddfa (src/t006/run_sufficiency_pilot.py, src/t006/sufficiency_ledger_prompt.txt)
 - GPUs used / wall time: GPU2 (vLLM Qwen3.5-9B, port 8020) / 2.4 h run + ~3 min judge
