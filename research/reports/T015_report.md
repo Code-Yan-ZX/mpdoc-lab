@@ -40,9 +40,10 @@ F0/F1 是固定排名、最后一轮输出，O0/O1 是问题操作覆盖；0/1 �
 
 这是离线收集相同调用预算、再选择终止前缀的诊断，不能声称在线加速。策略同时改变后续选页和停止位置，两者尚未完全拆开；整理开关仅比较同轨迹最终输出。旧 R2 输入、解码和调用预算不同，只作为同样本历史参考。最终结论必须同时考察可答题损失、NA 错误作答和解析质量，不能仅凭拒答增加认定创新成立。
 
-全部生成／判分完成后，从仓库根目录复算（此草稿未执行以下终态命令）：
+完整轨迹将在终态按 100 行分片无损压缩，清单绑定原始样本范围、行数及压缩前后哈希；预测和判分仍保留逐题 JSONL。全部生成／判分完成后，新 checkout 从仓库根目录恢复并复算（此草稿未执行以下终态命令）：
 
 ```bash
+python3 scripts/t015_archive_results.py --results-dir research/results/T015 --restore
 TASK_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 "$TASK_PY" src/t015/validate_smoke.py --results-dir research/results/T015 --expected-n 240 --skip-pdf-render-verification
 "$TASK_PY" src/t015/analyze.py --results-dir research/results/T015 --expected-n 240
