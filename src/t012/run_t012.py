@@ -143,10 +143,11 @@ async def run_one(sem, args, client, loop, sample, cand_pages, out_f, lock):
                         retained.append(pn)
                 row.update(clues=clues, screenings=screenings)
 
-                # keep candidate order for retained pages
-                kept_idx = [i for i, pn in enumerate(cand_pages) if pn in retained]
-                ret_imgs = [imgs[i] for i in kept_idx]
-                ret_pages = [cand_pages[i] for i in kept_idx]
+                # keep candidate order for retained pages (render_pages may drop
+                # out-of-range pages, so index by page number, not position)
+                pn2img = dict(zip(sorted(set(cand_pages)), imgs))
+                ret_pages = [pn for pn in cand_pages if pn in retained and pn in pn2img]
+                ret_imgs = [pn2img[pn] for pn in ret_pages]
 
                 ev_summary = "\n\n".join(
                     f"--- Page {c['page']} evidence ---\n"
