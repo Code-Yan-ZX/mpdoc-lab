@@ -1,0 +1,146 @@
+[
+  {
+    "sample_id": "mmlb-1041",
+    "input": {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "doc_type": "Financial report",
+      "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+      "answer": "3.46",
+      "evidence_pages": [
+        59,
+        61
+      ],
+      "answer_format": "Float"
+    },
+    "operands": [
+      {
+        "page": 59,
+        "metric": "FY2021 cost of sales",
+        "value": 24576,
+        "unit": "USD million"
+      },
+      {
+        "page": 61,
+        "metric": "2021 inventory",
+        "value": 6854,
+        "unit": "USD million"
+      },
+      {
+        "page": 61,
+        "metric": "2020 inventory",
+        "value": 7367,
+        "unit": "USD million"
+      }
+    ],
+    "calculation": "24576 / ((6854 + 7367) / 2)",
+    "calculated": 3.456297025525631,
+    "diagnosis": "The missing income-statement page 59 supplies the numerator; page 61 supplies both inventory endpoints. Page 59 is outside cached top-30, so more within-pool cycles cannot acquire it.",
+    "scope": "The conventional cost-of-sales / average-inventory formula reproduces 3.46; source values verified in PDF text. No new judge score.",
+    "evidence_ranks": {
+      "59": null,
+      "61": 1
+    },
+    "source_pdf_sha256": "73b54e5e0b1b0b33e51ac314f6d9a9db0bcc286269feb24a3445a5f1ff0f7789",
+    "source_page_text": {
+      "59": "Table of Contents\nNIKE, INC.\nCONSOLIDATED STATEMENTS OF INCOME\nYEAR ENDED MAY 31,\n(In millions, except per share data)\n2021\n2020\n2019\nRevenues\n$\n44,538 $\n37,403 $\n39,117 \nCost of sales\n24,576 \n21,162 \n21,643 \nGross profit\n19,962 \n16,241 \n17,474 \nDemand creation expense\n3,114 \n3,592 \n3,753 \nOperating overhead expense\n9,911 \n9,534 \n8,949 \nTotal selling and administrative expense\n13,025 \n13,126 \n12,702 \nInterest expense (income), net\n262 \n89 \n49 \nOther (income) expense, net\n14 \n139 \n(78)\nIncome before income taxes\n6,661 \n2,887 \n4,801 \nIncome tax expense\n934 \n348 \n772 \nNET INCOME\n$\n5,727 $\n2,539 $\n4,029 \nEarnings per common share:\nBasic\n$\n3.64 $\n1.63 $\n2.55 \nDiluted\n$\n3.56 $\n1.60 $\n2.49 \nWeighted average common shares outstanding:\nBasic\n1,573.0 \n1,558.8 \n1,579.7 \nDiluted\n1,609.4 \n1,591.6 \n1,618.4 \nThe accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.\n2021 FORM 10-K 57\n",
+      "61": "Table of Contents\nNIKE, INC.\nCONSOLIDATED BALANCE SHEETS\nMAY 31,\n(In millions)\n2021\n2020\nASSETS\nCurrent assets:\nCash and equivalents\n$\n9,889 $\n8,348 \nShort-term investments\n3,587 \n439 \nAccounts receivable, net\n4,463 \n2,749 \nInventories\n6,854 \n7,367 \nPrepaid expenses and other current assets\n1,498 \n1,653 \nTotal current assets\n26,291 \n20,556 \nProperty, plant and equipment, net\n4,904 \n4,866 \nOperating lease right-of-use assets, net\n3,113 \n3,097 \nIdentifiable intangible assets, net\n269 \n274 \nGoodwill\n242 \n223 \nDeferred income taxes and other assets\n2,921 \n2,326 \nTOTAL ASSETS\n$\n37,740 $\n31,342 \nLIABILITIES AND SHAREHOLDERS' EQUITY\nCurrent liabilities:\nCurrent portion of long-term debt\n$\n— $\n3 \nNotes payable\n2 \n248 \nAccounts payable\n2,836 \n2,248 \nCurrent portion of operating lease liabilities\n467 \n445 \nAccrued liabilities\n6,063 \n5,184 \nIncome taxes payable\n306 \n156 \nTotal current liabilities\n9,674 \n8,284 \nLong-term debt\n9,413 \n9,406 \nOperating lease liabilities\n2,931 \n2,913 \nDeferred income taxes and other liabilities\n2,955 \n2,684 \nCommitments and contingencies (Note 18)\nRedeemable preferred stock\n— \n— \nShareholders' equity:\nCommon stock at stated value:\nClass A convertible — 305 and 315 shares outstanding\n— \n— \nClass B — 1,273 and 1,243 shares outstanding\n3 \n3 \nCapital in excess of stated value\n9,965 \n8,299 \nAccumulated other comprehensive income (loss)\n(380)\n(56)\nRetained earnings (deficit)\n3,179 \n(191)\nTotal shareholders' equity\n12,767 \n8,055 \nTOTAL LIABILITIES AND SHAREHOLDERS' EQUITY\n$\n37,740 $\n31,342 \nThe accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.\n2021 FORM 10-K 59\n"
+    },
+    "not_an_accuracy_judgment": true
+  },
+  {
+    "sample_id": "mmlb-1023",
+    "input": {
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "doc_type": "Financial report",
+      "question": "what is total debt to total assets  for costco in FY 2021?\n\n",
+      "answer": "0.192",
+      "evidence_pages": [
+        38,
+        53
+      ],
+      "answer_format": "Float"
+    },
+    "operands": [
+      {
+        "page": 38,
+        "metric": "current long-term debt",
+        "value": 799,
+        "unit": "USD million"
+      },
+      {
+        "page": 38,
+        "metric": "noncurrent long-term debt",
+        "value": 6692,
+        "unit": "USD million"
+      },
+      {
+        "page": 38,
+        "metric": "total assets",
+        "value": 59268,
+        "unit": "USD million"
+      },
+      {
+        "page": 53,
+        "metric": "total lease liabilities",
+        "value": 3916,
+        "unit": "USD million"
+      }
+    ],
+    "calculation": "(799 + 6692 + 3916) / 59268",
+    "calculated": 0.19246473645137344,
+    "diagnosis": "The GT-compatible definition includes all lease liabilities from page 53, outside top-30. The read balance sheet alone yields (799+6692)/59268 = 0.12639. Definitions of debt differ; the benchmark question does not explicitly prescribe this convention.",
+    "scope": "Verified operands and a GT-compatible chain, not a unique interpretation or an independent correctness score.",
+    "evidence_ranks": {
+      "38": 2,
+      "53": null
+    },
+    "source_pdf_sha256": "29e05b3862cf6ffa6cfda34ac82a9fa0fe76b67338c5924da3325c2ee3b08748",
+    "source_page_text": {
+      "38": "Table of Contents\nCOSTCO WHOLESALE CORPORATION\nCONSOLIDATED BALANCE SHEETS\n(amounts in millions, except par value and share data)\nAugust 29,\n2021\nAugust 30,\n2020\nASSETS\nCURRENT ASSETS\nCash and cash equivalents\n$\n11,258 \n$\n12,277 \nShort-term investments\n917 \n1,028 \nReceivables, net\n1,803 \n1,550 \nMerchandise inventories\n14,215 \n12,242 \nOther current assets\n1,312 \n1,023 \nTotal current assets\n29,505 \n28,120 \nOTHER ASSETS\nProperty and equipment, net\n23,492 \n21,807 \nOperating lease right-of-use assets\n2,890 \n2,788 \nOther long-term assets\n3,381 \n2,841 \nTOTAL ASSETS\n$\n59,268 \n$\n55,556 \nLIABILITIES AND EQUITY\nCURRENT LIABILITIES\nAccounts payable\n$\n16,278 \n$\n14,172 \nAccrued salaries and benefits\n4,090 \n3,605 \nAccrued member rewards\n1,671 \n1,393 \nDeferred membership fees\n2,042 \n1,851 \nCurrent portion of long-term debt\n799 \n95 \nOther current liabilities\n4,561 \n3,728 \nTotal current liabilities\n29,441 \n24,844 \nOTHER LIABILITIES\nLong-term debt, excluding current portion\n6,692 \n7,514 \nLong-term operating lease liabilities\n2,642 \n2,558 \nOther long-term liabilities\n2,415 \n1,935 \nTOTAL LIABILITIES\n41,190 \n36,851 \nCOMMITMENTS AND CONTINGENCIES\nEQUITY\nPreferred stock $0.01 par value; 100,000,000 shares authorized; no shares issued and\noutstanding\n— \n— \nCommon stock $0.01 par value; 900,000,000 shares authorized; 441,825,000 and\n441,255,000 shares issued and outstanding\n4 \n4 \nAdditional paid-in capital\n7,031 \n6,698 \nAccumulated other comprehensive loss\n(1,137)\n(1,297)\nRetained earnings\n11,666 \n12,879 \nTotal Costco stockholders’ equity\n17,564 \n18,284 \nNoncontrolling interests\n514 \n421 \nTOTAL EQUITY\n18,078 \n18,705 \nTOTAL LIABILITIES AND EQUITY\n$\n59,268 \n$\n55,556 \nThe accompanying notes are an integral part of these consolidated financial statements.\n38\n",
+      "53": "Table of Contents\nNote 6—Leases\nThe tables below present information regarding the Company's lease assets and liabilities.\n2021\n2020\nAssets\nOperating lease right-of-use assets\n$\n2,890 \n$\n2,788 \nFinance lease assets\n1,000 \n592 \nTotal lease assets\n$\n3,890 \n$\n3,380 \nLiabilities\nCurrent\nOperating lease liabilities\n$\n222 \n$\n231 \nFinance lease liabilities\n72 \n31 \nLong-term\nOperating lease liabilities\n2,642 \n2,558 \nFinance lease liabilities\n980 \n657 \nTotal lease liabilities\n$\n3,916 \n$\n3,477 \n_______________\n(1)\nIncluded in other long-term assets in the consolidated balance sheets.\n(2)\nIncluded in other current liabilities in the consolidated balance sheets.\n(3)\nIncluded in other long-term liabilities in the consolidated balance sheets.\n2021\n2020\nWeighted-average remaining lease term (years)\nOperating leases\n21\n21\nFinance leases\n22\n20\nWeighted-average discount rate\nOperating leases\n2.16 %\n2.23 %\nFinance leases\n4.91 %\n6.34 %\nThe components of lease expense, excluding short-term lease costs and sublease income (which were not material), were as follows:\n2021\n2020\nOperating lease costs\n$\n296 \n$\n252 \nFinance lease costs:\nAmortization of lease assets\n50 \n31 \nInterest on lease liabilities\n37 \n33 \nVariable lease costs\n151 \n87 \nTotal lease costs\n$\n534 \n$\n403 \n_______________\n(1)\nIncluded in selling, general and administrative expenses and merchandise costs in the consolidated statements of income.\n(2)\nIncluded in interest expense in the consolidated statements of income.\n(3)\nIncluded in selling, general and administrative expenses and merchandise costs in the consolidated statements of income.\n(1)\n(2)\n(2)\n(3)\n(1)\n(1)\n(2)\n(3)\n53\n"
+    },
+    "not_an_accuracy_judgment": true
+  },
+  {
+    "sample_id": "mmlb-0111",
+    "input": {
+      "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Among all valid respondents,  how many rep/lean rep independents (the exact number, not the ratio) favor building a strong relationship with China on trade? Please give your answer to the nearest hundred, such as 100, 200 or 300....",
+      "answer": "300",
+      "evidence_pages": [
+        27,
+        39
+      ],
+      "answer_format": "Int"
+    },
+    "operands": [
+      {
+        "page": 27,
+        "metric": "Rep/Lean Rep stronger-relationship share",
+        "value": 26,
+        "unit": "percent"
+      },
+      {
+        "page": 39,
+        "metric": "Rep/Lean Rep unweighted sample n",
+        "value": 1106,
+        "unit": "respondents"
+      }
+    ],
+    "calculation": "0.26 * 1106 = 287.56, rounded to nearest hundred = 300",
+    "calculated": 287.56,
+    "diagnosis": "Page 39 is rank 18 in top-30; adaptive strategies read it, fixed top-9 does not. This is a concrete within-pool targeted-completion example. However, multiplying a weighted reported percentage by an unweighted group size does not establish an exact respondent count.",
+    "scope": "The multiplication reproduces the benchmark rounding, but the PDF does not identify an exact observed count. Preserve the annotation/convention ambiguity.",
+    "evidence_ranks": {
+      "27": 1,
+      "39": 18
+    },
+    "source_pdf_sha256": "a1d2be648c1752c4ec86c398ae3e199fd0976a61c4fcd4060a5497750425b461",
+    "source_page_text": {
+      "27": "26 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nWhen thinking about economic and trade \npolicies with China, more Americans want the \nU.S. to get tougher with China rather than to \nfocus on building a stronger relationship. This \nopinion is particularly prevalent among \nRepublicans and Republican-leaning \nindependents (72% of whom want the U.S. to \nget tougher on China), and especially among \nthose who identify as conservative Republicans \n(81% of whom say the same). About six-in-ten \nDemocrats and Democrat-leaning \nindependents would rather focus on building \nstronger ties with China, a feeling that is largely \nconsistent among liberal and more moderate or \nconservative Democrats. \nYounger people – those ages 18 to 29 – are also \nmore likely than their older counterparts to \nstress building a stronger relationship with \nChina over getting tougher with Beijing. \nMore want to see U.S. get tougher with \nChina on trade; views differ by party \n% who say that, when it comes to our economic and \ntrade policy toward China, it is more important to __ \nwith China on economic issues \nNote: Those who did not answer not shown. White and Black adults \ninclude those who report being only one race and are not Hispanic. \nHispanics are of any race. \nSource: Survey of U.S. adults conducted Feb. 1-7, 2021. Q50. \n“Most Americans Support Tough Stance Toward China on Human \nRights, Economic Issues” \nPEW RESEARCH CENTER \n“I think China has grown too big. That \nnormally wouldn’t be a problem but \nsome of the things they have done \nlately is concerning to me. I don’t like \nthat we owe them so much money. I \ndon’t trust them anymore.” \n–Woman, 57 \n53%\n61\n27\n39\n37\n49\n63\n61\n54\n52\n72\n81\n58\n37\n37\n38\n44%\n36\n70\n56\n59\n48\n36\n35\n44\n45\n26\n18\n39\n60\n61\n59\nTotal\nWhite\nBlack\nHispanic\nAges 18-29\n30-49\n50-64\n65+\nCollege grad+\nNo college degree\nRep/Lean Rep\nConserv\nMod/Lib\nDem/Lean Dem\nCons/Mod\nLib\nBuild a strong\nrelationship\nGet tougher\nConserv\nMod/Lib\nCons/Mod\nLiberal\n",
+      "39": "38 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nThe following table shows the unweighted sample sizes and the error attributable to sampling that \nwould be expected at the 95% level of confidence for different groups in the survey.  \n \n \n \nGroup \nUnweighted \nsample size \n \nWeighted % \nPlus or minus … \nTotal sample \n2,596 \n \n2.7 percentage points \n      Half sample \nAt least 1,287 \n \n3.7 percentage points \n \n \n \nRep/Lean Rep  \n1,106 \n44 \n3.9 percentage points \n     Half sample \nAt least 549 \n \n5.6 percentage points \n \n \n \nDem/Lean Dem \n1,410 \n49 \n3.7 percentage points \n     Half sample \nAt least 688 \n \n5.2 percentage points \n \n \n \n \nSample sizes and sampling errors for other subgroups are available upon request. In addition to \nsampling error, one should bear in mind that question wording and practical difficulties in \nconducting surveys can introduce error or bias into the findings of opinion polls. \n \n \n"
+    },
+    "not_an_accuracy_judgment": true
+  }
+]

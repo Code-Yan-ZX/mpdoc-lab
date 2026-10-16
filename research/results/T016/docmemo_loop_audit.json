@@ -1,0 +1,37 @@
+{
+  "R1": {
+    "source": "/home/yzx/doct/mpdoc-lab/research/results/T002/full_R1_trace.jsonl",
+    "sha256": "815abf49f40578ec772009cd5f7939af0aa0adc8f1101e390a149de2b2cf6fe3",
+    "response_types": {
+      "answer": 890,
+      "not_answerable": 143,
+      "query_update": 53
+    },
+    "candidate_rounds": {
+      "0": 1091,
+      "1": 53
+    },
+    "retrieval_outputs": 1144,
+    "caveat": "Historical sample_id is only doc_id; do not group these events as unique questions. No second QA in the max_round=3 schedule; some failures lack a QA event."
+  },
+  "R3": {
+    "source": "/home/yzx/doct/mpdoc-lab/research/results/T002/full_R3_trace.jsonl",
+    "sha256": "a0c606ae7700f6b85461e8a8fc91b65d258805bec50c96be7124dea9a9eff4c9",
+    "response_types": {
+      "answer": 882,
+      "not_answerable": 154,
+      "query_update": 51
+    },
+    "candidate_rounds": {
+      "0": 1091,
+      "1": 51
+    },
+    "retrieval_outputs": 1142,
+    "caveat": "Historical sample_id is only doc_id; do not group these events as unique questions. No second QA in the max_round=3 schedule; some failures lack a QA event."
+  },
+  "controller_source": {
+    "path": "/home/yzx/doct/artifacts/DocMemo/pipeline/groupchat_controller.py",
+    "sha256": "fc485cdd9277846685295156f1beb5d1858c652ba139ed90de0c2b26f9babe5a",
+    "source": "import json\n\nfrom autogen import GroupChat, GroupChatManager\n\nfrom agent.reasoning_agent import ReasoningAgent\nfrom agent.retriever_agent import RetrieverAgent\n\n\ndef create_groupchat(args, embedding_model, embedding_processor, embedding_lock):\n    retriever = RetrieverAgent(\n        args,\n        embedding_model=embedding_model,\n        embedding_processor=embedding_processor,\n        embedding_lock=embedding_lock,\n    )\n    reasoner = ReasoningAgent(args)\n    groupchat = GroupChat(\n        agents=[retriever, reasoner],\n        messages=[],\n        max_round=args.max_rounds,\n    )\n\n    def select_speaker(last_speaker, _groupchat):\n        if last_speaker is None:\n            return retriever\n        return reasoner if last_speaker == retriever else retriever\n\n    def is_terminal(message):\n        try:\n            content = message.get(\"content\", \"\")\n            return json.loads(content).get(\"response_type\") in {\n                \"answer\",\n                \"not_answerable\",\n            }\n        except Exception:\n            return False\n\n    groupchat.select_speaker = select_speaker\n    return GroupChatManager(\n        groupchat=groupchat,\n        llm_config=False,\n        is_termination_msg=is_terminal,\n    )\n"
+  }
+}
