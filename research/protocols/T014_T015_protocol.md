@@ -43,8 +43,16 @@ Credentials live outside this repository. No changes to existing predictions or 
   quality under matched collection budgets, not actual online early-stopping speedups.
 - Common legacy QA prompt/sampling, with thinking disabled for well-formed, bounded answers.
   This differs from the historical thinking-enabled reader and is shared by every new arm.
+  Append a common output contract: the external controller handles retrieval; the reader
+  returns a complete answer or not-answerable block, not a query_update tool request.
+  Model schema/format errors remain measured failures; they are not removed from denominators.
 - All text control calls use the same model and token ceiling. Store raw responses, parsing
   status, page selections, decision reasons and actual usage for every call.
+- Identical reader requests share one cached observation across policies. The second smoke
+  showed that an SDK seed alone did not make batched GPU outputs identical; the common
+  QA cache removes this avoidable paired noise. Cache hits retain nominal standalone usage
+  and separately flag physical requests. Controller responses remain independently generated.
+  The same smoke also exposed an 8-fact parser cap; removing it preserves valid 9-fact lists.
 - Controllers: generic sufficiency; claim coverage inspired by HALT (not its official trained
   verifier); question-operator coverage, including uncertainty about unobserved candidates.
 - Exhausting a page/call budget means unverified, never proof of document-level absence.
@@ -60,7 +68,9 @@ Add G1 (generic sufficiency) and C1 (claim coverage), both using the same final 
 as F1/O1. F0/F1 and O0/O1 share their respective generated trajectories; only the final
 consolidation step changes. The fixed arm performs a matched generic control call each round
 but follows the original candidate ranking and maximum-round schedule. All policies execute
-3 QA + 3 control calls; consolidation-on adds exactly one common text call (7 vs 6).
+3 logical QA + 3 control calls; consolidation-on adds exactly one common text call (7 vs 6).
+Identical QA cache hits reduce physical work shared by the experiment, without providing
+extra observations to any policy. Off/on outputs also share trajectory collection.
 Use the final round for fixed, the first valid terminal prefix for adaptive policies, and
 the final prefix if no valid early terminal decision exists. Abstention is explicitly
 uncertainty, not a claim that the entire document was exhaustively searched. Save last-round
