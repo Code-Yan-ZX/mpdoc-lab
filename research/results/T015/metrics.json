@@ -1,0 +1,2346 @@
+{
+  "status": "complete",
+  "rules": {
+    "judge": "gpt-6-luna; this program performs no model calls",
+    "correctness": "score == 1 and no error; -1, missing scores and error rows stay in denominators",
+    "identity": "sample_id plus exact doc_id, question, sorted GT evidence_pages, checked against benchmark; duplicate IDs/full identities rejected",
+    "incomplete": "accuracy_pct is null until the stated cohort is judged; observed_rows_accuracy_pct and partial paired statistics are descriptive only",
+    "refusal": "Only final_answer normalized exactly to Not answerable; empty/invalid output is not a refusal",
+    "bootstrap": "100000 resamples of aligned row differences, seed 20261016; intervals in percentage points",
+    "mcnemar": "two-sided exact discordant-pair binomial test; factorial effects use paired bootstrap, not McNemar",
+    "multiplicity": "Unadjusted exploratory p-values across comparisons and A/NA strata",
+    "scope": "All policies generate 3 QA + 3 controller calls. Fixed selects round 3; adaptive policies may select an earlier prefix. Consolidation adds one call on that prefix; off/on share a trajectory. Policy effects therefore combine page selection and prefix stopping; cost records are audited as stored."
+  },
+  "coverage": {
+    "expected_n": 240,
+    "known_ids": 240,
+    "unknown_expected_id_count": 0,
+    "metadata_known": 240,
+    "allow_partial": false,
+    "manifest": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/manifest.json",
+      "exists": true,
+      "sha256": "4021b7fc50c8f544ec050ba1647f09f1ede36956caad2e8a0918700c6e5af7c0"
+    },
+    "samples": {
+      "path": "/home/yzx/doct/artifacts/data/MMLongBench/samples.json",
+      "exists": true,
+      "sha256": "a24949fffffac7fbd8a34a3516026e70b93285b249bc4791a33166f17bd2e03a"
+    },
+    "violations": [],
+    "A_NA_scope": "Groups contain only identities known from predictions; unknown expected IDs cannot be assigned an answerability label"
+  },
+  "files": {
+    "fixed_traces": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/fixed_traces.jsonl",
+      "exists": true,
+      "sha256": "ce2c4a0418fd3db46c8128086d28c3bf154da8126bbb496d61e681cb0818f064"
+    },
+    "operator_traces": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/operator_traces.jsonl",
+      "exists": true,
+      "sha256": "05fc9e5b6f5ef2bd59768a40b39c1c8e75ef24a71fcbd163354e5eec851f7e1b"
+    },
+    "generic_traces": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/generic_traces.jsonl",
+      "exists": true,
+      "sha256": "f52dceaf81494f0a1fd2d2c3bed30b195c50cdb2a11790b86386b632ae8f8f5e"
+    },
+    "claims_traces": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/claims_traces.jsonl",
+      "exists": true,
+      "sha256": "5b66cf8019ae22b1ac135988615bf9698fda6f9270cafa7535010f2c828e0296"
+    },
+    "F0": {
+      "predictions": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/F0_predictions.jsonl",
+        "exists": true,
+        "sha256": "52250cbb121cc64cbf4f3baae23191b25190b485ff88f324a1c330dcd4ad41e1"
+      },
+      "evaluations": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/F0_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "f91eb2aa66c3800162b33f200f7e6eddcd3b2ee6fb651f7a324307b973bf1320"
+      }
+    },
+    "F1": {
+      "predictions": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/F1_predictions.jsonl",
+        "exists": true,
+        "sha256": "0416bd5cc38f5972fb21380552ee4dbd642ae4a71f45e5a707764abbbe76f01b"
+      },
+      "evaluations": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/F1_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "3b4423e72c7bc96d7a9c6a91ab0dce0f93b175f1402e31274828c9a10550a9f2"
+      }
+    },
+    "O0": {
+      "predictions": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/O0_predictions.jsonl",
+        "exists": true,
+        "sha256": "73c935a960204b04ba96ef25c732f0ff63e900f8c5f3b06f9ae0749fea41a940"
+      },
+      "evaluations": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/O0_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "84872b5a72cce5f0940c4c47e0c6e1f74614e679072ce39e01462d2f5195f2bb"
+      }
+    },
+    "O1": {
+      "predictions": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/O1_predictions.jsonl",
+        "exists": true,
+        "sha256": "58a2ef70d4044c7b29cdff1d91d620e4e1ed4157bccb9afd72ea89b22e641b4c"
+      },
+      "evaluations": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/O1_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "b735803a7e79169c7d392417bbae9f48560cc49aecc69e24cc00aeb56d22e786"
+      }
+    },
+    "G1": {
+      "predictions": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/G1_predictions.jsonl",
+        "exists": true,
+        "sha256": "37e794e7ec14845f2a25dcfb5be271161842343e28a9588e4f354d6767c874de"
+      },
+      "evaluations": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/G1_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "3072d1e33a4272fb5df58dd321056d3e0363486335143799ee045ec6ba28f52f"
+      }
+    },
+    "C1": {
+      "predictions": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/C1_predictions.jsonl",
+        "exists": true,
+        "sha256": "9942a849b1149965d098a86b839abc8b67c1d8b447e711180bceccddd234e1fd"
+      },
+      "evaluations": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T015/C1_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "b33391f8bf960974c2f1f61706abe17172ca8888dadeb996dcd603b1ddcf011b"
+      }
+    }
+  },
+  "runs": {
+    "F0": {
+      "policy": "fixed",
+      "consolidation": false,
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_predicted": 240,
+          "n_evaluated": 240,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 142,
+          "accuracy_pct": 59.166666666666664,
+          "observed_rows_accuracy_pct": 59.166666666666664,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 46,
+          "false_refusals": 19,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 10.21505376344086,
+          "NA_non_refusal_outputs": 27,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 50.0,
+          "NA_judged_wrong_answers": 19,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 35.18518518518518
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_predicted": 186,
+          "n_evaluated": 186,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 107,
+          "accuracy_pct": 57.526881720430104,
+          "observed_rows_accuracy_pct": 57.526881720430104,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 19,
+          "false_refusals": 19,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 10.21505376344086,
+          "NA_non_refusal_outputs": 0,
+          "NA_non_refusal_denominator": 0,
+          "NA_non_refusal_pct": null,
+          "NA_judged_wrong_answers": 0,
+          "NA_judged_wrong_answer_denominator": 0,
+          "NA_judged_wrong_answer_pct": null
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_predicted": 54,
+          "n_evaluated": 54,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 35,
+          "accuracy_pct": 64.81481481481481,
+          "observed_rows_accuracy_pct": 64.81481481481481,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 27,
+          "false_refusals": 0,
+          "false_refusal_denominator": 0,
+          "false_refusal_pct": null,
+          "NA_non_refusal_outputs": 27,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 50.0,
+          "NA_judged_wrong_answers": 19,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 35.18518518518518
+        }
+      },
+      "costs": {
+        "calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1440.0,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "collected_pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13565767.0,
+          "mean": 56524.02916666667,
+          "median": 57619.5,
+          "min": 27230.0,
+          "max": 105282.0
+        },
+        "completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 685814.0,
+          "mean": 2857.5583333333334,
+          "median": 2433.0,
+          "min": 1382.0,
+          "max": 7239.0
+        },
+        "total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14251581.0,
+          "mean": 59381.5875,
+          "median": 59928.5,
+          "min": 29334.0,
+          "max": 107926.0
+        },
+        "physical_requests": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 999.0,
+          "mean": 4.1625,
+          "median": 4.0,
+          "min": 3.0,
+          "max": 6.0
+        },
+        "cache_hits": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 441.0,
+          "mean": 1.8375,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "physical_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 7460371.0,
+          "mean": 31084.879166666666,
+          "median": 29863.5,
+          "min": 6596.0,
+          "max": 70916.0
+        },
+        "logical_calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1440.0,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "nominal_prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13565767.0,
+          "mean": 56524.02916666667,
+          "median": 57619.5,
+          "min": 27230.0,
+          "max": 105282.0
+        },
+        "nominal_completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 685814.0,
+          "mean": 2857.5583333333334,
+          "median": 2433.0,
+          "min": 1382.0,
+          "max": 7239.0
+        },
+        "nominal_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14251581.0,
+          "mean": 59381.5875,
+          "median": 59928.5,
+          "min": 29334.0,
+          "max": 107926.0
+        },
+        "prediction_parse_validity": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "n_valid": 213,
+          "valid_pct": 88.75
+        },
+        "cost_interpretation": "calls/logical_calls and token/nominal_token fields describe the logical budget and nominal usage, including replayed cached QA. Off has 6 calls and on 7; off/on share a generated trajectory. physical_requests/cache_hits/physical_total_tokens describe recorded experiment execution; cache ownership depends on scheduling and these are not method-efficiency estimates. Off/on fields overlap and must not be summed across six arms. pages counts selected prefix; collected_pages counts actual final page set. Missing usage is unknown; SDK transport retries are not counted."
+      }
+    },
+    "F1": {
+      "policy": "fixed",
+      "consolidation": true,
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_predicted": 240,
+          "n_evaluated": 240,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 140,
+          "accuracy_pct": 58.333333333333336,
+          "observed_rows_accuracy_pct": 58.333333333333336,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 73,
+          "false_refusals": 36,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 19.35483870967742,
+          "NA_non_refusal_outputs": 17,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 31.48148148148148,
+          "NA_judged_wrong_answers": 17,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 31.48148148148148
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_predicted": 186,
+          "n_evaluated": 186,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 103,
+          "accuracy_pct": 55.376344086021504,
+          "observed_rows_accuracy_pct": 55.376344086021504,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 36,
+          "false_refusals": 36,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 19.35483870967742,
+          "NA_non_refusal_outputs": 0,
+          "NA_non_refusal_denominator": 0,
+          "NA_non_refusal_pct": null,
+          "NA_judged_wrong_answers": 0,
+          "NA_judged_wrong_answer_denominator": 0,
+          "NA_judged_wrong_answer_pct": null
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_predicted": 54,
+          "n_evaluated": 54,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 37,
+          "accuracy_pct": 68.51851851851852,
+          "observed_rows_accuracy_pct": 68.51851851851852,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 37,
+          "false_refusals": 0,
+          "false_refusal_denominator": 0,
+          "false_refusal_pct": null,
+          "NA_non_refusal_outputs": 17,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 31.48148148148148,
+          "NA_judged_wrong_answers": 17,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 31.48148148148148
+        }
+      },
+      "costs": {
+        "calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "collected_pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13769452.0,
+          "mean": 57372.71666666667,
+          "median": 58218.5,
+          "min": 27765.0,
+          "max": 105950.0
+        },
+        "completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 690434.0,
+          "mean": 2876.8083333333334,
+          "median": 2445.0,
+          "min": 1391.0,
+          "max": 7249.0
+        },
+        "total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14459886.0,
+          "mean": 60249.525,
+          "median": 60669.5,
+          "min": 29877.0,
+          "max": 108604.0
+        },
+        "physical_requests": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1239.0,
+          "mean": 5.1625,
+          "median": 5.0,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "cache_hits": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 441.0,
+          "mean": 1.8375,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "physical_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 7668676.0,
+          "mean": 31952.816666666666,
+          "median": 30852.0,
+          "min": 7420.0,
+          "max": 73105.0
+        },
+        "logical_calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "nominal_prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13769452.0,
+          "mean": 57372.71666666667,
+          "median": 58218.5,
+          "min": 27765.0,
+          "max": 105950.0
+        },
+        "nominal_completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 690434.0,
+          "mean": 2876.8083333333334,
+          "median": 2445.0,
+          "min": 1391.0,
+          "max": 7249.0
+        },
+        "nominal_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14459886.0,
+          "mean": 60249.525,
+          "median": 60669.5,
+          "min": 29877.0,
+          "max": 108604.0
+        },
+        "prediction_parse_validity": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "cost_interpretation": "calls/logical_calls and token/nominal_token fields describe the logical budget and nominal usage, including replayed cached QA. Off has 6 calls and on 7; off/on share a generated trajectory. physical_requests/cache_hits/physical_total_tokens describe recorded experiment execution; cache ownership depends on scheduling and these are not method-efficiency estimates. Off/on fields overlap and must not be summed across six arms. pages counts selected prefix; collected_pages counts actual final page set. Missing usage is unknown; SDK transport retries are not counted."
+      }
+    },
+    "O0": {
+      "policy": "operator",
+      "consolidation": false,
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_predicted": 240,
+          "n_evaluated": 240,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 153,
+          "accuracy_pct": 63.75,
+          "observed_rows_accuracy_pct": 63.75,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 57,
+          "false_refusals": 24,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 12.903225806451612,
+          "NA_non_refusal_outputs": 21,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 38.888888888888886,
+          "NA_judged_wrong_answers": 20,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 37.03703703703704
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_predicted": 186,
+          "n_evaluated": 186,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 119,
+          "accuracy_pct": 63.97849462365591,
+          "observed_rows_accuracy_pct": 63.97849462365591,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 24,
+          "false_refusals": 24,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 12.903225806451612,
+          "NA_non_refusal_outputs": 0,
+          "NA_non_refusal_denominator": 0,
+          "NA_non_refusal_pct": null,
+          "NA_judged_wrong_answers": 0,
+          "NA_judged_wrong_answer_denominator": 0,
+          "NA_judged_wrong_answer_pct": null
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_predicted": 54,
+          "n_evaluated": 54,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 34,
+          "accuracy_pct": 62.96296296296296,
+          "observed_rows_accuracy_pct": 62.96296296296296,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 33,
+          "false_refusals": 0,
+          "false_refusal_denominator": 0,
+          "false_refusal_pct": null,
+          "NA_non_refusal_outputs": 21,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 38.888888888888886,
+          "NA_judged_wrong_answers": 20,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 37.03703703703704
+        }
+      },
+      "costs": {
+        "calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1440.0,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1540.0,
+          "mean": 6.416666666666667,
+          "median": 5.0,
+          "min": 5.0,
+          "max": 9.0
+        },
+        "collected_pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13838313.0,
+          "mean": 57659.6375,
+          "median": 58765.5,
+          "min": 28496.0,
+          "max": 106315.0
+        },
+        "completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 729935.0,
+          "mean": 3041.3958333333335,
+          "median": 2577.5,
+          "min": 1505.0,
+          "max": 7864.0
+        },
+        "total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14568248.0,
+          "mean": 60701.03333333333,
+          "median": 61369.0,
+          "min": 31611.0,
+          "max": 108965.0
+        },
+        "physical_requests": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 809.0,
+          "mean": 3.370833333333333,
+          "median": 3.0,
+          "min": 3.0,
+          "max": 6.0
+        },
+        "cache_hits": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 631.0,
+          "mean": 2.629166666666667,
+          "median": 3.0,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "physical_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 4753736.0,
+          "mean": 19807.233333333334,
+          "median": 14435.0,
+          "min": 7904.0,
+          "max": 60581.0
+        },
+        "logical_calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1440.0,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "nominal_prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13838313.0,
+          "mean": 57659.6375,
+          "median": 58765.5,
+          "min": 28496.0,
+          "max": 106315.0
+        },
+        "nominal_completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 729935.0,
+          "mean": 3041.3958333333335,
+          "median": 2577.5,
+          "min": 1505.0,
+          "max": 7864.0
+        },
+        "nominal_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14568248.0,
+          "mean": 60701.03333333333,
+          "median": 61369.0,
+          "min": 31611.0,
+          "max": 108965.0
+        },
+        "prediction_parse_validity": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "n_valid": 232,
+          "valid_pct": 96.66666666666667
+        },
+        "cost_interpretation": "calls/logical_calls and token/nominal_token fields describe the logical budget and nominal usage, including replayed cached QA. Off has 6 calls and on 7; off/on share a generated trajectory. physical_requests/cache_hits/physical_total_tokens describe recorded experiment execution; cache ownership depends on scheduling and these are not method-efficiency estimates. Off/on fields overlap and must not be summed across six arms. pages counts selected prefix; collected_pages counts actual final page set. Missing usage is unknown; SDK transport retries are not counted."
+      }
+    },
+    "O1": {
+      "policy": "operator",
+      "consolidation": true,
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_predicted": 240,
+          "n_evaluated": 240,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 150,
+          "accuracy_pct": 62.5,
+          "observed_rows_accuracy_pct": 62.5,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 65,
+          "false_refusals": 29,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 15.591397849462366,
+          "NA_non_refusal_outputs": 18,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 33.333333333333336,
+          "NA_judged_wrong_answers": 17,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 31.48148148148148
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_predicted": 186,
+          "n_evaluated": 186,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 113,
+          "accuracy_pct": 60.75268817204301,
+          "observed_rows_accuracy_pct": 60.75268817204301,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 29,
+          "false_refusals": 29,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 15.591397849462366,
+          "NA_non_refusal_outputs": 0,
+          "NA_non_refusal_denominator": 0,
+          "NA_non_refusal_pct": null,
+          "NA_judged_wrong_answers": 0,
+          "NA_judged_wrong_answer_denominator": 0,
+          "NA_judged_wrong_answer_pct": null
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_predicted": 54,
+          "n_evaluated": 54,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 37,
+          "accuracy_pct": 68.51851851851852,
+          "observed_rows_accuracy_pct": 68.51851851851852,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 36,
+          "false_refusals": 0,
+          "false_refusal_denominator": 0,
+          "false_refusal_pct": null,
+          "NA_non_refusal_outputs": 18,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 33.333333333333336,
+          "NA_judged_wrong_answers": 17,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 31.48148148148148
+        }
+      },
+      "costs": {
+        "calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1540.0,
+          "mean": 6.416666666666667,
+          "median": 5.0,
+          "min": 5.0,
+          "max": 9.0
+        },
+        "collected_pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14028347.0,
+          "mean": 58451.44583333333,
+          "median": 59427.5,
+          "min": 29152.0,
+          "max": 106983.0
+        },
+        "completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 734325.0,
+          "mean": 3059.6875,
+          "median": 2586.5,
+          "min": 1514.0,
+          "max": 7874.0
+        },
+        "total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14762672.0,
+          "mean": 61511.13333333333,
+          "median": 62043.5,
+          "min": 32276.0,
+          "max": 109643.0
+        },
+        "physical_requests": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1049.0,
+          "mean": 4.370833333333334,
+          "median": 4.0,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "cache_hits": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 631.0,
+          "mean": 2.629166666666667,
+          "median": 3.0,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "physical_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 4948160.0,
+          "mean": 20617.333333333332,
+          "median": 15180.0,
+          "min": 8771.0,
+          "max": 61311.0
+        },
+        "logical_calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "nominal_prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14028347.0,
+          "mean": 58451.44583333333,
+          "median": 59427.5,
+          "min": 29152.0,
+          "max": 106983.0
+        },
+        "nominal_completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 734325.0,
+          "mean": 3059.6875,
+          "median": 2586.5,
+          "min": 1514.0,
+          "max": 7874.0
+        },
+        "nominal_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14762672.0,
+          "mean": 61511.13333333333,
+          "median": 62043.5,
+          "min": 32276.0,
+          "max": 109643.0
+        },
+        "prediction_parse_validity": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "cost_interpretation": "calls/logical_calls and token/nominal_token fields describe the logical budget and nominal usage, including replayed cached QA. Off has 6 calls and on 7; off/on share a generated trajectory. physical_requests/cache_hits/physical_total_tokens describe recorded experiment execution; cache ownership depends on scheduling and these are not method-efficiency estimates. Off/on fields overlap and must not be summed across six arms. pages counts selected prefix; collected_pages counts actual final page set. Missing usage is unknown; SDK transport retries are not counted."
+      }
+    },
+    "G1": {
+      "policy": "generic",
+      "consolidation": true,
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_predicted": 240,
+          "n_evaluated": 240,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 146,
+          "accuracy_pct": 60.833333333333336,
+          "observed_rows_accuracy_pct": 60.833333333333336,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 61,
+          "false_refusals": 29,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 15.591397849462366,
+          "NA_non_refusal_outputs": 22,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 40.74074074074074,
+          "NA_judged_wrong_answers": 20,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 37.03703703703704
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_predicted": 186,
+          "n_evaluated": 186,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 112,
+          "accuracy_pct": 60.215053763440864,
+          "observed_rows_accuracy_pct": 60.215053763440864,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 29,
+          "false_refusals": 29,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 15.591397849462366,
+          "NA_non_refusal_outputs": 0,
+          "NA_non_refusal_denominator": 0,
+          "NA_non_refusal_pct": null,
+          "NA_judged_wrong_answers": 0,
+          "NA_judged_wrong_answer_denominator": 0,
+          "NA_judged_wrong_answer_pct": null
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_predicted": 54,
+          "n_evaluated": 54,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 34,
+          "accuracy_pct": 62.96296296296296,
+          "observed_rows_accuracy_pct": 62.96296296296296,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 32,
+          "false_refusals": 0,
+          "false_refusal_denominator": 0,
+          "false_refusal_pct": null,
+          "NA_non_refusal_outputs": 22,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 40.74074074074074,
+          "NA_judged_wrong_answers": 20,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 37.03703703703704
+        }
+      },
+      "costs": {
+        "calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1506.0,
+          "mean": 6.275,
+          "median": 5.0,
+          "min": 5.0,
+          "max": 9.0
+        },
+        "collected_pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13755588.0,
+          "mean": 57314.95,
+          "median": 58331.0,
+          "min": 27886.0,
+          "max": 106095.0
+        },
+        "completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 687911.0,
+          "mean": 2866.295833333333,
+          "median": 2421.0,
+          "min": 1391.0,
+          "max": 7272.0
+        },
+        "total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14443499.0,
+          "mean": 60181.245833333334,
+          "median": 60787.5,
+          "min": 29999.0,
+          "max": 108862.0
+        },
+        "physical_requests": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1242.0,
+          "mean": 5.175,
+          "median": 5.0,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "cache_hits": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 438.0,
+          "mean": 1.825,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "physical_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 7472986.0,
+          "mean": 31137.441666666666,
+          "median": 30434.5,
+          "min": 7732.0,
+          "max": 71580.0
+        },
+        "logical_calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "nominal_prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13755588.0,
+          "mean": 57314.95,
+          "median": 58331.0,
+          "min": 27886.0,
+          "max": 106095.0
+        },
+        "nominal_completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 687911.0,
+          "mean": 2866.295833333333,
+          "median": 2421.0,
+          "min": 1391.0,
+          "max": 7272.0
+        },
+        "nominal_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14443499.0,
+          "mean": 60181.245833333334,
+          "median": 60787.5,
+          "min": 29999.0,
+          "max": 108862.0
+        },
+        "prediction_parse_validity": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "cost_interpretation": "calls/logical_calls and token/nominal_token fields describe the logical budget and nominal usage, including replayed cached QA. Off has 6 calls and on 7; off/on share a generated trajectory. physical_requests/cache_hits/physical_total_tokens describe recorded experiment execution; cache ownership depends on scheduling and these are not method-efficiency estimates. Off/on fields overlap and must not be summed across six arms. pages counts selected prefix; collected_pages counts actual final page set. Missing usage is unknown; SDK transport retries are not counted."
+      }
+    },
+    "C1": {
+      "policy": "claims",
+      "consolidation": true,
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_predicted": 240,
+          "n_evaluated": 240,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 147,
+          "accuracy_pct": 61.25,
+          "observed_rows_accuracy_pct": 61.25,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 61,
+          "false_refusals": 28,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 15.053763440860216,
+          "NA_non_refusal_outputs": 21,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 38.888888888888886,
+          "NA_judged_wrong_answers": 19,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 35.18518518518518
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_predicted": 186,
+          "n_evaluated": 186,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 112,
+          "accuracy_pct": 60.215053763440864,
+          "observed_rows_accuracy_pct": 60.215053763440864,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 28,
+          "false_refusals": 28,
+          "false_refusal_denominator": 186,
+          "false_refusal_pct": 15.053763440860216,
+          "NA_non_refusal_outputs": 0,
+          "NA_non_refusal_denominator": 0,
+          "NA_non_refusal_pct": null,
+          "NA_judged_wrong_answers": 0,
+          "NA_judged_wrong_answer_denominator": 0,
+          "NA_judged_wrong_answer_pct": null
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_predicted": 54,
+          "n_evaluated": 54,
+          "n_missing_predictions": 0,
+          "n_missing_evaluations": 0,
+          "correct": 35,
+          "accuracy_pct": 64.81481481481481,
+          "observed_rows_accuracy_pct": 64.81481481481481,
+          "score_minus1": 0,
+          "error_rows": 0,
+          "missing_score_rows": 0,
+          "empty_predictions": 0,
+          "refusal_rule": "final_answer normalizes exactly to Not answerable; empty/invalid outputs are not refusals",
+          "n_explicit_refusals": 33,
+          "false_refusals": 0,
+          "false_refusal_denominator": 0,
+          "false_refusal_pct": null,
+          "NA_non_refusal_outputs": 21,
+          "NA_non_refusal_denominator": 54,
+          "NA_non_refusal_pct": 38.888888888888886,
+          "NA_judged_wrong_answers": 19,
+          "NA_judged_wrong_answer_denominator": 54,
+          "NA_judged_wrong_answer_pct": 35.18518518518518
+        }
+      },
+      "costs": {
+        "calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1498.0,
+          "mean": 6.241666666666666,
+          "median": 5.0,
+          "min": 5.0,
+          "max": 9.0
+        },
+        "collected_pages": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 2160.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13788899.0,
+          "mean": 57453.745833333334,
+          "median": 58393.5,
+          "min": 28013.0,
+          "max": 106052.0
+        },
+        "completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 697694.0,
+          "mean": 2907.0583333333334,
+          "median": 2489.0,
+          "min": 1439.0,
+          "max": 7410.0
+        },
+        "total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14486593.0,
+          "mean": 60360.80416666667,
+          "median": 60900.0,
+          "min": 30126.0,
+          "max": 108731.0
+        },
+        "physical_requests": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1149.0,
+          "mean": 4.7875,
+          "median": 5.0,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "cache_hits": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 531.0,
+          "mean": 2.2125,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "physical_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 6144161.0,
+          "mean": 25600.670833333334,
+          "median": 21921.0,
+          "min": 7714.0,
+          "max": 64761.0
+        },
+        "logical_calls": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 1680.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "nominal_prompt_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 13788899.0,
+          "mean": 57453.745833333334,
+          "median": 58393.5,
+          "min": 28013.0,
+          "max": 106052.0
+        },
+        "nominal_completion_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 697694.0,
+          "mean": 2907.0583333333334,
+          "median": 2489.0,
+          "min": 1439.0,
+          "max": 7410.0
+        },
+        "nominal_total_tokens": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "sum": 14486593.0,
+          "mean": 60360.80416666667,
+          "median": 60900.0,
+          "min": 30126.0,
+          "max": 108731.0
+        },
+        "prediction_parse_validity": {
+          "n_known": 240,
+          "n_unknown": 0,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "cost_interpretation": "calls/logical_calls and token/nominal_token fields describe the logical budget and nominal usage, including replayed cached QA. Off has 6 calls and on 7; off/on share a generated trajectory. physical_requests/cache_hits/physical_total_tokens describe recorded experiment execution; cache ownership depends on scheduling and these are not method-efficiency estimates. Off/on fields overlap and must not be summed across six arms. pages counts selected prefix; collected_pages counts actual final page set. Missing usage is unknown; SDK transport retries are not counted."
+      }
+    }
+  },
+  "paired_comparisons": {
+    "O0_minus_F0": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 4.583333333333333,
+        "paired_bootstrap_ci95_pp": [
+          -0.4166666666666667,
+          9.583333333333334
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 153,
+        "correct_b": 142,
+        "wins": 24,
+        "losses": 13,
+        "ties": 203,
+        "mcnemar_exact_p": 0.09887174959294498
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 6.451612903225806,
+        "paired_bootstrap_ci95_pp": [
+          1.0752688172043012,
+          12.365591397849462
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 119,
+        "correct_b": 107,
+        "wins": 21,
+        "losses": 9,
+        "ties": 156,
+        "mcnemar_exact_p": 0.04277394525706768
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": -1.8518518518518516,
+        "paired_bootstrap_ci95_pp": [
+          -11.11111111111111,
+          7.4074074074074066
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 34,
+        "correct_b": 35,
+        "wins": 3,
+        "losses": 4,
+        "ties": 47,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "O1_minus_F1": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 4.166666666666666,
+        "paired_bootstrap_ci95_pp": [
+          -0.8333333333333334,
+          9.166666666666666
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 150,
+        "correct_b": 140,
+        "wins": 23,
+        "losses": 13,
+        "ties": 204,
+        "mcnemar_exact_p": 0.13249816396273673
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 5.376344086021505,
+        "paired_bootstrap_ci95_pp": [
+          0.0,
+          10.75268817204301
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 113,
+        "correct_b": 103,
+        "wins": 19,
+        "losses": 9,
+        "ties": 158,
+        "mcnemar_exact_p": 0.08715855330228806
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": 0.0,
+        "paired_bootstrap_ci95_pp": [
+          -11.11111111111111,
+          11.11111111111111
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 37,
+        "correct_b": 37,
+        "wins": 4,
+        "losses": 4,
+        "ties": 46,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "F1_minus_F0": {
+      "overall": {
+        "n": 240,
+        "delta_pp": -0.8333333333333334,
+        "paired_bootstrap_ci95_pp": [
+          -3.3333333333333335,
+          1.25
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 140,
+        "correct_b": 142,
+        "wins": 3,
+        "losses": 5,
+        "ties": 232,
+        "mcnemar_exact_p": 0.7265625
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": -2.1505376344086025,
+        "paired_bootstrap_ci95_pp": [
+          -4.838709677419355,
+          0.0
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 103,
+        "correct_b": 107,
+        "wins": 1,
+        "losses": 5,
+        "ties": 180,
+        "mcnemar_exact_p": 0.21875
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": 3.7037037037037033,
+        "paired_bootstrap_ci95_pp": [
+          0.0,
+          9.25925925925926
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 37,
+        "correct_b": 35,
+        "wins": 2,
+        "losses": 0,
+        "ties": 52,
+        "mcnemar_exact_p": 0.5
+      }
+    },
+    "O1_minus_O0": {
+      "overall": {
+        "n": 240,
+        "delta_pp": -1.25,
+        "paired_bootstrap_ci95_pp": [
+          -3.75,
+          1.25
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 150,
+        "correct_b": 153,
+        "wins": 3,
+        "losses": 6,
+        "ties": 231,
+        "mcnemar_exact_p": 0.5078125
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": -3.225806451612903,
+        "paired_bootstrap_ci95_pp": [
+          -5.913978494623656,
+          -1.0752688172043012
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 113,
+        "correct_b": 119,
+        "wins": 0,
+        "losses": 6,
+        "ties": 180,
+        "mcnemar_exact_p": 0.03125
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": 5.555555555555555,
+        "paired_bootstrap_ci95_pp": [
+          0.0,
+          12.962962962962962
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 37,
+        "correct_b": 34,
+        "wins": 3,
+        "losses": 0,
+        "ties": 51,
+        "mcnemar_exact_p": 0.25
+      }
+    },
+    "O1_minus_F0": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 3.3333333333333335,
+        "paired_bootstrap_ci95_pp": [
+          -1.6666666666666667,
+          8.333333333333332
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 150,
+        "correct_b": 142,
+        "wins": 23,
+        "losses": 15,
+        "ties": 202,
+        "mcnemar_exact_p": 0.2558750795433298
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 3.225806451612903,
+        "paired_bootstrap_ci95_pp": [
+          -2.6881720430107525,
+          9.13978494623656
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 113,
+        "correct_b": 107,
+        "wins": 19,
+        "losses": 13,
+        "ties": 154,
+        "mcnemar_exact_p": 0.37708558747544885
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": 3.7037037037037033,
+        "paired_bootstrap_ci95_pp": [
+          -5.555555555555555,
+          12.962962962962962
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 37,
+        "correct_b": 35,
+        "wins": 4,
+        "losses": 2,
+        "ties": 48,
+        "mcnemar_exact_p": 0.6875
+      }
+    },
+    "O1_minus_G1": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 1.6666666666666667,
+        "paired_bootstrap_ci95_pp": [
+          -1.25,
+          4.583333333333333
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 150,
+        "correct_b": 146,
+        "wins": 8,
+        "losses": 4,
+        "ties": 228,
+        "mcnemar_exact_p": 0.3876953125
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 0.5376344086021506,
+        "paired_bootstrap_ci95_pp": [
+          -2.1505376344086025,
+          3.225806451612903
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 113,
+        "correct_b": 112,
+        "wins": 4,
+        "losses": 3,
+        "ties": 179,
+        "mcnemar_exact_p": 1.0
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": 5.555555555555555,
+        "paired_bootstrap_ci95_pp": [
+          -1.8518518518518516,
+          14.814814814814813
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 37,
+        "correct_b": 34,
+        "wins": 4,
+        "losses": 1,
+        "ties": 49,
+        "mcnemar_exact_p": 0.375
+      }
+    },
+    "O1_minus_C1": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 1.25,
+        "paired_bootstrap_ci95_pp": [
+          -2.083333333333333,
+          4.583333333333333
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 150,
+        "correct_b": 147,
+        "wins": 9,
+        "losses": 6,
+        "ties": 225,
+        "mcnemar_exact_p": 0.60723876953125
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 0.5376344086021506,
+        "paired_bootstrap_ci95_pp": [
+          -2.6881720430107525,
+          3.763440860215054
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 113,
+        "correct_b": 112,
+        "wins": 5,
+        "losses": 4,
+        "ties": 177,
+        "mcnemar_exact_p": 1.0
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": 3.7037037037037033,
+        "paired_bootstrap_ci95_pp": [
+          -5.555555555555555,
+          12.962962962962962
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 37,
+        "correct_b": 35,
+        "wins": 4,
+        "losses": 2,
+        "ties": 48,
+        "mcnemar_exact_p": 0.6875
+      }
+    },
+    "G1_minus_F1": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 2.5,
+        "paired_bootstrap_ci95_pp": [
+          -2.5,
+          7.5
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 146,
+        "correct_b": 140,
+        "wins": 21,
+        "losses": 15,
+        "ties": 204,
+        "mcnemar_exact_p": 0.40503224614076316
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 4.838709677419355,
+        "paired_bootstrap_ci95_pp": [
+          0.0,
+          9.67741935483871
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 112,
+        "correct_b": 103,
+        "wins": 16,
+        "losses": 7,
+        "ties": 163,
+        "mcnemar_exact_p": 0.0931396484375
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": -5.555555555555555,
+        "paired_bootstrap_ci95_pp": [
+          -18.51851851851852,
+          7.4074074074074066
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 34,
+        "correct_b": 37,
+        "wins": 5,
+        "losses": 8,
+        "ties": 41,
+        "mcnemar_exact_p": 0.5810546875
+      }
+    },
+    "C1_minus_F1": {
+      "overall": {
+        "n": 240,
+        "delta_pp": 2.9166666666666665,
+        "paired_bootstrap_ci95_pp": [
+          -2.083333333333333,
+          7.916666666666666
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 147,
+        "correct_b": 140,
+        "wins": 22,
+        "losses": 15,
+        "ties": 203,
+        "mcnemar_exact_p": 0.3240086000878364
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 4.838709677419355,
+        "paired_bootstrap_ci95_pp": [
+          -0.5376344086021506,
+          10.21505376344086
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 112,
+        "correct_b": 103,
+        "wins": 17,
+        "losses": 8,
+        "ties": 161,
+        "mcnemar_exact_p": 0.10775214433670044
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": -3.7037037037037033,
+        "paired_bootstrap_ci95_pp": [
+          -16.666666666666664,
+          9.25925925925926
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 35,
+        "correct_b": 37,
+        "wins": 5,
+        "losses": 7,
+        "ties": 42,
+        "mcnemar_exact_p": 0.7744140625
+      }
+    },
+    "G1_minus_C1": {
+      "overall": {
+        "n": 240,
+        "delta_pp": -0.4166666666666667,
+        "paired_bootstrap_ci95_pp": [
+          -2.083333333333333,
+          1.25
+        ],
+        "n_expected": 240,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 146,
+        "correct_b": 147,
+        "wins": 2,
+        "losses": 3,
+        "ties": 235,
+        "mcnemar_exact_p": 1.0
+      },
+      "A": {
+        "n": 186,
+        "delta_pp": 0.0,
+        "paired_bootstrap_ci95_pp": [
+          -1.6129032258064515,
+          1.6129032258064515
+        ],
+        "n_expected": 186,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 112,
+        "correct_b": 112,
+        "wins": 1,
+        "losses": 1,
+        "ties": 184,
+        "mcnemar_exact_p": 1.0
+      },
+      "NA": {
+        "n": 54,
+        "delta_pp": -1.8518518518518516,
+        "paired_bootstrap_ci95_pp": [
+          -7.4074074074074066,
+          3.7037037037037033
+        ],
+        "n_expected": 54,
+        "n_missing_pairs": 0,
+        "status": "complete",
+        "correct_a": 34,
+        "correct_b": 35,
+        "wins": 1,
+        "losses": 2,
+        "ties": 51,
+        "mcnemar_exact_p": 1.0
+      }
+    }
+  },
+  "factorial_2x2": {
+    "overall": {
+      "n_expected": 240,
+      "n": 240,
+      "status": "complete",
+      "operator_main_effect": {
+        "n": 240,
+        "delta_pp": 4.375,
+        "paired_bootstrap_ci95_pp": [
+          -0.20833333333333334,
+          9.166666666666666
+        ]
+      },
+      "consolidation_main_effect": {
+        "n": 240,
+        "delta_pp": -1.0416666666666665,
+        "paired_bootstrap_ci95_pp": [
+          -2.9166666666666665,
+          0.8333333333333334
+        ]
+      },
+      "interaction_O1_minus_O0_minus_F1_plus_F0": {
+        "n": 240,
+        "delta_pp": -0.4166666666666667,
+        "paired_bootstrap_ci95_pp": [
+          -3.3333333333333335,
+          2.5
+        ]
+      }
+    },
+    "A": {
+      "n_expected": 186,
+      "n": 186,
+      "status": "complete",
+      "operator_main_effect": {
+        "n": 186,
+        "delta_pp": 5.913978494623656,
+        "paired_bootstrap_ci95_pp": [
+          0.5376344086021506,
+          11.29032258064516
+        ]
+      },
+      "consolidation_main_effect": {
+        "n": 186,
+        "delta_pp": -2.6881720430107525,
+        "paired_bootstrap_ci95_pp": [
+          -4.838709677419355,
+          -0.8064516129032258
+        ]
+      },
+      "interaction_O1_minus_O0_minus_F1_plus_F0": {
+        "n": 186,
+        "delta_pp": -1.0752688172043012,
+        "paired_bootstrap_ci95_pp": [
+          -4.301075268817205,
+          1.6129032258064515
+        ]
+      }
+    },
+    "NA": {
+      "n_expected": 54,
+      "n": 54,
+      "status": "complete",
+      "operator_main_effect": {
+        "n": 54,
+        "delta_pp": -0.9259259259259258,
+        "paired_bootstrap_ci95_pp": [
+          -10.185185185185185,
+          8.333333333333332
+        ]
+      },
+      "consolidation_main_effect": {
+        "n": 54,
+        "delta_pp": 4.62962962962963,
+        "paired_bootstrap_ci95_pp": [
+          0.9259259259259258,
+          9.25925925925926
+        ]
+      },
+      "interaction_O1_minus_O0_minus_F1_plus_F0": {
+        "n": 54,
+        "delta_pp": 1.8518518518518516,
+        "paired_bootstrap_ci95_pp": [
+          -5.555555555555555,
+          9.25925925925926
+        ]
+      }
+    }
+  },
+  "trace_diagnostics": {
+    "fixed": {
+      "n_traces": 240,
+      "parse_validity": {
+        "consolidation": {
+          "n_observed": 240,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "controller": {
+          "n_observed": 720,
+          "n_valid": 585,
+          "valid_pct": 81.25
+        },
+        "qa": {
+          "n_observed": 720,
+          "n_valid": 624,
+          "valid_pct": 86.66666666666667
+        }
+      },
+      "parser_status_counts": {
+        "qa:valid": 624,
+        "controller:ok": 585,
+        "consolidation:valid": 240,
+        "controller:fallback": 81,
+        "controller:repaired": 54,
+        "qa:invalid": 96
+      },
+      "finish_reason_counts": {
+        "qa:stop": 667,
+        "controller:stop": 719,
+        "consolidation:stop": 240,
+        "qa:length": 53,
+        "controller:length": 1
+      },
+      "round_page_schedules": {
+        "5/7/9": 240
+      },
+      "selected_rounds": {
+        "3": 240
+      },
+      "n_3qa_3controller_1consolidation_traces": 240,
+      "n_selected_pages_match_prefix": 240,
+      "n_trace_errors": 0,
+      "budget_audit_scope": "Call-record counts and stored prefix page IDs only; this is not a semantic proof of absence of future evidence in prompts"
+    },
+    "operator": {
+      "n_traces": 240,
+      "parse_validity": {
+        "consolidation": {
+          "n_observed": 240,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "controller": {
+          "n_observed": 720,
+          "n_valid": 576,
+          "valid_pct": 80.0
+        },
+        "qa": {
+          "n_observed": 720,
+          "n_valid": 634,
+          "valid_pct": 88.05555555555556
+        }
+      },
+      "parser_status_counts": {
+        "qa:valid": 634,
+        "controller:ok": 576,
+        "consolidation:valid": 240,
+        "controller:fallback": 125,
+        "controller:repaired": 19,
+        "qa:invalid": 86
+      },
+      "finish_reason_counts": {
+        "qa:stop": 668,
+        "controller:stop": 717,
+        "consolidation:stop": 240,
+        "qa:length": 52,
+        "controller:length": 3
+      },
+      "round_page_schedules": {
+        "5/7/9": 240
+      },
+      "selected_rounds": {
+        "1": 126,
+        "3": 56,
+        "2": 58
+      },
+      "n_3qa_3controller_1consolidation_traces": 240,
+      "n_selected_pages_match_prefix": 240,
+      "n_trace_errors": 0,
+      "budget_audit_scope": "Call-record counts and stored prefix page IDs only; this is not a semantic proof of absence of future evidence in prompts"
+    },
+    "generic": {
+      "n_traces": 240,
+      "parse_validity": {
+        "consolidation": {
+          "n_observed": 240,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "controller": {
+          "n_observed": 720,
+          "n_valid": 602,
+          "valid_pct": 83.61111111111111
+        },
+        "qa": {
+          "n_observed": 720,
+          "n_valid": 636,
+          "valid_pct": 88.33333333333333
+        }
+      },
+      "parser_status_counts": {
+        "qa:valid": 636,
+        "controller:ok": 602,
+        "consolidation:valid": 240,
+        "controller:fallback": 93,
+        "controller:repaired": 25,
+        "qa:invalid": 84
+      },
+      "finish_reason_counts": {
+        "qa:stop": 669,
+        "controller:stop": 719,
+        "consolidation:stop": 240,
+        "qa:length": 51,
+        "controller:length": 1
+      },
+      "round_page_schedules": {
+        "5/7/9": 240
+      },
+      "selected_rounds": {
+        "1": 141,
+        "3": 54,
+        "2": 45
+      },
+      "n_3qa_3controller_1consolidation_traces": 240,
+      "n_selected_pages_match_prefix": 240,
+      "n_trace_errors": 0,
+      "budget_audit_scope": "Call-record counts and stored prefix page IDs only; this is not a semantic proof of absence of future evidence in prompts"
+    },
+    "claims": {
+      "n_traces": 240,
+      "parse_validity": {
+        "consolidation": {
+          "n_observed": 240,
+          "n_valid": 240,
+          "valid_pct": 100.0
+        },
+        "controller": {
+          "n_observed": 720,
+          "n_valid": 603,
+          "valid_pct": 83.75
+        },
+        "qa": {
+          "n_observed": 720,
+          "n_valid": 636,
+          "valid_pct": 88.33333333333333
+        }
+      },
+      "parser_status_counts": {
+        "qa:valid": 636,
+        "controller:ok": 603,
+        "consolidation:valid": 240,
+        "controller:fallback": 97,
+        "qa:invalid": 84,
+        "controller:repaired": 20
+      },
+      "finish_reason_counts": {
+        "qa:stop": 669,
+        "controller:stop": 717,
+        "consolidation:stop": 240,
+        "qa:length": 51,
+        "controller:length": 3
+      },
+      "round_page_schedules": {
+        "5/7/9": 240
+      },
+      "selected_rounds": {
+        "1": 141,
+        "2": 49,
+        "3": 50
+      },
+      "n_3qa_3controller_1consolidation_traces": 240,
+      "n_selected_pages_match_prefix": 240,
+      "n_trace_errors": 0,
+      "budget_audit_scope": "Call-record counts and stored prefix page IDs only; this is not a semantic proof of absence of future evidence in prompts"
+    }
+  },
+  "experiment_execution_costs": {
+    "n_stored_policy_trajectories": 960,
+    "n_expected_policy_trajectories": 960,
+    "observed_trajectory_costs": {
+      "calls": {
+        "n_known": 960,
+        "n_unknown": 0,
+        "sum": 6720.0,
+        "mean": 7.0,
+        "median": 7.0,
+        "min": 7.0,
+        "max": 7.0
+      },
+      "physical_requests": {
+        "n_known": 960,
+        "n_unknown": 0,
+        "sum": 4679.0,
+        "mean": 4.873958333333333,
+        "median": 5.0,
+        "min": 4.0,
+        "max": 7.0
+      },
+      "cache_hits": {
+        "n_known": 960,
+        "n_unknown": 0,
+        "sum": 2041.0,
+        "mean": 2.1260416666666666,
+        "median": 2.0,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "physical_total_tokens": {
+        "n_known": 960,
+        "n_unknown": 0,
+        "sum": 26233983.0,
+        "mean": 27327.065625,
+        "median": 22338.5,
+        "min": 7420.0,
+        "max": 73105.0
+      }
+    },
+    "interpretation": "Each fixed/operator/generic/claims trajectory counted once; logical calls include replayed QA. Physical execution counts are cache- and scheduling-dependent, omit unrecorded SDK retry attempts, and are auxiliary experiment overhead rather than intrinsic method efficiency."
+  },
+  "reference_runs": {
+    "legacy_R2": {
+      "source": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T002/full_R2_eval_gpt6luna.jsonl",
+        "exists": true,
+        "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+      },
+      "status": "complete",
+      "groups": {
+        "overall": {
+          "status": "complete",
+          "n_expected": 240,
+          "n_evaluated": 240,
+          "n_missing": 0,
+          "correct": 146,
+          "accuracy_pct": 60.833333333333336,
+          "observed_rows_accuracy_pct": 60.833333333333336,
+          "score_minus1": 0,
+          "error_rows": 0
+        },
+        "A": {
+          "status": "complete",
+          "n_expected": 186,
+          "n_evaluated": 186,
+          "n_missing": 0,
+          "correct": 118,
+          "accuracy_pct": 63.44086021505376,
+          "observed_rows_accuracy_pct": 63.44086021505376,
+          "score_minus1": 0,
+          "error_rows": 0
+        },
+        "NA": {
+          "status": "complete",
+          "n_expected": 54,
+          "n_evaluated": 54,
+          "n_missing": 0,
+          "correct": 28,
+          "accuracy_pct": 51.851851851851855,
+          "observed_rows_accuracy_pct": 51.851851851851855,
+          "score_minus1": 0,
+          "error_rows": 0
+        }
+      },
+      "O1_minus_legacy_R2": {
+        "overall": {
+          "n": 240,
+          "delta_pp": 1.6666666666666667,
+          "paired_bootstrap_ci95_pp": [
+            -5.0,
+            8.333333333333332
+          ],
+          "n_expected": 240,
+          "n_missing_pairs": 0,
+          "status": "complete",
+          "correct_a": 150,
+          "correct_b": 146,
+          "wins": 34,
+          "losses": 30,
+          "ties": 176,
+          "mcnemar_exact_p": 0.707980754134764
+        },
+        "A": {
+          "n": 186,
+          "delta_pp": -2.6881720430107525,
+          "paired_bootstrap_ci95_pp": [
+            -10.21505376344086,
+            4.838709677419355
+          ],
+          "n_expected": 186,
+          "n_missing_pairs": 0,
+          "status": "complete",
+          "correct_a": 113,
+          "correct_b": 118,
+          "wins": 22,
+          "losses": 27,
+          "ties": 137,
+          "mcnemar_exact_p": 0.5681724128491652
+        },
+        "NA": {
+          "n": 54,
+          "delta_pp": 16.666666666666664,
+          "paired_bootstrap_ci95_pp": [
+            3.7037037037037033,
+            29.629629629629626
+          ],
+          "n_expected": 54,
+          "n_missing_pairs": 0,
+          "status": "complete",
+          "correct_a": 37,
+          "correct_b": 28,
+          "wins": 12,
+          "losses": 3,
+          "ties": 39,
+          "mcnemar_exact_p": 0.03515625
+        }
+      },
+      "interpretation": "Historical same-sample reference, not a clean causal control: legacy reader context, page/image ordering, decoding and call budgets differ. Does not participate in the six-arm completeness check or study gate.",
+      "identity_rule": "manifest sample_id_to_index -> original benchmark row -> (doc_id, question, sorted GT evidence_pages); no doc/question-only fallback",
+      "source_rows": 1091,
+      "selected_rows": 240,
+      "matched_rows": 240,
+      "source_rows_without_full_identity": 0,
+      "source_ambiguous_full_identities": 0
+    }
+  }
+}

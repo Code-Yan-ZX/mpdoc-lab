@@ -1,0 +1,41 @@
+{
+  "passed": false,
+  "performance_gate": {
+    "passed": false,
+    "deltas": {
+      "O1_minus_F1_overall_pp": 4.166666666666666,
+      "O1_minus_F1_A_pp": 5.376344086021505,
+      "O1_minus_G1_overall_pp": 1.6666666666666667,
+      "O1_minus_G1_A_pp": 0.5376344086021506
+    },
+    "rule": {
+      "O1_minus_F1_overall_pp_min": 2,
+      "O1_minus_G1_overall_pp_min": 2,
+      "O1_minus_F1_A_pp_min": -2,
+      "O1_minus_G1_A_pp_min": -2
+    },
+    "interpretation": "diagnostic pilot gate, not significance or held-out generalization"
+  },
+  "quality_gate": {
+    "passed": false,
+    "structural_status": "passed",
+    "quality_status": "failed",
+    "failures": [
+      "fixed: QA parse-invalid rate 0.133 exceeds threshold",
+      "F0: final parse-invalid rate 0.113 exceeds threshold",
+      "operator: QA parse-invalid rate 0.119 exceeds threshold",
+      "generic: QA parse-invalid rate 0.117 exceeds threshold",
+      "claims: QA parse-invalid rate 0.117 exceeds threshold"
+    ],
+    "thresholds": {
+      "invalid_controller_rate_max": 0.05,
+      "finish_length_rate_max": 0.05,
+      "raw_unvisited_support_event_rate_max": 0.1,
+      "normalized_unvisited_support_citations_max": 0,
+      "final_parse_invalid_rate_max": 0.05
+    }
+  },
+  "rule": "extend only when frozen performance thresholds and pilot run-quality thresholds both pass",
+  "metrics_sha256": "4f3fc08ac893a6dabcac141c2869e7f7a207d7a4f25a6a7a2a43415afdb6f2ee",
+  "pilot_audit_sha256": "653c0c3507c4cf4d26112ad20064f28f637546f30ecf4212430bb4705e2e4408"
+}

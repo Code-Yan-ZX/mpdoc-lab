@@ -5,6 +5,7 @@ below are historical. Current reconciled findings: [experiment review](reports/E
 
 | date | instruction (verbatim/paraphrase) | what was done |
 |---|---|---|
+| 2026-10-16 | “可以帮我思考一下。哪些有收益的可以包装成方法 成为我论文的一部分，然后在看看最近的顶会这方面的工作，想想我的创新点呢。” | 核查近期一手论文并写 RESEARCH_DIRECTION.md；结合 T014/T015 区分已验证收益与创新候选。T015 完成 240 题六臂判分及独立审计，效果／质量门未通过，未扩全量；不将次要臂最高分或较短离线前缀包装为已成立的方法／加速。 |
 | 2026-10-16 | Requested experiments following the preceding analysis and innovation proposals; supplied a gpt-6-luna API credential and `https://llm-api.net/v1/chat/completions` endpoint (credential redacted). | Opened T014/T015 under research/protocols/T014_T015_protocol.md; credential stored outside git with mode 600; normalize SDK base URL to https://llm-api.net/v1; judge prompt unchanged. |
 | 2026-10-16 | “现在我们这里做了很多实验，现在我也觉得裁判模型后续都是用gpt6-luna。然后我们早期跑了我以前做的simpledoc+ 我里面是改动了一些的。然后当时的4.1是比别的方法都好，然后我现在6模型评判 也做了很多消融，好像页面输入控制和重试 其实没有什么收益。然后我们还复现过simpledoc原生的，所以这里面目前有点乱 你需要整理清楚，然后push一个报告给我看，不用太长但是一定要把很多内容说清楚。” | Created concise EXPERIMENT_REVIEW.md and a local reproducible recount; clarified legacy/official identity and historical judges; corrected binary accuracy/paired statistics; flagged T012 image ordering and invalid T013 interventions; updated judge policy and report notices. No model/API calls or raw-result edits. |
 | 2026-09-28 | Provided git identity `Code-Yan-ZX` and GitHub HTTPS token ("the one already recorded"); email `2425784791@qq.com` | configured git identity + `~/.git-credentials` (chmod 600, never committed) |

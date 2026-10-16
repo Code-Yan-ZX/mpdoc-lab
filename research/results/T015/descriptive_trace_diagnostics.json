@@ -1,0 +1,1241 @@
+{
+  "scope": "Descriptive, label-free diagnostics from four complete stored 240-question trajectories; no evaluation or accuracy file read",
+  "sources": {
+    "fixed_traces.jsonl": {
+      "sha256": "ce2c4a0418fd3db46c8128086d28c3bf154da8126bbb496d61e681cb0818f064",
+      "bytes": 44913073,
+      "rows": 240
+    },
+    "F0_predictions.jsonl": {
+      "sha256": "52250cbb121cc64cbf4f3baae23191b25190b485ff88f324a1c330dcd4ad41e1",
+      "rows": 240
+    },
+    "F1_predictions.jsonl": {
+      "sha256": "0416bd5cc38f5972fb21380552ee4dbd642ae4a71f45e5a707764abbbe76f01b",
+      "rows": 240
+    },
+    "operator_traces.jsonl": {
+      "sha256": "05fc9e5b6f5ef2bd59768a40b39c1c8e75ef24a71fcbd163354e5eec851f7e1b",
+      "bytes": 48164397,
+      "rows": 240
+    },
+    "O0_predictions.jsonl": {
+      "sha256": "73c935a960204b04ba96ef25c732f0ff63e900f8c5f3b06f9ae0749fea41a940",
+      "rows": 240
+    },
+    "O1_predictions.jsonl": {
+      "sha256": "58a2ef70d4044c7b29cdff1d91d620e4e1ed4157bccb9afd72ea89b22e641b4c",
+      "rows": 240
+    },
+    "generic_traces.jsonl": {
+      "sha256": "f52dceaf81494f0a1fd2d2c3bed30b195c50cdb2a11790b86386b632ae8f8f5e",
+      "bytes": 44684160,
+      "rows": 240
+    },
+    "G1_predictions.jsonl": {
+      "sha256": "37e794e7ec14845f2a25dcfb5be271161842343e28a9588e4f354d6767c874de",
+      "rows": 240
+    },
+    "claims_traces.jsonl": {
+      "sha256": "5b66cf8019ae22b1ac135988615bf9698fda6f9270cafa7535010f2c828e0296",
+      "bytes": 45238626,
+      "rows": 240
+    },
+    "C1_predictions.jsonl": {
+      "sha256": "9942a849b1149965d098a86b839abc8b67c1d8b447e711180bceccddd234e1fd",
+      "rows": 240
+    }
+  },
+  "rules": {
+    "physical": "physical_request=True, counted once per stored policy trajectory; cache-replayed usage stays nominal only",
+    "arm_overlap": "F0/F1 and O0/O1 share trajectories; six arm costs overlap and must not be summed as physical experiment cost",
+    "prefix": "calls[:2*selected_round], plus common consolidation if enabled; describes selected-prefix nominal work, not an online speedup measurement",
+    "latency": "Per-call cached seconds replay the original generation time; concurrency and wait time prevent treating sum(seconds) as wall-clock latency",
+    "format": "raw schema and strict parser status are distinct; invalid formatting stays in the judged cohort",
+    "scientific_limit": "Page selection and stopping effects remain combined; C1 is HALT-inspired, not an official HALT reproduction",
+    "fixed_control_actions": "Fixed records generic controller actions to match logical calls, but ignores those actions; it always selects QA round 3 and does not force abstention from the controller."
+  },
+  "retained_four_trajectory_execution": {
+    "trajectories": 960,
+    "all_stages": {
+      "logical_calls": 6720,
+      "stages": {
+        "qa": 2880,
+        "controller": 2880,
+        "consolidation": 960
+      },
+      "nominal_tokens": {
+        "prompt_tokens": {
+          "sum": 55342286,
+          "unknown_calls": 0
+        },
+        "completion_tokens": {
+          "sum": 2810364,
+          "unknown_calls": 0
+        },
+        "total_tokens": {
+          "sum": 58152650,
+          "unknown_calls": 0
+        }
+      },
+      "physical_requests": 4679,
+      "physical_request_flags_unknown": 0,
+      "physical_tokens": {
+        "prompt_tokens": {
+          "sum": 24870891,
+          "unknown_calls": 0
+        },
+        "completion_tokens": {
+          "sum": 1363092,
+          "unknown_calls": 0
+        },
+        "total_tokens": {
+          "sum": 26233983,
+          "unknown_calls": 0
+        }
+      },
+      "cache_hits": 2041
+    },
+    "by_stage": {
+      "qa": {
+        "logical_calls": 2880,
+        "stages": {
+          "qa": 2880
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 43410093,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 2058997,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 45469090,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 839,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 12938698,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 611725,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 13550423,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 2041
+      },
+      "controller": {
+        "logical_calls": 2880,
+        "stages": {
+          "controller": 2880
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 11158029,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 733036,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 11891065,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 2880,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 11158029,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 733036,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 11891065,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 0
+      },
+      "consolidation": {
+        "logical_calls": 960,
+        "stages": {
+          "consolidation": 960
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 774164,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 18331,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 792495,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 960,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 774164,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 18331,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 792495,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 0
+      }
+    }
+  },
+  "policies": {
+    "fixed": {
+      "n": 240,
+      "retained_collection_costs": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13769452,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 690434,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14459886,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1239,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7284828,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 383848,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7668676,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 441
+      },
+      "selected_rounds": {
+        "3": 240
+      },
+      "selected_pages": {
+        "9": 240
+      },
+      "selected_pages_mean": 9.0,
+      "collected_pages": {
+        "9": 240
+      },
+      "normalized_controller_actions_by_round": {
+        "1": {
+          "answer": 141,
+          "search": 99
+        },
+        "2": {
+          "answer": 159,
+          "search": 81
+        },
+        "3": {
+          "answer": 156,
+          "abstain": 84
+        }
+      },
+      "raw_controller_actions_by_round": {
+        "1": {
+          "answer": 146,
+          "abstain": 22,
+          "search": 69,
+          "UNPARSED": 3
+        },
+        "2": {
+          "answer": 177,
+          "abstain": 25,
+          "search": 35,
+          "UNPARSED": 3
+        },
+        "3": {
+          "answer": 170,
+          "abstain": 63,
+          "search": 6,
+          "UNPARSED": 1
+        }
+      },
+      "selected_normalized_actions": {
+        "answer": 156,
+        "abstain": 84
+      },
+      "forced_abstain_count": 0,
+      "format": {
+        "qa_invalid": 96,
+        "qa_calls": 720,
+        "qa_types": {
+          "answer": 479,
+          "not_answerable": 145,
+          "unparsed": 49,
+          "query_update": 47
+        },
+        "invalid_qa_types": {
+          "unparsed": 49,
+          "query_update": 47
+        },
+        "controller_raw_schema_invalid": 9,
+        "controller_calls": 720,
+        "controller_parser_statuses": {
+          "ok": 585,
+          "fallback": 81,
+          "repaired": 54
+        },
+        "selected_endpoint_invalid": null,
+        "selected_endpoint_denominator": null,
+        "raw_unvisited_support_event_calls": 43,
+        "raw_unvisited_support_denominator": 720,
+        "consolidation_invalid": 0,
+        "consolidation_calls": 240,
+        "finish_length_by_stage": {
+          "qa": 53,
+          "controller": 1
+        },
+        "invalid_qa_type_by_finish_reason": {
+          "unparsed|length": 49,
+          "query_update|stop": 47
+        }
+      }
+    },
+    "operator": {
+      "n": 240,
+      "retained_collection_costs": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 14028347,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 734325,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14762672,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1049,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 4664919,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 283241,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 4948160,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 631
+      },
+      "selected_rounds": {
+        "1": 126,
+        "3": 56,
+        "2": 58
+      },
+      "selected_pages": {
+        "5": 126,
+        "9": 56,
+        "7": 58
+      },
+      "selected_pages_mean": 6.416666666666667,
+      "collected_pages": {
+        "9": 240
+      },
+      "normalized_controller_actions_by_round": {
+        "1": {
+          "answer": 126,
+          "search": 114
+        },
+        "2": {
+          "answer": 150,
+          "search": 90
+        },
+        "3": {
+          "answer": 147,
+          "abstain": 93
+        }
+      },
+      "raw_controller_actions_by_round": {
+        "1": {
+          "answer": 130,
+          "abstain": 10,
+          "search": 98,
+          "UNPARSED": 2
+        },
+        "2": {
+          "answer": 153,
+          "abstain": 22,
+          "search": 64,
+          "UNPARSED": 1
+        },
+        "3": {
+          "answer": 151,
+          "abstain": 63,
+          "search": 21,
+          "UNPARSED": 5
+        }
+      },
+      "selected_normalized_actions": {
+        "answer": 193,
+        "abstain": 47
+      },
+      "forced_abstain_count": 47,
+      "format": {
+        "qa_invalid": 86,
+        "qa_calls": 720,
+        "qa_types": {
+          "answer": 496,
+          "not_answerable": 138,
+          "unparsed": 49,
+          "query_update": 37
+        },
+        "invalid_qa_types": {
+          "unparsed": 49,
+          "query_update": 37
+        },
+        "controller_raw_schema_invalid": 13,
+        "controller_calls": 720,
+        "controller_parser_statuses": {
+          "ok": 576,
+          "fallback": 125,
+          "repaired": 19
+        },
+        "selected_endpoint_invalid": 2,
+        "selected_endpoint_denominator": 240,
+        "raw_unvisited_support_event_calls": 9,
+        "raw_unvisited_support_denominator": 720,
+        "consolidation_invalid": 0,
+        "consolidation_calls": 240,
+        "finish_length_by_stage": {
+          "qa": 52,
+          "controller": 3
+        },
+        "invalid_qa_type_by_finish_reason": {
+          "unparsed|length": 49,
+          "query_update|stop": 37
+        }
+      }
+    },
+    "generic": {
+      "n": 240,
+      "retained_collection_costs": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13755588,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 687911,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14443499,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1242,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7093664,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 379322,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7472986,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 438
+      },
+      "selected_rounds": {
+        "1": 141,
+        "3": 54,
+        "2": 45
+      },
+      "selected_pages": {
+        "5": 141,
+        "9": 54,
+        "7": 45
+      },
+      "selected_pages_mean": 6.275,
+      "collected_pages": {
+        "9": 240
+      },
+      "normalized_controller_actions_by_round": {
+        "1": {
+          "answer": 141,
+          "search": 99
+        },
+        "2": {
+          "answer": 177,
+          "search": 63
+        },
+        "3": {
+          "answer": 171,
+          "abstain": 69
+        }
+      },
+      "raw_controller_actions_by_round": {
+        "1": {
+          "answer": 146,
+          "abstain": 22,
+          "search": 69,
+          "UNPARSED": 3
+        },
+        "2": {
+          "answer": 182,
+          "abstain": 29,
+          "search": 25,
+          "UNPARSED": 4
+        },
+        "3": {
+          "answer": 175,
+          "abstain": 58,
+          "UNPARSED": 1,
+          "search": 6
+        }
+      },
+      "selected_normalized_actions": {
+        "answer": 197,
+        "abstain": 43
+      },
+      "forced_abstain_count": 43,
+      "format": {
+        "qa_invalid": 84,
+        "qa_calls": 720,
+        "qa_types": {
+          "answer": 499,
+          "not_answerable": 137,
+          "unparsed": 48,
+          "query_update": 36
+        },
+        "invalid_qa_types": {
+          "unparsed": 48,
+          "query_update": 36
+        },
+        "controller_raw_schema_invalid": 10,
+        "controller_calls": 720,
+        "controller_parser_statuses": {
+          "ok": 602,
+          "fallback": 93,
+          "repaired": 25
+        },
+        "selected_endpoint_invalid": 0,
+        "selected_endpoint_denominator": 240,
+        "raw_unvisited_support_event_calls": 18,
+        "raw_unvisited_support_denominator": 720,
+        "consolidation_invalid": 0,
+        "consolidation_calls": 240,
+        "finish_length_by_stage": {
+          "qa": 51,
+          "controller": 1
+        },
+        "invalid_qa_type_by_finish_reason": {
+          "unparsed|length": 48,
+          "query_update|stop": 36
+        }
+      }
+    },
+    "claims": {
+      "n": 240,
+      "retained_collection_costs": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13788899,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 697694,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14486593,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1149,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 5827480,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 316681,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 6144161,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 531
+      },
+      "selected_rounds": {
+        "1": 141,
+        "2": 49,
+        "3": 50
+      },
+      "selected_pages": {
+        "5": 141,
+        "7": 49,
+        "9": 50
+      },
+      "selected_pages_mean": 6.241666666666666,
+      "collected_pages": {
+        "9": 240
+      },
+      "normalized_controller_actions_by_round": {
+        "1": {
+          "answer": 141,
+          "search": 99
+        },
+        "2": {
+          "answer": 175,
+          "search": 65
+        },
+        "3": {
+          "answer": 163,
+          "abstain": 77
+        }
+      },
+      "raw_controller_actions_by_round": {
+        "1": {
+          "answer": 144,
+          "search": 74,
+          "abstain": 22
+        },
+        "2": {
+          "answer": 178,
+          "abstain": 33,
+          "search": 28,
+          "UNPARSED": 1
+        },
+        "3": {
+          "answer": 166,
+          "abstain": 63,
+          "UNPARSED": 3,
+          "search": 8
+        }
+      },
+      "selected_normalized_actions": {
+        "answer": 196,
+        "abstain": 44
+      },
+      "forced_abstain_count": 44,
+      "format": {
+        "qa_invalid": 84,
+        "qa_calls": 720,
+        "qa_types": {
+          "answer": 501,
+          "not_answerable": 135,
+          "unparsed": 48,
+          "query_update": 36
+        },
+        "invalid_qa_types": {
+          "unparsed": 48,
+          "query_update": 36
+        },
+        "controller_raw_schema_invalid": 5,
+        "controller_calls": 720,
+        "controller_parser_statuses": {
+          "ok": 603,
+          "fallback": 97,
+          "repaired": 20
+        },
+        "selected_endpoint_invalid": 0,
+        "selected_endpoint_denominator": 240,
+        "raw_unvisited_support_event_calls": 13,
+        "raw_unvisited_support_denominator": 720,
+        "consolidation_invalid": 0,
+        "consolidation_calls": 240,
+        "finish_length_by_stage": {
+          "qa": 51,
+          "controller": 3
+        },
+        "invalid_qa_type_by_finish_reason": {
+          "unparsed|length": 48,
+          "query_update|stop": 36
+        }
+      }
+    }
+  },
+  "arms": {
+    "F0": {
+      "policy": "fixed",
+      "consolidation": false,
+      "nominal_collected_budget": {
+        "logical_calls": 1440,
+        "stages": {
+          "qa": 720,
+          "controller": 720
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13565767,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 685814,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14251581,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 999,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7081143,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 379228,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7460371,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 441
+      },
+      "selected_prefix_nominal_budget": {
+        "logical_calls": 1440,
+        "stages": {
+          "qa": 720,
+          "controller": 720
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13565767,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 685814,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14251581,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 999,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7081143,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 379228,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7460371,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 441
+      },
+      "final_format_invalid": 27,
+      "final_format_denominator": 240
+    },
+    "F1": {
+      "policy": "fixed",
+      "consolidation": true,
+      "nominal_collected_budget": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13769452,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 690434,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14459886,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1239,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7284828,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 383848,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7668676,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 441
+      },
+      "selected_prefix_nominal_budget": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13769452,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 690434,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14459886,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1239,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7284828,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 383848,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7668676,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 441
+      },
+      "final_format_invalid": 0,
+      "final_format_denominator": 240
+    },
+    "O0": {
+      "policy": "operator",
+      "consolidation": false,
+      "nominal_collected_budget": {
+        "logical_calls": 1440,
+        "stages": {
+          "qa": 720,
+          "controller": 720
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13838313,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 729935,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14568248,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 809,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 4474885,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 278851,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 4753736,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 631
+      },
+      "selected_prefix_nominal_budget": {
+        "logical_calls": 820,
+        "stages": {
+          "qa": 410,
+          "controller": 410
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 7219080,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 421033,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7640113,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 469,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 2667354,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 166770,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 2834124,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 351
+      },
+      "final_format_invalid": 8,
+      "final_format_denominator": 240
+    },
+    "O1": {
+      "policy": "operator",
+      "consolidation": true,
+      "nominal_collected_budget": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 14028347,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 734325,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14762672,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1049,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 4664919,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 283241,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 4948160,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 631
+      },
+      "selected_prefix_nominal_budget": {
+        "logical_calls": 1060,
+        "stages": {
+          "qa": 410,
+          "controller": 410,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 7409114,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 425423,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7834537,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 709,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 2857388,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 171160,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 3028548,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 351
+      },
+      "final_format_invalid": 0,
+      "final_format_denominator": 240
+    },
+    "G1": {
+      "policy": "generic",
+      "consolidation": true,
+      "nominal_collected_budget": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13755588,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 687911,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14443499,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1242,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 7093664,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 379322,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7472986,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 438
+      },
+      "selected_prefix_nominal_budget": {
+        "logical_calls": 1026,
+        "stages": {
+          "qa": 393,
+          "controller": 393,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 6946723,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 388809,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7335532,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 781,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 3643044,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 218907,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 3861951,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 245
+      },
+      "final_format_invalid": 0,
+      "final_format_denominator": 240
+    },
+    "C1": {
+      "policy": "claims",
+      "consolidation": true,
+      "nominal_collected_budget": {
+        "logical_calls": 1680,
+        "stages": {
+          "qa": 720,
+          "controller": 720,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 13788899,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 697694,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 14486593,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 1149,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 5827480,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 316681,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 6144161,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 531
+      },
+      "selected_prefix_nominal_budget": {
+        "logical_calls": 1018,
+        "stages": {
+          "qa": 389,
+          "controller": 389,
+          "consolidation": 240
+        },
+        "nominal_tokens": {
+          "prompt_tokens": {
+            "sum": 6859155,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 385143,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 7244298,
+            "unknown_calls": 0
+          }
+        },
+        "physical_requests": 749,
+        "physical_request_flags_unknown": 0,
+        "physical_tokens": {
+          "prompt_tokens": {
+            "sum": 3395823,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum": 184025,
+            "unknown_calls": 0
+          },
+          "total_tokens": {
+            "sum": 3579848,
+            "unknown_calls": 0
+          }
+        },
+        "cache_hits": 269
+      },
+      "final_format_invalid": 0,
+      "final_format_denominator": 240
+    }
+  },
+  "unknown_abandoned_attempt_costs": {
+    "logical_calls": null,
+    "physical_requests": null,
+    "tokens": null,
+    "wall_seconds": null,
+    "reason": "Initial HTTP400 partial trajectories, killed in-flight work and SDK transport retries were not fully recorded; retained complete-trajectory usage is not total study execution cost",
+    "reference": "context_recovery/runtime_amendment.json"
+  },
+  "crosscheck": "Independent trace sums agree exactly with the complete frozen analyzer costs for every arm and all four trajectories. No accuracy fields used."
+}
