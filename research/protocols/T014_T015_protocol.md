@@ -33,7 +33,14 @@ Credentials live outside this repository. No changes to existing predictions or 
 - Canonical sample identity includes GT evidence pages for bookkeeping only. Inference receives
   question, document, candidate summaries, observed pages and its own outputs; never GT labels.
 - Sort page IDs before both image construction and prompt formatting; record the correspondence.
-- Initially read top-5 candidates; at most 9 distinct pages, at most 3 QA rounds.
+  Label each image with its physical PDF page index; printed page numbers are not source IDs.
+  The initial 6-question smoke revealed this citation ambiguity and was retained as smoke_v1;
+  per-image labels and budget-aware invalid-citation handling were repaired before the pilot.
+- Initially read top-5 candidates; grow by 2 pages per round to 7 and 9, exactly 3 QA rounds
+  for matched-budget trajectory collection. Record the first controller answer/abstain
+  decision but finish the trajectory. Adaptive endpoints use only that decision's prefix;
+  later observations never enter its answer or consolidation. This measures decision
+  quality under matched collection budgets, not actual online early-stopping speedups.
 - Common legacy QA prompt/sampling, with thinking disabled for well-formed, bounded answers.
   This differs from the historical thinking-enabled reader and is shared by every new arm.
 - All text control calls use the same model and token ceiling. Store raw responses, parsing
@@ -51,10 +58,14 @@ Credentials live outside this repository. No changes to existing predictions or 
 
 Add G1 (generic sufficiency) and C1 (claim coverage), both using the same final consolidation
 as F1/O1. F0/F1 and O0/O1 share their respective generated trajectories; only the final
-consolidation step changes. The fixed arm performs a matched text control call each round
-but follows the original candidate ranking and maximum-round schedule. It therefore controls
-for repeated QA and control-call capacity, while adaptive policies may save actual calls.
-Report actual token/latency budgets; page-budget equality is not claimed to be equal FLOPs.
+consolidation step changes. The fixed arm performs a matched generic control call each round
+but follows the original candidate ranking and maximum-round schedule. All policies execute
+3 QA + 3 control calls; consolidation-on adds exactly one common text call (7 vs 6).
+Use the final round for fixed, the first valid terminal prefix for adaptive policies, and
+the final prefix if no valid early terminal decision exists. Abstention is explicitly
+uncertainty, not a claim that the entire document was exhaustively searched. Save last-round
+QA endpoints separately to diagnose selection versus stopping without additional inference.
+Report actual token/latency budgets and prefix costs; do not claim actual online savings.
 
 ## Population and gates
 

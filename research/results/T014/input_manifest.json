@@ -1,0 +1,69 @@
+{
+  "n": 604,
+  "answerable": 360,
+  "not_answerable": 244,
+  "identity": "doc_id, question, sorted GT evidence_pages; no doc/question fallback",
+  "sources": {
+    "t006": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T006/sufficiency_results.jsonl",
+      "sha256": "3db680ce2c5937afa3adb7e44c3a3627241c02b7868abf748afc07a0dddd7c34"
+    },
+    "benchmark": {
+      "path": "/home/yzx/doct/artifacts/data/MMLongBench/samples.json",
+      "sha256": "a24949fffffac7fbd8a34a3516026e70b93285b249bc4791a33166f17bd2e03a"
+    },
+    "r2_predictions": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T002/full_R2_results.json",
+      "sha256": "9a0732f8931547f66ef5f561583f7dfe4afebf8379922fb1b4cfbe1f1c462f6e"
+    },
+    "r2_evaluation": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T002/full_R2_eval_gpt6luna.jsonl",
+      "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+    }
+  },
+  "outputs": {
+    "full_predictions": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T014/t006_full_results.json",
+      "sha256": "be75f92df6d769f99e6e2d844cbd5f85183f24966cbfeb382a7786fd8aae16d9"
+    },
+    "no_consolidation_predictions": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T014/t006_no_consolidation_results.json",
+      "sha256": "ada6da966466be4869a3abf68f2b36ad5412ac12d930846f529e2c48e18a09b0"
+    },
+    "baseline_subset_predictions": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T014/r2_t006_subset_results.json",
+      "sha256": "d8abb84ae8cd98b32d087d99c3dfc05aa64f36f067d5355a1597de6acc473420"
+    },
+    "pilot_metadata": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T014/pilot_metadata.jsonl",
+      "sha256": "858eda8be39e01b01c0a860c4c1863febf04631202ea3123db6102ea60502df5"
+    }
+  },
+  "response_types": {
+    "answer": 283,
+    "answer_consolidated": 199,
+    "not_answerable_confirmed": 55,
+    "not_answerable": 52,
+    "no_response": 2,
+    "original": 1,
+    "query_update": 12
+  },
+  "no_consolidation_response_types": {
+    "answer": 283,
+    "original": 200,
+    "not_answerable_confirmed": 55,
+    "not_answerable": 52,
+    "no_response": 2,
+    "query_update": 12
+  },
+  "consolidation_attempted": 200,
+  "consolidation_succeeded": 199,
+  "changed_predictions": 199,
+  "limitations": [
+    "Historical subset contains all NA and answerable multi-evidence questions, not the full benchmark.",
+    "No-consolidation reuses identical generated QA/ledger trajectories; it does not isolate the controller's causal effect.",
+    "All original non-consolidation postprocessing, including not_answerable_confirmed, is preserved.",
+    "Successful QA raw responses were not stored; use their parsed stored answers. For original type, the stored answer is raw QA text.",
+    "GT evidence pages identify the benchmark row only; they are not page selections or model inputs in these rejudging artifacts."
+  ]
+}
