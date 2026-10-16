@@ -1,0 +1,179 @@
+{
+  "jobs": {
+    "pilot/fixed": {
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "src/t015/run_t015.py",
+        "--policy",
+        "fixed",
+        "--results-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T015",
+        "--n-samples",
+        "240",
+        "--workers",
+        "12",
+        "--seed",
+        "20261016",
+        "--qa-tokens",
+        "2048",
+        "--control-tokens",
+        "1500",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/data/MMLongBench/samples.json",
+        "--base-urls",
+        "http://127.0.0.1:8030/v1"
+      ],
+      "pid": 2396978,
+      "pgid": 2396978,
+      "start_ticks": 215952779,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T015/logs/fixed.log",
+      "status": "running",
+      "launched_unix": 1792135173.2660193,
+      "previous_attempts": 1
+    },
+    "pilot/operator": {
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "src/t015/run_t015.py",
+        "--policy",
+        "operator",
+        "--results-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T015",
+        "--n-samples",
+        "240",
+        "--workers",
+        "12",
+        "--seed",
+        "20261016",
+        "--qa-tokens",
+        "2048",
+        "--control-tokens",
+        "1500",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/data/MMLongBench/samples.json",
+        "--base-urls",
+        "http://127.0.0.1:8030/v1"
+      ],
+      "pid": 2396979,
+      "pgid": 2396979,
+      "start_ticks": 215952780,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T015/logs/operator.log",
+      "status": "running",
+      "launched_unix": 1792135173.266953,
+      "previous_attempts": 1
+    },
+    "pilot/generic": {
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "src/t015/run_t015.py",
+        "--policy",
+        "generic",
+        "--results-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T015",
+        "--n-samples",
+        "240",
+        "--workers",
+        "12",
+        "--seed",
+        "20261016",
+        "--qa-tokens",
+        "2048",
+        "--control-tokens",
+        "1500",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/data/MMLongBench/samples.json",
+        "--base-urls",
+        "http://127.0.0.1:8030/v1"
+      ],
+      "pid": 2396980,
+      "pgid": 2396980,
+      "start_ticks": 215952781,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T015/logs/generic.log",
+      "status": "running",
+      "launched_unix": 1792135173.2820237,
+      "previous_attempts": 1
+    },
+    "pilot/claims": {
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "src/t015/run_t015.py",
+        "--policy",
+        "claims",
+        "--results-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T015",
+        "--n-samples",
+        "240",
+        "--workers",
+        "12",
+        "--seed",
+        "20261016",
+        "--qa-tokens",
+        "2048",
+        "--control-tokens",
+        "1500",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/data/MMLongBench/samples.json",
+        "--base-urls",
+        "http://127.0.0.1:8030/v1"
+      ],
+      "pid": 2396981,
+      "pgid": 2396981,
+      "start_ticks": 215952781,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T015/logs/claims.log",
+      "status": "running",
+      "launched_unix": 1792135173.2830155,
+      "previous_attempts": 1
+    }
+  },
+  "stages": {
+    "smoke": "passed"
+  },
+  "started_unix": 1792133875.2260664,
+  "stage": "failed",
+  "driver_pid": 2391430,
+  "updated_at": "2026-10-16T07:32:04Z",
+  "servers": [
+    {
+      "pid": 2342650,
+      "gpu": 0,
+      "port": 8030,
+      "start_ticks": 215675663,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T015/logs/server_gpu0.log"
+    },
+    {
+      "pid": 2391535,
+      "gpu": 0,
+      "port": 8030,
+      "start_ticks": 215927690,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T015/logs/server_gpu0.log"
+    }
+  ],
+  "frozen_config_sha256": "9a9a8e1d7dc36f7045e0e964034b2c909146a392b2b9ec1061f08d1d110134b8",
+  "smoke_live": [],
+  "live_pids": {
+    "pilot/fixed": 2396978,
+    "pilot/operator": 2396979,
+    "pilot/generic": 2396980,
+    "pilot/claims": 2396981
+  },
+  "outcome": "stopped_requires_review",
+  "attempt_history": [
+    {
+      "driver_pid": 2371825,
+      "stage": "failed",
+      "outcome": "stopped_requires_review",
+      "error": "RuntimeError: Structural audit failed in /home/yzx/doct/mpdoc-lab/research/results/T015/smoke: fixed: raw unvisited-support event rate 0.167 exceeds threshold; inspect model citation behavior; fixed: QA parse-invalid rate 0.056 exceeds threshold; claims: invalid controller schema rate 0.056 exceeds threshold; claims: selected-endpoint invalid rate 0.167 exceeds threshold",
+      "updated_at": "2026-10-16T06:59:44Z"
+    }
+  ],
+  "attempt_started_unix": 1792134916.9368703,
+  "loading_server_pids": [],
+  "healthy_base_urls": [
+    "http://127.0.0.1:8030/v1"
+  ],
+  "error": "KeyboardInterrupt: "
+}

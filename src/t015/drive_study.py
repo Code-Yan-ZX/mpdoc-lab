@@ -230,6 +230,11 @@ class Driver:
         self.save(live_pids=live)
         self.event("heartbeat", live_pids=live, elapsed_seconds=round(time.time() - self.state["started_unix"], 1))
 
+    def configured_server_template(self):
+        command = server_template(read_json(self.directory / "server_gpu0.json"), 0)
+        command[command.index("--max-model-len") + 1] = str(self.args.server_max_model_len)
+        return command
+
     def freeze(self):
         paths = [ROOT / "src/t015/run_t015.py", ROOT / "src/t015/controllers.py",
                  ROOT / "src/t015/analyze.py", ROOT / "src/t015/drive_study.py",
@@ -240,8 +245,11 @@ class Driver:
         samples = read_json(self.args.samples_file)
         summary_dir = Path("/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries")
         summaries = {doc_id: file_sha(summary_dir / f"{doc_id}.json") for doc_id in sorted({row["doc_id"] for row in samples})}
+        server_command = self.configured_server_template()
         frozen = {"scientific_settings": {
             "model": "docmemo-model", "model_path": MODEL_PATH, "seed": 20261016,
+            "server_command_template": server_command,
+            "server_max_model_len": self.args.server_max_model_len,
             "pilot_n": 240, "full_n": 1091, "page_schedule": [5, 7, 9],
             "qa_tokens": 2048, "controller_tokens": 1500, "consolidation_tokens": 400,
             "thinking": False, "judge": "gpt-6-luna", "judge_base_url": "https://llm-api.net/v1",
@@ -328,13 +336,15 @@ class Driver:
     def ensure_servers(self):
         self.save("servers")
         legacy = read_json(self.directory / "server_gpu0.json")
-        template = server_template(legacy, 0)
+        template = self.configured_server_template()
         self.register_legacy_server()
         active = []
         for row in self.servers:
             if row.get("gpu") in self.args.gpus:
                 info = verified_server(row)
                 if info:
+                    if option_value(info["cmdline"], "--max-model-len") != str(self.args.server_max_model_len):
+                        raise RuntimeError("Live study server context differs from the requested frozen capacity; do not replace a live server")
                     active.append(row)
         if len({row["gpu"] for row in active}) != len(active):
             raise RuntimeError("Multiple live study-server records claim the same GPU; inspect ownership before continuing")
@@ -717,6 +727,8 @@ def main():
     parser.add_argument("--gpus", default="0,1,2", help="0 or 0,1,2; live servers are always reused")
     parser.add_argument("--recover-terminal-servers", action="store_true",
                         help="Explicitly replace terminal study servers only when their ports and study generation jobs are idle")
+    parser.add_argument("--server-max-model-len", type=int, default=65536,
+                        help="Uniform serving capacity; fixed in study_config.json, without changing reader output budgets")
     parser.add_argument("--python", type=Path, default=DEFAULT_PYTHON)
     parser.add_argument("--samples-file", type=Path, default=ROOT / "data/MMLongBench/samples.json")
     parser.add_argument("--key-file", type=Path, default=Path("/home/yzx/doct/artifacts/secrets/gpt6luna_key"))
@@ -737,6 +749,8 @@ def main():
         parser.error("--gpus must be 0 or 0,1,2")
     if args.gpus not in ([0], [0, 1, 2]):
         parser.error("--gpus must be 0 or 0,1,2")
+    if not 2048 <= args.server_max_model_len <= 262144:
+        parser.error("--server-max-model-len must fit the frozen backbone's native 262144-token context")
     if not (0 <= args.max_invalid_controller_rate <= 1 and 0 <= args.max_finish_length_rate <= 1
             and 0 <= args.max_raw_unvisited_support_rate <= 1 and 0 <= args.max_final_parse_invalid_rate <= 1):
         parser.error("Audit rate thresholds must be between 0 and 1")

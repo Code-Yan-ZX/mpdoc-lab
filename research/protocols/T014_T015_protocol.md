@@ -107,6 +107,32 @@ Report actual token/latency budgets and prefix costs; do not claim actual online
 - No training or threshold fitting on MMLongBench evaluation labels. A trained controller or
   paper-level generalization claim requires a later separate training corpus and held-out test.
 
+## Runtime capacity amendment, 2026-10-16 (before new accuracy evaluation)
+
+The 32768-token serving ceiling rejected QA inputs for `mmlb-0099` and `mmlb-0102`
+in all four policies (8 recorded failures, input lengths 35674–39963). This is a
+serving-capacity failure, not an answer-quality observation. The study-owned workers,
+driver and server were stopped after verifying their identities. Original outputs,
+errors, process records and the old source freeze are losslessly archived under
+`research/results/T015/context_recovery/attempt32768/`; no new-arm accuracy was inspected.
+
+Use a uniform **65536-token** serving ceiling, within the model's native context, after
+the CPU-only candidate-page/token preflight saved in `context_recovery/context_preflight.json`.
+Keep checkpoint, tokenizer, image processing, PDF pages, prompts, sampling, seed and output
+budgets unchanged; do not remove long-input questions or reduce their image resolution.
+The new freeze records the full serving command and context ceiling. Preserve every completed
+valid trajectory byte-for-byte (fixed/operator/generic/claims: 17/18/18/18), including
+model-quality failures; regenerate the capacity-failed or unwritten trajectories and retain
+the full 240-question cohort. The archive manifest identifies predictions generated before
+recovery; other completed trajectories use the recovered service. Identical QA observations
+continue to use the common cache. Serving/batching changes can introduce numerical variation,
+so this is resumable paired observation control, not whole-run bitwise determinism.
+
+Report the aborted service epoch separately. Successful-trajectory nominal/physical usage
+does not include every abandoned in-flight call; any unrecoverable work is unknown, not zero,
+and must not be presented as a measured total execution saving. The quality and performance
+expansion gates are unchanged.
+
 ## Analysis and deliverables
 
 - Correct iff `score == 1` and no pipeline error; retain errors in denominators.
