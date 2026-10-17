@@ -19,7 +19,7 @@ Both arms use the same final vision prompt and revision gate. A proposed change
 needs a fact and support citation on a newly read page. Otherwise the exact
 legacy answer is retained. Facts need an attached-page ID and a nonempty quote;
 these are structural checks, not independent verification of the quote or its
-relevance. A shared optional arithmetic checker accepts finite numeric four-term
+relevance. A shared optional arithmetic checker accepts finite numeric basic
 arithmetic expressions through an AST whitelist; it checks the model's reported
 result, never substitutes a new answer. Missing calculation means no arithmetic
 check occurred. Only the controller prompt differs between B and C.
@@ -30,6 +30,11 @@ call (2000). Candidate/document exhaustion ends empty cycles but still produces
 a final answer. `sufficient`/`would_stop` are diagnostics; no online early stop or
 acceleration is claimed. Newly read facts can correct an answer, but the common
 gate can also block an initial-page-only correction; that is a scope limitation.
+
+The first real smoke is preserved in `smoke_v1`, including source snapshots and
+raw formatting failures. The formal v2 adds the same regex constraint to both
+selection calls through `model_io.py`, in one request and a separate selection
+cache namespace. Semantic prompts and all page/call/token caps are unchanged.
 
 From the repository root:
 

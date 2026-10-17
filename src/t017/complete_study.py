@@ -15,18 +15,19 @@ def main():
         subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
     smoke=json.loads((DEST/'smoke/audit.json').read_text())
     if not smoke['structural_passed']: raise RuntimeError('Smoke did not pass structural wiring')
-    try:
-        command(['src/t017/capacity_probe.py'])
-        probe=json.loads((DEST/'capacity_probe.json').read_text())
-        if not probe['capacity_passed'] or not probe['label_check_passed']:
-            raise RuntimeError('13-image capacity/label check failed')
-        command(['src/t017/study.py','run','--sample-ids','mmlb-1010','mmlb-0071','mmlb-0579',
-                 '--output','research/results/T017/boundary','--workers','4'])
-        command(['src/t017/audit.py','--directory','research/results/T017/boundary','--rerender'])
-        command(['src/t017/study.py','run','--workers','8'])
+    if not (DEST/'study/audit.json').exists():
+        try:
+            if not (DEST/'capacity_probe.json').exists(): command(['src/t017/capacity_probe.py'])
+            probe=json.loads((DEST/'capacity_probe.json').read_text())
+            if not probe['capacity_passed'] or not probe['label_check_passed']:
+                raise RuntimeError('13-image capacity/label check failed')
+            command(['src/t017/study.py','run','--sample-ids','mmlb-1010','mmlb-0071','mmlb-0579',
+                     '--output','research/results/T017/boundary','--workers','4'])
+            command(['src/t017/audit.py','--directory','research/results/T017/boundary','--rerender'])
+            command(['src/t017/study.py','run','--workers','8'])
+        finally:
+            command(['src/t017/runtime.py','stop'])
         command(['src/t017/audit.py','--rerender'])
-    finally:
-        command(['src/t017/runtime.py','stop'])
     reuse=['research/results/T002/full_R2_eval_gpt6luna.jsonl']
     for arm in ['A','B','C']:
         inp=DEST/'A_predictions.jsonl' if arm=='A' else DEST/'study'/f'{arm}_predictions.jsonl'

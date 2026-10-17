@@ -45,6 +45,10 @@ def main(args):
             scores[a][name]=dict(n=n,correct=good,accuracy_pct=100*good/n if n else None,
                 explicit_refusals=sum(explicit_refusal(predictions[a][s]['final_answer']) for s in ids),
                 wrong_refusals=sum(cohort[s]['stratum']!='NA' and explicit_refusal(predictions[a][s]['final_answer']) and not correct(evaluations[a][s]) for s in ids))
+            tagged_refusals={s for s in ids if explicit_refusal(predictions[a][s]['final_answer']) or
+                (predictions[a][s]['final_answer']==cohort[s]['baseline_answer'] and cohort[s]['legacy_qa']['response_type']=='not_answerable')}
+            scores[a][name].update(explicit_or_inherited_legacy_tag_refusals=len(tagged_refusals),
+                wrong_explicit_or_inherited_legacy_tag_refusals=sum(cohort[s]['stratum']!='NA' and not correct(evaluations[a][s]) for s in tagged_refusals))
     comparisons={}
     for a,b in [('C','B'),('C','A'),('B','A')]:
         comparisons[f'{a}-{b}']={name:paired(evaluations[a],evaluations[b],ids,resamples=100000,seed=20261017) for name,ids in groups.items()}
@@ -102,6 +106,30 @@ def main(args):
             revisions={a:traces[sid,p]['final'] for a,p in [('B','generic'),('C','constraint')]},
             new_pages={a:traces[sid,p]['new_pages'] for a,p in [('B','generic'),('C','constraint')]}))
     quality=json.loads((args.directory/'audit.json').read_text())['quality']
+    increments={}
+    for arm in ['B','C']:
+        items=[r for r in page_records if r['arm']==arm]
+        increments[arm]=dict(supplementary_readings=len(items),new_page_instances=sum(len(r['new_pages']) for r in items),
+            outside_legacy_top30_instances=sum(len(r['outside_legacy_top30']) for r in items),
+            annotated_page_increment=sum(len(r['annotated_page_increment']) for r in items),
+            readings_with_annotated_increment=sum(bool(r['annotated_page_increment']) for r in items),
+            reported_fact_page_instances=sum(len(r['reported_fact_pages']) for r in items),
+            readings_with_reported_new_facts=sum(bool(r['reported_facts']) for r in items),
+            limitation='Model fact reports and page annotations are separate diagnostic proxies, not a count of independently verified useful facts.')
+    retained_physical=[]
+    for label in ['smoke_v1','smoke','boundary','study']:
+        path=DEST/label/'traces.jsonl'
+        if path.exists(): retained_physical.extend(c for t in read_rows(path) for c in t['calls'] if c.get('physical_request'))
+    capacity=DEST/'capacity_probe.json'
+    if capacity.exists(): retained_physical.append(json.loads(capacity.read_text())['call'])
+    format_probe=DEST/'format_probe.json'
+    if format_probe.exists():
+        fp=json.loads(format_probe.read_text())
+        retained_physical.append(fp.get('call',fp.get('record')))
+    experiment_cost=dict(retained_physical_requests=len(retained_physical),
+        retained_physical_tokens=sum(c['usage']['total_tokens'] for c in retained_physical),
+        includes='preserved first smoke attempt, shared-format repaired smoke, boundary, study and 13-image capacity probe; baseline history and judge costs separate',
+        failures='No SDK retries are enabled for generation; failures, if any, require preserved separate attempt accounting.')
     cb=comparisons['C-B']['all']; ca=comparisons['C-A']['all']; ca_a=comparisons['C-A']['answerable']
     gates=dict(quality=quality['passed'],C_minus_B_at_least_2pp=cb['delta_pp']>=2,
         C_minus_B_CI_lower_positive=cb['paired_bootstrap_ci95_pp'][0]>0,
@@ -109,9 +137,10 @@ def main(args):
     gate=dict(checks=gates,expand_1091=all(gates.values()),decision='expand' if all(gates.values()) else 'stop_current_pilot_without_full_expansion',
         analysis_scope='Exploratory development-data comparisons; no correction for multiple subgroup tests.')
     metrics=dict(n_samples=len(expected),scores=scores,paired=comparisons,cost=cost,diagnostics=diagnostics,gate=gate,
+        evidence_increments=increments,experiment_generation_cost=experiment_cost,
         inference='100000 aligned-difference bootstrap draws, seed20261017; exact two-sided McNemar',
         legacy_cost='Historical exact request/usage/finish not recoverable; incremental cost does not treat them as zero.',
-        sources={str(p.relative_to(ROOT)):sha256(p) for p in [DEST/'cohort.jsonl',args.directory/'traces.jsonl',
+        sources={str(p.relative_to(ROOT)):sha256(p) for p in [Path(__file__),DEST/'cohort.jsonl',args.directory/'traces.jsonl',
             args.directory/'config.json',args.directory/'audit.json',*[DEST/f'{a}_eval_gpt6luna.jsonl' for a in ['A','B','C']]]})
     write_json(DEST/'metrics.json',metrics);write_json(DEST/'gate.json',gate)
     write_jsonl(DEST/'page_increments.jsonl',page_records);write_jsonl(DEST/'transitions.jsonl',transitions)

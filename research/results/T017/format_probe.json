@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "config": {
+    "model": "docmemo-model",
+    "base_url": "http://127.0.0.1:8040/v1",
+    "stage": "selection",
+    "max_tokens": 100,
+    "temperature": 0.1,
+    "top_p": 0.001,
+    "repetition_penalty": 1.05,
+    "thinking": false,
+    "format_version": "guided_selection_v2",
+    "structured_outputs": {
+      "regex": "<selected_pages>[0-9]+(, [0-9]+)?</selected_pages>"
+    },
+    "cache_enabled": false,
+    "sdk_max_retries": 0,
+    "source_sha256": {
+      "src/t017/model_io.py": "59d49b4a9c63856fc819411f8448d17dfc18fe538dc9a06dbda913a6c1cdd2d4",
+      "src/t015/run_t015.py": "d585672bcb96bf481f8554b320d787f1c9983979521335fc4e06b9332262c1d8"
+    }
+  },
+  "prompt": "Candidate PDF pages: 2 and 7. Select both candidates (at most two pages). Return exactly <selected_pages>2, 7</selected_pages>.",
+  "benchmark_question_or_answer_in_prompt": false,
+  "raw": "<selected_pages>2, 7</selected_pages>",
+  "call": {
+    "stage": "selection",
+    "raw": "<selected_pages>2, 7</selected_pages>",
+    "prompt": "Candidate PDF pages: 2 and 7. Select both candidates (at most two pages). Return exactly <selected_pages>2, 7</selected_pages>.",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 45,
+      "total_tokens": 58,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": null
+    },
+    "seconds": 2.1631,
+    "pages": [],
+    "image_mapping": [],
+    "seed": 1508645033,
+    "physical_request": true,
+    "structured_outputs": {
+      "regex": "<selected_pages>[0-9]+(, [0-9]+)?</selected_pages>"
+    },
+    "format_version": "guided_selection_v2"
+  },
+  "passed": true,
+  "error": null,
+  "elapsed_seconds": 2.182
+}

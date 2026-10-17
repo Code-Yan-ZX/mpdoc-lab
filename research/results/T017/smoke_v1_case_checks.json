@@ -1,0 +1,1294 @@
+{
+  "scope": "Four completed smoke-v1 trajectories from two questions; source/connection checks only",
+  "source_trace_path_at_read": "research/results/T017/smoke/traces.jsonl",
+  "source_snapshot_bytes": 1887516,
+  "source_snapshot_sha256": "63e658142f6bae7fba8ecd68561c0bee95bb0831f26d054615996fc1bb45d087",
+  "checked_cases": [
+    {
+      "sample_id": "mmlb-0008",
+      "policy": "generic",
+      "input": {
+        "doc_id": "Independents-Report.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "What's the percentage of people who are democrats and voted in the last election compared to the entire population in 2024?",
+        "answer": "Not answerable",
+        "evidence_pages": [],
+        "answer_format": "None"
+      },
+      "trace_row_sha256": "5ccca1a9b588dc13d025804ee8aceae097889199f8272e8e9a709ce945cf2b0d",
+      "source_pdf_sha256": "bc1d3a07194f0423b4c2771bbb9bea45f80863518734fff7dab0930a6b467858",
+      "initial_pages": [
+        4,
+        5,
+        22
+      ],
+      "new_pages": [
+        1,
+        2,
+        3,
+        17
+      ],
+      "final_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        22
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Search for '2024 election' or '2024 midterm' to confirm the absence of data in the full document.",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            1,
+            2
+          ],
+          "selection_result": {
+            "selected_pages": [
+              1,
+              2
+            ],
+            "reported_pages": [
+              1,
+              2
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "selection_finish_reason": "stop",
+          "read_pages_after": [
+            1,
+            2,
+            4,
+            5,
+            22
+          ],
+          "actual_consumer_stage": "grounding",
+          "actual_consumer_pages": [
+            1,
+            2,
+            4,
+            5,
+            22
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 1,
+              "sha256": "cab03c47eb26cb97cb85f890493a3242e5905782a552ddc349e386e04decb0e1",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0001.png",
+              "fresh_original_render_sha256": "cab03c47eb26cb97cb85f890493a3242e5905782a552ddc349e386e04decb0e1"
+            },
+            {
+              "page": 2,
+              "sha256": "96b936145ce6a646d73ead5298ce45925169e3d7e9c71ec957360deb54d33c92",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0002.png",
+              "fresh_original_render_sha256": "96b936145ce6a646d73ead5298ce45925169e3d7e9c71ec957360deb54d33c92"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "The document provides data on voter turnout specifically for the 2018 midterm elections, not 2024.",
+              "quote": "Independents who do not lean to a party less likely to say they voted in 2018",
+              "entity": "Voter Turnout",
+              "year": "2018",
+              "metric": "Percentage",
+              "value": "59",
+              "unit": "%",
+              "basis": "Chart title and source note",
+              "page": 4
+            },
+            {
+              "id": "f2",
+              "statement": "The text confirms the data relates to the 'midterm elections' (2018), explicitly excluding 2024 data.",
+              "quote": "About half of Democratic-leaning independents (48%) said they voted, compared with 59% of Democrats.",
+              "entity": "Voter Turnout",
+              "year": "2018",
+              "metric": "Percentage",
+              "value": "59",
+              "unit": "%",
+              "basis": "Text body",
+              "page": 5
+            },
+            {
+              "id": "f3",
+              "statement": "All demographic tables in the document are based on 2018 survey data.",
+              "quote": "Source: Annual total of 2018 Pew Research Center survey data (U.S. adults).",
+              "entity": "Demographic Data",
+              "year": "2018",
+              "metric": "Survey Year",
+              "value": "2018",
+              "unit": "",
+              "basis": "Table source note",
+              "page": 22
+            }
+          ],
+          "state_parse_valid": true
+        },
+        {
+          "round": 2,
+          "query": "Search for '2024 election' or '2024 midterm' to confirm the absence of data in the full document.",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            3,
+            17
+          ],
+          "selection_result": {
+            "selected_pages": [
+              3,
+              17
+            ],
+            "reported_pages": [
+              3,
+              17
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "selection_finish_reason": "stop",
+          "read_pages_after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            17,
+            22
+          ],
+          "actual_consumer_stage": "final",
+          "actual_consumer_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            17,
+            22
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 3,
+              "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0003.png",
+              "fresh_original_render_sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+            },
+            {
+              "page": 17,
+              "sha256": "c40aafaedb3939352a883842d808454737285efba167a4f35343b17dc0dd43fe",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0017.png",
+              "fresh_original_render_sha256": "c40aafaedb3939352a883842d808454737285efba167a4f35343b17dc0dd43fe"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "The document provides data on voter turnout specifically for the 2018 midterm elections, not 2024.",
+              "quote": "Independents who do not lean to a party less likely to say they voted in 2018",
+              "entity": "Voter Turnout",
+              "year": "2018",
+              "metric": "Percentage",
+              "value": "59",
+              "unit": "%",
+              "basis": "Chart title and source note",
+              "page": 4
+            },
+            {
+              "id": "f2",
+              "statement": "The text confirms the data relates to the 'midterm elections' (2018), explicitly excluding 2024 data.",
+              "quote": "About half of Democratic-leaning independents (48%) said they voted, compared with 59% of Democrats.",
+              "entity": "Voter Turnout",
+              "year": "2018",
+              "metric": "Percentage",
+              "value": "59",
+              "unit": "%",
+              "basis": "Text body",
+              "page": 5
+            },
+            {
+              "id": "f3",
+              "statement": "All demographic tables in the document are based on 2018 survey data.",
+              "quote": "Source: Annual total of 2018 Pew Research Center survey data (U.S. adults).",
+              "entity": "Demographic Data",
+              "year": "2018",
+              "metric": "Survey Year",
+              "value": "2018",
+              "unit": "",
+              "basis": "Table source note",
+              "page": 22
+            }
+          ],
+          "state_parse_valid": true
+        }
+      ],
+      "final_observation": {
+        "revised": false,
+        "requested_revise": false,
+        "supporting_pages": [
+          1,
+          4,
+          5,
+          22
+        ],
+        "new_page_support": [
+          1
+        ],
+        "reason": "The document is a Pew Research Center report published in March 2019. All data presented, including voter turnout statistics (pages 4 and 5) and demographic breakdowns (page 22), explicitly refer to the 2018 midterm elections or surveys conducted in 2018. The document does not contain any information regarding the 2024 election.",
+        "parser_notes": [],
+        "calculation_check": {
+          "provided": false,
+          "checked": false,
+          "valid": null,
+          "reason": "no_numeric_consistency_check_requested"
+        },
+        "checked_facts": [
+          {
+            "fact": {
+              "id": "f1",
+              "statement": "The report was published in March 2019.",
+              "quote": "Pew Research Center, March, 2019",
+              "entity": "Report Date",
+              "year": "2019",
+              "metric": "Date",
+              "value": "March 2019",
+              "unit": "",
+              "basis": "Cover page citation",
+              "page": 1
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f2",
+              "statement": "The chart explicitly references the 2018 election cycle.",
+              "quote": "Independents who do not lean to a party less likely to say they voted in 2018",
+              "entity": "Voter Turnout",
+              "year": "2018",
+              "metric": "Percentage",
+              "value": "2018",
+              "unit": "%",
+              "basis": "Chart title and source note",
+              "page": 4
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f3",
+              "statement": "The text describes data collected after the 2018 midterm elections.",
+              "quote": "In a survey conducted last fall, shortly after the midterm elections...",
+              "entity": "Voter Turnout",
+              "year": "2018",
+              "metric": "Percentage",
+              "value": "2018",
+              "unit": "%",
+              "basis": "Text body",
+              "page": 5
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": false,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f4",
+              "statement": "All demographic tables are based on 2018 survey data.",
+              "quote": "Source: Annual total of 2018 Pew Research Center survey data (U.S. adults).",
+              "entity": "Demographic Data",
+              "year": "2018",
+              "metric": "Survey Year",
+              "value": "2018",
+              "unit": "",
+              "basis": "Table source note",
+              "page": 22
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          }
+        ]
+      },
+      "source_page_text": {
+        "1": " \n \n \n \nPolitical Independents: Who They Are, What They ThinkMost ‘lean’ toward a party; ‘true’ independents tend to avoid politics\n \n \nFOR MEDIA OR OTHER INQUIRIES: \nCarroll Doherty, Director of Political Research \nJocelyn Kiley, Associate Director, Research \nBridget Johnson, Communications Manager \n202.419.4372 \nwww.pewresearch.org \n \nRECOMMENDED CITATION \nPew Research Center, March, 2019, “Political \nIndependents: Who They Are, What They Think” \n",
+        "2": "About Pew Research Center \nPew Research Center is a nonpartisan fact tank that informs the public about the issues, attitudes \nand trends shaping America and the world. It does not take policy positions. It conducts public \nopinion polling, demographic research, content analysis and other data-driven social science \nresearch. The Center studies U.S. politics and policy; journalism and media; internet, science and \ntechnology; religion and public life; Hispanic trends; global attitudes and trends; and U.S. social \nand demographic trends. All of the Center’s reports are available at www.pewresearch.org. Pew \nResearch Center is a subsidiary of The Pew Charitable Trusts, its primary funder. \n© Pew Research Center 2019 \n \n \n \n \n \n \n \n \n \n \n",
+        "3": "3 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nPolitical I\nndependents: \nWho They Are, \nWhat \nThey ThinkMost ‘lean’\ntoward\na party; ‘tru\ne’ independents \ntend to avoid \npolitics\nIndependents often are portrayed as political free agents with the potential to alleviate the nation’s \nrigid partisan divisions. Yet the reality is that most independents are not all that “independent” \npolitically. And the small share of Americans who are truly independent – less than 10% of the \npublic has no partisan leaning – stand out for their low level of interest in politics. \nAmong the public overall, 38% describe themselves as independents, while 31% are Democrats \nand 26% call themselves Republicans, according to Pew Research Center surveys conducted in \n2018. These shares have changed only modestly in recent years, but the proportion of \nindependents is higher than it was from 2000-2008, when no more than about a third of the \nIndependents outnumber Republicans and Democrats, but few are truly \nindependent \n% who identify as …  \nNote: Other party/Don’t know responses not shown.   \nSource: Annual totals of Pew Research Center survey data (U.S. adults).  \nPEW RESEARCH CENTER \n",
+        "4": "4 \nPEW RESEARCH CENTER \nwww.pewresearch.org \npublic identified as independents. (For more on partisan identification over time, see the 2018 \nreport “Wide Gender Gap, Growing Educational Divide in Voters’ Party Identification.”) \nAn overwhelming majority of independents (81%) continue to “lean” toward either the Republican \nParty or the Democratic Party. Among the public overall, 17% are Democratic-leaning \nindependents, while 13% lean toward the Republican Party. Just 7% of Americans decline to lean \ntoward a party, a share that has changed little in recent years. This is a long-standing dynamic that \nhas been the subject of past analyses, both by Pew Research Center and others. \nIn their political attitudes and views of most issues, independents who lean toward a party are in \ngeneral agreement with those who affiliate with the same party. For example, Republican-leaning \nindependents are less supportive of Donald Trump than are Republican identifiers. Still, about \n70% of GOP leaners approved of his job performance during his first two years in office. \nDemocratic leaners, like Democrats, overwhelmingly disapprove of the president.  \nThere are some issues on which partisan \nleaners – especially those who lean toward the \nGOP – differ substantially from partisans. \nWhile a narrow majority of Republicans (54%) \nopposed same-sex-marriage in 2017, nearly six-\nin-ten Republican-leaning independents (58%) \nfavored allowing gays and lesbians to marry \nlegally. \nYet independents who lean toward one of the \ntwo parties have a strong partisan imprint. \nMajorities of Republican and Democratic \nleaners have a favorable opinion of their own \nparty, and they are almost as likely as \nRepublican and Democratic identifiers to have \nan unfavorable opinion of the opposing party.  \nIndependents stand out from partisans in \nseveral important ways. They are less politically \nengaged than Republicans or Democrats – and \nthis is especially the case among independents \nwho do not lean to a party.  \nIndependents who do not lean to a party \nless likely to say they voted in 2018 \n% who say they …  \n \nNote: Self-reported registration and self-reported voting among all \nadults.  \nSource: Survey of U.S. adults conducted Nov. 7-16, 2018 using the \nonline American Trends Panel.  \nPEW RESEARCH CENTER \n",
+        "5": "5 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nIn a survey conducted last fall, shortly after the midterm elections, partisan leaners were less likely \nthan partisans to say they registered to vote and voted in the congressional elections. About half of \nDemocratic-leaning independents (48%) said they voted, compared with 59% of Democrats. The \ndifferences were comparable between GOP leaners (54% said they voted) and Republicans (61%). \nThose who do not lean toward a party – a group that consistently expresses less interest in politics \nthan partisan leaners – were less likely to say they had registered to vote and much less likely to \nsay they voted. In fact, just a third said they voted in the midterms. \nIn addition, independents differ demographically from partisans. Men constitute a majority (56%) \nof independents. That is higher than the share of men among Republican identifiers (51% are men) \nand much higher than the share of men among Democrats (just 40%).  \nAmong independents, men make up a sizable share (64%) of Republican leaners and a smaller \nmajority (55%) of independents who do not lean. Democratic leaners include roughly equal shares \nof men (51%) and women (49%).  \nIndependents also are younger on average than are partisans. Fewer than half of independents \n(37%) are ages 50 and older; among those who identify as Democrats, 48% are 50 and older, as are \na majority (54%) of those who identify as Republicans. \nDemocratic-leaning independents are younger than other independents or partisans. Nearly a \nthird (31%) are younger than 30, compared with 21% of Republican-leaning independents and just \n19% and 14%, respectively, among those who identify as Democrats and Republicans. \n \n \n",
+        "17": "17 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nBy contrast, moderates continue to make up the largest share of independents who do not lean to a \nparty. Nearly half of independents who do not lean to a party describe their views as moderate, \nwhile 24% are conservatives and 18% are liberals. These numbers have changed little since 2000. \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n",
+        "22": "22 \nPEW RESEARCH CENTER \nwww.pewresearch.org \n \n \n \n \n \n \n \n \n \nCompared with partisans, independents are younger and more likely to be men  \n% of each group who are (figures read down) \n \nRepublican \nDemocrat \nIndependent \n \nLean Republican \nLean Democrat \nNo Lean  \nMale \n51 \n40 \n56 \n \n64 \n51 \n55 \nFemale \n49 \n60 \n44 \n \n36 \n49 \n45 \n \n100 \n100 \n100 \n \n100 \n100 \n100 \n \nWhite \n83 \n51 \n61 \n \n73 \n56 \n50 \nBlack \n2 \n22 \n9 \n \n4 \n12 \n9 \nHispanic \n7 \n18 \n18 \n \n13 \n19 \n23 \nOther \n5 \n8 \n10 \n \n8 \n11 \n12 \n \n \n \n \n \n \n \n \nAges  \n18-29 \n14 \n19 \n25 \n \n21 \n31 \n18 \n30-49 \n30 \n31 \n37 \n \n34 \n36 \n41 \n50-64 \n29 \n27 \n23 \n \n27 \n19 \n24 \n65+ \n25 \n21 \n14 \n \n16 \n13 \n14 \n \n \n \n \n \n \n \n \nHS or less \n41 \n35 \n38 \n \n40 \n34 \n46 \nSome coll \n34 \n30 \n31 \n \n32 \n31 \n29 \nColl grad \n20 \n24 \n23 \n \n21 \n26 \n18 \nPostgrad  \n5 \n11 \n8 \n \n7 \n9 \n7 \nSource: Annual total of 2018 Pew Research Center survey data (U.S. adults). \nPEW RESEARCH CENTER \n"
+      },
+      "independently_checked_but_unattached_pages": [],
+      "useful_new_source_pages": [
+        1
+      ],
+      "irrelevant_to_target_new_pages": [
+        2,
+        3,
+        17
+      ],
+      "findings": [
+        "The updated 2024-election query is actually passed to candidate_pool and selection; the chosen p1/p2 are then attached to the next grounding call, and p3/p17 to the final call.",
+        "New p1 really states the March 2019 recommended citation. It supplies a relevant publication-date check, not a missing 2024 turnout operand.",
+        "Grounding statements that the document explicitly excludes 2024, and constraints that the document explicitly states it cannot provide 2024 election data, are not literal claims in the cited original pages. They are temporal inferences, partly already present in A.",
+        "The p22 quote describes the displayed demographic table source; the statement All demographic tables overstates what this one page proves.",
+        "Final cites new p1 alongside existing p4/p5/p22; revise=false preserves A. Other added pages contribute no cited target fact. The broad no-data conclusion is not an exhaustive full-document absence verification."
+      ],
+      "quoted_data_fact_check": "Final p1 publication date and the p4/p5/p22 source/year quotes correspond to original text. Some statement scopes exceed the narrow quote; no fabricated numeric operand found in the checked final facts.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0001",
+      "policy": "generic",
+      "input": {
+        "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+        "answer": "Latinos interviewed by cellphone",
+        "evidence_pages": [
+          19,
+          20
+        ],
+        "answer_format": "Str"
+      },
+      "trace_row_sha256": "d1802c077f9ec7c2c0eaf0e3266c7789d8c67902c50036b788eb73bf71fc8ff9",
+      "source_pdf_sha256": "10e57152f44d1a2b2d5325c4aafec4970b573b672ab253fb233731f327e7856c",
+      "initial_pages": [
+        5,
+        15,
+        17,
+        19,
+        20
+      ],
+      "new_pages": [
+        3,
+        7,
+        10,
+        21
+      ],
+      "final_pages": [
+        3,
+        5,
+        7,
+        10,
+        15,
+        17,
+        19,
+        20,
+        21
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Search for any other mentions of 'foreign born' or 'cellphone' in the document to ensure completeness, though Page 19 appears to contain all necessary data.",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            21,
+            10
+          ],
+          "selection_result": {
+            "selected_pages": [
+              21,
+              10
+            ],
+            "reported_pages": [],
+            "parse_valid": false,
+            "fallback": true,
+            "parser_notes": [
+              "missing_or_malformed_final_selected_pages_tag"
+            ]
+          },
+          "selection_finish_reason": "stop",
+          "read_pages_after": [
+            5,
+            10,
+            15,
+            17,
+            19,
+            20,
+            21
+          ],
+          "actual_consumer_stage": "grounding",
+          "actual_consumer_pages": [
+            5,
+            10,
+            15,
+            17,
+            19,
+            20,
+            21
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 10,
+              "sha256": "5de140df91abec38d3de8612219d29a8b88536ff5f746d092e2015cbe584bdbd",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0010.png",
+              "fresh_original_render_sha256": "5de140df91abec38d3de8612219d29a8b88536ff5f746d092e2015cbe584bdbd"
+            },
+            {
+              "page": 21,
+              "sha256": "a892ef0a426f6ba1871141767b37e558f7a31bdd32f5b2bce5508d0e476c7002",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0021.png",
+              "fresh_original_render_sha256": "a892ef0a426f6ba1871141767b37e558f7a31bdd32f5b2bce5508d0e476c7002"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "The survey included 795 foreign-born respondents in its sample.",
+              "quote": "For the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 were foreign born (excluding Puerto Rico).",
+              "entity": "Foreign born respondents",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "795",
+              "unit": "respondents",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            {
+              "id": "f2",
+              "statement": "The survey included 1,051 cellphone interviews in its sample.",
+              "quote": "The sample consisted of a landline sampling frame (yielding 449 completed interviews) and a cellphone sampling frame (1,051 interviews).",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "1,051",
+              "unit": "interviews",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            {
+              "id": "f3",
+              "statement": "The total sample size for the survey was 1,500 Latino respondents.",
+              "quote": "Results for this study are based on telephone interviews... among a nationally representative sample of 1,500 Latino respondents ages 18 and older.",
+              "entity": "Total Latino respondents",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "1,500",
+              "unit": "respondents",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            {
+              "id": "f4",
+              "statement": "The survey included 705 U.S.-born respondents in its sample.",
+              "quote": "For the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 were foreign born (excluding Puerto Rico).",
+              "entity": "U.S. born respondents",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "705",
+              "unit": "respondents",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            }
+          ],
+          "state_parse_valid": true
+        },
+        {
+          "round": 2,
+          "query": "Search for any other mentions of 'foreign born' or 'cellphone' in the document to ensure completeness, though Page 19 appears to contain all necessary data.",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            7,
+            3
+          ],
+          "selection_result": {
+            "selected_pages": [
+              7,
+              3
+            ],
+            "reported_pages": [],
+            "parse_valid": false,
+            "fallback": true,
+            "parser_notes": [
+              "missing_or_malformed_final_selected_pages_tag"
+            ]
+          },
+          "selection_finish_reason": "length",
+          "read_pages_after": [
+            3,
+            5,
+            7,
+            10,
+            15,
+            17,
+            19,
+            20,
+            21
+          ],
+          "actual_consumer_stage": "final",
+          "actual_consumer_pages": [
+            3,
+            5,
+            7,
+            10,
+            15,
+            17,
+            19,
+            20,
+            21
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 3,
+              "sha256": "9cdf05625f93aebbe4a2f39e1a9a244aa56c32a183fdec3a1f2ca6207bb093f7",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0003.png",
+              "fresh_original_render_sha256": "9cdf05625f93aebbe4a2f39e1a9a244aa56c32a183fdec3a1f2ca6207bb093f7"
+            },
+            {
+              "page": 7,
+              "sha256": "1c3356b72d7d8f7b5c05402db4b970f08b93b1089135adb516f82b9a34f8318e",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0007.png",
+              "fresh_original_render_sha256": "1c3356b72d7d8f7b5c05402db4b970f08b93b1089135adb516f82b9a34f8318e"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "The survey sample included 795 foreign-born respondents.",
+              "quote": "For the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 were foreign born (excluding Puerto Rico).",
+              "entity": "Foreign born respondents",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "795",
+              "unit": "respondents",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            {
+              "id": "f2",
+              "statement": "The survey sample included 1,051 cellphone interviews.",
+              "quote": "The sample consisted of a landline sampling frame (yielding 449 completed interviews) and a cellphone sampling frame (1,051 interviews).",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "1,051",
+              "unit": "interviews",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            {
+              "id": "f3",
+              "statement": "The total number of cellphone interviews recorded in the 'Interviews by Strata' table is 1,051.",
+              "quote": "Total Interviews ... 1,051",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "1,051",
+              "unit": "interviews",
+              "basis": "Table 'Interviews by Strata'",
+              "page": 20
+            }
+          ],
+          "state_parse_valid": true
+        }
+      ],
+      "final_observation": {
+        "revised": false,
+        "requested_revise": false,
+        "supporting_pages": [],
+        "new_page_support": [],
+        "reason": "No revision is required. The baseline answer correctly identifies that the number of cellphone interviews (1,051) exceeds the number of foreign-born respondents (795). All supporting facts are confirmed on Pages 19 and 20, which were part of the newly read pages. No conflicting or additional information was found in the newly reviewed pages (Pages 3, 7, 10, 21) that would alter the conclusion.",
+        "parser_notes": [
+          "revision_rejected_invalid_or_inconsistent_arithmetic"
+        ],
+        "calculation_check": {
+          "provided": true,
+          "checked": false,
+          "valid": false,
+          "reported": {
+            "expression": "1051 > 795",
+            "result": 1051
+          },
+          "scope": "arithmetic consistency only, not operand provenance or units",
+          "reason": "invalid_arithmetic:ValueError:forbidden_expression_node"
+        },
+        "checked_facts": [
+          {
+            "fact": {
+              "id": "f1",
+              "statement": "The survey sample included 795 foreign-born respondents.",
+              "quote": "For the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 were foreign born (excluding Puerto Rico).",
+              "entity": "Foreign born respondents",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "795",
+              "unit": "respondents",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f2",
+              "statement": "The survey sample included 1,051 cellphone interviews.",
+              "quote": "The sample consisted of a landline sampling frame (yielding 449 completed interviews) and a cellphone sampling frame (1,051 interviews).",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "1,051",
+              "unit": "interviews",
+              "basis": "Text under 'Methodology' section",
+              "page": 19
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f3",
+              "statement": "The total number of cellphone interviews recorded in the 'Interviews by Strata' table is 1,051.",
+              "quote": "Total Interviews ... 1,051",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Sample count",
+              "value": "1,051",
+              "unit": "interviews",
+              "basis": "Table 'Interviews by Strata'",
+              "page": 20
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": false,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          }
+        ]
+      },
+      "source_page_text": {
+        "3": "2 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nTable of Contents \nAbout Pew Research Center \n1 \nOverview \n3 \n1. Latinos are increasingly positive about current finances, but many say family income is not \nkeeping pace with cost of living \n8 \nViews of current personal finances rebound \n8 \nFor many Latinos, family income is not keeping pace with the cost of living \n10 \n2. Latinos are optimistic about their finances in the next year and upward economic mobility for \ntheir children \n12 \nFinances expected to improve in the next year \n12 \nLatinos see upward economic mobility for their children \n16 \nAcknowledgments \n17 \nMethodology \n18 \nAppendix A: References \n21 \nAppendix B: 2015 National Survey of Latinos Topline \n23 \n",
+        "5": "4 \nPEW RESEARCH CENTER \nwww.pewresearch.org \n61% say they expect their family’s financial situation to improve, up from 56% who said this in \n2008. \nLatino adults also see upward mobility in their children’s \nfutures. Fully 72% say they expect their children will be \nbetter off financially than they themselves are now.2  \nThese findings emerge from the 2015 National Survey of \nLatinos, a nationally representative bilingual telephone \nsurvey of 1,500 adults conducted on both landline and \ncellular telephones. It was fielded from Oct. 21 to Nov. 30, \n2015, and has a margin of error of plus or minus 3.3 \npercentage points at the 95% confidence level. \nThe nation’s Latino population is its largest minority \ngroup, numbering 55.3 million in 2014. They are also one \nof its fastest-growing groups – the U.S. Latino population \ngrew 57% between 2000 and 2014. With this fast \ndemographic growth has come a growing impact on the \nnation’s economy. Between 2009 and 2013, Latinos \naccounted for 43.4% of total jobs growth, with U.S.-born \nLatinos driving most of that job growth. And the group’s \npurchasing power is on the rise. According to the \nUniversity of Georgia’s Selig Center for Economic \nGrowth, the purchasing power of the U.S. Latino \ncommunity was $1.3 trillion in 2014, a gain of 155% since \n2000 and higher than that of blacks ($1.1 trillion) and Asians ($770 billion).  \n \n \n                                                     \n2 This finding is little changed from 2009, when 75% of Latino adults ages 26 and older said they expect their children will be better off \nfinancially than they themselves are. \n \nLatinos see economic upward \nmobility for their children \n% of Latinos who say, in their lifetime, their \nchildren will be ... financially than they \nthemselves are now \n \nNote: Volunteered responses of “Don’t have \nchildren/don’t plan to have children” and “Don’t \nknow/refused” shown but not labeled. \nSource: National Survey of Latinos conducted Oct. \n21-Nov. 30, 2015. \n“Latinos Increasingly Confident in Personal \nFinances, See Better Economic Times Ahead” \nPEW RESEARCH CENTER \n72% \n16% \n5% \nLess \nwell off \nAbout the \nsame \nBetter off \n",
+        "7": "6 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nNonetheless, Hispanics remain upbeat about national economic conditions. According to a \nDecember 2015 Pew Research Center survey of U.S. adults, 35% of Hispanics said economic \nconditions today are good or excellent, a higher share than among whites (25%). And the same \nsurvey shows that one-third of Hispanics (34%) say U.S. economic conditions will be better in the \ncoming year, a share about twice as high as seen among other groups of Americans. \nEconomic issues have long been among the top issues identified by Hispanics when asked about \nthose that are more important to them personally. For example, in 2014, the issues of education \nand the economy and jobs were rated more important than health care and immigration among \nregistered voters. And on such issues as the minimum wage, Hispanics are more likely than the \ngeneral U.S. public to support an increase – 84% versus 73%, according to the Pew Research \nCenter’s December 2015 survey. \nLatinos lag behind U.S. public on income and wealth and have higher poverty rates  \n \nNote: Shaded areas mark recessions. The Great Recession was from December 2007 to June 2009. In 2001, a recession ran from March to \nNovember. The lines break after 2013 because the income question was redesigned. \nSource: For real median household income and the poverty rate, U.S. Census Bureau. For median net worth, Pew Research Center tabulations \nof the Survey of Consumer Finances public-use data. \n“Latinos Increasingly Confident in Personal Finances, See Better Economic Times Ahead” \nPEW RESEARCH CENTER \n",
+        "10": "9 \nPEW RESEARCH CENTER \nwww.pewresearch.org \ndescribe their personal finances as “excellent” \nor “good.”  \nThe gap has closed significantly since 2008 \nwhen the difference between Latinos and the \npublic stood at 18 percentage points (41% for \nall Americans and 23% of Latinos), roughly the \nsame-sized gap as in earlier years. \nLooking back to before the recession reveals \nanother striking difference between Hispanic \neconomic perceptions and those of the U.S. \npopulation as a whole. Latino views of their \nfinancial situation are more positive now than \nthey were in 2004, when roughly a third (31%) \nrated their financial condition as excellent or \ngood. By contrast, the public’s view of its \nfinances is lower now than in 2004, when \nabout half (51%) had a positive view. \nMost key Latino demographic subgroups \nsee gains in personal finance ratings since \n2008 \nAn analysis of 2008 and 2015 survey data \nfinds that Latino perceptions of their economic \nwell-being have increased among most major \nLatino demographic subgroups. \nYounger Hispanic adults tended to have bigger \ngains than older Hispanics. \nAbout half (48%) of Latinos ages 18 to 29 \nreport that they were in excellent or good \nfinancial shape in 2015, a 27 percentage point \nincrease from 2008 and more than double the \nshare who had a similarly positive view of their \nRatings of personal finances improve \namong most Latino groups \n% who say their personal financial situation is in \n“excellent” or “good” shape \n \nNote: Percentage point change calculated before rounding. Data for \nsecond- and third-generation Hispanics not available for 2008. \nSource: National Survey of Latinos conducted Oct. 21-Nov. 30, \n2015; surveys conducted Dec. 8-13, 2015, and Oct. 9-12, 2008. \n“Latinos Increasingly Confident in Personal Finances, See Better \nEconomic Times Ahead” \nPEW RESEARCH CENTER \n43 \n40 \n50 \n31 \n46 \n53 \n40 \n41 \n23 \n39 \n56 \n48 \n36 \n40 \n37 \n41 \n23 \n33 \n14 \n24 \n22 \n11 \n23 \n39 \n21 \n22 \n26 \n28 \nGeneral\npopulation\nAll Latinos\nU.S. born\nForeign\nborn\n2nd generation\n3rd generation or\nhigher\nMale\nFemale\nLess than\nhigh school\nHigh school\ngraduate\nSome college\nor more\nAges 18-29\n30-49\n50-64\n65 and\nolder\n2015\n2008\nChange \n'08-'15 \n+2 \n+17 \n+17 \n+18 \n+16 \n+18 \n+12 \n+16 \n+17 \n3rd generation \nor higher \n+27 \n+14 \n+14 \n+9 \nAmong Latinos \nn/a \nn/a \nn/a \nn/a \nHigh school \ngraduate \nSome college \nor more \nGeneral \npopulation \n65 and \nolder \nForeign \nborn \n",
+        "15": "14 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nupbeat about their short-term economic future than were younger and middle-aged Hispanics.  \nAbout six-in-ten Latinos 65 years old or older (59%) say they expect their family’s finances to \nimprove “a lot” or “some” in the coming year, an increase of 7 percentage points since 2008. By \ncontrast, nine-in-ten Hispanic adults under the age of 30 expect their financial condition to get \nbetter, a 13-point rise. The gains in economic optimism are similarly large among Latinos ages 30 \nto 49 and 50 to 64 (+16 points for each group). Americans with more education fared better during \nthe Great Recession and were the quickest to recover, a trend reflected in the changes in Latinos’ \nexpectations for their family finances.  \nAccording to the latest survey, those who had completed some college expressed somewhat more \nconfidence in their economic future than those with less than a high school diploma; fully 85% of \ncollege-educated Latinos expect improvements in the year ahead compared with 80% of high \nschool graduates and 77% of Latinos with less than a high school education. \nMoreover, economic optimism has grown roughly twice as fast since 2008 among Latinos who had \ncompleted some college (+20 percentage points) than among those with a high school diploma \n(+9) or less education (+11). \nTurning to other demographic groups, the latest survey finds that both Latino men (+18 points) \nand Latina women (+11) are more optimistic about their finances now than they were seven years \nago. Among U.S.-born and immigrant Hispanics, hopeful views of their family’s finances rose by \n14 percentage points to 81% in each group.\n",
+        "17": "16 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nThe optimism Hispanics hold about their \npersonal finances extends to their children’s \nfinancial future. About seven-in-ten (72%) \nHispanic adults expect their children will be \nbetter off financially than they themselves are, \nwhile 16% expect their children’s financial \nsituation will be about the same as theirs. At \nthe same time, 75% of immigrant adults and \n70% of U.S.-born adults expect their children \nwill be better off. \nViews also differ by age, with older Latinos \nmore pessimistic about their children’s \nfinancial futures than younger Latinos. Among \nthose ages 65 and older, 52% say their children \nwill be better off than themselves. By \ncomparison, 75% of Latinos ages 18 to 29 have \nsimilar expectations of their children, as do \n76% of those ages 30 to 49 and 70% of those \nages 50 to 64. Among those ages 65 and older, \n13% say their children will be less well off, \nhigher than among Latinos ages 18 to 29 and \n30 to 49. \nThere are differences by educational \nattainment among Latinos. Among those with \nat least some college experience, 69% expect \ntheir children will be better off financially, \nwith a similar share (71%) of those with less \nthan a high school education saying the same. \nHowever, Latino high school graduates are \nmore optimistic than those with some college \nexperience or more, with 79% predicting that \ntheir children will be better off financially. \nMost Latinos optimistic about their \nchildren’s financial future \n% of Latinos who say, in their lifetimes, their children \nwill be … compared with themselves  \n \nNote: Percentage point change calculated before rounding. \nVolunteered responses of “Don’t have children/Don’t plan to have \nchildren” and “Don’t know/refused” not shown. \nSource: National Survey of Latinos conducted Oct. 21-Nov. 30, \n2015. \n“Latinos Increasingly Confident in Personal Finances, See Better \nEconomic Times Ahead” \nPEW RESEARCH CENTER \n5 \n6 \n5 \n5 \n6 \n6 \n5 \n4 \n4 \n7 \n3 \n4 \n7 \n13 \n72 \n70 \n75 \n72 \n68 \n72 \n73 \n71 \n79 \n69 \n75 \n76 \n70 \n52 \nAll Hispanics\nU.S. born\nForeign born\n2nd generation\n3rd generation\nMale\nFemale\nLess than\nhigh school\nHigh school\ngraduate\nSome college\nor more\nAges 18-29\n30-49\n50-64\n65 and older\nLess well-off\nBetter off\nAbout \nthe same \n16 \n17 \n16 \n15 \n17 \n18 \n14 \n17 \n18 \n14 \n16 \n23 \n16 \n3rd generation \nor higher \n18 \nAll Hispanics \nSome college \nor more \nForeign \nborn \nHigh school \ngraduate \n65 and \nolder \n",
+        "19": "18 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nMethodology \nResults for this study are based on telephone interviews conducted by SSRS, an independent \nresearch company, for the Pew Research Center among a nationally representative sample of 1,500 \nLatino respondents ages 18 and older. It was conducted on cellular and landline telephones from \nOct. 21 through Nov. 30, 2015. \nFor the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 \nwere foreign born (excluding Puerto Rico). For results based on the total sample, one can say with \n95% confidence that the error attributable to sampling is plus or minus 3.3 percentage points. \nFor this survey, SSRS used a staff of bilingual English- and Spanish-speaking interviewers who, \nwhen contacting a household, were able to offer respondents the option of completing the survey \nin either language. A total of 679 respondents (45%) were surveyed in Spanish, and 821 \nrespondents (55%) were interviewed in English. Any person ages 18 or older who said he or she \nwas of Latino origin or descent was eligible to complete the survey. \nTo ensure the highest possible coverage of the eligible population, the study employed a dual-\nframe landline/cellular telephone design. The sample consisted of a landline sampling frame \n(yielding 449 completed interviews) and a cellphone sampling frame (1,051 interviews).4 Both the \nlandline and cellphone sampling frames used a stratified sampling design, oversampling areas \nwith higher densities of Latino residents. Overall the study employed six strata. Landline and \ncellphone samples were provided by Marketing Systems Group (MSG). \nFor the landline sampling frame, the sample was compared with InfoUSA and Experian landline \nhousehold databases, and phone numbers associated with households that included persons with \nknown Latino surnames were subdivided into a surname stratum. The remaining, unmatched and \n                                                     \n4 According to calculations by the National Center for Health Statistics National Health Interview Survey (NHIS), from January to June 2015, \n59% of Hispanic adults were living in wireless-only households and 15% were in wireless-mostly households (Blumberg and Luke, 2015). \n2015 National Survey of Latinos details \n \nSample size \n \nMargin of error \n95% confidence level \n \n \n \nTotal Latinos \n1,500 \n \n+/- 3.3% points \nU.S. born (incl. PR) \n705 \n \n+/- 4.8% points \nForeign born (excl. PR) \n795 \n \n+/- 4.4% points \nPEW RESEARCH CENTER \n",
+        "20": "19 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nunlisted landline sample was used to generate a stratum with a high incidence of Latinos, based \nupon the share of Latinos in the sample telephone exchange. \nIt is important to note that the existence of a surname stratum does not mean the survey was \nexclusively a surname sample design. The sample is RDD (random-digit-dial), with the randomly \nselected telephone numbers divided by whether or not they were found to be associated with a \nSpanish surname. This was done to ease administration by allowing for more effective assignment \nof interviewers and labor hours, as well as to increase the efficiency of the sample. \nMSG’s GENESYS sample generation system was used to generate the cellphone sample, which was \ndivided into high and medium strata, based upon the share of Latinos in the sample telephone \narea code. \nSamples for the low-incidence landline and low-incidence cell strata were drawn from previously \ninterviewed respondents in SSRS’s weekly dual-frame Excel omnibus survey. Respondents who \nindicated they were Latino on the omnibus survey were eligible to be re-contacted for this survey. \nAltogether, a total of 293 previously interviewed respondents were included in this sample. \n \n \n \nInterviews by Strata \n \nLandline \n \nCellphone \nTotal Interviews \nEstimated % among U.S. \nLatino population \n \nTotal Interviews \nEstimated % among U.S. \nLatino population \n \n \n \n \n \nSurname \n224 (50%) \n27% \n \n \n \nHigh \n90 (20%) \n30% \n \n630 (60%) \n33% \nMedium \n \n \n \n263 (25%) \n33% \nLow \n135 (30%) \n43% \n \n158 (15%) \n33% \nTotal \n449 \n \n \n1,051 \n \nNote: “Total Interviews” include the prescreened omnibus interviews that were not subject to geographic stratification. The estimated \npopulation breakdown is based on counts from the 2013 American Community Survey. The over- or under-sampling of strata was corrected in \nweighting.  \nPEW RESEARCH CENTER \n",
+        "21": "20 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nA multistage weighting procedure was used to ensure an accurate representation of the national \nHispanic population. \n \nAn adjustment was made for all persons found to possess both a landline and a cellphone, as \nthey were more likely to be sampled than were respondents who possessed only one phone \ntype. This adjustment also took into account the different sampling rate in the landline and \ncellphone samples.  \n \n \nThe sample was corrected for a potential bias associated with re-contacting previously \ninterviewed respondents in low-incidence strata.  \n \n \nThe sample was corrected for within-household selection in landline interviews, which \ndepended upon the number of Latino adults living in the household.  \n \n \nThe sample was corrected for the oversampling of telephone number exchanges known to have \nhigher densities of Latinos and the corresponding undersampling of exchanges known to have \nlower densities of Latinos.  \n \n \nFinally, the data were put through a post-stratification sample balancing routine. The post-\nstratification weighting utilized estimates of the U.S. adult Hispanic population based on the \n2013 U.S. Census Bureau’s American Community Survey, on gender, age, education, Census \nregion, heritage and years in the U.S. Phone status of the U.S. adult Hispanic population (i.e., \ncellphone only, dual/landline only) is based on estimates from the January-June 2015 \nNational Health Interview Survey conducted by the U.S. Centers for Disease Control and \nPrevention; the density of the Latino population is from the 2010 Census.  \n \n \nWeights are then trimmed to avoid any particular case having too much influence on the \noverall estimates.  \n \n \n \n \n \n"
+      },
+      "independently_checked_but_unattached_pages": [],
+      "useful_new_source_pages": [],
+      "irrelevant_to_target_new_pages": [
+        3,
+        7,
+        10
+      ],
+      "condition_context_new_pages": [
+        21
+      ],
+      "findings": [
+        "Both query strings reach BM25 and the selection prompt, but both selected pairs come from parser fallback; one finish_reason is stop despite invalid selected-page format, and one is length.",
+        "p19 really states 795 foreign-born respondents and a cellphone sampling frame of 1,051 interviews; p20 repeats 1,051 in the cellphone total. These pages were already in A initial_pages.",
+        "Added p21 explains weighting of landline/cellphone sampling and representation, but supplies no missing operand for comparing raw sample counts. Added p3 is contents, p7/p10 concern economic views.",
+        "The final reason calls p19/p20 part of the newly read pages. This conflicts with the trace: new_pages=[3,7,10,21], initial_pages already include 19/20.",
+        "Final declares no support pages and no revision. Its calculation object uses comparison operator >, outside the declared four-arithmetic-operation checker; this is a format/scope limitation, not proof the numeric comparison was wrong."
+      ],
+      "quoted_data_fact_check": "The 795 and 1,051 source facts match original p19/p20. Ellipses and table-label combinations are shortened quotes rather than exact contiguous original sentences. No new operand was acquired.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0008",
+      "policy": "constraint",
+      "input": {
+        "doc_id": "Independents-Report.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "What's the percentage of people who are democrats and voted in the last election compared to the entire population in 2024?",
+        "answer": "Not answerable",
+        "evidence_pages": [],
+        "answer_format": "None"
+      },
+      "trace_row_sha256": "c13eb9ad78c2ef7ca25aa8214921059341d16657262f835b1b44ad527178f22f",
+      "source_pdf_sha256": "bc1d3a07194f0423b4c2771bbb9bea45f80863518734fff7dab0930a6b467858",
+      "initial_pages": [
+        4,
+        5,
+        22
+      ],
+      "new_pages": [
+        8,
+        11,
+        14,
+        23
+      ],
+      "final_pages": [
+        4,
+        5,
+        8,
+        11,
+        14,
+        22,
+        23
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Search for '2024 election' or '2024 midterm' to find data on voter turnout for the most recent election cycle.",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            14,
+            11
+          ],
+          "selection_result": {
+            "selected_pages": [
+              14,
+              11
+            ],
+            "reported_pages": [],
+            "parse_valid": false,
+            "fallback": true,
+            "parser_notes": [
+              "missing_or_malformed_final_selected_pages_tag"
+            ]
+          },
+          "selection_finish_reason": "length",
+          "read_pages_after": [
+            4,
+            5,
+            11,
+            14,
+            22
+          ],
+          "actual_consumer_stage": "grounding",
+          "actual_consumer_pages": [
+            4,
+            5,
+            11,
+            14,
+            22
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 11,
+              "sha256": "517a7d907bc7c126145b693f157ec93b18a32e9b192fb6c32ea3636d641751f1",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0011.png",
+              "fresh_original_render_sha256": "517a7d907bc7c126145b693f157ec93b18a32e9b192fb6c32ea3636d641751f1"
+            },
+            {
+              "page": 14,
+              "sha256": "68739dfc15f57a0c990265409385aabb18f1b563f655071fa09a3857da7d1596",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0014.png",
+              "fresh_original_render_sha256": "68739dfc15f57a0c990265409385aabb18f1b563f655071fa09a3857da7d1596"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "In the 2018 midterm election, 59% of Democrats reported voting.",
+              "quote": "59",
+              "entity": "Democrats",
+              "year": "2018",
+              "metric": "voted",
+              "value": "59",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Nov. 7-16, 2018",
+              "page": 4
+            },
+            {
+              "id": "f2",
+              "statement": "In the 2018 midterm election, 48% of Democratic-leaning independents reported voting.",
+              "quote": "48",
+              "entity": "Democratic-leaning independents",
+              "year": "2018",
+              "metric": "voted",
+              "value": "48",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Nov. 7-16, 2018",
+              "page": 4
+            }
+          ],
+          "state_parse_valid": true
+        },
+        {
+          "round": 2,
+          "query": "Search for '2024 election' or '2024 midterm' to find data on voter turnout for the most recent election cycle.",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            8,
+            23
+          ],
+          "selection_result": {
+            "selected_pages": [
+              8,
+              23
+            ],
+            "reported_pages": [],
+            "parse_valid": false,
+            "fallback": true,
+            "parser_notes": [
+              "missing_or_malformed_final_selected_pages_tag"
+            ]
+          },
+          "selection_finish_reason": "length",
+          "read_pages_after": [
+            4,
+            5,
+            8,
+            11,
+            14,
+            22,
+            23
+          ],
+          "actual_consumer_stage": "final",
+          "actual_consumer_pages": [
+            4,
+            5,
+            8,
+            11,
+            14,
+            22,
+            23
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 8,
+              "sha256": "e716f48828df9f516dc7dbb1a070f50d1fda7cbc85a6938452b50e92bac2a0a1",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0008.png",
+              "fresh_original_render_sha256": "e716f48828df9f516dc7dbb1a070f50d1fda7cbc85a6938452b50e92bac2a0a1"
+            },
+            {
+              "page": 23,
+              "sha256": "b4831321bf29fb1e9cb01e423b0fd2b7d1c870e75267c75ff462fce1df4b6e2e",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/Independents-Report/page_0023.png",
+              "fresh_original_render_sha256": "b4831321bf29fb1e9cb01e423b0fd2b7d1c870e75267c75ff462fce1df4b6e2e"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "In the 2018 midterm election, 59% of Democrats reported voting.",
+              "quote": "59",
+              "entity": "Democrats",
+              "year": "2018",
+              "metric": "voted",
+              "value": "59",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Nov. 7-16, 2018",
+              "page": 4
+            },
+            {
+              "id": "f2",
+              "statement": "In the 2018 midterm election, 48% of Democratic-leaning independents reported voting.",
+              "quote": "48",
+              "entity": "Democratic-leaning independents",
+              "year": "2018",
+              "metric": "voted",
+              "value": "48",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Nov. 7-16, 2018",
+              "page": 4
+            },
+            {
+              "id": "f3",
+              "statement": "In 2018, 85% of Democrats said the U.S. economic system unfairly favors powerful interests.",
+              "quote": "85",
+              "entity": "Democrats",
+              "year": "2018",
+              "metric": "unfairly favors powerful interests",
+              "value": "85",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Sept. 18-24, 2018",
+              "page": 11
+            }
+          ],
+          "state_parse_valid": true
+        }
+      ],
+      "final_observation": {
+        "revised": false,
+        "requested_revise": false,
+        "supporting_pages": [],
+        "new_page_support": [],
+        "reason": "The document is explicitly dated March 2019 and contains data from the 2018 midterm elections. It does not contain any information about the 2024 election. Therefore, the question cannot be answered based on the provided document.",
+        "parser_notes": [],
+        "calculation_check": {
+          "provided": false,
+          "checked": false,
+          "valid": null,
+          "reason": "no_numeric_consistency_check_requested"
+        },
+        "checked_facts": [
+          {
+            "fact": {
+              "id": "f1",
+              "statement": "In the 2018 midterm election, 59% of Democrats reported voting.",
+              "quote": "59",
+              "entity": "Democrats",
+              "year": "2018",
+              "metric": "voted",
+              "value": "59",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Nov. 7-16, 2018",
+              "page": 4
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": false,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f2",
+              "statement": "In the 2018 midterm election, 48% of Democratic-leaning independents reported voting.",
+              "quote": "48",
+              "entity": "Democratic-leaning independents",
+              "year": "2018",
+              "metric": "voted",
+              "value": "48",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Nov. 7-16, 2018",
+              "page": 4
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": false,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f3",
+              "statement": "In 2018, 85% of Democrats said the U.S. economic system unfairly favors powerful interests.",
+              "quote": "85",
+              "entity": "Democrats",
+              "year": "2018",
+              "metric": "unfairly favors powerful interests",
+              "value": "85",
+              "unit": "%",
+              "basis": "Survey of U.S. adults conducted Sept. 18-24, 2018",
+              "page": 11
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          }
+        ]
+      },
+      "source_page_text": {
+        "1": " \n \n \n \nPolitical Independents: Who They Are, What They ThinkMost ‘lean’ toward a party; ‘true’ independents tend to avoid politics\n \n \nFOR MEDIA OR OTHER INQUIRIES: \nCarroll Doherty, Director of Political Research \nJocelyn Kiley, Associate Director, Research \nBridget Johnson, Communications Manager \n202.419.4372 \nwww.pewresearch.org \n \nRECOMMENDED CITATION \nPew Research Center, March, 2019, “Political \nIndependents: Who They Are, What They Think” \n",
+        "4": "4 \nPEW RESEARCH CENTER \nwww.pewresearch.org \npublic identified as independents. (For more on partisan identification over time, see the 2018 \nreport “Wide Gender Gap, Growing Educational Divide in Voters’ Party Identification.”) \nAn overwhelming majority of independents (81%) continue to “lean” toward either the Republican \nParty or the Democratic Party. Among the public overall, 17% are Democratic-leaning \nindependents, while 13% lean toward the Republican Party. Just 7% of Americans decline to lean \ntoward a party, a share that has changed little in recent years. This is a long-standing dynamic that \nhas been the subject of past analyses, both by Pew Research Center and others. \nIn their political attitudes and views of most issues, independents who lean toward a party are in \ngeneral agreement with those who affiliate with the same party. For example, Republican-leaning \nindependents are less supportive of Donald Trump than are Republican identifiers. Still, about \n70% of GOP leaners approved of his job performance during his first two years in office. \nDemocratic leaners, like Democrats, overwhelmingly disapprove of the president.  \nThere are some issues on which partisan \nleaners – especially those who lean toward the \nGOP – differ substantially from partisans. \nWhile a narrow majority of Republicans (54%) \nopposed same-sex-marriage in 2017, nearly six-\nin-ten Republican-leaning independents (58%) \nfavored allowing gays and lesbians to marry \nlegally. \nYet independents who lean toward one of the \ntwo parties have a strong partisan imprint. \nMajorities of Republican and Democratic \nleaners have a favorable opinion of their own \nparty, and they are almost as likely as \nRepublican and Democratic identifiers to have \nan unfavorable opinion of the opposing party.  \nIndependents stand out from partisans in \nseveral important ways. They are less politically \nengaged than Republicans or Democrats – and \nthis is especially the case among independents \nwho do not lean to a party.  \nIndependents who do not lean to a party \nless likely to say they voted in 2018 \n% who say they …  \n \nNote: Self-reported registration and self-reported voting among all \nadults.  \nSource: Survey of U.S. adults conducted Nov. 7-16, 2018 using the \nonline American Trends Panel.  \nPEW RESEARCH CENTER \n",
+        "5": "5 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nIn a survey conducted last fall, shortly after the midterm elections, partisan leaners were less likely \nthan partisans to say they registered to vote and voted in the congressional elections. About half of \nDemocratic-leaning independents (48%) said they voted, compared with 59% of Democrats. The \ndifferences were comparable between GOP leaners (54% said they voted) and Republicans (61%). \nThose who do not lean toward a party – a group that consistently expresses less interest in politics \nthan partisan leaners – were less likely to say they had registered to vote and much less likely to \nsay they voted. In fact, just a third said they voted in the midterms. \nIn addition, independents differ demographically from partisans. Men constitute a majority (56%) \nof independents. That is higher than the share of men among Republican identifiers (51% are men) \nand much higher than the share of men among Democrats (just 40%).  \nAmong independents, men make up a sizable share (64%) of Republican leaners and a smaller \nmajority (55%) of independents who do not lean. Democratic leaners include roughly equal shares \nof men (51%) and women (49%).  \nIndependents also are younger on average than are partisans. Fewer than half of independents \n(37%) are ages 50 and older; among those who identify as Democrats, 48% are 50 and older, as are \na majority (54%) of those who identify as Republicans. \nDemocratic-leaning independents are younger than other independents or partisans. Nearly a \nthird (31%) are younger than 30, compared with 21% of Republican-leaning independents and just \n19% and 14%, respectively, among those who identify as Democrats and Republicans. \n \n \n",
+        "8": "8 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nIn dependents’ views of\nU.S.\n- Mexico \nbord er wall, other key issues\nOn most issues, independents’ attitudes mirror the views of the overall public. Independents who \nlean toward a party are usually on the same side as those who identify with the same party, but the \nlevel of agreement between leaners and partisans varies depending on the issue.  \nBy a wide margin (62% to 36%), independents oppose Trump’s signature policy proposal, an \nexpansion of the U.S.-Mexico border wall. Democratic-leaning independents overwhelmingly \noppose the border wall (95% disapprove), as do Democratic identifiers (92%).  \nRepublican-leaning independents favor expanding the border wall, though by a smaller margin \nthan Republicans identifiers. GOP leaners favor substantially expanding the wall along the U.S.-\nMexico border by roughly three-to-one (75% to 23%). Among those who affiliate with the \nRepublican Party, the margin is nearly eight-to-one (87% to 11%). \nOverwhelming opposition to expanding U.S.-Mexico border wall among both \nDemocrats and Democratic-leaning independents \n \nNotes: Don’t know responses not shown. For wall, small sample size of non-leaning independents [N=88]. For tariffs and tax law, sample size \nof non-leaning independents insufficient for analysis.    \nSource: Surveys of U.S. adults conducted Sept. 18-24, 2018, and Jan. 9-14, 2019.  \nPEW RESEARCH CENTER \n% who __ of the tax law passed \nby Trump and Congress \n% who think increased tariffs  \nbetween the U.S. and some of \nits trading partners will be … \n% who __ substantially expanding the \nwall along the U.S. border with Mexico  \n",
+        "11": "11 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nDemocrats and Democratic leaners are in sync in opinions \nabout whether the nation’s economic system is generally fair. \nBut there are sharper differences in the views of Republicans \nand GOP leaners. \nA 63% majority of those who identify as Republicans say the \nU.S. economic system is fair to most Americans; fewer than half \nas many (29%) say the system unfairly favors powerful interests. \nGOP leaners are divided: 49% say the system is generally fair, \nwhile nearly as many (46%) say it unfairly favors powerful \ninterests. \nLarge majorities of both Democrats (85%) and Democratic \nleaners (81%) say the U.S. economic system unfairly favors \npowerful interests. Most independents who do not lean toward a \nparty share this view (70%). \n \n \n \n \n \n \n \n \n \n \nGOP leaners, Republicans \ndiffer on fairness of U.S. \neconomic system \n% who say the economic system in \nthis country …  \nNote: Don’t know responses not shown.  \nSource: Survey of U.S. adults conducted \nSept. 18-24, 2018.   \nPEW RESEARCH CENTER \n",
+        "14": "14 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nBroad support among independents for same\n-sex marriage, marijuana \nlegalization\nPublic support for same-sex marriage has grown rapidly over the past decade. In June 2017, a \nmajority of adults (62%) favored allowing gays and lesbians to marry legally, while just 32% were \nopposed. \nIndependents’ views of same-sex-marriage were similar to Democrats’: 73% of Democrats favored \ngay marriage, as did 70% of independents. Among those who identified as Republicans, just 40% \nfavored same-sex marriage, while 54% were opposed. \nIn contrast to Republicans, Republican-leaning independents favored same-sex marriage (58% \nwere in favor, 37% were \nopposed). Support for same-\nsex marriage was higher \namong Democratic-leaning \nindependents than among \nDemocrats (82% vs. 73%). \nPublic support for legalizing \nmarijuana use has followed a \nsimilar upward trajectory in \nrecent years. Currently, 62% of \nthe public says the use of \nmarijuana should be made \nlegal, while 34% say it should \nbe illegal. \nMajorities of both Democrats \n(69%) and independents \n(68%) favor legalizing \nmarijuana; Republicans are \ndivided, with 45% supportive \nof legalization and 51% opposed. Among GOP-leaning independents, a 60% majority favors \nlegalizing marijuana. And a large majority of Democratic-leaning independents (75%) also favors \nmarijuana legalization. \nIndependents about as supportive as Democrats of \nallowing same-sex marriage, legalizing marijuana use  \n% who __ allowing gays and                          Do you think the use of marijuana \nlesbians to marry legally …                             should be made legal, or not? (%) \n \nNote: Don’t know responses not shown. \nSource: Surveys conducted June 8-18 and June 27-July 9, 2017; Sept. 18-24, 2018. \nPEW RESEARCH CENTER \n",
+        "22": "22 \nPEW RESEARCH CENTER \nwww.pewresearch.org \n \n \n \n \n \n \n \n \n \nCompared with partisans, independents are younger and more likely to be men  \n% of each group who are (figures read down) \n \nRepublican \nDemocrat \nIndependent \n \nLean Republican \nLean Democrat \nNo Lean  \nMale \n51 \n40 \n56 \n \n64 \n51 \n55 \nFemale \n49 \n60 \n44 \n \n36 \n49 \n45 \n \n100 \n100 \n100 \n \n100 \n100 \n100 \n \nWhite \n83 \n51 \n61 \n \n73 \n56 \n50 \nBlack \n2 \n22 \n9 \n \n4 \n12 \n9 \nHispanic \n7 \n18 \n18 \n \n13 \n19 \n23 \nOther \n5 \n8 \n10 \n \n8 \n11 \n12 \n \n \n \n \n \n \n \n \nAges  \n18-29 \n14 \n19 \n25 \n \n21 \n31 \n18 \n30-49 \n30 \n31 \n37 \n \n34 \n36 \n41 \n50-64 \n29 \n27 \n23 \n \n27 \n19 \n24 \n65+ \n25 \n21 \n14 \n \n16 \n13 \n14 \n \n \n \n \n \n \n \n \nHS or less \n41 \n35 \n38 \n \n40 \n34 \n46 \nSome coll \n34 \n30 \n31 \n \n32 \n31 \n29 \nColl grad \n20 \n24 \n23 \n \n21 \n26 \n18 \nPostgrad  \n5 \n11 \n8 \n \n7 \n9 \n7 \nSource: Annual total of 2018 Pew Research Center survey data (U.S. adults). \nPEW RESEARCH CENTER \n",
+        "23": "23 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nAcknowledgements \nThis report is a collaborative effort based on the input and analysis of the following individuals: \nResearch team \nCarroll Doherty, Director, Political Research \nJocelyn Kiley, Associate Director, Political Research \nAlec Tyson, Senior Researcher \n \n \nBradley Jones, Research Associate \n \nBaxter Oliphant, Research Associate  \n \nHannah Hartig, Research Analyst \n \nAmina Dunn, Research Assistant \nJohn LaLoggia, Research Assistant \nHaley Davie, Intern \n \nCommunications and editorial \nBridget Johnson, Communications Manager \n \nGraphic design and web publishing \nAlissa Scheller, Information Graphics \nDesigner \n \n \n \n \n"
+      },
+      "independently_checked_but_unattached_pages": [
+        1
+      ],
+      "useful_new_source_pages": [],
+      "irrelevant_to_target_new_pages": [
+        8,
+        11,
+        14,
+        23
+      ],
+      "findings": [
+        "Both selections use fallback after length; the query still reaches BM25 and the selection prompt. Fallback pages are actually attached to subsequent image calls.",
+        "59 and 48 are visually present in p4 for Democrat and Lean Dem 2018 turnout. New p11 really shows 85% of Democrats say the economic system unfairly favors powerful interests, with September 2018 source.",
+        "The true p11 85% fact is irrelevant to the missing 2024-turnout condition. It must not be counted as useful target evidence merely because it is new and grounded.",
+        "The final reason says explicitly dated March 2019, but no attached page is the p1 cover. The independently checked cover confirms the date in the PDF; it does not validate the model sourcing that date from this arm original-page inputs.",
+        "No supporting_pages or new_page_support are declared; revise=false preserves A. The final facts include the irrelevant p11 statistic and do not establish a new 2024 operand."
+      ],
+      "quoted_data_fact_check": "The checked numeric quotes are real on the cited pages. The new one concerns another metric; publication-date sourcing in the reason is unsupported by the attached page set.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0001",
+      "policy": "constraint",
+      "input": {
+        "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+        "answer": "Latinos interviewed by cellphone",
+        "evidence_pages": [
+          19,
+          20
+        ],
+        "answer_format": "Str"
+      },
+      "trace_row_sha256": "96d4f134357ccd9b068e8aa6a5b2198648c951cf6ec16f2643691be50a908171",
+      "source_pdf_sha256": "10e57152f44d1a2b2d5325c4aafec4970b573b672ab253fb233731f327e7856c",
+      "initial_pages": [
+        5,
+        15,
+        17,
+        19,
+        20
+      ],
+      "new_pages": [
+        1,
+        2,
+        3,
+        10
+      ],
+      "final_pages": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15,
+        17,
+        19,
+        20
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": true,
+          "selected_pages": [
+            10,
+            3
+          ],
+          "selection_result": {
+            "selected_pages": [
+              10,
+              3
+            ],
+            "reported_pages": [],
+            "parse_valid": false,
+            "fallback": true,
+            "parser_notes": [
+              "missing_or_malformed_final_selected_pages_tag"
+            ]
+          },
+          "selection_finish_reason": "length",
+          "read_pages_after": [
+            3,
+            5,
+            10,
+            15,
+            17,
+            19,
+            20
+          ],
+          "actual_consumer_stage": "grounding",
+          "actual_consumer_pages": [
+            3,
+            5,
+            10,
+            15,
+            17,
+            19,
+            20
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 3,
+              "sha256": "9cdf05625f93aebbe4a2f39e1a9a244aa56c32a183fdec3a1f2ca6207bb093f7",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0003.png",
+              "fresh_original_render_sha256": "9cdf05625f93aebbe4a2f39e1a9a244aa56c32a183fdec3a1f2ca6207bb093f7"
+            },
+            {
+              "page": 10,
+              "sha256": "5de140df91abec38d3de8612219d29a8b88536ff5f746d092e2015cbe584bdbd",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0010.png",
+              "fresh_original_render_sha256": "5de140df91abec38d3de8612219d29a8b88536ff5f746d092e2015cbe584bdbd"
+            }
+          ],
+          "accepted_state_facts": [],
+          "state_parse_valid": false
+        },
+        {
+          "round": 2,
+          "query": "Search for clarification on whether the question compares demographic populations (foreign-born vs U.S.-born Latinos) or sampling methods (landline vs cellphone interviews)",
+          "query_matches_candidate_and_selection": true,
+          "query_fallback_to_original": false,
+          "selected_pages": [
+            1,
+            2
+          ],
+          "selection_result": {
+            "selected_pages": [
+              1,
+              2
+            ],
+            "reported_pages": [
+              1,
+              2
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "selection_finish_reason": "stop",
+          "read_pages_after": [
+            1,
+            2,
+            3,
+            5,
+            10,
+            15,
+            17,
+            19,
+            20
+          ],
+          "actual_consumer_stage": "final",
+          "actual_consumer_pages": [
+            1,
+            2,
+            3,
+            5,
+            10,
+            15,
+            17,
+            19,
+            20
+          ],
+          "new_page_image_checks": [
+            {
+              "page": 1,
+              "sha256": "9c05bdbd3f6c83a21756b5ed00cf3e56ec3b5c7be25b2167e475b2b79d381afb",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0001.png",
+              "fresh_original_render_sha256": "9c05bdbd3f6c83a21756b5ed00cf3e56ec3b5c7be25b2167e475b2b79d381afb"
+            },
+            {
+              "page": 2,
+              "sha256": "b2079caeba00a11f278c28c9fd56294492a27d3d1ef14df87f7a904aed27a49e",
+              "cache_path": "/home/yzx/doct/artifacts/pagecache/dpi150/PH_2016.06.08_Economy-Final/page_0002.png",
+              "fresh_original_render_sha256": "b2079caeba00a11f278c28c9fd56294492a27d3d1ef14df87f7a904aed27a49e"
+            }
+          ],
+          "accepted_state_facts": [
+            {
+              "id": "f1",
+              "statement": "In the 2015 National Survey of Latinos, there were 795 foreign-born respondents in the sample.",
+              "quote": "For the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 were foreign born (excluding Puerto Rico)",
+              "entity": "Foreign born Latinos",
+              "year": "2015",
+              "metric": "Population count",
+              "value": "795",
+              "unit": "count",
+              "basis": "Methodology section text",
+              "page": 19
+            },
+            {
+              "id": "f2",
+              "statement": "The study conducted 1,051 cellphone interviews across all strata.",
+              "quote": "Total 1,051 under Cellphone Total Interviews column",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Total interviews",
+              "value": "1051",
+              "unit": "count",
+              "basis": "Interviews by Strata table",
+              "page": 20
+            }
+          ],
+          "state_parse_valid": true
+        }
+      ],
+      "final_observation": {
+        "revised": false,
+        "requested_revise": false,
+        "supporting_pages": [],
+        "new_page_support": [],
+        "reason": "Newly read pages confirm the baseline answer's numerical values but do not resolve the conceptual ambiguity between comparing demographic populations versus sampling methods. The question asks about 'population in the survey', which could refer to either the number of people in each category within the survey sample or the size of the sampling frame used for each method. Since the document does not clarify this distinction, the original answer remains valid based on the available data.",
+        "parser_notes": [
+          "revision_rejected_invalid_or_inconsistent_arithmetic"
+        ],
+        "calculation_check": {
+          "provided": true,
+          "checked": false,
+          "valid": false,
+          "reported": {
+            "expression": "1051 > 795",
+            "result": 1051
+          },
+          "scope": "arithmetic consistency only, not operand provenance or units",
+          "reason": "invalid_arithmetic:ValueError:forbidden_expression_node"
+        },
+        "checked_facts": [
+          {
+            "fact": {
+              "id": "f1",
+              "statement": "In the 2015 National Survey of Latinos, there were 795 foreign-born respondents in the sample.",
+              "quote": "For the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 were foreign born (excluding Puerto Rico)",
+              "entity": "Foreign born Latinos",
+              "year": "2015",
+              "metric": "Population count",
+              "value": "795",
+              "unit": "count",
+              "basis": "Methodology section text",
+              "page": 19
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": true,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          },
+          {
+            "fact": {
+              "id": "f2",
+              "statement": "The study conducted 1,051 cellphone interviews across all strata.",
+              "quote": "Total 1,051 under Cellphone Total Interviews column",
+              "entity": "Cellphone interviews",
+              "year": "2015",
+              "metric": "Total interviews",
+              "value": "1051",
+              "unit": "count",
+              "basis": "Interviews by Strata table",
+              "page": 20
+            },
+            "page_was_attached": true,
+            "quote_is_normalized_contiguous_pdf_text": false,
+            "literal_matching_limit": "False can reflect chart text stored as images, layout, ellipses, or a constructed quote. Human-style inspection findings separately record factual support."
+          }
+        ]
+      },
+      "source_page_text": {
+        "1": " \n \n \nFOR RELEASE JUNE 8, 2016 \n \nBY Mark Hugo Lopez, Rich Morin and Jens Manuel Krogstad  \n \nFOR MEDIA OR OTHER INQUIRIES: \nMark Hugo Lopez, Director of Hispanic Research \nBrian Mahl, Communications Assistant \n202.419.4372 \nwww.pewresearch.org \n \nRECOMMENDED CITATION: Lopez, Mark Hugo, Rich Morin and Jens Manuel Krogstad. 2016. “Latinos Increasingly Confident in \nPersonal Finances, See Better Economic Times Ahead.” Washington, D.C.: Pew Research Center, June. \nNUMBERS, FACTS AND TRENDS SHAPING THE WORLD \n",
+        "2": "1 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nAbout Pew Research Center \nPew Research Center is a nonpartisan fact tank that informs the public about the issues, attitudes \nand trends shaping America and the world. It does not take policy positions. The Center conducts \npublic opinion polling, demographic research, content analysis and other data-driven social \nscience research. It studies U.S. politics and policy; journalism and media; internet, science and \ntechnology; religion and public life; Hispanic trends; global attitudes and trends; and U.S. social \nand demographic trends. All of the Center’s reports are available at www.pewresearch.org. Pew \nResearch Center is a subsidiary of The Pew Charitable Trusts, its primary funder. \n© Pew Research Center 2016 \n \nTerminology  \nThe terms “Latino” and “Hispanic” are used interchangeably in this report.  \nThe terms “whites,” “blacks” and “Asians” are used to refer to single-race, non-Hispanic \ncomponents of their populations.  \n“U.S. born” refers to persons who say they were born in the United States, Puerto Rico or other \nU.S. territories. \n“Foreign born” refers to persons who say they were born outside of the United States, Puerto Rico \nor other U.S. territories. The terms “foreign born” and “immigrant” are used interchangeably. \n",
+        "3": "2 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nTable of Contents \nAbout Pew Research Center \n1 \nOverview \n3 \n1. Latinos are increasingly positive about current finances, but many say family income is not \nkeeping pace with cost of living \n8 \nViews of current personal finances rebound \n8 \nFor many Latinos, family income is not keeping pace with the cost of living \n10 \n2. Latinos are optimistic about their finances in the next year and upward economic mobility for \ntheir children \n12 \nFinances expected to improve in the next year \n12 \nLatinos see upward economic mobility for their children \n16 \nAcknowledgments \n17 \nMethodology \n18 \nAppendix A: References \n21 \nAppendix B: 2015 National Survey of Latinos Topline \n23 \n",
+        "5": "4 \nPEW RESEARCH CENTER \nwww.pewresearch.org \n61% say they expect their family’s financial situation to improve, up from 56% who said this in \n2008. \nLatino adults also see upward mobility in their children’s \nfutures. Fully 72% say they expect their children will be \nbetter off financially than they themselves are now.2  \nThese findings emerge from the 2015 National Survey of \nLatinos, a nationally representative bilingual telephone \nsurvey of 1,500 adults conducted on both landline and \ncellular telephones. It was fielded from Oct. 21 to Nov. 30, \n2015, and has a margin of error of plus or minus 3.3 \npercentage points at the 95% confidence level. \nThe nation’s Latino population is its largest minority \ngroup, numbering 55.3 million in 2014. They are also one \nof its fastest-growing groups – the U.S. Latino population \ngrew 57% between 2000 and 2014. With this fast \ndemographic growth has come a growing impact on the \nnation’s economy. Between 2009 and 2013, Latinos \naccounted for 43.4% of total jobs growth, with U.S.-born \nLatinos driving most of that job growth. And the group’s \npurchasing power is on the rise. According to the \nUniversity of Georgia’s Selig Center for Economic \nGrowth, the purchasing power of the U.S. Latino \ncommunity was $1.3 trillion in 2014, a gain of 155% since \n2000 and higher than that of blacks ($1.1 trillion) and Asians ($770 billion).  \n \n \n                                                     \n2 This finding is little changed from 2009, when 75% of Latino adults ages 26 and older said they expect their children will be better off \nfinancially than they themselves are. \n \nLatinos see economic upward \nmobility for their children \n% of Latinos who say, in their lifetime, their \nchildren will be ... financially than they \nthemselves are now \n \nNote: Volunteered responses of “Don’t have \nchildren/don’t plan to have children” and “Don’t \nknow/refused” shown but not labeled. \nSource: National Survey of Latinos conducted Oct. \n21-Nov. 30, 2015. \n“Latinos Increasingly Confident in Personal \nFinances, See Better Economic Times Ahead” \nPEW RESEARCH CENTER \n72% \n16% \n5% \nLess \nwell off \nAbout the \nsame \nBetter off \n",
+        "10": "9 \nPEW RESEARCH CENTER \nwww.pewresearch.org \ndescribe their personal finances as “excellent” \nor “good.”  \nThe gap has closed significantly since 2008 \nwhen the difference between Latinos and the \npublic stood at 18 percentage points (41% for \nall Americans and 23% of Latinos), roughly the \nsame-sized gap as in earlier years. \nLooking back to before the recession reveals \nanother striking difference between Hispanic \neconomic perceptions and those of the U.S. \npopulation as a whole. Latino views of their \nfinancial situation are more positive now than \nthey were in 2004, when roughly a third (31%) \nrated their financial condition as excellent or \ngood. By contrast, the public’s view of its \nfinances is lower now than in 2004, when \nabout half (51%) had a positive view. \nMost key Latino demographic subgroups \nsee gains in personal finance ratings since \n2008 \nAn analysis of 2008 and 2015 survey data \nfinds that Latino perceptions of their economic \nwell-being have increased among most major \nLatino demographic subgroups. \nYounger Hispanic adults tended to have bigger \ngains than older Hispanics. \nAbout half (48%) of Latinos ages 18 to 29 \nreport that they were in excellent or good \nfinancial shape in 2015, a 27 percentage point \nincrease from 2008 and more than double the \nshare who had a similarly positive view of their \nRatings of personal finances improve \namong most Latino groups \n% who say their personal financial situation is in \n“excellent” or “good” shape \n \nNote: Percentage point change calculated before rounding. Data for \nsecond- and third-generation Hispanics not available for 2008. \nSource: National Survey of Latinos conducted Oct. 21-Nov. 30, \n2015; surveys conducted Dec. 8-13, 2015, and Oct. 9-12, 2008. \n“Latinos Increasingly Confident in Personal Finances, See Better \nEconomic Times Ahead” \nPEW RESEARCH CENTER \n43 \n40 \n50 \n31 \n46 \n53 \n40 \n41 \n23 \n39 \n56 \n48 \n36 \n40 \n37 \n41 \n23 \n33 \n14 \n24 \n22 \n11 \n23 \n39 \n21 \n22 \n26 \n28 \nGeneral\npopulation\nAll Latinos\nU.S. born\nForeign\nborn\n2nd generation\n3rd generation or\nhigher\nMale\nFemale\nLess than\nhigh school\nHigh school\ngraduate\nSome college\nor more\nAges 18-29\n30-49\n50-64\n65 and\nolder\n2015\n2008\nChange \n'08-'15 \n+2 \n+17 \n+17 \n+18 \n+16 \n+18 \n+12 \n+16 \n+17 \n3rd generation \nor higher \n+27 \n+14 \n+14 \n+9 \nAmong Latinos \nn/a \nn/a \nn/a \nn/a \nHigh school \ngraduate \nSome college \nor more \nGeneral \npopulation \n65 and \nolder \nForeign \nborn \n",
+        "15": "14 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nupbeat about their short-term economic future than were younger and middle-aged Hispanics.  \nAbout six-in-ten Latinos 65 years old or older (59%) say they expect their family’s finances to \nimprove “a lot” or “some” in the coming year, an increase of 7 percentage points since 2008. By \ncontrast, nine-in-ten Hispanic adults under the age of 30 expect their financial condition to get \nbetter, a 13-point rise. The gains in economic optimism are similarly large among Latinos ages 30 \nto 49 and 50 to 64 (+16 points for each group). Americans with more education fared better during \nthe Great Recession and were the quickest to recover, a trend reflected in the changes in Latinos’ \nexpectations for their family finances.  \nAccording to the latest survey, those who had completed some college expressed somewhat more \nconfidence in their economic future than those with less than a high school diploma; fully 85% of \ncollege-educated Latinos expect improvements in the year ahead compared with 80% of high \nschool graduates and 77% of Latinos with less than a high school education. \nMoreover, economic optimism has grown roughly twice as fast since 2008 among Latinos who had \ncompleted some college (+20 percentage points) than among those with a high school diploma \n(+9) or less education (+11). \nTurning to other demographic groups, the latest survey finds that both Latino men (+18 points) \nand Latina women (+11) are more optimistic about their finances now than they were seven years \nago. Among U.S.-born and immigrant Hispanics, hopeful views of their family’s finances rose by \n14 percentage points to 81% in each group.\n",
+        "17": "16 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nThe optimism Hispanics hold about their \npersonal finances extends to their children’s \nfinancial future. About seven-in-ten (72%) \nHispanic adults expect their children will be \nbetter off financially than they themselves are, \nwhile 16% expect their children’s financial \nsituation will be about the same as theirs. At \nthe same time, 75% of immigrant adults and \n70% of U.S.-born adults expect their children \nwill be better off. \nViews also differ by age, with older Latinos \nmore pessimistic about their children’s \nfinancial futures than younger Latinos. Among \nthose ages 65 and older, 52% say their children \nwill be better off than themselves. By \ncomparison, 75% of Latinos ages 18 to 29 have \nsimilar expectations of their children, as do \n76% of those ages 30 to 49 and 70% of those \nages 50 to 64. Among those ages 65 and older, \n13% say their children will be less well off, \nhigher than among Latinos ages 18 to 29 and \n30 to 49. \nThere are differences by educational \nattainment among Latinos. Among those with \nat least some college experience, 69% expect \ntheir children will be better off financially, \nwith a similar share (71%) of those with less \nthan a high school education saying the same. \nHowever, Latino high school graduates are \nmore optimistic than those with some college \nexperience or more, with 79% predicting that \ntheir children will be better off financially. \nMost Latinos optimistic about their \nchildren’s financial future \n% of Latinos who say, in their lifetimes, their children \nwill be … compared with themselves  \n \nNote: Percentage point change calculated before rounding. \nVolunteered responses of “Don’t have children/Don’t plan to have \nchildren” and “Don’t know/refused” not shown. \nSource: National Survey of Latinos conducted Oct. 21-Nov. 30, \n2015. \n“Latinos Increasingly Confident in Personal Finances, See Better \nEconomic Times Ahead” \nPEW RESEARCH CENTER \n5 \n6 \n5 \n5 \n6 \n6 \n5 \n4 \n4 \n7 \n3 \n4 \n7 \n13 \n72 \n70 \n75 \n72 \n68 \n72 \n73 \n71 \n79 \n69 \n75 \n76 \n70 \n52 \nAll Hispanics\nU.S. born\nForeign born\n2nd generation\n3rd generation\nMale\nFemale\nLess than\nhigh school\nHigh school\ngraduate\nSome college\nor more\nAges 18-29\n30-49\n50-64\n65 and older\nLess well-off\nBetter off\nAbout \nthe same \n16 \n17 \n16 \n15 \n17 \n18 \n14 \n17 \n18 \n14 \n16 \n23 \n16 \n3rd generation \nor higher \n18 \nAll Hispanics \nSome college \nor more \nForeign \nborn \nHigh school \ngraduate \n65 and \nolder \n",
+        "19": "18 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nMethodology \nResults for this study are based on telephone interviews conducted by SSRS, an independent \nresearch company, for the Pew Research Center among a nationally representative sample of 1,500 \nLatino respondents ages 18 and older. It was conducted on cellular and landline telephones from \nOct. 21 through Nov. 30, 2015. \nFor the full sample, a total of 705 respondents were U.S. born (including Puerto Rico), and 795 \nwere foreign born (excluding Puerto Rico). For results based on the total sample, one can say with \n95% confidence that the error attributable to sampling is plus or minus 3.3 percentage points. \nFor this survey, SSRS used a staff of bilingual English- and Spanish-speaking interviewers who, \nwhen contacting a household, were able to offer respondents the option of completing the survey \nin either language. A total of 679 respondents (45%) were surveyed in Spanish, and 821 \nrespondents (55%) were interviewed in English. Any person ages 18 or older who said he or she \nwas of Latino origin or descent was eligible to complete the survey. \nTo ensure the highest possible coverage of the eligible population, the study employed a dual-\nframe landline/cellular telephone design. The sample consisted of a landline sampling frame \n(yielding 449 completed interviews) and a cellphone sampling frame (1,051 interviews).4 Both the \nlandline and cellphone sampling frames used a stratified sampling design, oversampling areas \nwith higher densities of Latino residents. Overall the study employed six strata. Landline and \ncellphone samples were provided by Marketing Systems Group (MSG). \nFor the landline sampling frame, the sample was compared with InfoUSA and Experian landline \nhousehold databases, and phone numbers associated with households that included persons with \nknown Latino surnames were subdivided into a surname stratum. The remaining, unmatched and \n                                                     \n4 According to calculations by the National Center for Health Statistics National Health Interview Survey (NHIS), from January to June 2015, \n59% of Hispanic adults were living in wireless-only households and 15% were in wireless-mostly households (Blumberg and Luke, 2015). \n2015 National Survey of Latinos details \n \nSample size \n \nMargin of error \n95% confidence level \n \n \n \nTotal Latinos \n1,500 \n \n+/- 3.3% points \nU.S. born (incl. PR) \n705 \n \n+/- 4.8% points \nForeign born (excl. PR) \n795 \n \n+/- 4.4% points \nPEW RESEARCH CENTER \n",
+        "20": "19 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nunlisted landline sample was used to generate a stratum with a high incidence of Latinos, based \nupon the share of Latinos in the sample telephone exchange. \nIt is important to note that the existence of a surname stratum does not mean the survey was \nexclusively a surname sample design. The sample is RDD (random-digit-dial), with the randomly \nselected telephone numbers divided by whether or not they were found to be associated with a \nSpanish surname. This was done to ease administration by allowing for more effective assignment \nof interviewers and labor hours, as well as to increase the efficiency of the sample. \nMSG’s GENESYS sample generation system was used to generate the cellphone sample, which was \ndivided into high and medium strata, based upon the share of Latinos in the sample telephone \narea code. \nSamples for the low-incidence landline and low-incidence cell strata were drawn from previously \ninterviewed respondents in SSRS’s weekly dual-frame Excel omnibus survey. Respondents who \nindicated they were Latino on the omnibus survey were eligible to be re-contacted for this survey. \nAltogether, a total of 293 previously interviewed respondents were included in this sample. \n \n \n \nInterviews by Strata \n \nLandline \n \nCellphone \nTotal Interviews \nEstimated % among U.S. \nLatino population \n \nTotal Interviews \nEstimated % among U.S. \nLatino population \n \n \n \n \n \nSurname \n224 (50%) \n27% \n \n \n \nHigh \n90 (20%) \n30% \n \n630 (60%) \n33% \nMedium \n \n \n \n263 (25%) \n33% \nLow \n135 (30%) \n43% \n \n158 (15%) \n33% \nTotal \n449 \n \n \n1,051 \n \nNote: “Total Interviews” include the prescreened omnibus interviews that were not subject to geographic stratification. The estimated \npopulation breakdown is based on counts from the 2013 American Community Survey. The over- or under-sampling of strata was corrected in \nweighting.  \nPEW RESEARCH CENTER \n"
+      },
+      "independently_checked_but_unattached_pages": [],
+      "useful_new_source_pages": [],
+      "irrelevant_to_target_new_pages": [
+        1,
+        3,
+        10
+      ],
+      "condition_context_new_pages": [
+        2
+      ],
+      "findings": [
+        "First grounding schema is invalid and has no accepted facts, so its query falls back to the original question; first selection also falls back after length. Second grounding has the actual p19/p20 counts; its new query reaches BM25 and selection chooses p1/p2.",
+        "New p2 defines Foreign born as born outside the U.S., Puerto Rico, or other U.S. territories. It clarifies terminology but does not change either count or invalidate comparing the two sample groups.",
+        "The state claims the baseline incorrectly equates foreign-born with cellphone interviews. A explicitly distinguishes their counts and compares them; no such equation is present in A.",
+        "The state claim that comparing the two is invalid is a conceptual inference, not a quoted PDF fact. The question explicitly asks population in the survey; no PDF quote is supplied that forbids comparing these sample counts.",
+        "Final preserves A, declares no support/new support pages, and cites only the original p19/p20 facts. The reason that newly read pages confirm numerical values is not demonstrated by a new-page quote. A comparison expression > is outside the arithmetic checker format."
+      ],
+      "quoted_data_fact_check": "p19 foreign-born=795 and p20 cellphone total=1,051 are supported. The p20 quote Total 1,051 under Cellphone Total Interviews column is a constructed label description, not verbatim text, though the table fact is real.",
+      "not_an_accuracy_judgment": true
+    }
+  ],
+  "trace_identity_note": "Whole log may subsequently append or move to smoke_v1. Individual canonical trace_row_sha256 remains reproducible after rename/appends.",
+  "visual_transcriptions": {
+    "Independents-Report.pdf:4": "Democrat: 59% voted, 76% registered; Lean Dem: 48% voted, 62% registered. Source Nov. 7-16, 2018.",
+    "Independents-Report.pdf:11": "Democrats: 85% economic system unfairly favors powerful interests; source Sept. 18-24, 2018."
+  },
+  "findings": "All four preserve A; none has an accepted revision to attribute. Updated queries reach navigation and selected pages reach actual image calls. Some selected pages/facts are irrelevant, one reason mislabels old pages as new, and some model statements overstate cited support. This is not a formal accuracy evaluation.",
+  "script_sha256": "1a9bebde010b35327e301fcc703f63dfb22175cf254d097e635f438d037873b2",
+  "reproduction": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python src/t017/check_smoke_sources.py",
+  "not_an_accuracy_judgment": true
+}

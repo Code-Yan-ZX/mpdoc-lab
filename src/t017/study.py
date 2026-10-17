@@ -90,7 +90,8 @@ def prepare():
 def run(args):
     import httpx
     from openai import OpenAI
-    from src.t015.run_t015 import call_model, images_for_pages
+    from src.t015.run_t015 import images_for_pages
+    from src.t017.model_io import call_model, FORMAT_VERSION
     from src.t017.engine import run as execute
     cohort=read_rows(DEST/'cohort.jsonl')
     allowed=(json.loads((DEST/'manifest.json').read_text())['smoke_ids'] if args.smoke else [r['sample_id'] for r in cohort])
@@ -99,12 +100,12 @@ def run(args):
     if len(selected)!=len(allowed): raise ValueError('Unknown requested sample')
     output=args.output or (DEST/'smoke' if args.smoke else DEST/'study')
     output.mkdir(parents=True,exist_ok=True)
-    paths=[Path(__file__),ROOT/'src/t017/engine.py',ROOT/'src/t017/prompts.py',ROOT/'src/t015/run_t015.py',
+    paths=[Path(__file__),ROOT/'src/t017/engine.py',ROOT/'src/t017/prompts.py',ROOT/'src/t017/model_io.py',ROOT/'src/t015/run_t015.py',
            ROOT/'research/protocols/T017_evidence_completion.md',DEST/'cohort.jsonl']
     config=dict(model='docmemo-model',base_url=args.base_url,selected_sample_ids=allowed,
         rounds=2,new_pages=2,dpi=150,thinking=False,temperature=0.1,top_p=0.001,repetition_penalty=1.05,
         policies=['generic','constraint'],tokens=dict(grounding=2400,selection=1000,final=2000),
-        summary_chars=500,candidate_limit=50,sdk_max_retries=0,
+        summary_chars=500,candidate_limit=50,sdk_max_retries=0,selection_format_version=FORMAT_VERSION,
         model_path=str(ART/'models/Qwen3.5-9B'),
         model_source_sha256={name:sha256(ART/'models/Qwen3.5-9B'/name) for name in ['config.json','preprocessor_config.json','tokenizer_config.json','chat_template.jinja']},
         serving_capacity=dict(max_model_len=131072,images=13),

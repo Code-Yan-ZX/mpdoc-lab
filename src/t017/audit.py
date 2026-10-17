@@ -23,7 +23,7 @@ def render_hash(item):
     return doc,page,hashlib.sha256(data).hexdigest()
 
 
-def audit(directory,rerender=False):
+def audit(directory,rerender=False,frozen_source_dir=None):
     config=json.loads((directory/'config.json').read_text())
     expected=set(config['selected_sample_ids'])
     cohort={r['sample_id']:r for r in read_rows(ROOT/'research/results/T017/cohort.jsonl')}
@@ -43,7 +43,8 @@ def audit(directory,rerender=False):
         assert trace['summary_sha256']==row['summary_sha256']
         assert trace['config_sha256']==sha256(directory/'config.json')
         for path,digest in config['source_sha256'].items():
-            assert sha256(ROOT/path)==digest,f'Frozen source changed: {path}'
+            source=(frozen_source_dir/path) if frozen_source_dir else (ROOT/path)
+            assert sha256(source)==digest,f'Frozen source changed: {path}'
         doc=row['input']['doc_id']
         summary_path=Path('/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries')/f'{doc}.json'
         assert sha256(summary_path)==row['summary_sha256']
@@ -158,4 +159,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory',type=Path,default=ROOT/'research/results/T017/study')
     parser.add_argument('--rerender',action='store_true')
-    args=parser.parse_args();audit(args.directory,args.rerender)
+    parser.add_argument('--frozen-source-dir',type=Path)
+    args=parser.parse_args();audit(args.directory,args.rerender,args.frozen_source_dir)

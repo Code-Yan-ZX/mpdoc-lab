@@ -46,10 +46,19 @@ T016 的三条原核查均保留；本轮新增手机、STEM、Activision 三例
 
 因此当前候选解释仍是选页输入、输出预算/解析稳定性、实际图片量及标签映射的共同影响。没有做摘要来源×预算直接消融，也没有统一重评另外两个系统，不能把这些观测包装为“摘要造成全部提升”或当前 judge 下的排名。T017 的新 B/C 调用应统一显式页码—图序—文本映射，并在报告中列为共用实现条件。
 
+## 首版真实 smoke 的四条事实链
+
+[smoke_v1_case_checks.json](../results/T017/smoke_v1_case_checks.json) 核对了 0008、0001 各两臂，未查看质量分数。每条保存 canonical trace SHA；全文件 hash 明确只是读取时的追加日志快照。新查询确实同时进入候选排序和选页提示，所选页也进入下一次 grounding 或最终图像调用；新增图像逐页与缓存及原 PDF 150dpi 新渲染的 SHA 相符。
+
+语义核查揭示结构门的边界：0008-C 新 p11 的“85% 民主党人认为经济制度偏向强势利益”确有原文，但与 2024 投票缺口无关，不能称为有效目标证据增量；其最终理由引用“2019 年 3 月”却没有附封面。0001-B 把原有 p19/p20 称为新增页；0001-C 指称 A 把“外国出生者”与“手机受访者”等同，但 A 实际分别列出 795 和 1,051 后作比较。引文数据真实不等于理由成立，结构过滤不认证语义。
+
+0008-B 新读封面 p1 确实增加了出版时间来源；这有助于时间条件核对，但不是新增投票操作数。四条均保留 A，没有接受修订，因此这些检查没有可归因的修订收益，也不产生准确率结论。首版格式错误和截断完整保留；后续接口修复不改变以上负面机制证据。
+
 ## 复现
 
 ```bash
 /home/yzx/doct/artifacts/envs/mpdoc/bin/python src/t017/inspect_source_cases.py
+/home/yzx/doct/artifacts/envs/mpdoc/bin/python src/t017/check_smoke_sources.py
 ```
 
 脚本只写本轮 `source_diagnosis.json`，不改历史结果；原图生成无需模型，用 PyMuPDF `doc[p-1].get_pixmap(matrix=Matrix(1.5,1.5))` 即可。完整旧结果、缓存、T015 三策略轨迹、两份 launcher、PDF、parser/renderer 的路径和 SHA 均随 JSON 保存。核查选择是开发题机制诊断，不是随机效果估计或独立 held-out 评测。
