@@ -320,7 +320,7 @@ def main() -> None:
     mode.add_argument("--restore", action="store_true")
     mode.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    directories = args.directory or [DEFAULT_RESULTS / name for name in ("smoke", "boundary", "study")]
+    directories = args.directory or [DEFAULT_RESULTS / name for name in ("smoke_v1", "smoke", "boundary", "study")]
     for directory in directories:
         if args.verify:
             index = verify_archive(directory / "trace_archive", cohort_path=args.cohort)

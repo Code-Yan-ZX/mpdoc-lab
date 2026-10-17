@@ -13,6 +13,16 @@ def main():
     def command(args):
         print(json.dumps(dict(event='command',command=args,unix=time.time())),flush=True)
         subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
+    if not (DEST/'smoke/audit.json').exists():
+        sys.path.insert(0,str(ROOT))
+        from src.t017.runtime import proc
+        record=json.loads((DEST/'smoke_v2_process.json').read_text())
+        while not (DEST/'smoke/audit.json').exists():
+            live=proc(record['pid'])
+            if live is None or live['start_ticks']!=record['start_ticks'] or live['command']!=record['command']:
+                command(['src/t017/runtime.py','stop'])
+                raise RuntimeError('Observed smoke process is terminal without a complete audit; do not restart it')
+            time.sleep(5)
     smoke=json.loads((DEST/'smoke/audit.json').read_text())
     if not smoke['structural_passed']: raise RuntimeError('Smoke did not pass structural wiring')
     if not (DEST/'study/audit.json').exists():
