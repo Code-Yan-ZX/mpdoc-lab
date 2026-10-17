@@ -1,0 +1,140 @@
+{
+  "scope": "Read-only integrity verification of three existing source-check JSONs against immutable smoke/boundary origins; formal ongoing trajectories were not read.",
+  "status": "verified",
+  "source_check_documents": 3,
+  "unique_case_observations": 8,
+  "canonical_trace_bindings": 10,
+  "canonical_serialization": "SHA256 of json.dumps(trace, ensure_ascii=False, sort_keys=True).encode(); matches the serialization used by these source-check files.",
+  "checks": [
+    {
+      "source_check_file": "smoke_v1_case_checks.json",
+      "source_check_sha256": "1cabf5cf437de6dcf01d9529132f3d7cd31748f601fb7fa28df64b22f1b402ab",
+      "case_bindings": [
+        {
+          "sample_id": "mmlb-0008",
+          "policy": "generic",
+          "origin": "smoke_v1",
+          "canonical_trace_sha256": "5ccca1a9b588dc13d025804ee8aceae097889199f8272e8e9a709ce945cf2b0d",
+          "canonical_hash_matches": true,
+          "pdf_hash_matches": true
+        },
+        {
+          "sample_id": "mmlb-0001",
+          "policy": "generic",
+          "origin": "smoke_v1",
+          "canonical_trace_sha256": "d1802c077f9ec7c2c0eaf0e3266c7789d8c67902c50036b788eb73bf71fc8ff9",
+          "canonical_hash_matches": true,
+          "pdf_hash_matches": true
+        },
+        {
+          "sample_id": "mmlb-0008",
+          "policy": "constraint",
+          "origin": "smoke_v1",
+          "canonical_trace_sha256": "c13eb9ad78c2ef7ca25aa8214921059341d16657262f835b1b44ad527178f22f",
+          "canonical_hash_matches": true,
+          "pdf_hash_matches": true
+        },
+        {
+          "sample_id": "mmlb-0001",
+          "policy": "constraint",
+          "origin": "smoke_v1",
+          "canonical_trace_sha256": "96d4f134357ccd9b068e8aa6a5b2198648c951cf6ec16f2643691be50a908171",
+          "canonical_hash_matches": true,
+          "pdf_hash_matches": true
+        }
+      ],
+      "status": "verified",
+      "historical_path_at_read": "research/results/T017/smoke/traces.jsonl",
+      "resolved_immutable_origin": "research/results/T017/smoke_v1/traces.jsonl",
+      "snapshot_note": "Recorded whole-file hash is an append-time prefix snapshot, not a claim about the final12-row file.",
+      "recorded_prefix_bytes": 1887516,
+      "recorded_prefix_sha256": "63e658142f6bae7fba8ecd68561c0bee95bb0831f26d054615996fc1bb45d087",
+      "immutable_origin_prefix_sha256": "63e658142f6bae7fba8ecd68561c0bee95bb0831f26d054615996fc1bb45d087",
+      "prefix_snapshot_matches": true
+    },
+    {
+      "source_check_file": "smoke_v3_source_checks.json",
+      "source_check_sha256": "fd525de4e25ac9244c77d0d040704c002f8e9819d561a680239f8201f6356b39",
+      "case_bindings": [
+        {
+          "sample_id": "mmlb-0166",
+          "policy": "constraint",
+          "origin": "smoke_v3",
+          "canonical_trace_sha256": "f9a5cfeac300a1d74e6a50c3d36861bbb4d7c473b694606101f88163421f529d",
+          "canonical_hash_matches": true,
+          "pdf_hash_matches": true
+        },
+        {
+          "sample_id": "mmlb-1041",
+          "policy": "constraint",
+          "origin": "smoke_v3",
+          "canonical_trace_sha256": "a40b4cf44ba7fd4cae3dbc974ae94b667fe5864c7170e9ecae532083210ef6ba",
+          "canonical_hash_matches": true,
+          "pdf_hash_matches": true
+        }
+      ],
+      "status": "verified",
+      "relocated_source_path": "research/results/T017/smoke_v3/traces.jsonl",
+      "renamed_path_verified": true,
+      "whole_origin_hash_matches": true,
+      "original_config_hash_matches": true,
+      "historical_path_at_read": "research/results/T017/smoke/traces.jsonl"
+    },
+    {
+      "source_check_file": "boundary_1010_source_check.json",
+      "source_check_sha256": "c8a24fe8669dccc3ab3c74702484fb91894868e73f7730f7078911b2efd167dc",
+      "case_bindings": [
+        {
+          "sample_id": "mmlb-1010",
+          "policy": "constraint",
+          "current": {
+            "origin": "boundary",
+            "canonical_trace_sha256": "4ffe01162065a7326883e31f6444d838db19873046f0b37682be168fb404d91a",
+            "canonical_hash_matches": true,
+            "answer_hash_matches": true
+          },
+          "original": {
+            "origin": "boundary_v3",
+            "canonical_trace_sha256": "7c62de7bc0ccc36aefe873bc1e78441838e51a1566aff63924d4a0ef294aee23",
+            "canonical_hash_matches": true,
+            "answer_hash_matches": true
+          },
+          "original_and_projected_raw_final_equal": true
+        },
+        {
+          "sample_id": "mmlb-1010",
+          "policy": "generic",
+          "current": {
+            "origin": "boundary",
+            "canonical_trace_sha256": "b7db587a6c965f67d2f0471c0985172cf512d6ea9f18a6e02818a6e0e5d1a349",
+            "canonical_hash_matches": true,
+            "answer_hash_matches": true
+          },
+          "original": {
+            "origin": "boundary_v3",
+            "canonical_trace_sha256": "9090924dc06fa2fe458621e72d84c9aac42b2d1edab6392f3a638ccbf372b2ec",
+            "canonical_hash_matches": true,
+            "answer_hash_matches": true
+          },
+          "original_and_projected_raw_final_equal": true
+        }
+      ],
+      "status": "verified",
+      "current_and_original_whole_file_hashes_match": true,
+      "pdf_hash_matches": true,
+      "lineage_note": "Current boundary is a CPU projection bound separately from immutable boundary_v3 generation; original model final raw remains unchanged."
+    }
+  ],
+  "origin_file_sha256": {
+    "research/results/T017/smoke_v1/traces.jsonl": "52a8b89a53f02fb33b4feb74c07cf60d4691c04c21d71407f94f1e98183eea76",
+    "research/results/T017/smoke_v3/traces.jsonl": "718a1c98af8ad22dc9b760c069f4eefa5135d3f97bec6a248ab31bb6b5be6aaf",
+    "research/results/T017/boundary_v3/traces.jsonl": "3c581d8066fdd23acfa05ccbc15e95fe0b3309cbd1956eb5da7dee92748393b3",
+    "research/results/T017/boundary/traces.jsonl": "9a7e95a350b09d21dcf88987a82bdd94d61657c1a889b266dd58bd29e3793119"
+  },
+  "all_recorded_per_case_canonical_hashes_match": true,
+  "all_checked_pdf_hashes_match": true,
+  "v1_append_snapshot_prefix_matches": true,
+  "v3_relocated_source_path_matches": true,
+  "mutations": "Only this new integrity JSON was written; existing source-check JSONs, reports, model code and formal generation files were not modified.",
+  "not_an_accuracy_judgment": true
+}

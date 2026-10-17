@@ -21,7 +21,8 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RESULTS = ROOT / 'research/results/T017'
 MAX_CASES = 10
-CATEGORIES = ('C_repairs_A', 'C_breaks_A', 'C_beats_B', 'C_loses_to_B')
+CATEGORIES = ('C_repairs_A', 'C_breaks_A', 'C_beats_B', 'C_loses_to_B',
+              'B_repairs_A', 'B_breaks_A')
 POLICIES = {'B': 'generic', 'C': 'constraint'}
 
 
@@ -54,7 +55,7 @@ def unique_index(rows: Iterable[dict], key, label: str) -> dict:
 
 def identity(row: dict) -> tuple:
     sample = row.get('input', row)
-    return sample['doc_id'], sample['question'], tuple(sample['evidence_pages'])
+    return sample['doc_id'], sample['question'], tuple(sorted(sample['evidence_pages']))
 
 
 def category_members(row: dict) -> list[str]:
@@ -63,7 +64,8 @@ def category_members(row: dict) -> list[str]:
     if set(scores) != {'A', 'B', 'C'} or any(v not in (0, 1) for v in scores.values()):
         raise ValueError('Transitions must contain completed binary A/B/C judge labels')
     a, b, c = (scores[arm] for arm in ('A', 'B', 'C'))
-    flags = (a == 0 and c == 1, a == 1 and c == 0, b == 0 and c == 1, b == 1 and c == 0)
+    flags = (a == 0 and c == 1, a == 1 and c == 0, b == 0 and c == 1, b == 1 and c == 0,
+             a == 0 and b == 1, a == 1 and b == 0)
     return [category for category, active in zip(CATEGORIES, flags) if active]
 
 
@@ -74,7 +76,7 @@ def priority(row: dict) -> tuple:
 def select_cases(transitions: list[dict]) -> tuple[list[str], dict]:
     """Cover each nonempty direction, aim for two each, then fill to ten.
 
-    A single case may cover multiple directions. Four fixed category passes
+    A single case may cover multiple directions. Six fixed category passes
     first prevent a large positive bucket from crowding out a negative bucket.
     The remaining slots use one globally ordered union of discordant samples.
     """
@@ -263,7 +265,8 @@ def main(args):
             candidate_legacy_top30=frozen['candidate_pages'],
             original_predictions=row['predictions'], official_judge_scores=scores,
             judge='gpt-6-luna; labels copied after identity and prediction matching, not independently judged here',
-            official_score_transitions={f'{left}_to_C':dict(from_score=scores[left],to_score=scores['C']) for left in ('A','B')},
+            official_score_transitions={f'{left}_to_{right}':dict(from_score=scores[left],to_score=scores[right])
+                                        for left,right in [('A','C'),('B','C'),('A','B')]},
             judge_record_sha256={arm:canonical_sha256(evaluations[arm][sid]) for arm in scores},
             transition_canonical_sha256=canonical_sha256(row), arms=arms,
             source_inspection_status='pending',
@@ -281,7 +284,7 @@ def main(args):
         raise FileExistsError(f'Refusing to replace an existing review queue: {output}')
     result = dict(scope='Deterministic formal-case queue for human-style original-PDF inspection; no new accuracy judgments',
         maximum_cases=MAX_CASES, selected_count=len(cases), selected_sample_ids=selected_ids,
-        selection_rule='Four fixed directions, calculation/comparison jointly prioritized then sample_id; cover each available direction, aim for two cases per direction, then fill remaining slots to ten from the same ordered discordant union. Overlapping cases count in all applicable directions.',
+        selection_rule='Six fixed directions (C repairs/breaks A, C beats/loses to B, B repairs/breaks A), calculation/comparison jointly prioritized then sample_id; first cover every nonempty direction once, then aim for two per direction within the ten-unique-case cap, then fill remaining slots from the same ordered discordant union. Overlapping cases count in all applicable directions. This selects diagnostic source cases, not an accuracy-evaluation subset.',
         selection_is_exploratory='Direction is chosen from existing judge outcomes; this case queue is not an unbiased estimate of mechanism prevalence.',
         categories=categories, cases=cases, sources={str(path):sha256(path) for path in source_paths},
         trace_source=trace_source, script_sha256=sha256(Path(__file__)),
