@@ -39,6 +39,51 @@
     "selection_format": "guided_selection_v2",
     "change": "same XML output forced through vLLM regex in one request; isolated selector cache; no prompt/token/page/call-cap change",
     "evidence": "format_probe.json",
-    "formal_scores_seen": false
+    "formal_scores_seen": false,
+    "config": "smoke_v2/config.json",
+    "traces": "smoke_v2/traces.jsonl",
+    "source_snapshot": "smoke_v2_source",
+    "quality": {
+      "n_traces": 12,
+      "final_invalid": 0,
+      "final_invalid_pct": 0.0,
+      "intermediate_invalid": 12,
+      "intermediate_invalid_pct": 25.0,
+      "length_calls": 0,
+      "length_pct": 0.0,
+      "rejected_fact_reasons": {
+        "citation_not_in_read_pages": 7
+      },
+      "raw_unread_citations": 7,
+      "invalid_supporting_pages": 1,
+      "per_policy": {
+        "generic": {
+          "final_invalid_pct": 0.0,
+          "intermediate_invalid_pct": 16.666666666666664,
+          "length_pct": 0.0,
+          "passed": false
+        },
+        "constraint": {
+          "final_invalid_pct": 0.0,
+          "intermediate_invalid_pct": 33.33333333333333,
+          "length_pct": 0.0,
+          "passed": false
+        }
+      },
+      "revision_rejected_without_new_support": 0,
+      "passed": false
+    },
+    "decision": "preserved; final common schema/candidate output-contract repair before any formal B/C scores"
+  },
+  "v3": {
+    "status": "frozen before formal run",
+    "reason": "7 out-of-candidate selections and 5 wrong-type state outputs in v2 smoke",
+    "semantic_prompts_changed": false,
+    "budget_or_samples_changed": false,
+    "formal_scores_seen": false,
+    "format_version": "structured_v3",
+    "module_sha256": "b52dfd686445cf3bf5cc49d3dfe205e411762e85334e4b52177b4659eda363d6",
+    "evidence": "format_probe_v3.json",
+    "final_configuration": true
   }
 }

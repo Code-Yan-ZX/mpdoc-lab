@@ -16,7 +16,9 @@ def main():
     if not (DEST/'smoke/audit.json').exists():
         sys.path.insert(0,str(ROOT))
         from src.t017.runtime import proc
-        record=json.loads((DEST/'smoke_v2_process.json').read_text())
+        record_path=DEST/'smoke_active_process.json'
+        if not record_path.exists(): record_path=DEST/'smoke_v2_process.json'
+        record=json.loads(record_path.read_text())
         while not (DEST/'smoke/audit.json').exists():
             live=proc(record['pid'])
             if live is None or live['start_ticks']!=record['start_ticks'] or live['command']!=record['command']:

@@ -29,8 +29,10 @@ EVALUATOR_SHA = 'f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce2
 BASELINE_SHA = '9a0732f8931547f66ef5f561583f7dfe4afebf8379922fb1b4cfbe1f1c462f6e'
 LEGACY_LOG_SHA = 'abe97aacb170b85c062d5c2526828d39de282d90344549515c8552a11e318f25'
 CAPS = {'grounding': 2400, 'selection': 1000, 'final': 2000}
-FORMAT_VERSION = 'guided_selection_v2'
-STRUCTURED_OUTPUTS = {'regex':'<selected_pages>[0-9]+(, [0-9]+)?</selected_pages>'}
+FORMAT_VERSION = 'structured_v3'
+V2_FORMAT_VERSION = 'guided_selection_v2'
+V2_STRUCTURED_OUTPUTS = {'regex':'<selected_pages>[0-9]+(, [0-9]+)?</selected_pages>'}
+TRACE_DIRECTORIES = ('smoke_v1','smoke_v2','smoke','boundary_v2','boundary','study')
 FACT_FIELDS = ('id', 'statement', 'quote', 'entity', 'year', 'metric', 'value', 'unit', 'basis')
 
 
@@ -135,6 +137,32 @@ def raw_object(raw, marker):
             continue
         if isinstance(value, dict) and marker in value:
             found.append(value)
+
+
+def expected_structure(prompt, stage, pages):
+    """Rebuild the v3 prediction-time contract without importing model_io."""
+    if stage=='selection':
+        value = json.loads(prompt.rsplit('\nInput: ',1)[1])
+        candidates = list(dict.fromkeys(row['page'] for row in value['candidates']))
+        require(candidates and all(type(page) is int and page>0 for page in candidates),'Invalid displayed-page contract')
+        alternatives = '(?:'+'|'.join(map(str,candidates))+')'
+        return {'regex':'<selected_pages>'+alternatives+'(?:, '+alternatives+')?</selected_pages>'}
+    require(stage in {'grounding','final'},'Unknown structured stage')
+    page_schema = {'type':'integer'}
+    if pages: page_schema['enum'] = sorted(pages)
+    fact_schema = {'type':'array','items':{'type':'object','properties':{
+        'page':page_schema,'quote':{'type':'string'},'statement':{'type':'string'}},
+        'required':['page','quote','statement'],'additionalProperties':True}}
+    if not pages: fact_schema['maxItems'] = 0
+    properties = {'facts':fact_schema,'missing':{'type':'array'},'conflicts':{'type':'array'}}
+    if stage=='grounding':
+        properties.update(constraints={'type':'array'},next_query={'type':'string'},sufficient={'type':'boolean'})
+    else:
+        supporting = {'type':'array','items':page_schema}
+        if not pages: supporting['maxItems'] = 0
+        properties.update(answer={'type':'string'},revise={'type':'boolean'},supporting_pages=supporting,
+            reason={'type':'string'},status={'type':'string','enum':['found','insufficient','budget_exhausted','document_not_provided']})
+    return {'json':{'type':'object','properties':properties,'required':list(properties),'additionalProperties':True}}
 
 
 def valid_page(value):
@@ -347,8 +375,8 @@ def audit_traces(directory, cohort, predictions, workers):
                 require(not pool['displayed'], 'Selection skipped despite unread candidates')
                 continue
             selection = step['selection']
-            require(selection.get('format_version')==FORMAT_VERSION and selection.get('structured_outputs')==STRUCTURED_OUTPUTS,
-                    'Formal selection reused an unconstrained v1 observation')
+            require(selection.get('format_version')==FORMAT_VERSION,
+                    'Formal selection reused a v1/v2 observation')
             require(selection['prompt'] == selection_prompt(row['input']['question'], query, previous, sorted(visited), pool['displayed'], 2), 'Selection prompt differs or metadata leaked')
             allowed = [value['page'] for value in pool['displayed']]
             clean = re.sub(r'<think\b[^>]*>.*?</think\s*>', '', selection['raw'], flags=re.S|re.I)
@@ -410,6 +438,9 @@ def audit_traces(directory, cohort, predictions, workers):
         require(len(assembled_calls)<=5, 'Call budget exceeded')
         for call in assembled_calls:
             require(isinstance(call.get('finish_reason'),str) and bool(call['finish_reason']), 'Missing actual finish reason')
+            require(call.get('format_version')==FORMAT_VERSION,'Formal call reused an earlier output-contract version')
+            equivalent(call.get('structured_outputs'),expected_structure(call['prompt'],call['stage'],call['pages']),
+                       'actual v3 request contract')
             counters['calls'] += 1
             counters['length_calls'] += call['finish_reason']=='length'
             counters['final_invalid' if call['stage']=='final' else 'intermediate_invalid'] += not call['parse_valid']
@@ -424,7 +455,7 @@ def audit_traces(directory, cohort, predictions, workers):
             payload = ['docmemo-model',call['stage'],call['prompt'],call['pages'],call['image_mapping'],call['max_tokens'],seed,'thinking_false_T0.1_top_p0.001_rep1.05']
             key = hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
             require(call['cache_key']==key and call['physical_request'] != call['cache_reused'], 'Cache key/physical accounting differs')
-            namespace = FORMAT_VERSION if call['stage']=='selection' else ''
+            namespace = FORMAT_VERSION
             cached = Path('/home/yzx/doct/artifacts/t017/cache')/namespace/(key+'.json')
             saved = json.loads(cached.read_text())
             require(saved['raw']==call['raw'] and saved['record']['usage']==call['usage']
@@ -460,18 +491,19 @@ def audit_traces(directory, cohort, predictions, workers):
     quality_passed = all(value['passed'] for value in computed_policy.values()) and quality['raw_unread_citations']==0 and quality['invalid_supporting_pages']==0
     require(quality['passed']==quality_passed, 'Quality gate differs from raw measurements')
     archives = {}
-    for name in ('smoke_v1','smoke','boundary','study'):
+    for name in TRACE_DIRECTORIES:
         folder = DEST/name
         if (folder/'traces.jsonl').exists():
             archive = verify_archive(folder/'trace_archive',cohort_path=DEST/'cohort.jsonl')
             require(archive['source']['sha256']==digest(folder/'traces.jsonl'), 'Archive is not the actual retained trace')
             archives[name] = dict(lines=archive['source']['lines'],sha256=archive['source']['sha256'])
-    require('smoke_v1' in archives, 'Original failed-format smoke attempt was not preserved')
-    snapshot = DEST/'smoke_v1_source'
-    frozen_v1 = json.loads((snapshot/'index.json').read_text())['source_sha256']
-    equivalent(json.loads((DEST/'smoke_v1/config.json').read_text())['source_sha256'],frozen_v1)
-    for path,expected in frozen_v1.items():
-        require(digest(snapshot/path)==expected, 'Preserved first-smoke source changed: '+path)
+    require(set(TRACE_DIRECTORIES)<=set(archives), 'A historical or final experiment directory was not preserved')
+    for label in ('smoke_v1','smoke_v2'):
+        snapshot = DEST/(label+'_source')
+        frozen = json.loads((snapshot/'index.json').read_text())['source_sha256']
+        equivalent(json.loads((DEST/label/'config.json').read_text())['source_sha256'],frozen)
+        for path,expected in frozen.items():
+            require(digest(snapshot/path)==expected, 'Preserved historical source changed: '+label+'/'+path)
     return dict(n_traces=len(traces),unique_original_images_rerendered=len(images),quality_passed=quality_passed,
                 per_policy_quality=computed_policy,raw_rejected_fact_reasons=dict(raw_reasons),archives=archives)
 
@@ -513,7 +545,7 @@ def audit_costs(directory, metrics):
             invalid_calculations=sum(final.get('calculation_check',{}).get('provided',False) and not final.get('calculation_check',{}).get('valid',False) for final in finals))
         for key,value in diagnostic.items(): equivalent(metrics['diagnostics'][arm][key],value,'all_trace_diagnostics.'+arm+'.'+key)
     physical = []
-    for name in ('smoke_v1','smoke','boundary','study'):
+    for name in TRACE_DIRECTORIES:
         path = DEST/name/'traces.jsonl'
         if path.exists(): physical.extend(call for row in read(path) for call in row['calls'] if call.get('physical_request'))
     capacity = DEST/'capacity_probe.json'
@@ -523,15 +555,26 @@ def audit_costs(directory, metrics):
     probe_call = probe.get('call',probe.get('record'))
     require(probe['passed'] is True and probe.get('error') is None and probe.get('benchmark_question_or_answer_in_prompt') is False,
             'Shared-format probe missing or unsuccessful')
-    require(probe_call['format_version']==FORMAT_VERSION and probe_call['structured_outputs']==STRUCTURED_OUTPUTS,
-            'Probe did not use the actual common selection format constraint')
-    require(re.fullmatch(STRUCTURED_OUTPUTS['regex'],probe_call['raw']) is not None,'Probe output violates its declared format')
+    require(probe_call['format_version']==V2_FORMAT_VERSION and probe_call['structured_outputs']==V2_STRUCTURED_OUTPUTS,
+            'Historical v2 probe did not use its declared common format constraint')
+    require(re.fullmatch(V2_STRUCTURED_OUTPUTS['regex'],probe_call['raw']) is not None,'Historical v2 probe output violates its declared format')
     physical.append(probe_call)
+    probe_v3 = json.loads((DEST/'format_probe_v3.json').read_text())
+    require(probe_v3.get('passed') is True and probe_v3.get('error') is None,'V3 structural probe missing or unsuccessful')
+    require(probe_v3.get('benchmark_question_or_answer_in_prompt') is False,'V3 structural probe used benchmark labels')
+    v3_calls = probe_v3['calls']
+    require(isinstance(v3_calls,list) and 1<=len(v3_calls)<=2,'V3 probe call accounting differs')
+    for value in v3_calls:
+        call = value.get('call',value.get('record',value))
+        require(call['format_version']==FORMAT_VERSION,'V3 probe used an earlier contract')
+        equivalent(call['structured_outputs'],expected_structure(call['prompt'],call['stage'],call['pages']),'v3 probe request contract')
+        require(call.get('physical_request') is True and call['usage'] is not None,'V3 probe physical cost missing')
+        physical.append(call)
     reported = metrics['experiment_generation_cost']
     require(reported['retained_physical_requests']==len(physical),'Retained physical experiment requests miscounted')
     require(reported['retained_physical_tokens']==sum(call['usage']['total_tokens'] for call in physical),'Retained physical experiment tokens miscounted')
-    # v1 and v2 selectors intentionally share the legacy helper's payload hash,
-    # but live in different cache directories because their decoder differs.
+    # Legacy payload hashes can be identical across versions; namespaces must
+    # remain distinct because v1, v2 and v3 have different output contracts.
     cache_keys = [(call.get('format_version',''),call['cache_key']) for call in physical if call.get('cache_key')]
     require(len(cache_keys)==len(set(cache_keys)),'Shared physical request counted more than once across smoke/boundary/study')
     return dict(per_arm_nominal_physical_tokens_calls_pages_and_time_verified=True,

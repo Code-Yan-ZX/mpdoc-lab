@@ -1,0 +1,144 @@
+{
+  "status": "completed",
+  "passed": true,
+  "calls": [
+    {
+      "stage": "grounding",
+      "raw": "{\n  \"facts\": [],\n  \"missing\": [\"PDF content\"],\n  \"conflicts\": [],\n  \"constraints\": [],\n  \"next_query\": \"synthetic follow-up\",\n  \"sufficient\": false\n}",
+      "prompt": "This is a synthetic, non-benchmark JSON output-contract probe. No original PDF images are supplied, so facts must be []. Emit constraints=[], missing=[], conflicts=[], next_query=\"synthetic follow-up\", and sufficient=false. Return only one complete JSON object.\nInput: {\"question\": \"Synthetic structure check only\", \"read_pdf_pages\": [], \"previous_grounded_state\": null}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 91,
+        "total_tokens": 142,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "seconds": 1.6656,
+      "pages": [],
+      "image_mapping": [],
+      "seed": 3477079983,
+      "physical_request": true,
+      "structured_outputs": {
+        "json": {
+          "type": "object",
+          "properties": {
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "statement": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "page",
+                  "quote",
+                  "statement"
+                ],
+                "additionalProperties": true
+              },
+              "maxItems": 0
+            },
+            "missing": {
+              "type": "array"
+            },
+            "conflicts": {
+              "type": "array"
+            },
+            "constraints": {
+              "type": "array"
+            },
+            "next_query": {
+              "type": "string"
+            },
+            "sufficient": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "facts",
+            "missing",
+            "conflicts",
+            "constraints",
+            "next_query",
+            "sufficient"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "format_version": "structured_v3"
+    },
+    {
+      "stage": "selection",
+      "raw": "<selected_pages>2, 7</selected_pages>",
+      "prompt": "This is a synthetic, non-benchmark selection-contract probe. Select both displayed candidate pages.\nInput: {\"candidates\": [{\"page\": 2, \"summary\": \"synthetic candidate two\"}, {\"page\": 7, \"summary\": \"synthetic candidate seven\"}]}",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 68,
+        "total_tokens": 81,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "seconds": 0.3391,
+      "pages": [],
+      "image_mapping": [],
+      "seed": 3424331440,
+      "physical_request": true,
+      "structured_outputs": {
+        "regex": "<selected_pages>(?:2|7)(?:, (?:2|7))?</selected_pages>"
+      },
+      "format_version": "structured_v3"
+    }
+  ],
+  "probes": [
+    {
+      "stage": "grounding",
+      "parsed": {
+        "facts": [],
+        "missing": [
+          "PDF content"
+        ],
+        "conflicts": [],
+        "constraints": [],
+        "next_query": "synthetic follow-up",
+        "sufficient": false
+      },
+      "structurally_valid": true
+    },
+    {
+      "stage": "selection",
+      "parsed": null,
+      "structurally_valid": true
+    }
+  ],
+  "config": {
+    "model": "docmemo-model",
+    "base_url": "http://127.0.0.1:8040/v1",
+    "max_tokens": 100,
+    "temperature": 0.1,
+    "top_p": 0.001,
+    "repetition_penalty": 1.05,
+    "thinking": false,
+    "format_version": "structured_v3",
+    "cache_enabled": false,
+    "sdk_max_retries": 0,
+    "source_sha256": {
+      "src/t017/model_io.py": "b52dfd686445cf3bf5cc49d3dfe205e411762e85334e4b52177b4659eda363d6",
+      "src/t015/run_t015.py": "d585672bcb96bf481f8554b320d787f1c9983979521335fc4e06b9332262c1d8"
+    }
+  },
+  "benchmark_question_or_answer_in_prompt": false,
+  "original_page_images_supplied": false,
+  "scope": "Non-benchmark structure-contract API checks only; this does not validate image mapping or factual correctness.",
+  "elapsed_seconds": 2.058,
+  "error": null
+}

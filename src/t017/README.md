@@ -31,10 +31,12 @@ a final answer. `sufficient`/`would_stop` are diagnostics; no online early stop 
 acceleration is claimed. Newly read facts can correct an answer, but the common
 gate can also block an initial-page-only correction; that is a scope limitation.
 
-The first real smoke is preserved in `smoke_v1`, including source snapshots and
-raw formatting failures. The formal v2 adds the same regex constraint to both
-selection calls through `model_io.py`, in one request and a separate selection
-cache namespace. Semantic prompts and all page/call/token caps are unchanged.
+The two initial smokes are preserved in `smoke_v1` and `smoke_v2`, with source
+snapshots and raw formatting failures. The final v3 applies the same output
+contract to both arms through `model_io.py`: candidate-limited selection and
+the existing JSON field types/read-page IDs for grounding and final. All three
+stages use an isolated cache namespace. Semantic prompts and every budget cap
+are unchanged. Legal citations under this contract do not prove factual truth.
 
 From the repository root:
 

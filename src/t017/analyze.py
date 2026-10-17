@@ -117,7 +117,7 @@ def main(args):
             readings_with_reported_new_facts=sum(bool(r['reported_facts']) for r in items),
             limitation='Model fact reports and page annotations are separate diagnostic proxies, not a count of independently verified useful facts.')
     retained_physical=[]
-    for label in ['smoke_v1','smoke','boundary','study']:
+    for label in ['smoke_v1','smoke_v2','smoke','boundary_v2','boundary','study']:
         path=DEST/label/'traces.jsonl'
         if path.exists(): retained_physical.extend(c for t in read_rows(path) for c in t['calls'] if c.get('physical_request'))
     capacity=DEST/'capacity_probe.json'
@@ -126,9 +126,11 @@ def main(args):
     if format_probe.exists():
         fp=json.loads(format_probe.read_text())
         retained_physical.append(fp.get('call',fp.get('record')))
+    format_probe_v3=DEST/'format_probe_v3.json'
+    if format_probe_v3.exists(): retained_physical.extend(json.loads(format_probe_v3.read_text())['calls'])
     experiment_cost=dict(retained_physical_requests=len(retained_physical),
         retained_physical_tokens=sum(c['usage']['total_tokens'] for c in retained_physical),
-        includes='preserved first smoke attempt, shared-format repaired smoke, boundary, study and 13-image capacity probe; baseline history and judge costs separate',
+        includes='all three smoke versions, both boundary versions, study and output-contract/capacity probes; baseline history and judge costs separate',
         failures='No SDK retries are enabled for generation; failures, if any, require preserved separate attempt accounting.')
     cb=comparisons['C-B']['all']; ca=comparisons['C-A']['all']; ca_a=comparisons['C-A']['answerable']
     gates=dict(quality=quality['passed'],C_minus_B_at_least_2pp=cb['delta_pp']>=2,
