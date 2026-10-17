@@ -1,0 +1,181 @@
+{
+  "reviewer": "independent study-design and provenance review subagent",
+  "status": "design_review_completed; real-model and end-to-end results not yet audited",
+  "scope": "Read-only review of protocol, cohort, execution engine, serving adapter, cache semantics and structural audit; no model or accuracy judging was performed by reviewer.",
+  "source_sha256": {
+    "src/t017/study.py": "e0943ee242248d3b582fad0d378ef1086d81c22f879fce4a023518cc57991999",
+    "src/t017/audit.py": "88ec2c52dc4c132e60d0dc8b0f03a9b0c45a567c8f0174926b400cd2678804d1",
+    "src/t017/engine.py": "f42884b6d7bb60b249520dcdf4ac609b9e9da9ce627bd8c63d68d6dcd5841af0",
+    "src/t017/prompts.py": "93370cad88bab8a1504296583cfe8629bb411483cc0ce7ceb3d10568c4ef6b8b",
+    "src/t015/run_t015.py": "d585672bcb96bf481f8554b320d787f1c9983979521335fc4e06b9332262c1d8",
+    "scripts/judge_resumable.py": "5babee3f42d2fdb3a2b0a698d7dc0efb6baf6f909011bd07a3a3326fe99b54c9",
+    "evaluation/evaluate_responses.py": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+    "research/protocols/T017_evidence_completion.md": "71b65c9ecca46be9d7440fd4c1a97653f17271554ee5ab4cc87313b71aaa7b4c",
+    "research/results/T017/cohort.jsonl": "897e677381469b13023aa1244bc56f0e6196963847083643effd28b43b5cb621",
+    "research/results/T017/manifest.json": "6c61e9aac3d555bff5721991d443a13dca0d81010fc1bbcdecc9933bf64318a7",
+    "src/t017/recover_legacy_cache.py": "bdc02defb9cd54888b426f471a3a557e79b578b803fe3f943e0c06d9644a040d",
+    "research/results/T017/legacy_cache_recovery.jsonl": "ab606dfd23421d80321be4917fe7697b4084dc6e200a5d0ba9863e8ea345bf6b",
+    "research/results/T017/legacy_cache_recovery_summary.json": "2f49073de8e59bb2afa30e7016ed7d2a4b6ede47953ba0b22b45b4879da6c001",
+    "research/results/T017/legacy_cache_mismatches.jsonl": "0be48534d66626883c6f5440eb3ed4b5da05b9c06a934474fb61962c68025048"
+  },
+  "requirements_and_findings": [
+    {
+      "id": "complete_identity_and_legacy_A",
+      "status": "verified_from_sources",
+      "evidence": [
+        "study.prepare joins baseline/log/sample via doc_id, exact original question and sorted evidence_pages",
+        "The 240 IDs are exactly the existing T015 cohort; A final_answer retains the stored JSON value",
+        "The first retrieval is capped at 9 before sorted unique rendering, with invalid PDF pages removed"
+      ],
+      "limitation": "Historical first-call raw/usage/finish_reason are unavailable for all cohort members; preservation refers to recorded legacy answers and reconstructed original PDF image sets."
+    },
+    {
+      "id": "historical_list_answers",
+      "status": "verified_code_fix",
+      "evidence": [
+        "240 baseline answers contain 234 strings and 6 lists from historical query_update tuples",
+        "engine.run and parse_final preserve string/list baseline values when no revision is admitted"
+      ],
+      "sample_ids": [
+        "mmlb-0579",
+        "mmlb-0656",
+        "mmlb-0685",
+        "mmlb-0891",
+        "mmlb-1066",
+        "mmlb-1067"
+      ]
+    },
+    {
+      "id": "GT_exclusion",
+      "status": "verified_by_static_dataflow",
+      "evidence": [
+        "Only question, baseline prediction, page IDs, summaries, model states and observed images enter prompts",
+        "Ground-truth answer/evidence_pages/doc_type/answer_format are retained in input metadata for identity and scoring but are not passed to engine.run prompt constructors",
+        "Legacy prediction may contain correct facts; it is an authorized shared A observation, not fresh GT input"
+      ],
+      "limitation": "Final audit must reconstruct every actual prompt, rather than scanning for answer text that could legitimately occur in a prediction or source page."
+    },
+    {
+      "id": "candidate_fairness_and_query_wiring",
+      "status": "verified_from_sources",
+      "evidence": [
+        "B/C use the same candidate_pool function: legacy top30, BM25 top20 over available page summaries and already-read neighbors",
+        "Updated query is passed into actual BM25 ranking and selector prompt",
+        "Candidates without a summary are filtered by current engine; visible summary length is capped at 500 characters per page",
+        "This is summary navigation, not refreshed ColQwen embedding retrieval"
+      ],
+      "limitation": "B/C receive equal navigation resources and caps, but their method-generated queries intentionally produce different candidate rankings."
+    },
+    {
+      "id": "matched_budget",
+      "status": "verified_caps",
+      "evidence": [
+        "Both policies use grounding 2400, selection 1000, grounding 2400, selection 1000, common final 2000: at most 5 additional calls and 8800 completion-token cap",
+        "At most 2 new pages per selection, at most 4 additional unique pages and at most 13 cumulative pages",
+        "The last selected pages are first visually inspected by the common final call; intermediate selected-page mapping points to that real call",
+        "would_stop is diagnostic only and does not skip calls; actual exhaustion avoids empty cycles"
+      ],
+      "limitation": "Equal call/page/completion-token caps do not imply equal realized input tokens, completion tokens, image presentations, latency or physical API requests."
+    },
+    {
+      "id": "seed_and_cache_semantics",
+      "status": "verified_with_limits",
+      "evidence": [
+        "Shared call_model derives a deterministic seed from stage, prompt and page IDs",
+        "Its cache key additionally binds model name, stage, prompt, page IDs, image hashes, output cap and decoding settings",
+        "File lock and atomic write make identical concurrent observations share one retained response; this is stronger than seed-only reproducibility under batched serving",
+        "T017 uses a separate artifact cache; current legacy AG2 cache is not reused as a substitute for T017 responses"
+      ],
+      "limitations": [
+        "Seed is not a claim that GPU generation is bitwise reproducible when a cache entry is absent",
+        "Cache key uses the served model name rather than weight-file fingerprints; validity requires the same frozen Qwen3.5-9B service/checkpoint",
+        "A cache hit must be reported as a logical observation with zero new physical request, not as an online speedup attributed to the method"
+      ]
+    },
+    {
+      "id": "raw_vs_repaired_provenance",
+      "status": "requires_separate_metrics",
+      "evidence": [
+        "parse_state.parse_valid validates outer JSON field types; it does not certify facts or quotes",
+        "Rejected unvisited facts, empty quotes/statements and duplicates are retained in rejected_facts even when outer schema remains valid",
+        "parse_selection marks fallback and parse_valid=false for malformed, duplicate, out-of-pool or over-limit page choices",
+        "parse_final.parse_valid checks JSON/schema; support declarations, arithmetic consistency and revision admission are distinct fields",
+        "An inadmissible revision preserves the exact legacy value; that preservation must not be counted as a successful model output"
+      ],
+      "required_metrics": [
+        "Raw schema-invalid rate by stage and policy",
+        "Rejected facts by reason and raw unvisited fact citations",
+        "Raw supporting_pages violations separately from post-filter accepted support",
+        "Requested, admitted, rejected and unchanged revisions",
+        "Arithmetic claim provided/checked/consistent rates; absence of a calculation is not proof of numeric correctness"
+      ],
+      "limitation": "Read-page membership and a nonempty quote prove only structural provenance. Semantic truth, correct table headers/units and relevance to the revised answer require source-case checking."
+    },
+    {
+      "id": "cost_accounting",
+      "status": "verified_recording_contract",
+      "evidence": [
+        "Each retained call stores raw output, usage, finish_reason, stage, seed, page mapping and physical_request/cache_reused flags",
+        "Per-trajectory seconds measures actual current execution including cache waits",
+        "Legacy unknown usage/finish_reason must remain null rather than zero; T017 costs are incremental to a frozen common historical starting point"
+      ],
+      "required_reporting": [
+        "Nominal logical usage once per arm trajectory, including cached observations",
+        "New physical calls/tokens separately, deduplicating shared cached observations and retaining study smoke costs",
+        "Unique pages separately from repeated cumulative image presentations",
+        "Measured trace wall time separately from stored original call latency; cache hits use cache_wait_seconds for current waiting time",
+        "Any transport failure, incomplete response, restart or preserved previous attempt costs must be disclosed; available successful response costs are not necessarily total expenditure"
+      ],
+      "limitation": "call_model copies the original seconds field on cache hits. Summing that field across cache hits is not actual study latency."
+    },
+    {
+      "id": "quality_gate_raw_support",
+      "status": "open_at_review_snapshot",
+      "risk": "audit.quality.passed currently gates raw unvisited fact citations, but only counts invalid_supporting_pages without including them in the pass condition. A raw support declaration pointing outside read pages could therefore pass if its fact list is otherwise clean.",
+      "recommendation": "Before expansion, explicitly count raw unvisited supporting page declarations and require zero, or conservatively fail on invalid_supporting_pages. Keep duplicate/type errors separately interpretable."
+    },
+    {
+      "id": "completion_audit_scope",
+      "status": "pending_actual_results",
+      "required": [
+        "Verify 240 fixed identities per A/B/C and exact prediction/judge fingerprint agreement",
+        "Re-render all distinct used original PDF pages and compare SHA256 and ordered mappings",
+        "Recompute states/selections/finals from saved raw responses with frozen source and verify every source/query/budget invariant",
+        "Recompute all paired statistics and fixed-denominator stratification from actual judgment outputs",
+        "Check full quality/effect expansion gate before deciding full1091",
+        "Check report claims, archives/resume indexes, process ownership cleanup and commit/push"
+      ]
+    }
+  ],
+  "legacy_cache_recovery": {
+    "n_samples": 240,
+    "cache_entries": 400,
+    "scanned_qa_entries": 200,
+    "question_candidates": 42,
+    "uncovered": 198,
+    "exact_recovered": 0,
+    "cache_sha256": "b277d1d5ed908b699aadb5ed0a470568218d16898df201cd1ea4cf67ad99c0ff",
+    "rejection_counts": {
+      "postprocessed_answer_exact": 42,
+      "request_text_exact": 42,
+      "image_page_mapping_exact": 31
+    },
+    "original_image_sets_matching_but_still_rejected": 11,
+    "null_fields_for_all_240": [
+      "raw",
+      "usage",
+      "finish_reason",
+      "request_text",
+      "request_config",
+      "image_mapping"
+    ],
+    "checks_performed": [
+      "read-only SQLite URI and unchanged source-file stat",
+      "Exact original prompt reconstruction, decoder config and legacy postprocessing equality (tuple serialized as historical JSON list)",
+      "SHA256 comparison of each candidate image against independently re-rendered expected original document pages at 150dpi",
+      "All 240 complete identities retained; 42 nonmatching observations retained only in a separate mismatch file",
+      "No image bytes or base64 data were written to recovery outputs"
+    ],
+    "interpretation": "Current AG2 cache has evicted or replaced the needed historical observations. It supplies no valid raw/usage/finish_reason recovery for this cohort. This does not invalidate recorded baseline answers or log-based initial-page reconstruction."
+  }
+}

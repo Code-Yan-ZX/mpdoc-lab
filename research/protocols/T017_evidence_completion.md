@@ -13,3 +13,5 @@
 9. **裁判与交付。** 原 evaluation/evaluate_responses.py prompt，gpt-6-luna，显式包含NA，不修改 evaluation/。judge_resumable.py 内 process_item(...,True)等价--add_notanswerable；仅完整身份和预测相同、有效0/1判分可复用。全部240题原始调用、状态、图片sha、finish、usage、配置源码sha存档，大文件置artifact并无损分片归档可恢复索引。保留旧未提交文件，不改 research/tasks/。一张安全共用GPU，仅管理自启动服务，结束及时释放。更新STATUS/USER_DIRECTIVES、简洁报告、复现命令并commit/push。
 
 不把1/3/5/8预算曲线作为本轮主不确定性：本轮检验固定两次有新增页的补证据是否超越通用补读。真实更长循环和第二数据集保持后续条件性工作，不作本轮已完成主张。
+
+smoke前接口细化：历史首轮有6个零页样本、6个list型query_update答案，全部保留原始结构；不修订时最终JSON的answer允许为空，由代码原值保留，避免复制长baseline导致输出耗尽。共同final可报告四则算式和结果，代码以AST白名单核算；不一致或非法算式阻止修订，不自动改模型数值；未报告算式表示没有执行数值核验。预算、对照与效果门不变。现存AG2缓存未通过历史请求/答案精确匹配者不能冒充旧R2原raw，缺失字段明确null。

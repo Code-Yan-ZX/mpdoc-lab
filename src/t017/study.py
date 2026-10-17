@@ -104,7 +104,11 @@ def run(args):
     config=dict(model='docmemo-model',base_url=args.base_url,selected_sample_ids=allowed,
         rounds=2,new_pages=2,dpi=150,thinking=False,temperature=0.1,top_p=0.001,repetition_penalty=1.05,
         policies=['generic','constraint'],tokens=dict(grounding=2400,selection=1000,final=2000),
-        summary_chars=500,candidate_limit=50,source_sha256={str(p.relative_to(ROOT)):sha256(p) for p in paths})
+        summary_chars=500,candidate_limit=50,sdk_max_retries=0,
+        model_path=str(ART/'models/Qwen3.5-9B'),
+        model_source_sha256={name:sha256(ART/'models/Qwen3.5-9B'/name) for name in ['config.json','preprocessor_config.json','tokenizer_config.json','chat_template.jinja']},
+        serving_capacity=dict(max_model_len=131072,images=13),
+        source_sha256={str(p.relative_to(ROOT)):sha256(p) for p in paths})
     cp=output/'config.json'
     if cp.exists() and json.loads(cp.read_text())!=config: raise ValueError('Config changed: preserve old attempt and use a new directory')
     write_json(cp,config)
