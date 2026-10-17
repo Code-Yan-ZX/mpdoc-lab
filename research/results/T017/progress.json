@@ -1,0 +1,84 @@
+{
+  "goal_status": "active",
+  "task": "T017",
+  "updated_unix": 1792214772.2376304,
+  "stage": "structured_v3 same6 real smoke running; exact live driver will continue boundary/formal240/judge/analyze",
+  "handles": {
+    "driver": {
+      "pid": 3712600,
+      "observed_live": true,
+      "live_process": {
+        "start_ticks": 223910938,
+        "pgid": 3712600,
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "-u",
+          "src/t017/complete_study.py"
+        ]
+      },
+      "record": "driver_process.json"
+    },
+    "smoke": {
+      "pid": 3712599,
+      "observed_live": true,
+      "live_process": {
+        "start_ticks": 223910937,
+        "pgid": 3712599,
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "-u",
+          "src/t017/smoke.py"
+        ]
+      },
+      "record": "smoke_active_process.json"
+    },
+    "server": {
+      "pid": 3687942,
+      "observed_live": true,
+      "live_process": {
+        "start_ticks": 223767111,
+        "pgid": 3687942,
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python3.10",
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/vllm",
+          "serve",
+          "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+          "--served-model-name",
+          "docmemo-model",
+          "--max-model-len",
+          "131072",
+          "--gpu-memory-utilization",
+          "0.80",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "8192",
+          "--limit-mm-per-prompt",
+          "{\"image\":13}",
+          "--trust-remote-code",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8040"
+        ]
+      },
+      "record": "server.json"
+    }
+  },
+  "next_actions": [
+    "Observe existing driver and exact PID/start_ticks; no duplicate/restart based on observation timeout",
+    "Driver automatically runs boundary,240-study,stops own service,judges A/B/C,then analyze; inspect driver.log on terminal errors",
+    "After formal scores complete, source-check fixes/regressions/B-C differences via subagent; accuracy only official gpt-6-luna",
+    "Archive all six trace dirs with archive.py; independent_audit.py after full artifacts/process cleanup; check all report claims",
+    "Write concise T017_report.md, update STATUS/USER_DIRECTIVES/current review, commit and push; completion audit all GOAL_NEXT deliverables before update_goal complete"
+  ],
+  "frozen_main_comparison": "C-B; original240 cohort, gpt-6-luna, unchanged effect gate",
+  "latest_pushed_commit": "e410bfc",
+  "no_formal_BC_scores_seen": true,
+  "frozen_method_version": "structured_v3",
+  "old_attempts_preserved": [
+    "smoke_v1",
+    "smoke_v2",
+    "boundary_v2"
+  ]
+}
