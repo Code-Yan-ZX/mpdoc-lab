@@ -11,6 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T017 | Legacy 首轮上的问题约束驱动证据补全（user-directed） | T016 | RUNNING | 0 | GOAL_NEXT.md；预注册 research/protocols/T017_evidence_completion.md；固定原240题A/B/C，先真实6题smoke，共同预算和最终修订门，未查看新分数 |
 | T000 | Environment inventory & migration | - | DONE | - | inventory in ENV.md; smoke-repro step voided by brain decision (rebuild baseline from scratch → T001) |
 | T001 | Baseline rebuild → **reduced scope, see T001_AMENDMENT_brain.md** | - | DONE | - | models (sha256-verified), data v1+V2, embeddings 135/135, Qwen3.5-9B vLLM serving check PASS; see T001_report.md |
 | T002 | Reproduce DocMemo + SimpleDoc (Qwen3.5-9B, MMLongBench) | T001 | DONE | 0 (server GPU0) | Historical gpt-5.6-luna R1/R2/R3=63.98/64.16/63.61; GPT-4.1 R1 corrected=70.21. Current gpt-6-luna legacy R2=63.43 (692/1091); R1 not rejudged. See EXPERIMENT_REVIEW.md |
