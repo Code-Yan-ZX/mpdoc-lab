@@ -103,7 +103,8 @@ def audit(directory,rerender=False):
         assert all(f['page'] in visited and f['quote'] for f in final['facts'])
         if trace['revised']:
             assert final['parse_valid'] and final['new_page_support']
-            assert final.get('calculation_check',{}).get('valid',True)
+            calculation=final.get('calculation_check',{})
+            assert not calculation.get('provided') or calculation.get('valid') is True
             assert trace['final_answer']==final['proposed_answer']
         else: assert trace['final_answer']==row['baseline_answer'],'Non-revised baseline mutated'
         details.append(dict(sample_id=sid,policy=trace['policy'],calls=len(trace['calls']),
