@@ -104,6 +104,47 @@ class EngineTests(unittest.TestCase):
         self.assertFalse(check_calculation({"expression": "1", "result": float("nan")})["valid"])
         self.assertFalse(check_calculation({"expression": "1", "result": True})["valid"])
 
+    def test_reported_precision_accepts_rounded_ratio_but_rejects_wrong_last_digit(self):
+        expression = "24576 / ((6854 + 7367) / 2)"
+        rounded = check_calculation({"expression": expression, "result": 3.46})
+        self.assertTrue(rounded["valid"])
+        self.assertEqual(rounded["validation_mode"], "reported_precision_rounding")
+        self.assertEqual(rounded["rounding_quantum"], "0.01")
+        self.assertEqual(rounded["rounded_evaluated_result"], "3.46")
+        self.assertIn("does not verify question-required precision", rounded["scope"])
+        for wrong in (3.44, 3.45, 3.47):
+            with self.subTest(wrong=wrong):
+                self.assertFalse(check_calculation({"expression": expression, "result": wrong})["valid"])
+        proposal = final(2, answer="3.46", calculation={"expression": expression, "result": 3.46})
+        accepted = parse_final(json.dumps(proposal), [1, 2], [2], "baseline")
+        self.assertTrue(accepted["revised"])
+        self.assertEqual(accepted["answer"], "3.46")
+        self.assertEqual(accepted["reported"]["calculation"]["result"], 3.46)
+
+    def test_reported_precision_half_up_positive_negative_and_whole_numbers(self):
+        for expression, claimed in (("1.225", 1.23), ("-1.225", -1.23), ("2.5", 3), ("-2.5", -3)):
+            with self.subTest(expression=expression, claimed=claimed):
+                result = check_calculation({"expression": expression, "result": claimed})
+                self.assertTrue(result["valid"])
+                self.assertEqual(result["validation_mode"], "reported_precision_rounding")
+        for expression, claimed in (("1.225", 1.22), ("-1.225", -1.22), ("2.5", 2), ("-2.5", -2)):
+            with self.subTest(expression=expression, claimed=claimed):
+                self.assertFalse(check_calculation({"expression": expression, "result": claimed})["valid"])
+        exact = check_calculation({"expression": "10 + 10", "result": 20})
+        self.assertTrue(exact["valid"])
+        self.assertEqual(exact["validation_mode"], "exact")
+        self.assertIsNone(exact["rounding_quantum"])
+        self.assertIsNone(check_calculation(None)["validation_mode"])
+
+    def test_reported_precision_rounding_is_bounded_to_twelve_decimal_places(self):
+        within = check_calculation({"expression": "2.3456789012344e-6", "result": 0.000002})
+        self.assertTrue(within["valid"])
+        self.assertEqual(within["validation_mode"], "reported_precision_rounding")
+        beyond = check_calculation({"expression": "0.1", "result": 0.1234567890123})
+        self.assertFalse(beyond["valid"])
+        self.assertEqual(beyond["validation_mode"], "exact")
+        self.assertIsNone(beyond["rounding_quantum"])
+
     def test_fixed_complete_cycles_forward_query_and_new_pages_to_final(self):
         requests = []
         outputs = iter([json.dumps(state(1)), "<selected_pages>7, 8</selected_pages>",

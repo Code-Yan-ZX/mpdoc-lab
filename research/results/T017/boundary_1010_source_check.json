@@ -1,0 +1,1359 @@
+{
+  "scope": "Human-style source-chain check of current boundary1010-C and1010-B; no formal accuracy judgment",
+  "sample_id": "mmlb-1010",
+  "input": {
+    "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+    "doc_type": "Financial report",
+    "question": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+    "answer": "5.03%",
+    "evidence_pages": [
+      47,
+      69
+    ],
+    "answer_format": "Float"
+  },
+  "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/ACTIVISIONBLIZZARD_2019_10K.pdf",
+  "source_pdf_sha256": "017f1bbc1e37f2945a41fa2b5cf39d822e1e9d435a2c2b9c6b1cc76cd114a2df",
+  "source_files": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary/traces.jsonl": "9a7e95a350b09d21dcf88987a82bdd94d61657c1a889b266dd58bd29e3793119",
+    "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary_v3/traces.jsonl": "3c581d8066fdd23acfa05ccbc15e95fe0b3309cbd1956eb5da7dee92748393b3"
+  },
+  "metadata_sources": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary/reprojection.json": "40105c0e953bceaa3d280ffa8f6f6cc164a1b673371df93f11c422c6dfd9d0ae",
+    "/home/yzx/doct/mpdoc-lab/research/results/T017/arithmetic_reprojection_proof.json": "18f3e96d124654e7d3e80245d3f9a56cf90c95785e9a4aef6e70e845ed23d35b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary/config.json": "b1072516a2e5442e98935f60fbf422f010c07b9af962465ea011a59b9d6e7a10",
+    "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary_v3/config.json": "f6e04a935ef725a992041a3fe69946c74de531d0aca9ce5b63ac31732e22c6ff"
+  },
+  "projection_note": "Current boundary is a CPU reparse/projection of frozen boundary_v3 model outputs after a shared arithmetic precision check fix; no model regeneration. Queries, selected/read pages, states, raw outputs, usage and physical-request payloads independently compared unchanged. Only parsed metadata and whether the existing proposal is accepted change.",
+  "initial_A_check": {
+    "initial_pages": [
+      69,
+      71,
+      77,
+      80,
+      89,
+      91,
+      102,
+      109
+    ],
+    "legacy_candidate_top30": [
+      96,
+      79,
+      69,
+      95,
+      117,
+      97,
+      91,
+      109,
+      28,
+      77,
+      102,
+      193,
+      195,
+      66,
+      80,
+      89,
+      183,
+      1,
+      105,
+      118,
+      3,
+      4,
+      144,
+      196,
+      65,
+      75,
+      86,
+      88,
+      116,
+      71
+    ],
+    "original_A_prediction": "The user wants to find the R&D to asset ratio for Activision Blizzard in FY 2019.\n\n**1. Analyze the Request:**\n*   **Question:** What is R&D to asset ratio for Activision Blizzard in FY 2019?\n*   **Formula:** R&D Expense / Total Assets.\n*   **Data Needed:**\n    *   R&D Expense for FY 2019.\n    *   Total Assets for FY 2019.\n\n**2. Analyze the Provided Pages:**\n*   **Page 69 (Consolidated Balance Sheets):**\n    *   Shows \"Total assets\" for \"At December 31, 2019\" is **$19,845 million**. This gives me the denominator.\n*   **Page 71 (Consolidated Statements of Comprehensive Income):**\n    *   Shows Net Income ($1,503), Other comprehensive income, etc.\n    *   It does *not* show a detailed breakdown of expenses like Cost of Revenue, SG&A, or R&D specifically. It just shows the bottom line.\n*   **Page 77 (Notes to Consolidated Financial Statements - continued):**\n    *   Discusses customer base, inventories, and software development costs.\n    *   Mentions \"Software development costs related to online hosted revenue arrangements are capitalized... Amounts related to software development which are not capitalized are charged immediately to 'Product development'.\"\n    *   This note explains *how* R&D is treated (capitalized vs expensed) but doesn't give a total R&D expense number directly in a table.\n*   **Page 80 (Notes to Consolidated Financial Statements - continued):**\n    *   Discusses leases and revenue recognition. No R&D expense here.\n*   **Page 89 (Note 5. Software Development and Intellectual Property Licenses):**\n    *   Table shows \"Total software development costs\" capitalized: $376 million (2019) and $329 million (2018).\n    *   This is the *capitalized* amount (asset side), not the *expense* amount.\n    *   The text says: \"Amounts related to software development which are not capitalized are charged immediately to 'Product development'.\"\n    *   I need the *expensed* portion.\n*   **Page 91 (Note 7. Intangible Assets, Net):**\n    *   Shows amortization expense of intangible assets was $204 million for 2019.\n    *   This is part of the cost associated with software/intellectual property, but usually, R&D expense is distinct from amortization of existing intangibles. However, sometimes \"R&D\" in a broad sense might include amortization, but typically R&D refers to the current period spend on new development.\n    *   Wait, let's look closer at the income statement structure implied. Usually, there's a line item for \"Cost of revenues\" and \"Operating expenses\".\n    *   The document summary mentions: \"The Consolidated Statements of Comprehensive Income on Page 71 may contain R&D expense line items\". Looking at Page 71 image, it only shows \"Net income\", \"Other comprehensive income (loss)\", and \"Comprehensive income\". It does *not* show the full income statement (Revenue, COGS, Operating Expenses). It seems to be a partial view or just the bottom section.\n    *   The document summary also mentions: \"reconciliation of operating income on Page 102 could reveal R&D adjustments.\"\n    *   Let's check Page 102 (Reconciliation to consolidated income before income tax expense).\n        *   It lists \"Segment operating income\", \"Operating income (loss) from non-reportable segments\", \"Share-based compensation expense\", \"Amortization of intangible assets\", \"Restructuring costs\", etc.\n        *   It does *not* explicitly list \"Research and development\" as a separate line item in this reconciliation table.\n        *   However, the reconciliation starts with \"Segment net revenues\" and \"Segment operating income\".\n        *   Usually, R&D is included in the \"Segment operating income\" calculation or deducted to get to it.\n        *   Without a specific \"Research and development\" line item in the Income Statement (which isn't fully visible on Page 71) or in the Notes, finding the exact R&D expense is tricky.\n    *   Let's re-read the Note on Software Development Costs (Page 77/89).\n        *   \"Amounts related to software development which are not capitalized are charged immediately to 'Product development'.\"\n        *   This implies R&D expense is buried inside \"Product development\" or \"Cost of revenues\".\n        *   Often, for game companies, R&D is a significant part of \"Cost of revenues\" (specifically the amortization of capitalized costs + current period development costs expensed).\n        *   Or it might be in Operating Expenses.\n    *   Is there a specific R&D number?\n    *   Let's look at the \"Reconciliation to consolidated income before income tax expense\" on Page 102 again.\n        *   It lists \"Amortization of intangible assets\" ($203M).\n        *   It lists \"Share-based compensation expense\" ($166M).\n        *   It lists \"Restructuring costs\" ($137M).\n        *   It does *not* list R&D.\n    *   Let's look at the \"Segment operating income\" reconciliation.\n        *   Segment operating income = $2,054M.\n        *   Consolidated operating income = $1,607M.\n        *   Difference = $447M.\n        *   Items explaining difference: Non-reportable segments ($24M), Deferred revenue effects ($52M), Share-based comp ($166M), Amortization ($203M), King fees ($0), Restructuring ($137M), Other non-cash ($0), Discrete tax ($17M).\n        *   Sum of adjustments: 24 + 52 + 166 + 203 + 137 + 17 = 599.\n        *   Wait, 2054 - 599 = 1455. But Consolidated operating income is 1607.\n        *   Let's check the math in the table.\n        *   2054 (Segment) + 24 (Non-reportable) + 52 (Deferred rev) - 166 (Share-based) - 203 (Amortization) - 137 (Restructuring) - 17 (Discrete tax) = 1607.\n        *   2054 + 24 + 52 = 2130.\n        *   2130 - 166 = 1964.\n        *   1964 - 203 = 1761.\n        *   1761 - 137 = 1624.\n        *   1624 - 17 = 1607.\n        *   Math checks out.\n        *   None of these items are explicitly labeled \"R&D\".\n    *   However, \"Amortization of intangible assets\" is often considered a cost of doing business related to IP, but strictly speaking, R&D is the *current* spend.\n    *   The document summary says: \"R&D-related information is found in the financial notes, particularly regarding software development costs (Page 89 shows capitalized software development costs of $376M in 2019), amortization expenses (Page 91 shows $204M in 2019), and accounting policies for software development (Page 77).\"\n    *   The summary suggests I need to extract \"total R&D expenses from the income statement or notes\".\n    *   The Income Statement (Page 71) is incomplete (only shows bottom lines).\n    *   The Notes (Pages 77, 89, 91, 102) discuss capitalization and amortization but do not explicitly state \"R&D Expense = $X\".\n    *   In many tech/gaming 10-Ks, R&D is often disclosed in the MD&A (Management Discussion and Analysis) section, not necessarily in the financial statements themselves, unless it's a specific line item.\n    *   The retrieved pages are mostly Financial Statements and Notes.\n    *   Page 77 discusses \"Software Development Costs\". It says amounts not capitalized are charged to \"Product development\".\n    *   Page 89 shows capitalized costs ($376M).\n    *   Page 91 shows amortization ($204M).\n    *   There is no explicit \"Research and Development\" expense line item visible in the provided text/images.\n    *   The document summary says: \"The Consolidated Statements of Comprehensive Income on Page 71 may contain R&D expense line items\". Looking at the image of Page 71, it *only* shows \"Net income\", \"Other comprehensive income...\", and \"Comprehensive income\". It does *not* show the top part (Revenue, Expenses). So Page 71 does *not",
+    "explicit_998_in_initial_pdf_text": {
+      "69": false,
+      "71": false,
+      "77": false,
+      "80": false,
+      "89": false,
+      "91": false,
+      "102": false,
+      "109": false
+    },
+    "finding": "A already contains total assets19845, capitalized software376 and amortization204, but its output does not obtain998. No998 numeric token appears in extracted text of the8 initial pages. Original source expense pages37/47/70 are outside its cachedtop30. This is evidence of a missing explicit expense total, not a theorem excluding every possible implicit alternative calculation."
+  },
+  "source_evidence": [
+    {
+      "page": 47,
+      "physical_page": true,
+      "pdf_text": "Table of Contents\nProduct Development (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nProduct development\n$\n998 \n15% $\n1,101 \n15% $\n(103)\nThe decrease in product development costs for 2019, as compared to 2018, was primarily due to:\n•\nlower product development costs from the Destiny franchise; and\n•\na $25 million increase in capitalization of development costs, primarily driven by the timing of Blizzard’s game development cycles.\nSales and Marketing (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nSales and marketing\n$\n926 \n14% $\n1,062 \n14% $\n(136)\nThe decrease in sales and marketing expenses for 2019, as compared to 2018, was primarily due to:\n•\na decrease of $107 million in marketing spending and personnel costs, primarily associated with lower marketing costs for esports initiatives and the\nDestiny franchise, partially offset by marketing costs for Call of Duty: Mobile; and\n•\na decrease of $44 million in amortization of the customer base intangible asset acquired as part of our acquisition of King, as the asset was fully amortized\nduring the first quarter of 2018.\nGeneral and Administrative (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nGeneral and administrative\n$\n732 \n11% $\n822 \n11% $\n(90)\nThe decrease in general and administrative expenses for 2019, as compared to 2018, was primarily due to a $72 million decrease in personnel costs.\nRestructuring and related costs (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nRestructuring and related costs\n$\n132 \n2% $\n10 \n—% $\n122\nDuring 2019, we implemented our previously announced restructuring plan, which was aimed at refocusing our resources on our largest opportunities and to\nremove unnecessary levels of complexity and duplication from certain parts of our business. Since the roll out of the plan, we have been, and will continue focusing on\nthese goals. The restructuring and related costs incurred during 2019, relate primarily to severance costs, write-downs of lease facility assets, and the write-downs of\nother assets that will no longer be used. Refer to Note 17 of the notes to the consolidated financial statements included in Item 8 of this Annual Report on Form 10-K\nfor further discussion.\n47\n",
+      "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p47.png",
+      "inspection_image_sha256": "aaf134af65d8e6df8488c7cf9aca3475d6cd6361443b8be6ac91492155be631c",
+      "inspection_image_dpi": 110
+    },
+    {
+      "page": 69,
+      "physical_page": true,
+      "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nCONSOLIDATED BALANCE SHEETS\n(Amounts in millions, except share data)\n \nAt December 31, 2019\n \nAt December 31, 2018\nAssets\n \n  \nCurrent assets:\n \n  \nCash and cash equivalents\n$\n5,794\n $\n4,225\nAccounts receivable, net of allowances of $132 and $190, at December 31, 2019 and December 31, 2018, respectively\n848\n \n1,035\nInventories, net\n32\n \n43\nSoftware development\n322\n \n264\nOther current assets\n296\n \n539\nTotal current assets\n7,292\n \n6,106\nSoftware development\n54\n \n65\nProperty and equipment, net\n253\n \n282\nDeferred income taxes, net\n1,293\n \n458\nOther assets\n658\n \n482\nIntangible assets, net\n531\n \n735\nGoodwill\n9,764\n \n9,762\nTotal assets\n$\n19,845\n $\n17,890\n \n \n  \nLiabilities and Shareholders’ Equity\n \n  \nCurrent liabilities:\n \n  \nAccounts payable\n$\n292\n $\n253\nDeferred revenues\n1,375\n \n1,493\nAccrued expenses and other liabilities\n1,248\n \n896\nTotal current liabilities\n2,915\n \n2,642\nLong-term debt, net\n2,675\n \n2,671\nDeferred income taxes, net\n505\n \n18\nOther liabilities\n945\n \n1,167\nTotal liabilities\n7,040\n \n6,498\nCommitments and contingencies (Note 23)\n \nShareholders’ equity:\n \n \n \nCommon stock, $0.000001 par value, 2,400,000,000 shares authorized, 1,197,436,644 and 1,192,093,991 shares issued at\nDecember 31, 2019 and December 31, 2018, respectively\n—\n \n—\nAdditional paid-in capital\n11,174\n \n10,963\nLess: Treasury stock, at cost, 428,676,471 shares at December 31, 2019 and December 31, 2018\n(5,563) \n(5,563)\nRetained earnings\n7,813\n \n6,593\nAccumulated other comprehensive loss\n(619) \n(601)\nTotal shareholders’ equity\n12,805\n \n11,392\nTotal liabilities and shareholders’ equity\n$\n19,845\n $\n17,890\nThe accompanying notes are an integral part of these Consolidated Financial Statements.\nF-4\n",
+      "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p69.png",
+      "inspection_image_sha256": "559cb53d0e3c86a3b623e9d1095956e543d75593d99b972ec92cac8b0f6e49c7",
+      "inspection_image_dpi": 110
+    },
+    {
+      "page": 70,
+      "physical_page": true,
+      "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nCONSOLIDATED STATEMENTS OF OPERATIONS\n(Amounts in millions, except per share data)\n \nFor the Years Ended December 31,\n \n2019\n \n2018\n \n2017\nNet revenues\n \n \n  \n \nProduct sales\n$\n1,975\n $\n2,255 $\n2,110\nSubscription, licensing, and other revenues\n4,514\n \n5,245 \n4,907\nTotal net revenues\n6,489\n \n7,500 \n7,017\n \n \n  \n  \nCosts and expenses\n \n \n  \n \nCost of revenues—product sales:\n \n  \n  \nProduct costs\n656\n \n719 \n733\nSoftware royalties, amortization, and intellectual property licenses\n240\n \n371 \n300\nCost of revenues—subscription, licensing, and other revenues:\n \n  \n  \nGame operations and distribution costs\n965\n \n1,028 \n984\nSoftware royalties, amortization, and intellectual property licenses\n233\n \n399 \n484\nProduct development\n998\n \n1,101 \n1,069\nSales and marketing\n926\n \n1,062 \n1,378\nGeneral and administrative\n732\n \n822 \n745\nRestructuring and related costs\n132\n \n10 \n15\nTotal costs and expenses\n4,882\n \n5,512 \n5,708\n \n \n  \n  \nOperating income\n1,607\n \n1,988 \n1,309\nInterest and other expense (income), net (Note 18)\n(26) \n71 \n146\nLoss on extinguishment of debt\n—\n \n40 \n12\nIncome before income tax expense\n1,633\n \n1,877 \n1,151\nIncome tax expense\n130\n \n29 \n878\nNet income\n$\n1,503\n $\n1,848 $\n273\n \n \n  \n  \nEarnings per common share\n \n \n  \n \nBasic\n$\n1.96\n $\n2.43 $\n0.36\nDiluted\n$\n1.95\n $\n2.40 $\n0.36\n \n \n  \n  \nWeighted-average number of shares outstanding\n \n \n  \n \nBasic\n767\n \n762 \n754\nDiluted\n771\n \n771 \n766\nThe accompanying notes are an integral part of these Consolidated Financial Statements.\nF-5\n",
+      "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p70.png",
+      "inspection_image_sha256": "b9cdb918a7a0575f09ece0db7c0c896df5135508c013588bd76b800f53776659",
+      "inspection_image_dpi": 110
+    },
+    {
+      "page": 77,
+      "physical_page": true,
+      "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nNotes to Consolidated Financial Statements (continued)\nOur customer base includes retailers and distributors, including mass-market retailers, first party digital storefronts, consumer electronics stores, discount\nwarehouses, and game specialty stores in the U.S. and other countries worldwide. We perform ongoing credit evaluations of our customers and maintain allowances for\npotential credit losses. We generally do not require collateral or other security from our customers.\nFor the years ended December 31, 2019, 2018, and 2017, Apple, Google, and Sony Interactive Entertainment, Inc. (“Sony”) have been our most significant\ncustomers with revenues of 17%, 13%, and 11%, respectively, for 2019, 15%, 11%, and 13%, respectively, for 2018, and 16%, 10%, and 14%, respectively, for 2017.\nNo other customer accounted for 10% or more of our net revenues in the periods discussed above.\nWe had two customers—Sony and Microsoft—who accounted for 18% and 11%, respectively, of consolidated gross receivables at December 31, 2019. We had\ntwo customers—Sony and NetEase, Inc.—who accounted for 15% and 12%, respectively, of consolidated gross receivables at December 31, 2018. No other customer\naccounted for 10% or more of our consolidated gross receivables in the periods discussed above.\nInventories and Allowances for Obsolescence\nInventories consist of materials (including manufacturing royalties paid to console manufacturers), labor, and freight-in costs and are stated at the lower of cost\n(weighted-average method) or net realizable value. Inventories are relieved on a weighted-average cost method.\nWe regularly review inventory quantities on-hand and in the retail channels and will write down inventory on-hand based on excess or obsolete inventories,\ndetermined primarily by future anticipated demand for our products. Inventory write-downs are measured as the difference between the cost of the inventory and net\nrealizable value, based upon assumptions about future demand, which are inherently difficult to assess and dependent on market conditions. At the point of a loss\nrecognition, a new, lower cost basis for that inventory is established, and subsequent changes in facts and circumstances do not result in the restoration or increase in\nthat newly established basis.\nSoftware Development Costs and Intellectual Property Licenses\nSoftware development costs include payments made to independent software developers under development agreements, as well as direct costs incurred for\ninternally developed products. Software development costs are capitalized once technological feasibility of a product is established and such costs are determined to be\nrecoverable. Technological feasibility of a product requires both technical design documentation and game design documentation, or the completed and tested product\ndesign and a working model. Significant management judgments and estimates are utilized in the assessment of when technological feasibility is established and the\nevaluation is performed on a product-by-product basis. For products where proven technology exists, this may occur early in the development cycle. Software\ndevelopment costs related to online hosted revenue arrangements are capitalized after the preliminary project phase is complete and it is probable that the project will\nbe completed and the software will be used to perform the function intended. Prior to a product’s release, if and when we believe capitalized costs are not recoverable,\nwe expense the amounts as part of “Cost of revenues—software royalties, amortization, and intellectual property licenses.” Capitalized costs for products that are\ncanceled or are expected to be abandoned are charged to “Product development” in the period of cancellation. Amounts related to software development which are not\ncapitalized are charged immediately to “Product development.”\nCommencing upon a product’s release, capitalized software development costs are amortized to “Cost of revenues—software royalties, amortization, and\nintellectual property licenses” based on the ratio of current revenues to total projected revenues for the specific product, generally resulting in an amortization period of\nsix months to approximately two years.\nF-12\n",
+      "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p77.png",
+      "inspection_image_sha256": "4c5b6d28938f92e261f1184001a1e8ad0beee9ce1c4bb394d3e0aa0f7cc12c41",
+      "inspection_image_dpi": 110
+    },
+    {
+      "page": 89,
+      "physical_page": true,
+      "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nNotes to Consolidated Financial Statements (continued)\nFinancial Instruments - Credit Losses\nIn June 2016, the FASB issued new guidance related to accounting for credit losses on financial instruments. The update replaces the existing incurred loss\nimpairment model under current GAAP with a methodology that reflects a current expected credit losses model which requires the use of historical and forward–\nlooking information to calculate credit loss estimates. It also eliminates the concept of other-than-temporary impairment and requires credit losses related to available-\nfor-sale debt securities to be recorded through an allowance for credit losses rather than as a reduction in the amortized cost basis of the securities. These changes will\ngenerally result in earlier recognition of credit losses. The new standard is effective for fiscal years beginning after December 15, 2019, and will be applied on a\nmodified retrospective basis, with the cumulative effect of adoption recorded as an adjustment to retained earnings. This standard is effective for us beginning with the\nfirst quarter of 2020 and we do not expect it to have a material impact on our financial statements and related disclosures upon adoption.\nSimplifying the Accounting for Income Taxes\nIn December 2019, the FASB issued new guidance which is intended to simplify various aspects to accounting for income taxes by removing certain exceptions\nto the general principles in Topic 740 for recognizing deferred taxes for investments, performing an intraperiod allocation and calculating income taxes in interim\nperiods. The amendment also clarifies and amends certain areas of existing guidance to reduce complexity and improve consistency in application of Topic 740. The\nnew standard is effective for fiscal years beginning after December 15, 2020. Early adoption is permitted, including adoption in any interim period for which financial\nstatements have not yet been issued. Generally the topics must be applied prospectively upon adoption, with the exception of certain topics which are required to be\napplied on a retrospective or modified retrospective basis. We are evaluating the impact, if any, of adopting this new accounting guidance on our financial statements.\n4. Cash and Cash Equivalents\nThe following table summarizes the components of our cash and cash equivalents (amounts in millions):\n \nAt December 31,\n \n2019\n \n2018\nCash\n$\n437\n $\n268\nForeign government treasury bills\n37\n \n32\nMoney market funds\n5,320\n \n3,925\nCash and cash equivalents\n$\n5,794\n $\n4,225\n5. Software Development and Intellectual Property Licenses\nThe following table summarizes the components of our capitalized software development costs (amounts in millions):\n \nAt December 31,\n \n2019\n \n2018\nInternally-developed software costs\n$\n345\n $\n291\nPayments made to third-party software developers\n31\n \n38\nTotal software development costs\n$\n376\n $\n329\nAs of both December 31, 2019 and December 31, 2018, capitalized intellectual property licenses were not material.\nF-24\n",
+      "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p89.png",
+      "inspection_image_sha256": "1d1660ed4ec0255a43bdcf3f4a2fe42be47fedc33c63775f367c81a795c5d804",
+      "inspection_image_dpi": 110
+    },
+    {
+      "page": 91,
+      "physical_page": true,
+      "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nNotes to Consolidated Financial Statements (continued)\n7. Intangible Assets, Net\nIntangible assets, net consist of the following (amounts in millions):\n \nAt December 31, 2019\n \nEstimated\nuseful\nlives\n \nGross\ncarrying\namount\n \nAccumulated\namortization\n \nNet\ncarrying\namount\nAcquired definite-lived intangible assets:\n \n  \n  \n  \n  \nInternally-developed franchises\n3 - 11 years\n $\n1,154\n $\n(1,105) $\n49\nDeveloped software\n2 - 5 years\n \n601\n \n(579) \n22\nTrade names\n7 - 10 years\n \n54\n \n(30) \n24\nOther\n1 - 15 years\n \n19\n \n(16) \n3\nTotal definite-lived intangible assets (1)\n \n  \n $\n1,828\n $\n(1,730) $\n98\n \n \n  \n  \n  \n  \nAcquired indefinite-lived intangible assets:\n \n  \n  \n  \n \n \nActivision trademark\nIndefinite\n  \n  \n $\n386\nAcquired trade names\nIndefinite\n  \n  \n \n47\nTotal indefinite-lived intangible assets\n \n  \n  \n  \n $\n433\nTotal intangible assets, net\n \n  \n  \n  \n $\n531\n \nAt December 31, 2018\n \nEstimated\nuseful\nlives\n \nGross\ncarrying\namount\n \nAccumulated\namortization\n \nNet carrying\namount\nAcquired definite-lived intangible assets:\n \n  \n  \n  \n  \nInternally-developed franchises\n3 - 11 years\n $\n1,154\n $\n(1,032) $\n122\nDeveloped software\n2 - 5 years\n \n601\n \n(456) \n145\nCustomer base\n2 years\n \n617\n \n(617) \n—\nTrade names\n7 - 10 years\n \n54\n \n(23) \n31\nOther\n1 - 15 years\n \n19\n \n(15) \n4\nTotal definite-lived intangible assets\n \n  \n $\n2,445\n $\n(2,143) $\n302\n \n \n  \n  \n  \n  \nAcquired indefinite-lived intangible assets:\n \n  \n  \n  \n \n \nActivision trademark\nIndefinite\n  \n  \n $\n386\nAcquired trade names\nIndefinite\n  \n  \n \n47\nTotal indefinite-lived intangible assets\n \n  \n  \n  \n $\n433\nTotal intangible assets, net\n \n  \n  \n  \n $\n735\n(1) Beginning with the first quarter of 2019, the balances of the customer base intangible assets have been removed, as such amounts were fully amortized in the prior\nyear.\nAmortization expense of intangible assets was $204 million, $371 million, and $759 million for the years ended December 31, 2019, 2018, and 2017,\nrespectively.\nF-26\n",
+      "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p91.png",
+      "inspection_image_sha256": "94940bc858ae60dc3dd04f1a59574e0be61c95fe89d3f8066d3e7dcf179897ce",
+      "inspection_image_dpi": 110
+    }
+  ],
+  "accounting_basis": {
+    "numerator": "FY2019 consolidated Product development expense998 million dollars; p47 and70",
+    "denominator": "Consolidated ending total assets at December31,2019,19845 million dollars; p69",
+    "definition_source": "Initial p77: Amounts related to software development which are not capitalized are charged immediately to Product development.",
+    "definition_limit": "The question uses R&D while the financial statements use Product development. Treating that expense as the R&D numerator is an accounting mapping assumption compatible with the source chain; this check does not prove every conceivable definition of R&D is identical."
+  },
+  "cases": [
+    {
+      "sample_id": "mmlb-1010",
+      "arm": "C",
+      "policy": "constraint",
+      "current_trace_canonical_sha256": "4ffe01162065a7326883e31f6444d838db19873046f0b37682be168fb404d91a",
+      "original_trace_canonical_sha256": "7c62de7bc0ccc36aefe873bc1e78441838e51a1566aff63924d4a0ef294aee23",
+      "original_revised": false,
+      "current_revised": true,
+      "original_final_answer_sha256": "56324488c7050eb1470348f64426c4863727ed4fccfd2b23cda4606b0077d186",
+      "current_final_answer_sha256": "f937894390c5e4afef52da729c110dc92519069e6b2d1b15c09f3261658d19b8",
+      "original_and_projected_rounds_equal": true,
+      "original_and_projected_generation_payloads_equal": true,
+      "original_and_projected_raw_final_equal": true,
+      "original_and_projected_model_reported_final_equal": true,
+      "changed_final_call_metadata": [
+        "parser_notes"
+      ],
+      "initial_pages": [
+        69,
+        71,
+        77,
+        80,
+        89,
+        91,
+        102,
+        109
+      ],
+      "actual_new_pages": [
+        47,
+        48,
+        70,
+        114
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Search for 'Research and development' expense line item in the Consolidated Statements of Comprehensive Income or Notes to Consolidated Financial Statements for FY 2019.",
+          "query_fallback_to_original": false,
+          "query_verified_in_candidate_retrieval_and_selection": true,
+          "selected_pages": [
+            70,
+            48
+          ],
+          "read_pages_after": [
+            48,
+            69,
+            70,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109
+          ],
+          "selection_result": {
+            "fallback": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "reported_pages": [
+              70,
+              48
+            ],
+            "selected_pages": [
+              70,
+              48
+            ]
+          },
+          "actual_consumer_stage": "grounding",
+          "actual_consumer_pages": [
+            48,
+            69,
+            70,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109
+          ],
+          "actual_new_image_proofs": [
+            {
+              "page": 48,
+              "sha256": "5c86e279b11b8d2f3fbf6969b4ad71481f4003bdd6109887620c8abc02b0d0ce",
+              "fresh_original_pdf_dpi150_match": true
+            },
+            {
+              "page": 70,
+              "sha256": "44bf8cc5db8aea1365b3542795c43be7c73390b618f57726469aed9c3be01b3f",
+              "fresh_original_pdf_dpi150_match": true
+            }
+          ],
+          "model_reported_facts_before_selection": [
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "f1",
+              "metric": "Total Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+              "unit": "millions USD",
+              "value": "19845",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "f2",
+              "metric": "Capitalized Software Development Costs",
+              "page": 89,
+              "quote": "Total software development costs ... 2019 ... $ 376",
+              "statement": "Total capitalized software development costs for 2019 were $376 million.",
+              "unit": "millions USD",
+              "value": "376",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "f3",
+              "metric": "Amortization Expense",
+              "page": 91,
+              "quote": "Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019",
+              "statement": "Amortization expense of intangible assets for 2019 was $204 million.",
+              "unit": "millions USD",
+              "value": "204",
+              "year": "2019"
+            }
+          ],
+          "grounding_output_diagnosis": {
+            "finish_reason": "stop",
+            "output_completion_tokens": 478,
+            "usage": {
+              "completion_tokens": 478,
+              "completion_tokens_details": null,
+              "prompt_tokens": 19809,
+              "prompt_tokens_details": null,
+              "total_tokens": 20287
+            },
+            "state_parse_valid": true,
+            "state_parser_notes": [],
+            "complete_JSON": true,
+            "raw_sha256": "09f37db911679ec3f19575c2811a616ecf0effff1199a6f84d00b35a2e510f87",
+            "raw_output": "{\"facts\": [{\"page\": 69, \"quote\": \"Total assets ... At December 31, 2019 ... $ 19,845\", \"statement\": \"Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.\", \"entity\": \"Activision Blizzard\", \"metric\": \"Total Assets\", \"unit\": \"millions USD\", \"value\": \"19845\", \"year\": \"2019\", \"id\": \"f1\"}, {\"page\": 89, \"quote\": \"Total software development costs ... 2019 ... $ 376\", \"statement\": \"Total capitalized software development costs for 2019 were $376 million.\", \"entity\": \"Activision Blizzard\", \"metric\": \"Capitalized Software Development Costs\", \"unit\": \"millions USD\", \"value\": \"376\", \"year\": \"2019\", \"id\": \"f2\"}, {\"page\": 91, \"quote\": \"Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019\", \"statement\": \"Amortization expense of intangible assets for 2019 was $204 million.\", \"entity\": \"Activision Blizzard\", \"metric\": \"Amortization Expense\", \"unit\": \"millions USD\", \"value\": \"204\", \"year\": \"2019\", \"id\": \"f3\"}], \"missing\": [\"R&D Expense for FY 2019\"], \"conflicts\": [], \"constraints\": [{\"required_entity\": \"Activision Blizzard\", \"required_year\": \"2019\", \"required_metric\": \"R&D Expense\", \"required_unit\": \"millions USD\", \"operation\": \"division\", \"operands\": {\"numerator\": \"R&D Expense\", \"denominator\": \"Total Assets\"}, \"expression\": \"R&D Expense / Total Assets\"}], \"next_query\": \"Search for 'Research and development' expense line item in the Consolidated Statements of Comprehensive Income or Notes to Consolidated Financial Statements for FY 2019.\" , \"sufficient\": false}",
+            "raw_contains_998": false,
+            "complete_fact_objects_before_first_parse_error": [
+              {
+                "page": 69,
+                "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+                "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+                "entity": "Activision Blizzard",
+                "metric": "Total Assets",
+                "unit": "millions USD",
+                "value": "19845",
+                "year": "2019",
+                "id": "f1"
+              },
+              {
+                "page": 89,
+                "quote": "Total software development costs ... 2019 ... $ 376",
+                "statement": "Total capitalized software development costs for 2019 were $376 million.",
+                "entity": "Activision Blizzard",
+                "metric": "Capitalized Software Development Costs",
+                "unit": "millions USD",
+                "value": "376",
+                "year": "2019",
+                "id": "f2"
+              },
+              {
+                "page": 91,
+                "quote": "Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019",
+                "statement": "Amortization expense of intangible assets for 2019 was $204 million.",
+                "entity": "Activision Blizzard",
+                "metric": "Amortization Expense",
+                "unit": "millions USD",
+                "value": "204",
+                "year": "2019",
+                "id": "f3"
+              }
+            ],
+            "complete_fact_objects_count": 3,
+            "complete_998_facts": [],
+            "raw_998_contexts": [],
+            "raw_tail": " software development costs ... 2019 ... $ 376\", \"statement\": \"Total capitalized software development costs for 2019 were $376 million.\", \"entity\": \"Activision Blizzard\", \"metric\": \"Capitalized Software Development Costs\", \"unit\": \"millions USD\", \"value\": \"376\", \"year\": \"2019\", \"id\": \"f2\"}, {\"page\": 91, \"quote\": \"Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019\", \"statement\": \"Amortization expense of intangible assets for 2019 was $204 million.\", \"entity\": \"Activision Blizzard\", \"metric\": \"Amortization Expense\", \"unit\": \"millions USD\", \"value\": \"204\", \"year\": \"2019\", \"id\": \"f3\"}], \"missing\": [\"R&D Expense for FY 2019\"], \"conflicts\": [], \"constraints\": [{\"required_entity\": \"Activision Blizzard\", \"required_year\": \"2019\", \"required_metric\": \"R&D Expense\", \"required_unit\": \"millions USD\", \"operation\": \"division\", \"operands\": {\"numerator\": \"R&D Expense\", \"denominator\": \"Total Assets\"}, \"expression\": \"R&D Expense / Total Assets\"}], \"next_query\": \"Search for 'Research and development' expense line item in the Consolidated Statements of Comprehensive Income or Notes to Consolidated Financial Statements for FY 2019.\" , \"sufficient\": false}",
+            "diagnostic_limit": "Complete prefix fact objects are inspected only to diagnose truncation; they are not promoted to accepted engine state or used to produce new predictions."
+          }
+        },
+        {
+          "round": 2,
+          "query": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+          "query_fallback_to_original": true,
+          "query_verified_in_candidate_retrieval_and_selection": true,
+          "selected_pages": [
+            47,
+            114
+          ],
+          "read_pages_after": [
+            47,
+            48,
+            69,
+            70,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109,
+            114
+          ],
+          "selection_result": {
+            "fallback": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "reported_pages": [
+              47,
+              114
+            ],
+            "selected_pages": [
+              47,
+              114
+            ]
+          },
+          "actual_consumer_stage": "final",
+          "actual_consumer_pages": [
+            47,
+            48,
+            69,
+            70,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109,
+            114
+          ],
+          "actual_new_image_proofs": [
+            {
+              "page": 47,
+              "sha256": "171034749752608e37b3aa69b12846b4e9bed36c63d72d6fde2b0cab45ae2e16",
+              "fresh_original_pdf_dpi150_match": true
+            },
+            {
+              "page": 114,
+              "sha256": "7693524a5f2947db5cf3e148052ae14e677893c55aa35e0644aed39f4bd40872",
+              "fresh_original_pdf_dpi150_match": true
+            }
+          ],
+          "model_reported_facts_before_selection": [
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "f1",
+              "metric": "Total Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+              "unit": "millions USD",
+              "value": "19845",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "f2",
+              "metric": "Capitalized Software Development Costs",
+              "page": 89,
+              "quote": "Total software development costs ... 2019 ... $ 376",
+              "statement": "Total capitalized software development costs for 2019 were $376 million.",
+              "unit": "millions USD",
+              "value": "376",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "f3",
+              "metric": "Amortization Expense",
+              "page": 91,
+              "quote": "Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019",
+              "statement": "Amortization expense of intangible assets for 2019 was $204 million.",
+              "unit": "millions USD",
+              "value": "204",
+              "year": "2019"
+            }
+          ],
+          "grounding_output_diagnosis": {
+            "finish_reason": "length",
+            "output_completion_tokens": 2400,
+            "usage": {
+              "completion_tokens": 2400,
+              "completion_tokens_details": null,
+              "prompt_tokens": 24656,
+              "prompt_tokens_details": null,
+              "total_tokens": 27056
+            },
+            "state_parse_valid": false,
+            "state_parser_notes": [
+              "missing_or_invalid_json"
+            ],
+            "complete_JSON": false,
+            "raw_sha256": "58347d6de9b8778963f7155a9f32c021c8858fa6f480799c7d2e24b4219fd61b",
+            "raw_output": "{\"facts\": [{\"page\": 69, \"quote\": \"Total assets ... At December 31, 2019 ... $ 19,845\", \"statement\": \"Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.\", \"id\": \"f1\", \"entity\": \"Activision Blizzard\", \"metric\": \"Total Assets\", \"unit\": \"millions USD\", \"value\": \"19845\", \"year\": \"2019\", \"basis\": \"Consolidated Balance Sheets\"}, {\"page\": 70, \"quote\": \"Product development ... 2019 ... 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"id\": \"f2\", \"entity\": \"Activision Blizzard\", \"metric\": \"Product Development Expense\", \"unit\": \"millions USD\", \"value\": \"998\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Software royalties, amortization, and intellectual property licenses ... 2019 ... 240\", \"statement\": \"Software royalties, amortization, and intellectual property licenses expense for the year ended December 31, 2019 was $240 million.\", \"id\": \"f3\", \"entity\": \"Activision Blizzard\", \"metric\": \"Software Royalties & Amortization Expense\", \"unit\": \"millions USD\", \"value\": \"240\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Software royalties, amortization, and intellectual property licenses ... 2019 ... 233\", \"statement\": \"Software royalties, amortization, and intellectual property licenses expense for subscription revenues for the year ended December 31, 2019 was $233 million.\", \"id\": \"f4\", \"entity\": \"Activision Blizzard\", \"metric\": \"Subscription Software Royalties & Amortization Expense\", \"unit\": \"millions USD\", \"value\": \"233\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Game operations and distribution costs ... 2019 ... 965\", \"statement\": \"Game operations and distribution costs for the year ended December 31, 2019 were $965 million.\", \"id\": \"f5\", \"entity\": \"Activision Blizzard\", \"metric\": \"Game Operations & Distribution Costs\", \"unit\": \"millions USD\", \"value\": \"965\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"General and administrative ... 2019 ... 732\", \"statement\": \"General and administrative expense for the year ended December 31, 2019 was $732 million.\", \"id\": \"f6\", \"entity\": \"Activision Blizzard\", \"metric\": \"General and Administrative Expense\", \"unit\": \"millions USD\", \"value\": \"732\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Sales and marketing ... 2019 ... 926\", \"statement\": \"Sales and marketing expense for the year ended December 31, 2019 was $926 million.\", \"id\": \"f7\", \"entity\": \"Activision Blizzard\", \"metric\": \"Sales and Marketing Expense\", \"unit\": \"millions USD\", \"value\": \"926\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Restructuring and related costs ... 2019 ... 132\", \"statement\": \"Restructuring and related costs for the year ended December 31, 2019 were $132 million.\", \"id\": \"f8\", \"entity\": \"Activision Blizzard\", \"metric\": \"Restructuring Costs\", \"unit\": \"millions USD\", \"value\": \"132\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Product costs ... 2019 ... 656\", \"statement\": \"Product costs for the year ended December 31, 2019 were $656 million.\", \"id\": \"f9\", \"entity\": \"Activision Blizzard\", \"metric\": \"Product Costs\", \"unit\": \"millions USD\", \"value\": \"656\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Cost of revenues—product sales ... 2019 ... 656\", \"statement\": \"Total cost of revenues for product sales for the year ended December 31, 2019 was $656 million.\", \"id\": \"f10\", \"entity\": \"Activision Blizzard\", \"metric\": \"Cost of Revenues - Product Sales\", \"unit\": \"millions USD\", \"value\": \"656\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Cost of revenues—subscription, licensing, and other revenues ... 2019 ... 1,431\", \"statement\": \"Total cost of revenues for subscription, licensing, and other revenues for the year ended December 31, 2019 was $1,431 million.\", \"id\": \"f11\", \"entity\": \"Activision Blizzard\", \"metric\": \"Cost of Revenues - Subscription/Licensing/Other\", \"unit\": \"millions USD\", \"value\": \"1431\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Total costs and expenses ... 2019 ... 4,882\", \"statement\": \"Total costs and expenses for the year ended December 31, 2019 were $4,882 million.\", \"id\": \"f12\", \"entity\": \"Activision Blizzard\", \"metric\": \"Total Costs and Expenses\", \"unit\": \"millions USD\", \"value\": \"4882\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Operating income ... 2019 ... 1,607\", \"statement\": \"Operating income for the year ended December 31, 2019 was $1,607 million.\", \"id\": \"f13\", \"entity\": \"Activision Blizzard\", \"metric\": \"Operating Income\", \"unit\": \"millions USD\", \"value\": \"1607\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Interest and other expense (income), net ... 2019 ... (26)\", \"statement\": \"Interest and other expense (income), net for the year ended December 31, 2019 was $(26) million.\", \"id\": \"f14\", \"entity\": \"Activision Blizzard\", \"metric\": \"Interest and Other Expense (Income), Net\", \"unit\": \"millions USD\", \"value\": \"-26\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Loss on extinguishment of debt ... 2019 ... —\", \"statement\": \"Loss on extinguishment of debt for the year ended December 31, 2019 was $0 million.\", \"id\": \"f15\", \"entity\": \"Activision Blizzard\", \"metric\": \"Loss on Extinguishment of Debt\", \"unit\": \"millions USD\", \"value\": \"0\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Income before income tax expense ... 2019 ... 1,633\", \"statement\": \"Income before income tax expense for the year ended December 31, 2019 was $1,633 million.\", \"id\": \"f16\", \"entity\": \"Activision Blizzard\", \"metric\": \"Income Before Income Tax Expense\", \"unit\": \"millions USD\", \"value\": \"1633\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Income tax expense ... 2019 ... 130\", \"statement\": \"Income tax expense for the year ended December 31, 2019 was $130 million.\", \"id\": \"f17\", \"entity\": \"Activision Blizzard\", \"metric\": \"Income Tax Expense\", \"unit\": \"millions USD\", \"value\": \"130\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Net income ... 2019 ... $ 1,503\", \"statement\": \"Net income for the year ended December 31, 2019 was $1,503 million.\", \"id\": \"f18\", \"entity\": \"Activision Blizzard\", \"metric\": \"Net Income\", \"unit\": \"millions USD\", \"value\": \"1503\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Basic Earnings per common share ... 2019 ... $ 1.96\", \"statement\": \"Basic earnings per common share for the year ended December 31, 2019 was $1.96.\", \"id\": \"f19\", \"entity\": \"Activision Blizzard\", \"metric\": \"Basic EPS\", \"unit\": \"USD per share\", \"value\": \"1.96\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Diluted Earnings per common share ... 2019 ... $ 1.95\", \"statement\": \"Diluted earnings per common share for the year ended December 31, 2019 was $1.95.\", \"id\": \"f20\", \"entity\": \"Activision Blizzard\", \"",
+            "raw_contains_998": true,
+            "complete_fact_objects_before_first_parse_error": [
+              {
+                "page": 69,
+                "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+                "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+                "id": "f1",
+                "entity": "Activision Blizzard",
+                "metric": "Total Assets",
+                "unit": "millions USD",
+                "value": "19845",
+                "year": "2019",
+                "basis": "Consolidated Balance Sheets"
+              },
+              {
+                "page": 70,
+                "quote": "Product development ... 2019 ... 998",
+                "statement": "Product development expense for the year ended December 31, 2019 was $998 million.",
+                "id": "f2",
+                "entity": "Activision Blizzard",
+                "metric": "Product Development Expense",
+                "unit": "millions USD",
+                "value": "998",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Software royalties, amortization, and intellectual property licenses ... 2019 ... 240",
+                "statement": "Software royalties, amortization, and intellectual property licenses expense for the year ended December 31, 2019 was $240 million.",
+                "id": "f3",
+                "entity": "Activision Blizzard",
+                "metric": "Software Royalties & Amortization Expense",
+                "unit": "millions USD",
+                "value": "240",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Software royalties, amortization, and intellectual property licenses ... 2019 ... 233",
+                "statement": "Software royalties, amortization, and intellectual property licenses expense for subscription revenues for the year ended December 31, 2019 was $233 million.",
+                "id": "f4",
+                "entity": "Activision Blizzard",
+                "metric": "Subscription Software Royalties & Amortization Expense",
+                "unit": "millions USD",
+                "value": "233",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Game operations and distribution costs ... 2019 ... 965",
+                "statement": "Game operations and distribution costs for the year ended December 31, 2019 were $965 million.",
+                "id": "f5",
+                "entity": "Activision Blizzard",
+                "metric": "Game Operations & Distribution Costs",
+                "unit": "millions USD",
+                "value": "965",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "General and administrative ... 2019 ... 732",
+                "statement": "General and administrative expense for the year ended December 31, 2019 was $732 million.",
+                "id": "f6",
+                "entity": "Activision Blizzard",
+                "metric": "General and Administrative Expense",
+                "unit": "millions USD",
+                "value": "732",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Sales and marketing ... 2019 ... 926",
+                "statement": "Sales and marketing expense for the year ended December 31, 2019 was $926 million.",
+                "id": "f7",
+                "entity": "Activision Blizzard",
+                "metric": "Sales and Marketing Expense",
+                "unit": "millions USD",
+                "value": "926",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Restructuring and related costs ... 2019 ... 132",
+                "statement": "Restructuring and related costs for the year ended December 31, 2019 were $132 million.",
+                "id": "f8",
+                "entity": "Activision Blizzard",
+                "metric": "Restructuring Costs",
+                "unit": "millions USD",
+                "value": "132",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Product costs ... 2019 ... 656",
+                "statement": "Product costs for the year ended December 31, 2019 were $656 million.",
+                "id": "f9",
+                "entity": "Activision Blizzard",
+                "metric": "Product Costs",
+                "unit": "millions USD",
+                "value": "656",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Cost of revenues—product sales ... 2019 ... 656",
+                "statement": "Total cost of revenues for product sales for the year ended December 31, 2019 was $656 million.",
+                "id": "f10",
+                "entity": "Activision Blizzard",
+                "metric": "Cost of Revenues - Product Sales",
+                "unit": "millions USD",
+                "value": "656",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Cost of revenues—subscription, licensing, and other revenues ... 2019 ... 1,431",
+                "statement": "Total cost of revenues for subscription, licensing, and other revenues for the year ended December 31, 2019 was $1,431 million.",
+                "id": "f11",
+                "entity": "Activision Blizzard",
+                "metric": "Cost of Revenues - Subscription/Licensing/Other",
+                "unit": "millions USD",
+                "value": "1431",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Total costs and expenses ... 2019 ... 4,882",
+                "statement": "Total costs and expenses for the year ended December 31, 2019 were $4,882 million.",
+                "id": "f12",
+                "entity": "Activision Blizzard",
+                "metric": "Total Costs and Expenses",
+                "unit": "millions USD",
+                "value": "4882",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Operating income ... 2019 ... 1,607",
+                "statement": "Operating income for the year ended December 31, 2019 was $1,607 million.",
+                "id": "f13",
+                "entity": "Activision Blizzard",
+                "metric": "Operating Income",
+                "unit": "millions USD",
+                "value": "1607",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Interest and other expense (income), net ... 2019 ... (26)",
+                "statement": "Interest and other expense (income), net for the year ended December 31, 2019 was $(26) million.",
+                "id": "f14",
+                "entity": "Activision Blizzard",
+                "metric": "Interest and Other Expense (Income), Net",
+                "unit": "millions USD",
+                "value": "-26",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Loss on extinguishment of debt ... 2019 ... —",
+                "statement": "Loss on extinguishment of debt for the year ended December 31, 2019 was $0 million.",
+                "id": "f15",
+                "entity": "Activision Blizzard",
+                "metric": "Loss on Extinguishment of Debt",
+                "unit": "millions USD",
+                "value": "0",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Income before income tax expense ... 2019 ... 1,633",
+                "statement": "Income before income tax expense for the year ended December 31, 2019 was $1,633 million.",
+                "id": "f16",
+                "entity": "Activision Blizzard",
+                "metric": "Income Before Income Tax Expense",
+                "unit": "millions USD",
+                "value": "1633",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Income tax expense ... 2019 ... 130",
+                "statement": "Income tax expense for the year ended December 31, 2019 was $130 million.",
+                "id": "f17",
+                "entity": "Activision Blizzard",
+                "metric": "Income Tax Expense",
+                "unit": "millions USD",
+                "value": "130",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Net income ... 2019 ... $ 1,503",
+                "statement": "Net income for the year ended December 31, 2019 was $1,503 million.",
+                "id": "f18",
+                "entity": "Activision Blizzard",
+                "metric": "Net Income",
+                "unit": "millions USD",
+                "value": "1503",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              },
+              {
+                "page": 70,
+                "quote": "Basic Earnings per common share ... 2019 ... $ 1.96",
+                "statement": "Basic earnings per common share for the year ended December 31, 2019 was $1.96.",
+                "id": "f19",
+                "entity": "Activision Blizzard",
+                "metric": "Basic EPS",
+                "unit": "USD per share",
+                "value": "1.96",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              }
+            ],
+            "complete_fact_objects_count": 19,
+            "complete_998_facts": [
+              {
+                "page": 70,
+                "quote": "Product development ... 2019 ... 998",
+                "statement": "Product development expense for the year ended December 31, 2019 was $998 million.",
+                "id": "f2",
+                "entity": "Activision Blizzard",
+                "metric": "Product Development Expense",
+                "unit": "millions USD",
+                "value": "998",
+                "year": "2019",
+                "basis": "Consolidated Statements of Operations"
+              }
+            ],
+            "raw_998_contexts": [
+              "\", \"basis\": \"Consolidated Balance Sheets\"}, {\"page\": 70, \"quote\": \"Product development ... 2019 ... 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"id\": \"f2\", \"entit",
+              " 2019 ... 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"id\": \"f2\", \"entity\": \"Activision Blizzard\", \"metric\": \"Product Development Expense\", \"unit\": \"millions USD\"",
+              ": \"Activision Blizzard\", \"metric\": \"Product Development Expense\", \"unit\": \"millions USD\", \"value\": \"998\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Software royalties, amortiz"
+            ],
+            "raw_tail": "tax expense ... 2019 ... 130\", \"statement\": \"Income tax expense for the year ended December 31, 2019 was $130 million.\", \"id\": \"f17\", \"entity\": \"Activision Blizzard\", \"metric\": \"Income Tax Expense\", \"unit\": \"millions USD\", \"value\": \"130\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Net income ... 2019 ... $ 1,503\", \"statement\": \"Net income for the year ended December 31, 2019 was $1,503 million.\", \"id\": \"f18\", \"entity\": \"Activision Blizzard\", \"metric\": \"Net Income\", \"unit\": \"millions USD\", \"value\": \"1503\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Basic Earnings per common share ... 2019 ... $ 1.96\", \"statement\": \"Basic earnings per common share for the year ended December 31, 2019 was $1.96.\", \"id\": \"f19\", \"entity\": \"Activision Blizzard\", \"metric\": \"Basic EPS\", \"unit\": \"USD per share\", \"value\": \"1.96\", \"year\": \"2019\", \"basis\": \"Consolidated Statements of Operations\"}, {\"page\": 70, \"quote\": \"Diluted Earnings per common share ... 2019 ... $ 1.95\", \"statement\": \"Diluted earnings per common share for the year ended December 31, 2019 was $1.95.\", \"id\": \"f20\", \"entity\": \"Activision Blizzard\", \"",
+            "diagnostic_limit": "Complete prefix fact objects are inspected only to diagnose truncation; they are not promoted to accepted engine state or used to produce new predictions."
+          }
+        }
+      ],
+      "final_model_report": {
+        "answer": "0.0503",
+        "calculation_check": {
+          "absolute_tolerance": 1e-08,
+          "checked": true,
+          "evaluated_result": 0.05028974552784077,
+          "provided": true,
+          "reason": "consistent_at_reported_precision",
+          "relative_tolerance": 1e-06,
+          "reported": {
+            "expression": "998 / 19845",
+            "result": 0.0503
+          },
+          "rounded_evaluated_result": "0.0503",
+          "rounding_quantum": "0.0001",
+          "scope": "arithmetic consistency including reported decimal precision only; does not verify question-required precision, operand provenance, statistical basis or units",
+          "valid": true,
+          "validation_mode": "reported_precision_rounding"
+        },
+        "conflicts": [],
+        "facts": [
+          {
+            "basis": "",
+            "entity": "Activision Blizzard",
+            "id": "",
+            "metric": "Product Development Expense",
+            "page": 47,
+            "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+            "statement": "Product development expense for FY 2019 was $998 million.",
+            "unit": "millions USD",
+            "value": "998",
+            "year": "2019"
+          },
+          {
+            "basis": "",
+            "entity": "Activision Blizzard",
+            "id": "",
+            "metric": "Total Assets",
+            "page": 69,
+            "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+            "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+            "unit": "millions USD",
+            "value": "19845",
+            "year": "2019"
+          }
+        ],
+        "missing": [],
+        "new_page_support": [
+          47
+        ],
+        "parse_valid": true,
+        "parser_notes": [],
+        "proposed_answer": "0.0503",
+        "provenance_check": "structural source gate; model facts/quotes are not independently verified",
+        "reason": "Newly read Page 47 provides the explicit 'Product development' expense for FY 2019 ($998 million), which serves as the numerator for the R&D to asset ratio. The denominator (Total Assets = $19,845 million) was confirmed on Page 69. The ratio is calculated as 998 / 19845 = 0.0503.",
+        "rejected_facts": [],
+        "reported": {
+          "answer": "0.0503",
+          "calculation": {
+            "expression": "998 / 19845",
+            "result": 0.0503
+          },
+          "conflicts": [],
+          "facts": [
+            {
+              "entity": "Activision Blizzard",
+              "metric": "Product Development Expense",
+              "page": 47,
+              "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+              "statement": "Product development expense for FY 2019 was $998 million.",
+              "unit": "millions USD",
+              "value": "998",
+              "year": "2019"
+            },
+            {
+              "entity": "Activision Blizzard",
+              "metric": "Total Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+              "unit": "millions USD",
+              "value": "19845",
+              "year": "2019"
+            }
+          ],
+          "missing": [],
+          "reason": "Newly read Page 47 provides the explicit 'Product development' expense for FY 2019 ($998 million), which serves as the numerator for the R&D to asset ratio. The denominator (Total Assets = $19,845 million) was confirmed on Page 69. The ratio is calculated as 998 / 19845 = 0.0503.",
+          "revise": true,
+          "status": "found",
+          "supporting_pages": [
+            47,
+            69
+          ]
+        },
+        "requested_revise": true,
+        "revised": true,
+        "status": "found",
+        "supporting_pages": [
+          47,
+          69
+        ]
+      },
+      "original_calculation_check": {
+        "provided": true,
+        "checked": true,
+        "valid": false,
+        "reported": {
+          "expression": "998 / 19845",
+          "result": 0.0503
+        },
+        "scope": "arithmetic consistency only, not operand provenance or units",
+        "evaluated_result": 0.05028974552784077,
+        "reason": "reported_result_does_not_match_expression",
+        "relative_tolerance": 1e-06,
+        "absolute_tolerance": 1e-08
+      },
+      "quote_check": [
+        {
+          "page": 47,
+          "status": "source_fact_supported_on_cited_physical_page",
+          "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+          "actual_header": "Product Development (amounts in millions); Year Ended December 31, 2019",
+          "actual_row": "Product development $998; 2018 $1,101",
+          "note": "Model quote is ellipsis-based navigation through a table, not one contiguous verbatim sentence. The row, year and value are real."
+        },
+        {
+          "page": 69,
+          "status": "source_fact_supported_on_cited_physical_page",
+          "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+          "actual_header": "CONSOLIDATED BALANCE SHEETS; Amounts in millions, except share data; At December 31, 2019",
+          "actual_row": "Total assets $19,845; 2018 $17,890",
+          "note": "This is ending total assets, not average assets. Same consolidated entity, fiscal year and million-dollar scale as numerator."
+        }
+      ],
+      "new_support_relevance": "p47 is genuinely new to A and gives the missing expensed Product development total998. p69 is initial and gives denominator19845. Supporting pages do not rely on unrelated48/101/114 or confuse376 capitalized software/204 amortization with this expense.",
+      "controller_memory_observation": "C acquires p70 in round1. The next grounding raw output correctly reads Product development=998 from physicalp70 as its second complete fact, with FY2019/millions USD/Statements of Operations basis. It then over-enumerates the income statement and reaches2400 completion tokens during fact20; finish_reason=length, the full JSON is unclosed, and parse_valid=false. The engine consequently preserves the previous facts and falls back to the original question, then selects47/114. This is documented output-budget/format loss of an already extracted operand, not evidence of visual failure to read998.",
+      "precision_check": {
+        "question_requires_explicit_rounding": false,
+        "original_question": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+        "expression": "998 / 19845",
+        "unrounded_ratio": "0.05028974552784076593600403124",
+        "reported_ratio": "0.0503",
+        "reported_decimal_places": 4,
+        "independently_rounded_ratio": "0.0503",
+        "equivalent_percent": "5.03%",
+        "reported_precision_arithmetic_consistent": true,
+        "limitation": "The question says ratio, with no specified decimals or percent format. This verifies the reported precision only; it does not assign a formal accuracy label or certify an R&D accounting definition."
+      },
+      "not_an_accuracy_judgment": true,
+      "failure_mechanism_boundary": {
+        "visual_operand_reading": "998 was successfully extracted in raw output on correctp70",
+        "complete_state_delivery": "Failed at output ceiling2400; unclosed JSON discarded as a state",
+        "partial_state_policy": "Code intentionally retains only previous accepted state; diagnostic prefix extraction here does not change that policy",
+        "query_consequence": "Old accepted state has blank next_query fallback, so round2 navigation uses the original question",
+        "scope": "This single trace supports budget/format information loss. It does not isolate which prompt detail caused enumeration, nor imply all state omissions have this cause."
+      }
+    },
+    {
+      "sample_id": "mmlb-1010",
+      "arm": "B",
+      "policy": "generic",
+      "current_trace_canonical_sha256": "b7db587a6c965f67d2f0471c0985172cf512d6ea9f18a6e02818a6e0e5d1a349",
+      "original_trace_canonical_sha256": "9090924dc06fa2fe458621e72d84c9aac42b2d1edab6392f3a638ccbf372b2ec",
+      "original_revised": false,
+      "current_revised": true,
+      "original_final_answer_sha256": "56324488c7050eb1470348f64426c4863727ed4fccfd2b23cda4606b0077d186",
+      "current_final_answer_sha256": "f937894390c5e4afef52da729c110dc92519069e6b2d1b15c09f3261658d19b8",
+      "original_and_projected_rounds_equal": true,
+      "original_and_projected_generation_payloads_equal": true,
+      "original_and_projected_raw_final_equal": true,
+      "original_and_projected_model_reported_final_equal": true,
+      "changed_final_call_metadata": [
+        "parser_notes"
+      ],
+      "initial_pages": [
+        69,
+        71,
+        77,
+        80,
+        89,
+        91,
+        102,
+        109
+      ],
+      "actual_new_pages": [
+        46,
+        47,
+        70,
+        101
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Search for 'Product development' expense or 'Cost of revenues' breakdown in the Consolidated Statements of Comprehensive Income or Notes to find the R&D expense component for FY 2019.",
+          "query_fallback_to_original": false,
+          "query_verified_in_candidate_retrieval_and_selection": true,
+          "selected_pages": [
+            47,
+            46
+          ],
+          "read_pages_after": [
+            46,
+            47,
+            69,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109
+          ],
+          "selection_result": {
+            "fallback": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "reported_pages": [
+              47,
+              46
+            ],
+            "selected_pages": [
+              47,
+              46
+            ]
+          },
+          "actual_consumer_stage": "grounding",
+          "actual_consumer_pages": [
+            46,
+            47,
+            69,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109
+          ],
+          "actual_new_image_proofs": [
+            {
+              "page": 46,
+              "sha256": "fb55e5d228e666344ce35b75a8d1d2d339bc92a98fe12440f6e5732233048071",
+              "fresh_original_pdf_dpi150_match": true
+            },
+            {
+              "page": 47,
+              "sha256": "171034749752608e37b3aa69b12846b4e9bed36c63d72d6fde2b0cab45ae2e16",
+              "fresh_original_pdf_dpi150_match": true
+            }
+          ],
+          "model_reported_facts_before_selection": [
+            {
+              "basis": "",
+              "entity": "Total Assets",
+              "id": "f1",
+              "metric": "Total Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+              "unit": "millions",
+              "value": "19845",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Capitalized Software Development Costs",
+              "id": "f2",
+              "metric": "Capitalized Software Development Costs",
+              "page": 89,
+              "quote": "Total software development costs ... 2019 ... $ 376",
+              "statement": "Total capitalized software development costs for 2019 were $376 million.",
+              "unit": "millions",
+              "value": "376",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Amortization Expense",
+              "id": "f3",
+              "metric": "Amortization Expense",
+              "page": 91,
+              "quote": "Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019",
+              "statement": "Amortization expense of intangible assets for 2019 was $204 million.",
+              "unit": "millions",
+              "value": "204",
+              "year": "2019"
+            }
+          ],
+          "grounding_output_diagnosis": {
+            "finish_reason": "stop",
+            "output_completion_tokens": 484,
+            "usage": {
+              "completion_tokens": 484,
+              "completion_tokens_details": null,
+              "prompt_tokens": 19721,
+              "prompt_tokens_details": null,
+              "total_tokens": 20205
+            },
+            "state_parse_valid": true,
+            "state_parser_notes": [],
+            "complete_JSON": true,
+            "raw_sha256": "9d389ff49f14578c129699ec4dbefedfb3cc4c26d312be0a71239f3014ae6676",
+            "raw_output": "{\"facts\": [{\"page\": 69, \"quote\": \"Total assets ... At December 31, 2019 ... $ 19,845\", \"statement\": \"Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.\", \"entity\": \"Total Assets\", \"id\": \"f1\", \"metric\": \"Total Assets\", \"value\": \"19845\", \"unit\": \"millions\", \"year\": \"2019\"}, {\"page\": 89, \"quote\": \"Total software development costs ... 2019 ... $ 376\", \"statement\": \"Total capitalized software development costs for 2019 were $376 million.\", \"entity\": \"Capitalized Software Development Costs\", \"id\": \"f2\", \"metric\": \"Capitalized Software Development Costs\", \"value\": \"376\", \"unit\": \"millions\", \"year\": \"2019\"}, {\"page\": 91, \"quote\": \"Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019\", \"statement\": \"Amortization expense of intangible assets for 2019 was $204 million.\", \"entity\": \"Amortization Expense\", \"id\": \"f3\", \"metric\": \"Amortization Expense\", \"value\": \"204\", \"unit\": \"millions\", \"year\": \"2019\"}], \"missing\": [\"R&D expense for FY 2019\"], \"conflicts\": [], \"constraints\": [\"R&D expense is not explicitly stated in the provided pages; it may be embedded within 'Product development' or 'Cost of revenues' as per Note 77.\", \"The Consolidated Statements of Comprehensive Income (Page 71) does not show the full income statement breakdown (e.g., Cost of Revenues, Operating Expenses) where R&D might be located.\"], \"next_query\": \"Search for 'Product development' expense or 'Cost of revenues' breakdown in the Consolidated Statements of Comprehensive Income or Notes to find the R&D expense component for FY 2019.\", \"sufficient\": false}",
+            "raw_contains_998": false,
+            "complete_fact_objects_before_first_parse_error": [
+              {
+                "page": 69,
+                "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+                "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+                "entity": "Total Assets",
+                "id": "f1",
+                "metric": "Total Assets",
+                "value": "19845",
+                "unit": "millions",
+                "year": "2019"
+              },
+              {
+                "page": 89,
+                "quote": "Total software development costs ... 2019 ... $ 376",
+                "statement": "Total capitalized software development costs for 2019 were $376 million.",
+                "entity": "Capitalized Software Development Costs",
+                "id": "f2",
+                "metric": "Capitalized Software Development Costs",
+                "value": "376",
+                "unit": "millions",
+                "year": "2019"
+              },
+              {
+                "page": 91,
+                "quote": "Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019",
+                "statement": "Amortization expense of intangible assets for 2019 was $204 million.",
+                "entity": "Amortization Expense",
+                "id": "f3",
+                "metric": "Amortization Expense",
+                "value": "204",
+                "unit": "millions",
+                "year": "2019"
+              }
+            ],
+            "complete_fact_objects_count": 3,
+            "complete_998_facts": [],
+            "raw_998_contexts": [],
+            "raw_tail": "tware development costs for 2019 were $376 million.\", \"entity\": \"Capitalized Software Development Costs\", \"id\": \"f2\", \"metric\": \"Capitalized Software Development Costs\", \"value\": \"376\", \"unit\": \"millions\", \"year\": \"2019\"}, {\"page\": 91, \"quote\": \"Amortization expense of intangible assets was $204 million ... for the years ended December 31, 2019\", \"statement\": \"Amortization expense of intangible assets for 2019 was $204 million.\", \"entity\": \"Amortization Expense\", \"id\": \"f3\", \"metric\": \"Amortization Expense\", \"value\": \"204\", \"unit\": \"millions\", \"year\": \"2019\"}], \"missing\": [\"R&D expense for FY 2019\"], \"conflicts\": [], \"constraints\": [\"R&D expense is not explicitly stated in the provided pages; it may be embedded within 'Product development' or 'Cost of revenues' as per Note 77.\", \"The Consolidated Statements of Comprehensive Income (Page 71) does not show the full income statement breakdown (e.g., Cost of Revenues, Operating Expenses) where R&D might be located.\"], \"next_query\": \"Search for 'Product development' expense or 'Cost of revenues' breakdown in the Consolidated Statements of Comprehensive Income or Notes to find the R&D expense component for FY 2019.\", \"sufficient\": false}",
+            "diagnostic_limit": "Complete prefix fact objects are inspected only to diagnose truncation; they are not promoted to accepted engine state or used to produce new predictions."
+          }
+        },
+        {
+          "round": 2,
+          "query": "Search for 'Research and development' or 'R&D' in the Management's Discussion and Analysis (MD&A) section or other narrative disclosures to confirm if Product Development is the sole R&D expense category.",
+          "query_fallback_to_original": false,
+          "query_verified_in_candidate_retrieval_and_selection": true,
+          "selected_pages": [
+            70,
+            101
+          ],
+          "read_pages_after": [
+            46,
+            47,
+            69,
+            70,
+            71,
+            77,
+            80,
+            89,
+            91,
+            101,
+            102,
+            109
+          ],
+          "selection_result": {
+            "fallback": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "reported_pages": [
+              70,
+              101
+            ],
+            "selected_pages": [
+              70,
+              101
+            ]
+          },
+          "actual_consumer_stage": "final",
+          "actual_consumer_pages": [
+            46,
+            47,
+            69,
+            70,
+            71,
+            77,
+            80,
+            89,
+            91,
+            101,
+            102,
+            109
+          ],
+          "actual_new_image_proofs": [
+            {
+              "page": 70,
+              "sha256": "44bf8cc5db8aea1365b3542795c43be7c73390b618f57726469aed9c3be01b3f",
+              "fresh_original_pdf_dpi150_match": true
+            },
+            {
+              "page": 101,
+              "sha256": "71f42795b740f179fecd4d2c99258f715d6ac75df169cc8d056e01f2ae2183ba",
+              "fresh_original_pdf_dpi150_match": true
+            }
+          ],
+          "model_reported_facts_before_selection": [
+            {
+              "basis": "",
+              "entity": "Product Development Expense",
+              "id": "f1",
+              "metric": "Expense",
+              "page": 47,
+              "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+              "statement": "Product development expense for the year ended December 31, 2019 was $998 million.",
+              "unit": "millions",
+              "value": "998",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Total Assets",
+              "id": "f2",
+              "metric": "Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+              "unit": "millions",
+              "value": "19845",
+              "year": "2019"
+            }
+          ],
+          "grounding_output_diagnosis": {
+            "finish_reason": "stop",
+            "output_completion_tokens": 358,
+            "usage": {
+              "completion_tokens": 358,
+              "completion_tokens_details": null,
+              "prompt_tokens": 24575,
+              "prompt_tokens_details": null,
+              "total_tokens": 24933
+            },
+            "state_parse_valid": true,
+            "state_parser_notes": [],
+            "complete_JSON": true,
+            "raw_sha256": "ddd90ebbae371f186fb2642dead9d7fbd5fe61d39165d9b92cc42e99e30c7eef",
+            "raw_output": "{\"facts\": [{\"page\": 47, \"quote\": \"Product development ... Year Ended December 31, 2019 ... $ 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"entity\": \"Product Development Expense\", \"metric\": \"Expense\", \"value\": \"998\", \"unit\": \"millions\", \"year\": \"2019\", \"id\": \"f1\"}, {\"page\": 69, \"quote\": \"Total assets ... At December 31, 2019 ... $ 19,845\", \"statement\": \"Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.\", \"entity\": \"Total Assets\", \"metric\": \"Assets\", \"value\": \"19845\", \"unit\": \"millions\", \"year\": \"2019\", \"id\": \"f2\"}], \"missing\": [], \"conflicts\": [], \"constraints\": [\"R&D expense is not explicitly labeled as such in the provided pages; it is embedded within 'Product development' per Note 77.\", \"The Consolidated Statements of Comprehensive Income (Page 71) does not show the full income statement breakdown (e.g., Cost of Revenues, Operating Expenses) where R&D might be located.\"], \"next_query\": \"Search for 'Research and development' or 'R&D' in the Management's Discussion and Analysis (MD&A) section or other narrative disclosures to confirm if Product Development is the sole R&D expense category.\", \"sufficient\": false}",
+            "raw_contains_998": true,
+            "complete_fact_objects_before_first_parse_error": [
+              {
+                "page": 47,
+                "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+                "statement": "Product development expense for the year ended December 31, 2019 was $998 million.",
+                "entity": "Product Development Expense",
+                "metric": "Expense",
+                "value": "998",
+                "unit": "millions",
+                "year": "2019",
+                "id": "f1"
+              },
+              {
+                "page": 69,
+                "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+                "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+                "entity": "Total Assets",
+                "metric": "Assets",
+                "value": "19845",
+                "unit": "millions",
+                "year": "2019",
+                "id": "f2"
+              }
+            ],
+            "complete_fact_objects_count": 2,
+            "complete_998_facts": [
+              {
+                "page": 47,
+                "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+                "statement": "Product development expense for the year ended December 31, 2019 was $998 million.",
+                "entity": "Product Development Expense",
+                "metric": "Expense",
+                "value": "998",
+                "unit": "millions",
+                "year": "2019",
+                "id": "f1"
+              }
+            ],
+            "raw_998_contexts": [
+              "{\"facts\": [{\"page\": 47, \"quote\": \"Product development ... Year Ended December 31, 2019 ... $ 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"entity\": \"Product",
+              "019 ... $ 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"entity\": \"Product Development Expense\", \"metric\": \"Expense\", \"value\": \"998\", \"unit\": \"millions\", \"year\": \"2",
+              "1, 2019 was $998 million.\", \"entity\": \"Product Development Expense\", \"metric\": \"Expense\", \"value\": \"998\", \"unit\": \"millions\", \"year\": \"2019\", \"id\": \"f1\"}, {\"page\": 69, \"quote\": \"Total assets ... At December 31, 2019 ... $ 1"
+            ],
+            "raw_tail": " 47, \"quote\": \"Product development ... Year Ended December 31, 2019 ... $ 998\", \"statement\": \"Product development expense for the year ended December 31, 2019 was $998 million.\", \"entity\": \"Product Development Expense\", \"metric\": \"Expense\", \"value\": \"998\", \"unit\": \"millions\", \"year\": \"2019\", \"id\": \"f1\"}, {\"page\": 69, \"quote\": \"Total assets ... At December 31, 2019 ... $ 19,845\", \"statement\": \"Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.\", \"entity\": \"Total Assets\", \"metric\": \"Assets\", \"value\": \"19845\", \"unit\": \"millions\", \"year\": \"2019\", \"id\": \"f2\"}], \"missing\": [], \"conflicts\": [], \"constraints\": [\"R&D expense is not explicitly labeled as such in the provided pages; it is embedded within 'Product development' per Note 77.\", \"The Consolidated Statements of Comprehensive Income (Page 71) does not show the full income statement breakdown (e.g., Cost of Revenues, Operating Expenses) where R&D might be located.\"], \"next_query\": \"Search for 'Research and development' or 'R&D' in the Management's Discussion and Analysis (MD&A) section or other narrative disclosures to confirm if Product Development is the sole R&D expense category.\", \"sufficient\": false}",
+            "diagnostic_limit": "Complete prefix fact objects are inspected only to diagnose truncation; they are not promoted to accepted engine state or used to produce new predictions."
+          }
+        }
+      ],
+      "final_model_report": {
+        "answer": "0.0503",
+        "calculation_check": {
+          "absolute_tolerance": 1e-08,
+          "checked": true,
+          "evaluated_result": 0.05028974552784077,
+          "provided": true,
+          "reason": "consistent_at_reported_precision",
+          "relative_tolerance": 1e-06,
+          "reported": {
+            "expression": "998 / 19845",
+            "result": 0.0503
+          },
+          "rounded_evaluated_result": "0.0503",
+          "rounding_quantum": "0.0001",
+          "scope": "arithmetic consistency including reported decimal precision only; does not verify question-required precision, operand provenance, statistical basis or units",
+          "valid": true,
+          "validation_mode": "reported_precision_rounding"
+        },
+        "conflicts": [],
+        "facts": [
+          {
+            "basis": "",
+            "entity": "Product Development Expense",
+            "id": "f1",
+            "metric": "Expense",
+            "page": 47,
+            "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+            "statement": "Product development expense for FY 2019 was $998 million.",
+            "unit": "millions",
+            "value": "998",
+            "year": "2019"
+          },
+          {
+            "basis": "",
+            "entity": "Total Assets",
+            "id": "f2",
+            "metric": "Assets",
+            "page": 69,
+            "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+            "statement": "Total assets for FY 2019 were $19,845 million.",
+            "unit": "millions",
+            "value": "19845",
+            "year": "2019"
+          }
+        ],
+        "missing": [],
+        "new_page_support": [
+          47
+        ],
+        "parse_valid": true,
+        "parser_notes": [],
+        "proposed_answer": "0.0503",
+        "provenance_check": "structural source gate; model facts/quotes are not independently verified",
+        "reason": "Newly read Page 47 provides the explicit 'Product development' expense for FY 2019 ($998 million), which serves as the R&D expense numerator. Page 69 confirms Total Assets ($19,845 million). The ratio is calculated as 998 / 19845 = 0.0503.",
+        "rejected_facts": [],
+        "reported": {
+          "answer": "0.0503",
+          "calculation": {
+            "expression": "998 / 19845",
+            "result": 0.0503
+          },
+          "conflicts": [],
+          "facts": [
+            {
+              "entity": "Product Development Expense",
+              "id": "f1",
+              "metric": "Expense",
+              "page": 47,
+              "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+              "statement": "Product development expense for FY 2019 was $998 million.",
+              "unit": "millions",
+              "value": "998",
+              "year": "2019"
+            },
+            {
+              "entity": "Total Assets",
+              "id": "f2",
+              "metric": "Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for FY 2019 were $19,845 million.",
+              "unit": "millions",
+              "value": "19845",
+              "year": "2019"
+            }
+          ],
+          "missing": [],
+          "reason": "Newly read Page 47 provides the explicit 'Product development' expense for FY 2019 ($998 million), which serves as the R&D expense numerator. Page 69 confirms Total Assets ($19,845 million). The ratio is calculated as 998 / 19845 = 0.0503.",
+          "revise": true,
+          "status": "found",
+          "supporting_pages": [
+            47,
+            69
+          ]
+        },
+        "requested_revise": true,
+        "revised": true,
+        "status": "found",
+        "supporting_pages": [
+          47,
+          69
+        ]
+      },
+      "original_calculation_check": {
+        "provided": true,
+        "checked": true,
+        "valid": false,
+        "reported": {
+          "expression": "998 / 19845",
+          "result": 0.0503
+        },
+        "scope": "arithmetic consistency only, not operand provenance or units",
+        "evaluated_result": 0.05028974552784077,
+        "reason": "reported_result_does_not_match_expression",
+        "relative_tolerance": 1e-06,
+        "absolute_tolerance": 1e-08
+      },
+      "quote_check": [
+        {
+          "page": 47,
+          "status": "source_fact_supported_on_cited_physical_page",
+          "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+          "actual_header": "Product Development (amounts in millions); Year Ended December 31, 2019",
+          "actual_row": "Product development $998; 2018 $1,101",
+          "note": "Model quote is ellipsis-based navigation through a table, not one contiguous verbatim sentence. The row, year and value are real."
+        },
+        {
+          "page": 69,
+          "status": "source_fact_supported_on_cited_physical_page",
+          "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+          "actual_header": "CONSOLIDATED BALANCE SHEETS; Amounts in millions, except share data; At December 31, 2019",
+          "actual_row": "Total assets $19,845; 2018 $17,890",
+          "note": "This is ending total assets, not average assets. Same consolidated entity, fiscal year and million-dollar scale as numerator."
+        }
+      ],
+      "new_support_relevance": "p47 is genuinely new to A and gives the missing expensed Product development total998. p69 is initial and gives denominator19845. Supporting pages do not rely on unrelated48/101/114 or confuse376 capitalized software/204 amortization with this expense.",
+      "controller_memory_observation": "B reads47 in round1 and round2 state already stores998. Its second read70 corroborates the same expense. Both arms eventually propose the same0.0503; this example cannot establish independent constraint-policy superiority.",
+      "precision_check": {
+        "question_requires_explicit_rounding": false,
+        "original_question": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+        "expression": "998 / 19845",
+        "unrounded_ratio": "0.05028974552784076593600403124",
+        "reported_ratio": "0.0503",
+        "reported_decimal_places": 4,
+        "independently_rounded_ratio": "0.0503",
+        "equivalent_percent": "5.03%",
+        "reported_precision_arithmetic_consistent": true,
+        "limitation": "The question says ratio, with no specified decimals or percent format. This verifies the reported precision only; it does not assign a formal accuracy label or certify an R&D accounting definition."
+      },
+      "not_an_accuracy_judgment": true
+    }
+  ],
+  "findings": "Both arms acquire a previously unobserved relevant expense and ultimately cite998/19845 on the correct physical pages. The proposal0.0503 is arithmetically consistent at reported precision; no explicit decimal requirement appears in the question. In C, raw round2 already extracts998 onp70, but later output length2400 leaves JSON unclosed; retained-state/query fallback loses that extraction. This is output-budget/format loss, not failure to see998. Current acceptance is a CPU projection of unchanged model output, not regeneration or a formal accuracy score; the two equal proposals do not establish C beating B.",
+  "not_an_accuracy_judgment": true,
+  "score_boundary": "No correctness score is assigned here. The current B/C predicted answer0.0503 is only an input to the future official gpt-6-luna evaluation."
+}

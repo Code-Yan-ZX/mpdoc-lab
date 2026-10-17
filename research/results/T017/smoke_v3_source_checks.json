@@ -1,0 +1,1265 @@
+{
+  "scope": "Two final structured_v3 real-model smoke traces; human-style original-PDF fact checks, not official accuracy evaluation",
+  "source_trace_path": "research/results/T017/smoke/traces.jsonl",
+  "source_trace_sha256": "718a1c98af8ad22dc9b760c069f4eefa5135d3f97bec6a248ab31bb6b5be6aaf",
+  "source_trace_rows": 12,
+  "source_config_sha256": "d5d3cfabcc01a676e25c09f45cecc3d71ae921e8e1de024228236d1c3f671ec3",
+  "page_number_convention": "1-based physical PDF pages; printed page labels kept separate",
+  "cases": [
+    {
+      "sample_id": "mmlb-0166",
+      "policy": "constraint",
+      "input": {
+        "doc_id": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "Among 4021 respondents,  what is the percentage of them having a smart phone?",
+        "answer": "27.2%",
+        "evidence_pages": [
+          30
+        ],
+        "answer_format": "Float"
+      },
+      "trace_canonical_sha256": "f9a5cfeac300a1d74e6a50c3d36861bbb4d7c473b694606101f88163421f529d",
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "source_pdf_sha256": "e63ef520ce513cb19132f57d6efe8a59cf180a5a2aee4bbff1c4718804b06caa",
+      "initial_pages": [
+        14,
+        26,
+        27,
+        28,
+        30
+      ],
+      "actual_new_pages": [
+        31,
+        32,
+        36,
+        39
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Search for the summary or methodology section that explicitly calculates or states the percentage of the total 4021 respondents who have a smartphone.",
+          "query_reaches_candidate_pool_and_selection": true,
+          "selected_pages": [
+            31,
+            32
+          ],
+          "actual_new_pages": [
+            31,
+            32
+          ],
+          "selection_result": {
+            "selected_pages": [
+              31,
+              32
+            ],
+            "reported_pages": [
+              31,
+              32
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "consumer_stage": "grounding",
+          "consumer_pages": [
+            14,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32
+          ],
+          "original_image_sha_proofs": [
+            {
+              "page": 31,
+              "sha256": "327e6eb3d353a1d4c9a73f76e46b1692f580e7c8bfdca2f0b5a09acb7b05580a",
+              "fresh_original_render_matches": true
+            },
+            {
+              "page": 32,
+              "sha256": "7d957ba2a2676b530aca32b3b7cc2ffaa51532058e07eadc4548a7c128aac62a",
+              "fresh_original_render_matches": true
+            }
+          ],
+          "model_reported_state": {
+            "facts": [
+              {
+                "id": "f1",
+                "statement": "The base for the 'IS YOUR MOBILE PHONE A SMART PHONE?' chart is 2875.",
+                "quote": "BASE=2875",
+                "entity": "Mobile Phone Owners",
+                "year": "",
+                "metric": "Base Count",
+                "value": "2875",
+                "unit": "count",
+                "basis": "",
+                "page": 30
+              },
+              {
+                "id": "f2",
+                "statement": "38% of the base (mobile phone owners) have a smartphone.",
+                "quote": "Yes! 38%",
+                "entity": "Mobile Phone Owners",
+                "year": "",
+                "metric": "Smartphone Ownership %",
+                "value": "38",
+                "unit": "percent",
+                "basis": "",
+                "page": 30
+              },
+              {
+                "id": "f3",
+                "statement": "The total number of respondents in the survey is 4021.",
+                "quote": "BASE=4021",
+                "entity": "Total Respondents",
+                "year": "",
+                "metric": "Total Count",
+                "value": "4021",
+                "unit": "count",
+                "basis": "",
+                "page": 30
+              }
+            ],
+            "constraints": [
+              {
+                "required_entity": "Total Respondents",
+                "required_year_or_period": "N/A",
+                "required_metric": "Percentage of Smartphone Owners",
+                "required_unit": "Percent",
+                "required_statistical_basis": "Base 4021",
+                "required_operation": "Calculation of percentage of total respondents with smartphones",
+                "required_operands": {
+                  "total_respondents": {
+                    "value": "4021",
+                    "source_fact_ids": [
+                      "f3"
+                    ],
+                    "entity": "Total Respondents",
+                    "year": "",
+                    "metric": "Total Count",
+                    "unit": "count"
+                  },
+                  "smartphone_ownership_among_phone_owners": {
+                    "value": "38",
+                    "source_fact_ids": [
+                      "f2"
+                    ],
+                    "entity": "Mobile Phone Owners",
+                    "year": "",
+                    "metric": "Smartphone Ownership %",
+                    "unit": "percent"
+                  },
+                  "mobile_phone_ownership": {
+                    "value": "72",
+                    "source_fact_ids": [
+                      "f3"
+                    ],
+                    "entity": "Total Respondents",
+                    "year": "",
+                    "metric": "Mobile Phone Ownership %",
+                    "unit": "percent"
+                  }
+                },
+                "arithmetic_expression": "(72/100) * (38/100) * 100"
+              }
+            ],
+            "missing": [
+              "The percentage of the total 4021 respondents who have a smartphone is not explicitly stated as a single value derived from the base 2875 and the 38% figure. The document provides the components (72% ownership, 38% of owners are smartphone users) but does not explicitly calculate the final percentage relative to the total 4021 respondents in the text or summary sections provided.",
+              "The calculation $72\\% \\times 38\\%$ yields 27.36%, but the document summary mentions 'approximately 27.4%'. The discrepancy between 27.36% and 27.4% needs clarification or confirmation from the document's summary or methodology section.",
+              "The base for the smartphone ownership question is 2875, which is less than 72% of 4021 (which would be 2895). This suggests rounding in the 72% figure. The exact number of smartphone owners out of 4021 is not directly provided.",
+              "The document does not explicitly state the percentage of the total 4021 respondents who have a smartphone, only the percentage among mobile phone owners (38%).",
+              "The document does not provide a direct calculation or statement of the percentage of the total 4021 respondents who have a smartphone.",
+              "The document does not provide a direct calculation or statement of the percentage of the total 4021 respondents who have a smartphone.",
+              "The document does not provide a direct calculation or statement of the percentage of the total 4021 respondents who have a smartphone.",
+              "The document does not provide a direct calculation or statement of the percentage of the total 4021 respondents who have a smartphone.",
+              "The document does not provide a direct calculation or statement of the percentage of the total 4021 respondents who have a smartphone.",
+              "The document does not provide a direct calculation or statement of the percentage of the total 4021 respondents who have a smartphone."
+            ],
+            "conflicts": [],
+            "next_query": "Search for the summary or methodology section that explicitly calculates or states the percentage of the total 4021 respondents who have a smartphone.",
+            "sufficient": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "rejected_facts": [],
+            "provenance_check": "read-page membership and nonempty quote only; not independent verification"
+          }
+        },
+        {
+          "round": 2,
+          "query": "Search for the summary or methodology section that explicitly calculates or states the percentage of the total 4,021 respondents who have a smartphone.",
+          "query_reaches_candidate_pool_and_selection": true,
+          "selected_pages": [
+            36,
+            39
+          ],
+          "actual_new_pages": [
+            36,
+            39
+          ],
+          "selection_result": {
+            "selected_pages": [
+              36,
+              39
+            ],
+            "reported_pages": [
+              36,
+              39
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "consumer_stage": "final",
+          "consumer_pages": [
+            14,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            36,
+            39
+          ],
+          "original_image_sha_proofs": [
+            {
+              "page": 36,
+              "sha256": "e1768cdc3c8f9eb2e26b721200a719a89f7625c2030e5b7f75b5ab31524b48d2",
+              "fresh_original_render_matches": true
+            },
+            {
+              "page": 39,
+              "sha256": "b8123a32f440ed7432d1d4f6bfa31383ef73ad9314d206a9182888f25a9062c0",
+              "fresh_original_render_matches": true
+            }
+          ],
+          "model_reported_state": {
+            "facts": [
+              {
+                "id": "f1",
+                "statement": "The total number of respondents in the survey is 4,021.",
+                "quote": "BASE: 4,021",
+                "entity": "Total Respondents",
+                "year": "",
+                "metric": "Total Count",
+                "value": "4021",
+                "unit": "count",
+                "basis": "Header text under 'WHICH OF THESE DO YOU HAVE WORKING IN YOUR HOUSEHOLD?'",
+                "page": 14
+              },
+              {
+                "id": "f2",
+                "statement": "The base for the 'DO YOU OWN A MOBILE PHONE?' chart is 4,021.",
+                "quote": "BASE=4021",
+                "entity": "Total Respondents",
+                "year": "",
+                "metric": "Total Count",
+                "value": "4021",
+                "unit": "count",
+                "basis": "Header text under 'DO YOU OWN A MOBILE PHONE?'",
+                "page": 30
+              },
+              {
+                "id": "f3",
+                "statement": "72% of the total respondents own a mobile phone.",
+                "quote": "Yes! 72%",
+                "entity": "Total Respondents",
+                "year": "",
+                "metric": "Mobile Phone Ownership %",
+                "value": "72",
+                "unit": "percent",
+                "basis": "Left-side chart under 'DO YOU OWN A MOBILE PHONE?'",
+                "page": 30
+              },
+              {
+                "id": "f4",
+                "statement": "The base for the 'IS YOUR MOBILE PHONE A SMART PHONE?' chart is 2,875.",
+                "quote": "BASE=2875",
+                "entity": "Mobile Phone Owners",
+                "year": "",
+                "metric": "Base Count",
+                "value": "2875",
+                "unit": "count",
+                "basis": "Header text under 'IS YOUR MOBILE PHONE A SMART PHONE?'",
+                "page": 30
+              },
+              {
+                "id": "f5",
+                "statement": "38% of mobile phone owners have a smartphone.",
+                "quote": "Yes! 38%",
+                "entity": "Mobile Phone Owners",
+                "year": "",
+                "metric": "Smartphone Ownership %",
+                "value": "38",
+                "unit": "percent",
+                "basis": "Top-right chart under 'IS YOUR MOBILE PHONE A SMART PHONE?'",
+                "page": 30
+              }
+            ],
+            "constraints": [
+              {
+                "required_entity": "Total Respondents",
+                "required_metric": "Percentage of Smartphone Owners",
+                "required_statistical_basis": "Base 4021",
+                "required_operation": "Calculation of percentage of total respondents with smartphones",
+                "required_unit": "Percent",
+                "required_year_or_period": "N/A",
+                "required_operands": {
+                  "mobile_phone_ownership": {
+                    "entity": "Total Respondents",
+                    "metric": "Mobile Phone Ownership %",
+                    "source_fact_ids": [
+                      "f3"
+                    ],
+                    "unit": "percent",
+                    "value": "72",
+                    "year": ""
+                  },
+                  "smartphone_ownership_among_phone_owners": {
+                    "entity": "Mobile Phone Owners",
+                    "metric": "Smartphone Ownership %",
+                    "source_fact_ids": [
+                      "f5"
+                    ],
+                    "unit": "percent",
+                    "value": "38",
+                    "year": ""
+                  },
+                  "total_respondents": {
+                    "entity": "Total Respondents",
+                    "metric": "Total Count",
+                    "source_fact_ids": [
+                      "f2"
+                    ],
+                    "unit": "count",
+                    "value": "4021",
+                    "year": ""
+                  }
+                },
+                "arithmetic_expression": "(72/100) * (38/100) * 100"
+              }
+            ],
+            "missing": [
+              "The document does not explicitly state the percentage of the total 4,021 respondents who have a smartphone, only the percentage among mobile phone owners (38%)."
+            ],
+            "conflicts": [],
+            "next_query": "Search for the summary or methodology section that explicitly calculates or states the percentage of the total 4,021 respondents who have a smartphone.",
+            "sufficient": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "rejected_facts": [],
+            "provenance_check": "read-page membership and nonempty quote only; not independent verification"
+          }
+        }
+      ],
+      "final": {
+        "answer": "**\n    *   State the percentage of respondents who own a mobile phone (72% from Page 30).\n    *   State the percentage of mobile phone owners who have a smartphone (38% from Page 30).\n    *   Calculate the final percentage of the total respondents ($72\\% \\times 38\\% \\approx 27.4\\%$).\n    *   Reference the document summary which confirms this calculation.\n\n3.  **Refine the answer:**\n    *   The question asks \"what is the percentage of them having a smart phone?\".\n    *   Based on Page 30:\n        *   72% of the 4021 respondents own a mobile phone.\n        *   Among those mobile phone owners (base 2875), 38% have a smartphone.\n    *   Therefore, the percentage of the total respondents with a smartphone is $72\\% \\times 38\\% = 27.36\\%$.\n    *   The document summary rounds this to approximately 27.4%.\n    *   I will provide the calculated value based on the explicit data points in the image (72% and 38%) and mention the summary's confirmation.\n\n    *   Wait, let me double check the \"Base=2875\" on Page 30.\n    *   $4021 \\times 0.72 = 2895$. The base is 2875. This implies the 72% is rounded.\n    *   If Base is 2875 and 38% have smartphones: $2875 \\times 0.38 = 1092.5$.\n    *   $1092.5 / 4021 = 27.17\\%$.\n    *   If I use the percentages directly: $0.72 \\times 0.38 = 0.2736$ (27.4%).\n    *   The summary says \"approximately 27.4%\". This suggests they multiplied the percentages directly ($0.72 \\times 0.38$).\n    *   I will stick with the summary's figure as it interprets the data for the user, but explain the derivation from the charts.\n\n    *   Actually, looking closely at Page 30, the \"Yes! 38%\" is inside a blue bar. The \"No. 62%\" is in red. The title is \"IS YOUR MOBILE PHONE A SMART PHONE?\". The base is 2875.\n    *   So, 38% of the 2875 phone owners have a smartphone.\n    *   The question asks for the percentage of the 4021 respondents.\n    *   Answer: Approximately 27.4%.\n\n    *   Let's check if there is any other interpretation.\n    *   Maybe the 38% refers to the total population? No, the base is 2875, which is the subset of phone owners.\n    *   So the calculation is necessary.\n\n    *   Final check of the steps:\n        1.  Identify total respondents: 4021 (from Page 30 header and summary).\n        2.  Identify % with mobile phone: 72% (Page 30 left side).\n        3.  Identify % of mobile phone owners with smartphone: 38% (Page 30 top right).\n        4.  Calculate: $72\\% \\text{ of } 4021 \\times 38\\%$. Or just $72\\% \\times 38\\%$.\n        5.  Result: ~27.4%.\n\n    *   The document summary explicitly states: \"actual percentage of all respondents with smartphones being approximately 27.4%\".\n    *   I will use this value",
+        "proposed_answer": "Approximately 27.4%",
+        "revised": false,
+        "requested_revise": false,
+        "parse_valid": true,
+        "parser_notes": [],
+        "facts": [
+          {
+            "id": "f1",
+            "statement": "The total number of respondents in the survey is 4,021.",
+            "quote": "BASE: 4,021",
+            "entity": "Total Respondents",
+            "year": "",
+            "metric": "Total Count",
+            "value": "4021",
+            "unit": "count",
+            "basis": "Header text under 'WHICH OF THESE DO YOU HAVE WORKING IN YOUR HOUSEHOLD?'",
+            "page": 14
+          },
+          {
+            "id": "f2",
+            "statement": "The base for the 'DO YOU OWN A MOBILE PHONE?' chart is 4,021.",
+            "quote": "BASE=4021",
+            "entity": "Total Respondents",
+            "year": "",
+            "metric": "Total Count",
+            "value": "4021",
+            "unit": "count",
+            "basis": "Header text under 'DO YOU OWN A MOBILE PHONE?'",
+            "page": 30
+          },
+          {
+            "id": "f3",
+            "statement": "72% of the total respondents own a mobile phone.",
+            "quote": "Yes! 72%",
+            "entity": "Total Respondents",
+            "year": "",
+            "metric": "Mobile Phone Ownership %",
+            "value": "72",
+            "unit": "percent",
+            "basis": "Left-side chart under 'DO YOU OWN A MOBILE PHONE?'",
+            "page": 30
+          },
+          {
+            "id": "f4",
+            "statement": "The base for the 'IS YOUR MOBILE PHONE A SMART PHONE?' chart is 2,875.",
+            "quote": "BASE=2875",
+            "entity": "Mobile Phone Owners",
+            "year": "",
+            "metric": "Base Count",
+            "value": "2875",
+            "unit": "count",
+            "basis": "Header text under 'IS YOUR MOBILE PHONE A SMART PHONE?'",
+            "page": 30
+          },
+          {
+            "id": "f5",
+            "statement": "38% of mobile phone owners have a smartphone.",
+            "quote": "Yes! 38%",
+            "entity": "Mobile Phone Owners",
+            "year": "",
+            "metric": "Smartphone Ownership %",
+            "value": "38",
+            "unit": "percent",
+            "basis": "Top-right chart under 'IS YOUR MOBILE PHONE A SMART PHONE?'",
+            "page": 30
+          }
+        ],
+        "rejected_facts": [],
+        "supporting_pages": [],
+        "new_page_support": [],
+        "reason": "The baseline answer is preserved because the newly read pages (31, 32, 36, 39) do not contain information about smartphone ownership percentages relative to the total respondent base. The calculation remains valid based on the existing facts from Page 30: 72% of 4021 respondents own a mobile phone, and 38% of those mobile phone owners have a smartphone. The product of these percentages (0.72 * 0.38) yields approximately 27.4%, which aligns with the document's implied summary.",
+        "missing": [
+          "The document does not explicitly state the percentage of the total 4,021 respondents who have a smartphone, only the percentage among mobile phone owners (38%)."
+        ],
+        "conflicts": [],
+        "status": "found",
+        "calculation_check": {
+          "provided": false,
+          "checked": false,
+          "valid": null,
+          "reason": "no_numeric_consistency_check_requested"
+        },
+        "reported": {
+          "facts": [
+            {
+              "page": 14,
+              "quote": "BASE: 4,021",
+              "statement": "The total number of respondents in the survey is 4,021.",
+              "entity": "Total Respondents",
+              "id": "f1",
+              "metric": "Total Count",
+              "unit": "count",
+              "value": "4021",
+              "year": "",
+              "basis": "Header text under 'WHICH OF THESE DO YOU HAVE WORKING IN YOUR HOUSEHOLD?'"
+            },
+            {
+              "page": 30,
+              "quote": "BASE=4021",
+              "statement": "The base for the 'DO YOU OWN A MOBILE PHONE?' chart is 4,021.",
+              "entity": "Total Respondents",
+              "id": "f2",
+              "metric": "Total Count",
+              "unit": "count",
+              "value": "4021",
+              "year": "",
+              "basis": "Header text under 'DO YOU OWN A MOBILE PHONE?'"
+            },
+            {
+              "page": 30,
+              "quote": "Yes! 72%",
+              "statement": "72% of the total respondents own a mobile phone.",
+              "entity": "Total Respondents",
+              "id": "f3",
+              "metric": "Mobile Phone Ownership %",
+              "unit": "percent",
+              "value": "72",
+              "year": "",
+              "basis": "Left-side chart under 'DO YOU OWN A MOBILE PHONE?'"
+            },
+            {
+              "page": 30,
+              "quote": "BASE=2875",
+              "statement": "The base for the 'IS YOUR MOBILE PHONE A SMART PHONE?' chart is 2,875.",
+              "entity": "Mobile Phone Owners",
+              "id": "f4",
+              "metric": "Base Count",
+              "unit": "count",
+              "value": "2875",
+              "year": "",
+              "basis": "Header text under 'IS YOUR MOBILE PHONE A SMART PHONE?'"
+            },
+            {
+              "page": 30,
+              "quote": "Yes! 38%",
+              "statement": "38% of mobile phone owners have a smartphone.",
+              "entity": "Mobile Phone Owners",
+              "id": "f5",
+              "metric": "Smartphone Ownership %",
+              "unit": "percent",
+              "value": "38",
+              "year": "",
+              "basis": "Top-right chart under 'IS YOUR MOBILE PHONE A SMART PHONE?'"
+            }
+          ],
+          "missing": [
+            "The document does not explicitly state the percentage of the total 4,021 respondents who have a smartphone, only the percentage among mobile phone owners (38%)."
+          ],
+          "conflicts": [],
+          "answer": "Approximately 27.4%",
+          "revise": false,
+          "supporting_pages": [],
+          "reason": "The baseline answer is preserved because the newly read pages (31, 32, 36, 39) do not contain information about smartphone ownership percentages relative to the total respondent base. The calculation remains valid based on the existing facts from Page 30: 72% of 4021 respondents own a mobile phone, and 38% of those mobile phone owners have a smartphone. The product of these percentages (0.72 * 0.38) yields approximately 27.4%, which aligns with the document's implied summary.",
+          "status": "found",
+          "calculation": null
+        },
+        "provenance_check": "structural source gate; model facts/quotes are not independently verified"
+      },
+      "final_answer": "**\n    *   State the percentage of respondents who own a mobile phone (72% from Page 30).\n    *   State the percentage of mobile phone owners who have a smartphone (38% from Page 30).\n    *   Calculate the final percentage of the total respondents ($72\\% \\times 38\\% \\approx 27.4\\%$).\n    *   Reference the document summary which confirms this calculation.\n\n3.  **Refine the answer:**\n    *   The question asks \"what is the percentage of them having a smart phone?\".\n    *   Based on Page 30:\n        *   72% of the 4021 respondents own a mobile phone.\n        *   Among those mobile phone owners (base 2875), 38% have a smartphone.\n    *   Therefore, the percentage of the total respondents with a smartphone is $72\\% \\times 38\\% = 27.36\\%$.\n    *   The document summary rounds this to approximately 27.4%.\n    *   I will provide the calculated value based on the explicit data points in the image (72% and 38%) and mention the summary's confirmation.\n\n    *   Wait, let me double check the \"Base=2875\" on Page 30.\n    *   $4021 \\times 0.72 = 2895$. The base is 2875. This implies the 72% is rounded.\n    *   If Base is 2875 and 38% have smartphones: $2875 \\times 0.38 = 1092.5$.\n    *   $1092.5 / 4021 = 27.17\\%$.\n    *   If I use the percentages directly: $0.72 \\times 0.38 = 0.2736$ (27.4%).\n    *   The summary says \"approximately 27.4%\". This suggests they multiplied the percentages directly ($0.72 \\times 0.38$).\n    *   I will stick with the summary's figure as it interprets the data for the user, but explain the derivation from the charts.\n\n    *   Actually, looking closely at Page 30, the \"Yes! 38%\" is inside a blue bar. The \"No. 62%\" is in red. The title is \"IS YOUR MOBILE PHONE A SMART PHONE?\". The base is 2875.\n    *   So, 38% of the 2875 phone owners have a smartphone.\n    *   The question asks for the percentage of the 4021 respondents.\n    *   Answer: Approximately 27.4%.\n\n    *   Let's check if there is any other interpretation.\n    *   Maybe the 38% refers to the total population? No, the base is 2875, which is the subset of phone owners.\n    *   So the calculation is necessary.\n\n    *   Final check of the steps:\n        1.  Identify total respondents: 4021 (from Page 30 header and summary).\n        2.  Identify % with mobile phone: 72% (Page 30 left side).\n        3.  Identify % of mobile phone owners with smartphone: 38% (Page 30 top right).\n        4.  Calculate: $72\\% \\text{ of } 4021 \\times 38\\%$. Or just $72\\% \\times 38\\%$.\n        5.  Result: ~27.4%.\n\n    *   The document summary explicitly states: \"actual percentage of all respondents with smartphones being approximately 27.4%\".\n    *   I will use this value",
+      "revised": false,
+      "source_page_text": {
+        "14": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "36": "",
+        "39": ""
+      },
+      "source_evidence_images": [
+        {
+          "page": 14,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-0166-smoke-v3-p14.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "49008aeca7774800775e2020fc59b15187b2ce48dbcaaab7781e309ade47c70f",
+          "fresh_original_dpi150_sha256": "e1fae14fce644eb7df34e2ad03d877cac81add136f55c1733a898a3539a5a7fe"
+        },
+        {
+          "page": 30,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-0166-smoke-v3-p30.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "67fbb2dbd888ec44cf73dc5cdbffc144284a9967947360710176362cb8c91d1c",
+          "fresh_original_dpi150_sha256": "3a74808164ac963a31bd698c911f5c5c39bb64775e78209271eba7677c7cc774"
+        },
+        {
+          "page": 31,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-0166-smoke-v3-p31.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "6375b2281c7b69b1391a47ad0dc59452213ff427cb4eac2054df20fc032e07ff",
+          "fresh_original_dpi150_sha256": "327e6eb3d353a1d4c9a73f76e46b1692f580e7c8bfdca2f0b5a09acb7b05580a"
+        },
+        {
+          "page": 32,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-0166-smoke-v3-p32.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "b1af6f0438091ee0c5641dc930d4c92e829f64f6f92896bbb0f94ad1a5cf4d63",
+          "fresh_original_dpi150_sha256": "7d957ba2a2676b530aca32b3b7cc2ffaa51532058e07eadc4548a7c128aac62a"
+        },
+        {
+          "page": 36,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-0166-smoke-v3-p36.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "e5ed90c2d21176c7d449aedef1a2f3082ea9a1f85c43251bf686b51bd04ff330",
+          "fresh_original_dpi150_sha256": "e1768cdc3c8f9eb2e26b721200a719a89f7625c2030e5b7f75b5ab31524b48d2"
+        },
+        {
+          "page": 39,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-0166-smoke-v3-p39.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "478f6bf311706d6d412e59ff7ed37c932c58df9d4b676d4f057d4a8bff6fa307",
+          "fresh_original_dpi150_sha256": "b8123a32f440ed7432d1d4f6bfa31383ef73ad9314d206a9182888f25a9062c0"
+        }
+      ],
+      "source_pages": [
+        14,
+        30,
+        31,
+        32,
+        36,
+        39
+      ],
+      "original_source_observations": [
+        {
+          "page": 30,
+          "quote": "DO YOU OWN A MOBILE PHONE? BASE=4021; Yes! 72%. IS YOUR MOBILE PHONE A SMART PHONE? BASE=2875; Yes! 38%; No. 62%.",
+          "how_checked": "Original rendered chart visually inspected; no extractable text.",
+          "role": "All target calculation operands were already read initially."
+        },
+        {
+          "page": 14,
+          "quote": "WHICH OF THESE DO YOU HAVE WORKING IN YOUR HOUSEHOLD? BASE: 4,021 | MULTIPLE RESPONSE; MOBILE PHONE 86%",
+          "how_checked": "Original rendered chart visually inspected.",
+          "role": "Confirms base but refers to household devices, not individual mobile-phone ownership. Model only quotes total base here; this is consistent."
+        },
+        {
+          "page": 31,
+          "quote": "HOW TRUST WORTHY ARE THESE MEDIA?",
+          "how_checked": "Original rendered chart visually inspected.",
+          "role": "New page: media trustworthiness, not smartphone ownership."
+        },
+        {
+          "page": 32,
+          "quote": "WHAT IS YOUR PREFERRED MEDIUM FOR OBTAINING NEWS AND INFORMATION? BASE=4,021",
+          "how_checked": "Original rendered chart visually inspected.",
+          "role": "New page: news preference; RADIO 38% is a different metric, not smartphone ownership."
+        },
+        {
+          "page": 36,
+          "quote": "Access to Radio; Everyday 46%; Few times a week 24%; Few times a month 8%; Never 23%",
+          "how_checked": "Original rendered chart visually inspected.",
+          "role": "New page: radio-use frequency, not smartphone ownership."
+        },
+        {
+          "page": 39,
+          "quote": "Access to Internet; Everyday 7%; Few times a week 7%; Few times a month 4%; Never 82%",
+          "how_checked": "Original rendered chart visually inspected.",
+          "role": "New page: internet-use frequency, not smartphone ownership."
+        }
+      ],
+      "fact_checks": [
+        {
+          "stage": "round1/round2/final",
+          "model_pages": [
+            30
+          ],
+          "finding": "The quotes BASE=4021, BASE=2875 and Yes! 38% are present on physical p30. Round2/final also correctly quote Yes! 72%. Header contexts, percent/count units, and bases match the image."
+        },
+        {
+          "stage": "round2/final",
+          "model_pages": [
+            14
+          ],
+          "finding": "BASE: 4,021 and the household-question header are present. This confirms survey base only; household mobile availability (86%) must not be confused with individual ownership (72%). The checked model fact does not claim 86% individual ownership."
+        },
+        {
+          "stage": "round1 constraints",
+          "model_pages": [
+            30
+          ],
+          "finding": "The mobile_phone_ownership operand reports value 72 with source_fact_ids=[f3], but round1 f3 is total-count 4021, not the 72% ownership fact. The image supports 72%, but that model fact-ID link is semantically inconsistent."
+        }
+      ],
+      "evidence_increment": "None of the four added pages supplies a missing smartphone operand or resolves the denominator/rounding choice. The needed base-count chain is already available on initial p30.",
+      "calculation_observation": "Source-compatible base-count estimate is 0.38*2875/4021*100=27.169858...%. Multiplying rounded percentages 72%*38%=27.36%, about27.4%, is a different rounding route. The final reason follows the latter; it does not report a calculation object, so the arithmetic checker did not check it.",
+      "revision_gate_observation": "No accepted or requested revision; no supporting_pages/new_page_support. This case does not demonstrate false acceptance of unrelated new facts. The model searches for an explicit printed final value even though all arithmetic inputs were already present.",
+      "limitations": "38% and72% are rounded chart percentages; this fact check does not establish exact observed counts or assign an accuracy score.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-1041",
+      "policy": "constraint",
+      "input": {
+        "doc_id": "NIKE_2021_10K.pdf",
+        "doc_type": "Financial report",
+        "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+        "answer": "3.46",
+        "evidence_pages": [
+          59,
+          61
+        ],
+        "answer_format": "Float"
+      },
+      "trace_canonical_sha256": "a40b4cf44ba7fd4cae3dbc974ae94b667fe5864c7170e9ecae532083210ef6ba",
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/NIKE_2021_10K.pdf",
+      "source_pdf_sha256": "73b54e5e0b1b0b33e51ac314f6d9a9db0bcc286269feb24a3445a5f1ff0f7789",
+      "initial_pages": [
+        34,
+        36,
+        61,
+        65,
+        92
+      ],
+      "actual_new_pages": [
+        1,
+        20,
+        59,
+        60
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "query": "Calculate Cost of Goods Sold (COGS) by subtracting Gross Profit ($19,962 million) from Total Revenues ($44,538 million) found on page 34.",
+          "query_reaches_candidate_pool_and_selection": true,
+          "selected_pages": [
+            59,
+            60
+          ],
+          "actual_new_pages": [
+            59,
+            60
+          ],
+          "selection_result": {
+            "selected_pages": [
+              59,
+              60
+            ],
+            "reported_pages": [
+              59,
+              60
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "consumer_stage": "grounding",
+          "consumer_pages": [
+            34,
+            36,
+            59,
+            60,
+            61,
+            65,
+            92
+          ],
+          "original_image_sha_proofs": [
+            {
+              "page": 59,
+              "sha256": "637eaddd50d2e689412743d438ccf2f805a71727bfc98f8202b6faafbf801574",
+              "fresh_original_render_matches": true
+            },
+            {
+              "page": 60,
+              "sha256": "19e476435693f1721300b1643ceb61b96fa90e2c047a6c68aa3f0a116bd185ce",
+              "fresh_original_render_matches": true
+            }
+          ],
+          "model_reported_state": {
+            "facts": [
+              {
+                "id": "f1",
+                "statement": "Consolidated Gross Profit for FY2021 is $19,962 million.",
+                "quote": "For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million compared to $16,241 million for fiscal 2020",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Gross Profit",
+                "value": "19962",
+                "unit": "millions USD",
+                "basis": "",
+                "page": 34
+              },
+              {
+                "id": "f2",
+                "statement": "Total Revenues for FY2021 are $44,538 million.",
+                "quote": "TOTAL NIKE, INC. REVENUES $ 44,538 $ 37,403",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Revenues",
+                "value": "44538",
+                "unit": "millions USD",
+                "basis": "",
+                "page": 34
+              },
+              {
+                "id": "f3",
+                "statement": "Ending Inventory for FY2021 is $6,854 million.",
+                "quote": "Inventories 6,854 7,367",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Inventory",
+                "value": "6854",
+                "unit": "millions USD",
+                "basis": "",
+                "page": 61
+              },
+              {
+                "id": "f4",
+                "statement": "Ending Inventory for FY2020 (Beginning Inventory for FY2021) is $7,367 million.",
+                "quote": "Inventories 6,854 7,367",
+                "entity": "Nike",
+                "year": "2020",
+                "metric": "Inventory",
+                "value": "7367",
+                "unit": "millions USD",
+                "basis": "",
+                "page": 61
+              }
+            ],
+            "constraints": [
+              {
+                "required_entity": "Nike",
+                "required_year": "2021",
+                "required_metric": "Inventory Turnover Ratio",
+                "operation": "division",
+                "operands": [
+                  "COGS",
+                  "Average Inventory"
+                ],
+                "expression": "COGS / ((Beginning_Inventory + Ending_Inventory) / 2)"
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "next_query": "Calculate Cost of Goods Sold (COGS) by subtracting Gross Profit ($19,962 million) from Total Revenues ($44,538 million) found on page 34.",
+            "sufficient": false,
+            "parse_valid": true,
+            "parser_notes": [],
+            "rejected_facts": [],
+            "provenance_check": "read-page membership and nonempty quote only; not independent verification"
+          }
+        },
+        {
+          "round": 2,
+          "query": "No further facts needed; calculation can be completed.",
+          "query_reaches_candidate_pool_and_selection": true,
+          "selected_pages": [
+            1,
+            20
+          ],
+          "actual_new_pages": [
+            1,
+            20
+          ],
+          "selection_result": {
+            "selected_pages": [
+              1,
+              20
+            ],
+            "reported_pages": [
+              1,
+              20
+            ],
+            "parse_valid": true,
+            "fallback": false,
+            "parser_notes": []
+          },
+          "consumer_stage": "final",
+          "consumer_pages": [
+            1,
+            20,
+            34,
+            36,
+            59,
+            60,
+            61,
+            65,
+            92
+          ],
+          "original_image_sha_proofs": [
+            {
+              "page": 1,
+              "sha256": "8fa716c6626ae83eaa5e6a1c1fec62ba0ceedbe0525718969e15d8687a6705fc",
+              "fresh_original_render_matches": true
+            },
+            {
+              "page": 20,
+              "sha256": "0dbefa6fd06c2c0708964e904041601c2b3c0a46a0522bab7f84a6787161a31b",
+              "fresh_original_render_matches": true
+            }
+          ],
+          "model_reported_state": {
+            "facts": [
+              {
+                "id": "",
+                "statement": "Consolidated Gross Profit for FY2021 is $19,962 million.",
+                "quote": "For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million compared to $16,241 million for fiscal 2020",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Gross Profit",
+                "value": "19962",
+                "unit": "millions USD",
+                "basis": "Text description under GROSS MARGIN section",
+                "page": 34
+              },
+              {
+                "id": "",
+                "statement": "Total Revenues for FY2021 are $44,538 million.",
+                "quote": "TOTAL NIKE, INC. REVENUES $ 44,538 $ 37,403",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Revenues",
+                "value": "44538",
+                "unit": "millions USD",
+                "basis": "Table header TOTAL NIKE, INC. REVENUES",
+                "page": 34
+              },
+              {
+                "id": "",
+                "statement": "Ending Inventory for FY2021 is $6,854 million.",
+                "quote": "Inventories 6,854 7,367",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Inventory",
+                "value": "6854",
+                "unit": "millions USD",
+                "basis": "Table header Inventories under ASSETS",
+                "page": 59
+              },
+              {
+                "id": "",
+                "statement": "Ending Inventory for FY2020 (Beginning Inventory for FY2021) is $7,367 million.",
+                "quote": "Inventories 6,854 7,367",
+                "entity": "Nike",
+                "year": "2020",
+                "metric": "Inventory",
+                "value": "7367",
+                "unit": "millions USD",
+                "basis": "Table header Inventories under ASSETS",
+                "page": 59
+              },
+              {
+                "id": "",
+                "statement": "Cost of Sales for FY2021 is $24,576 million.",
+                "quote": "Cost of sales 24,576 21,162 21,643",
+                "entity": "Nike",
+                "year": "2021",
+                "metric": "Cost of Sales",
+                "value": "24576",
+                "unit": "millions USD",
+                "basis": "Table header Cost of sales under CONSOLIDATED STATEMENTS OF INCOME",
+                "page": 59
+              }
+            ],
+            "constraints": [
+              {
+                "expression": "24576 / ((6854 + 7367) / 2)",
+                "operands": [
+                  "Cost of Sales",
+                  "Ending Inventory FY2021",
+                  "Ending Inventory FY2020"
+                ],
+                "operation": "division",
+                "required_entity": "Nike",
+                "required_metric": "Inventory Turnover Ratio",
+                "required_year": "2021"
+              }
+            ],
+            "missing": [],
+            "conflicts": [],
+            "next_query": "No further facts needed; calculation can be completed.",
+            "sufficient": true,
+            "parse_valid": true,
+            "parser_notes": [],
+            "rejected_facts": [],
+            "provenance_check": "read-page membership and nonempty quote only; not independent verification"
+          }
+        }
+      ],
+      "final": {
+        "answer": "The user wants to calculate the FY2021 inventory turnover ratio for Nike.\nI need to find:\n1.  **Cost of Goods Sold (COGS)** for FY2021.\n2.  **Average Inventory** for FY2021. This usually means (Beginning Inventory + Ending Inventory) / 2.\n    *   Ending Inventory for FY2021 (May 31, 2021).\n    *   Beginning Inventory for FY2021 (which is Ending Inventory for FY2020, May 31, 2020).\n\nLet's look at the provided pages and the document summary.\n\n**Document Summary:**\n*   Mentions Page 61 has inventory values ($6,854 million for FY2021).\n*   Mentions Page 92 has inventory values ($6,854 million for FY2021). Wait, the summary says \"total inventory at $6,854 million for FY2021\" on Page 92. Let's check the images.\n*   Page 61 (Image 3) shows \"CONSOLIDATED BALANCE SHEETS\". Under Current Assets -> Inventories:\n    *   2021: $6,854\n    *   2020: $7,367\n*   Page 92 (Image 5) shows \"INVENTORIES\" breakdown.\n    *   Total Inventories 2021: $6,854\n    *   Total Inventories 2020: $7,367\n*   So, I have the inventory numbers.\n    *   Ending Inventory (FY2021) = $6,854 million.\n    *   Beginning Inventory (FY2021) = Ending Inventory (FY2020) = $7,367 million.\n\nNow I need **COGS**.\n*   Formula: COGS = Revenue - Gross Profit.\n*   **Page 32 (Image 1):** Shows \"CONSOLIDATED OPERATING RESULTS - REVENUES\".\n    *   TOTAL NIKE, INC. REVENUES for Fiscal 2021: $44,538 million.\n*   **Page 34 (Image 2):** Shows \"GROSS MARGIN\".\n    *   Text says: \"For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million...\"\n    *   So, Gross Profit = $19,962 million.\n\n**Calculation:**\n1.  **Revenue (FY2021):** $44,538 million (from Page 32).\n2.  **Gross Profit (FY2021):** $19,962 million (from Page 34).\n3.  **COGS (FY2021):** Revenue - Gross Profit = 44,538 - 19,962 = 24,576 million.\n4.  **Inventory (FY2021 End):** $6,854 million (from Page 61/92).\n5.  **Inventory (FY2020 End / FY2021 Beg):** $7,367 million (from Page 61/92).\n6.  **Average Inventory:** (6,854 + 7,367) / 2 = 14,221 / 2 = 7,110.5 million.\n7.  **Inventory Turnover Ratio:** COGS / Average Inventory = 24,576 / 7,110.5.\n\nLet's do the math:\n24,576 / 7,110.5 ≈ 3.4563...\n\nRounding to two decimal places: 3.46.\n\nLet me double check the numbers.\n*   Page 32: Total NIKE, Inc. Revenues 2021 = 44,538. Correct.\n*   Page 34: Gross profit 2021 = 19,962. Correct.\n*   Page 61: Inventories 2021 = 6,854. Inventories 2020 = 7,367. Correct.\n\nCalculation Check:\nCOGS = 44,538 - 19,962 = 24,576.\nAvg Inv = (6,854 + 7,367) / 2 = 7,110.5.\nRatio = 24,576 / 7,110.5 = 3.456304...\n\nRounded to two decimal places: 3.46.\n\nThe document summary confirms these pages contain the necessary info.\nPage 36 is mentioned in summary but I see Page 32 and 34 in the images. Wait, let me check the page numbers in the images.\n*   Image 1 footer: \"2021 FORM 10-K 32\". This matches the summary's mention of Page 36? No, summary said \"Pages 31, 34, and 36\". Let's look closer.\n    *   Image 1 is Page 32. It has Revenue.\n    *   Image 2 is Page 34. It has Gross Margin.\n    *   Image 3 is Page 59. It has Balance Sheet.\n    *   Image 4 is Page 63. Note 1.\n    *   Image 5 is Page 90. Note 1 continued / Inventories breakdown.\n\nWait, the summary said \"Page 36 showing FY2021 revenue\". The image provided is Page 32. But Page 32 clearly shows \"TOTAL NIKE, INC. REVENUES $ 44,538\". So the summary might have had a slight typo or referred to a different section, but the data is there.\nThe summary said \"Page 61... Page 92\".\n*   Image 3 is Page 59 (Balance Sheet). It shows Inventories 2021: 6,854 and 2020: 7,367.\n*   Image 5 is Page 90. It shows Inventories breakdown. Total Inventories 2021: 6,854 and 2020: 7,367.\nSo the data is consistent across the retrieved pages.\n\nI have all the numbers.\nRevenue: 44,538\nGross Profit: 19,962\nCOGS: 24,576\nInventory 2021: 6,854\nInventory 2020: 7,367\nAverage Inventory: 7,110.5\nTurnover: 3.46\n\nI will formulate the answer now.\n</think>\n\n<scratchpad>\n1.  **Identify Key Elements:**\n    *   **Question:** Calculate FY2021 inventory turnover ratio.\n    *   **Formula:** Inventory Turnover = Cost of Goods Sold (COGS) / Average Inventory.\n    *   **Data Needed:**\n        *   FY2021 Revenue.\n        *   FY2021 Gross Profit.\n        *   FY2021 Ending Inventory.\n        *   FY2020 Ending Inventory (to calculate average).\n\n2.  **Extract Data from Images:**\n    *   **Revenue:** From Image 1 (Page 32), under \"CONSOLIDATED OPERATING RESULTS\", \"TOTAL NIKE, INC. REVENUES\" for FISCAL 2021 is **$44,538 million**.\n    *   **Gross Profit:** From Image 2 (Page 34), under \"GROSS MARGIN\", the text states \"consolidated gross profit increased 23% to **$19,962 million** compared to $16,241 million for fiscal 2020\".\n    *   **Inventory:** From Image 3 (Page 59), under \"CONSOLIDATED BALANCE SHEETS\", \"Inventories\" for MAY 31, 2021 is **$6,854 million** and for MAY 31, 2020 is **$7,367 million**. This is confirmed in Image 5 (Page 90) under \"INVENTORIES\" where \"TOTAL INVENTORIES\" for 2021 is $6,854 and 2020 is $7,367.\n\n3.  **Perform Calculations:**\n    *   **COGS:** Revenue - Gross Profit = $44,538 - $19,962 = **$24,576 million**.\n    *   **Average Inventory:** (Beginning Inventory + Ending Inventory) / 2 = ($7,367 + $6,854) / 2 = $14,221 /",
+        "proposed_answer": "3.46",
+        "revised": false,
+        "requested_revise": false,
+        "parse_valid": true,
+        "parser_notes": [
+          "revision_rejected_invalid_or_inconsistent_arithmetic"
+        ],
+        "facts": [
+          {
+            "id": "f1",
+            "statement": "Total Revenues for FY2021 are $44,538 million.",
+            "quote": "TOTAL NIKE, INC. REVENUES $ 44,538",
+            "entity": "Nike",
+            "year": "2021",
+            "metric": "Revenues",
+            "value": "44538",
+            "unit": "",
+            "basis": "",
+            "page": 34
+          },
+          {
+            "id": "f2",
+            "statement": "Consolidated Gross Profit for FY2021 is $19,962 million.",
+            "quote": "For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million",
+            "entity": "Nike",
+            "year": "2021",
+            "metric": "Gross Profit",
+            "value": "19962",
+            "unit": "",
+            "basis": "",
+            "page": 36
+          },
+          {
+            "id": "f3",
+            "statement": "Ending Inventory for FY2021 is $6,854 million.",
+            "quote": "Inventories 6,854 7,367",
+            "entity": "Nike",
+            "year": "2021",
+            "metric": "Inventory",
+            "value": "6854",
+            "unit": "",
+            "basis": "",
+            "page": 59
+          },
+          {
+            "id": "f4",
+            "statement": "Ending Inventory for FY2020 (Beginning Inventory for FY2021) is $7,367 million.",
+            "quote": "Inventories 6,854 7,367",
+            "entity": "Nike",
+            "year": "2020",
+            "metric": "Inventory",
+            "value": "7367",
+            "unit": "",
+            "basis": "",
+            "page": 59
+          },
+          {
+            "id": "f5",
+            "statement": "Cost of Sales for FY2021 is $24,576 million.",
+            "quote": "Cost of sales 24,576 21,162 21,643",
+            "entity": "Nike",
+            "year": "2021",
+            "metric": "Cost of Sales",
+            "value": "24576",
+            "unit": "",
+            "basis": "",
+            "page": 59
+          }
+        ],
+        "rejected_facts": [],
+        "supporting_pages": [],
+        "new_page_support": [],
+        "reason": "The baseline answer was correct. The calculation uses Cost of Sales ($24,576m) and Average Inventory (($6,854m + $7,367m)/2 = $7,110.5m) to derive the ratio of 3.46. All required figures are present in the provided pages.",
+        "missing": [],
+        "conflicts": [],
+        "status": "found",
+        "calculation_check": {
+          "provided": true,
+          "checked": true,
+          "valid": false,
+          "reported": {
+            "expression": "24576 / ((6854 + 7367) / 2)",
+            "result": 3.46
+          },
+          "scope": "arithmetic consistency only, not operand provenance or units",
+          "evaluated_result": 3.456297025525631,
+          "reason": "reported_result_does_not_match_expression",
+          "relative_tolerance": 1e-06,
+          "absolute_tolerance": 1e-08
+        },
+        "reported": {
+          "facts": [
+            {
+              "page": 34,
+              "quote": "TOTAL NIKE, INC. REVENUES $ 44,538",
+              "statement": "Total Revenues for FY2021 are $44,538 million.",
+              "value": "44538",
+              "year": "2021",
+              "metric": "Revenues",
+              "entity": "Nike",
+              "id": "f1"
+            },
+            {
+              "page": 36,
+              "quote": "For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million",
+              "statement": "Consolidated Gross Profit for FY2021 is $19,962 million.",
+              "value": "19962",
+              "year": "2021",
+              "metric": "Gross Profit",
+              "entity": "Nike",
+              "id": "f2"
+            },
+            {
+              "page": 59,
+              "quote": "Inventories 6,854 7,367",
+              "statement": "Ending Inventory for FY2021 is $6,854 million.",
+              "value": "6854",
+              "year": "2021",
+              "metric": "Inventory",
+              "entity": "Nike",
+              "id": "f3"
+            },
+            {
+              "page": 59,
+              "quote": "Inventories 6,854 7,367",
+              "statement": "Ending Inventory for FY2020 (Beginning Inventory for FY2021) is $7,367 million.",
+              "value": "7367",
+              "year": "2020",
+              "metric": "Inventory",
+              "entity": "Nike",
+              "id": "f4"
+            },
+            {
+              "page": 59,
+              "quote": "Cost of sales 24,576 21,162 21,643",
+              "statement": "Cost of Sales for FY2021 is $24,576 million.",
+              "value": "24576",
+              "year": "2021",
+              "metric": "Cost of Sales",
+              "entity": "Nike",
+              "id": "f5"
+            }
+          ],
+          "missing": [],
+          "conflicts": [],
+          "answer": "3.46",
+          "revise": false,
+          "supporting_pages": [],
+          "reason": "The baseline answer was correct. The calculation uses Cost of Sales ($24,576m) and Average Inventory (($6,854m + $7,367m)/2 = $7,110.5m) to derive the ratio of 3.46. All required figures are present in the provided pages.",
+          "status": "found",
+          "calculation": {
+            "expression": "24576 / ((6854 + 7367) / 2)",
+            "result": 3.46
+          }
+        },
+        "provenance_check": "structural source gate; model facts/quotes are not independently verified"
+      },
+      "final_answer": "The user wants to calculate the FY2021 inventory turnover ratio for Nike.\nI need to find:\n1.  **Cost of Goods Sold (COGS)** for FY2021.\n2.  **Average Inventory** for FY2021. This usually means (Beginning Inventory + Ending Inventory) / 2.\n    *   Ending Inventory for FY2021 (May 31, 2021).\n    *   Beginning Inventory for FY2021 (which is Ending Inventory for FY2020, May 31, 2020).\n\nLet's look at the provided pages and the document summary.\n\n**Document Summary:**\n*   Mentions Page 61 has inventory values ($6,854 million for FY2021).\n*   Mentions Page 92 has inventory values ($6,854 million for FY2021). Wait, the summary says \"total inventory at $6,854 million for FY2021\" on Page 92. Let's check the images.\n*   Page 61 (Image 3) shows \"CONSOLIDATED BALANCE SHEETS\". Under Current Assets -> Inventories:\n    *   2021: $6,854\n    *   2020: $7,367\n*   Page 92 (Image 5) shows \"INVENTORIES\" breakdown.\n    *   Total Inventories 2021: $6,854\n    *   Total Inventories 2020: $7,367\n*   So, I have the inventory numbers.\n    *   Ending Inventory (FY2021) = $6,854 million.\n    *   Beginning Inventory (FY2021) = Ending Inventory (FY2020) = $7,367 million.\n\nNow I need **COGS**.\n*   Formula: COGS = Revenue - Gross Profit.\n*   **Page 32 (Image 1):** Shows \"CONSOLIDATED OPERATING RESULTS - REVENUES\".\n    *   TOTAL NIKE, INC. REVENUES for Fiscal 2021: $44,538 million.\n*   **Page 34 (Image 2):** Shows \"GROSS MARGIN\".\n    *   Text says: \"For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million...\"\n    *   So, Gross Profit = $19,962 million.\n\n**Calculation:**\n1.  **Revenue (FY2021):** $44,538 million (from Page 32).\n2.  **Gross Profit (FY2021):** $19,962 million (from Page 34).\n3.  **COGS (FY2021):** Revenue - Gross Profit = 44,538 - 19,962 = 24,576 million.\n4.  **Inventory (FY2021 End):** $6,854 million (from Page 61/92).\n5.  **Inventory (FY2020 End / FY2021 Beg):** $7,367 million (from Page 61/92).\n6.  **Average Inventory:** (6,854 + 7,367) / 2 = 14,221 / 2 = 7,110.5 million.\n7.  **Inventory Turnover Ratio:** COGS / Average Inventory = 24,576 / 7,110.5.\n\nLet's do the math:\n24,576 / 7,110.5 ≈ 3.4563...\n\nRounding to two decimal places: 3.46.\n\nLet me double check the numbers.\n*   Page 32: Total NIKE, Inc. Revenues 2021 = 44,538. Correct.\n*   Page 34: Gross profit 2021 = 19,962. Correct.\n*   Page 61: Inventories 2021 = 6,854. Inventories 2020 = 7,367. Correct.\n\nCalculation Check:\nCOGS = 44,538 - 19,962 = 24,576.\nAvg Inv = (6,854 + 7,367) / 2 = 7,110.5.\nRatio = 24,576 / 7,110.5 = 3.456304...\n\nRounded to two decimal places: 3.46.\n\nThe document summary confirms these pages contain the necessary info.\nPage 36 is mentioned in summary but I see Page 32 and 34 in the images. Wait, let me check the page numbers in the images.\n*   Image 1 footer: \"2021 FORM 10-K 32\". This matches the summary's mention of Page 36? No, summary said \"Pages 31, 34, and 36\". Let's look closer.\n    *   Image 1 is Page 32. It has Revenue.\n    *   Image 2 is Page 34. It has Gross Margin.\n    *   Image 3 is Page 59. It has Balance Sheet.\n    *   Image 4 is Page 63. Note 1.\n    *   Image 5 is Page 90. Note 1 continued / Inventories breakdown.\n\nWait, the summary said \"Page 36 showing FY2021 revenue\". The image provided is Page 32. But Page 32 clearly shows \"TOTAL NIKE, INC. REVENUES $ 44,538\". So the summary might have had a slight typo or referred to a different section, but the data is there.\nThe summary said \"Page 61... Page 92\".\n*   Image 3 is Page 59 (Balance Sheet). It shows Inventories 2021: 6,854 and 2020: 7,367.\n*   Image 5 is Page 90. It shows Inventories breakdown. Total Inventories 2021: 6,854 and 2020: 7,367.\nSo the data is consistent across the retrieved pages.\n\nI have all the numbers.\nRevenue: 44,538\nGross Profit: 19,962\nCOGS: 24,576\nInventory 2021: 6,854\nInventory 2020: 7,367\nAverage Inventory: 7,110.5\nTurnover: 3.46\n\nI will formulate the answer now.\n</think>\n\n<scratchpad>\n1.  **Identify Key Elements:**\n    *   **Question:** Calculate FY2021 inventory turnover ratio.\n    *   **Formula:** Inventory Turnover = Cost of Goods Sold (COGS) / Average Inventory.\n    *   **Data Needed:**\n        *   FY2021 Revenue.\n        *   FY2021 Gross Profit.\n        *   FY2021 Ending Inventory.\n        *   FY2020 Ending Inventory (to calculate average).\n\n2.  **Extract Data from Images:**\n    *   **Revenue:** From Image 1 (Page 32), under \"CONSOLIDATED OPERATING RESULTS\", \"TOTAL NIKE, INC. REVENUES\" for FISCAL 2021 is **$44,538 million**.\n    *   **Gross Profit:** From Image 2 (Page 34), under \"GROSS MARGIN\", the text states \"consolidated gross profit increased 23% to **$19,962 million** compared to $16,241 million for fiscal 2020\".\n    *   **Inventory:** From Image 3 (Page 59), under \"CONSOLIDATED BALANCE SHEETS\", \"Inventories\" for MAY 31, 2021 is **$6,854 million** and for MAY 31, 2020 is **$7,367 million**. This is confirmed in Image 5 (Page 90) under \"INVENTORIES\" where \"TOTAL INVENTORIES\" for 2021 is $6,854 and 2020 is $7,367.\n\n3.  **Perform Calculations:**\n    *   **COGS:** Revenue - Gross Profit = $44,538 - $19,962 = **$24,576 million**.\n    *   **Average Inventory:** (Beginning Inventory + Ending Inventory) / 2 = ($7,367 + $6,854) / 2 = $14,221 /",
+      "revised": false,
+      "source_page_text": {
+        "1": "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n(Mark One)\n☑ ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(D) OF THE SECURITIES EXCHANGE ACT OF 1934\nFOR THE FISCAL YEAR ENDED May 31, 2021\nOR\n☐ TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(D) OF THE SECURITIES EXCHANGE ACT OF 1934\nFOR THE TRANSITION PERIOD FROM                         TO                         .\nCommission File No. 1-10635\nNIKE, Inc.\n(Exact name of Registrant as specified in its charter)\nOregon\n93-0584541\n(State or other jurisdiction of incorporation)\n(IRS Employer Identification No.)\nOne Bowerman Drive, Beaverton, Oregon 97005-6453\n(Address of principal executive offices and zip code)\n(503) 671-6453\n(Registrant's telephone number, including area code)\nSECURITIES REGISTERED PURSUANT TO SECTION 12(B) OF THE ACT:\nClass B Common Stock\nNKE\nNew York Stock Exchange\n(Title of each class)\n(Trading symbol)\n(Name of each exchange on which registered)\nSECURITIES REGISTERED PURSUANT TO SECTION 12(G) OF THE ACT:\nNONE\nIndicate by check mark:\nYES\nNO\n• if the registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act.\nþ\n¨\n• if the registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act.\n¨\nþ\n• whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months\n(or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days.\nþ\n¨\n• whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§232.405 of this\nchapter) during the preceding 12 months (or for such shorter period that the registrant was required to submit such files).\nþ\n¨\n• whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company or an emerging growth company. See the definitions of “large accelerated filer,”\n“accelerated filer,” “smaller reporting company,” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\nLarge accelerated filer\nþ\nAccelerated filer ☐\nNon-accelerated filer ☐\nSmaller reporting company ☐\nEmerging growth company ☐\n• if an emerging growth company, if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting\nstandards provided pursuant to Section 13(a) of the Exchange Act.\n¨\n• whether the registrant has filed a report on and attestation to its management's assessment of the effectiveness of its internal control over financial reporting\nunder Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report.\nþ\n• whether the registrant is a shell company (as defined in Rule 12b-2 of the Act).\n☐\nþ\nAs of November 30, 2020, the aggregate market values of the Registrant's Common Stock held by non-affiliates were:\nClass A\n$\n9,632,565,644 \nClass B\n170,815,547,402 \n$\n180,448,113,046 \nAs of July 9, 2021, the number of shares of the Registrant's Common Stock outstanding were:\nClass A\n305,011,252 \nClass B\n1,276,789,972 \n1,581,801,224 \nDOCUMENTS INCORPORATED BY REFERENCE:\nParts of Registrant's Proxy Statement for the Annual Meeting of Shareholders to be held on October 6, 2021, are incorporated by reference into Part III of this Report.\n",
+        "20": "Table of Contents\nThe market for prime real estate is competitive.\nOur ability to effectively obtain real estate to open new retail stores and otherwise conduct our operations, both domestically and internationally, depends on the availability of\nreal estate that meets our criteria for traffic, square footage, co-tenancies, lease economics, demographics and other factors. We also must be able to effectively renew our\nexisting real estate leases. In addition, from time to time, we seek to downsize, consolidate, reposition or close some of our real estate locations, which may require\nmodification of an existing lease. Failure to secure adequate new locations or successfully modify leases for existing locations, or failure to effectively manage the profitability\nof our existing fleet of retail stores, could have an adverse effect on our operating results and financial condition.\nAdditionally, the economic environment may make it difficult to determine the fair market rent of real estate properties domestically and internationally. This could impact the\nquality of our decisions to exercise lease options at previously negotiated rents and to renew expiring leases at negotiated rents. Any adverse effect on the quality of these\ndecisions could impact our ability to retain real estate locations adequate to meet our targets or efficiently manage the profitability of our existing fleet of stores, which could\nhave an adverse effect on our operating results and financial condition.\nThe success of our business depends, in part, on high-quality employees, including key personnel as well as our ability to maintain our workplace culture and\nvalues.\nOur success depends in part on the continued service of high-quality employees, including key executive officers and personnel. The loss of the services of key individuals, or\nany negative perception with respect to these individuals, or our workplace culture or values, could harm our business. Our success also depends on our ability to recruit,\nretain and engage our personnel sufficiently, both to maintain our current business and to execute our strategic initiatives. Competition for employees in our industry is intense\nand we may not be successful in attracting and retaining such personnel. Changes to our current and future office environments or adoption of a new work model that expects\nemployees to work on-site for a specified number of days with some flexibility to work remotely on other days, may not meet the needs or expectations of our employees or\nmay not be perceived as favorable compared to other companies' policies, which could negatively impact our ability to attract, hire and retain our employees. In addition, shifts\nin U.S. immigration policy could negatively impact our ability to attract, hire and retain highly skilled employees who are from outside the United States. We also believe that\nour corporate culture has been a key driver of our success, and we have invested substantial time and resources in building, maintaining and evolving our culture. Any failure\nto preserve and evolve our culture could negatively affect our future success, including our ability to retain and recruit employees.\nOur business operations and financial performance could be adversely affected by changes in our relationship with our workforce or changes to United States or\nforeign employment regulations.\nWe have significant exposure to changes in domestic and foreign laws governing our relationships with our workforce, including wage and hour laws and regulations, fair labor\nstandards, minimum wage requirements, overtime pay, unemployment tax rates, workers' compensation rates, citizenship requirements and payroll taxes, which could have a\ndirect impact on our operating costs. A significant increase in minimum wage or overtime rates in countries where we have workforce could have a significant impact on our\noperating costs and may require that we relocate those operations or take other steps to mitigate such increases, all of which may cause us to incur additional costs. There is\nalso a risk of potential claims that we have violated laws related to discrimination and harassment, health and safety, wage and hour laws, criminal activity, personal injury and\nother claims. In addition, if there were a significant increase in the number of members of our workforce who are members of labor organizations or become parties to\ncollective bargaining agreements, we could be vulnerable to a strike, work stoppage or other labor action, which could have an adverse effect on our business.\nRisks Related to Operating a Global Business\nOur international operations involve inherent risks which could result in harm to our business.\nVirtually all of our athletic footwear and apparel is manufactured outside of the United States, and the majority of our products are sold outside of the United States.\nAccordingly, we are subject to the risks generally associated with global trade and doing business abroad, which include foreign laws and regulations, varying consumer\npreferences across geographic regions, political tensions, unrest, disruptions or delays in cross-border shipments and changes in economic conditions in countries in which our\nproducts are manufactured or where we sell products. This includes, for example, the effect of Brexit, including implementation of the legal and regulatory framework that\napplies to the United Kingdom and its relationship with the European Union and other countries, as well as new and proposed changes affecting tax laws and trade policy in\nthe United States and elsewhere as further described below under “We could be subject to changes in tax rates, adoption of new tax laws, additional tax liabilities or increased\nvolatility in our effective tax rate” and “Changes to U.S. or other countries' trade policies and tariff and import/export regulations or our failure to comply with such regulations\nmay have a material adverse effect on our reputation, business, financial condition and results of operations.” Changes in the U.S. presidential administration's import and\nexport policies, including trade restrictions, increased tariffs or quotas, embargoes, safeguards or customs restrictions, could require us to change the way we conduct\nbusiness and adversely affect our results of operations.\nIn addition, disease outbreaks, including the recent COVID-19 pandemic, terrorist acts and military conflict have increased the risks of doing business abroad. These factors,\namong others, could affect our ability to manufacture products or procure\n2021 FORM 10-K 18\n",
+        "34": "Table of Contents\nCONSOLIDATED OPERATING RESULTS\nREVENUES\n(Dollars in millions)\nFISCAL\n2021\nFISCAL\n2020\n% CHANGE\n% CHANGE\nEXCLUDING\nCURRENCY\nCHANGES\nFISCAL\n2019\n% CHANGE\n% CHANGE\nEXCLUDING\nCURRENCY\nCHANGES\nNIKE, Inc. Revenues:\nNIKE Brand Revenues by:\nFootwear\n$\n28,021 $\n23,305 \n20 %\n18 \n% $\n24,222 \n-4 %\n-2 \n%\nApparel\n12,865 \n10,953 \n17 %\n15 \n%\n11,550 \n-5 %\n-3 \n%\nEquipment\n1,382 \n1,280 \n8 %\n7 \n%\n1,404 \n-9 %\n-6 \n%\nGlobal Brand Divisions\n25 \n30 \n-17 %\n-17 \n%\n42 \n-29 %\n-26 \n%\nTotal NIKE Brand Revenues\n42,293 \n35,568 \n19 %\n17 \n%\n37,218 \n-4 %\n-2 \n%\nConverse\n2,205 \n1,846 \n19 %\n16 \n%\n1,906 \n-3 %\n-1 \n%\nCorporate\n40 \n(11)\n— \n— \n(7)\n— \n— \nTOTAL NIKE, INC. REVENUES\n$\n44,538 $\n37,403 \n19 %\n17 \n% $\n39,117 \n-4 %\n-2 \n%\nSupplemental NIKE Brand Revenues Details:\nNIKE Brand Revenues by:\nSales to Wholesale Customers\n$\n25,898 $\n23,156 \n12 %\n10 \n% $\n25,423 \n-9 %\n-7 \n%\nSales through NIKE Direct\n16,370 \n12,382 \n32 %\n30 \n%\n11,753 \n5 %\n8 \n%\nGlobal Brand Divisions\n25 \n30 \n-17 %\n-17 \n%\n42 \n-29 %\n-26 \n%\nTOTAL NIKE BRAND REVENUES\n$\n42,293 $\n35,568 \n19 %\n17 \n% $\n37,218 \n-4 %\n-2 \n%\nNIKE Brand Revenues on a Wholesale Equivalent Basis:\nSales to Wholesale Customers\n$\n25,898 $\n23,156 \n12 %\n10 \n% $\n25,423 \n-9 %\n-7 \n%\nSales from our Wholesale Operations to NIKE Direct\nOperations\n9,872 \n7,452 \n32 %\n30 \n%\n7,127 \n5 %\n7 \n%\nTOTAL NIKE BRAND WHOLESALE EQUIVALENT\nREVENUES\n$\n35,770 $\n30,608 \n17 %\n15 \n% $\n32,550 \n-6 %\n-4 \n%\nNIKE Brand Wholesale Equivalent Revenues by:\nMen's\n$\n18,883 $\n16,694 \n13 %\n11 \n% $\n17,737 \n-6 %\n-4 \n%\nWomen's\n8,555 \n6,999 \n22 %\n20 \n%\n7,380 \n-5 %\n-3 \n%\nNIKE Kids'\n5,884 \n5,033 \n17 %\n15 \n%\n5,283 \n-5 %\n-3 \n%\nOthers\n2,448 \n1,882 \n30 %\n26 \n%\n2,150 \n-12 %\n-10 \n%\nTOTAL NIKE BRAND WHOLESALE EQUIVALENT\nREVENUES\n$\n35,770 $\n30,608 \n17 %\n15 \n% $\n32,550 \n-6 %\n-4 \n%\nNIKE Brand Wholesale Equivalent Revenues by:\nRunning\n$\n3,987 $\n3,830 \n4 %\n3 \n% $\n4,488 \n-15 %\n-12 \n%\nNIKE Basketball\n1,692 \n1,508 \n12 %\n10 \n%\n1,597 \n-6 %\n-4 \n%\nJordan Brand\n4,711 \n3,609 \n31 %\n28 \n%\n3,138 \n15 %\n16 \n%\nFootball (Soccer)\n1,682 \n1,575 \n7 %\n4 \n%\n1,894 \n-17 %\n-14 \n%\nTraining\n2,907 \n2,688 \n8 %\n7 \n%\n3,137 \n-14 %\n-13 \n%\nSportswear\n15,053 \n12,285 \n23 %\n20 \n%\n12,442 \n-1 %\n1 \n%\nOthers\n5,738 \n5,113 \n12 %\n11 \n%\n5,854 \n-13 %\n-10 \n%\nTOTAL NIKE BRAND WHOLESALE EQUIVALENT\nREVENUES\n$\n35,770 $\n30,608 \n17 %\n15 \n% $\n32,550 \n-6 %\n-4 \n%\n(1)\nThe percent change excluding currency changes and the presentation of wholesale equivalent revenues represent non-GAAP financial measures. See \"Use of Non-GAAP Financial Measures\" for further\ninformation.\n(2)\nGlobal Brand Divisions revenues include NIKE Brand licensing and other miscellaneous revenues that are not part of a geographic operating segment.\n(3)\nCorporate revenues primarily consist of foreign currency hedge gains and losses related to revenues generated by entities within the NIKE Brand geographic operating segments and Converse, but managed\nthrough our central foreign exchange risk management program.\n(4)\nOthers include all unisex products, equipment and other products not allocated to Men's, Women's and NIKE Kids', as well as certain adjustments that are not allocated to products designated by gender or\nage.\n(5)\nOthers include all other categories and certain adjustments that are not allocated at the category level.\n(1)\n(1)\n(2)\n(3)\n(2)\n(1)\n(1)\n(4)\n(1)\n(5)\n2021 FORM 10-K 32\n",
+        "36": "Table of Contents\nGROSS MARGIN\nFISCAL 2021 COMPARED TO FISCAL 2020\nFor fiscal 2021, our consolidated gross profit increased 23% to $19,962 million compared to $16,241 million for fiscal 2020, as the prior fiscal year was significantly impacted\nby lower shipments to our wholesale customers and store closures within our NIKE Direct operations due to COVID-19. Gross margin increased 140 basis points to 44.8% for\nfiscal 2021 compared to 43.4% for fiscal 2020 due to the following:\n*Wholesale equivalent\nFavorable NIKE Brand full-price product margins across both our wholesale and NIKE Direct businesses primarily reflect higher full-price ASP, net of discounts. Additionally,\nthe favorable impact of growth in our higher margin NIKE Direct business, led by NIKE owned Digital, was more than offset by higher promotions in our factory stores during\nthe first half of fiscal 2021 to reduce excess inventory as a result of COVID-19. Lower other costs are due to annualizing certain impacts of COVID-19 from fiscal 2020,\nincluding lower factory cancellation charges, lower inventory obsolescence reserves as well as the favorable rate impact of fixed supply chain costs on a higher volume of\nwholesale shipments.\nTOTAL SELLING AND ADMINISTRATIVE EXPENSE\n(Dollars in millions)\nFISCAL 2021\nFISCAL 2020\n% CHANGE\nFISCAL 2019\n% CHANGE\nDemand creation expense\n$\n3,114 \n$\n3,592 \n-13 %\n$\n3,753 \n-4 %\nOperating overhead expense\n9,911 \n9,534 \n4 %\n8,949 \n7 %\nTotal selling and administrative expense\n$\n13,025 \n$\n13,126 \n-1 %\n$\n12,702 \n3 %\n% of revenues\n29.2 %\n35.1 %\n(590) bps\n32.5 %\n260 bps\n(1)\nDemand creation expense consists of advertising and promotion costs, including costs of endorsement contracts, complimentary product, television, digital and print advertising and media costs, brand events\nand retail brand presentation.\nFISCAL 2021 COMPARED TO FISCAL 2020\nDemand creation expense decreased 13% for fiscal 2021, due to lower marketing and advertising expenses for our brand events and retail operations, as well as lower sports\nmarketing expense as sporting events were postponed due to COVID-19. This activity was partially offset by higher digital marketing investments. Changes in foreign currency\nexchange rates increased Demand creation expense by approximately 2 percentage points for fiscal 2021.\nOperating overhead expense increased 4% for fiscal 2021, due to an increase in strategic technology investments, higher NIKE Direct variable costs, and approximately $255\nmillion in restructuring-related costs, partially offset by lower bad debt expense and lower travel and related expenses. Changes in foreign currency exchange rates increased\nOperating overhead expense by approximately 1 percentage point for fiscal 2021.\nOTHER (INCOME) EXPENSE, NET\n(Dollars in millions)\nFISCAL 2021\nFISCAL 2020\nFISCAL 2019\nOther (income) expense, net\n$\n14 \n$\n139 \n$\n(78)\nOther (income) expense, net comprises foreign currency conversion gains and losses from the remeasurement of monetary assets and liabilities denominated in non-functional\ncurrencies and the impact of certain foreign currency derivative instruments, as well as unusual or non-operating transactions that are outside the normal course of business.\n(1)\n2021 FORM 10-K 34\n",
+        "59": "Table of Contents\nNIKE, INC.\nCONSOLIDATED STATEMENTS OF INCOME\nYEAR ENDED MAY 31,\n(In millions, except per share data)\n2021\n2020\n2019\nRevenues\n$\n44,538 $\n37,403 $\n39,117 \nCost of sales\n24,576 \n21,162 \n21,643 \nGross profit\n19,962 \n16,241 \n17,474 \nDemand creation expense\n3,114 \n3,592 \n3,753 \nOperating overhead expense\n9,911 \n9,534 \n8,949 \nTotal selling and administrative expense\n13,025 \n13,126 \n12,702 \nInterest expense (income), net\n262 \n89 \n49 \nOther (income) expense, net\n14 \n139 \n(78)\nIncome before income taxes\n6,661 \n2,887 \n4,801 \nIncome tax expense\n934 \n348 \n772 \nNET INCOME\n$\n5,727 $\n2,539 $\n4,029 \nEarnings per common share:\nBasic\n$\n3.64 $\n1.63 $\n2.55 \nDiluted\n$\n3.56 $\n1.60 $\n2.49 \nWeighted average common shares outstanding:\nBasic\n1,573.0 \n1,558.8 \n1,579.7 \nDiluted\n1,609.4 \n1,591.6 \n1,618.4 \nThe accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.\n2021 FORM 10-K 57\n",
+        "60": "Table of Contents\nNIKE, INC.\nCONSOLIDATED STATEMENTS OF COMPREHENSIVE\nINCOME\nYEAR ENDED MAY 31,\n(Dollars in millions)\n2021\n2020\n2019\nNet income\n$\n5,727 $\n2,539 $\n4,029 \nOther comprehensive income (loss), net of tax:\nChange in net foreign currency translation adjustment\n496 \n(148)\n(173)\nChange in net gains (losses) on cash flow hedges\n(825)\n(130)\n503 \nChange in net gains (losses) on other\n5 \n(9)\n(7)\nTotal other comprehensive income (loss), net of tax\n(324)\n(287)\n323 \nTOTAL COMPREHENSIVE INCOME\n$\n5,403 $\n2,252 $\n4,352 \nThe accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.\n2021 FORM 10-K 58\n",
+        "61": "Table of Contents\nNIKE, INC.\nCONSOLIDATED BALANCE SHEETS\nMAY 31,\n(In millions)\n2021\n2020\nASSETS\nCurrent assets:\nCash and equivalents\n$\n9,889 $\n8,348 \nShort-term investments\n3,587 \n439 \nAccounts receivable, net\n4,463 \n2,749 \nInventories\n6,854 \n7,367 \nPrepaid expenses and other current assets\n1,498 \n1,653 \nTotal current assets\n26,291 \n20,556 \nProperty, plant and equipment, net\n4,904 \n4,866 \nOperating lease right-of-use assets, net\n3,113 \n3,097 \nIdentifiable intangible assets, net\n269 \n274 \nGoodwill\n242 \n223 \nDeferred income taxes and other assets\n2,921 \n2,326 \nTOTAL ASSETS\n$\n37,740 $\n31,342 \nLIABILITIES AND SHAREHOLDERS' EQUITY\nCurrent liabilities:\nCurrent portion of long-term debt\n$\n— $\n3 \nNotes payable\n2 \n248 \nAccounts payable\n2,836 \n2,248 \nCurrent portion of operating lease liabilities\n467 \n445 \nAccrued liabilities\n6,063 \n5,184 \nIncome taxes payable\n306 \n156 \nTotal current liabilities\n9,674 \n8,284 \nLong-term debt\n9,413 \n9,406 \nOperating lease liabilities\n2,931 \n2,913 \nDeferred income taxes and other liabilities\n2,955 \n2,684 \nCommitments and contingencies (Note 18)\nRedeemable preferred stock\n— \n— \nShareholders' equity:\nCommon stock at stated value:\nClass A convertible — 305 and 315 shares outstanding\n— \n— \nClass B — 1,273 and 1,243 shares outstanding\n3 \n3 \nCapital in excess of stated value\n9,965 \n8,299 \nAccumulated other comprehensive income (loss)\n(380)\n(56)\nRetained earnings (deficit)\n3,179 \n(191)\nTotal shareholders' equity\n12,767 \n8,055 \nTOTAL LIABILITIES AND SHAREHOLDERS' EQUITY\n$\n37,740 $\n31,342 \nThe accompanying Notes to the Consolidated Financial Statements are an integral part of this statement.\n2021 FORM 10-K 59\n"
+      },
+      "source_evidence_images": [
+        {
+          "page": 1,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p1.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "f267e08aef2b388243202e30c687aae45a60a8bee0418b903e1ff9d9b50986f1",
+          "fresh_original_dpi150_sha256": "8fa716c6626ae83eaa5e6a1c1fec62ba0ceedbe0525718969e15d8687a6705fc"
+        },
+        {
+          "page": 20,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p20.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "b3c260c5f769c8417d96fb82a7a2408647491ad8e58fc1739247f038c8028a35",
+          "fresh_original_dpi150_sha256": "0dbefa6fd06c2c0708964e904041601c2b3c0a46a0522bab7f84a6787161a31b"
+        },
+        {
+          "page": 34,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p34.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "592ad52eca6fe60409a4d799525ebddec0f518a38969766afc4ee13a2bcc620d",
+          "fresh_original_dpi150_sha256": "e818ec57800d04cfe104c9500e6b1daf8f1d8a98ff193d41887e82c935db539a"
+        },
+        {
+          "page": 36,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p36.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "799e08c052b19ce4e1454dd503355a6f3fbaca8ca359709c93137d5a15a86d91",
+          "fresh_original_dpi150_sha256": "a5ff86f479ac9f2e7d36171bc2c9a0de88cdac0fe7235395495f456479443578"
+        },
+        {
+          "page": 59,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p59.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "89bad7510482767ac4323685505f2f0cb0ecc36b3b7968b471987b0b7c2ad8a2",
+          "fresh_original_dpi150_sha256": "637eaddd50d2e689412743d438ccf2f805a71727bfc98f8202b6faafbf801574"
+        },
+        {
+          "page": 60,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p60.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "facc6310027f83e18e20e0648e08e49f4241b22a0c04e4e357eb6c7cc8174d50",
+          "fresh_original_dpi150_sha256": "19e476435693f1721300b1643ceb61b96fa90e2c047a6c68aa3f0a116bd185ce"
+        },
+        {
+          "page": 61,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1041-smoke-v3-p61.png",
+          "inspection_image_dpi": 110,
+          "inspection_image_sha256": "060d554fa98dfa7cc5be5af441fffc39a624ae8be7a8726e1e04e3d72d5a9610",
+          "fresh_original_dpi150_sha256": "0d9883d28dc22dd528a6f6677b4be8b6c54b3335ad1328ca1cdcacb39889ed89"
+        }
+      ],
+      "source_pages": [
+        1,
+        20,
+        34,
+        36,
+        59,
+        60,
+        61
+      ],
+      "original_source_observations": [
+        {
+          "page": 34,
+          "quote": "TOTAL NIKE, INC. REVENUES $ 44,538 $ 37,403; FISCAL 2021 / FISCAL 2020; Dollars in millions",
+          "how_checked": "Original PDF text plus original rendered page.",
+          "role": "Initial page: revenue numerator component."
+        },
+        {
+          "page": 36,
+          "quote": "For fiscal 2021, our consolidated gross profit increased 23% to $19,962 million compared to $16,241 million for fiscal 2020",
+          "how_checked": "Original PDF text plus original rendered page.",
+          "role": "Initial page: gross-profit numerator component."
+        },
+        {
+          "page": 61,
+          "quote": "CONSOLIDATED BALANCE SHEETS; MAY 31, 2021 / 2020; (In millions); Inventories 6,854 7,367",
+          "how_checked": "Original PDF text plus original rendered page.",
+          "role": "Initial page: both inventory endpoints."
+        },
+        {
+          "page": 59,
+          "quote": "CONSOLIDATED STATEMENTS OF INCOME; YEAR ENDED MAY 31; (In millions, except per share data); 2021 / 2020 / 2019; Cost of sales 24,576 21,162 21,643",
+          "how_checked": "Original PDF text plus original rendered page.",
+          "role": "New page: direct COGS source duplicates the existing revenue-minus-gross-profit chain. It has no Inventories line."
+        },
+        {
+          "page": 60,
+          "quote": "CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME; Net income 5,727; TOTAL COMPREHENSIVE INCOME 5,403",
+          "how_checked": "Original PDF text.",
+          "role": "New page: other income statement, no missing inventory-turnover operand."
+        },
+        {
+          "page": 1,
+          "quote": "FOR THE FISCAL YEAR ENDED May 31, 2021",
+          "how_checked": "Original PDF text.",
+          "role": "New cover: dates the filing but adds no missing calculation operand."
+        },
+        {
+          "page": 20,
+          "quote": "The market for prime real estate is competitive.",
+          "how_checked": "Original PDF text.",
+          "role": "New risk-factors page, unrelated to this calculation."
+        }
+      ],
+      "fact_checks": [
+        {
+          "stage": "round1 and round2 state",
+          "model_page": 34,
+          "model_quote": "For fiscal2021, our consolidated gross profit increased23% to $19,962 million...",
+          "finding": "Incorrect physical-page citation. This gross-profit prose is on physical p36 (printed34), not p34. The stated value exists elsewhere in already-read pages, but not on its cited page.",
+          "status": "quote_wrong_physical_page"
+        },
+        {
+          "stage": "round1 state",
+          "model_page": 61,
+          "model_quote": "Inventories6,8547,367",
+          "finding": "Both inventory values and years are correctly on physical p61.",
+          "status": "supported"
+        },
+        {
+          "stage": "round2 state and final",
+          "model_page": 59,
+          "model_quote": "Inventories6,8547,367",
+          "finding": "Incorrect physical-page citation accepted structurally. Physical p59 is an income statement and contains no Inventories line; the inventory facts are on original p61 (printed59). Both FY2021 and FY2020 facts repeat the same wrong citation.",
+          "status": "quote_wrong_physical_page"
+        },
+        {
+          "stage": "round2 state and final",
+          "model_page": 59,
+          "model_quote": "Cost of sales24,57621,16221,643",
+          "finding": "This direct COGS quote and2021 value are present on new physical p59; the PDF table states amounts in millions.",
+          "status": "supported_but_not_new_missing_value"
+        },
+        {
+          "stage": "final",
+          "model_page": 36,
+          "model_quote": "For fiscal2021, our consolidated gross profit increased23% to $19,962 million",
+          "finding": "The final fixes the gross-profit citation to physical p36, but leaves both inventory citations incorrectly at59. Final fact objects omit units/basis even though the original headers establish millions.",
+          "status": "partly_corrected_citations"
+        }
+      ],
+      "evidence_increment": "p59 offers a direct COGS row, but initial p34 revenue44,538 minus initial p36 gross profit19,962 already yields24,576; initial p61 provides both inventories. Therefore the new page is corroboration, not recovery of a previously unavailable numerator.",
+      "calculation_observation": "The reported expression24576/((6854+7367)/2) evaluates3.4562970255. The model supplies result3.46, as requested by question rounding, but the common numeric checker applies1e-6 relative tolerance to an unrounded expression and flags it inconsistent. Since revise=false already, this flag did not itself change the final answer.",
+      "revision_gate_observation": "No accepted or requested revision; supporting_pages/new_page_support empty. The structural fact gate accepts valid page IDs59 with inventory quotes that do not appear there; however this trace does not show an accepted revision based on those quotes.",
+      "limitations": "Correct physical page and printed-footer page differ by two. Fresh renderer hashes prove images are correct; the observed wrong citations are model source assignment errors, not renderer image swaps. No accuracy judgment is made.",
+      "not_an_accuracy_judgment": true
+    }
+  ],
+  "pending_cases": [
+    {
+      "sample_id": "mmlb-1010",
+      "policy": "constraint",
+      "source": "research/results/T017/boundary/traces.jsonl",
+      "status": "pending",
+      "reason": "No completed1010-C trace found at initial boundary inspection. No polling or waiting was performed; inspect after formal/boundary completion."
+    }
+  ],
+  "findings": "The two queries reach real page navigation and new image reads. Smartphone smoke adds no needed operand. Nike adds a direct COGS source to an already complete initial chain, while valid page IDs mask multiple wrong-page quotations. Neither accepts a revision, so these observations do not establish false revision acceptance or accuracy gain.",
+  "limitations": "Only model-provided facts and reasons were inspected against cited original pages. Original-image hashes and source snippets support this limited audit, not a full benchmark score. Structural fact filtering is not semantic certification.",
+  "not_an_accuracy_judgment": true
+}

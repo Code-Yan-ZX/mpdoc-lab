@@ -1,39 +1,45 @@
 {
   "goal_status": "active",
   "task": "T017",
-  "updated_unix": 1792214772.2376304,
-  "stage": "structured_v3 same6 real smoke running; exact live driver will continue boundary/formal240/judge/analyze",
+  "updated_unix": 1792215936.393096,
+  "stage": "same existing formal generation; before any formal B/C score, common arithmetic postprocessing frozen",
   "handles": {
-    "driver": {
-      "pid": 3712600,
+    "generation": {
+      "record": "formal_generation_process.json",
+      "pid": 3720961,
+      "expected_start_ticks": 223959839,
       "observed_live": true,
       "live_process": {
-        "start_ticks": 223910938,
+        "start_ticks": 223959839,
         "pgid": 3712600,
         "command": [
           "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
-          "-u",
-          "src/t017/complete_study.py"
+          "src/t017/study.py",
+          "run",
+          "--workers",
+          "8"
         ]
-      },
-      "record": "driver_process.json"
+      }
     },
-    "smoke": {
-      "pid": 3712599,
+    "continuation_supervisor": {
+      "record": "finish_process.json",
+      "pid": 3725776,
+      "expected_start_ticks": 223986809,
       "observed_live": true,
       "live_process": {
-        "start_ticks": 223910937,
-        "pgid": 3712599,
+        "start_ticks": 223986809,
+        "pgid": 3725776,
         "command": [
           "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
           "-u",
-          "src/t017/smoke.py"
+          "src/t017/finish_existing.py"
         ]
-      },
-      "record": "smoke_active_process.json"
+      }
     },
     "server": {
+      "record": "server.json",
       "pid": 3687942,
+      "expected_start_ticks": 223767111,
       "observed_live": true,
       "live_process": {
         "start_ticks": 223767111,
@@ -61,24 +67,27 @@
           "--port",
           "8040"
         ]
-      },
-      "record": "server.json"
+      }
     }
   },
   "next_actions": [
-    "Observe existing driver and exact PID/start_ticks; no duplicate/restart based on observation timeout",
-    "Driver automatically runs boundary,240-study,stops own service,judges A/B/C,then analyze; inspect driver.log on terminal errors",
-    "After formal scores complete, source-check fixes/regressions/B-C differences via subagent; accuracy only official gpt-6-luna",
-    "Archive all six trace dirs with archive.py; independent_audit.py after full artifacts/process cleanup; check all report claims",
-    "Write concise T017_report.md, update STATUS/USER_DIRECTIVES/current review, commit and push; completion audit all GOAL_NEXT deliverables before update_goal complete"
+    "Observe exact existing generation and supervisor handles; never restart based on observation timeout",
+    "Supervisor stops own server at generation terminal, preserves original study_generated, audits, uniformly reparses all3 origins, then judges and analyzes",
+    "Source-check formal fixes, harms and C-B differences with original PDFs; only official gpt-6-luna scores",
+    "Archive all9 raw versions, independently verify results, restore and lineage, then report/update records/commit/push",
+    "Complete71-item requirements audit before marking goal complete"
   ],
   "frozen_main_comparison": "C-B; original240 cohort, gpt-6-luna, unchanged effect gate",
-  "latest_pushed_commit": "e410bfc",
+  "latest_pushed_commit": "be63d68",
   "no_formal_BC_scores_seen": true,
-  "frozen_method_version": "structured_v3",
+  "frozen_method_version": "structured_v3 + reported_precision_rounding_v1",
   "old_attempts_preserved": [
     "smoke_v1",
     "smoke_v2",
-    "boundary_v2"
-  ]
+    "smoke_v3",
+    "boundary_v2",
+    "boundary_v3",
+    "engine_before_rounding_fix.py"
+  ],
+  "current_completed_traces": 51
 }

@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -24,6 +25,14 @@ def render_hash(item):
 
 
 def audit(directory,rerender=False,frozen_source_dir=None):
+    state_parser,selection_parser,final_parser=parse_state,parse_selection,parse_final
+    if frozen_source_dir:
+        # Historical source snapshots must be parsed with their actual arithmetic
+        # gate, even when a later, uniformly applied local correctness fix exists.
+        frozen_engine=frozen_source_dir/'src/t017/engine.py'
+        spec=importlib.util.spec_from_file_location('src.t017._frozen_audit_engine',frozen_engine)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        state_parser,selection_parser,final_parser=module.parse_state,module.parse_selection,module.parse_final
     config=json.loads((directory/'config.json').read_text())
     expected=set(config['selected_sample_ids'])
     cohort={r['sample_id']:r for r in read_rows(ROOT/'research/results/T017/cohort.jsonl')}
@@ -56,7 +65,7 @@ def audit(directory,rerender=False,frozen_source_dir=None):
             assert step['read_pages_before']==sorted(visited)
             assert step['grounding']['pages']==sorted(visited)
             assert step['grounding']['prompt']==grounding_prompt(trace['policy'],row['input']['question'],row['baseline_answer'],sorted(visited),previous,step['round'])
-            assert step['state']==parse_state(step['grounding']['raw'],sorted(visited),previous)
+            assert step['state']==state_parser(step['grounding']['raw'],sorted(visited),previous)
             expected_calls.append(step['grounding'])
             previous=step['state']
             assert step['query']==(step['state']['next_query'].strip() or row['input']['question'])
@@ -72,7 +81,7 @@ def audit(directory,rerender=False,frozen_source_dir=None):
             assert {v['page'] for v in step['selected_page_read_mapping']}==set(selected)
             assert step['query'] in step['selection']['prompt']
             assert step['selection']['prompt']==selection_prompt(row['input']['question'],step['query'],step['state'],sorted(visited),pool['displayed'],2)
-            assert step['selection_result']==parse_selection(step['selection']['raw'],pool['displayed'],2)
+            assert step['selection_result']==selection_parser(step['selection']['raw'],pool['displayed'],2)
             expected_calls.append(step['selection'])
             assert all(f['page'] in visited and f['quote'] for f in step['state']['facts'])
             visited.update(selected)
@@ -81,7 +90,7 @@ def audit(directory,rerender=False,frozen_source_dir=None):
         assert trace['new_pages']==sorted(visited-set(row['initial_pages']))
         assert trace['final_call']['pages']==trace['final_pages']
         assert trace['final_call']['prompt']==final_prompt(row['input']['question'],row['baseline_answer'],trace['final_pages'],trace['new_pages'],previous,trace['stop_reason'])
-        assert trace['final']==parse_final(trace['final_call']['raw'],trace['final_pages'],trace['new_pages'],row['baseline_answer'])
+        assert trace['final']==final_parser(trace['final_call']['raw'],trace['final_pages'],trace['new_pages'],row['baseline_answer'])
         expected_calls.append(trace['final_call'])
         assert trace['calls']==expected_calls
         if trace['completed_rounds']<2:

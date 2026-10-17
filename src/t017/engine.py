@@ -196,12 +196,17 @@ def parse_selection(raw: str, candidates: Sequence[Mapping[str, Any]], limit: in
 
 
 def check_calculation(value: Any) -> dict[str, Any]:
-    """Check only a provided arithmetic claim; never derive or replace an answer."""
+    """Check a reported arithmetic claim and its precision; never replace an answer."""
+    from decimal import Decimal, DecimalException, ROUND_HALF_UP
+
     if value is None:
         return {"provided": False, "checked": False, "valid": None,
-                "reason": "no_numeric_consistency_check_requested"}
+                "reason": "no_numeric_consistency_check_requested", "validation_mode": None,
+                "rounding_quantum": None, "rounded_evaluated_result": None}
     result = {"provided": True, "checked": False, "valid": False,
-              "reported": value, "scope": "arithmetic consistency only, not operand provenance or units"}
+              "reported": value, "validation_mode": None, "rounding_quantum": None,
+              "rounded_evaluated_result": None,
+              "scope": "arithmetic consistency including reported decimal precision only; does not verify question-required precision, operand provenance, statistical basis or units"}
     if not isinstance(value, Mapping):
         return dict(result, reason="calculation_not_an_object")
     expression, claimed = value.get("expression"), value.get("result")
@@ -243,9 +248,24 @@ def check_calculation(value: Any) -> dict[str, Any]:
     except (SyntaxError, TypeError, ValueError, ZeroDivisionError, OverflowError, RecursionError) as exc:
         return dict(result, reason=f"invalid_arithmetic:{type(exc).__name__}:{exc}")
     matches = math.isclose(evaluated, claimed, rel_tol=1e-6, abs_tol=1e-8)
-    return dict(result, checked=True, valid=matches, evaluated_result=evaluated,
-                reason="consistent" if matches else "reported_result_does_not_match_expression",
-                relative_tolerance=1e-6, absolute_tolerance=1e-8)
+    checked = dict(result, checked=True, valid=matches, evaluated_result=evaluated,
+                   validation_mode="exact", reason="consistent" if matches else "reported_result_does_not_match_expression",
+                   relative_tolerance=1e-6, absolute_tolerance=1e-8)
+    if not matches:
+        reported_decimal = Decimal(str(claimed))
+        exponent = reported_decimal.as_tuple().exponent
+        if -12 <= exponent <= 0:
+            quantum = Decimal(1).scaleb(exponent)
+            try:
+                rounded = Decimal(str(evaluated)).quantize(quantum, rounding=ROUND_HALF_UP)
+            except DecimalException as exc:
+                checked["rounding_check_error"] = type(exc).__name__
+            else:
+                matches = rounded == reported_decimal
+                checked.update(valid=matches, validation_mode="reported_precision_rounding",
+                               rounding_quantum=str(quantum), rounded_evaluated_result=str(rounded),
+                               reason="consistent_at_reported_precision" if matches else "reported_result_does_not_match_expression")
+    return checked
 
 
 def parse_final(raw: str, pages: Sequence[int], new_pages: Sequence[int], baseline: Any) -> dict[str, Any]:

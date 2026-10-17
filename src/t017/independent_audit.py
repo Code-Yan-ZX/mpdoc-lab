@@ -11,6 +11,7 @@ import argparse
 import ast
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from decimal import Decimal, DecimalException, ROUND_HALF_UP
 import hashlib
 import json
 import math
@@ -32,7 +33,9 @@ CAPS = {'grounding': 2400, 'selection': 1000, 'final': 2000}
 FORMAT_VERSION = 'structured_v3'
 V2_FORMAT_VERSION = 'guided_selection_v2'
 V2_STRUCTURED_OUTPUTS = {'regex':'<selected_pages>[0-9]+(, [0-9]+)?</selected_pages>'}
-TRACE_DIRECTORIES = ('smoke_v1','smoke_v2','smoke','boundary_v2','boundary','study')
+GENERATION_ORIGINS = ('smoke_v1','smoke_v2','smoke_v3','boundary_v2','boundary_v3','study_generated')
+REPROJECTIONS = {'smoke':'smoke_v3','boundary':'boundary_v3','study':'study_generated'}
+TRACE_DIRECTORIES = GENERATION_ORIGINS + tuple(REPROJECTIONS)
 FACT_FIELDS = ('id', 'statement', 'quote', 'entity', 'year', 'metric', 'value', 'unit', 'basis')
 
 
@@ -202,19 +205,22 @@ def accepted_facts(value, pages):
     return facts, rejected
 
 
-def arithmetic_valid(value):
+def independent_arithmetic(value):
+    """Recompute finite arithmetic and reported-precision ROUND_HALF_UP only."""
+    result = dict(provided=value is not None,checked=False,valid=None if value is None else False,
+                  validation_mode=None,rounding_quantum=None,rounded_evaluated_result=None)
     if value is None:
-        return True
+        return result
     if not isinstance(value, dict):
-        return False
+        return result
     expression, claimed = value.get('expression'), value.get('result')
     if (not isinstance(expression, str) or not expression.strip() or len(expression) > 512
             or isinstance(claimed, bool) or not isinstance(claimed, (int, float)) or not math.isfinite(claimed)):
-        return False
+        return result
     try:
         tree = ast.parse(expression, mode='eval')
         if sum(1 for _ in ast.walk(tree)) > 100:
-            return False
+            return result
 
         def calculate(node):
             if isinstance(node, ast.Expression):
@@ -232,9 +238,29 @@ def arithmetic_valid(value):
                 raise ValueError('Nonfinite arithmetic')
             return result
 
-        return math.isclose(calculate(tree), claimed, rel_tol=1e-6, abs_tol=1e-8)
+        evaluated = calculate(tree)
     except (ValueError, SyntaxError, TypeError, OverflowError, ZeroDivisionError, RecursionError):
-        return False
+        return result
+    result.update(checked=True,valid=math.isclose(evaluated,claimed,rel_tol=1e-6,abs_tol=1e-8),
+                  evaluated_result=evaluated,validation_mode='exact')
+    if not result['valid']:
+        reported = Decimal(str(claimed))
+        exponent = reported.as_tuple().exponent
+        if -12<=exponent<=0:
+            quantum = Decimal(1).scaleb(exponent)
+            try:
+                rounded = Decimal(str(evaluated)).quantize(quantum,rounding=ROUND_HALF_UP)
+            except DecimalException:
+                pass
+            else:
+                result.update(valid=rounded==reported,validation_mode='reported_precision_rounding',
+                              rounding_quantum=str(quantum),rounded_evaluated_result=str(rounded))
+    return result
+
+
+def arithmetic_valid(value):
+    result = independent_arithmetic(value)
+    return not result['provided'] or result['valid'] is True
 
 
 def independent_pool(query, summaries, count, legacy, read_pages):
@@ -307,8 +333,118 @@ def verify_runtime():
         connection.settimeout(2)
         closed = connection.connect_ex(('127.0.0.1', record['port'])) != 0
     require(closed, 'Owned serving port is still listening')
+    generation = json.loads((DEST/'formal_generation_process.json').read_text())
+    state = process_state(generation['pid'])
+    require(state is None or state['start_ticks']!=generation['start_ticks'], 'Original formal generation handle is still live')
     return dict(checked_unix=time.time(), original_pid_live=False, process_group_live_members=[],
-                port=record['port'], port_closed=True, server_record_sha256=digest(DEST/'server.json'))
+                port=record['port'], port_closed=True, original_formal_generation_live=False,
+                server_record_sha256=digest(DEST/'server.json'))
+
+
+def canonical_digest(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+
+def audit_lineage():
+    """Verify CPU-only reprojection against immutable generation call payloads."""
+    snapshot = DEST/'smoke_v3_source'
+    proof = json.loads((DEST/'arithmetic_reprojection_proof.json').read_text())
+    old_engine = snapshot/'src/t017/engine.py'
+    new_engine = ROOT/'src/t017/engine.py'
+    require(proof['old_engine_sha256']==digest(old_engine) and proof['new_engine_sha256']==digest(new_engine),
+            'Arithmetic correction proof does not bind the actual engines')
+    old_tree,new_tree = ast.parse(old_engine.read_text()),ast.parse(new_engine.read_text())
+    old_functions = {node.name:node for node in old_tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))}
+    new_functions = {node.name:node for node in new_tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))}
+    require('check_calculation' in old_functions and 'check_calculation' in new_functions,'Arithmetic function missing')
+    require(ast.dump(old_functions['check_calculation'])!=ast.dump(new_functions['check_calculation']),
+            'Claimed arithmetic correction has no actual AST change')
+    old_tree.body = [node for node in old_tree.body if getattr(node,'name',None)!='check_calculation']
+    new_tree.body = [node for node in new_tree.body if getattr(node,'name',None)!='check_calculation']
+    require(ast.dump(old_tree)==ast.dump(new_tree),'Engine code outside check_calculation changed')
+    require(proof['only_check_calculation_changed'] is True and proof['other_engine_AST_identical'] is True
+            and proof['model_calls_added_by_local_reprojection']==0,'Arithmetic proof contradicts actual scope')
+    # Local parser execution imports no generation SDK/client. Raw before/after
+    # payload comparison below, rather than this flag, proves no observed call
+    # or request/response/cost/provenance field changed during projection.
+    changed_trace_fields = {'final','final_answer','revised','final_call','calls','config_sha256',
+                            'generation_config_sha256','postprocess'}
+    final_parser_fields = {'parse_valid','parser_notes'}
+    summary = {}
+    for target,origin in REPROJECTIONS.items():
+        source_dir,output_dir = DEST/origin,DEST/target
+        original_config = json.loads((source_dir/'config.json').read_text())
+        current_config = json.loads((output_dir/'config.json').read_text())
+        report = json.loads((output_dir/'reprojection.json').read_text())
+        added_config_fields = {'generation_source_sha256','generation_config_sha256','generation_traces_sha256',
+            'generation_directory','postprocessing_source_sha256','mode','postprocessing_version'}
+        require(set(current_config)==set(original_config)|added_config_fields,'Reprojection added unexpected config fields')
+        require({key:value for key,value in current_config.items() if key not in added_config_fields|{'source_sha256'}}==
+                {key:value for key,value in original_config.items() if key!='source_sha256'},'Generation configuration changed during reprojection')
+        require(current_config['mode']=='local_raw_reprojection_no_model_calls'
+                and current_config['postprocessing_version']=='reported_precision_rounding_v1','Unknown reprojection method')
+        require(Path(current_config['generation_directory']).resolve()==source_dir.resolve(),'Reprojection references wrong origin')
+        require(current_config['generation_config_sha256']==digest(source_dir/'config.json')
+                and current_config['generation_traces_sha256']==digest(source_dir/'traces.jsonl'),'Generation source-byte hash differs')
+        equivalent(current_config['generation_source_sha256'],original_config['source_sha256'])
+        require(set(current_config['source_sha256'])==set(original_config['source_sha256']), 'Generation source inventory changed')
+        for path,expected in original_config['source_sha256'].items():
+            if path not in {'src/t017/engine.py','research/protocols/T017_evidence_completion.md'}:
+                require(current_config['source_sha256'][path]==expected,'Non-arithmetic generation source changed: '+path)
+        require(current_config['generation_source_sha256']['src/t017/engine.py']==digest(old_engine),'Origin was not generated by the frozen pre-correction engine')
+        require(set(current_config['postprocessing_source_sha256'])=={'src/t017/engine.py','src/t017/reproject.py'},'Postprocessor code fingerprint incomplete')
+        for path,expected in current_config['postprocessing_source_sha256'].items():
+            require(digest(ROOT/path)==expected,'Postprocessing source changed: '+path)
+        original_rows,current_rows = read(source_dir/'traces.jsonl'),read(output_dir/'traces.jsonl')
+        source = {(row['sample_id'],row['policy']):row for row in original_rows}
+        current = {(row['sample_id'],row['policy']):row for row in current_rows}
+        details = {(row['sample_id'],row['policy']):row for row in report['details']}
+        require(len(source)==len(original_rows)==len(current)==len(current_rows)==len(details)
+                and set(source)==set(current)==set(details),'Reprojection missing/duplicate identity')
+        changes,metadata_changes,parser_changes = 0,0,0
+        for key,before in source.items():
+            after,detail = current[key],details[key]
+            require(full_identity(before)==full_identity(after),'Reprojection changed benchmark identity')
+            require({key:value for key,value in before.items() if key not in changed_trace_fields}==
+                    {key:value for key,value in after.items() if key not in changed_trace_fields},'An untouched trajectory field changed')
+            require(before['config_sha256']==digest(source_dir/'config.json')
+                    and after['generation_config_sha256']==before['config_sha256']
+                    and after['config_sha256']==digest(output_dir/'config.json'),'Generation/postprocess trace fingerprints differ')
+            equivalent(after['postprocess'],dict(version='reported_precision_rounding_v1',
+                source_trace_sha256=canonical_digest(before),model_calls_added=0))
+            require(len(before['calls'])==len(after['calls']),'Reprojection added/removed a model call')
+            for old_call,new_call in zip(before['calls'],after['calls']):
+                if old_call['stage']=='final':
+                    require({name:value for name,value in old_call.items() if name not in final_parser_fields}==
+                            {name:value for name,value in new_call.items() if name not in final_parser_fields},'Final model-call payload changed')
+                else:
+                    require(old_call==new_call,'Non-final model-call payload changed')
+            require({name:value for name,value in before['final_call'].items() if name not in final_parser_fields}==
+                    {name:value for name,value in after['final_call'].items() if name not in final_parser_fields},'Standalone final model-call payload changed')
+            require(detail['source_trace_sha256']==canonical_digest(before)
+                    and detail['output_trace_sha256']==canonical_digest(after),'Canonical complete-trace lineage hash differs')
+            require(detail['source_answer_sha256']==canonical_digest(before['final_answer'])
+                    and detail['output_answer_sha256']==canonical_digest(after['final_answer']),'Answer lineage hash differs')
+            answer_changed = before['final_answer']!=after['final_answer']
+            metadata_changed = before['final']!=after['final'] or before['final_call']!=after['final_call'] or before['revised']!=after['revised']
+            parser_changed = any(before['final_call'].get(field)!=after['final_call'].get(field) for field in final_parser_fields)
+            require(detail['answer_changed']==answer_changed and detail['metadata_changed']==metadata_changed
+                    and detail['final_parser_metadata_changed']==parser_changed,'Reprojection change counters differ')
+            changes += answer_changed; metadata_changes += metadata_changed; parser_changes += parser_changed
+        require(report['source_config_sha256']==digest(source_dir/'config.json')
+                and report['source_traces_sha256']==digest(source_dir/'traces.jsonl')
+                and report['output_config_sha256']==digest(output_dir/'config.json')
+                and report['output_traces_sha256']==digest(output_dir/'traces.jsonl'),'Reprojection report source/output bytes differ')
+        for name,expected in report['output_predictions_sha256'].items(): require(digest(output_dir/name)==expected,'Reprojected prediction byte hash differs')
+        require(report['n_traces']==len(source) and report['answer_changes']==changes
+                and report['metadata_changes']==metadata_changes and report['final_parser_metadata_changes']==parser_changes
+                and report['model_calls_added']==0,'Reprojection summary/count/cost differs')
+        summary[target] = dict(origin=origin,n_traces=len(source),answer_changes=changes,
+            metadata_changes=metadata_changes,all_model_call_payloads_unchanged=True,model_calls_added=0)
+    return dict(engine_change_only_check_calculation_verified_by_AST=True,projections=summary,
+        rounding_semantics='Exact float tolerance first; otherwise Decimal(str(reported)) exponent -12..0, ROUND_HALF_UP to that reported precision.',
+        limitations=['Reported precision is not verification of question-required precision, answer text, operand provenance, statistical basis or units.',
+                    'Reprojection changes no generation or model observations, but can change admitted answers before judging.'])
 
 
 def audit_traces(directory, cohort, predictions, workers):
@@ -422,6 +558,9 @@ def audit_traces(directory, cohort, predictions, workers):
         new_support = sorted({fact['page'] for fact in facts}&set(trace['new_pages'])&set(support))
         proposed = obj.get('answer','') if obj and isinstance(obj.get('answer'),str) else ''
         proposed = 'Not answerable' if re.fullmatch(r'\s*not answerable[.!]?\s*',proposed,re.I) else proposed.strip()
+        calculation = independent_arithmetic(obj.get('calculation') if obj else None)
+        for key,value in calculation.items():
+            equivalent(final['calculation_check'][key],value,'independent reported-precision arithmetic.'+key)
         revised = bool(valid and support_valid and arithmetic_valid(obj.get('calculation') if obj else None)
                        and obj['revise'] is True and new_support and proposed != row['baseline_answer'])
         require(trace['revised'] == final['revised'] == revised, 'Revision admission differs from raw new-page source gate')
@@ -498,12 +637,16 @@ def audit_traces(directory, cohort, predictions, workers):
             require(archive['source']['sha256']==digest(folder/'traces.jsonl'), 'Archive is not the actual retained trace')
             archives[name] = dict(lines=archive['source']['lines'],sha256=archive['source']['sha256'])
     require(set(TRACE_DIRECTORIES)<=set(archives), 'A historical or final experiment directory was not preserved')
-    for label in ('smoke_v1','smoke_v2'):
+    for label in ('smoke_v1','smoke_v2','smoke_v3'):
         snapshot = DEST/(label+'_source')
         frozen = json.loads((snapshot/'index.json').read_text())['source_sha256']
         equivalent(json.loads((DEST/label/'config.json').read_text())['source_sha256'],frozen)
         for path,expected in frozen.items():
             require(digest(snapshot/path)==expected, 'Preserved historical source changed: '+label+'/'+path)
+    for origin,snapshot_name in [('boundary_v2','smoke_v2_source'),('boundary_v3','smoke_v3_source'),('study_generated','smoke_v3_source')]:
+        origin_config = json.loads((DEST/origin/'config.json').read_text())
+        frozen = json.loads((DEST/snapshot_name/'index.json').read_text())['source_sha256']
+        equivalent(origin_config['source_sha256'],frozen,'immutable origin generation sources.'+origin)
     return dict(n_traces=len(traces),unique_original_images_rerendered=len(images),quality_passed=quality_passed,
                 per_policy_quality=computed_policy,raw_rejected_fact_reasons=dict(raw_reasons),archives=archives)
 
@@ -545,7 +688,7 @@ def audit_costs(directory, metrics):
             invalid_calculations=sum(final.get('calculation_check',{}).get('provided',False) and not final.get('calculation_check',{}).get('valid',False) for final in finals))
         for key,value in diagnostic.items(): equivalent(metrics['diagnostics'][arm][key],value,'all_trace_diagnostics.'+arm+'.'+key)
     physical = []
-    for name in TRACE_DIRECTORIES:
+    for name in GENERATION_ORIGINS:
         path = DEST/name/'traces.jsonl'
         if path.exists(): physical.extend(call for row in read(path) for call in row['calls'] if call.get('physical_request'))
     capacity = DEST/'capacity_probe.json'
@@ -576,7 +719,7 @@ def audit_costs(directory, metrics):
     # Legacy payload hashes can be identical across versions; namespaces must
     # remain distinct because v1, v2 and v3 have different output contracts.
     cache_keys = [(call.get('format_version',''),call['cache_key']) for call in physical if call.get('cache_key')]
-    require(len(cache_keys)==len(set(cache_keys)),'Shared physical request counted more than once across smoke/boundary/study')
+    require(len(cache_keys)==len(set(cache_keys)),'Shared physical request counted more than once across immutable generation origins')
     return dict(per_arm_nominal_physical_tokens_calls_pages_and_time_verified=True,
                 total_retained_physical_requests=len(physical),total_retained_physical_tokens=reported['retained_physical_tokens'],
                 limitation='Retained successful physical responses only; unavailable legacy history and remote judge costs are separate.')
@@ -693,6 +836,7 @@ def audit(args):
     for arm,baseline in [('C','B'),('C','A'),('B','A')]:
         comparisons[f'{arm}-{baseline}'] = {name:paired_statistics(evaluations[arm],evaluations[baseline],ids) for name,ids in groups.items()}
     equivalent(metrics['paired'],comparisons,'all reported paired statistics')
+    lineage_evidence = audit_lineage()
     trace_evidence = audit_traces(directory,cohort,predictions,args.workers)
     cost_evidence = audit_costs(directory,metrics)
     increment_evidence = audit_increments(directory,cohort,predictions,evaluations,metrics)
@@ -718,13 +862,17 @@ def audit(args):
         ROOT/'research/results/T002/logs/full_R2.log',ROOT/'research/results/T015/manifest.json',
         DEST/'manifest.json',DEST/'cohort.jsonl',DEST/'metrics.json',DEST/'gate.json',
         directory/'config.json',directory/'audit.json',directory/'traces.jsonl',
-        ROOT/'research/protocols/T017_evidence_completion.md',Path(__file__),
-        *[DEST/f'{arm}_eval_gpt6luna.jsonl' for arm in ('A','B','C')]]
+        ROOT/'research/protocols/T017_evidence_completion.md',Path(__file__),ROOT/'src/t017/engine.py',ROOT/'src/t017/reproject.py',
+        DEST/'arithmetic_reprojection_proof.json',DEST/'formal_generation_process.json',
+        *[DEST/f'{arm}_eval_gpt6luna.jsonl' for arm in ('A','B','C')],
+        *[DEST/name/file for name in TRACE_DIRECTORIES for file in ('config.json','traces.jsonl','trace_archive/index.json')],
+        *[DEST/name/'reprojection.json' for name in REPROJECTIONS],
+        *[DEST/(name+'_source')/'index.json' for name in ('smoke_v1','smoke_v2','smoke_v3')]]
     result = dict(status='passed',scope='complete frozen 240-row pilot audit; not a semantic fact/judge re-evaluation',
         checked_unix=time.time(),n_samples=240,n_predictions_and_judgments=720,
         full_identity_and_exact_predictions_verified=True,legacy_predictions_and_log_preserved=True,
         evaluator_unchanged=True,all_scores_and_24_paired_statistics_independently_recomputed=True,
-        bootstrap=dict(draws=100000,seed=20261017),traces=trace_evidence,costs=cost_evidence,evidence_increments=increment_evidence,gate=gate,runtime=runtime,
+        bootstrap=dict(draws=100000,seed=20261017),lineage=lineage_evidence,traces=trace_evidence,costs=cost_evidence,evidence_increments=increment_evidence,gate=gate,runtime=runtime,
         original_legacy_raw_available=sum(row['raw'] is not None for row in recovery.values()),
         requires_full1091_followup=bool(gate['expand_1091']),
         source_sha256={str(path.relative_to(ROOT)):digest(path) for path in required_paths},
