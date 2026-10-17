@@ -5,6 +5,7 @@ below are historical. Current reconciled findings: [experiment review](reports/E
 
 | date | instruction (verbatim/paraphrase) | what was done |
 |---|---|---|
+| 2026-10-17 | “现在cli环境，我不太好复制这么长的 你写入到一个文件里面吧 ，我后面然他按这个文件执行” | 将下一轮 Goal 执行提示词保存为仓库根目录 `GOAL_NEXT.md`，包含已有结论、方法目标、公平实验、评审口径与交付标准；本次仅保存交接文件，不启动新实验。 |
 | 2026-10-16 | “快速验证下下面这些思路 是否有效（就是如果不跑全量 也能分析出来，就可以，因为我们也还没有冻结算法），如果有效的，你就自动往那个方向去做。”；优先核对真实多轮、证据充分性和跨页补全，页内精读条件性推进。 | T016：审计R2全1091题日志及T015全240题轨迹，固定抽80题逐轮复评（96个新预测判分，无GPU）；确认旧max_iter=3仅一次QA、新查询未执行，本地DocMemo也非三次QA；补页有信号但操作覆盖独立优势未成立。新增完整周期执行器、查询／缺口反馈及可选全文摘要选页；仅无模型回归验证接线，未声称真实5/8轮收益。见T016_report.md。 |
 | 2026-10-16 | “可以帮我思考一下。哪些有收益的可以包装成方法 成为我论文的一部分，然后在看看最近的顶会这方面的工作，想想我的创新点呢。” | 核查近期一手论文并写 RESEARCH_DIRECTION.md；结合 T014/T015 区分已验证收益与创新候选。T015 完成 240 题六臂判分及独立审计，效果／质量门未通过，未扩全量；不将次要臂最高分或较短离线前缀包装为已成立的方法／加速。 |
 | 2026-10-16 | Requested experiments following the preceding analysis and innovation proposals; supplied a gpt-6-luna API credential and `https://llm-api.net/v1/chat/completions` endpoint (credential redacted). | Opened T014/T015 under research/protocols/T014_T015_protocol.md; credential stored outside git with mode 600; normalize SDK base URL to https://llm-api.net/v1; judge prompt unchanged. |
