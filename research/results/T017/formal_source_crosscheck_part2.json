@@ -1,0 +1,988 @@
+{
+  "scope": "Independent cross-check of the five source cases authored by the other agent, plus read-only comparison of current ten-case report table; no new accuracy judgments",
+  "created_utc": "2026-10-17T07:32:03.899469+00:00",
+  "status": "pass",
+  "not_an_accuracy_judgment": true,
+  "new_model_calls": 0,
+  "new_judge_calls": 0,
+  "existing_data_or_report_changed": false,
+  "canonical_sha256_convention": "sha256(json.dumps(row,ensure_ascii=False,sort_keys=True).encode()); default JSON spaces",
+  "source_check_file": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/formal_source_checks_part2.json",
+    "sha256": "f289ced61c84b99efe30daf889947e02cfe21ae48f200c416bd62c432291f566"
+  },
+  "queue": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/case_check_queue.json",
+    "sha256": "c564c67b02812044d768e8aa0ee5b4d358613ee52de629d012e699352448f680",
+    "matches_source_check_binding": true
+  },
+  "trace_source": {
+    "format": "jsonl",
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/study/traces.jsonl",
+    "sha256": "40f822ec66a4bd4d65b12247e5f77b7100c71a1d4ad0696d17eb2f3d601cd5ea",
+    "bytes": 137623402,
+    "rows": 480
+  },
+  "report_snapshot": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/reports/T017_report.md",
+    "sha256": "54d9628c32c120c2da37dc4731a5512f0a6803eb14eda867b77ba7026930127e",
+    "bytes": 23740,
+    "note": "Final cross-check binds this current read snapshot; later footer edits do not alter verified case evidence."
+  },
+  "summary": {
+    "cases_crosschecked": 5,
+    "canonical_trace_bindings": 10,
+    "official_record_bindings": 15,
+    "unique_actual_read_image_hashes_checked": 45,
+    "selected_original_pdf_pages_rerendered": 44,
+    "all_benchmark_images_rerendered": false,
+    "report_case_score_columns_checked": 10,
+    "correction_followup_invariant_checks": 333,
+    "substantive_source_diagnosis_errors_found_and_corrected": 1,
+    "source_claim_scope_corrections": 1
+  },
+  "source_file_bindings": [
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/case_check_queue.json",
+      "sha256": "c564c67b02812044d768e8aa0ee5b4d358613ee52de629d012e699352448f680",
+      "match": true
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/cohort.jsonl",
+      "sha256": "897e677381469b13023aa1244bc56f0e6196963847083643effd28b43b5cb621",
+      "match": true
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/manifest.json",
+      "sha256": "6c61e9aac3d555bff5721991d443a13dca0d81010fc1bbcdecc9933bf64318a7",
+      "match": true
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/A_eval_gpt6luna.jsonl",
+      "sha256": "a3b9f6baf2c379846f882b586d263dba471266b5323ac237ea8dc515f69c3a1d",
+      "match": true
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/B_eval_gpt6luna.jsonl",
+      "sha256": "dc3007b8f13655119110e7bffa7272b7f4b598ef8cb8884ab68c11145c039823",
+      "match": true
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/C_eval_gpt6luna.jsonl",
+      "sha256": "73c7c0ccf54d1faed1e8985a51b61f39d64a655d69c42add67395632c2322d3b",
+      "match": true
+    }
+  ],
+  "cases": [
+    {
+      "sample_id": "mmlb-0867",
+      "queue_case_canonical_sha256": "d0c5192e609bc581306ad9b9416e80c9bfce0e1a2a5c7c6fb814b3c5a49a019d",
+      "official_judge_scores": {
+        "A": 0,
+        "B": 0,
+        "C": 1
+      },
+      "official_judge_record_sha256": {
+        "A": "109761924e6883332f39c6216b728c30942be1eaebd9c881c086883b3e140128",
+        "B": "2a7c956631d41bd14f8adff0dc909eb064603461fa5966bba08903219e2e9426",
+        "C": "86663f79de8c751f7297f3f3388ae8b2eeced61daed0ee3ef912493118dbbbbf"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2311.16502v3.pdf",
+      "source_pdf_sha256": "48d87afcb1770e273491f946193f339c3e86ae85b46064e6e322ec732d42f2d1",
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "8357c5ca7741ec4c5e0956d762aaf6dade11df65263e3644138688eec36652f7",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "ccb003d0ebc1b82a421978bd15ee25fac114b5e2702af14757b509485c0ab2e7",
+          "actual_image_count": 7,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                6,
+                8
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                63,
+                75
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        },
+        "C": {
+          "trace_canonical_sha256": "69055dd68590dbff3241186a3e6dd5010ed6fb4b3f1759a6e0d3de991edb0730",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "ec08142596267e484ec5360c0c780cefdd351f54b23ceeddd0203e55167fc369",
+          "actual_image_count": 7,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                6,
+                8
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                9,
+                106
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        }
+      },
+      "checked_pages": [
+        {
+          "physical_pdf_page": 5,
+          "fresh_original_image_sha256": "3a5838f51ff8f7aee677b25dfdc531b5398e72e789f35ffa2790657d58be8b2c",
+          "inspection_png_sha256": "3a5838f51ff8f7aee677b25dfdc531b5398e72e789f35ffa2790657d58be8b2c",
+          "pdf_text_sha256": "2eaff59604a45b7f083b60f8d14a87a771be0e49990ac46eb2a4b7b0e4bf78b8",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 6,
+          "fresh_original_image_sha256": "95131aa2c0659f060347a7ff90f6d7d39f1918d81170c8ad3a3d7aa6d4bed3b1",
+          "inspection_png_sha256": "95131aa2c0659f060347a7ff90f6d7d39f1918d81170c8ad3a3d7aa6d4bed3b1",
+          "pdf_text_sha256": "062df97cc639618d02a91c8ed907ba90f24966f226c6512f7ecd2e060e111c2b",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 7,
+          "fresh_original_image_sha256": "333cb693a1acba8921da891a6a5c27bb03e03235f804c1305f0760bf8a7647a7",
+          "inspection_png_sha256": "333cb693a1acba8921da891a6a5c27bb03e03235f804c1305f0760bf8a7647a7",
+          "pdf_text_sha256": "add54f9983699255414da5b14c1ac2d6777d1794d7cb2216a8722d50912597fb",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 8,
+          "fresh_original_image_sha256": "0eb7c80d6efd992b95402ca787ca6ac95fb0048338e657e7a15b7665356542a9",
+          "inspection_png_sha256": "0eb7c80d6efd992b95402ca787ca6ac95fb0048338e657e7a15b7665356542a9",
+          "pdf_text_sha256": "5004ac338724ceb6fbd247f1dab7321ecb371e5c8aeac5517b2dad0c6ff12d81",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 9,
+          "fresh_original_image_sha256": "8c60e679d211cafab2a7f73d9a3fe5e6bcca213ecad033e867dbd4c5664c0f40",
+          "inspection_png_sha256": "8c60e679d211cafab2a7f73d9a3fe5e6bcca213ecad033e867dbd4c5664c0f40",
+          "pdf_text_sha256": "d6d37e6e65c4cf9b1c0bb8362416581a037e38865d99233bb28831e97361ff62",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 10,
+          "fresh_original_image_sha256": "6d677271c228a64d8e9dcd9b2a89bc0c083d36357f1f6f5a1d7a296405e21e81",
+          "inspection_png_sha256": "6d677271c228a64d8e9dcd9b2a89bc0c083d36357f1f6f5a1d7a296405e21e81",
+          "pdf_text_sha256": "262af4f8facc97b8137d44b6d98086d2fa4648fd8691b821c8d4d25023786ffa",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 63,
+          "fresh_original_image_sha256": "e850792f7900bab5087cfaac0d6abb6c4dbefcc810836eb4da4d904c4e2e55ff",
+          "inspection_png_sha256": "e850792f7900bab5087cfaac0d6abb6c4dbefcc810836eb4da4d904c4e2e55ff",
+          "pdf_text_sha256": "e5a57d9aab3000dae2f47f2cbdbb9f16d48bf829ffbb434221e5eca68d3c37b3",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 75,
+          "fresh_original_image_sha256": "0eee47f75f726ab39cfcacc73dfc54eeeb1f2a97aac2d77756159fc16503ea22",
+          "inspection_png_sha256": "0eee47f75f726ab39cfcacc73dfc54eeeb1f2a97aac2d77756159fc16503ea22",
+          "pdf_text_sha256": "d6c52a278a939833f315d47ff8bdacb08ad92759b67955318a37c6f952a32676",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 106,
+          "fresh_original_image_sha256": "1e51626fb16196e95c77daaf4ecc7ac9ccda7d049e8a7de78b33d45016141819",
+          "inspection_png_sha256": "1e51626fb16196e95c77daaf4ecc7ac9ccda7d049e8a7de78b33d45016141819",
+          "pdf_text_sha256": "4cd42ab6bcc615703f4d92db1413a2ee754fb21b4ea265c63e12f434c04d7829",
+          "all_source_hashes_match": true
+        }
+      ],
+      "baseline_answer_canonical_sha256": "63e391d8217912f947e4d680a5abbbefc15e270c91c7acd9705e0311ee52837a",
+      "baseline_answer_hash_match": true
+    },
+    {
+      "sample_id": "mmlb-0581",
+      "queue_case_canonical_sha256": "8087e898e008ddbd53507ad33a4ed44d0893942ab8d6294e7fd0c2c3b5cd897d",
+      "official_judge_scores": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "official_judge_record_sha256": {
+        "A": "c02265f5641edf92da834357f0af703a189ef80d09e3b74b698ac0b779e066f1",
+        "B": "d141d725253561626f0b8bfd65fc1b906230ea76bb70840c342f1763364897fd",
+        "C": "3ed71322338569e2c2a350902bd07b9567fccd36a241dc57ab9ef7faf5e8963c"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/e639029d16094ea71d964e2fb953952b.pdf",
+      "source_pdf_sha256": "773e1fc44166300d1473853e48b2b0c3f16164e3e125b52db8c616a34fdf8ea7",
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "56ba1dad4db3bb48a24527efbf6ba4e50da377a80e08aaf4268ea29086a0fb37",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "a5f4da36c41668387fc1dae371973c3ca6805b0a4a3e3f0d8350a1c7cb7b51eb",
+          "actual_image_count": 4,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                1,
+                2
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                3,
+                4
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        },
+        "C": {
+          "trace_canonical_sha256": "289203c4cade76712d5163ba7875fa4b64126849baf3ae0f9bf47e2c64ba0c5d",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "988b71d72cabae741e530581082a050019db8c90561628b56d72ec2211335a47",
+          "actual_image_count": 4,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                1,
+                2
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                3,
+                4
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        }
+      },
+      "checked_pages": [
+        {
+          "physical_pdf_page": 1,
+          "fresh_original_image_sha256": "4533b59ecfbc43ca6f31aea3dea6a73ab724ce5741f64086c8a9c8c58249906d",
+          "inspection_png_sha256": "4533b59ecfbc43ca6f31aea3dea6a73ab724ce5741f64086c8a9c8c58249906d",
+          "pdf_text_sha256": "f532330f9d52a64ec3aedcd9beae857e6b4b2ae1b737a572a2d197b0be5a461d",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 2,
+          "fresh_original_image_sha256": "c98d9b719064d5a3603cec58d47829db6305515745b98f9a3b12f75f1d13707d",
+          "inspection_png_sha256": "c98d9b719064d5a3603cec58d47829db6305515745b98f9a3b12f75f1d13707d",
+          "pdf_text_sha256": "2e9c1f9b5f27740a57a0b5540aa9a93ea8e6d8ba2142b68457c5a9d9fc0565e4",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 3,
+          "fresh_original_image_sha256": "bf1e3ee6e6ddde3a83f98f51fee623029105517f357420211faf1aaae2b51fc8",
+          "inspection_png_sha256": "bf1e3ee6e6ddde3a83f98f51fee623029105517f357420211faf1aaae2b51fc8",
+          "pdf_text_sha256": "388415742a08c8bec87f177aa62e191f8fa8c5c7db3d43f60d023cdc438da214",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 4,
+          "fresh_original_image_sha256": "d851ab4c005b135cddb1bf13a4af6788c338a1551fc0b81a5ea7710a0ce3a2c3",
+          "inspection_png_sha256": "d851ab4c005b135cddb1bf13a4af6788c338a1551fc0b81a5ea7710a0ce3a2c3",
+          "pdf_text_sha256": "a8e932f9c49db79a82c718cae12fdeb04fe6df3a216ef31a75a392d4ff902a2e",
+          "all_source_hashes_match": true
+        }
+      ],
+      "baseline_answer_canonical_sha256": "7ceea5a1c401e0a7b1d4aa46a55fb1ae3673b4b12283b56181d2663d2fd059f0",
+      "baseline_answer_hash_match": true
+    },
+    {
+      "sample_id": "mmlb-0680",
+      "queue_case_canonical_sha256": "b22f41ced1ef95c2f0e22d342a1d96a7d3b8f6a326ca3671a9a86ed29c30cfae",
+      "official_judge_scores": {
+        "A": 0,
+        "B": 1,
+        "C": 1
+      },
+      "official_judge_record_sha256": {
+        "A": "6d9b3abb38e5db7f2ef60fc7190c198f0be6d38c736be05414e02d7fee7427ae",
+        "B": "f7e90ba36b279424d17fc95c7bca463e7fa6a0b9fcbd3c6aeacd33de9c4b212c",
+        "C": "72e9dcf65f9f7e84ecc71d36d416f0bfc89979c6e5237940a8393fe7df75f5c3"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/ISEP_student_handbook_2020.pdf",
+      "source_pdf_sha256": "27163e80a71d12f267592d87c1112413ac85ed432c766f45e9558a47e6f9cb80",
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "d71483a2214518e3b31dca45b720e1ee2049f13d81238a4cf2b98753a85cc00b",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "46ca6997ed6632f5f6fb2e0cbea54d4d3543df991907184e89ceeb8f1fafd7a7",
+          "actual_image_count": 7,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                4,
+                23
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                5,
+                24
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        },
+        "C": {
+          "trace_canonical_sha256": "398c444380d66fa2f7ef2991b2428e52b4103d4823a838ee2e7d321063742569",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "9c4f2b4a44f8b6b337f54d765b33bef186e63214e583c24a8351731e4e7749e3",
+          "actual_image_count": 7,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                4,
+                5
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                1,
+                24
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        }
+      },
+      "checked_pages": [
+        {
+          "physical_pdf_page": 2,
+          "fresh_original_image_sha256": "db234ddb62dee76f8cf4103a34569866971b4aee3b7fcaf682f460949b1f7f61",
+          "inspection_png_sha256": "db234ddb62dee76f8cf4103a34569866971b4aee3b7fcaf682f460949b1f7f61",
+          "pdf_text_sha256": "2c208835a3a095d2b197007bbb610c95cfd6f6055b65f8fbaf6ca8874f2deabb",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 3,
+          "fresh_original_image_sha256": "94c75b6fe5ac5b33ea218f6cdc8622bf37df931ba9fde341bd70e4dba0ca86b3",
+          "inspection_png_sha256": "94c75b6fe5ac5b33ea218f6cdc8622bf37df931ba9fde341bd70e4dba0ca86b3",
+          "pdf_text_sha256": "68c85f1f49e23b5d1979d2690b764b2794c4fb0568221e06038ac8074302504c",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 4,
+          "fresh_original_image_sha256": "eae675bee15f354c9b80d9cc8b703a5577aa61f702bd4fb7854753806b42043f",
+          "inspection_png_sha256": "eae675bee15f354c9b80d9cc8b703a5577aa61f702bd4fb7854753806b42043f",
+          "pdf_text_sha256": "68259a29177b45eb98e86e1981cb7781304874c29eb49becb7a61b10816acd16",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 5,
+          "fresh_original_image_sha256": "3b8957193cfa16693c5fcb881982acba7f81a91b3abd956c6c532150b63e73be",
+          "inspection_png_sha256": "3b8957193cfa16693c5fcb881982acba7f81a91b3abd956c6c532150b63e73be",
+          "pdf_text_sha256": "22933392e00b026cdb078bce87ba0560f4d7dbe2df850a00c30c293d40a5be48",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 22,
+          "fresh_original_image_sha256": "7b47c2e1aa3052dd691c302191d9b7a98e93960adf58e16e15ab5053429fd57b",
+          "inspection_png_sha256": "7b47c2e1aa3052dd691c302191d9b7a98e93960adf58e16e15ab5053429fd57b",
+          "pdf_text_sha256": "aab0e942611edc40a27d2707f340bb4e1a4338a600efddefaf3058232fc24d43",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 23,
+          "fresh_original_image_sha256": "0349c0c452d85157399cc2c324378134b34373fb944dfa80d61710db660a62db",
+          "inspection_png_sha256": "0349c0c452d85157399cc2c324378134b34373fb944dfa80d61710db660a62db",
+          "pdf_text_sha256": "2c2e8bc2ed117075ef60480183bd1b0d009d46ce8901a87cbf876c4bc33c1aad",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 24,
+          "fresh_original_image_sha256": "e35e8aa5faf5a43cc0c51cb296a99b950bd13a87287ad7e155829729db0d43e3",
+          "inspection_png_sha256": "e35e8aa5faf5a43cc0c51cb296a99b950bd13a87287ad7e155829729db0d43e3",
+          "pdf_text_sha256": "f86d23d25bf9a948a331b1aa3a2ac9741ac05d3296face59e95d0323a86daa96",
+          "all_source_hashes_match": true
+        }
+      ],
+      "baseline_answer_canonical_sha256": "1dc75f18cfa2238866d97b0f4f72de5cc696d07bba076b57f9a81ab447d2c179",
+      "baseline_answer_hash_match": true
+    },
+    {
+      "sample_id": "mmlb-0829",
+      "queue_case_canonical_sha256": "e74b956cdab5667f8cde65738934ba5c9b1bca7204975d6523fbd7e5820da319",
+      "official_judge_scores": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      },
+      "official_judge_record_sha256": {
+        "A": "16568774b3bb5debd59eb4ce84100a1b2291ae15711de3052948db3be45fd718",
+        "B": "144b9096098af87f975e9a6b709db6aa2afb8ef499986c72eccdd442ca0ccdb1",
+        "C": "d0f7b464f07f19bb092735bd6e8a7df26e97eadccfa6994969b7c8dc24c6c79d"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/f8d3a162ab9507e021d83dd109118b60.pdf",
+      "source_pdf_sha256": "f2eb17a3ad57b7cf547da596a67f71b00c00d4c7e93d03a5ad9ec2d16c5618dd",
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "f242b83213905c727c5c1b3bad29cecccd87092e66927159c36925c6d843d815",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "c668036610606ec5ab102dadd500459b8ec974392cd247a95e223f4a04a77e9b",
+          "actual_image_count": 5,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                10,
+                11
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                12,
+                13
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        },
+        "C": {
+          "trace_canonical_sha256": "8b6adfddcaae45ac8471bea0390849f52136485ec33a0063f321d697864d00b3",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "a0a1e6cfd0376e4659b889bb02976004295d784c8af40dfc4b735d50501a068d",
+          "actual_image_count": 5,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                11,
+                13
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                2,
+                3
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        }
+      },
+      "checked_pages": [
+        {
+          "physical_pdf_page": 1,
+          "fresh_original_image_sha256": "a40d8fb6e2e24657611a69d0d1fc0712f1a0ff1ff095647519709cfb328f8671",
+          "inspection_png_sha256": "a40d8fb6e2e24657611a69d0d1fc0712f1a0ff1ff095647519709cfb328f8671",
+          "pdf_text_sha256": "4331761fd9c3dd66a5d30983c9b58fd61e757dcb0729bb1c49d573c002e00270",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 2,
+          "fresh_original_image_sha256": "d73fb7905d63024e770d71152e93b0edda58783f6fbaec6f69fd9b8d1f3eeaba",
+          "inspection_png_sha256": "d73fb7905d63024e770d71152e93b0edda58783f6fbaec6f69fd9b8d1f3eeaba",
+          "pdf_text_sha256": "36957a63e7afcda3361efdbb56542675f9253b557f1a3bb37fc8fa419ca03823",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 3,
+          "fresh_original_image_sha256": "0ce8b1f31ff3a5745494b4ff8ca899161c13c8034da46afa767662c5d5f71dd0",
+          "inspection_png_sha256": "0ce8b1f31ff3a5745494b4ff8ca899161c13c8034da46afa767662c5d5f71dd0",
+          "pdf_text_sha256": "cb95bc0c5611af4addb785394a9730f82a74dbf5041a95f639f6212a0f4afce0",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 10,
+          "fresh_original_image_sha256": "5c2483c64a33108ad9ba0f1905afda7dc5cf3d4f038cd1c4638dbdf4f9674524",
+          "inspection_png_sha256": "5c2483c64a33108ad9ba0f1905afda7dc5cf3d4f038cd1c4638dbdf4f9674524",
+          "pdf_text_sha256": "65a6afe20e35de394e3826c22fdb87c6511930db622347bd0124109a86814d41",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 11,
+          "fresh_original_image_sha256": "3a0bbfe1097f57647e563350dfc6d9a11a42e0aa0ae74b9d30ac664b2e2de3cf",
+          "inspection_png_sha256": "3a0bbfe1097f57647e563350dfc6d9a11a42e0aa0ae74b9d30ac664b2e2de3cf",
+          "pdf_text_sha256": "cb3a9d37a02b63e250b28d0bac8d0216f9f88a85c85a7a1b17a0225e3558d6bd",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 12,
+          "fresh_original_image_sha256": "c2a486192186751848eb27dae1c86163f1485ae91b38abc4b239c15e49d8d05f",
+          "inspection_png_sha256": "c2a486192186751848eb27dae1c86163f1485ae91b38abc4b239c15e49d8d05f",
+          "pdf_text_sha256": "08340bdb53e8f91084d291de175d062cb4897e28d872f68f9983c48c66528067",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 13,
+          "fresh_original_image_sha256": "1b65266a8e5466f2bbc10167871da4a62000a8c849c015438d2c8fc97c303a51",
+          "inspection_png_sha256": "1b65266a8e5466f2bbc10167871da4a62000a8c849c015438d2c8fc97c303a51",
+          "pdf_text_sha256": "c2d23fabe893727c11eeadae4cdc75c597f3a624b95bcb5bba7bc6a0cb9ad9a7",
+          "all_source_hashes_match": true
+        }
+      ],
+      "baseline_answer_canonical_sha256": "019e030b8c0de4343ed7ba945a979b08492f8309f802ad28b2696aa1e886ef85",
+      "baseline_answer_hash_match": true
+    },
+    {
+      "sample_id": "mmlb-1004",
+      "queue_case_canonical_sha256": "618053bf593ac144b149cba9af1ecc1e67544647f0b621c52c58279cfc6cdebc",
+      "official_judge_scores": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "official_judge_record_sha256": {
+        "A": "26b2f9db60338b3ca5d0346760f2cd1d3532e9fbc93ddc2d8635197a7584cfec",
+        "B": "c0a72108e35aef8d647daa79bfc950415ce11a96060e3d1ddec5b846d7cc89d2",
+        "C": "bf414a5c411fc7248f49f379326b71126c747980d7fc0c499e9cc2f7861bdf98"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2021-Apple-Catalog.pdf",
+      "source_pdf_sha256": "6ec3f43d9efb3df34e3ee3f0f72c2a3497892bdaf960fc0e6ce6a507bbc08425",
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "5c00d60f53da5b4151667aac23956ed0bc86a18d836a4833539ad59c48c01512",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "80c689e77fd1013452bb88361a0ea42bdaf3ada1985780ba39930c16477f5a42",
+          "actual_image_count": 13,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                1,
+                38
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                3,
+                31
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        },
+        "C": {
+          "trace_canonical_sha256": "51f00c9b78440df1a1fee4377f6d137969b28e070a398c435ec03f675de16494",
+          "queue_trace_match": true,
+          "actual_prediction_matches_official_record": true,
+          "raw_final_sha256": "710bbed8c917b3c3f6fda033ac950dc80c6a518ea5ca8b72e7a7dcf46e80b095",
+          "actual_image_count": 13,
+          "cached_image_bytes_sha_match": true,
+          "rounds": [
+            {
+              "round": 1,
+              "query_match": true,
+              "selected_pages": [
+                28,
+                30
+              ],
+              "next_image_mapping_match": true
+            },
+            {
+              "round": 2,
+              "query_match": true,
+              "selected_pages": [
+                14,
+                15
+              ],
+              "next_image_mapping_match": true
+            }
+          ]
+        }
+      },
+      "checked_pages": [
+        {
+          "physical_pdf_page": 1,
+          "fresh_original_image_sha256": "bd255ce24cfacfb0f471427b90f1730da7e2998aee89c46036af11c1ad2da34c",
+          "inspection_png_sha256": "bd255ce24cfacfb0f471427b90f1730da7e2998aee89c46036af11c1ad2da34c",
+          "pdf_text_sha256": "2f36d28e6bfac6819306c88035452d31bd257e597d13bfa0aa02c7572b97eceb",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 2,
+          "fresh_original_image_sha256": "c055e0d7ee1f618228ec61c591a712710fa50d93726fdb78bf51ae057917e14a",
+          "inspection_png_sha256": "c055e0d7ee1f618228ec61c591a712710fa50d93726fdb78bf51ae057917e14a",
+          "pdf_text_sha256": "1e32afb16190d5512cf9721f5dcebd03169e198617ddc048b32ffec63422ec01",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 3,
+          "fresh_original_image_sha256": "48d3a1fdd5aea007fce07def529f9a2f35135b01c9c72f02435c233123a3770b",
+          "inspection_png_sha256": "48d3a1fdd5aea007fce07def529f9a2f35135b01c9c72f02435c233123a3770b",
+          "pdf_text_sha256": "a1f0426d2a99400d05ff09a0df840a89bcb4b8f61970241ff8f29ddfc08ee1e7",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 6,
+          "fresh_original_image_sha256": "340c66cad3f57c679692737ccef802728504cc6c323ed940a1e339c5d31e35b1",
+          "inspection_png_sha256": "340c66cad3f57c679692737ccef802728504cc6c323ed940a1e339c5d31e35b1",
+          "pdf_text_sha256": "8b7f1363b8070ea3a64b485c75a486280e81f74cc0ac7497db1502ccbb95c13f",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 7,
+          "fresh_original_image_sha256": "e40d1c292ac9251270aba140432adb5806f9a5278f0b0147be0d6eac575a48d9",
+          "inspection_png_sha256": "e40d1c292ac9251270aba140432adb5806f9a5278f0b0147be0d6eac575a48d9",
+          "pdf_text_sha256": "2b49fd2bfa102b8b8a4c3952eb7e8c84b3baf3c7b9080d90af5acef8f002b689",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 8,
+          "fresh_original_image_sha256": "1f45de2321ccdfda03481d40e5ef03261941ce2409b00de037d768081dddab71",
+          "inspection_png_sha256": "1f45de2321ccdfda03481d40e5ef03261941ce2409b00de037d768081dddab71",
+          "pdf_text_sha256": "7ba51220281d5ac67b6d70473f7618e49af76071c18fda0b3fc1df223b96b6d2",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 9,
+          "fresh_original_image_sha256": "674974ea00a0726e53a45dd626e376dda2fbe21c0266d2cb7653fbd3b8b1ed06",
+          "inspection_png_sha256": "674974ea00a0726e53a45dd626e376dda2fbe21c0266d2cb7653fbd3b8b1ed06",
+          "pdf_text_sha256": "ac8d4690aa30023501cee9c2112deaa51b6e57a50489f5e7e05bf097d2122f50",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 10,
+          "fresh_original_image_sha256": "cce3be77b74841448e0c10e413477fc53016a7ffba46c0017b81e95fbcf1ecde",
+          "inspection_png_sha256": "cce3be77b74841448e0c10e413477fc53016a7ffba46c0017b81e95fbcf1ecde",
+          "pdf_text_sha256": "4e6125d8294567bc7de466344534e8c6fd58b2e073cf887ea690605542b8419c",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 11,
+          "fresh_original_image_sha256": "036df6caf2a9bb8bf122ecb0201e3ae31917ac0d96ad4c06cc6a0ad24fb4a62a",
+          "inspection_png_sha256": "036df6caf2a9bb8bf122ecb0201e3ae31917ac0d96ad4c06cc6a0ad24fb4a62a",
+          "pdf_text_sha256": "67caf75deba16f87218257880629e44d313e23a6f1a6b498b7c7c4ae23a70cea",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 12,
+          "fresh_original_image_sha256": "be8fd5c7eee59b2fd497489a63c702652e7408eba0f33fd6bc684bd92774b9d7",
+          "inspection_png_sha256": "be8fd5c7eee59b2fd497489a63c702652e7408eba0f33fd6bc684bd92774b9d7",
+          "pdf_text_sha256": "d59fd0945019b53b3d65d6c62e694682d6cc7b04adc6bab781e61d3335b0705e",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 13,
+          "fresh_original_image_sha256": "17aa1581a2f7fdbf0a523f83c297e6a35edff6bd8a224bd1ed2fd9685c639102",
+          "inspection_png_sha256": "17aa1581a2f7fdbf0a523f83c297e6a35edff6bd8a224bd1ed2fd9685c639102",
+          "pdf_text_sha256": "7cafd9c84e6a8451d8854687c4ef90ff059aef224f46164bc849411a11be7385",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 14,
+          "fresh_original_image_sha256": "8732ebe033c85de9ee25b3b27d920a21fb265dd3a82e6c60bcb06bb5ede78d48",
+          "inspection_png_sha256": "8732ebe033c85de9ee25b3b27d920a21fb265dd3a82e6c60bcb06bb5ede78d48",
+          "pdf_text_sha256": "6a62137df9575b2086bd4ed268db060cc617c812fe72d2a71e01357d6d42d3c7",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 15,
+          "fresh_original_image_sha256": "06d15af5c41b228e325f518203ca65e7113d1e5279fae283bb35480df01c3388",
+          "inspection_png_sha256": "06d15af5c41b228e325f518203ca65e7113d1e5279fae283bb35480df01c3388",
+          "pdf_text_sha256": "da954c8b792090440d2e8ae59af3cf53e264b3cdbfc9c7bf86df213f366d9cc0",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 28,
+          "fresh_original_image_sha256": "40c4ac43eae77184806f7d1e24cb25208186bee0c5f7cbd4872ed71b9c528382",
+          "inspection_png_sha256": "40c4ac43eae77184806f7d1e24cb25208186bee0c5f7cbd4872ed71b9c528382",
+          "pdf_text_sha256": "4ce41b56570650542a42ae1c465a3ec46ce87d90b4d48a2f2a34028c9ee84e0d",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 30,
+          "fresh_original_image_sha256": "17493a49db28473000e7e871ac20adc296dc4453e8706a356acc6d7c46bada5f",
+          "inspection_png_sha256": "17493a49db28473000e7e871ac20adc296dc4453e8706a356acc6d7c46bada5f",
+          "pdf_text_sha256": "42df2ca9de4ad7317d027c66b5ec3ce41ce9c90e2b483b66132ca9215c31ca37",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 31,
+          "fresh_original_image_sha256": "89c8753e18e31305322ce0340df65328b8955ddaa4955d48c62c70ec8a5f5d95",
+          "inspection_png_sha256": "89c8753e18e31305322ce0340df65328b8955ddaa4955d48c62c70ec8a5f5d95",
+          "pdf_text_sha256": "2f41e8cc5866cac7104524569acbccbef97a26cdf88885cb5c4d9bad255da147",
+          "all_source_hashes_match": true
+        },
+        {
+          "physical_pdf_page": 38,
+          "fresh_original_image_sha256": "3191fdbd7d4d3e578a949ee3d42d9b94234433052bacd3c14255b116ecb0239e",
+          "inspection_png_sha256": "3191fdbd7d4d3e578a949ee3d42d9b94234433052bacd3c14255b116ecb0239e",
+          "pdf_text_sha256": "755c4e21c2fbe3cd091daa5d8cdce8a19ecb7fd8892fd3b2dd4adc502abde316",
+          "all_source_hashes_match": true
+        }
+      ],
+      "baseline_answer_canonical_sha256": "a235b359c7fdbc4c736b5430ec7ce939127e069752a270d6c9e5eb0df1ca7274",
+      "baseline_answer_hash_match": true
+    }
+  ],
+  "report_rows": [
+    {
+      "sample_id": "mmlb-1010",
+      "official_scores": "0/1/1",
+      "report_row": "| 1010 | 0/1/1 | 两臂补到池外998；C曾在raw读出后因截断丢弃状态，再读p47恢复。普通补读同样有效。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0210",
+      "official_scores": "1/1/0",
+      "report_row": "| 0210 | 1/1/0 | C新p4重复已有数据，却说91高于92；又将NET52当very closely并错引页。约束提示未阻止比较/口径错误。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0796",
+      "official_scores": "1/0/1",
+      "report_row": "| 0796 | 1/0/1 | B称新p15支持Account6=ILF0001548，截图未支持该映射；原p7明确把此号列为Account11。C保留A，非补到新操作数的成功。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0127",
+      "official_scores": "0/1/1",
+      "report_row": "| 0127 | 0/1/1 | 原首轮零页；新增p3的FIG2题注真实恢复答案。不是C独有收益，C后续还有literal null查询。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0036",
+      "official_scores": "1/0/0",
+      "report_row": "| 0036 | 1/0/0 | 双方把封面两位作者署名计作人物引语；2+5算术可对，对象类型仍错。新页事实门放行。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0867",
+      "official_scores": "0/0/1",
+      "report_row": "| 0867 | 0/0/1 | C官方判对4，但理由将范围外p106图计入5–10，最终证据链未计入p8 Figure7小图；不能凭得分认证范围约束机制。图类别口径仍有不确定性。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0581",
+      "official_scores": "0/1/0",
+      "report_row": "| 0581 | 0/1/0 | 双方同读p1–4，均看到p1雪花；C提出1却revise=false，保留旧零页拒答。差异不来自没选到页。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0680",
+      "official_scores": "0/1/1",
+      "report_row": "| 0680 | 0/1/1 | p4/p5补到Area3/4，是真实跨页漏项补全；C第一补读已齐，B尚只有3项时也曾称sufficient。未测在线停止。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-0829",
+      "official_scores": "1/0/0",
+      "report_row": "| 0829 | 1/0/0 | 新p11黄色行真实，却不属于题目限定的第一页；双方将范围外真事实加入计数。 |",
+      "score_column_matches": true
+    },
+    {
+      "sample_id": "mmlb-1004",
+      "official_scores": "1/1/0",
+      "report_row": "| 1004 | 1/1/0 | C说5却列6项，3+1+1未检查列举一致性；p14虽有手机主图，底部兼容表明确含iPad，不能据主图排除。全篇solution类别/穷尽性的因果仍未确定。B也有键盘引文错页。 |",
+      "score_column_matches": true
+    }
+  ],
+  "report_narrative_review": {
+    "status": "pass_after_documented_correction",
+    "all_ten_official_score_columns_match_queue": true,
+    "material_findings": [
+      {
+        "sample_id": "mmlb-1004",
+        "status": "initial_error_preserved_and_current_correction_verified",
+        "source_check_initial_sha256": "5faaff83e5f5b7a98c675f66184f0849fbe84c30ce3e17e64b023ba0439554b0",
+        "original_claim": "Physical p14 is phone-only and does not establish One90QR iPad membership.",
+        "original_report_claim": "p14手机不能支持iPad成员",
+        "contradicting_original_image_evidence": {
+          "physical_pdf_page": 14,
+          "sha256": "8732ebe033c85de9ee25b3b27d920a21fb265dd3a82e6c60bcb06bb5ede78d48",
+          "inspection_png": "/home/yzx/doct/artifacts/T017/formal_source_checks_part2/mmlb-1004/page_0014.png",
+          "visible_header": "One90QR; / iPhone & iPad Solutions",
+          "visible_bottom_header": "COMPATIBILITY",
+          "visible_device_labels": [
+            "iPad Pro",
+            "iPad Air",
+            "iPad",
+            "iPad mini 4"
+          ]
+        },
+        "supported_correction": "p14 establishes One90QR compatibility with iPads; product-family counting convention remains unresolved. C says five but enumerates six names, and B wrong-page keyboard quote remain directly inspectable.",
+        "effect_on_official_labels": "none; do not rescore"
+      }
+    ],
+    "precision_findings": [
+      {
+        "sample_id": "mmlb-0581",
+        "finding": "Original image supports a snowflake-like ornament. Its exact point count should not be copied from question/model into independently confirmed source facts; visual cross-reader sees six main arms.",
+        "source_image_sha256": "4533b59ecfbc43ca6f31aea3dea6a73ab724ce5741f64086c8a9c8c58249906d",
+        "report_status": "Current table only says snowflake, so no report error here; source narrative should avoid certifying eight-pointed.",
+        "official_judgments_changed": false,
+        "status": "source_claim_scope_corrected_and_verified"
+      }
+    ],
+    "other_report_case_descriptions": "No further contradiction found against current source-check evidence. 0867 chart/figure taxonomy and 1004 final taxonomy cause remain unknown; 0796 internal origin remains unknown.",
+    "current_findings": "Current ten-case table accurately reflects the retained source evidence and official labels. 1004 now recognizes original p14 iPad compatibility and keeps taxonomy cause unknown; 0867 says final evidence omitted Figure7 without assuming internal visual failure. No new source attribution error found."
+  },
+  "errors": [],
+  "source_bindings_status": "pass",
+  "verifier_hash_convention_correction": {
+    "initial_verifier_error": "Compared baseline_answer_sha256 with raw UTF-8 string hash, while source checker uses canonical JSON string hash; this produced five false mismatches in the initial temporary verification artifact.",
+    "original_false_error_checks": [
+      "mmlb-0867:baseline_sha",
+      "mmlb-0581:baseline_sha",
+      "mmlb-0680:baseline_sha",
+      "mmlb-0829:baseline_sha",
+      "mmlb-1004:baseline_sha"
+    ],
+    "correct_convention": "sha256(json.dumps(answer,ensure_ascii=False,sort_keys=True).encode()); baseline is a JSON string, so sort_keys does not affect its serialization.",
+    "all_five_canonical_baseline_hashes_match": true,
+    "source_raw_or_labels_changed": false
+  },
+  "manual_visual_crosscheck": [
+    {
+      "sample_id": "mmlb-0867",
+      "pages": [
+        8,
+        106
+      ]
+    },
+    {
+      "sample_id": "mmlb-0581",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "sample_id": "mmlb-0680",
+      "pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "sample_id": "mmlb-0829",
+      "pages": [
+        1,
+        11
+      ]
+    },
+    {
+      "sample_id": "mmlb-1004",
+      "pages": [
+        9,
+        10,
+        14,
+        15
+      ]
+    }
+  ],
+  "initial_source_check_file": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T017/formal_source_checks_part2.json",
+    "sha256": "5faaff83e5f5b7a98c675f66184f0849fbe84c30ce3e17e64b023ba0439554b0"
+  },
+  "report_initial_snapshot": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/reports/T017_report.md",
+    "sha256": "ddbf88838cef1f04f204f42aa0258b1deccb9f8ef3da2d506cbb4bf189a3e40d",
+    "bytes": 23250,
+    "note": "Report may receive later footer/completion edits; verification binds this read snapshot."
+  },
+  "has_preserved_corrections": true,
+  "completed_utc": "2026-10-17T07:35:48.381968+00:00",
+  "source_diagnosis_erratum_verification": {
+    "initial_artifact": "/home/yzx/doct/mpdoc-lab/research/results/T017/formal_source_checks_part2_initial.json",
+    "initial_sha256": "5faaff83e5f5b7a98c675f66184f0849fbe84c30ce3e17e64b023ba0439554b0",
+    "current_artifact": "/home/yzx/doct/mpdoc-lab/research/results/T017/formal_source_checks_part2.json",
+    "current_sha256": "f289ced61c84b99efe30daf889947e02cfe21ae48f200c416bd62c432291f566",
+    "erratum_artifact": "/home/yzx/doct/mpdoc-lab/research/results/T017/formal_source_checks_part2_erratum.json",
+    "erratum_sha256": "d32f414ba6b372e56fc048f6b15ec0de49656c9e5a55e893ba82fe06e160ee92",
+    "original_errors_retained": true,
+    "experiment_payloads_unchanged": true,
+    "official_judgments_unchanged": true,
+    "pdf_image_bindings_unchanged": true,
+    "current_report_correction_verified": true,
+    "changed_diagnostic_paths": [
+      "cases[1].arms.B.final_fact_source_checks[0].exact_point_count_independently_verified [added]",
+      "cases[1].arms.B.final_fact_source_checks[0].relevance_to_exact_question",
+      "cases[1].arms.B.final_fact_source_checks[0].source_inspection_verdict",
+      "cases[1].arms.C.final_fact_source_checks[0].exact_point_count_independently_verified [added]",
+      "cases[1].arms.C.final_fact_source_checks[0].relevance_to_exact_question",
+      "cases[1].arms.C.final_fact_source_checks[0].source_inspection_verdict",
+      "cases[1].limits[0]",
+      "cases[1].mechanism.B_gain",
+      "cases[1].mechanism.observed",
+      "cases[1].source_findings[1]",
+      "cases[1].source_findings[3]",
+      "cases[1].source_findings[4]",
+      "cases[4].arms.C.final_fact_source_checks[3].relevance_to_exact_question",
+      "cases[4].arms.C.final_fact_source_checks[3].source_inspection_verdict",
+      "cases[4].arms.C.final_fact_source_checks[3].visual_source_basis [added]",
+      "cases[4].mechanism.exact_causal_allocation",
+      "cases[4].mechanism.harm",
+      "cases[4].mechanism.recall_or_reading",
+      "cases[4].new_evidence.C.countable_solution_taxonomy [added]",
+      "cases[4].new_evidence.C.phone_only_cited_page_without_established_iPad_membership [removed]",
+      "cases[4].new_evidence.C.real_new_iPad_compatible_One90QR_page [added]",
+      "cases[4].protection",
+      "cases[4].source_findings[4]",
+      "diagnostic_errata [added]",
+      "findings[1]",
+      "findings[4]",
+      "source_reproduction.baseline_answer_hash [added]"
+    ],
+    "verification_checks": 333,
+    "all_checks_passed": true,
+    "notes": "No silent overwrite: original part2 bytes, substantive 1004 source error, 0581 source-claim scope overstatement, and verifier baseline-serialization false mismatch are all recorded."
+  }
+}

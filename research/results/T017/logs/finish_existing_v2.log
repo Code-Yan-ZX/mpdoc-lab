@@ -1,0 +1,19 @@
+{"event": "command", "command": ["src/t017/runtime.py", "stop"], "unix": 1792221380.7903833}
+{"checked_unix": 1792221380.8183315, "server_live": false, "record": {"pid": 3687942, "start_ticks": 223767111, "pgid": 3687942, "command": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python3.10", "/home/yzx/doct/artifacts/envs/mpdoc/bin/vllm", "serve", "/home/yzx/doct/artifacts/models/Qwen3.5-9B", "--served-model-name", "docmemo-model", "--max-model-len", "131072", "--gpu-memory-utilization", "0.80", "--max-num-seqs", "8", "--max-num-batched-tokens", "8192", "--limit-mm-per-prompt", "{\"image\":13}", "--trust-remote-code", "--host", "127.0.0.1", "--port", "8040"], "gpu": 0, "port": 8040, "launched_unix": 1792213316.5915606, "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T017/logs/server.log", "gpu_before": "0, 3554, 49140\n1, 2850, 49140\n2, 2820, 49140\n"}}
+{"event": "command", "command": ["src/t017/audit.py", "--directory", "/home/yzx/doct/mpdoc-lab/research/results/T017/study_generated", "--frozen-source-dir", "/home/yzx/doct/mpdoc-lab/research/results/T017/smoke_v3_source", "--rerender"], "unix": 1792221382.1612504}
+Traceback (most recent call last):
+  File "/home/yzx/doct/mpdoc-lab/src/t017/audit.py", line 174, in <module>
+    args=parser.parse_args();audit(args.directory,args.rerender,args.frozen_source_dir)
+  File "/home/yzx/doct/mpdoc-lab/src/t017/audit.py", line 82, in audit
+    assert step['query'] in step['selection']['prompt']
+AssertionError
+Traceback (most recent call last):
+  File "/home/yzx/doct/mpdoc-lab/src/t017/finish_existing.py", line 61, in <module>
+    if __name__=='__main__': main()
+  File "/home/yzx/doct/mpdoc-lab/src/t017/finish_existing.py", line 45, in main
+    command(['src/t017/audit.py','--directory',str(generated),'--frozen-source-dir',str(DEST/'smoke_v3_source'),'--rerender'])
+  File "/home/yzx/doct/mpdoc-lab/src/t017/finish_existing.py", line 21, in command
+    subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/yzx/doct/artifacts/envs/mpdoc/bin/python', 'src/t017/audit.py', '--directory', '/home/yzx/doct/mpdoc-lab/research/results/T017/study_generated', '--frozen-source-dir', '/home/yzx/doct/mpdoc-lab/research/results/T017/smoke_v3_source', '--rerender']' returned non-zero exit status 1.

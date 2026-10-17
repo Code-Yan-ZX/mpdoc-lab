@@ -1,0 +1,13 @@
+{
+  "stage": "original_generation_audit_before_judging",
+  "error": "literal substring assertion did not account for JSON-escaped query newlines",
+  "affected_observation": [
+    "mmlb-0507",
+    "generic",
+    2
+  ],
+  "decoded_JSON_value_matches_original_query": true,
+  "fix": "Audit checks decoded next_query equality, in addition to unchanged complete selection prompt equality and independently recomputed candidate pool",
+  "model_outputs_changed": false,
+  "model_calls_added": 0
+}

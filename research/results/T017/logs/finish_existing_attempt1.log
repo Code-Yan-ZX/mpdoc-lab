@@ -1,0 +1,19 @@
+{"event": "command", "command": ["src/t017/runtime.py", "stop"], "unix": 1792221328.5396183}
+Traceback (most recent call last):
+  File "/home/yzx/doct/mpdoc-lab/src/t017/runtime.py", line 69, in <module>
+    if __name__=='__main__': main()
+  File "/home/yzx/doct/mpdoc-lab/src/t017/runtime.py", line 64, in main
+    result=dict(checked_unix=time.time(),server_live=bool(owned(record)) if record else False,record=record)
+  File "/home/yzx/doct/mpdoc-lab/src/t017/runtime.py", line 27, in owned
+    raise RuntimeError('Process identity differs; refusing to manage it')
+RuntimeError: Process identity differs; refusing to manage it
+Traceback (most recent call last):
+  File "/home/yzx/doct/mpdoc-lab/src/t017/finish_existing.py", line 61, in <module>
+    if __name__=='__main__': main()
+  File "/home/yzx/doct/mpdoc-lab/src/t017/finish_existing.py", line 35, in main
+    command(['src/t017/runtime.py','stop'])
+  File "/home/yzx/doct/mpdoc-lab/src/t017/finish_existing.py", line 21, in command
+    subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/yzx/doct/artifacts/envs/mpdoc/bin/python', 'src/t017/runtime.py', 'stop']' returned non-zero exit status 1.

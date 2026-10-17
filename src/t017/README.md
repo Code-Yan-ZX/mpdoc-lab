@@ -90,6 +90,8 @@ python3 src/t017/archive.py --verify
 # Restore the successful-call journal evidence used for complete cost accounting:
 python3 src/t017/journal_archive.py --restore
 python3 src/t017/journal_archive.py --verify
+# End-to-end reconstruction of all nine traces and 480 journals in fresh temp storage:
+python3 src/t017/verify_recovery.py
 # Verify original generation with the source it actually loaded:
 "$TASK_PY" src/t017/audit.py --directory research/results/T017/study_generated \
   --frozen-source-dir research/results/T017/smoke_v3_source --rerender

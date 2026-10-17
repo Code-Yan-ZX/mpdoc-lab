@@ -79,7 +79,8 @@ def audit(directory,rerender=False,frozen_source_dir=None):
             assert all(1<=p<=row['page_count'] for p in selected)
             assert step['selected_page_read_mapping']
             assert {v['page'] for v in step['selected_page_read_mapping']}==set(selected)
-            assert step['query'] in step['selection']['prompt']
+            selection_input=json.loads(step['selection']['prompt'].split('\nInput: ',1)[1])
+            assert selection_input['next_query']==step['query']
             assert step['selection']['prompt']==selection_prompt(row['input']['question'],step['query'],step['state'],sorted(visited),pool['displayed'],2)
             assert step['selection_result']==selection_parser(step['selection']['raw'],pool['displayed'],2)
             expected_calls.append(step['selection'])

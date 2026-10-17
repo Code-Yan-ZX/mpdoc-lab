@@ -1,0 +1,230 @@
+{
+  "status": "passed",
+  "scope": "complete frozen 240-row pilot audit; not a semantic fact/judge re-evaluation",
+  "checked_unix": 1792221764.9696717,
+  "n_samples": 240,
+  "n_predictions_and_judgments": 720,
+  "full_identity_and_exact_predictions_verified": true,
+  "legacy_predictions_and_log_preserved": true,
+  "evaluator_unchanged": true,
+  "all_scores_and_24_paired_statistics_independently_recomputed": true,
+  "bootstrap": {
+    "draws": 100000,
+    "seed": 20261017
+  },
+  "lineage": {
+    "engine_change_only_check_calculation_verified_by_AST": true,
+    "projections": {
+      "smoke": {
+        "origin": "smoke_v3",
+        "n_traces": 12,
+        "answer_changes": 0,
+        "metadata_changes": 12,
+        "all_model_call_payloads_unchanged": true,
+        "model_calls_added": 0
+      },
+      "boundary": {
+        "origin": "boundary_v3",
+        "n_traces": 6,
+        "answer_changes": 2,
+        "metadata_changes": 6,
+        "all_model_call_payloads_unchanged": true,
+        "model_calls_added": 0
+      },
+      "study": {
+        "origin": "study_generated",
+        "n_traces": 480,
+        "answer_changes": 3,
+        "metadata_changes": 480,
+        "all_model_call_payloads_unchanged": true,
+        "model_calls_added": 0
+      }
+    },
+    "rounding_semantics": "Exact float tolerance first; otherwise Decimal(str(reported)) exponent -12..0, ROUND_HALF_UP to that reported precision.",
+    "limitations": [
+      "Reported precision is not verification of question-required precision, answer text, operand provenance, statistical basis or units.",
+      "Reprojection changes no generation or model observations, but can change admitted answers before judging."
+    ]
+  },
+  "traces": {
+    "n_traces": 480,
+    "unique_original_images_rerendered": 1769,
+    "quality_passed": true,
+    "per_policy_quality": {
+      "generic": {
+        "final_invalid_pct": 1.6666666666666667,
+        "intermediate_invalid_pct": 1.3541666666666667,
+        "length_pct": 1.0,
+        "passed": true
+      },
+      "constraint": {
+        "final_invalid_pct": 2.5,
+        "intermediate_invalid_pct": 1.25,
+        "length_pct": 1.4166666666666665,
+        "passed": true
+      }
+    },
+    "raw_rejected_fact_reasons": {
+      "duplicate_fact": 27
+    },
+    "archives": {
+      "smoke_v1": {
+        "lines": 12,
+        "sha256": "52a8b89a53f02fb33b4feb74c07cf60d4691c04c21d71407f94f1e98183eea76"
+      },
+      "smoke_v2": {
+        "lines": 12,
+        "sha256": "8896ab7d15ecdc7bc60d69670066320bdb7a141fbc9913c424d8aca454422cf2"
+      },
+      "smoke_v3": {
+        "lines": 12,
+        "sha256": "718a1c98af8ad22dc9b760c069f4eefa5135d3f97bec6a248ab31bb6b5be6aaf"
+      },
+      "boundary_v2": {
+        "lines": 6,
+        "sha256": "2438458562a687513506a409f6171617257b2b096d421c033a49a3b7414bf7c5"
+      },
+      "boundary_v3": {
+        "lines": 6,
+        "sha256": "3c581d8066fdd23acfa05ccbc15e95fe0b3309cbd1956eb5da7dee92748393b3"
+      },
+      "study_generated": {
+        "lines": 480,
+        "sha256": "4f293029453e515ff485535dd171459fbe69fd6c40ffd40572f04f062c0b476c"
+      },
+      "smoke": {
+        "lines": 12,
+        "sha256": "4755ea97041216494fa5be1a20c44f345887d52e63281f1aef7fed73402c3654"
+      },
+      "boundary": {
+        "lines": 6,
+        "sha256": "9a7e95a350b09d21dcf88987a82bdd94d61657c1a889b266dd58bd29e3793119"
+      },
+      "study": {
+        "lines": 480,
+        "sha256": "40f822ec66a4bd4d65b12247e5f77b7100c71a1d4ad0696d17eb2f3d601cd5ea"
+      }
+    }
+  },
+  "costs": {
+    "per_arm_nominal_physical_tokens_calls_pages_and_time_verified": true,
+    "total_retained_physical_requests": 2536,
+    "total_retained_physical_tokens": 25546152,
+    "detailed_origin_and_journal_evidence": {
+      "origins": [
+        "smoke_v1",
+        "smoke_v2",
+        "smoke_v3",
+        "boundary_v2",
+        "boundary_v3",
+        "study_generated",
+        "capacity_probe",
+        "format_probe_v2",
+        "format_probe_v3"
+      ],
+      "source_hashes_verified": 15,
+      "journal_files": 480,
+      "journal_only_physical_requests": 0,
+      "unmatched_origin_physical_requests": 0,
+      "journal_archive": {
+        "index_sha256": "7e96e58eb93a48b98168ce4e061633b3f075d0436808ab49443a32d4b3707a07",
+        "files": 480,
+        "fragments": 480,
+        "source_bytes": 35037264,
+        "all_compressed_and_reconstructed_hashes_verified": true,
+        "external_journal_hash_bytes_and_analysis_set_match": true,
+        "original_generation_handle_terminal_now": true
+      },
+      "limitation": "Journals prove successful responses only; they do not measure usage of HTTP failures without a response."
+    },
+    "limitation": "Retained successful physical responses only; unavailable legacy history and remote judge costs are separate."
+  },
+  "evidence_increments": {
+    "increment_records": 960,
+    "transitions": 240,
+    "reported_facts_and_annotation_proxies_verified": true,
+    "limitation": "These remain model-reported and annotation-overlap proxies, not semantic verification."
+  },
+  "gate": {
+    "checks": {
+      "quality": true,
+      "C_minus_B_at_least_2pp": false,
+      "C_minus_B_CI_lower_positive": false,
+      "C_minus_A_nonnegative": true,
+      "C_minus_A_answerable_at_least_minus_1pp": true
+    },
+    "expand_1091": false,
+    "decision": "stop_current_pilot_without_full_expansion",
+    "analysis_scope": "Exploratory development-data comparisons; no correction for multiple subgroup tests."
+  },
+  "runtime": {
+    "checked_unix": 1792221764.7950637,
+    "original_pid_live": false,
+    "process_group_live_members": [],
+    "port": 8040,
+    "port_closed": true,
+    "original_formal_generation_live": false,
+    "server_record_sha256": "f94fe4b117ce1487284de172f0311280f034e831fe6f6c4ce85a7d50fb113bae"
+  },
+  "original_legacy_raw_available": 0,
+  "requires_full1091_followup": false,
+  "source_sha256": {
+    "evaluation/evaluate_responses.py": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+    "research/results/T002/full_R2_results.json": "9a0732f8931547f66ef5f561583f7dfe4afebf8379922fb1b4cfbe1f1c462f6e",
+    "research/results/T002/logs/full_R2.log": "abe97aacb170b85c062d5c2526828d39de282d90344549515c8552a11e318f25",
+    "research/results/T015/manifest.json": "4021b7fc50c8f544ec050ba1647f09f1ede36956caad2e8a0918700c6e5af7c0",
+    "research/results/T017/manifest.json": "6c61e9aac3d555bff5721991d443a13dca0d81010fc1bbcdecc9933bf64318a7",
+    "research/results/T017/cohort.jsonl": "897e677381469b13023aa1244bc56f0e6196963847083643effd28b43b5cb621",
+    "research/results/T017/metrics.json": "65c240fefc6925a396b108dbafa3d40c6b9f900583c7443bf96878914543cda7",
+    "research/results/T017/gate.json": "f1388e4b22b535e23d0e97b8be6ee03b7bbb0ab55e60d46b199ec477cdfd4a2f",
+    "research/results/T017/study/config.json": "43f2ce7ef02ced2a65276168f2fe682cd24b790853b9b206bba6828b60c37623",
+    "research/results/T017/study/audit.json": "79683d262999e238865146ad8fb572f0326a652e5eba0b24e9f11f8579f3ca7c",
+    "research/results/T017/study/traces.jsonl": "40f822ec66a4bd4d65b12247e5f77b7100c71a1d4ad0696d17eb2f3d601cd5ea",
+    "research/protocols/T017_evidence_completion.md": "d07adba549e23b72fdbc710bbeee6f7dd5cfd14b1813f6b69446c95b0ef60da9",
+    "src/t017/independent_audit.py": "90b727ad5d98ee9b0515214a28857d952016a55f0a40decb46ab04ffa18cdbe9",
+    "src/t017/engine.py": "9c916559972ed27964fcd2288349c789e837bae30642fe5951e9aa9381261e2a",
+    "src/t017/reproject.py": "37f1e1980af4c6f8ef27cafe07f572b8098a04fde9a2bf4400701b8a64057529",
+    "research/results/T017/arithmetic_reprojection_proof.json": "18f3e96d124654e7d3e80245d3f9a56cf90c95785e9a4aef6e70e845ed23d35b",
+    "research/results/T017/formal_generation_process.json": "8795e0e9e5d108a8c90e5368dd4f19d815abd55533052aaaf6e8119edafa9267",
+    "research/results/T017/journal_archive/index.json": "7e96e58eb93a48b98168ce4e061633b3f075d0436808ab49443a32d4b3707a07",
+    "src/t017/journal_archive.py": "80f092b212dee6b65dd7d02872e7b215494575aead9625819fec6f50ec0277cd",
+    "research/results/T017/A_eval_gpt6luna.jsonl": "a3b9f6baf2c379846f882b586d263dba471266b5323ac237ea8dc515f69c3a1d",
+    "research/results/T017/B_eval_gpt6luna.jsonl": "dc3007b8f13655119110e7bffa7272b7f4b598ef8cb8884ab68c11145c039823",
+    "research/results/T017/C_eval_gpt6luna.jsonl": "73c7c0ccf54d1faed1e8985a51b61f39d64a655d69c42add67395632c2322d3b",
+    "research/results/T017/smoke_v1/config.json": "a7c26fa6f463ff09e8e87237dd968da9a9a88d96d45f53467a4c9cead0f12040",
+    "research/results/T017/smoke_v1/traces.jsonl": "52a8b89a53f02fb33b4feb74c07cf60d4691c04c21d71407f94f1e98183eea76",
+    "research/results/T017/smoke_v1/trace_archive/index.json": "713d42b67ed53f92769d25feac3da4ac69b99411a19e444d2d3a134cc1a7ae34",
+    "research/results/T017/smoke_v2/config.json": "133144d16a97cd800459a526e6196dfd2c6f778ada4d667669ca53758d6a1565",
+    "research/results/T017/smoke_v2/traces.jsonl": "8896ab7d15ecdc7bc60d69670066320bdb7a141fbc9913c424d8aca454422cf2",
+    "research/results/T017/smoke_v2/trace_archive/index.json": "f861ebeb001d889732e09e8d3f33ab8e1d7752a39b821af7a62edfb296f625d9",
+    "research/results/T017/smoke_v3/config.json": "d5d3cfabcc01a676e25c09f45cecc3d71ae921e8e1de024228236d1c3f671ec3",
+    "research/results/T017/smoke_v3/traces.jsonl": "718a1c98af8ad22dc9b760c069f4eefa5135d3f97bec6a248ab31bb6b5be6aaf",
+    "research/results/T017/smoke_v3/trace_archive/index.json": "b92f3dfe80beb881a3ba7c6331b015f3efba58d0152c8bfddbfe1750e6b32c05",
+    "research/results/T017/boundary_v2/config.json": "72c3e01913857b6916e00d3baa7463d7bcf4b5a0efc06472c9651c3bbd3e9d55",
+    "research/results/T017/boundary_v2/traces.jsonl": "2438458562a687513506a409f6171617257b2b096d421c033a49a3b7414bf7c5",
+    "research/results/T017/boundary_v2/trace_archive/index.json": "705a75fee29c304029b4c05fcd5a190f1538bb10f9286df87b251e4498252c01",
+    "research/results/T017/boundary_v3/config.json": "f6e04a935ef725a992041a3fe69946c74de531d0aca9ce5b63ac31732e22c6ff",
+    "research/results/T017/boundary_v3/traces.jsonl": "3c581d8066fdd23acfa05ccbc15e95fe0b3309cbd1956eb5da7dee92748393b3",
+    "research/results/T017/boundary_v3/trace_archive/index.json": "7ff298144ed2d8b917d2725de4bc55deecc51ebdd48e86ee92d5cbcec1415250",
+    "research/results/T017/study_generated/config.json": "b79ae4f2296df651fa777c6562ec49b5f5d25388aec44c04145cd9a07cc97b24",
+    "research/results/T017/study_generated/traces.jsonl": "4f293029453e515ff485535dd171459fbe69fd6c40ffd40572f04f062c0b476c",
+    "research/results/T017/study_generated/trace_archive/index.json": "7bf3780197634829b0f9b075dffe9bccfe1ede6c900993271c5bf17e3d25e593",
+    "research/results/T017/smoke/config.json": "20d222dc5a4692bcf61a82723d8bf44bfb3853b04247ee216f88cedb817d950b",
+    "research/results/T017/smoke/traces.jsonl": "4755ea97041216494fa5be1a20c44f345887d52e63281f1aef7fed73402c3654",
+    "research/results/T017/smoke/trace_archive/index.json": "b02f8150d6c74de44516e76db133300797e28fed7831c179862f82a3cdc7784f",
+    "research/results/T017/boundary/config.json": "b1072516a2e5442e98935f60fbf422f010c07b9af962465ea011a59b9d6e7a10",
+    "research/results/T017/boundary/traces.jsonl": "9a7e95a350b09d21dcf88987a82bdd94d61657c1a889b266dd58bd29e3793119",
+    "research/results/T017/boundary/trace_archive/index.json": "1e03319bfaec12299538f2d4bd84bb83a28d18733e44097a4d141adf7eb4f44d",
+    "research/results/T017/study/trace_archive/index.json": "7f3251d26e84df630e89932bafec48950087bab75992e4b9f3cfc34b0fd35723",
+    "research/results/T017/smoke/reprojection.json": "8fd09b387b9d49784a05530e0039c53cb92bbb7814d6a07df1bcf93c2ddcd8fc",
+    "research/results/T017/boundary/reprojection.json": "40105c0e953bceaa3d280ffa8f6f6cc164a1b673371df93f11c422c6dfd9d0ae",
+    "research/results/T017/study/reprojection.json": "0ef453386ad4329540b1d85678090bb57277830a8288e04199d538460a35c1e2",
+    "research/results/T017/smoke_v1_source/index.json": "2095d8866b671e4ecc557fca3e7dbef6fbaf6bfa20518653a9e08e2d2cdf86b0",
+    "research/results/T017/smoke_v2_source/index.json": "7c44e225d4075f3d60a053f94603dff23ad3dca727b10295a153645e3f2b2a2c",
+    "research/results/T017/smoke_v3_source/index.json": "484268d78122781ec65b6e610d413835712bd40278a6ed18fd8eb4af2b89c8ea"
+  },
+  "limitations": [
+    "Model quotes/facts are structurally checked, not independently certified as true.",
+    "Report claims, manual source-case attribution and commit/push are separate completion requirements."
+  ]
+}

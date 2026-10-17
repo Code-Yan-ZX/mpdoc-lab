@@ -1,0 +1,2331 @@
+{
+  "scope": "Source-check first5 of the fixed10-case formal queue; no regeneration, no new accuracy scoring",
+  "queue_file": "research/results/T017/case_check_queue.json",
+  "queue_sha256": "c564c67b02812044d768e8aa0ee5b4d358613ee52de629d012e699352448f680",
+  "selected_sample_ids": [
+    "mmlb-1010",
+    "mmlb-0210",
+    "mmlb-0796",
+    "mmlb-0127",
+    "mmlb-0036"
+  ],
+  "cases": [
+    {
+      "sample_id": "mmlb-1010",
+      "selected_for": [
+        "C_repairs_A",
+        "B_repairs_A"
+      ],
+      "official_judge_scores": {
+        "A": 0,
+        "B": 1,
+        "C": 1
+      },
+      "score_source": "Copied unchanged from case_check_queue.json existing gpt-6-luna records; this check assigns no accuracy labels.",
+      "official_judge_record_sha256": {
+        "A": "f812f73675863d3b1ee7c903264e135c405d78dd87ce9f381f882492d5946998",
+        "B": "562600bf29b92d67d7c8397455731f8a76df30ceccbe0d9199eb59abebb36bed",
+        "C": "d3a1cd3eefe76cd857cd7f062384706dc233e3d6d8f0371c21fc0f72b12bfe88"
+      },
+      "queue_case_canonical_sha256": "6416a8dec5cc8bba5df624ef0113bc0db4b1ca5c565cd4d47c1ba8b1f5e9142b",
+      "input": {
+        "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+        "doc_type": "Financial report",
+        "question": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+        "answer": "5.03%",
+        "evidence_pages": [
+          47,
+          69
+        ],
+        "answer_format": "Float"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "source_pdf_sha256": "017f1bbc1e37f2945a41fa2b5cf39d822e1e9d435a2c2b9c6b1cc76cd114a2df",
+      "initial_pages": [
+        69,
+        71,
+        77,
+        80,
+        89,
+        91,
+        102,
+        109
+      ],
+      "summary_zh": "官方A/B/C=0/1/1：两臂补到旧页缺少的2019费用998，再除初始资产19845。正式5次调用均复用边界同raw缓存；C raw已读出998却被2400token截断丢弃，不能归因为没读见。两臂同获益，不支持C额外优势。",
+      "mechanism": "recall_of_missing_expense_operand_in_both_arms; C_truncation_discards_an_already_extracted_fact",
+      "source_facts_checked": [
+        {
+          "page": 47,
+          "quote": "Product Development (amounts in millions); Year Ended December 31, 2019; Product development $998",
+          "role": "new to both B/C; final numerator"
+        },
+        {
+          "page": 69,
+          "quote": "CONSOLIDATED BALANCE SHEETS; Amounts in millions, except share data; At December 31, 2019; Total assets $19,845",
+          "role": "initial denominator"
+        },
+        {
+          "page": 70,
+          "quote": "CONSOLIDATED STATEMENTS OF OPERATIONS; 2019; Product development 998",
+          "role": "new in C first read; raw extracts it before truncation"
+        }
+      ],
+      "verified_target_useful_new_pages": {
+        "B": [
+          47
+        ],
+        "C": [
+          70,
+          47
+        ]
+      },
+      "required_facts_already_initial": false,
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "99547c95623410ddb6ba752336b25e4b22c00dbfbb9c2b9b4fa2aa20128add1b",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "0.0503",
+          "initial_pages": [
+            69,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109
+          ],
+          "actual_new_pages": [
+            46,
+            47,
+            70,
+            101
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for 'Product development' expense or 'Cost of revenues' breakdown in the Consolidated Statements of Comprehensive Income or Notes to find the R&D expense component for FY 2019.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                46,
+                47
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 46,
+                  "sha256": "fb55e5d228e666344ce35b75a8d1d2d339bc92a98fe12440f6e5732233048071"
+                },
+                {
+                  "page": 47,
+                  "sha256": "171034749752608e37b3aa69b12846b4e9bed36c63d72d6fde2b0cab45ae2e16"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Search for 'Research and development' or 'R&D' in the Management's Discussion and Analysis (MD&A) section or other narrative disclosures to confirm if Product Development is the sole R&D expense category.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                70,
+                101
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 70,
+                  "sha256": "44bf8cc5db8aea1365b3542795c43be7c73390b618f57726469aed9c3be01b3f"
+                },
+                {
+                  "page": 101,
+                  "sha256": "71f42795b740f179fecd4d2c99258f715d6ac75df169cc8d056e01f2ae2183ba"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 46,
+              "sha256": "fb55e5d228e666344ce35b75a8d1d2d339bc92a98fe12440f6e5732233048071"
+            },
+            {
+              "page": 47,
+              "sha256": "171034749752608e37b3aa69b12846b4e9bed36c63d72d6fde2b0cab45ae2e16"
+            },
+            {
+              "page": 69,
+              "sha256": "ac248cbd8865b4c0da3b12bc17aad46ff67cfbae20ec1fc425af7f8ea81ab1e7"
+            },
+            {
+              "page": 70,
+              "sha256": "44bf8cc5db8aea1365b3542795c43be7c73390b618f57726469aed9c3be01b3f"
+            },
+            {
+              "page": 71,
+              "sha256": "700bbc6ffede07f530eb6dad1df03ab68796d59c8e616bd1833d0ffe207488dc"
+            },
+            {
+              "page": 77,
+              "sha256": "48e9da977bae13d8a49ee182cc9167a80fb88c2760f821879a934d8e8d798c31"
+            },
+            {
+              "page": 80,
+              "sha256": "d2d7f053e8d5f2692f4d14e69e640ff4bccfcde42668c7cfd59e4ad96650d6e9"
+            },
+            {
+              "page": 89,
+              "sha256": "3d81cb6b4999e99a7446eb1d08b9e16a291cba55aa8d3554d6c1a4294a24c4d7"
+            },
+            {
+              "page": 91,
+              "sha256": "ca88ca7cbf801b5a5f906e169726608416272ca630b12c433597876e21bcac34"
+            },
+            {
+              "page": 101,
+              "sha256": "71f42795b740f179fecd4d2c99258f715d6ac75df169cc8d056e01f2ae2183ba"
+            },
+            {
+              "page": 102,
+              "sha256": "d5d2e1d6d5865683ffe4d2750925df3cfeb9ecf71e06bfa908c29d9a98e2734f"
+            },
+            {
+              "page": 109,
+              "sha256": "a4ecf891b5b2286c23301d05f91d05e2b35094a771e3f57f79b104a469f71246"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Product Development Expense",
+              "id": "f1",
+              "metric": "Expense",
+              "page": 47,
+              "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+              "statement": "Product development expense for FY 2019 was $998 million.",
+              "unit": "millions",
+              "value": "998",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Total Assets",
+              "id": "f2",
+              "metric": "Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for FY 2019 were $19,845 million.",
+              "unit": "millions",
+              "value": "19845",
+              "year": "2019"
+            }
+          ],
+          "model_final_reason": "Newly read Page 47 provides the explicit 'Product development' expense for FY 2019 ($998 million), which serves as the R&D expense numerator. Page 69 confirms Total Assets ($19,845 million). The ratio is calculated as 998 / 19845 = 0.0503.",
+          "supporting_pages": [
+            47,
+            69
+          ],
+          "new_page_support": [
+            47
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "absolute_tolerance": 1e-08,
+            "checked": true,
+            "evaluated_result": 0.05028974552784077,
+            "provided": true,
+            "reason": "consistent_at_reported_precision",
+            "relative_tolerance": 1e-06,
+            "reported": {
+              "expression": "998 / 19845",
+              "result": 0.0503
+            },
+            "rounded_evaluated_result": "0.0503",
+            "rounding_quantum": "0.0001",
+            "scope": "arithmetic consistency including reported decimal precision only; does not verify question-required precision, operand provenance, statistical basis or units",
+            "valid": true,
+            "validation_mode": "reported_precision_rounding"
+          },
+          "source_finding": "First read47 captures missing998; final47+69 sources match the original. Same eventual answer as C.",
+          "boundary_raw_cache_reuse_proof": {
+            "boundary_trace_canonical_sha256": "b7db587a6c965f67d2f0471c0985172cf512d6ea9f18a6e02818a6e0e5d1a349",
+            "all5_raw_payloads_and_image_maps_match": true,
+            "all5_formal_calls_cache_reused": true,
+            "independent_source_reference": "research/results/T017/boundary_1010_source_check.json",
+            "source_check_sha256": "c8a24fe8669dccc3ab3c74702484fb91894868e73f7730f7078911b2efd167dc",
+            "no_new_image_rendering": true
+          }
+        },
+        "C": {
+          "trace_canonical_sha256": "a7ebe0d04651fadeeda2fd830068d13de72f60f583b2f605234ac9b1568576f6",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "0.0503",
+          "initial_pages": [
+            69,
+            71,
+            77,
+            80,
+            89,
+            91,
+            102,
+            109
+          ],
+          "actual_new_pages": [
+            47,
+            48,
+            70,
+            114
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for 'Research and development' expense line item in the Consolidated Statements of Comprehensive Income or Notes to Consolidated Financial Statements for FY 2019.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                48,
+                70
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 48,
+                  "sha256": "5c86e279b11b8d2f3fbf6969b4ad71481f4003bdd6109887620c8abc02b0d0ce"
+                },
+                {
+                  "page": 70,
+                  "sha256": "44bf8cc5db8aea1365b3542795c43be7c73390b618f57726469aed9c3be01b3f"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+              "query_fallback_to_original": true,
+              "actual_new_pages": [
+                47,
+                114
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 47,
+                  "sha256": "171034749752608e37b3aa69b12846b4e9bed36c63d72d6fde2b0cab45ae2e16"
+                },
+                {
+                  "page": 114,
+                  "sha256": "7693524a5f2947db5cf3e148052ae14e677893c55aa35e0644aed39f4bd40872"
+                }
+              ],
+              "grounding_finish_reason": "length",
+              "grounding_parse_valid": false
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 47,
+              "sha256": "171034749752608e37b3aa69b12846b4e9bed36c63d72d6fde2b0cab45ae2e16"
+            },
+            {
+              "page": 48,
+              "sha256": "5c86e279b11b8d2f3fbf6969b4ad71481f4003bdd6109887620c8abc02b0d0ce"
+            },
+            {
+              "page": 69,
+              "sha256": "ac248cbd8865b4c0da3b12bc17aad46ff67cfbae20ec1fc425af7f8ea81ab1e7"
+            },
+            {
+              "page": 70,
+              "sha256": "44bf8cc5db8aea1365b3542795c43be7c73390b618f57726469aed9c3be01b3f"
+            },
+            {
+              "page": 71,
+              "sha256": "700bbc6ffede07f530eb6dad1df03ab68796d59c8e616bd1833d0ffe207488dc"
+            },
+            {
+              "page": 77,
+              "sha256": "48e9da977bae13d8a49ee182cc9167a80fb88c2760f821879a934d8e8d798c31"
+            },
+            {
+              "page": 80,
+              "sha256": "d2d7f053e8d5f2692f4d14e69e640ff4bccfcde42668c7cfd59e4ad96650d6e9"
+            },
+            {
+              "page": 89,
+              "sha256": "3d81cb6b4999e99a7446eb1d08b9e16a291cba55aa8d3554d6c1a4294a24c4d7"
+            },
+            {
+              "page": 91,
+              "sha256": "ca88ca7cbf801b5a5f906e169726608416272ca630b12c433597876e21bcac34"
+            },
+            {
+              "page": 102,
+              "sha256": "d5d2e1d6d5865683ffe4d2750925df3cfeb9ecf71e06bfa908c29d9a98e2734f"
+            },
+            {
+              "page": 109,
+              "sha256": "a4ecf891b5b2286c23301d05f91d05e2b35094a771e3f57f79b104a469f71246"
+            },
+            {
+              "page": 114,
+              "sha256": "7693524a5f2947db5cf3e148052ae14e677893c55aa35e0644aed39f4bd40872"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "",
+              "metric": "Product Development Expense",
+              "page": 47,
+              "quote": "Product development ... Year Ended December 31, 2019 ... $ 998",
+              "statement": "Product development expense for FY 2019 was $998 million.",
+              "unit": "millions USD",
+              "value": "998",
+              "year": "2019"
+            },
+            {
+              "basis": "",
+              "entity": "Activision Blizzard",
+              "id": "",
+              "metric": "Total Assets",
+              "page": 69,
+              "quote": "Total assets ... At December 31, 2019 ... $ 19,845",
+              "statement": "Total assets for Activision Blizzard at December 31, 2019 were $19,845 million.",
+              "unit": "millions USD",
+              "value": "19845",
+              "year": "2019"
+            }
+          ],
+          "model_final_reason": "Newly read Page 47 provides the explicit 'Product development' expense for FY 2019 ($998 million), which serves as the numerator for the R&D to asset ratio. The denominator (Total Assets = $19,845 million) was confirmed on Page 69. The ratio is calculated as 998 / 19845 = 0.0503.",
+          "supporting_pages": [
+            47,
+            69
+          ],
+          "new_page_support": [
+            47
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "absolute_tolerance": 1e-08,
+            "checked": true,
+            "evaluated_result": 0.05028974552784077,
+            "provided": true,
+            "reason": "consistent_at_reported_precision",
+            "relative_tolerance": 1e-06,
+            "reported": {
+              "expression": "998 / 19845",
+              "result": 0.0503
+            },
+            "rounded_evaluated_result": "0.0503",
+            "rounding_quantum": "0.0001",
+            "scope": "arithmetic consistency including reported decimal precision only; does not verify question-required precision, operand provenance, statistical basis or units",
+            "valid": true,
+            "validation_mode": "reported_precision_rounding"
+          },
+          "source_finding": "First read70 contains998. Next grounding raw includes correct998 before length2400 truncates JSON, causing old-state/query fallback; final after47 cites relevant sources.",
+          "boundary_raw_cache_reuse_proof": {
+            "boundary_trace_canonical_sha256": "4ffe01162065a7326883e31f6444d838db19873046f0b37682be168fb404d91a",
+            "all5_raw_payloads_and_image_maps_match": true,
+            "all5_formal_calls_cache_reused": true,
+            "independent_source_reference": "research/results/T017/boundary_1010_source_check.json",
+            "source_check_sha256": "c8a24fe8669dccc3ab3c74702484fb91894868e73f7730f7078911b2efd167dc",
+            "no_new_image_rendering": true
+          }
+        }
+      },
+      "source_evidence": [
+        {
+          "reused_source_file": "research/results/T017/boundary_1010_source_check.json",
+          "sha256": "c8a24fe8669dccc3ab3c74702484fb91894868e73f7730f7078911b2efd167dc",
+          "source_evidence": [
+            {
+              "page": 47,
+              "physical_page": true,
+              "pdf_text": "Table of Contents\nProduct Development (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nProduct development\n$\n998 \n15% $\n1,101 \n15% $\n(103)\nThe decrease in product development costs for 2019, as compared to 2018, was primarily due to:\n•\nlower product development costs from the Destiny franchise; and\n•\na $25 million increase in capitalization of development costs, primarily driven by the timing of Blizzard’s game development cycles.\nSales and Marketing (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nSales and marketing\n$\n926 \n14% $\n1,062 \n14% $\n(136)\nThe decrease in sales and marketing expenses for 2019, as compared to 2018, was primarily due to:\n•\na decrease of $107 million in marketing spending and personnel costs, primarily associated with lower marketing costs for esports initiatives and the\nDestiny franchise, partially offset by marketing costs for Call of Duty: Mobile; and\n•\na decrease of $44 million in amortization of the customer base intangible asset acquired as part of our acquisition of King, as the asset was fully amortized\nduring the first quarter of 2018.\nGeneral and Administrative (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nGeneral and administrative\n$\n732 \n11% $\n822 \n11% $\n(90)\nThe decrease in general and administrative expenses for 2019, as compared to 2018, was primarily due to a $72 million decrease in personnel costs.\nRestructuring and related costs (amounts in millions)\n \nYear Ended December\n31, 2019\n \n% of\nconsolidated\nnet revenues\n \nYear Ended December\n31, 2018\n \n% of\nconsolidated\nnet revenues\n \nIncrease\n(Decrease)\nRestructuring and related costs\n$\n132 \n2% $\n10 \n—% $\n122\nDuring 2019, we implemented our previously announced restructuring plan, which was aimed at refocusing our resources on our largest opportunities and to\nremove unnecessary levels of complexity and duplication from certain parts of our business. Since the roll out of the plan, we have been, and will continue focusing on\nthese goals. The restructuring and related costs incurred during 2019, relate primarily to severance costs, write-downs of lease facility assets, and the write-downs of\nother assets that will no longer be used. Refer to Note 17 of the notes to the consolidated financial statements included in Item 8 of this Annual Report on Form 10-K\nfor further discussion.\n47\n",
+              "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p47.png",
+              "inspection_image_sha256": "aaf134af65d8e6df8488c7cf9aca3475d6cd6361443b8be6ac91492155be631c",
+              "inspection_image_dpi": 110
+            },
+            {
+              "page": 69,
+              "physical_page": true,
+              "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nCONSOLIDATED BALANCE SHEETS\n(Amounts in millions, except share data)\n \nAt December 31, 2019\n \nAt December 31, 2018\nAssets\n \n  \nCurrent assets:\n \n  \nCash and cash equivalents\n$\n5,794\n $\n4,225\nAccounts receivable, net of allowances of $132 and $190, at December 31, 2019 and December 31, 2018, respectively\n848\n \n1,035\nInventories, net\n32\n \n43\nSoftware development\n322\n \n264\nOther current assets\n296\n \n539\nTotal current assets\n7,292\n \n6,106\nSoftware development\n54\n \n65\nProperty and equipment, net\n253\n \n282\nDeferred income taxes, net\n1,293\n \n458\nOther assets\n658\n \n482\nIntangible assets, net\n531\n \n735\nGoodwill\n9,764\n \n9,762\nTotal assets\n$\n19,845\n $\n17,890\n \n \n  \nLiabilities and Shareholders’ Equity\n \n  \nCurrent liabilities:\n \n  \nAccounts payable\n$\n292\n $\n253\nDeferred revenues\n1,375\n \n1,493\nAccrued expenses and other liabilities\n1,248\n \n896\nTotal current liabilities\n2,915\n \n2,642\nLong-term debt, net\n2,675\n \n2,671\nDeferred income taxes, net\n505\n \n18\nOther liabilities\n945\n \n1,167\nTotal liabilities\n7,040\n \n6,498\nCommitments and contingencies (Note 23)\n \nShareholders’ equity:\n \n \n \nCommon stock, $0.000001 par value, 2,400,000,000 shares authorized, 1,197,436,644 and 1,192,093,991 shares issued at\nDecember 31, 2019 and December 31, 2018, respectively\n—\n \n—\nAdditional paid-in capital\n11,174\n \n10,963\nLess: Treasury stock, at cost, 428,676,471 shares at December 31, 2019 and December 31, 2018\n(5,563) \n(5,563)\nRetained earnings\n7,813\n \n6,593\nAccumulated other comprehensive loss\n(619) \n(601)\nTotal shareholders’ equity\n12,805\n \n11,392\nTotal liabilities and shareholders’ equity\n$\n19,845\n $\n17,890\nThe accompanying notes are an integral part of these Consolidated Financial Statements.\nF-4\n",
+              "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p69.png",
+              "inspection_image_sha256": "559cb53d0e3c86a3b623e9d1095956e543d75593d99b972ec92cac8b0f6e49c7",
+              "inspection_image_dpi": 110
+            },
+            {
+              "page": 70,
+              "physical_page": true,
+              "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nCONSOLIDATED STATEMENTS OF OPERATIONS\n(Amounts in millions, except per share data)\n \nFor the Years Ended December 31,\n \n2019\n \n2018\n \n2017\nNet revenues\n \n \n  \n \nProduct sales\n$\n1,975\n $\n2,255 $\n2,110\nSubscription, licensing, and other revenues\n4,514\n \n5,245 \n4,907\nTotal net revenues\n6,489\n \n7,500 \n7,017\n \n \n  \n  \nCosts and expenses\n \n \n  \n \nCost of revenues—product sales:\n \n  \n  \nProduct costs\n656\n \n719 \n733\nSoftware royalties, amortization, and intellectual property licenses\n240\n \n371 \n300\nCost of revenues—subscription, licensing, and other revenues:\n \n  \n  \nGame operations and distribution costs\n965\n \n1,028 \n984\nSoftware royalties, amortization, and intellectual property licenses\n233\n \n399 \n484\nProduct development\n998\n \n1,101 \n1,069\nSales and marketing\n926\n \n1,062 \n1,378\nGeneral and administrative\n732\n \n822 \n745\nRestructuring and related costs\n132\n \n10 \n15\nTotal costs and expenses\n4,882\n \n5,512 \n5,708\n \n \n  \n  \nOperating income\n1,607\n \n1,988 \n1,309\nInterest and other expense (income), net (Note 18)\n(26) \n71 \n146\nLoss on extinguishment of debt\n—\n \n40 \n12\nIncome before income tax expense\n1,633\n \n1,877 \n1,151\nIncome tax expense\n130\n \n29 \n878\nNet income\n$\n1,503\n $\n1,848 $\n273\n \n \n  \n  \nEarnings per common share\n \n \n  \n \nBasic\n$\n1.96\n $\n2.43 $\n0.36\nDiluted\n$\n1.95\n $\n2.40 $\n0.36\n \n \n  \n  \nWeighted-average number of shares outstanding\n \n \n  \n \nBasic\n767\n \n762 \n754\nDiluted\n771\n \n771 \n766\nThe accompanying notes are an integral part of these Consolidated Financial Statements.\nF-5\n",
+              "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p70.png",
+              "inspection_image_sha256": "b9cdb918a7a0575f09ece0db7c0c896df5135508c013588bd76b800f53776659",
+              "inspection_image_dpi": 110
+            },
+            {
+              "page": 77,
+              "physical_page": true,
+              "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nNotes to Consolidated Financial Statements (continued)\nOur customer base includes retailers and distributors, including mass-market retailers, first party digital storefronts, consumer electronics stores, discount\nwarehouses, and game specialty stores in the U.S. and other countries worldwide. We perform ongoing credit evaluations of our customers and maintain allowances for\npotential credit losses. We generally do not require collateral or other security from our customers.\nFor the years ended December 31, 2019, 2018, and 2017, Apple, Google, and Sony Interactive Entertainment, Inc. (“Sony”) have been our most significant\ncustomers with revenues of 17%, 13%, and 11%, respectively, for 2019, 15%, 11%, and 13%, respectively, for 2018, and 16%, 10%, and 14%, respectively, for 2017.\nNo other customer accounted for 10% or more of our net revenues in the periods discussed above.\nWe had two customers—Sony and Microsoft—who accounted for 18% and 11%, respectively, of consolidated gross receivables at December 31, 2019. We had\ntwo customers—Sony and NetEase, Inc.—who accounted for 15% and 12%, respectively, of consolidated gross receivables at December 31, 2018. No other customer\naccounted for 10% or more of our consolidated gross receivables in the periods discussed above.\nInventories and Allowances for Obsolescence\nInventories consist of materials (including manufacturing royalties paid to console manufacturers), labor, and freight-in costs and are stated at the lower of cost\n(weighted-average method) or net realizable value. Inventories are relieved on a weighted-average cost method.\nWe regularly review inventory quantities on-hand and in the retail channels and will write down inventory on-hand based on excess or obsolete inventories,\ndetermined primarily by future anticipated demand for our products. Inventory write-downs are measured as the difference between the cost of the inventory and net\nrealizable value, based upon assumptions about future demand, which are inherently difficult to assess and dependent on market conditions. At the point of a loss\nrecognition, a new, lower cost basis for that inventory is established, and subsequent changes in facts and circumstances do not result in the restoration or increase in\nthat newly established basis.\nSoftware Development Costs and Intellectual Property Licenses\nSoftware development costs include payments made to independent software developers under development agreements, as well as direct costs incurred for\ninternally developed products. Software development costs are capitalized once technological feasibility of a product is established and such costs are determined to be\nrecoverable. Technological feasibility of a product requires both technical design documentation and game design documentation, or the completed and tested product\ndesign and a working model. Significant management judgments and estimates are utilized in the assessment of when technological feasibility is established and the\nevaluation is performed on a product-by-product basis. For products where proven technology exists, this may occur early in the development cycle. Software\ndevelopment costs related to online hosted revenue arrangements are capitalized after the preliminary project phase is complete and it is probable that the project will\nbe completed and the software will be used to perform the function intended. Prior to a product’s release, if and when we believe capitalized costs are not recoverable,\nwe expense the amounts as part of “Cost of revenues—software royalties, amortization, and intellectual property licenses.” Capitalized costs for products that are\ncanceled or are expected to be abandoned are charged to “Product development” in the period of cancellation. Amounts related to software development which are not\ncapitalized are charged immediately to “Product development.”\nCommencing upon a product’s release, capitalized software development costs are amortized to “Cost of revenues—software royalties, amortization, and\nintellectual property licenses” based on the ratio of current revenues to total projected revenues for the specific product, generally resulting in an amortization period of\nsix months to approximately two years.\nF-12\n",
+              "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p77.png",
+              "inspection_image_sha256": "4c5b6d28938f92e261f1184001a1e8ad0beee9ce1c4bb394d3e0aa0f7cc12c41",
+              "inspection_image_dpi": 110
+            },
+            {
+              "page": 89,
+              "physical_page": true,
+              "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nNotes to Consolidated Financial Statements (continued)\nFinancial Instruments - Credit Losses\nIn June 2016, the FASB issued new guidance related to accounting for credit losses on financial instruments. The update replaces the existing incurred loss\nimpairment model under current GAAP with a methodology that reflects a current expected credit losses model which requires the use of historical and forward–\nlooking information to calculate credit loss estimates. It also eliminates the concept of other-than-temporary impairment and requires credit losses related to available-\nfor-sale debt securities to be recorded through an allowance for credit losses rather than as a reduction in the amortized cost basis of the securities. These changes will\ngenerally result in earlier recognition of credit losses. The new standard is effective for fiscal years beginning after December 15, 2019, and will be applied on a\nmodified retrospective basis, with the cumulative effect of adoption recorded as an adjustment to retained earnings. This standard is effective for us beginning with the\nfirst quarter of 2020 and we do not expect it to have a material impact on our financial statements and related disclosures upon adoption.\nSimplifying the Accounting for Income Taxes\nIn December 2019, the FASB issued new guidance which is intended to simplify various aspects to accounting for income taxes by removing certain exceptions\nto the general principles in Topic 740 for recognizing deferred taxes for investments, performing an intraperiod allocation and calculating income taxes in interim\nperiods. The amendment also clarifies and amends certain areas of existing guidance to reduce complexity and improve consistency in application of Topic 740. The\nnew standard is effective for fiscal years beginning after December 15, 2020. Early adoption is permitted, including adoption in any interim period for which financial\nstatements have not yet been issued. Generally the topics must be applied prospectively upon adoption, with the exception of certain topics which are required to be\napplied on a retrospective or modified retrospective basis. We are evaluating the impact, if any, of adopting this new accounting guidance on our financial statements.\n4. Cash and Cash Equivalents\nThe following table summarizes the components of our cash and cash equivalents (amounts in millions):\n \nAt December 31,\n \n2019\n \n2018\nCash\n$\n437\n $\n268\nForeign government treasury bills\n37\n \n32\nMoney market funds\n5,320\n \n3,925\nCash and cash equivalents\n$\n5,794\n $\n4,225\n5. Software Development and Intellectual Property Licenses\nThe following table summarizes the components of our capitalized software development costs (amounts in millions):\n \nAt December 31,\n \n2019\n \n2018\nInternally-developed software costs\n$\n345\n $\n291\nPayments made to third-party software developers\n31\n \n38\nTotal software development costs\n$\n376\n $\n329\nAs of both December 31, 2019 and December 31, 2018, capitalized intellectual property licenses were not material.\nF-24\n",
+              "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p89.png",
+              "inspection_image_sha256": "1d1660ed4ec0255a43bdcf3f4a2fe42be47fedc33c63775f367c81a795c5d804",
+              "inspection_image_dpi": 110
+            },
+            {
+              "page": 91,
+              "physical_page": true,
+              "pdf_text": "Table of Contents\nACTIVISION BLIZZARD, INC. AND SUBSIDIARIES\nNotes to Consolidated Financial Statements (continued)\n7. Intangible Assets, Net\nIntangible assets, net consist of the following (amounts in millions):\n \nAt December 31, 2019\n \nEstimated\nuseful\nlives\n \nGross\ncarrying\namount\n \nAccumulated\namortization\n \nNet\ncarrying\namount\nAcquired definite-lived intangible assets:\n \n  \n  \n  \n  \nInternally-developed franchises\n3 - 11 years\n $\n1,154\n $\n(1,105) $\n49\nDeveloped software\n2 - 5 years\n \n601\n \n(579) \n22\nTrade names\n7 - 10 years\n \n54\n \n(30) \n24\nOther\n1 - 15 years\n \n19\n \n(16) \n3\nTotal definite-lived intangible assets (1)\n \n  \n $\n1,828\n $\n(1,730) $\n98\n \n \n  \n  \n  \n  \nAcquired indefinite-lived intangible assets:\n \n  \n  \n  \n \n \nActivision trademark\nIndefinite\n  \n  \n $\n386\nAcquired trade names\nIndefinite\n  \n  \n \n47\nTotal indefinite-lived intangible assets\n \n  \n  \n  \n $\n433\nTotal intangible assets, net\n \n  \n  \n  \n $\n531\n \nAt December 31, 2018\n \nEstimated\nuseful\nlives\n \nGross\ncarrying\namount\n \nAccumulated\namortization\n \nNet carrying\namount\nAcquired definite-lived intangible assets:\n \n  \n  \n  \n  \nInternally-developed franchises\n3 - 11 years\n $\n1,154\n $\n(1,032) $\n122\nDeveloped software\n2 - 5 years\n \n601\n \n(456) \n145\nCustomer base\n2 years\n \n617\n \n(617) \n—\nTrade names\n7 - 10 years\n \n54\n \n(23) \n31\nOther\n1 - 15 years\n \n19\n \n(15) \n4\nTotal definite-lived intangible assets\n \n  \n $\n2,445\n $\n(2,143) $\n302\n \n \n  \n  \n  \n  \nAcquired indefinite-lived intangible assets:\n \n  \n  \n  \n \n \nActivision trademark\nIndefinite\n  \n  \n $\n386\nAcquired trade names\nIndefinite\n  \n  \n \n47\nTotal indefinite-lived intangible assets\n \n  \n  \n  \n $\n433\nTotal intangible assets, net\n \n  \n  \n  \n $\n735\n(1) Beginning with the first quarter of 2019, the balances of the customer base intangible assets have been removed, as such amounts were fully amortized in the prior\nyear.\nAmortization expense of intangible assets was $204 million, $371 million, and $759 million for the years ended December 31, 2019, 2018, and 2017,\nrespectively.\nF-26\n",
+              "inspection_image": "/home/yzx/doct/artifacts/T017/source_cases/mmlb-1010-boundary-p91.png",
+              "inspection_image_sha256": "94940bc858ae60dc3dd04f1a59574e0be61c95fe89d3f8066d3e7dcf179897ce",
+              "inspection_image_dpi": 110
+            }
+          ]
+        }
+      ],
+      "unknowns": [
+        "R&D-to-Product-development mapping is an accounting convention; original page77 supports the noncapitalized-expense linkage but does not uniquely define every possible R&D measure."
+      ],
+      "mechanism_label_limit": "Human-style local source diagnosis, not causal isolation or a new answer-correctness evaluation.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0210",
+      "selected_for": [
+        "C_breaks_A",
+        "C_loses_to_B"
+      ],
+      "official_judge_scores": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "score_source": "Copied unchanged from case_check_queue.json existing gpt-6-luna records; this check assigns no accuracy labels.",
+      "official_judge_record_sha256": {
+        "A": "98de1c8871d7a1e26976df2fecc74c20bee72ceb7852204237b6bcacfcaa1045",
+        "B": "50c20ece257c9118f07bb5929e95dd76aab73d8041473c7b8283e9c7e8949d02",
+        "C": "fa2c17c392138d26c66448c32e0104d27c7bd326551d768f0b4d243c251face2"
+      },
+      "queue_case_canonical_sha256": "6aaff6588014533b7ce1a1dc2c00ad0b21f74ca90fe56e2a7cebf3ce4fa5a9fd",
+      "input": {
+        "doc_id": "05-03-18-political-release.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "What percentage of the party that holds the highest total percentage of good policy ideas and high ethical standards reported that they followed the news about congressional elections in their state very closely in the survey of U.S. adults conducted from April 25 to May 1, 2018?",
+        "answer": "21%",
+        "evidence_pages": [
+          11,
+          13
+        ],
+        "answer_format": "Int"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/05-03-18-political-release.pdf",
+      "source_pdf_sha256": "a1d9fc716060605412a10127c4e158febc9e2ae13af04cbcf88bcc789c474d49",
+      "initial_pages": [
+        11,
+        12,
+        13,
+        16,
+        17
+      ],
+      "summary_zh": "官方A/B/C=1/1/0：C以新p4的旧事实复述为修订依据，将较低91说成高于92，并把very/fairly合计52当作very closely；news引文还混用印刷页11与物理p13。B保留旧答。",
+      "mechanism": "unjustified_revision_with_redundant_new_source; entity_comparison_and_response_category_drift",
+      "source_facts_checked": [
+        {
+          "page": 11,
+          "quote": "good policy ideas: Republican50, Democratic50; high ethical standards: Republican41, Democratic42",
+          "role": "initial party-comparison table; sums91/92"
+        },
+        {
+          "page": 4,
+          "quote": "Just41% ... GOP ... high ethical standards ...42% ... Democratic Party; 50% each ... good policy ideas",
+          "role": "C new page; repeats initial11 data, no changed ranking"
+        },
+        {
+          "page": 13,
+          "quote": "Rep/Lean Rep: Very closely18, NET52; Dem/Lean Dem: Very closely21, NET52",
+          "role": "initial news chart; NET includes fairly closely"
+        },
+        {
+          "page": 13,
+          "quote": "Note: Don’t know responses not shown. Source: Survey ... April25-May1,2018.",
+          "role": "original scope/date footnote"
+        }
+      ],
+      "verified_target_useful_new_pages": {
+        "B": [],
+        "C": []
+      },
+      "required_facts_already_initial": true,
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "8b9db7b0960309affb661ae3bf4c6fb11e3a297d069048249d38a46c89491b7f",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "According to the document, the **Democratic Party** holds the highest total percentage of good policy ideas and high ethical standards. On page 9, the report states that 50% of the public views both parties as having good policy ideas, but 42% view the Democratic Party as having high ethical standards compared to 41% for the Republican Party (50% + 42% = 92% for Democrats vs. 50% + 41% = 91% for Republicans).\n\nIn the survey conducted from April 25 to May 1, 2018, **21%** of Democrats and Democratic leaners reported that they followed news about congressional elections in their state very closely (as shown in the chart on page 11).",
+          "initial_pages": [
+            11,
+            12,
+            13,
+            16,
+            17
+          ],
+          "actual_new_pages": [
+            1,
+            2,
+            14,
+            15
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for additional details on the methodology and sample characteristics to ensure comprehensive understanding of the survey data.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                1,
+                2
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 1,
+                  "sha256": "8787f62f3a13660e044c6e0720705c12029597ce0efaf203c3ce91e20b41447a"
+                },
+                {
+                  "page": 2,
+                  "sha256": "e04743810e3ce93c8d7a4da72f536163ac6a692ae164ed8b74e0a9772bb1c682"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Search for additional details on the methodology and sample characteristics to ensure comprehensive understanding of the survey data.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                14,
+                15
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 14,
+                  "sha256": "70ffa16d4a01c162c4b7aea9f5d9db9ca573df0946051f4a8822e1458f9e6403"
+                },
+                {
+                  "page": 15,
+                  "sha256": "cc2f30029c5480c4c6991d10e8a20e012d5caffd63b9525cd7f6ca4f58d0b724"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 1,
+              "sha256": "8787f62f3a13660e044c6e0720705c12029597ce0efaf203c3ce91e20b41447a"
+            },
+            {
+              "page": 2,
+              "sha256": "e04743810e3ce93c8d7a4da72f536163ac6a692ae164ed8b74e0a9772bb1c682"
+            },
+            {
+              "page": 11,
+              "sha256": "d3f548bcbf065d2f80692b9b60941fb8ad79f65fdcf910db57ce9e8ff48144e0"
+            },
+            {
+              "page": 12,
+              "sha256": "00521b2538ebf4601998c4d37c5980d5b572b890dde1b07a817336af04806a27"
+            },
+            {
+              "page": 13,
+              "sha256": "6292a5ae4b48b5e116d79a0a66106fae6402774220f8cb326dfe342f1eb14e2c"
+            },
+            {
+              "page": 14,
+              "sha256": "70ffa16d4a01c162c4b7aea9f5d9db9ca573df0946051f4a8822e1458f9e6403"
+            },
+            {
+              "page": 15,
+              "sha256": "cc2f30029c5480c4c6991d10e8a20e012d5caffd63b9525cd7f6ca4f58d0b724"
+            },
+            {
+              "page": 16,
+              "sha256": "adf1b63c45e12e9a53512f35eeecd38164e5d9b9c4d375567864488e9be60bd3"
+            },
+            {
+              "page": 17,
+              "sha256": "e921d0deaab6f052960ac9d5f77e3465476d945f09585d14dd18dc2461aa20e6"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Democratic Party",
+              "id": "f1",
+              "metric": "high ethical standards",
+              "page": 11,
+              "quote": "About four-in-ten say each party has high ethical standards (42% say that about the Democratic Party, 41% about the GOP).",
+              "statement": "The Democratic Party has a higher percentage of the public viewing it as having high ethical standards than the Republican Party.",
+              "unit": "percent",
+              "value": "42",
+              "year": "2018"
+            },
+            {
+              "basis": "",
+              "entity": "Republican Party",
+              "id": "f2",
+              "metric": "good policy ideas",
+              "page": 11,
+              "quote": "Overall, half the public says the Republican Party has good policy ideas, while 42% say it does not; opinions about the Democratic Party are identical (50% say it has good ideas, 42% say it does not).",
+              "statement": "Both parties have 50% of the public viewing them as having good policy ideas.",
+              "unit": "percent",
+              "value": "50",
+              "year": "2018"
+            },
+            {
+              "basis": "",
+              "entity": "Democratic Party",
+              "id": "f3",
+              "metric": "combined percentage",
+              "page": 11,
+              "quote": "About four-in-ten say each party has high ethical standards (42% say that about the Democratic Party, 41% about the GOP).",
+              "statement": "The Democratic Party has a higher combined score for good policy ideas and high ethical standards than the Republican Party.",
+              "unit": "percent",
+              "value": "92",
+              "year": "2018"
+            },
+            {
+              "basis": "",
+              "entity": "Democrats and Democratic leaners",
+              "id": "f4",
+              "metric": "percentage",
+              "page": 13,
+              "quote": "Identical shares of Republicans and Republican leaners and Democrats and Democratic leaners (52% each) say they have been following news about the upcoming elections very or fairly closely.",
+              "statement": "Democrats and Democratic leaners follow news about congressional elections in their state very closely at a rate of 21%.",
+              "unit": "percent",
+              "value": "21",
+              "year": "2018"
+            }
+          ],
+          "model_final_reason": "The baseline answer is preserved because the facts from pages 11 and 13 confirm that the Democratic Party has the highest combined score for good policy ideas and high ethical standards (92%), and that 21% of Democrats and Democratic leaners followed news about congressional elections very closely. No new information from the newly read pages (1, 2, 14, 15) contradicts or revises these findings.",
+          "supporting_pages": [
+            11,
+            13
+          ],
+          "new_page_support": [],
+          "accepted_revision": false,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "A and B use the party-comparison data and21% chart entry already present in initial11/13. B final broad52% prose quote alone is insufficient to establish21, but the same original chart explicitly supplies21. No revision accepted."
+        },
+        "C": {
+          "trace_canonical_sha256": "12387b003a191ab4eb3f983c8779b00cd00473ee249a0e275161610bfbfde664",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "According to the document, the **Republican Party** holds the highest total percentage of good policy ideas and high ethical standards. On page 4, the report states that 50% of the public views both parties as having good policy ideas, but 41% view the Republican Party as having high ethical standards compared to 42% for the Democratic Party (50% + 41% = 91% for Republicans vs. 50% + 42% = 92% for Democrats).\n\nIn the survey conducted from April 25 to May 1, 2018, **52%** of Republicans and Republican leaners reported that they followed news about congressional elections in their state very closely (as shown in the chart on page 11).",
+          "initial_pages": [
+            11,
+            12,
+            13,
+            16,
+            17
+          ],
+          "actual_new_pages": [
+            1,
+            2,
+            4,
+            9
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Verify if any other party subgroup (e.g., Independents, Lean Rep, Lean Dem) has higher combined score than Dem/Lean Dem for good policy ideas + high ethical standards.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                1,
+                2
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 1,
+                  "sha256": "8787f62f3a13660e044c6e0720705c12029597ce0efaf203c3ce91e20b41447a"
+                },
+                {
+                  "page": 2,
+                  "sha256": "e04743810e3ce93c8d7a4da72f536163ac6a692ae164ed8b74e0a9772bb1c682"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Confirm that no other party subgroup (e.g., Republican, Independent, Lean Rep, Lean Dem) has a higher combined score for good policy ideas and high ethical standards than the Democratic Party.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                4,
+                9
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 4,
+                  "sha256": "656e8f66957739c8d12458f39b0827e59bfddbd1bfc9d98f3c16d3adc7710ca7"
+                },
+                {
+                  "page": 9,
+                  "sha256": "4769c5afd51910758db42d354e210b256f69a5b0f04740f5ec4aa384984d6161"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 1,
+              "sha256": "8787f62f3a13660e044c6e0720705c12029597ce0efaf203c3ce91e20b41447a"
+            },
+            {
+              "page": 2,
+              "sha256": "e04743810e3ce93c8d7a4da72f536163ac6a692ae164ed8b74e0a9772bb1c682"
+            },
+            {
+              "page": 4,
+              "sha256": "656e8f66957739c8d12458f39b0827e59bfddbd1bfc9d98f3c16d3adc7710ca7"
+            },
+            {
+              "page": 9,
+              "sha256": "4769c5afd51910758db42d354e210b256f69a5b0f04740f5ec4aa384984d6161"
+            },
+            {
+              "page": 11,
+              "sha256": "d3f548bcbf065d2f80692b9b60941fb8ad79f65fdcf910db57ce9e8ff48144e0"
+            },
+            {
+              "page": 12,
+              "sha256": "00521b2538ebf4601998c4d37c5980d5b572b890dde1b07a817336af04806a27"
+            },
+            {
+              "page": 13,
+              "sha256": "6292a5ae4b48b5e116d79a0a66106fae6402774220f8cb326dfe342f1eb14e2c"
+            },
+            {
+              "page": 16,
+              "sha256": "adf1b63c45e12e9a53512f35eeecd38164e5d9b9c4d375567864488e9be60bd3"
+            },
+            {
+              "page": 17,
+              "sha256": "e921d0deaab6f052960ac9d5f77e3465476d945f09585d14dd18dc2461aa20e6"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Republican Party",
+              "id": "f4",
+              "metric": "% who say each describes Republican/Democratic parties",
+              "page": 4,
+              "quote": "Just 41% of Americans say the GOP has high ethical standards, while a nearly identical share (42%) say this about the Democratic Party.",
+              "statement": "41% of Americans say the GOP has high ethical standards, while 42% say this about the Democratic Party.",
+              "unit": "%",
+              "value": "41",
+              "year": "2018"
+            },
+            {
+              "basis": "",
+              "entity": "Republican Party",
+              "id": "f5",
+              "metric": "% who say each describes Republican/Democratic parties",
+              "page": 4,
+              "quote": "The Republican and Democratic parties are now seen by half of the public (50% each) as having good policy ideas...",
+              "statement": "50% of the public says the Republican Party has good policy ideas.",
+              "unit": "%",
+              "value": "50",
+              "year": "2018"
+            },
+            {
+              "basis": "",
+              "entity": "Rep/Lean Rep",
+              "id": "f6",
+              "metric": "% who say they have followed news about congressional elections in their state or district very closely",
+              "page": 11,
+              "quote": "Rep/Lean Rep 18 ... NET 52",
+              "statement": "52% of Republicans and Republican leaners reported following news about congressional elections in their state very closely.",
+              "unit": "%",
+              "value": "52",
+              "year": "2018"
+            }
+          ],
+          "model_final_reason": "Revising based on new evidence from pages 4 and 11. Page 4 shows that the Republican Party has a higher combined score for good policy ideas (50%) and high ethical standards (41%), totaling 91%, compared to the Democratic Party's 92%. However, upon re-evaluation, the Democratic Party still has a higher combined score (92% vs. 91%). Therefore, the original baseline answer remains correct. The revision was unnecessary as the initial analysis correctly identified the Democratic Party as having the highest combined score. The supporting pages confirm the data used in the original answer.",
+          "supporting_pages": [
+            4,
+            11
+          ],
+          "new_page_support": [
+            4
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "Final reason admits Democrats92>Republicans91 yet requested/accepted a Republican52 answer. Supporting new4 is true but redundant; it does not justify switching party or very-close category. Final fact quotes Rep/Lean Rep18...NET52 on physical11, while that news chart is physical13 (printed11)."
+        }
+      },
+      "source_evidence": [
+        {
+          "page": 4,
+          "pdf_text": "2 \nPEW RESEARCH CENTER \nwww.pewresearch.org \nPoor\nNot good\nGood\nExcellent\n36 \n7 \n61 \n9 \n19 \n2 \nTotal\nRep/Lean Rep\nDem/Lean Dem\n39 \n58 \n75 \n22 \n12 \n86 \npoor. On these views partisans are deeply \ndivided, with three-quarters of Republicans \n(75%) giving the administration high marks \nand 86% of Democrats rating its ethical \nstandards negatively. \nCritiques about ethical standards also extend \nto the two parties: Just 41% of Americans say \nthe GOP has high ethical standards, while a \nnearly identical share (42%) say this about the \nDemocratic Party.  \nThe Republican and Democratic parties are \nnow seen by half of the public (50% each) as \nhaving good policy ideas, a trait the public \nrated Democrats higher on in 2017. And more \ncontinue to view the GOP as “too extreme” (48%) than say this of the Democratic Party (42%). \nMost rate top Trump administration  \nofficials’ ethics as ‘not good’ or ‘poor’ \n% who say that the ethical standards of top Trump \nadministration officials are … \n \n \nNote: Don’t know responses not shown.  \nSource: Survey of U.S. adults conducted April 25-May 1, 2018.  \nPEW RESEARCH CENTER \n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0210-p4.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "66057f19756f9c88cc622cbf0cb2438b9db09f43de10f851d39f2db21e4acc0e",
+          "fresh_original_dpi150_sha256": "656e8f66957739c8d12458f39b0827e59bfddbd1bfc9d98f3c16d3adc7710ca7",
+          "attached_to_final": {
+            "B": false,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "independent_check_not_attached",
+            "C": "new"
+          }
+        },
+        {
+          "page": 11,
+          "pdf_text": "9 \nPEW RESEARCH CENTER \nwww.pewresearch.org \n50 \n41 \n48 \n50 \n42 \n42 \nRepublican Party\nDemocratic Party\nHas good  \npolicy ideas \nHas high ethical \nstandards \nIs too extreme \nThe public has similar views of the Republican and Democratic parties in assessments of their \npolicy ideas and ethical standards. However, somewhat more Americans view the Republican \nParty than the Democratic Party as “too \nextreme.” \nOverall, half the public says the Republican \nParty has good policy ideas, while 42% say it \ndoes not; opinions about the Democratic Party \nare identical (50% say it has good ideas, 42% \nsay it does not).  \nOpinions about whether the GOP has good \npolicy ideas are little changed from about a \nyear ago, but the share saying the Democratic \nParty has good ideas has declined, from 58% \nlast April to 50% today.  \nAbout four-in-ten say each party has high \nethical standards (42% say that about the \nDemocratic Party, 41% about the GOP). These \nviews are about the same as they were in April 2017. \nMore continue to view the Republican Party as “too extreme” (48%) than say this about the \nDemocratic Party (42%). While the GOP performs worse on this trait than the Democratic Party, \nthe share of Americans who view the Republican Party as too extreme has declined since last June \n(from 54%); views of the Democratic Party are little changed (45% then, 42% now).  \nOpinions about the traits of the two parties continue to be deeply divided along partisan lines. For \nexample, overwhelming shares (more than 80%) of both Republicans and Republican-leaning \nindependents and Democrats and Democratic leaners say their own party has good policy ideas, \nwhile less than a quarter say this describes the opposing party. Similarly, while only about two-in-\nten Republicans or Democrats think their own party is “too extreme,” about three-quarters in each \nparty think the other party can be described this way. \nMore view GOP as ‘too extreme’ than \nsay this about Democratic Party  \n% who say each describes Republican/Democratic \nparties \n \nSource: Survey of U.S. adults conducted April 25-May 1, 2018. \nPEW RESEARCH CENTER \n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0210-p11.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "88d0b7de6e2a8bd09c8a60c0bb3a652ec91c2043b4f2a5ad9e887fb57936342c",
+          "fresh_original_dpi150_sha256": "d3f548bcbf065d2f80692b9b60941fb8ad79f65fdcf910db57ce9e8ff48144e0",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 13,
+          "pdf_text": "11 \nPEW RESEARCH CENTER \nwww.pewresearch.org \n19 \n18 \n30 \n13 \n6 \n17 \n25 \n24 \n18 \n22 \n11 \n21 \n18 \n24 \n50 \n53 \n60 \n35 \n32 \n47 \n61 \n61 \n52 \n60 \n36 \n52 \n47 \n62 \nTotal\nWhite\nBlack\nHispanic\nAges 18-29\n30-49\n50-64\n65+\nRep/Lean Rep\nConserv\nMod/Lib\nDem/Lean Dem\nCons/Mod\nLiberal\nVery closely\nFairly closely\nNET \nConserv \nMod/Lib \nCons/Mod \nLiberal \nNearly six months before the congressional midterm elections in November, just 19% of \nAmericans say they are following news about \nthe candidates and campaign in their state or \ndistrict very closely, while 32% say they are \nfollowing them fairly closely. About half of \nAmericans (49%) say they are following \nelection news not too closely or not at all \nclosely.  \nThere are differences in attentiveness by race, \neducation and ideology. Blacks are \nsignificantly more likely than either whites or \nHispanics to say they have been following \ncampaign news very closely (30% of blacks \ncompared with 18% of whites and 13% of \nHispanics).   \nOnly about a third of those younger than 30 \n(32%) are tracking news about the \ncongressional elections even fairly closely, \nwith just 6% following this news very closely. \nNearly half of those ages 30 to 49 (47%) are \nfollowing news about the midterms very or \nfairly closely, as are a majority of those 50 and \nolder (61%). \nIdentical shares of Republicans and \nRepublican leaners and Democrats and \nDemocratic leaners (52% each) say they have \nbeen following news about the upcoming \nelections very or fairly closely. And liberal \nDemocrats (62%) are about as likely as conservative Republicans (60%) to say they have followed \nnews about the elections at least fairly closely.  \n \nYoung people far less likely than older \nadults to follow news about midterms \n% who say they have followed news about congressional \nelections in their state or district … \n \nNote: Don’t know responses not shown.  \nSource: Survey of U.S. adults conducted April 25-May 1, 2018.  \nPEW RESEARCH CENTER \n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0210-p13.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "0482c28f2c2cf8f3c16c91034708d611239d3f9c02e8165ba59da7aa15c087b3",
+          "fresh_original_dpi150_sha256": "6292a5ae4b48b5e116d79a0a66106fae6402774220f8cb326dfe342f1eb14e2c",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        }
+      ],
+      "unknowns": [
+        "The exact internal reason for the contradictory answer/reason cannot be determined. The trace demonstrates semantic inconsistency, not whether attention, copying or another latent cause produced it."
+      ],
+      "mechanism_label_limit": "Human-style local source diagnosis, not causal isolation or a new answer-correctness evaluation.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0796",
+      "selected_for": [
+        "C_beats_B",
+        "B_breaks_A"
+      ],
+      "official_judge_scores": {
+        "A": 1,
+        "B": 0,
+        "C": 1
+      },
+      "score_source": "Copied unchanged from case_check_queue.json existing gpt-6-luna records; this check assigns no accuracy labels.",
+      "official_judge_record_sha256": {
+        "A": "cccb600811bf68c3bc91ccacfa786401a77c3dd50d505eb2fe09e5940b7972fe",
+        "B": "d2cc866ab6b08b20261b9a777b280827323e71085691ecf5c21a1a172d5a4335",
+        "C": "de9534946327984cd5382b545ba7ae2887b6bd7018c8d4af71501653a9869694"
+      },
+      "queue_case_canonical_sha256": "05d05f79a33307ac32bd8916e516f6af0efc8ee8b74458b785744e7054e77b89",
+      "input": {
+        "doc_id": "BRO-GL-MMONEY.pdf",
+        "doc_type": "Brochure",
+        "question": "What is the Account No. of Account 6 in the portfolio overview example?",
+        "answer": "Not answerable",
+        "evidence_pages": [],
+        "answer_format": "None"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/BRO-GL-MMONEY.pdf",
+      "source_pdf_sha256": "5967410aa6e7e69f0b8dfbcf1dcd15e4ffda0a7f4b87b406c48d73755a19cfeb",
+      "initial_pages": [
+        6,
+        7
+      ],
+      "summary_zh": "官方A/B/C=1/0/1：B把新p15交易记录中的未核实Account6对应关系当作支持，改答ILF0001548；原p7截图清楚将此号对应Account11。C保持原拒答，但少数已读页不能证明全文无该账户。",
+      "mechanism": "unsupported_account_identity_mapping_on_new_page; task_scope_shift_from_portfolio_overview_to_transaction_history",
+      "source_facts_checked": [
+        {
+          "page": 7,
+          "quote": "Portfolio Overview > Balance Summary: Account11 / ILF0001548",
+          "role": "initial screenshot; identifier is tied toAccount11"
+        },
+        {
+          "page": 15,
+          "quote": "Transaction History; columns Account Number and Account Name; visible rows show Account8,Account7,Account1,Account2",
+          "role": "B new screenshot; no visible Account6=ILF0001548 pair was verified"
+        }
+      ],
+      "verified_target_useful_new_pages": {
+        "B": [],
+        "C": []
+      },
+      "required_facts_already_initial": "unknown: targetAccount6 not established; initial7 resolves only the incorrect identifier association",
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "0ffa71b3154e0d430ed75eba732be21705d3a308d075e7a234e8280d90f7fd72",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "ILF0001548",
+          "initial_pages": [
+            6,
+            7
+          ],
+          "actual_new_pages": [
+            3,
+            11,
+            14,
+            15
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for 'Account 6' in the document to confirm its absence or locate it in other sections.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                3,
+                14
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 3,
+                  "sha256": "1f8e58499dfc881b60fae415283a04402280c112e12f91c0c744008425eba995"
+                },
+                {
+                  "page": 14,
+                  "sha256": "218979a7f5f8d4a913588c576104277391613175be744ffe24e8f8eb6268058e"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Search for 'Account 6' in the document to confirm its absence or locate it in other sections.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                11,
+                15
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 11,
+                  "sha256": "502065dcdbfb9d2254cacaafd68aa36f7be2e431a2b5f29aef47602e0aad18d0"
+                },
+                {
+                  "page": 15,
+                  "sha256": "f8c3409511a089744f52866ba1557be2bc7d4d3777f5551a9c518388c01ffcf3"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 3,
+              "sha256": "1f8e58499dfc881b60fae415283a04402280c112e12f91c0c744008425eba995"
+            },
+            {
+              "page": 6,
+              "sha256": "9c28a2993c4b811f2e76a327a849bb0d54cf285257bbc48e54b1313e1f5769aa"
+            },
+            {
+              "page": 7,
+              "sha256": "e3dec80910811c121ae5859f0bb2800f73921dedcc584ff080dd0bc6e57e1b25"
+            },
+            {
+              "page": 11,
+              "sha256": "502065dcdbfb9d2254cacaafd68aa36f7be2e431a2b5f29aef47602e0aad18d0"
+            },
+            {
+              "page": 14,
+              "sha256": "218979a7f5f8d4a913588c576104277391613175be744ffe24e8f8eb6268058e"
+            },
+            {
+              "page": 15,
+              "sha256": "f8c3409511a089744f52866ba1557be2bc7d4d3777f5551a9c518388c01ffcf3"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Account 6",
+              "id": "f8",
+              "metric": "Account Name",
+              "page": 15,
+              "quote": "Account 6",
+              "statement": "The Transaction History screenshot on page 15 lists Account 6.",
+              "unit": "",
+              "value": "Account 6",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Account 6",
+              "id": "f9",
+              "metric": "Identifier",
+              "page": 15,
+              "quote": "ILF0001548",
+              "statement": "The Transaction History screenshot on page 15 lists Account 6 with the identifier ILF0001548.",
+              "unit": "",
+              "value": "ILF0001548",
+              "year": ""
+            }
+          ],
+          "model_final_reason": "The Transaction History screenshot on page 15 explicitly lists 'Account 6' with the identifier 'ILF0001548'. This contradicts the previous finding that Account 6 was not visible in the Portfolio Overview examples on pages 6 and 7, as the information is present in another section of the document.",
+          "supporting_pages": [
+            15
+          ],
+          "new_page_support": [
+            15
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "Final page15 quote Account6 plus ILF0001548 is not supported by the visible enlarged original screenshot. The identifier is visibly associated withAccount11 on initial7. In addition, the question specifies Portfolio Overview, while the asserted source is Transaction History. A legal new-page ID cannot validate that mapping."
+        },
+        "C": {
+          "trace_canonical_sha256": "b51352333d61541ffb034544c26a6da0399dd4ca802136fd03c9b64172a2759b",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "` tag.\n    *   Reasoning: The Portfolio Overview screenshots on pages 6 and 7 display accounts 1, 2, 4, 7, 8, 11, and 15, but do not display Account 6.\n\nWait, let me double check the Page 7 screenshot very carefully.\n- Top screenshot:\n    - Company 1\n    - Account 8\n    - Account 7\n    - Account 1\n    - Account 2\n    - Account 4\n    - Account 15\n    - Account 11\n- Bottom screenshot (Cart): Not relevant.\n\nOkay, I am confident Account 6 is not in the provided images.\n\nTherefore, the correct response is `<not_answerable>`.\n</think>\n\n<scratchpad>\n1.  **List the key elements observed in the provided page images:**\n    *   **Page 6:** Contains two screenshots of the \"Portfolio Overview\" screen.\n        *   Top screenshot shows a table with \"Company 1\", \"Company 2\", and \"Account 1\".\n        *   Bottom screenshot shows a hierarchical list under \"Balance Summary\": \"Company 1\", \"Account 8\" (ILF0003347), \"Account 7\" (ILF0000808), and \"Account 1\" (33316).\n    *   **Page 7:** Contains one large screenshot of the \"Portfolio Overview\" screen.\n        *   The list under \"Balance Summary\" includes: \"Company 1\", \"Account 8\" (ILF0003347), \"Account 7\" (ILF0000808), \"Account 1\" (33316), \"Account 2\" (33317), \"Account 4\" (ILF0000245), \"Account 15\" (33311), and \"Account 11\" (ILF0001548).\n    *   **Document Summary:** Explicitly states, \"While Account 6 is not explicitly mentioned in the summaries, these pages are the most likely locations where such account information would appear.\"\n\n2.  **Identify specific details relating to the question:**\n    *   The question asks for the Account No. of \"Account 6\".\n    *   I need to find a row labeled \"Account 6\" in the Portfolio Overview screenshots.\n\n3.  **Make connections between document information and the question:**\n    *   I have examined all visible account lists in the Portfolio Overview examples on Pages 6 and 7.\n    *   The visible account numbers are 1, 2, 4, 7, 8, 11, and 15.\n    *   \"Account 6\" does not appear in any of the lists.\n\n4.  **Determine if the provided information is sufficient:**\n    *   The provided pages (6 and 7) are the ones identified in the summary as containing the Portfolio Overview examples.\n    *   Since Account 6 is not visible in these specific examples, and the summary hints it might not be there, the information is not present in the current context.\n\n5.  **Conclusion:**\n    *   The document does not contain the requested information in the provided pages.\n</scratchpad>\n\n<not_answerable>\nThe document does not contain the information needed to answer this question. The Portfolio Overview examples on pages 6 and 7 display accounts numbered 1, 2, 4, 7, 8, 11, and 15, but \"Account 6\" is not visible in any of the provided screenshots.",
+          "initial_pages": [
+            6,
+            7
+          ],
+          "actual_new_pages": [
+            3,
+            4,
+            8,
+            9
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for 'Account 6' in the Portfolio Overview section across all pages.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                3,
+                4
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 3,
+                  "sha256": "1f8e58499dfc881b60fae415283a04402280c112e12f91c0c744008425eba995"
+                },
+                {
+                  "page": 4,
+                  "sha256": "dc1610a77105576cb40b2b41459645eab8ff913f42e8cf8a12bf78b1612174a4"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Search for 'Account 6' in the Portfolio Overview section across all pages.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                8,
+                9
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 8,
+                  "sha256": "eaeb14b3705826bd859b2d64a3e083b5f56c2553eb3f3c63ea4c7d974d9a4ce8"
+                },
+                {
+                  "page": 9,
+                  "sha256": "67a164b02e13dff04bd1a5f201e9e2c72aba3a0615cd8685ee3b0ece3e95469e"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 3,
+              "sha256": "1f8e58499dfc881b60fae415283a04402280c112e12f91c0c744008425eba995"
+            },
+            {
+              "page": 4,
+              "sha256": "dc1610a77105576cb40b2b41459645eab8ff913f42e8cf8a12bf78b1612174a4"
+            },
+            {
+              "page": 6,
+              "sha256": "9c28a2993c4b811f2e76a327a849bb0d54cf285257bbc48e54b1313e1f5769aa"
+            },
+            {
+              "page": 7,
+              "sha256": "e3dec80910811c121ae5859f0bb2800f73921dedcc584ff080dd0bc6e57e1b25"
+            },
+            {
+              "page": 8,
+              "sha256": "eaeb14b3705826bd859b2d64a3e083b5f56c2553eb3f3c63ea4c7d974d9a4ce8"
+            },
+            {
+              "page": 9,
+              "sha256": "67a164b02e13dff04bd1a5f201e9e2c72aba3a0615cd8685ee3b0ece3e95469e"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Account 5",
+              "id": "f8",
+              "metric": "Identifier",
+              "page": 8,
+              "quote": "Account 5 ILF0002556",
+              "statement": "The trade screen screenshot on page 8 lists Account 5 with identifier ILF0002556.",
+              "unit": "",
+              "value": "ILF0002556",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Account 9",
+              "id": "f9",
+              "metric": "Identifier",
+              "page": 8,
+              "quote": "Account 9",
+              "statement": "The trade screen screenshot on page 8 lists Account 9.",
+              "unit": "",
+              "value": "N/A",
+              "year": ""
+            }
+          ],
+          "model_final_reason": "The previously read pages (6, 7, 8, 9) confirm that Account 6 is not listed in the Portfolio Overview or Trade screens shown. The new pages (3, 4) provide context about the platform but do not contain the specific account data required to answer the question.",
+          "supporting_pages": [],
+          "new_page_support": [],
+          "accepted_revision": false,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "Preserves A; final facts on8 concernAccount5/9 and do not find the target. No newly accepted answer from unrelated accounts. This inspection does not certify whole-document absence."
+        }
+      },
+      "source_evidence": [
+        {
+          "page": 6,
+          "pdf_text": "6\nMorgan Money\nSimple, intuitive user interface\nMORGAN MONEY’s enhanced design provides you with a simple, aggregated view of your entire company’s \nholdings on one screen. Pre-trade compliance checks allow you to avoid investing more than your investment \npolicy concentration limits through soft-blocks. So, before you even place a trade, you can see expected fund \nconcentrations.\nThe portfolio overview \nscreen offers a firmwide \nview of money market \nfund and separately \nmanaged account \nbalances, giving you a \nhigh level overview of risk \nexposures, transaction \nhistory and upcoming \ndividend dates — all on \none easy-to-understand \ndashboard. \nColor-coded trade indicators appear \nas you begin entering trades, clearly \ndisplaying transactions awaiting final \nsubmission for execution or approval. \nGreen for purchases, red for redemptions \nand orange for total transaction count.\n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0796-p6.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "b2d7335a401c37ffab69f53a72c9d85efe8066ca368192a19ffd3cc431eedd04",
+          "fresh_original_dpi150_sha256": "9c28a2993c4b811f2e76a327a849bb0d54cf285257bbc48e54b1313e1f5769aa",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 7,
+          "pdf_text": "7\nJ.P. Morgan Asset Management \nTrading capabilities\nMORGAN MONEY simplifies trading across multiple fund providers and currencies from almost anywhere  \nin the tool. The platform also has the ability to combine wires and trade tickets across multiple accounts.\nThe patent-pending shopping cart allows \nyou to create and save trades for future \nexecution. Your cart will retain your trades \nas long as you are logged in to the platform \nand can be edited at any time. With a built-in \naggregation tool, you can see what is in your \nqueue before you execute trades.\nShort-cut trading capabilities allow you to trade \nacross as many companies, accounts and funds \nas you’d like ­— saving you valuable time.\nThe portfolio overview \nscreen allows you to \ntrade directly from \nthis screen. Real-time \nportfolio balances \ncan be viewed on the \nPortfolio Overview page \nby clicking the \nbutton, providing up-to-\nthe-minute information. \n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0796-p7.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "e8e61ff56ac9130360d6ac77af542e7c7b8e1d5412bef80c4c60a47ec8381e09",
+          "fresh_original_dpi150_sha256": "e3dec80910811c121ae5859f0bb2800f73921dedcc584ff080dd0bc6e57e1b25",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 15,
+          "pdf_text": "15\nJ.P. Morgan Asset Management \nTransaction history\nThe platform’s transaction history view provides you with up to two years of past transactions. All information is \navailable for export to Excel or PDF and contains critical audit details, including inputer and approver fields. History \ncan be sorted on almost any dimension and can be filtered at the account, company or account group level. \nThe entire audit \nhistory is exportable \nto PDF, Excel or CSV. \nConvenient filter functionality is built in to the \ntransaction history widget at a top level, providing \nyou with the capability to filter down your account \nhistory across a number of factors.\nYou can also filter or sort \neach column, reorder \ncolumns and turn on/off \ndisplay information. After \nyou log out, your preferred \nviews will be saved when \nyou next visit the platform. \nAudit history, or trade \ndetails, are available for \neach trade, providing step-\nby-step details across the \nlife of a trade, including who \nperformed what step. \nAudit made easier\n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0796-p15.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "8e1e8ce36fb233f88a8d761ff978b1d403fe41abe66450d9707bc7597e7bdb78",
+          "fresh_original_dpi150_sha256": "f8c3409511a089744f52866ba1557be2bc7d4d3777f5551a9c518388c01ffcf3",
+          "attached_to_final": {
+            "B": true,
+            "C": false
+          },
+          "page_role_by_arm": {
+            "B": "new",
+            "C": "independent_check_not_attached"
+          }
+        },
+        {
+          "page": 7,
+          "inspection_clip_points": [
+            45,
+            190,
+            385,
+            430
+          ],
+          "inspection_image_dpi": 600,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0796-p7-table.png",
+          "inspection_image_sha256": "2126dfc432cdda9cb5d09403c91907c2705741c902d0467170faa57731cddadb",
+          "purpose": "Enlarge original screenshot columns and AccountName/AccountNumber row relation; not a model input intervention."
+        },
+        {
+          "page": 15,
+          "inspection_clip_points": [
+            45,
+            215,
+            385,
+            405
+          ],
+          "inspection_image_dpi": 600,
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0796-p15-table.png",
+          "inspection_image_sha256": "cd9d8cd26914eb7e1bbed95e52a5dd1589f0f78a2145051c50115d9da70ccae0",
+          "purpose": "Enlarge original screenshot columns and AccountName/AccountNumber row relation; not a model input intervention."
+        }
+      ],
+      "unknowns": [
+        "Popup elements obscure part of page15. No visible source validates the claimed mapping; one cannot infer hidden UI data from the screenshot.",
+        "Cannot determine whether B imported an identifier from initial7 or misread page15; both are possible. No new correctness label is assigned."
+      ],
+      "mechanism_label_limit": "Human-style local source diagnosis, not causal isolation or a new answer-correctness evaluation.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0127",
+      "selected_for": [
+        "C_repairs_A",
+        "B_repairs_A"
+      ],
+      "official_judge_scores": {
+        "A": 0,
+        "B": 1,
+        "C": 1
+      },
+      "score_source": "Copied unchanged from case_check_queue.json existing gpt-6-luna records; this check assigns no accuracy labels.",
+      "official_judge_record_sha256": {
+        "A": "c92e83aad86d3818a59be1ddb6ed68e16f3496554b11b8f14dbc3371f3a54a96",
+        "B": "01555e09b67c9d7e2f6eb24cb2d1e5ba7961ec93fd58e0a8c8fdf064f9d8fc2d",
+        "C": "8935602bc65b04968effd4a1559e39dec0f4df3360ccd031bb016a6be8af7405"
+      },
+      "queue_case_canonical_sha256": "d46a4f8f6b9ea859694631751530a876a0f71405b6eacdb10bfc2d883125b7b0",
+      "input": {
+        "doc_id": "fd76bbefe469561966e5387aa709c482.pdf",
+        "doc_type": "Academic paper",
+        "question": "What is the title of the of the Figure 2?",
+        "answer": "Diagram of Breccia Gashes with top denuded off but bottom shown in cliff",
+        "evidence_pages": [
+          3
+        ],
+        "answer_format": "Str"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/fd76bbefe469561966e5387aa709c482.pdf",
+      "source_pdf_sha256": "3fc1c32fe534bc49d025c8699be4421a2abba60c71bdc360121c1f974e36a819",
+      "initial_pages": [],
+      "summary_zh": "官方A/B/C=0/1/1：A实际零初始页。新增物理p3的FIG2图注确给题目标题；两臂都恢复信息。这是从无图片到有来源的边界恢复，不能泛化为正常legacy首轮上C优于B。",
+      "mechanism": "zero_initial_page_recovery_and_caption_reading_in_both_arms",
+      "source_facts_checked": [
+        {
+          "page": 3,
+          "quote": "FIG.2. Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.",
+          "role": "new actual figure-caption source"
+        },
+        {
+          "page": 2,
+          "quote": "diagrammatic sketches in Plate XII., Figs.1,2,3,and4",
+          "role": "B new navigation clue; not the title itself"
+        },
+        {
+          "page": 3,
+          "quote": "N.B. In the above sketches the Cementing matter is represented by diagonal shading.",
+          "role": "figure-plate footnote; does not alter requested caption"
+        }
+      ],
+      "verified_target_useful_new_pages": {
+        "B": [
+          3
+        ],
+        "C": [
+          3
+        ]
+      },
+      "required_facts_already_initial": false,
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "acb6e627f974998f80d08999b44e81bc8b5fc7f2b05b54ba98ef0068f3dccff6",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.",
+          "initial_pages": [],
+          "actual_new_pages": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Retrieve the first 5 pages of the document to locate the Table of Contents or Figure 2 caption.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                1,
+                2
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 1,
+                  "sha256": "bb4ec90d671562c00bd58ff278d896b854e960e3ba7520ece9b8ef5bc2c5449b"
+                },
+                {
+                  "page": 2,
+                  "sha256": "bc3144ed5ba21d97c5cee551d4263b060b4bf093f7fbb9691f32f967a4dc2af4"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Retrieve the pages containing Plate XII to view Figure 2 and its caption.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                3,
+                5
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 3,
+                  "sha256": "eac5afb76536f7310a5c4be20b68cdd9278f79e250aeb3921c9d4fd0030328bc"
+                },
+                {
+                  "page": 5,
+                  "sha256": "85a00beb58dc7f405b657eae0f64c3d1b3bc65e53577e7800814bb056361ac7d"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 1,
+              "sha256": "bb4ec90d671562c00bd58ff278d896b854e960e3ba7520ece9b8ef5bc2c5449b"
+            },
+            {
+              "page": 2,
+              "sha256": "bc3144ed5ba21d97c5cee551d4263b060b4bf093f7fbb9691f32f967a4dc2af4"
+            },
+            {
+              "page": 3,
+              "sha256": "eac5afb76536f7310a5c4be20b68cdd9278f79e250aeb3921c9d4fd0030328bc"
+            },
+            {
+              "page": 5,
+              "sha256": "85a00beb58dc7f405b657eae0f64c3d1b3bc65e53577e7800814bb056361ac7d"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Figure 2",
+              "id": "f1",
+              "metric": "",
+              "page": 3,
+              "quote": "Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.",
+              "statement": "The caption for Figure 2 describes it as a diagram of breccia gashes with the top denuded off but the bottom shown in the cliff.",
+              "unit": "",
+              "value": "",
+              "year": ""
+            }
+          ],
+          "model_final_reason": "Page 3 contains the image of Figure 2 and its explicit caption, which provides the title requested in the question.",
+          "supporting_pages": [
+            3
+          ],
+          "new_page_support": [
+            3
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "Starts with no images; first reads1/2 and follows PlateXII clue to3/5; final cites3, whose FIG2 caption matches the reported string."
+        },
+        "C": {
+          "trace_canonical_sha256": "8d047c204d9ed6a7b1b72dfad241998daa1af3a94256d9378997534a256a7d1f",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.",
+          "initial_pages": [],
+          "actual_new_pages": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for 'Figure 2' caption or title in the document",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                3,
+                5
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 3,
+                  "sha256": "eac5afb76536f7310a5c4be20b68cdd9278f79e250aeb3921c9d4fd0030328bc"
+                },
+                {
+                  "page": 5,
+                  "sha256": "85a00beb58dc7f405b657eae0f64c3d1b3bc65e53577e7800814bb056361ac7d"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "null",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                1,
+                2
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 1,
+                  "sha256": "bb4ec90d671562c00bd58ff278d896b854e960e3ba7520ece9b8ef5bc2c5449b"
+                },
+                {
+                  "page": 2,
+                  "sha256": "bc3144ed5ba21d97c5cee551d4263b060b4bf093f7fbb9691f32f967a4dc2af4"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 1,
+              "sha256": "bb4ec90d671562c00bd58ff278d896b854e960e3ba7520ece9b8ef5bc2c5449b"
+            },
+            {
+              "page": 2,
+              "sha256": "bc3144ed5ba21d97c5cee551d4263b060b4bf093f7fbb9691f32f967a4dc2af4"
+            },
+            {
+              "page": 3,
+              "sha256": "eac5afb76536f7310a5c4be20b68cdd9278f79e250aeb3921c9d4fd0030328bc"
+            },
+            {
+              "page": 5,
+              "sha256": "85a00beb58dc7f405b657eae0f64c3d1b3bc65e53577e7800814bb056361ac7d"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Figure 2",
+              "id": "f1",
+              "metric": "caption",
+              "page": 3,
+              "quote": "Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.",
+              "statement": "The caption for Figure 2 reads 'Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.'",
+              "unit": null,
+              "value": "Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.",
+              "year": null
+            }
+          ],
+          "model_final_reason": "The previous grounded state correctly identified the caption text for Figure 2 on page 3. The newly read page 3 confirms the exact wording of the caption under Figure 2 is 'Diagram of Breccia Gashes with top denuded off but bottom shown in cliff.' This supports the baseline answer.",
+          "supporting_pages": [
+            3
+          ],
+          "new_page_support": [
+            3
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "Starts with no images; directly reads3/5, then sends literal string null as next query and reads1/2. Caption acquisition occurred in first added pair; second pair adds no needed title text. Final reason says supports baseline answer even though A did not contain the caption; that rationale wording is inaccurate but source3 is real."
+        }
+      },
+      "source_evidence": [
+        {
+          "page": 1,
+          "pdf_text": "BRECCIA -GASHES.\n165\nON THE BRECCIA -GASHES OF THE DURHAM COAST AND\nSOME RECENT EARTH - SHAKES AT SUNDERLAND .\nBy G. A. LEBOUR , M.A., F.G.S.,\nPROFESSOR OF GEOLOGY IN THE DURHAM COLLEGE OF SCIENCE, NEWCASTLE -UPON -TYNE .\nI.\nTHE town of Sunderland is built upon the Permian Magnesian Lime\nstone.\nThe\nlatter\n(with\nits\nsubordinate marl-slate)\nrests,\nthe\nvery\nirregular and sometimes absent yellow sands of the Permian alone inter\nvening, upon a denuded surface of Coal-Measures.\nThe total thickness\nof the Magnesian Limestone at its maximum may be estimated as being\nnot much over 600 feet, but at Sunderland the uppermost portion of\nthe deposit is absent.\nThe amount of that rock present there is between\n300 and 400 feet.\nThere is very little southerly dip in the limestone, but\nthere is some, and the best way to ascertain the nature of those portions\nwhich underlie the town is therefore to study the beds as they crop out in\nthe beautiful cliff sections to the north , between the Wear and the Tyne.\nThese rocks are so strange in structure, and so striking by reason of the\nvariety of their forms, that they have been described in many valuable\npapers, by the late Professor Sedgwick, Mr. R. Howse, Mr. J. W. Kirkby,\nand others . *\nIt is not intended in the present paper to repeat what has\nbeen so well and so often said before, but simply to draw special atten\ntion to one of the strangest and most striking of the developments of the\nMagnesian Limestone as displayed in Marsden Bay.\nThere, between the north end of the bay and the little inn in the cliff\nat its southern extremity, no fewer than fifteen masses of breccia are most\nclearly shown in the lofty cliff -section .\nNow , a breccia is a rock composed of angular fragments more or\nless firmly cemented together.\nJust as in a gravel or conglomerate, the\nrounded pebbles prove them to have come from a distance and to have\nReferences to several of these publications will be found in the notes in the course\nof this paper.\n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0127-p1.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "43e32755ea32af9f3174c5c495652b324a9ad88a5c01f6842048ada671df624b",
+          "fresh_original_dpi150_sha256": "bb4ec90d671562c00bd58ff278d896b854e960e3ba7520ece9b8ef5bc2c5449b",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "new",
+            "C": "new"
+          }
+        },
+        {
+          "page": 2,
+          "pdf_text": "166\nBRECCIA -GASHES .\nbeen exposed to water -wear , so in a breccia the sharp edges and rough\nfracture -faces of the enclosed stones show that they lie at or very near\nthe place where they were broken up, or else that they have been preserved\nfrom attrition by special conditions, as, for instance, by means of ice or\nlava .\nIn the present case neither ice nor lava need, or can be, brought in as\nhaving helped to form the breccia.\nThe fragments are, in fact, of the same\nmaterial as the solid rock forming the mass of the cliff - Magnesian Lime\nstone.\nMoreover,\nthe cementing matter which\nbinds the fragments\ntogether — and binds them so closely that it is sometimes easier to break\nthe enclosed stones than the cement that holds them\n-\nis Magnesian Lime\nstone too.\nBut yet there is a difference.\nFor whereas the broken bits\nof rock have all the varying character of structure and texture of the\nneighbouring beds from which\nthey have clearly been detached , the\nmatrix in which they lie is more or less amorphous.\nThese breccias are\nexposed on the cliff-face between walls of ordinarily bedded Magnesian\nLimestone, and present the following peculiarities :-Sometimes they fill\na mere fissure, a few feet at most in width ; sometimes a broad one many\nyards across .\nSometimes a breccia - filled fissure is nearly of equal breadth\nfrom top to bottom of the cliff; sometimes its upper termination (which\nis almost invariably broad) and sometimes its lower extremity (which is\nalmost invariably narrow )\nis exposed in the\ncliff; sometimes — though\nmore rarely — both top and bottom are shown.\nIn some cases the broken\nfragments within the fissures can be traced graduating through semi\nbrecciated portions of beds to wholly undisturbed strata in the walls or\nfissure - cheeks.\nWhen the top of a fissure is exposed in section the breccia\nis also seen usually to pass gradually upwards, first into semi-brecciated\nmatter, and finally to undisturbed or only slightly synclinal beds bridg\ning over the mass of broken rock .\nWhere the entire transverse section\nof a fissure is exposed it is seen to be a deep V -shaped ravine or gullet,\ntapering to a point below , and the rocks below it are wholly undisturbed .\nSuch a case is well shown very near the inn in the cliff.\nThe varieties of breccia- gashes * enumerated above are illustrated by\ndiagrammatic sketches in Plate XII . , Figs. 1 , 2, 3, and 4 , whilst the nature\nof the breccia itself is shown in Plate XIII. , which has been drawn from\na photograph of one of the largest gashes near the north end of Marsden\nBay, kindly taken for the writer by Mr. W. G. Laws, jun ., A.Sc.\n* The word gash is a convenient one used occasionally by lead -miners to express a\nfissure unaccompanied by dislocation .\nSee N. Winch’s “ Geology of Northumberland\nand Durham , ” Trans. Geol. Soc., Vol. IV., p. 30, (1816) .\n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0127-p2.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "c941167cc171f5643cfbca471e542dd1520f89a90a29a4b89a2ce43deef58eb8",
+          "fresh_original_dpi150_sha256": "bc3144ed5ba21d97c5cee551d4263b060b4bf093f7fbb9691f32f967a4dc2af4",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "new",
+            "C": "new"
+          }
+        },
+        {
+          "page": 3,
+          "pdf_text": "VOL. XXXIU PLATEXII.\nTo illustrate Prof.Lebours paper \"On the Breccia Gashes of Durham\nFIG .\n1 .\nFIG . 2 .\nSu & oriss\nDiagram of Breccia Gash in\nCliff\nwith top denuded offundBottom\nconcealed by the beach .\nDiagram\nof Breccia Gashes with top\ndenuded offbut bottom shown in\ncliff .\nFIG . 3 .\nFIG . 4 .\n1\nDiagram of narrow BrecciaGashes .\nDiagram ofBracia Gash\nshowing process offormation\n.\nN.B.\nIn the above sketches the Cementing matter is represented\nby diagonal shading.\nProreedings N °El of M &ME 1883-84 .\nArred, Necasde\n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0127-p3.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "84378a3d6b998931d2dffe0618797ae0d2df7137680707a7c92a9be17149b11a",
+          "fresh_original_dpi150_sha256": "eac5afb76536f7310a5c4be20b68cdd9278f79e250aeb3921c9d4fd0030328bc",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "new",
+            "C": "new"
+          }
+        },
+        {
+          "page": 5,
+          "pdf_text": "VOL.XXINI PLATE XII .\nTo illustrate Prof. Lebours paper \"On the Breccia Gashes of Durham\n?\nProceedingsN ° El of M &ME 1883-84.\n",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0127-p5.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "3e606e231cc94aabdb811e1037b0e9ff09d712058cfff5d6f001c01543a880aa",
+          "fresh_original_dpi150_sha256": "85a00beb58dc7f405b657eae0f64c3d1b3bc65e53577e7800814bb056361ac7d",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "new",
+            "C": "new"
+          }
+        }
+      ],
+      "unknowns": [
+        "This is a zero-page special case and does not establish the same gain for already grounded first rounds. It also does not isolate constraint control because both arms obtain the caption."
+      ],
+      "mechanism_label_limit": "Human-style local source diagnosis, not causal isolation or a new answer-correctness evaluation.",
+      "not_an_accuracy_judgment": true
+    },
+    {
+      "sample_id": "mmlb-0036",
+      "selected_for": [
+        "C_breaks_A",
+        "B_breaks_A"
+      ],
+      "official_judge_scores": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      },
+      "score_source": "Copied unchanged from case_check_queue.json existing gpt-6-luna records; this check assigns no accuracy labels.",
+      "official_judge_record_sha256": {
+        "A": "53957583f42219e26155e8bccbee3d055bee73ef99a81012f6642036c281f62f",
+        "B": "750720e4aa64eb271f84010366b3201636a8605d3782b0e4cfaf9b26e07e28a1",
+        "C": "e2e6be724ef1760a668bbb88a8efe0032b5a73246299f6e90bbc22035490d2dd"
+      },
+      "queue_case_canonical_sha256": "4c82aeb4de7626cb4b9a5bc2437aacc6994f2ed6c5ebfc2c49ef5202e76b8a1a",
+      "input": {
+        "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "question": "How many human quotes are provided with source in this document?",
+        "answer": "5",
+        "evidence_pages": [
+          14,
+          19,
+          20,
+          33,
+          37
+        ],
+        "answer_format": "Int"
+      },
+      "source_pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/earlybird-110722143746-phpapp02_95.pdf",
+      "source_pdf_sha256": "5d2e813c9f5ff982ed03b16f925fa9b493e788941dbeb2569d83d82e40f9d904",
+      "initial_pages": [
+        14,
+        19,
+        20,
+        34,
+        37
+      ],
+      "summary_zh": "官方A/B/C=1/0/0：初始五页有五个人物引语；新增封面只列两位作者姓名与职称，两臂误把作者署名增加为两条引语，算成7。引文文字真实但对象类型不合要求，修订门仍接受。",
+      "mechanism": "object_type_and_counting_scope_error; real_author_names_promoted_to_human_quotations",
+      "source_facts_checked": [
+        {
+          "page": 1,
+          "quote": "Hendrik Brandis — Managing Partner, Earlybird Venture Capital; Jason Whitmire — General Partner, Earlybird Venture Capital",
+          "role": "new cover author bylines; no attributed spoken passage is shown"
+        },
+        {
+          "page": 14,
+          "quote": "Almost every bank ... venture capital fund in1999–2000 ... —John Holloway, European Investment Fund",
+          "role": "initial quotation with attribution"
+        },
+        {
+          "page": 19,
+          "quote": "European venture capital is a cottage industry ... —Egbert Freiherr von Cramm",
+          "role": "initial quotation with attribution"
+        },
+        {
+          "page": 20,
+          "quote": "The scarcity of VC money in Europe ... —Uli Fricke",
+          "role": "initial quotation with attribution"
+        },
+        {
+          "page": 34,
+          "quote": "...increasing numbers of Germans ... —Sven Weber",
+          "role": "initial quotation; footer printed33"
+        },
+        {
+          "page": 37,
+          "quote": "Germany has a unique model ... —Andreas Ritter",
+          "role": "initial quotation with attribution"
+        }
+      ],
+      "verified_target_useful_new_pages": {
+        "B": [],
+        "C": []
+      },
+      "required_facts_already_initial": true,
+      "arms": {
+        "B": {
+          "trace_canonical_sha256": "001b934c164696b4859cbcd6d48466b1707d040d50ecf02c8f2857954eef6f20",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "There are 7 human quotes provided with a source in this document.\n\nBased on the analysis of the retrieved pages, the following quotes with attributions were identified:\n1.  **Page 1:** Hendrik Brandis, Managing Partner, Earlybird Venture Capital\n2.  **Page 1:** Jason Whitmire, General Partner, Earlybird Venture Capital\n3.  **Page 14:** John Holloway, European Investment Fund\n4.  **Page 19:** Egbert Freiherr von Cramm, Managing Director, Deutsche Bank Private Equity\n5.  **Page 20:** Uli Fricke, EVCA Chairwoman 2010-2011\n6.  **Page 34:** Sven Weber, President, Silicon Valley Bank Capital\n7.  **Page 37:** Andreas Ritter, ARICO Private Investments Advisory and former Head of Private equity Duke University's endowment",
+          "initial_pages": [
+            14,
+            19,
+            20,
+            34,
+            37
+          ],
+          "actual_new_pages": [
+            1,
+            2,
+            16,
+            30
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "None — sufficient evidence exists across all reviewed pages to answer the question definitively",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                1,
+                2
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 1,
+                  "sha256": "56a2fd5fe68ee0a120b4ce6f11107f14ccc58fc82c2dd95d7322838ad324ed92"
+                },
+                {
+                  "page": 2,
+                  "sha256": "94ebd448008b68b92af286a7c20184797fe30a6c59715ba83ede053c7dde6a4a"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "None — sufficient evidence exists across all reviewed pages to answer the question definitively",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                16,
+                30
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 16,
+                  "sha256": "d449286d00368f2717165d193b119e736c90e3c6896358dc458ee24885b60f0e"
+                },
+                {
+                  "page": 30,
+                  "sha256": "ec3381f60c38dcc7c97bb137323586b3d8baa37a2fc92e9204f5952d7315986e"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 1,
+              "sha256": "56a2fd5fe68ee0a120b4ce6f11107f14ccc58fc82c2dd95d7322838ad324ed92"
+            },
+            {
+              "page": 2,
+              "sha256": "94ebd448008b68b92af286a7c20184797fe30a6c59715ba83ede053c7dde6a4a"
+            },
+            {
+              "page": 14,
+              "sha256": "49bb01143c94ca3132e0326a95337e7f49f1f290ff57e915c992ee234754286e"
+            },
+            {
+              "page": 16,
+              "sha256": "d449286d00368f2717165d193b119e736c90e3c6896358dc458ee24885b60f0e"
+            },
+            {
+              "page": 19,
+              "sha256": "627adc5c07fab464675d7fac8baa8470951e366458f93faed54867fe3b08ae41"
+            },
+            {
+              "page": 20,
+              "sha256": "508e385e59ccafc33a7d65d6735f7f07e0f43d8d1e6ac3496e3c61bec3d6e8a0"
+            },
+            {
+              "page": 30,
+              "sha256": "ec3381f60c38dcc7c97bb137323586b3d8baa37a2fc92e9204f5952d7315986e"
+            },
+            {
+              "page": 34,
+              "sha256": "ac9c4b277903ddd3bc2122906fb444e9e5301dcbbce35301fe5d8b6588ba8261"
+            },
+            {
+              "page": 37,
+              "sha256": "f9f8a5fcca898b58c46a2fc063e72a890572e7ad6a9da8f34e147a9aae4745b7"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Hendrik Brandis",
+              "id": "f6",
+              "metric": "",
+              "page": 1,
+              "quote": "Hendrik Brandis, Managing Partner, Earlybird Venture Capital",
+              "statement": "Name and title of author on cover page",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Jason Whitmire",
+              "id": "f7",
+              "metric": "",
+              "page": 1,
+              "quote": "Jason Whitmire, General Partner, Earlybird Venture Capital",
+              "statement": "Name and title of author on cover page",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "John Holloway",
+              "id": "f1",
+              "metric": "",
+              "page": 14,
+              "quote": "Almost every bank, large corporation and insurance company in Europe created its own venture capital fund in 1999-2000; What has emerged from the post-bubble struggle for existence is nothing less than some of the strongest Venture Capital firms in the world.",
+              "statement": "Quote attributed to John Holloway, European Investment Fund",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Egbert Freiherr von Cramm",
+              "id": "f2",
+              "metric": "",
+              "page": 19,
+              "quote": "European venture capital is a cottage industry characterised by an insufficient number of private investors (e.g. lack of pension and endowment funds which account for roughly 65% of the US VC industry) with the capacity and willingness to invest in venture capital, mainly due to past disappointments and the resulting lack of confidence which still inhibits the European venture industry today.",
+              "statement": "Quote attributed to Egbert Freiherr von Cramm, Managing Director, Deutsche Bank Private Equity",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Uli Fricke",
+              "id": "f3",
+              "metric": "",
+              "page": 20,
+              "quote": "The scarcity of VC money in Europe not only has led to low entry valuations, but also has driven up capital efficiency (roughly 70 percent higher than in the US) and yield (hit rate) because the scarcity of money allows the very few investors to simply be more selective.",
+              "statement": "Quote attributed to Uli Fricke, EVCA Chairwoman 2010-2011",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Sven Weber",
+              "id": "f4",
+              "metric": "",
+              "page": 34,
+              "quote": "...increasing numbers of Germans are choosing to forgo corporate life to create nimble, hungry and global high-tech ventures; moreover, they realize that the rapid rise of technology-enabled services over the past decade is a faster route to success than the more capital-heavy Mittelstand.",
+              "statement": "Quote attributed to Sven Weber, President, Silicon Valley Bank Capital",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Andreas Ritter",
+              "id": "f5",
+              "metric": "",
+              "page": 37,
+              "quote": "Germany has a unique model where, in a different twist to the hugely successful VC-funded start-up ecosystem of Silicon Valley, the industry is not as much reliant on a handful of blockbusters or even a closely networked startup environment, but rather one where a high number of regionally diversified quality opportunities correspond to increasing levels of entrepreneurial activity.",
+              "statement": "Quote attributed to Andreas Ritter, ARICO Private Investments Advisory and former Head of Private equity Duke University's endowment",
+              "unit": "",
+              "value": "",
+              "year": ""
+            }
+          ],
+          "model_final_reason": "Revising the count from 5 to 7 based on newly read Page 1, which contains two additional human quotes with source attribution (Hendrik Brandis and Jason Whitmire) that were not included in the baseline answer.",
+          "supporting_pages": [
+            1,
+            14,
+            19,
+            20,
+            34,
+            37
+          ],
+          "new_page_support": [
+            1
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "checked": false,
+            "provided": false,
+            "reason": "no_numeric_consistency_check_requested",
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "valid": null,
+            "validation_mode": null
+          },
+          "source_finding": "Final facts correctly label the two new names as Name and title of author on cover page, but the revision reason counts them as two additional human quotes. This is a category conversion, not recovery of two quotation passages."
+        },
+        "C": {
+          "trace_canonical_sha256": "0ef9fdaaaa5b232cc4f696e43db7f9a8cc224ec9c9c0f2a14ba0f0743d0fc30c",
+          "queue_trace_hash_matches": true,
+          "original_prediction": "There are 7 human quotes provided with a source in this document.",
+          "initial_pages": [
+            14,
+            19,
+            20,
+            34,
+            37
+          ],
+          "actual_new_pages": [
+            1,
+            2,
+            3,
+            41
+          ],
+          "rounds": [
+            {
+              "round": 1,
+              "query": "Search for additional pages containing human quotes with source attributions beyond pages 14, 19, 20, 34, and 37.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                1,
+                2
+              ],
+              "image_read_stage": "grounding",
+              "image_mapping": [
+                {
+                  "page": 1,
+                  "sha256": "56a2fd5fe68ee0a120b4ce6f11107f14ccc58fc82c2dd95d7322838ad324ed92"
+                },
+                {
+                  "page": 2,
+                  "sha256": "94ebd448008b68b92af286a7c20184797fe30a6c59715ba83ede053c7dde6a4a"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            },
+            {
+              "round": 2,
+              "query": "Search for additional pages containing human quotes with source attributions beyond pages 1, 14, 19, 20, 34, and 37.",
+              "query_fallback_to_original": false,
+              "actual_new_pages": [
+                3,
+                41
+              ],
+              "image_read_stage": "final",
+              "image_mapping": [
+                {
+                  "page": 3,
+                  "sha256": "0c724177099b0a51716758ae5d624607132524ef315e8ae0e42ce0395e22a316"
+                },
+                {
+                  "page": 41,
+                  "sha256": "760b6b159ac1a7963792d9d7538111c1baffda84845f0520e0ab1fe2c91d85a7"
+                }
+              ],
+              "grounding_finish_reason": "stop",
+              "grounding_parse_valid": true
+            }
+          ],
+          "attached_original_image_hashes": [
+            {
+              "page": 1,
+              "sha256": "56a2fd5fe68ee0a120b4ce6f11107f14ccc58fc82c2dd95d7322838ad324ed92"
+            },
+            {
+              "page": 2,
+              "sha256": "94ebd448008b68b92af286a7c20184797fe30a6c59715ba83ede053c7dde6a4a"
+            },
+            {
+              "page": 3,
+              "sha256": "0c724177099b0a51716758ae5d624607132524ef315e8ae0e42ce0395e22a316"
+            },
+            {
+              "page": 14,
+              "sha256": "49bb01143c94ca3132e0326a95337e7f49f1f290ff57e915c992ee234754286e"
+            },
+            {
+              "page": 19,
+              "sha256": "627adc5c07fab464675d7fac8baa8470951e366458f93faed54867fe3b08ae41"
+            },
+            {
+              "page": 20,
+              "sha256": "508e385e59ccafc33a7d65d6735f7f07e0f43d8d1e6ac3496e3c61bec3d6e8a0"
+            },
+            {
+              "page": 34,
+              "sha256": "ac9c4b277903ddd3bc2122906fb444e9e5301dcbbce35301fe5d8b6588ba8261"
+            },
+            {
+              "page": 37,
+              "sha256": "f9f8a5fcca898b58c46a2fc063e72a890572e7ad6a9da8f34e147a9aae4745b7"
+            },
+            {
+              "page": 41,
+              "sha256": "760b6b159ac1a7963792d9d7538111c1baffda84845f0520e0ab1fe2c91d85a7"
+            }
+          ],
+          "all_cached_image_hashes_match": true,
+          "model_final_facts": [
+            {
+              "basis": "",
+              "entity": "Hendrik Brandis",
+              "id": "f6",
+              "metric": "",
+              "page": 1,
+              "quote": "Hendrik Brandis, Managing Partner, Earlybird Venture Capital",
+              "statement": "Human name with source attribution present on title page.",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Jason Whitmire",
+              "id": "f7",
+              "metric": "",
+              "page": 1,
+              "quote": "Jason Whitmire, General Partner, Earlybird Venture Capital",
+              "statement": "Human name with source attribution present on title page.",
+              "unit": "",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "John Holloway",
+              "id": "f1",
+              "metric": "",
+              "page": 14,
+              "quote": "Almost every bank, large corporation and insurance company in Europe created its own venture capital fund in 1999-2000; What has emerged from the post-bubble struggle for existence is nothing less than some of the strongest Venture Capital firms in the world.",
+              "statement": "Quote by John Holloway, European Investment Fund",
+              "unit": "",
+              "value": "",
+              "year": "1999-2000"
+            },
+            {
+              "basis": "",
+              "entity": "Egbert Freiherr von Cramm",
+              "id": "f2",
+              "metric": "65%",
+              "page": 19,
+              "quote": "European venture capital is a cottage industry characterised by an insufficient number of private investors (e.g. lack of pension and endowment funds which account for roughly 65% of the US VC industry) with the capacity and willingness to invest in venture capital, mainly due to past disappointments and the resulting lack of confidence which still inhibits the European venture industry today.",
+              "statement": "Quote by Egbert Freiherr von Cramm, Managing Director, Deutsche Bank Private Equity",
+              "unit": "percent",
+              "value": "",
+              "year": ""
+            },
+            {
+              "basis": "",
+              "entity": "Uli Fricke",
+              "id": "f3",
+              "metric": "70 percent",
+              "page": 20,
+              "quote": "The scarcity of VC money in Europe not only has led to low entry valuations, but also has driven up capital efficiency (roughly 70 percent higher than in the US) and yield (hit rate) because the scarcity of money allows the very few investors to simply be more selective.",
+              "statement": "Quote by Uli Fricke, EVCA Chairwoman 2010-2011",
+              "unit": "percent",
+              "value": "",
+              "year": "2010-2011"
+            },
+            {
+              "basis": "",
+              "entity": "Sven Weber",
+              "id": "f4",
+              "metric": "",
+              "page": 34,
+              "quote": "...increasing numbers of Germans are choosing to forgo corporate life to create nimble, hungry and global high-tech ventures; moreover, they realize that the rapid rise of technology-enabled services over the past decade is a faster route to success than the more capital-heavy Mittelstand.",
+              "statement": "Quote by Sven Weber, President, Silicon Valley Bank Capital",
+              "unit": "",
+              "value": "",
+              "year": "past decade"
+            },
+            {
+              "basis": "",
+              "entity": "Andreas Ritter",
+              "id": "f5",
+              "metric": "",
+              "page": 37,
+              "quote": "Germany has a unique model where, in a different twist to the hugely successful VC-funded start-up ecosystem of Silicon Valley, the industry is not as much reliant on a handful of blockbusters or even a closely networked startup environment, but rather one where a high number of regionally diversified quality opportunities correspond to increasing levels of entrepreneurial activity.",
+              "statement": "Quote by Andreas Ritter, ARICO Private Investments Advisory and former Head of Private equity Duke University's endowment",
+              "unit": "",
+              "value": "",
+              "year": ""
+            }
+          ],
+          "model_final_reason": "Newly read Page 1 confirms two additional human quotes with source attributions (Hendrik Brandis and Jason Whitmire) that were previously noted in the grounded state but not counted in the baseline answer of 5. The total count is now 7 (2 from Page 1 + 5 from Pages 14, 19, 20, 34, 37).",
+          "supporting_pages": [
+            1,
+            14,
+            19,
+            20,
+            34,
+            37
+          ],
+          "new_page_support": [
+            1
+          ],
+          "accepted_revision": true,
+          "calculation_check": {
+            "absolute_tolerance": 1e-08,
+            "checked": true,
+            "evaluated_result": 7.0,
+            "provided": true,
+            "reason": "consistent",
+            "relative_tolerance": 1e-06,
+            "reported": {
+              "expression": "2+5",
+              "result": 7
+            },
+            "rounded_evaluated_result": null,
+            "rounding_quantum": null,
+            "scope": "arithmetic consistency including reported decimal precision only; does not verify question-required precision, operand provenance, statistical basis or units",
+            "valid": true,
+            "validation_mode": "exact"
+          },
+          "source_finding": "Likewise facts only establish names/source attribution on title page; count2+5 passes arithmetic but does not establish that the two added objects are quotations. New1 is a real cited page with irrelevant object type; revision accepted."
+        }
+      },
+      "source_evidence": [
+        {
+          "page": 1,
+          "pdf_text": "",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0036-p1.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "dd7b108e34d89a450a4414c001105e6ac2978bd5cec3ccfedc02ed6fb31f5eba",
+          "fresh_original_dpi150_sha256": "56a2fd5fe68ee0a120b4ce6f11107f14ccc58fc82c2dd95d7322838ad324ed92",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "new",
+            "C": "new"
+          }
+        },
+        {
+          "page": 14,
+          "pdf_text": "",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0036-p14.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "bf2d9db060ff5b82b701463fb024bc55d37af16b0b9b2cf2d48db594487092c8",
+          "fresh_original_dpi150_sha256": "49bb01143c94ca3132e0326a95337e7f49f1f290ff57e915c992ee234754286e",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 19,
+          "pdf_text": "",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0036-p19.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "954660a8572bb3a6db6581b437d610014e02787c14a96a4e549d2ce83835d437",
+          "fresh_original_dpi150_sha256": "627adc5c07fab464675d7fac8baa8470951e366458f93faed54867fe3b08ae41",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 20,
+          "pdf_text": "",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0036-p20.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "70f07efdceaaeb37003d6023fe0c69a91a76b1f38756f575f5b220bbff919657",
+          "fresh_original_dpi150_sha256": "508e385e59ccafc33a7d65d6735f7f07e0f43d8d1e6ac3496e3c61bec3d6e8a0",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 34,
+          "pdf_text": "",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0036-p34.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "08531bc68179614257cb9d0704bc917907f6873b46febf4fa4655920072b9714",
+          "fresh_original_dpi150_sha256": "ac9c4b277903ddd3bc2122906fb444e9e5301dcbbce35301fe5d8b6588ba8261",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        },
+        {
+          "page": 37,
+          "pdf_text": "",
+          "inspection_image_path": "/home/yzx/doct/artifacts/T017/formal_source_cases/mmlb-0036-p37.png",
+          "inspection_image_dpi": 160,
+          "inspection_image_sha256": "85e9f2cf719705355800479ad6c33fe9fd3b28bb84d79654b3d04aabc4fe9a04",
+          "fresh_original_dpi150_sha256": "f9f8a5fcca898b58c46a2fc063e72a890572e7ad6a9da8f34e147a9aae4745b7",
+          "attached_to_final": {
+            "B": true,
+            "C": true
+          },
+          "page_role_by_arm": {
+            "B": "initial",
+            "C": "initial"
+          }
+        }
+      ],
+      "unknowns": [
+        "The full PDF was not exhaustively recounted; conclusions here concern whether the two added cover objects justify+2. The exact benchmark total remains the existing official judge target, not a new manual label."
+      ],
+      "mechanism_label_limit": "Human-style local source diagnosis, not causal isolation or a new answer-correctness evaluation.",
+      "not_an_accuracy_judgment": true
+    }
+  ],
+  "score_policy": "Only official gpt-6-luna scores copied from the fixed queue are reported. Semantic observations concern quotations, headers, object types, source relevance and local mechanisms.",
+  "selection_limitation": "These outcome-selected diagnostic cases are not a random sample and do not estimate mechanism prevalence or provide independent held-out evidence.",
+  "formal_trace_source": "research/results/T017/study/traces.jsonl",
+  "formal_trace_source_sha256": "40f822ec66a4bd4d65b12247e5f77b7100c71a1d4ad0696d17eb2f3d601cd5ea",
+  "not_an_accuracy_judgment": true
+}
