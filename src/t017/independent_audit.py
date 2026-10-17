@@ -12,6 +12,7 @@ import ast
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from decimal import Decimal, DecimalException, ROUND_HALF_UP
+import gzip
 import hashlib
 import json
 import math
@@ -654,6 +655,15 @@ def audit_traces(directory, cohort, predictions, workers):
 def audit_costs(directory, metrics):
     """Recompute retained nominal/physical costs without summing cache latency."""
     rows = read(directory/'traces.jsonl')
+    legacy = metrics['cost']['A']
+    for field in ('logical_calls','physical_requests','cache_hits','physical_tokens','mean_tokens',
+                  'maximum_input_tokens','image_presentations','retained_model_seconds'):
+        require(legacy[field] is None,'Unavailable legacy cost was represented as measured: '+field)
+    require(legacy['tokens']==dict(prompt_tokens=None,completion_tokens=None,total_tokens=None)
+            and legacy['legacy_cost_status']=='unknown','Historical token costs are not explicitly unknown')
+    cohort = read(DEST/'cohort.jsonl')
+    require(legacy['known_first_qa_page_instances']==sum(len(row['initial_pages']) for row in cohort),
+            'Known historical first-QA image count differs')
     for policy,arm in [('generic','B'),('constraint','C')]:
         selected = [row for row in rows if row['policy']==policy]
         calls = [call for row in selected for call in row['calls']]
@@ -662,14 +672,18 @@ def audit_costs(directory, metrics):
             cache_hits=sum(call.get('cache_reused',False) for call in calls),
             tokens={key:sum(call['usage'][key] for call in calls) for key in ('prompt_tokens','completion_tokens','total_tokens')},
             physical_tokens=sum(call['usage']['total_tokens'] for call in physical),
+            physical_tokens_by_type={field:sum(call['usage'][field] for call in physical) for field in ('prompt_tokens','completion_tokens','total_tokens')},
             mean_tokens=sum(call['usage']['total_tokens'] for call in calls)/len(selected),
             maximum_input_tokens=max(call['usage']['prompt_tokens'] for call in calls),
             image_presentations=sum(len(call['pages']) for call in calls),
+            physical_image_presentations=sum(len(call['pages']) for call in physical),
             initial_page_instances=sum(len(row['initial_pages']) for row in selected),
             new_page_instances=sum(len(row['new_pages']) for row in selected),
             final_page_instances=sum(len(row['final_pages']) for row in selected),
             retained_model_seconds=sum(call['seconds'] for call in physical),
-            sample_wall_seconds_sum=sum(row['seconds'] for row in selected))
+            sample_wall_seconds_sum=sum(row['seconds'] for row in selected),
+            mean_logical_calls=len(calls)/len(selected),mean_new_pages=sum(len(row['new_pages']) for row in selected)/len(selected),
+            mean_image_presentations=sum(len(call['pages']) for call in calls)/len(selected),parallel_wall_seconds=None)
         for key,value in calculated.items(): equivalent(metrics['cost'][arm][key],value,'incremental_cost.'+arm+'.'+key)
         finals = [row['final'] for row in selected]
         diagnostic = dict(revised=sum(row['revised'] for row in selected),retained_baseline=sum(not row['revised'] for row in selected),
@@ -678,6 +692,9 @@ def audit_costs(directory, metrics):
             final_format_failures=sum(not final['parse_valid'] for final in finals),
             intermediate_format_failures=sum(not call['parse_valid'] for call in calls if call['stage']!='final'),
             finish_reasons=dict(Counter(call['finish_reason'] for call in calls)),
+            finish_reasons_by_stage={stage:dict(Counter(call['finish_reason'] for call in calls if call['stage']==stage)) for stage in ('grounding','selection','final')},
+            length_calls=sum(call['finish_reason']=='length' for call in calls),
+            final_length_calls=sum(call['stage']=='final' and call['finish_reason']=='length' for call in calls),
             final_status=dict(Counter(final['status'] for final in finals)),
             runtime_stop_reasons=dict(Counter(row['stop_reason'] for row in selected)),
             completed_rounds=dict(Counter(str(row['completed_rounds']) for row in selected)),
@@ -685,7 +702,12 @@ def audit_costs(directory, metrics):
             query_fallback_rounds=sum(step['query_fallback_to_original'] for row in selected for step in row['rounds']),
             selection_fallback_rounds=sum(step.get('selection_result',{}).get('fallback',False) for row in selected for step in row['rounds']),
             calculation_checks=sum(final.get('calculation_check',{}).get('checked',False) for final in finals),
-            invalid_calculations=sum(final.get('calculation_check',{}).get('provided',False) and not final.get('calculation_check',{}).get('valid',False) for final in finals))
+            invalid_calculations=sum(final.get('calculation_check',{}).get('provided',False) and not final.get('calculation_check',{}).get('valid',False) for final in finals),
+            calculation_validation_modes=dict(Counter(final.get('calculation_check',{}).get('validation_mode') or 'not_checked' for final in finals)),
+            budget_exhausted_samples=sum(row['stop_reason']=='budget_exhausted' for row in selected),
+            budget_exhausted_with_reported_missing=sum(row['stop_reason']=='budget_exhausted' and bool(row['final']['missing']) for row in selected),
+            empty_initial_page_samples=sum(not row['initial_pages'] for row in selected),
+            historical_list_baseline_samples=sum(isinstance(row['baseline_answer'],list) for row in selected))
         for key,value in diagnostic.items(): equivalent(metrics['diagnostics'][arm][key],value,'all_trace_diagnostics.'+arm+'.'+key)
     physical = []
     for name in GENERATION_ORIGINS:
@@ -720,9 +742,137 @@ def audit_costs(directory, metrics):
     # remain distinct because v1, v2 and v3 have different output contracts.
     cache_keys = [(call.get('format_version',''),call['cache_key']) for call in physical if call.get('cache_key')]
     require(len(cache_keys)==len(set(cache_keys)),'Shared physical request counted more than once across immutable generation origins')
+    detail = detailed_origin_cost(metrics['experiment_generation_cost'])
     return dict(per_arm_nominal_physical_tokens_calls_pages_and_time_verified=True,
                 total_retained_physical_requests=len(physical),total_retained_physical_tokens=reported['retained_physical_tokens'],
+                detailed_origin_and_journal_evidence=detail,
                 limitation='Retained successful physical responses only; unavailable legacy history and remote judge costs are separate.')
+
+
+def detailed_origin_cost(reported, journal_directory=Path('/home/yzx/doct/artifacts/t017/call_journals')):
+    token_fields = ('prompt_tokens','completion_tokens','total_tokens')
+    by_origin,source_hashes,all_physical,generation_physical = {},{},[],[]
+
+    def summarize(calls):
+        require(all(type(call.get('physical_request')) is bool for call in calls),'Origin physical-request provenance missing')
+        require(all(type(call.get('usage',{}).get(field)) is int and call['usage'][field]>=0
+                    for call in calls for field in token_fields),'Origin measured usage missing')
+        issued = [call for call in calls if call['physical_request']]
+        return dict(logical_calls=len(calls),cache_hits=sum(bool(call.get('cache_reused')) for call in calls),physical_requests=len(issued),
+            nominal_tokens={field:sum(call['usage'][field] for call in calls) for field in token_fields},
+            physical_tokens={field:sum(call['usage'][field] for call in issued) for field in token_fields},
+            nominal_image_presentations=sum(len(call['pages']) for call in calls),physical_image_presentations=sum(len(call['pages']) for call in issued),
+            retained_physical_model_seconds=sum(call['seconds'] for call in issued)),issued
+
+    for origin in GENERATION_ORIGINS:
+        folder = DEST/origin
+        config = json.loads((folder/'config.json').read_text())
+        traces = read(folder/'traces.jsonl')
+        keys = [(trace['sample_id'],trace['policy']) for trace in traces]
+        require(len(keys)==len(set(keys)) and set(keys)=={(sid,policy) for sid in config['selected_sample_ids'] for policy in ('generic','constraint')},
+                'Incomplete or duplicated immutable origin: '+origin)
+        require(all(not trace.get('error') and not trace.get('calls_incomplete') and trace['config_sha256']==digest(folder/'config.json') for trace in traces),
+                'Failed or unbound immutable origin: '+origin)
+        require(config.get('mode')!='local_raw_reprojection_no_model_calls','Projected observations counted as a new physical origin')
+        calls = [call for trace in traces for call in trace['calls']]
+        counts,issued = summarize(calls)
+        counts.update(n_traces=len(traces),n_samples=len(config['selected_sample_ids']))
+        by_origin[origin] = counts
+        generation_physical.extend(issued);all_physical.extend(issued)
+        source_hashes.update({str((folder/name).relative_to(ROOT)):digest(folder/name) for name in ('config.json','traces.jsonl')})
+    for origin,filename in [('capacity_probe','capacity_probe.json'),('format_probe_v2','format_probe.json'),('format_probe_v3','format_probe_v3.json')]:
+        path = DEST/filename
+        probe = json.loads(path.read_text())
+        require(probe['status']=='completed' and not probe.get('error'),'Missing successful origin probe: '+origin)
+        calls = probe['calls'] if origin=='format_probe_v3' else [probe.get('call',probe.get('record'))]
+        counts,issued = summarize(calls)
+        require(len(issued)==len(calls),'Probe cache was unexpectedly reused')
+        by_origin[origin] = counts;all_physical.extend(issued)
+        source_hashes[str(path.relative_to(ROOT))] = digest(path)
+    require(set(reported['by_origin'])==set(by_origin),'Whole-experiment physical-origin list differs')
+    for origin,counts in by_origin.items():
+        for field,value in counts.items():equivalent(reported['by_origin'][origin][field],value,'whole_experiment.'+origin+'.'+field)
+    equivalent(reported['source_sha256'],source_hashes,'immutable origin/probe source hashes')
+    equivalent(reported['retained_physical_tokens_by_type'],{field:sum(call['usage'][field] for call in all_physical) for field in token_fields})
+    equivalent(reported['retained_physical_image_presentations'],sum(len(call['pages']) for call in all_physical))
+    equivalent(reported['retained_physical_model_seconds'],sum(call['seconds'] for call in all_physical))
+
+    fields = ('stage','raw','prompt','pages','image_mapping','usage','finish_reason','seed','seconds','cache_key','format_version','structured_outputs')
+    signature = lambda call:canonical_digest({field:call.get(field) for field in fields})
+    journal_directory = Path(journal_directory)
+    journal_paths = sorted(journal_directory.glob('*.jsonl')) if journal_directory.exists() else []
+    journal_calls = [call for path in journal_paths for call in read(path) if call.get('physical_request') is True]
+    origin_counts = Counter(signature(call) for call in generation_physical)
+    journal_counts = Counter(signature(call) for call in journal_calls)
+    missing,extra = origin_counts-journal_counts,journal_counts-origin_counts
+    representative = {signature(call):call for call in journal_calls}
+    extra_tokens = sum(representative[key]['usage']['total_tokens']*number for key,number in extra.items())
+    journal = dict(available=bool(journal_paths),files=len(journal_paths),successful_generation_physical_requests=len(journal_calls),
+        matched_origin_physical_requests=sum((origin_counts&journal_counts).values()),origin_physical_requests_not_found_in_journals=sum(missing.values()),
+        journal_only_physical_requests=sum(extra.values()),journal_only_physical_tokens=extra_tokens,
+        successful_generation_calls_fully_matched=bool(journal_paths) and not missing and not extra,
+        source_sha256={str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path):digest(path) for path in journal_paths})
+    for field,value in journal.items():equivalent(reported['journal_coverage'][field],value,'journal_coverage.'+field)
+    archived_journals = verify_journal_archive(DEST/'journal_archive',journal_directory,journal['source_sha256'])
+    require(reported['all_observed_physical_requests_including_journal_only']==len(all_physical)+sum(extra.values()),'Observed physical request total differs')
+    require(reported['all_observed_physical_tokens_including_journal_only']==sum(call['usage']['total_tokens'] for call in all_physical)+extra_tokens,'Observed physical token total differs')
+    return dict(origins=list(by_origin),source_hashes_verified=len(source_hashes),journal_files=len(journal_paths),
+                journal_only_physical_requests=sum(extra.values()),unmatched_origin_physical_requests=sum(missing.values()),
+                journal_archive=archived_journals,
+                limitation='Journals prove successful responses only; they do not measure usage of HTTP failures without a response.')
+
+
+def verify_journal_archive(archive_directory,journal_directory,analysis_sources,process_record=None):
+    """Independently reconstruct every journal from actual indexed gzip bytes."""
+    archive_directory,journal_directory = Path(archive_directory),Path(journal_directory)
+    process_record = Path(process_record) if process_record is not None else DEST/'formal_generation_process.json'
+    index_path = archive_directory/'index.json'
+    manifest = json.loads(index_path.read_text())
+    require(manifest['format']=='t017-call-journals-gzip-v1','Unknown successful-call journal archive format')
+    require(manifest['compression']==dict(codec='gzip',level=9,mtime=0,filename=''),'Journal archive compression contract differs')
+    require(manifest['limits']==dict(raw_fragment_bytes=8388608,max_compressed_bytes_exclusive=50000000),'Journal archive fragment limits differ')
+    handle = json.loads(process_record.read_text())
+    sealed = manifest['formal_generation_terminal']
+    require(sealed['record_sha256']==digest(process_record) and sealed['pid']==handle['pid'] and sealed['start_ticks']==handle['start_ticks'],
+            'Journal seal does not bind the actual original generation handle')
+    live = process_state(handle['pid'])
+    require(live is None or live['start_ticks']!=handle['start_ticks'],'Archived original generation is actually still live')
+    names = [entry['filename'] for entry in manifest['files']]
+    require(names and names==sorted(set(names)) and manifest['n_files']==len(names),'Journal archive filename/count mismatch')
+    require(set(path.name for path in journal_directory.glob('*.jsonl'))==set(names),'External journal set differs from archived complete set')
+    fragments,total_bytes,expected_sources = [],0,{}
+    for entry in manifest['files']:
+        name = entry['filename']
+        require(Path(name).name==name and name.endswith('.jsonl'),'Unsafe journal filename')
+        require(entry['fragments'],'Journal file has no archived byte fragment')
+        reconstructed,position,line_count,last = hashlib.sha256(),0,0,b''
+        for part in entry['fragments']:
+            filename = f'part-{len(fragments):05d}.gz'
+            require(part['filename']==filename,'Journal fragment names/order are not contiguous')
+            fragments.append(filename)
+            compressed = (archive_directory/filename).read_bytes()
+            require(len(compressed)==part['compressed_bytes'] and len(compressed)<50000000
+                    and hashlib.sha256(compressed).hexdigest()==part['compressed_sha256'],'Compressed journal fragment differs: '+filename)
+            require(compressed[:8]==b'\x1f\x8b\x08\x00\x00\x00\x00\x00','Journal fragment gzip header is not deterministic')
+            raw = gzip.decompress(compressed)
+            require(len(raw)==part['raw_bytes'] and len(raw)<=8388608 and part['offset']==position
+                    and hashlib.sha256(raw).hexdigest()==part['raw_sha256'],'Restored journal fragment bytes/offset differ: '+filename)
+            reconstructed.update(raw);position+=len(raw);line_count+=raw.count(b'\n')
+            if raw:last=raw[-1:]
+        if last and last!=b'\n':line_count+=1
+        require(position==entry['bytes'] and line_count==entry['lines'] and reconstructed.hexdigest()==entry['sha256'],
+                'Complete reconstructed journal differs: '+name)
+        actual = journal_directory/name
+        require(actual.stat().st_size==position and digest(actual)==entry['sha256'],
+                'External journal is not the actual archived bytes: '+name)
+        key = str(actual.relative_to(ROOT)) if actual.is_relative_to(ROOT) else str(actual)
+        expected_sources[key] = entry['sha256'];total_bytes+=position
+    require(sorted(path.name for path in archive_directory.glob('*.gz'))==fragments,'Missing/extra journal gzip fragments')
+    require(total_bytes==manifest['source_bytes'],'Complete journal archive byte total differs')
+    equivalent(analysis_sources,expected_sources,'analysis journal-coverage source set versus actual archive')
+    return dict(index_sha256=digest(index_path),files=len(names),fragments=len(fragments),source_bytes=total_bytes,
+                all_compressed_and_reconstructed_hashes_verified=True,external_journal_hash_bytes_and_analysis_set_match=True,
+                original_generation_handle_terminal_now=True)
 
 
 def audit_increments(directory,cohort,predictions,evaluations,metrics):
@@ -738,12 +888,17 @@ def audit_increments(directory,cohort,predictions,evaluations,metrics):
                 added = set(step.get('selected_pages',[]))
                 if not added: continue
                 later = trace['rounds'][number+1]['state'] if number+1<len(trace['rounds']) else trace['final']
+                consumer = trace['rounds'][number+1]['grounding'] if number+1<len(trace['rounds']) else trace['final_call']
                 facts = [fact for fact in later['facts'] if fact['page'] in added]
                 key = sid,arm,step['round']
                 expected[key] = dict(sample_id=sid,arm=arm,round=step['round'],query=step['query'],new_pages=sorted(added),
                     outside_legacy_top30=sorted(added-set(cohort[sid]['candidate_pages'])),
                     annotated_page_increment=sorted(added&set(cohort[sid]['input']['evidence_pages'])),
-                    reported_fact_pages=sorted({fact['page'] for fact in facts}),reported_facts=facts)
+                    reported_fact_pages=sorted({fact['page'] for fact in facts}),reported_facts=facts,
+                    consumer_stage=consumer['stage'],consumer_finish_reason=consumer['finish_reason'],
+                    consumer_parse_valid=later['parse_valid'],consumer_parser_notes=later['parser_notes'],
+                    consumer_raw_sha256=hashlib.sha256(consumer['raw'].encode()).hexdigest(),
+                    fact_count_can_be_incomplete=not later['parse_valid'] or consumer['finish_reason']=='length')
     require(set(saved_by_key)==set(expected),'Missing/extra evidence-increment records')
     for key,value in expected.items():
         for field,data in value.items(): equivalent(saved_by_key[key][field],data,'page_increment.'+str(key)+'.'+field)
@@ -754,7 +909,10 @@ def audit_increments(directory,cohort,predictions,evaluations,metrics):
             annotated_page_increment=sum(len(row['annotated_page_increment']) for row in values),
             readings_with_annotated_increment=sum(bool(row['annotated_page_increment']) for row in values),
             reported_fact_page_instances=sum(len(row['reported_fact_pages']) for row in values),
-            readings_with_reported_new_facts=sum(bool(row['reported_facts']) for row in values))
+            readings_with_reported_new_facts=sum(bool(row['reported_facts']) for row in values),
+            readings_with_truncated_consumer=sum(row['consumer_finish_reason']=='length' for row in values),
+            readings_with_invalid_consumer_schema=sum(not row['consumer_parse_valid'] for row in values),
+            readings_with_incomplete_fact_count=sum(row['fact_count_can_be_incomplete'] for row in values))
         for key,value in increment.items(): equivalent(metrics['evidence_increments'][arm][key],value,'evidence_increment.'+arm+'.'+key)
     transitions = index(DEST/'transitions.jsonl')
     require(set(transitions)==set(cohort),'Transition denominator differs')
@@ -864,6 +1022,7 @@ def audit(args):
         directory/'config.json',directory/'audit.json',directory/'traces.jsonl',
         ROOT/'research/protocols/T017_evidence_completion.md',Path(__file__),ROOT/'src/t017/engine.py',ROOT/'src/t017/reproject.py',
         DEST/'arithmetic_reprojection_proof.json',DEST/'formal_generation_process.json',
+        DEST/'journal_archive/index.json',ROOT/'src/t017/journal_archive.py',
         *[DEST/f'{arm}_eval_gpt6luna.jsonl' for arm in ('A','B','C')],
         *[DEST/name/file for name in TRACE_DIRECTORIES for file in ('config.json','traces.jsonl','trace_archive/index.json')],
         *[DEST/name/'reprojection.json' for name in REPROJECTIONS],

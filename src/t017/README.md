@@ -21,8 +21,13 @@ legacy answer is retained. Facts need an attached-page ID and a nonempty quote;
 these are structural checks, not independent verification of the quote or its
 relevance. A shared optional arithmetic checker accepts finite numeric basic
 arithmetic expressions through an AST whitelist; it checks the model's reported
-result, never substitutes a new answer. Missing calculation means no arithmetic
-check occurred. Only the controller prompt differs between B and C.
+result, never substitutes a new answer. It first uses the original exact float
+tolerance. On mismatch, `reported_precision_rounding_v1` permits `ROUND_HALF_UP`
+at the precision of `Decimal(str(reported_result))`, for decimal exponents from
+−12 through 0. It records the validation mode, quantum and rounded result. This
+does not verify question-required precision, answer text, operand provenance,
+statistical basis or units. Missing calculation means no arithmetic check
+occurred. B and C share this checker and final-answer treatment.
 
 Budget: at most four new pages, thirteen cumulative pages, two grounding calls
 (2400 output tokens each), two selection calls (1000 each), one common final
@@ -38,21 +43,74 @@ the existing JSON field types/read-page IDs for grounding and final. All three
 stages use an isolated cache namespace. Semantic prompts and every budget cap
 are unchanged. Legal citations under this contract do not prove factual truth.
 
-From the repository root:
+The recorded v3 generation loaded the original exact arithmetic checker. A
+source-case check exposed that it rejected a correctly reported two-decimal
+`3.46` because the unrounded quotient was `3.456297…`. Before any formal B/C
+judging, only `check_calculation` was corrected. The launched model run uses its
+already loaded source; this repair does not restart it or resample outputs.
+`arithmetic_reprojection_proof.json` records the old/new source fingerprints;
+the independent audit also compares the actual AST outside that function.
+
+Generation observations and current answer parsing are kept separately:
+
+| Immutable generation | CPU-only projection used for current endpoints |
+|---|---|
+| `smoke_v3` | `smoke` |
+| `boundary_v3` | `boundary` |
+| `study_generated` | `study` |
+
+`reproject.py` reparses the same saved final raw responses for both arms. It adds
+zero model calls and changes only final results, final parser metadata and
+declared lineage/configuration fields. Every original prompt, raw response,
+state, query, page/image mapping, token usage, finish reason, seed, cache record
+and measured time is retained. Each output binds the original config/trace
+bytes and canonical per-question trace hashes, plus separate generation and
+postprocessing source hashes. Existing complete projections are verified byte
+for byte; a differing output is refused. A local correction can change an
+admitted answer even though no model observation changed.
+
+`finish_existing.py` supervises the exact process in
+`formal_generation_process.json`, checks its start identity and command, waits
+for termination, and then releases the owned server before auditing, projecting,
+judging and analyzing. It never starts or restarts generation. Check the actual
+recorded process before resuming a live study; do not launch another generation
+because a polling request timed out or a state file looks old. The original
+launch/configuration records and frozen `smoke_v3_source` snapshot describe the
+model run; the current tree describes the uniformly applied postprocessor.
+
+The following commands reproduce completed artifacts without generation. Run
+them after all original trajectories and judgments are complete and archived,
+from the repository root with the original local PDFs/summaries available:
 
 ```bash
 TASK_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
-"$TASK_PY" src/t017/study.py prepare
 python3 -m unittest src.t017.test_engine -v
-# Checks GPU0 occupancy and creates an isolated, ownership-checked service:
-python3 src/t017/runtime.py start
-"$TASK_PY" src/t017/smoke.py
-# After inspecting the smoke audit, capacity/boundary, formal240, release, judge:
-"$TASK_PY" src/t017/complete_study.py
-# Local rerender/identity/query/cost analysis after outputs exist:
+python3 src/t017/archive.py --restore
+python3 src/t017/archive.py --verify
+# Restore the successful-call journal evidence used for complete cost accounting:
+python3 src/t017/journal_archive.py --restore
+python3 src/t017/journal_archive.py --verify
+# Verify original generation with the source it actually loaded:
+"$TASK_PY" src/t017/audit.py --directory research/results/T017/study_generated \
+  --frozen-source-dir research/results/T017/smoke_v3_source --rerender
+# On complete existing outputs these verify identical CPU projections:
+"$TASK_PY" src/t017/reproject.py --source research/results/T017/smoke_v3 \
+  --output research/results/T017/smoke
+"$TASK_PY" src/t017/reproject.py --source research/results/T017/boundary_v3 \
+  --output research/results/T017/boundary
+"$TASK_PY" src/t017/reproject.py --source research/results/T017/study_generated \
+  --output research/results/T017/study
 "$TASK_PY" src/t017/audit.py --rerender
 "$TASK_PY" src/t017/analyze.py
+# Requires complete judgments/archives and an actually stopped owned server:
+"$TASK_PY" src/t017/independent_audit.py
 ```
+
+`study.py prepare` reconstructs the frozen cohort, and `study.py run` is the
+generation entrypoint for an independent new experiment with an already
+verified endpoint and an independent output directory. The historical run
+must be audited with its saved generation source, not regenerated from the
+current postprocessing tree and presented as the same observation.
 
 `study.py run` appends complete traces and skips successful sample/policy IDs.
 Every successful model call also has a durable artifact journal and a cache
@@ -73,13 +131,32 @@ the surviving cache candidates fail historical prompt/answer matching. See the
 cache-recovery index; absent measurements are null, not zero. All new calls
 save their actual raw output and metadata.
 
-Raw trajectories are committed as deterministic gzip shards with a byte-level
-and identity manifest. On a new checkout, restore them before auditing:
+Archives retain all nine directories: `smoke_v1`, `smoke_v2`, `smoke_v3`,
+`smoke`, `boundary_v2`, `boundary_v3`, `boundary`, `study_generated`, `study`.
+Each deterministic gzip shard/index binds the original bytes, row identities
+and cohort. The default `archive.py --restore` and `--verify` commands above
+cover all nine; archival requires terminal writers.
 
-```bash
-python3 src/t017/archive.py --restore
-python3 src/t017/archive.py --verify
-```
+Whole-experiment physical generation cost is counted only at six immutable
+origins: `smoke_v1`, `smoke_v2`, `smoke_v3`, `boundary_v2`, `boundary_v3`, and
+`study_generated`, plus the capacity probe and both format-probe artifacts.
+Projected `smoke`/`boundary`/`study` copy the original physical/cache flags;
+adding their costs again would count the same observations twice. Per-arm
+nominal usage includes cache replay, while new physical requests/tokens and
+repeated image presentations are reported separately. Unknown legacy costs
+and remote judge costs remain separate. No online early-stop or acceleration
+claim follows from cached replay, a shorter offline prefix, or CPU reprojection.
+Successful-response journals under `artifacts/t017/call_journals` are archived
+separately in `research/results/T017/journal_archive`. Their exact hashes and
+physical-call multiplicities are reconciled with the six generation origins;
+journal-only successful calls are reported separately. These journals do not
+measure usage of an HTTP failure that returned no response. Restore this archive
+before reproducing journal-coverage and whole-experiment cost diagnostics.
+
+`runtime.py` checks GPU occupancy and creates an isolated service process group;
+it manages only a matching PID/start-ticks/command/PGID record. Cleanup uses
+that ownership check. Final completion also checks the current original PID,
+remaining group members and port, rather than trusting a saved stopped flag.
 
 The local `traces.jsonl` links point into artifact storage and are ignored by git;
 the compressed shard files retain every raw byte needed for audit and analysis.

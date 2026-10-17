@@ -93,6 +93,19 @@
   DocMemo requirements.txt; used for DocMemo + its ColQwen embedding scoring.
 - Legacy endpoints: none on this server (see T000).
 
+## T017 isolated serving check (2026-10-17)
+
+T017 uses `/home/yzx/doct/artifacts/envs/mpdoc/bin/python`, Qwen3.5-9B,
+and an ownership-checked GPU0 service on localhost port 8040. Its recorded
+command and pre-launch GPU occupancy are in `research/results/T017/server.json`;
+`python3 src/t017/runtime.py status` checks the exact PID/start time/command,
+and `runtime.py stop` manages only that recorded process group.
+The service is configured for 131072 context tokens and at most 13 images.
+A real 13-page, 150dpi capacity/label probe consumed 27330 tokens without
+truncation (`research/results/T017/capacity_probe.json`); this is one measured
+input, not a universal guarantee for every document. Final cleanup is verified
+separately by the T017 runtime and independent audit records.
+
 ## Network
 
 | endpoint | status |

@@ -1,15 +1,17 @@
 {
   "title": "T017 completion requirement-to-evidence map",
-  "purpose": "Checklist scaffold only. No requirement is certified complete by this file.",
+  "purpose": "Requirement map with scoped prerequisite adjudications. Full formal results and final goal completion remain unverified.",
   "created_unix": 1792215190.1104696,
   "source_sha256": {
     "GOAL_NEXT.md": "a73142a3f461c9607cc7647db6751d4c934aeca30b8258c4d1aaa90230da419d",
     "research/protocols/T017_evidence_completion.md": "0312cd7ac23c4d2b3bfc1842120b00c90271336f7aa8c74584db592d2b744249"
   },
-  "all_statuses_are_unadjudicated": true,
+  "all_statuses_are_unadjudicated": false,
   "status_semantics": {
     "pending": "Always-applicable requirement has not yet been verified by the final completion auditor.",
-    "not_applicable_pending_evidence": "Conditional branch has not yet been adjudicated; this is not an assertion that it is inapplicable."
+    "not_applicable_pending_evidence": "Conditional branch has not yet been adjudicated; this is not an assertion that it is inapplicable.",
+    "proven": "The exact requirement is supported by the listed current completed-artifact checks; later edits must revalidate its fingerprints.",
+    "proven_with_limitations": "The required implementation/real-smoke execution is evidenced, with explicit empirical/semantic limits; this is not a perfect-method or accuracy claim."
   },
   "audit_rules": [
     "Check authoritative current contents/results, not mere file existence or prior intent.",
@@ -135,7 +137,7 @@
       "category": "legacy_baseline",
       "requirement": "A is the actual T002-R2 legacy SimpleDoc+, never the T015 fixed-top5 or a later verifier pipeline.",
       "source_reference": "GOAL_NEXT facts 1; protocol item 1",
-      "status": "pending",
+      "status": "proven",
       "applicability": {
         "kind": "always"
       },
@@ -155,9 +157,23 @@
         "\"$TASK_PY\" src/t017/independent_audit.py"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "baseline",
+            "source_sha256"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "proven",
+        "reason": "All 240 A values match T002-R2 by complete identity and original JSON value; original results/log hashes equal the fixed pre-T017 digests. No T015 top5 prediction was substituted."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -168,7 +184,7 @@
       "category": "legacy_baseline",
       "requirement": "Restore the first actual legacy image set: first retrieval, first nine IDs, deduplicate/sort, filter PDF bounds; preserve zero-page and list-answer cases.",
       "source_reference": "Protocol item 1 and smoke-before interface clarification",
-      "status": "pending",
+      "status": "proven",
       "applicability": {
         "kind": "always"
       },
@@ -188,9 +204,22 @@
         "\"$TASK_PY\" src/t017/independent_audit.py"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "baseline"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "proven",
+        "reason": "Independently parsed the original log and checked every cohort PDF page count; first-retrieval cap9→unique/sort/bounds exactly reproduces all initial sets. All six empty sets and six list-valued historical answers remain."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -201,7 +230,7 @@
       "category": "legacy_baseline",
       "requirement": "Unavailable historical raw/usage/finish_reason must be null and not fabricated as zero; reject nonmatching surviving cache observations.",
       "source_reference": "Protocol item 8 and cache-recovery clarification",
-      "status": "pending",
+      "status": "proven",
       "applicability": {
         "kind": "always"
       },
@@ -222,9 +251,22 @@
         "\"$TASK_PY\" src/t017/independent_audit.py"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "cache_recovery"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "proven",
+        "reason": "Current AG2 database hash matches its recovery source. Scanned current question candidates and re-postprocessed all 42 surviving QA responses; none equals historical A. All 240 unavailable raw/usage/finish/request/image fields remain null; nothing was treated as zero."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -427,7 +469,7 @@
       "category": "prototype",
       "requirement": "Deliver a runnable small evidence-completion prototype on the preserved legacy first observation, prioritizing numerical calculation and cross-page comparison.",
       "source_reference": "GOAL_NEXT main method; completion item 1",
-      "status": "pending",
+      "status": "proven_with_limitations",
       "applicability": {
         "kind": "always"
       },
@@ -448,9 +490,26 @@
         "\"$TASK_PY\" src/t017/study.py --help"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "prototype_CPU_test",
+            "isolated_CPU_audits",
+            "source_text_checks",
+            "manual_visual_fact_check",
+            "gpu_start_and_owned_service"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "proven_with_limitations",
+        "reason": "Six real Qwen v3 smoke pairs plus the executable source, 16 CPU tests and an isolated 68-image original-PDF audit demonstrate a runnable prototype. This certifies implementation/wiring, not accuracy gain or semantic correctness of every model fact."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -509,13 +568,33 @@
         "\"$TASK_PY\" src/t017/independent_audit.py"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "source_text_checks",
+            "manual_visual_fact_check",
+            "isolated_CPU_audits"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "Implementation records read-page facts/quotes and source checks establish selected actual values. Nike source checks already expose wrong-page quotations despite legal IDs. Formal fact-increment/case review remains pending; do not reinterpret this as proof that every fact is true."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
-      ]
+      ],
+      "method_behavior_vs_semantic_guarantee": {
+        "completion_interpretation": "Implement, execute, measure and source-audit the intended behavior; preserve and disclose observed failures. A credible negative outcome can fulfill the research task.",
+        "not_a_requirement_to_fabricate": "Do not assert universal fact truth, automated entity/unit/basis certification, or perfect protection of previously correct answers.",
+        "still_required": "Full paired results, source-backed failure/benefit analysis and accurate limitations before final research-task completion."
+      }
     },
     {
       "id": "M04",
@@ -571,13 +650,33 @@
         "python3 -m unittest src.t017.test_engine -v"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "prototype_CPU_test",
+            "source_text_checks",
+            "manual_visual_fact_check"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "Finite arithmetic/reported-precision checks and small source-backed operand examples are demonstrated. Entity/unit/basis and question-required precision are not automatically certified; complete formal calculation diagnostics/semantic attribution remain pending."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
-      ]
+      ],
+      "method_behavior_vs_semantic_guarantee": {
+        "completion_interpretation": "Implement, execute, measure and source-audit the intended behavior; preserve and disclose observed failures. A credible negative outcome can fulfill the research task.",
+        "not_a_requirement_to_fabricate": "Do not assert universal fact truth, automated entity/unit/basis certification, or perfect protection of previously correct answers.",
+        "still_required": "Full paired results, source-backed failure/benefit analysis and accurate limitations before final research-task completion."
+      }
     },
     {
       "id": "M06",
@@ -604,13 +703,32 @@
         "\"$TASK_PY\" src/t017/independent_audit.py"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "local_projection",
+            "isolated_CPU_audits"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "Shared source admission/preservation behavior is exercised in completed smoke/boundary trajectories. Same-sample formal correct→wrong and wrong→correct transitions require the future fixed-240 judgments and cannot be inferred now."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
-      ]
+      ],
+      "method_behavior_vs_semantic_guarantee": {
+        "completion_interpretation": "Implement, execute, measure and source-audit the intended behavior; preserve and disclose observed failures. A credible negative outcome can fulfill the research task.",
+        "not_a_requirement_to_fabricate": "Do not assert universal fact truth, automated entity/unit/basis certification, or perfect protection of previously correct answers.",
+        "still_required": "Full paired results, source-backed failure/benefit analysis and accurate limitations before final research-task completion."
+      }
     },
     {
       "id": "M07",
@@ -693,9 +811,23 @@
         "\"$TASK_PY\" src/t017/audit.py --directory research/results/T017/smoke --rerender"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "isolated_CPU_audits",
+            "local_projection"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "The completed six-ID/12-trace v3 smoke is evidenced. Preserve full launch/judge chronology review and final evidence disposition for the completion audit; no formal accuracy claim is made."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -706,7 +838,7 @@
       "category": "smoke",
       "requirement": "Real smoke proves query wiring, new pages, physical PDF/image order and fact references, plus a final answer on exhausted budgets.",
       "source_reference": "GOAL_NEXT execution 1; protocol item 6",
-      "status": "pending",
+      "status": "proven_with_limitations",
       "applicability": {
         "kind": "always"
       },
@@ -724,9 +856,24 @@
         "\"$TASK_PY\" src/t017/audit.py --directory research/results/T017/smoke --rerender"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "isolated_CPU_audits",
+            "manual_visual_fact_check",
+            "source_text_checks"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "proven_with_limitations",
+        "reason": "The complete 12-trace v3 smoke was re-audited in isolation against its frozen generation source, including actual query/selector/next-image mapping, final calls and 68 fresh original-PDF render hashes. Smartphone chart facts were visually read; Nike/Pew source values were independently found. Some model citations/facts remain semantically wrong as disclosed in source cases; legal page IDs are not a truth guarantee."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -757,9 +904,23 @@
         "\"$TASK_PY\" src/t017/audit.py --directory research/results/T017/boundary --rerender"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "isolated_CPU_audits",
+            "local_projection"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "The 13-image probe and completed 3-pair boundary outputs are present and inspected; isolated boundary re-render checked25 pages. Boundary C has1 length event/15calls=6.67%, so boundary quality is false even though aggregate1/30=3.33%. Full formal maximum-input/quality evidence is still pending."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -1879,7 +2040,7 @@
       "category": "resources",
       "requirement": "Check GPU before serving, use one safely available/shared GPU, record actual owned service/checkpoint/port/capacity.",
       "source_reference": "GOAL_NEXT GPU/start constraints; protocol item 9",
-      "status": "pending",
+      "status": "proven",
       "applicability": {
         "kind": "always"
       },
@@ -1897,9 +2058,23 @@
         "nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "gpu_start_and_owned_service",
+            "source_sha256"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "proven",
+        "reason": "Prelaunch GPU0 occupancy was3554/49140MiB. Current server PID/start ticks/command/isolated PGID match its ownership record, CUDA_VISIBLE_DEVICES is exactly0 and command loads the recorded Qwen3.5-9B checkpoint. Cleanup is deliberately not certified while generation continues."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -2092,9 +2267,23 @@
         "\"$TASK_PY\" src/t017/independent_audit.py"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "readme_review",
+            "local_projection"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "README reproduction flow was updated and existing smoke/boundary reproject commands verified identical outputs with zero generation. Full restore/analyze/independent audit require complete formal results/judgments/archive/cleanup and have not been run."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a success-looking status string, or an unexecuted command is not proof.",
         "Narrow unit tests, aggregate green checks, or model-reported facts cannot alone prove the full requirement."
@@ -2276,9 +2465,23 @@
         "\"$TASK_PY\" src/t017/reproject.py --source research/results/T017/study_generated --output research/results/T017/study  # existing complete output must verify identically, never overwrite a differing result"
       ],
       "requires_semantic_or_manual_reading": true,
-      "evidence_collected": [],
-      "auditor_verdict": null,
-      "audited_at": null,
+      "evidence_collected": [
+        {
+          "type": "current_completed_artifact_inspection",
+          "review_reference": "completed_artifact_review",
+          "sections": [
+            "local_projection",
+            "prototype_CPU_test"
+          ],
+          "source_fingerprints_reference": "completed_artifact_review.source_sha256",
+          "scope_limit": "No formal 240-row B/C endpoint or final scores were inspected in this review."
+        }
+      ],
+      "auditor_verdict": {
+        "decision": "partial_evidence_pending_full_scope",
+        "reason": "Completed smoke and boundary projections independently preserve all original model-call payloads across18 traces, with zero added model calls. Full study_generated→study lineage, all nine archives, pre-judge chronology and complete whole-experiment cost remain pending."
+      },
+      "audited_at": 1792216328.9212258,
       "insufficient_evidence": [
         "File existence, a zero-model-calls flag or source-hash fields without checking actual current source/bytes is not proof.",
         "A source example reproducing 3.46 does not prove the rule respects question-required precision or resolves all arithmetic/operand errors.",
@@ -2319,6 +2522,12 @@
     },
     "by_initial_status": {
       "pending": 64,
+      "not_applicable_pending_evidence": 7
+    },
+    "by_current_status": {
+      "pending": 58,
+      "proven": 4,
+      "proven_with_limitations": 2,
       "not_applicable_pending_evidence": 7
     }
   },
@@ -2481,5 +2690,306 @@
       "research/results/T017/arithmetic_reprojection_proof.json": "18f3e96d124654e7d3e80245d3f9a56cf90c95785e9a4aef6e70e845ed23d35b"
     },
     "note": "Requirement scaffold only; no result or lineage evidence certified complete."
+  },
+  "completed_artifact_review": {
+    "checked_unix": 1792216328.9212258,
+    "scope": "Only completed baseline/cache/smoke/boundary/capacity/source artifacts; no in-progress formal trajectories or formal B/C predictions/judgments/accuracy inspected.",
+    "generation_calls_added": 0,
+    "prototype_CPU_test": {
+      "command": "python3 -m unittest src.t017.test_engine -v",
+      "returncode": 0,
+      "tests_run": 16,
+      "result": "OK",
+      "observed_runtime_seconds": 0.007
+    },
+    "baseline": {
+      "n": 240,
+      "legacy_source_sha256": "9a0732f8931547f66ef5f561583f7dfe4afebf8379922fb1b4cfbe1f1c462f6e",
+      "legacy_log_sha256": "abe97aacb170b85c062d5c2526828d39de282d90344549515c8552a11e318f25",
+      "initial_pages_all_reconstructed": true,
+      "original_answer_all_equal": true,
+      "empty_initial_ids": [
+        "mmlb-0071",
+        "mmlb-0127",
+        "mmlb-0158",
+        "mmlb-0581",
+        "mmlb-0649",
+        "mmlb-0710"
+      ],
+      "list_answer_ids": [
+        "mmlb-0579",
+        "mmlb-0656",
+        "mmlb-0685",
+        "mmlb-0891",
+        "mmlb-1066",
+        "mmlb-1067"
+      ]
+    },
+    "cache_recovery": {
+      "cohort_records": 240,
+      "cache_candidates_recomputed": 42,
+      "exact_recoverable_candidates": 0,
+      "unavailable_historical_measurements_are_null": true,
+      "cache_sha256": "b277d1d5ed908b699aadb5ed0a470568218d16898df201cd1ea4cf67ad99c0ff"
+    },
+    "local_projection": {
+      "smoke": {
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "src/t017/reproject.py",
+          "--source",
+          "/home/yzx/doct/mpdoc-lab/research/results/T017/smoke_v3",
+          "--output",
+          "/home/yzx/doct/mpdoc-lab/research/results/T017/smoke"
+        ],
+        "returncode": 0,
+        "stdout": "{\"mode\": \"local_raw_reprojection_no_model_calls\", \"n_samples\": 6, \"n_traces\": 12, \"answer_changes\": 0, \"metadata_changes\": 12, \"model_calls_added\": 0, \"cpu_seconds\": 0.233398}",
+        "source_trace_sha256": "718a1c98af8ad22dc9b760c069f4eefa5135d3f97bec6a248ab31bb6b5be6aaf",
+        "output_trace_sha256": "4755ea97041216494fa5be1a20c44f345887d52e63281f1aef7fed73402c3654",
+        "n_traces": 12,
+        "all_model_call_payloads_equal": true,
+        "added_calls": 0
+      },
+      "boundary": {
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "src/t017/reproject.py",
+          "--source",
+          "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary_v3",
+          "--output",
+          "/home/yzx/doct/mpdoc-lab/research/results/T017/boundary"
+        ],
+        "returncode": 0,
+        "stdout": "{\"mode\": \"local_raw_reprojection_no_model_calls\", \"n_samples\": 3, \"n_traces\": 6, \"answer_changes\": 2, \"metadata_changes\": 6, \"model_calls_added\": 0, \"cpu_seconds\": 0.122145}",
+        "source_trace_sha256": "3c581d8066fdd23acfa05ccbc15e95fe0b3309cbd1956eb5da7dee92748393b3",
+        "output_trace_sha256": "9a7e95a350b09d21dcf88987a82bdd94d61657c1a889b266dd58bd29e3793119",
+        "n_traces": 6,
+        "all_model_call_payloads_equal": true,
+        "added_calls": 0
+      }
+    },
+    "source_text_checks": {
+      "mmlb-1041": {
+        "34": {
+          "source_text_sha256": "8512f8e7875ff8a2046eb4db4841efe94fba95f4bbabfc9abeb82e1c9d117e43",
+          "terms_present": [
+            "44,538"
+          ],
+          "already_in_legacy_initial_pages": true
+        },
+        "36": {
+          "source_text_sha256": "f3be16ff9d3499eaf045f58329e84b9551954645ff9dd8ba2f76550df32a703f",
+          "terms_present": [
+            "19,962"
+          ],
+          "already_in_legacy_initial_pages": true
+        },
+        "61": {
+          "source_text_sha256": "6e8f6a3289e32460d49aa7b5009c0c8df0ed1a30e483df3a9874549b193970e1",
+          "terms_present": [
+            "6,854",
+            "7,367"
+          ],
+          "already_in_legacy_initial_pages": true
+        }
+      },
+      "mmlb-0111": {
+        "27": {
+          "source_text_sha256": "5e20fdbadf991b5a282fa9bf6d81dcd05ce1ff08c5c52ad748a72fd781666546",
+          "terms_present": [
+            "26"
+          ],
+          "already_in_legacy_initial_pages": true
+        },
+        "39": {
+          "source_text_sha256": "985b751fd990cb5b5e766eef61110b5130828ab33eca41bd2462dda0cfac3f5a",
+          "terms_present": [
+            "1,106",
+            "unweighted"
+          ],
+          "already_in_legacy_initial_pages": true
+        }
+      }
+    },
+    "manual_visual_fact_check": {
+      "sample_id": "mmlb-0166",
+      "physical_pdf_page": 30,
+      "read_original_image": true,
+      "visible_values": [
+        "mobile ownership BASE=4021",
+        "mobile ownership Yes=72%",
+        "smartphone question BASE=2875",
+        "smartphone Yes=38%"
+      ],
+      "calculation": ".38*2875/4021*100 = 27.1698582442...",
+      "scope": "Checks source values/basis only, not formal correctness or any new-evidence benefit; this page was already in legacy initial pages."
+    },
+    "gpu_start_and_owned_service": {
+      "checked_unix": 1792216263.3312612,
+      "prelaunch_gpu0_used_mib": 3554,
+      "gpu0_total_mib": 49140,
+      "visible_cuda_devices": [
+        "0"
+      ],
+      "server_pid_start_ticks_command_and_isolated_pgid_match": true,
+      "model_path": "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+      "cleanup_verified": false,
+      "cleanup_note": "Owned service is intentionally still live during formal generation; release is pending."
+    },
+    "isolated_CPU_audits": [
+      {
+        "scope": "smoke_v3",
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "src/t017/audit.py",
+          "--directory",
+          "/tmp/t017_completed_review_aagqo8f4/smoke_v3",
+          "--rerender",
+          "--frozen-source-dir",
+          "/home/yzx/doct/mpdoc-lab/research/results/T017/smoke_v3_source"
+        ],
+        "returncode": 0,
+        "n_traces": 12,
+        "n_samples": 6,
+        "structural_passed": true,
+        "unique_original_images_rerendered": 68,
+        "quality": {
+          "n_traces": 12,
+          "final_invalid": 0,
+          "final_invalid_pct": 0.0,
+          "intermediate_invalid": 0,
+          "intermediate_invalid_pct": 0.0,
+          "length_calls": 0,
+          "length_pct": 0.0,
+          "rejected_fact_reasons": {
+            "duplicate_fact": 1
+          },
+          "raw_unread_citations": 0,
+          "invalid_supporting_pages": 0,
+          "per_policy": {
+            "generic": {
+              "final_invalid_pct": 0.0,
+              "intermediate_invalid_pct": 0.0,
+              "length_pct": 0.0,
+              "passed": true
+            },
+            "constraint": {
+              "final_invalid_pct": 0.0,
+              "intermediate_invalid_pct": 0.0,
+              "length_pct": 0.0,
+              "passed": true
+            }
+          },
+          "revision_rejected_without_new_support": 0,
+          "passed": true
+        },
+        "original_files_unchanged": true,
+        "isolation": "Copied config and symlinked immutable original traces under a temporary directory; only the temporary audit.json was written."
+      },
+      {
+        "scope": "boundary",
+        "command": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "src/t017/audit.py",
+          "--directory",
+          "/tmp/t017_completed_review_aagqo8f4/boundary",
+          "--rerender"
+        ],
+        "returncode": 0,
+        "n_traces": 6,
+        "n_samples": 3,
+        "structural_passed": true,
+        "unique_original_images_rerendered": 25,
+        "quality": {
+          "n_traces": 6,
+          "final_invalid": 0,
+          "final_invalid_pct": 0.0,
+          "intermediate_invalid": 1,
+          "intermediate_invalid_pct": 4.166666666666667,
+          "length_calls": 1,
+          "length_pct": 3.3333333333333335,
+          "rejected_fact_reasons": {},
+          "raw_unread_citations": 0,
+          "invalid_supporting_pages": 0,
+          "per_policy": {
+            "generic": {
+              "final_invalid_pct": 0.0,
+              "intermediate_invalid_pct": 0.0,
+              "length_pct": 0.0,
+              "passed": true
+            },
+            "constraint": {
+              "final_invalid_pct": 0.0,
+              "intermediate_invalid_pct": 8.333333333333332,
+              "length_pct": 6.666666666666667,
+              "passed": false
+            }
+          },
+          "revision_rejected_without_new_support": 0,
+          "passed": false
+        },
+        "original_files_unchanged": true,
+        "isolation": "Copied config and symlinked immutable original traces under a temporary directory; only the temporary audit.json was written."
+      }
+    ],
+    "source_sha256": {
+      ".goal": "33af381f250daf67cb8d25f9c0179b658aa8dcf8aed44d7594b4ea5ac5196048",
+      "src/t017/README.md": "09aa62f2188d1bdfed806e43b785ea453b94d74f88c661a717aa157b068743c3",
+      "src/t017/engine.py": "9c916559972ed27964fcd2288349c789e837bae30642fe5951e9aa9381261e2a",
+      "src/t017/test_engine.py": "8cee77b091f633bc287b942a06d72fbeb6286fce3a4ea4e257d2d706e00ad5eb",
+      "research/results/T017/cohort.jsonl": "897e677381469b13023aa1244bc56f0e6196963847083643effd28b43b5cb621",
+      "research/results/T017/manifest.json": "6c61e9aac3d555bff5721991d443a13dca0d81010fc1bbcdecc9933bf64318a7",
+      "research/results/T017/A_predictions.jsonl": "a75af6a04e3b73874a9d7a4102b467d6dbc0f299f25534ff799af54c5e1eda77",
+      "research/results/T017/legacy_cache_recovery.jsonl": "ab606dfd23421d80321be4917fe7697b4084dc6e200a5d0ba9863e8ea345bf6b",
+      "research/results/T017/legacy_cache_recovery_summary.json": "2f49073de8e59bb2afa30e7016ed7d2a4b6ede47953ba0b22b45b4879da6c001",
+      "research/results/T017/legacy_cache_mismatches.jsonl": "0be48534d66626883c6f5440eb3ed4b5da05b9c06a934474fb61962c68025048",
+      "research/results/T017/smoke_v3/traces.jsonl": "718a1c98af8ad22dc9b760c069f4eefa5135d3f97bec6a248ab31bb6b5be6aaf",
+      "research/results/T017/smoke_v3/config.json": "d5d3cfabcc01a676e25c09f45cecc3d71ae921e8e1de024228236d1c3f671ec3",
+      "research/results/T017/smoke/traces.jsonl": "4755ea97041216494fa5be1a20c44f345887d52e63281f1aef7fed73402c3654",
+      "research/results/T017/smoke/config.json": "20d222dc5a4692bcf61a82723d8bf44bfb3853b04247ee216f88cedb817d950b",
+      "research/results/T017/boundary/traces.jsonl": "9a7e95a350b09d21dcf88987a82bdd94d61657c1a889b266dd58bd29e3793119",
+      "research/results/T017/boundary/config.json": "b1072516a2e5442e98935f60fbf422f010c07b9af962465ea011a59b9d6e7a10",
+      "research/results/T017/capacity_probe.json": "86622a15bf6399fc8b6b0d409e5525394b63d90f4465036254bb037102a671ec",
+      "research/results/T017/server.json": "f94fe4b117ce1487284de172f0311280f034e831fe6f6c4ce85a7d50fb113bae",
+      "research/results/T017/smoke_v3_source_checks.json": "fd525de4e25ac9244c77d0d040704c002f8e9819d561a680239f8201f6356b39",
+      "research/results/T017/driver_v3_process.json": "e644eedf2523e3049c3f0661db388fbb4c27bf3135c2dd74e90425a341d2cec5",
+      "src/t017/runtime.py": "016951ee7ca474fdc6d3f72e33ea8abc308f7f8b4c203de011e79486957b4d05",
+      "src/t017/study.py": "809219ec4c5610a0d4b6fa7fd97e9be787716baf1f7ea5363f6b8f69605eb9ee",
+      "src/t017/model_io.py": "b52dfd686445cf3bf5cc49d3dfe205e411762e85334e4b52177b4659eda363d6",
+      "src/t017/prompts.py": "93370cad88bab8a1504296583cfe8629bb411483cc0ce7ceb3d10568c4ef6b8b",
+      "src/t017/reproject.py": "37f1e1980af4c6f8ef27cafe07f572b8098a04fde9a2bf4400701b8a64057529",
+      "research/results/T017/smoke/reprojection.json": "8fd09b387b9d49784a05530e0039c53cb92bbb7814d6a07df1bcf93c2ddcd8fc",
+      "research/results/T017/boundary/reprojection.json": "40105c0e953bceaa3d280ffa8f6f6cc164a1b673371df93f11c422c6dfd9d0ae",
+      "research/results/T017/smoke_v3_source/index.json": "484268d78122781ec65b6e610d413835712bd40278a6ed18fd8eb4af2b89c8ea"
+    },
+    "readme_review": {
+      "path": "src/t017/README.md",
+      "sha256": "09aa62f2188d1bdfed806e43b785ea453b94d74f88c661a717aa157b068743c3",
+      "scope": "README now separates original generation from uniform CPU projection, nine-directory recovery, six-origin physical cost, exact process ownership, no resampling and no online acceleration. Full formal replay is not run yet."
+    },
+    "requirements_proven_in_this_pass": [
+      "B01",
+      "B02",
+      "B03",
+      "M01",
+      "S02",
+      "R04"
+    ],
+    "still_required_for_final_audit": [
+      "Complete the same original formal generation handle without restart; stop the owned service.",
+      "Preserve all six immutable generation origins and all nine original/projected directories with exact hashes.",
+      "Verify full uniform study reprojection before formal B/C judging and complete720 paired judgments.",
+      "Independently recompute all formal scores/subgroups/transitions/uncertainty/costs/new statistics and the registered gate.",
+      "Read formal source cases/report claims and disclose structural/semantic failures and limited arithmetic scope.",
+      "Update STATUS/USER_DIRECTIVES, verify final intended commit and actual remote branch, and adjudicate every conditional branch from evidence."
+    ],
+    "new_analysis_accounting_code_check": {
+      "checked_unix": 1792216492.4836242,
+      "scope": "Synthetic completed response fixtures only, not formal pilot outputs",
+      "independent_audit_sha256": "bdc22bb9ee4cdfd0c5ca5c891584063ee09af8f7690eae2a5dc5e26d2d7b282d",
+      "analyze_sha256": "e884d4b40bb5bc993ee1e46af57dcbe6239da83f2e261c18ad23d82aeffa3edf",
+      "result": "Independent six-origin/probe/journal-only synthetic accounting matched16 retained plus1 journal-only physical response. No model API or formal score read.",
+      "final_real_data_check": "pending"
+    }
   }
 }
