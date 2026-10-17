@@ -150,7 +150,9 @@ def audit(directory,rerender=False,frozen_source_dir=None):
         sources={str(directory/'traces.jsonl'):sha256(directory/'traces.jsonl'),str(directory/'config.json'):sha256(directory/'config.json')},
         limitations=['Quotes are model-reported; structural filtering is not semantic verification.',
                     'No accuracy judgment occurs in this audit.'])
-    write_json(directory/'audit.json',result)
+    temporary=directory/'audit.pending.json'
+    write_json(temporary,result)
+    temporary.replace(directory/'audit.json')
     print(json.dumps({k:v for k,v in result.items() if k not in ['details','sources']},ensure_ascii=False))
     return result
 
