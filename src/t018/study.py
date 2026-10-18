@@ -78,6 +78,10 @@ def correct(r):
     return int(r.get('score') == 1 and not r.get('error'))
 
 
+def unresolved(r):
+    return not valid(r) and not r.get('source_generation_failure')
+
+
 def prepare():
     if (OUT/'source_audit.json').exists():
         raise RuntimeError('Preparation already frozen; use audit rather than overwrite')
@@ -229,6 +233,16 @@ def analyze():
     for name in ('official','docmemo'):
         comparison=f'legacy_minus_{name}'
         metrics['comparisons'][comparison]=paired(scores['legacy'],scores[name],manifest)
+        # User/protocol quality gate concerns faults large enough to change the
+        # conclusion, not a blanket zero-error rule. Bounds do not replace labels.
+        def assigned(rows,value):
+            return [dict(r,score=value,error=None) if unresolved(r) else r for r in rows]
+        worst=paired(assigned(scores['legacy'],0),assigned(scores[name],1),manifest)
+        best=paired(assigned(scores['legacy'],1),assigned(scores[name],0),manifest)
+        metrics['comparisons'][comparison]['unresolved_error_bounds']={
+            'unknown_legacy_ids':[r['sample_id'] for r in scores['legacy'] if unresolved(r)],
+            'unknown_comparator_ids':[r['sample_id'] for r in scores[name] if unresolved(r)],
+            'worst_for_legacy':worst,'best_for_legacy':best}
         for a,b,m in zip(scores['legacy'],scores[name],manifest):
             delta=correct(a)-correct(b)
             transitions.append(dict(m,comparison=comparison,legacy_correct=correct(a),
@@ -255,12 +269,16 @@ def analyze():
                 mechanism_status='Not causally adjudicated; phase-two source inspection requires primary gate') for sid in ids]
     write(OUT/'cases.json',dict(rule='protocol fixed SHA256 strata, <=3 per comparator/direction/answerability, merge IDs, cap28',cases=cases))
     primary=metrics['comparisons']['legacy_minus_official']
-    quality=(read(OUT/'probes.json')['passed']==9 and not any(
-        s['unresolved_judge_errors'] for s in metrics['systems'].values()))
+    bounds=primary['unresolved_error_bounds']
+    def effect_pass(result):
+        return result['delta_pp']>=2 and result['cluster_bootstrap_ci95_pp'][0]>0
+    decision_robust=(effect_pass(bounds['worst_for_legacy'])==effect_pass(bounds['best_for_legacy']))
+    quality=(read(OUT/'probes.json')['passed']==9 and decision_robust)
     gate=dict(primary='legacy_minus_official',minimum_delta_pp=2,
         delta_gate=primary['delta_pp']>=2,
         cluster_lower_gate=primary['cluster_bootstrap_ci95_pp'][0]>0,
         evaluation_quality_gate=quality,
+        unresolved_error_assignment_cannot_change_decision=decision_robust,
         pass_to_attribution=quality and primary['delta_pp']>=2 and primary['cluster_bootstrap_ci95_pp'][0]>0)
     gate['decision']='PROCEED_TO_AUDIT' if gate['pass_to_attribution'] else 'STOP_NO_CONFIRMED_ATTRIBUTABLE_ADVANTAGE' if quality else 'EVALUATION_BLOCKED'
     write(OUT/'metrics.json',metrics)
