@@ -61,8 +61,8 @@ def serve(shared_offload=False):
         '--max-num-seqs','8' if shared_offload else '4','--max-num-batched-tokens','2048' if shared_offload else '8192','--limit-mm-per-prompt','{"image":13}',
         '--trust-remote-code','--host','127.0.0.1','--port','8041']
     if shared_offload:
-        command+=['--offload-backend','prefetch','--offload-group-size','4',
-            '--offload-num-in-group','3','--offload-prefetch-step','1','--enforce-eager']
+        command+=['--offload-backend','prefetch','--offload-group-size','32',
+            '--offload-num-in-group','31','--offload-prefetch-step','1','--enforce-eager']
     env=os.environ.copy()
     for k in ['http_proxy','https_proxy','all_proxy','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY']:env.pop(k,None)
     env.update(CUDA_VISIBLE_DEVICES='0',VLLM_USE_FLASHINFER_SAMPLER='0')
