@@ -46,17 +46,23 @@ def stop():
     print(json.dumps(dict(server_live=bool(owned(record)),record=record)))
 
 
-def serve():
+def serve(shared_offload=False):
     if RECORD.exists() and owned(json.loads(RECORD.read_text())):raise RuntimeError('Own server already running')
     with socket.socket() as s:
         if s.connect_ex(('127.0.0.1',8041))==0:raise RuntimeError('Port8041 already occupied')
     gpu=subprocess.check_output(['nvidia-smi','--query-gpu=index,memory.used,memory.total','--format=csv,noheader,nounits'],text=True)
-    assert int(gpu.splitlines()[0].split(',')[1])<8000,'GPU0 occupancy needs review'
+    selected=[int(x.strip()) for x in gpu.splitlines()[0].split(',')]
+    if shared_offload:
+        assert selected[2]-selected[1]>=13000,'Insufficient free memory even for shared offload'
+    else:assert selected[1]<8000,'GPU0 occupancy needs review'
     remaining=21600-used_seconds();assert remaining>0
     command=['/home/yzx/doct/artifacts/envs/mpdoc/bin/vllm','serve','/home/yzx/doct/artifacts/models/Qwen3.5-9B',
-        '--served-model-name','docmemo-model','--max-model-len','65536','--gpu-memory-utilization','.80',
-        '--max-num-seqs','4','--max-num-batched-tokens','8192','--limit-mm-per-prompt','{"image":13}',
+        '--served-model-name','docmemo-model','--max-model-len','65536','--gpu-memory-utilization','.23' if shared_offload else '.80',
+        '--max-num-seqs','8' if shared_offload else '4','--max-num-batched-tokens','2048' if shared_offload else '8192','--limit-mm-per-prompt','{"image":13}',
         '--trust-remote-code','--host','127.0.0.1','--port','8041']
+    if shared_offload:
+        command+=['--offload-backend','prefetch','--offload-group-size','4',
+            '--offload-num-in-group','3','--offload-prefetch-step','1','--enforce-eager']
     env=os.environ.copy()
     for k in ['http_proxy','https_proxy','all_proxy','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY']:env.pop(k,None)
     env.update(CUDA_VISIBLE_DEVICES='0',VLLM_USE_FLASHINFER_SAMPLER='0')
@@ -67,6 +73,7 @@ def serve():
     time.sleep(.5)
     record=dict(pid=child.pid,**proc(child.pid),gpu=0,port=8041,launched_unix=start,
         gpu_before=gpu,remaining_seconds_at_launch=remaining,CUDA_VISIBLE_DEVICES='0')
+    record['shared_offload']=shared_offload
     RECORD.write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record),flush=True)
     reason='normal_exit'
     try:
@@ -85,8 +92,8 @@ def serve():
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['serve','status','stop']);a=p.parse_args()
-    if a.action=='serve':serve()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['serve','status','stop']);p.add_argument('--shared-offload',action='store_true');a=p.parse_args()
+    if a.action=='serve':serve(a.shared_offload)
     elif a.action=='stop':stop()
     else:print(json.dumps(dict(record=json.loads(RECORD.read_text()) if RECORD.exists() else None,
         live=bool(owned(json.loads(RECORD.read_text()))) if RECORD.exists() else False,
