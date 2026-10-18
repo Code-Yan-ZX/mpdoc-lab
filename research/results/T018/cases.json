@@ -1,0 +1,981 @@
+{
+  "rule": "protocol fixed SHA256 strata, <=3 per comparator/direction/answerability, merge IDs, cap28",
+  "cases": [
+    {
+      "sample_id": "mmlb-0002",
+      "selections": [
+        {
+          "sample_id": "mmlb-0002",
+          "original_index": 2,
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "question": "From this report, which subgroup among Hispanics has gained most confidence from 2008 to 2015? ",
+          "ground_truth": "Some college or more",
+          "evidence_pages": [
+            14
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "**\n    *   Based on Page 9, the subgroup \"Ages 18-29\" saw the largest increase (+27 percentage points) in the share of people saying their personal financial situation is \"excellent\" or \"good\".\n    *   Based on the document summary, this confirms that younger Hispanic adults (18-29) experienced the largest gains in financial confidence.\n    *   I should mention the specific percentage point increase found in the chart on Page 9.\n\n5.  **Final Check:**\n    *   Did I miss anything? Page 13 shows \"Some college or more\" with +20 for *optimism*. The question asks for \"confidence\". The summary links \"financial confidence\" to the 18-29 group.\n    *   The chart on Page 9 is labeled \"Ratings of personal finances improve\". The text below it says \"Most key Latino demographic subgroups see gains in personal finance ratings since 2008\".\n    *   The chart on Page",
+          "comparator_prediction": "Based on the report, the subgroup among Hispanics that gained the most confidence (defined as optimism about their family's financial situation improving in the next year) from 2008 to 2015 is **Latinos who had completed some college**.\n\nAccording to the chart on page 13 and the analysis on page 14, this group saw their optimism rise by **+20 percentage points** (from 65% in 2008 to 85% in 2015). The report notes that this growth was \"roughly twice as fast\" compared to other educational groups.\n\nWhile the 18-29 age group showed the largest gain in *current* financial status (+27 points, per page 10), the \"some college\" group led in the growth of *future* financial confidence/optimism.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 2,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 2
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 2
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 2
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0179",
+      "selections": [
+        {
+          "sample_id": "mmlb-0179",
+          "original_index": 179,
+          "doc_id": "2311.16502v3.pdf",
+          "question": "How many samples in MMMU belong to sociology subject?",
+          "ground_truth": "287",
+          "evidence_pages": [
+            3
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "According to Figure 3 on Page 3, there are **287** samples in the MMMU benchmark that belong to the Sociology subject.\n\nThis information is found in the \"Humanities & Social Sci.\" section of the figure, where Sociology is listed with the count \"(287, 2.48%)\". This count represents the total number of questions allocated to Sociology across the entire dataset of 11,550 questions.",
+          "comparator_prediction": "**\n    *   The value under the \"Sociology\" column in Table 8 on Page 18 is 252.\n\n5.  **Formulate the Response:**\n    *   State the answer clearly: 252 samples.\n    *   Explain the source: Page 18, Table 8 (\"Humanities & Social Science results...\").\n    *   Mention the column header \"Sociology\" and the number in parentheses \"(252)\".\n\n6.  **Final Check:**\n    *   Does the retrieved page 18 contain the answer? Yes.\n    *   Is the information sufficient? Yes.\n    *   Do I need to query more pages? No.\n\n    *Self-Correction/Refinement:* The prompt asks me to analyze the images and text. The text extraction for page 18 is empty (`<page_text>` is empty), but the image is provided. I need to rely on my ability to read the image content described in the thought process. Wait, the `<page_text>` tag is empty for all pages. I must rely entirely on the visual analysis of the provided images.\n    *   Image 1 (Page 1): Title page.\n    *   Image 2 (Page 13): TOC.\n    *   Image 3 (Page 18): Table 8. I can see the table clearly. The column \"Sociology\" has \"(252)\" under it.\n    *   Image 4 (Page 110): Image distribution.\n    *   Image 5 (Page 111): Table 11 (Subfields).\n\n    Okay, the plan holds. I found the answer on Page 18.\n\n    *Wait, let me double check the \"Validation Overall\" sum.*\n    Validation Overall (120).\n    History (278)? No, that doesn't add up. 278 > 120.\n    Ah, the columns are:\n    Validation Overall (120)\n    Test Overall (947)\n    History (278) -> This is likely the Test set count for History.\n    Literature (112) -> Test set count.\n    Sociology (252) -> Test set count.\n    Psychology (305) -> Test set count.\n    Sum: 278 + 112 + 252 + 305 = 947.\n    Yes, the numbers in parentheses under the specific subjects correspond to the \"Test Overall\" count (947). So the count for Sociology is 252.\n\n    The question asks \"How many samples in MMMU belong to sociology subject?\".\n    The table shows the breakdown for the Test set. Usually, the dataset size refers to the total available questions. The table caption says \"results of different models on the MMMU validation and test set\".\n    The numbers in parentheses under the subjects (History, Literature, Sociology, Psychology) sum up to the \"Test Overall\" (947).\n    Are there validation samples for these subjects?\n    The \"Validation Overall\" is 120.\n    The table doesn't explicitly break down the validation set by subject in the headers, but usually, the numbers in parentheses under the subject columns represent the total number of questions in that subject used for evaluation (likely the test split, given the sum matches Test Overall).\n    However, often in these papers, the numbers in parentheses indicate the total number of samples in that category across the dataset (or at least the evaluation set). Given the sum matches \"Test Overall\", it implies these are the counts for the test set.\n    Is the question asking for the total dataset count or just the count shown?\n    The document summary says \"Appendix contains subject-specific result tables that include sample counts\".\n    The table on page 18 is the most direct evidence.\n    The number is 252.\n    I will state that there are 252 samples based on the table on page 18.\n\n    Let's check if there is a total count elsewhere.\n    Page 1 says \"11.5K college-level problems\".\n    Page 18 Table 8 shows the breakdown.\n    The number 252 is explicitly written under Sociology.\n    I will proceed with 252.\n</think>\n\n<scratchpad>\n1.  **List key elements:**\n    *   **Page 1:** Title page, mentions 11.5K questions, 6 disciplines, 30 subjects. Figure 1 shows \"Humanities & Social Sci. (9%)\".\n    *   **Page 13:** Table of Contents. Indicates \"A.5 Humanities & Social Science\" is on page 18.\n    *   **Page 18:** Contains \"Table 8. Humanities & Social Science results...\". The table has columns for \"History\", \"Literature\", \"Sociology\", and \"Psychology\". Under the \"Sociology\" column header, there is a number in parentheses: **(252)**.\n    *   **Page 110:** Discusses image distributions and subfields, referencing Table 11.\n    *   **Page 111:** Table 11 lists subfields for Sociology but no sample counts.\n\n2.  **Identify specific details:**\n    *   On Page 18, Table 8, the column header \"Sociology\" has the value \"(252)\" directly underneath it.\n    *   The \"Test Overall\" column shows (947).\n    *   Summing the subject counts: History (278) + Literature (112) + Sociology (252) + Psychology (305) = 947. This confirms that the numbers in parentheses represent the sample counts for the test set (and likely the total count for that subject in the benchmark context provided in the table).\n\n3.  **Make connections:**\n    *  ",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 179,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 179
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 179
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 179
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0120",
+      "selections": [
+        {
+          "sample_id": "mmlb-0120",
+          "original_index": 120,
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "question": "Among people who age 30-49, what is the difference of percentage value between Americen and Germen having positive view on their bilateral relationship?",
+          "ground_truth": "37%",
+          "evidence_pages": [
+            5
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "The user wants to find the difference in percentage values between Americans and Germans aged 30-49 who have a positive view of their bilateral relationship.\n\n1.  **Analyze the Request:**\n    *   Target demographic: Age 30-49.\n    *   Target metric: Percentage with a \"positive view\" (described as \"good\") on the bilateral relationship.\n    *   Comparison: Difference between Americans and Germans.\n\n2.  **Scan the Document Summary:**\n    *   The summary explicitly states: \"The most relevant information appears in Page 5, which specifically examines generational differences and includes a figure showing percentage breakdowns across four age groups (18–29, 30–49, 50–64, 65+) for both countries.\"\n    *   It mentions: \"To solve this query, one should examine Page 5's Figure 1 data, which displays the percentage of respondents in each age group who describe current U.S.-Germany relations as good.\"\n\n3.  **Examine the Retrieved Pages (Page 4 and Page 5):**\n    *   **Page 4:** Discusses general divergence in views. Shows a chart comparing 2017, 2018, 2019 for \"Good\" vs \"Bad\" ratings overall. No age breakdown here.\n    *   **Page 5:**\n        *   Title: \"In both nations, young people have the most positive view of U.S.-Germany relationship\".\n        *   Chart: \"% who would describe relations today between the U.S. and Germany as good\".\n        *   The chart has two rows: \"U.S.\" and \"Germany\".\n        *   The columns represent age groups: 18-29, 30-49, 50-64, 65+.\n        *   I need to look for the \"30-49\" column.\n        *   Looking at the chart on Page 5:\n            *   There is a label \"30-49\" pointing to a cluster of dots.\n            *   For the **U.S.** row, under the \"30-49\" label, there is a number. Let's look closely at the image.\n            *   The labels above the dots are: 50-64, 30-49, 18-29, 65+ (Wait, let me re-read the labels).\n            *   Actually, looking at the layout:\n                *   Top row of labels: 50-64, 30-49, 18-29, 65+ (This seems jumbled in my initial glance, let's look closer).\n                *   Let's trace the lines.\n                *   There are colored dots.\n                *   Above the dots, there are labels.\n                *   Leftmost dot (greenish): Label \"50-64\". Value below it for US is 71%. Value below it for Germany is 28%.\n                *   Next dot (orange/brown): Label \"30-49\". Value below it for US is 72%. Value below it for Germany is 31%.\n                *   Next dot (blue): Label \"18-29\". Value below it for US is 73%. Value below it for Germany is 40%.\n                *   Rightmost dot (dark blue/black): Label \"65+\". Value below it for US is 82%. Wait, the text says \"82% of people ages 18 to 29 say the relationship is good\". Let me re-read the text and chart carefully.\n\n    *   **Re-evaluating the Chart on Page 5:**\n        *   Text says: \"In the U.S., for example, 82% of people ages 18 to 29 say the relationship is good...\" -> This corresponds to the rightmost blue dot labeled \"18-29\" with value \"82%\". Wait, looking at the chart, the label \"18-29\" is above the rightmost blue dot. The value \"82%\" is next to it.\n        *   Text says: \"...compared with 73% of those ages 65 and older.\" -> This corresponds to the leftmost dot? No, let's look at the labels again.\n        *   The labels above the dots are: \"50-64\", \"30-49\", \"18-29\", \"65+\". This order is confusing. Let's look at the lines connecting them.\n        *   Actually, let's look at the text description first to map the values.\n        *   Text: \"In the U.S., for example, 82% of people ages 18 to 29 say the relationship is good, compared with 73% of those ages 65 and older.\"\n        *   Text: \"Similarly, in Germany, four-in-ten young people say relations with the U.S. are good [40%], compared with only 31% of those 65 and older.\"\n        *   Okay, let's look at the chart values again.\n        *   US Row:\n            *   One value is 71%.\n            *   One value is 72%.\n            *   One value is 73%.\n            *   One value is 82%.\n        *   Germany Row:\n            *   One value is 28%.\n            *   One value is 31%.\n            *   One value is 35%.\n            *   One value is 40%.\n        *   Now I need to match the age groups to these values.\n        *   The labels above the dots are: \"50-64\", \"30-49\", \"18-29\", \"65+\".\n        *   Let's look at the lines connecting the labels to the dots.\n        *   Label \"50-64\" points to the first dot (leftmost). US value: 71%. Germany value: 28%.\n        *   Label \"30-49\" points to the second dot. US value: 72%. Germany value: 31%.\n        *   Label \"18-29\" points to the third dot. US value: 73%. Germany value: 35%.\n        *   Label \"65+\" points to the fourth dot (rightmost). US value: 82%. Germany value: 40%.\n        *   Wait, the text says \"82% of people ages 18 to 29\". But the chart label \"18-29\" is near the 73% mark? Or is the label \"65+\" near the 82% mark?\n        *   Let's re-read the text carefully. \"In the U.S., for example, 82% of people ages 18 to 29 say the relationship is good, compared with 73% of those ages 65 and older.\"\n        *   This implies:\n            *   18-29 = 82% (US)\n            *   65+ = 73% (US)\n        *   Let's look at the chart again.\n            *   There is a label \"18-29\" above a blue dot. The value next to it is 82%.\n            *   There is a label \"65+\" above a dark dot. The value next to it is 73%.\n            *   Wait, looking at the image provided...\n            *   The label \"18-29\" is above the rightmost blue dot. The value \"82%\" is next to it.\n            *   The label \"65+\" is above the leftmost dark dot. The value \"73%\" is next to it.\n            *   Wait, no. Let's look at the lines.\n            *   There are lines dropping down from the labels to the dots.\n            *   Label \"50-64\" -> points to the first dot (greenish). US value: 71%. Germany value: 28%.\n            *   Label \"30-49\" -> points to the second dot (orange). US value: 72%. Germany value: 31%.\n            *   Label \"18-29\" -> points to the third dot (blue). US value: 73%. Germany value: 35%.\n            *   Label \"65+\" -> points to the fourth dot (dark blue). US value: 82%. Germany value: 40%.\n        *   This contradicts the text \"82% of people ages 18 to 29\".\n        *   Let's re-read the text on Page 5 very carefully.\n        *   \"In the U.S., for example, 82% of people ages 18 to 29 say the relationship is good, compared with 73% of those ages 65 and older.\"\n        *   \"Similarly, in Germany, four-in-ten young people say relations with the U.S. are good [40%], compared with only 31% of those 65 and older.\"\n        *   Okay,",
+          "comparator_prediction": "**\n    *   State the percentages found for each country in the 30-49 age bracket.\n    *   Calculate the difference.\n    *   Present the final answer.\n\n    *   Wait, let me double check the labels on the chart.\n    *   The labels above the dots are: \"50-64\", \"30-49\", \"18-29\". And \"65+\" is floating above the first group.\n    *   Let's trace the lines.\n    *   There is a line connecting the dots.\n    *   US Row:\n        *   Leftmost dot (grey): Label \"71%\" is near it? No, the text says 73%. Let's look really closely at the image.\n        *   The text says \"73% of those ages 65 and older\".\n        *   The chart has a label \"73%\" pointing to the leftmost US dot.\n        *   The chart has a label \"71%\" pointing to the second dot from left (50-64).\n        *   The chart has a label \"72%\" pointing to the third dot from left (30-49).\n        *   The chart has a label \"82%\" pointing to the rightmost dot (18-29).\n    *   Germany Row:\n        *   Leftmost dot (green): Label \"28%\".\n        *   Second dot (orange): Label \"31%\".\n        *   Third dot (blue): Label \"35%\".\n        *   Rightmost dot (dark blue): Label \"40%\".\n    *   Wait, the text says \"four-in-ten young people [18-29]... compared with only 31% of those 65 and older.\"\n    *   So 18-29 is 40% (Germany). 6",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 120,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 120
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 120
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 120
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0911",
+      "selections": [
+        {
+          "sample_id": "mmlb-0911",
+          "original_index": 911,
+          "doc_id": "NYU_graduate.pdf",
+          "question": "How many pictures are shown in Pages 40-50?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "` to state that the information is unavailable because those pages don't exist, OR `<not_answerable>` if I interpret \"does not contain the information\" strictly.\n    *   Looking at the instructions: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something does not exist.\"\n    *   The summary says \"it is impossible to determine...\". It also says \"pages 40-50 would exceed the provided range.\" This implies the pages don't exist.\n    *   However, usually, if the pages don't exist, the answer is \"The document does not contain pages 40-50.\"\n    *   Let's look at the `<not_answerable>` criteria: \"The document summary and current pages together suggest the document as a whole doesn't contain the answer\". This fits perfectly. The document is ~30 pages, so pages 40-50 don't exist. Thus, the document doesn't contain the answer.\n\n    Wait, let me re-read the instruction for `<answer>`: \"when you can determine from the document summary that the answer is that something does not exist\".\n    If the answer is \"There are no pages 40-50\", that is a valid answer derived from the summary.\n    But the question asks \"How many pictures...\". The answer isn't a number. The answer is \"The document doesn't have those pages.\"\n    Let's stick to `<not_answerable>` because the document as a whole doesn't contain the answer (the pages don't exist). Or I can use `<answer>` to explain that the pages don't exist.\n    Actually, the instruction says: \"Use <answer> ... OR when you can determine from the document summary that the answer is that something does not exist.\"\n    If I say \"The document does not contain pages 40-50\", that answers the implicit question of whether I can find the info.\n    However, the `<not_answerable>` tag description says: \"The document summary and current pages together suggest the document as a whole doesn't contain the answer\". This seems more appropriate for \"I can't find the info because the pages aren't there.\"\n\n    Let's look at the summary again: \"The document provided contains page summaries for pages 1-30 only... it is impossible to determine the number of pictures in those pages from the available information.\"\n    This strongly points to `<not_answerable>`. The document simply doesn't have the data.\n\n    Let's refine the thought. The summary says \"The document structure suggests it is a comprehensive guide with approximately 30 pages total\". This means pages 40-50 are out of bounds. Therefore, the document does not contain the information.\n\n    Decision: Use `<not_answerable>`.\n</think>\n\n<scratchpad>\n1.  **Key Elements Observed:**\n    *   **Retrieved Page:** Only Page 30 is retrieved. The image shows the back cover/contact page of the NYU Residential Life guide. It contains three distinct photographs (fountain scene, student in dorm, building exterior).\n    *   **Document Summary:** Explicitly states that the provided context only contains page summaries for pages 1-30. It notes that pages 40-50 are not included. It suggests the document is approximately 30 pages total.\n    *   **Question:** Asks for the number of pictures in Pages 40-50.\n\n2.  **Identify Specific Details:**\n    *   The summary states: \"Since the user query specifically asks about pages 40-50 which are not included in the provided context, it is impossible to determine the number of pictures in those pages from the available information.\"\n    *   The summary also states: \"The document structure suggests it is a comprehensive guide with approximately 30 pages total, as pages 40-50 would exceed the provided range.\"\n\n3.  **Make Connections:**\n    *   The question asks for information about pages 40-50.\n    *   The document summary and the retrieved page (Page 30) indicate the document ends around page 30.\n    *   Therefore, pages 40-50 do not exist in this document.\n\n4.  **Determine Sufficiency:**\n    *   The information is insufficient to answer the question because the requested pages are not part of the document.\n\n5.  **Conclusion:**\n    *   The document does not contain pages 40-50. Consequently, it does not contain the information requested.\n</scratchpad>\n\n<not_answerable>\nThe document does not contain the information needed to answer this question. According to the document summary, the provided material only includes pages 1-30, and the document structure suggests it is approximately 30 pages total. Therefore, pages 40-50 do not exist in this document.\n</not_answerable",
+          "comparator_prediction": "",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 911,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 911
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 911
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 911
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0784",
+      "selections": [
+        {
+          "sample_id": "mmlb-0784",
+          "original_index": 784,
+          "doc_id": "Sinopolis-Chengdu.pdf",
+          "question": "Which line's gates is shown as an example of the train map?",
+          "ground_truth": "3",
+          "evidence_pages": [
+            26
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": " Line 3.\nEvidence: Page 26 shows a photo of purple ticket gates next to a map where Line 3 is colored purple. The caption \"Chengdu Metro line 3 subway train\" is also present on the spread (on page 24) and the context implies the transport section.\n\nWait, is the caption on Page 26?\nLooking at Page 26 crop 3.\nText: \"Chengdu Metro line 3 subway train\" is visible. It is below the image of the people sitting.\nBut the image of the gates is the big one on the left.\nActually, looking at the full page 26 image provided in the prompt...\nThe image on the left shows people standing at gates.\nThe text \"Chengdu Metro line 3 subway train\" is below the image of people sitting.\nWait, is the image on the left the same as the image on page 24?\nPage 24 image: People sitting inside a train. Caption: \"Chengdu Metro line 3 subway train\".\nPage 26 image: People standing at gates.\nSo the caption on Page 26 belongs to the image on Page 24? No, captions usually stay with the image.\nLet's look at Page 26 again.\nThere is a photo of people sitting inside a train. It's small? No, the big photo on the left is people standing at gates.\nWhere is the photo of people sitting?\nAh, looking at Page 24, there is a photo of people sitting.\nOn Page 26, the big photo on the left is people standing at gates.\nThe text \"Chengdu Metro line 3 subway train\" is visible on Page 26?\nLet's look at the text block on Page 26.\n\"Chengdu Metro line 3 subway train\" is written in white text over the dark area of the photo? No, it's black text below the photo.\nActually, looking at the provided image for Page 26...\nThe text \"Chengdu Metro line 3 subway train\" is visible. It is located below the photo of the people sitting.\nWait, I see two photos on Page 26?\nNo, I see one large photo on the left. It shows people standing at gates.\nAnd a map on the right.\nWhere is the caption \"Chengdu Metro line 3 subway train\"?\n",
+          "comparator_prediction": "Line 2's gates are shown as an example of the train map. On page 26, there is a photograph of the train station gates (turnstiles) located on the left side of the page. In the top-left corner of this photograph, the number \"2\" is clearly visible, identifying it as Line 2.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 784,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 784
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 784
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 784
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0673",
+      "selections": [
+        {
+          "sample_id": "mmlb-0673",
+          "original_index": 673,
+          "doc_id": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+          "question": "How many cameras outside the China area does the figure at Page 19 has? Write the answer in float format.",
+          "ground_truth": "3.0",
+          "evidence_pages": [
+            22
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "when ... the specific pages/tables/figures/elements that should logically contain the answer are already provided in <retrieved_pages> but don't actually have the relevant information\".\n    *   The retrieved pages are listed as 19, 7, 13. But the images are 4, 10, 16. This is confusing.\n    *   Let's assume the images correspond to the pages mentioned in the summary or are just random pages.\n    *   If I look at the images provided:\n        *   Page 4: Text about cameras in Kuala Lumpur. No figure with a count.\n        *   Page 10: Text about eWTP. No figure.\n        *   Page 16: Text about IoT. No figure.\n    *   None of the visible pages contain a figure with a camera count.\n    *   The summary says Page 19 focuses on web hosting/IoT.\n    *   The question asks about a figure on Page 19.\n    *   Since I don't see Page 19 in the images (images are 4, 10, 16), and the summary says Page 19 doesn't explicitly mention camera figures, I am leaning towards `not_answerable` or `query_update`.\n    *   However, usually, if the retrieved pages are supposed to be the answer, and they aren't there, I should check if I need more pages.\n    *   The prompt says: \"The page numbers of the CURRENT RETRIEVED PAGES that you should analyze: 19, 7, 13\".\n    *   But the images are clearly labeled 4, 10, 16. This is a mismatch.\n    *   Let's look at the summary again. \"Page 7 mentions roadside cameras... Page 13 discusses international expansion...\".\n    *   Maybe the images *are* pages 7, 13, 19 but the OCR/page number extraction failed?\n        *   Image 1: Page 4. Text: \"Real time information is collected from roadside video cameras...\". This matches the summary's description of Page 7 (\"Page 7 mentions roadside cameras\"). So maybe Image 1 is actually Page 7? Or the summary is wrong? Or the page numbers in the header are correct and the summary is referring to a different version?\n        *   Image 2: Page 10. Text: \"The first e-hub outside China...\". Summary says \"Page 13 discusses international expansion\".\n        *   Image 3: Page 16. Text: \"Web hosting... IoT\". Summary says \"Page 19... focuses on web hosting and IoT\".\n    *   Okay, there is a strong correlation between the content and the summary descriptions, but the page numbers are shifted.\n        *   Summary says Page 7 -> Image 1 (Header says 4). Content matches \"roadside cameras\".\n        *   Summary says Page 13 -> Image 2 (Header says 10). Content matches \"international expansion\" (eWTP in Malaysia).\n        *   Summary says Page 19 -> Image 3 (Header says 16). Content matches \"web hosting and IoT\".\n    *   So, the image labeled \"16\" is likely the page the summary refers to as \"19\" (or close to it).\n    *   The question asks about a figure on \"Page 19\". Based on the mapping, this corresponds to the image labeled \"16\".\n    *   Does the image labeled \"16\" (Image 3) have a figure with camera counts?\n    *   Looking at Image 3 (Page 16): It contains text about Web Hosting and IoT. It mentions \"Alibaba Cloud's IoT suite has high traffic endurance...\". There is no figure visible in the image. Just text and some decorative lines on the left.\n    *   The summary says: \"the summary indicates this page focuses on web hosting and IoT services rather than explicitly mentioning cameras or figures showing camera counts.\"\n    *   This confirms that even if I look at the page corresponding to \"Page 19\" (which seems to be Image 3), there is no figure showing camera counts.\n    *   Therefore, the information is not present.\n\n    *   Wait, let's re-read the summary carefully. \"While the query specifically references Page 19, the summary indicates this page focuses on web hosting and IoT services rather than explicitly mentioning cameras or figures showing camera counts.\"\n    *   This sounds lik",
+          "comparator_prediction": "3.0",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 673,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 673
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 705
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 673
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0236",
+      "selections": [
+        {
+          "sample_id": "mmlb-0236",
+          "original_index": 236,
+          "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+          "question": "Among all the pictures, in which page the picture contains the most number of people? Give me the page no. as an integer.",
+          "ground_truth": "9",
+          "evidence_pages": [
+            9
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "Page 9",
+          "comparator_prediction": "The user wants to identify the page with the picture containing the most people.\n\n1.  **Analyze Page 2:**\n    *   Contains two portraits of single individuals (Commanding Officers).\n    *   No group photos.\n    *   Count: 1 person per photo.\n\n2.  **Analyze Page 3:**\n    *   Contains one main photo showing a group of people in lab coats around a table.\n    *   Caption says \"NAMRU-3 hosted nine Afghan trainees...\".\n    *   Looking closely at the image, I see about 5-6 people clearly visible in the foreground/midground, plus maybe a partial head on the left edge. The caption mentions \"nine Afghan trainees\", implying there are more people involved or just out of frame, but visually, it's a small group. Let's estimate ~6-9 people.\n    *   There is a box with text mentioning \"160 Afghan scientists and technicians\", but that's text, not a picture.\n\n3.  **Analyze Page 6:**\n    *   Contains one photo under \"LAVA Dogs Sign Up...\".\n    *   Shows a bone marrow swab collection.\n    *   Visible people: Two men in the foreground (one collecting, one donating), one man partially visible behind the donor, one person in red shirt in the background.\n    *   Total visible: ~4 people.\n\n4.  **Analyze Page 7:**\n    *   Contains two photos.\n    *   Top photo: A group of 5 people standing (Lt. Cmdr. Jennifer Curry, Capt. Buhari Oyoyo, Dr. Walter T. Gwenigale, Lt. Joseph Diclaro, Dr. Fatorma Bolay).\n    *   Bottom photo: A group of 5 people standing (Lt. Cmdr. Jennifer Curry, Capt. Chris Martinez, Capt. Buhari Oyoyo, Col. Vernon Graham, Lt. Joseph Diclaro).\n    *   Total per photo: 5 people.\n\n5.  **Analyze Page 8:**\n    *   Contains one large group photo.\n    *   Caption lists names: \"Top row, from left: Gulnar Omasheva, Alexey Andryuchshenko, Sarah Pisarcik, Heidi St. John, Dr. Kenneth Yeh, Dr. Allen Richards, and Talgat Nurmakhanov.\" (7 people).\n    *   \"Bottom row, from left: Dr. Ekaterine Adeishvili, Lyazzat Musralina, and Dr. Ju Jiang.\" (3 people).\n    *   Total visible people in the photo: 7 + 3 = 10 people.\n    *   Wait, let me recount carefully.\n        *   Top row: 1, 2, 3, 4, 5, 6, 7.\n        *   Bottom row: 1, 2, 3.\n        *   Total = 10 people.\n\n6.  **Re-evaluating Page 3 vs Page 8:**\n    *   Page 3 caption says \"hosted nine Afghan trainees\". The photo shows a group. It looks like roughly 5-6 distinct faces.\n    *   Page 8 caption lists 10 specific names associated with the photo. The photo clearly shows 10 people arranged in two rows.\n\n7.  **Comparison:**\n    *   Page 2: 1 person.\n    *   Page 3: ~6-9 people (caption says 9 trainees, but visual count is lower, maybe 5-6 clearly visible).\n    *   Page 6: ~4 people.\n    *   Page 7: 5 people per photo.\n    *   Page 8: 10 people.\n\n    The document summary also states: \"Page 8 shows 'rows of U.S. Marines and Sailors seated inside a military transport aircraft' which could contain 20+ people\".\n    *Wait*, I need to look at the provided images again. The provided images are pages 2, 3, 6, 7, 8.\n    *   Page 8 in the provided images is titled \"Kazakh Scientists Visit NMRC...\". The photo shows 10 people.\n    *   The document summary mentions \"Page 8 shows 'rows of U.S. Marines and Sailors seated inside a military transport aircraft'\". This description in the summary seems to contradict the image provided for Page 8.\n    *   Let's check the page numbers in the images.\n        *   Image 1: Page 2.\n        *   Image 2: Page 3.\n        *   Image 3: Page 6.\n        *   Image 4: Page 7.\n        *   Image 5: Page 8.\n    *   The summary says \"Page 8 shows 'rows of U.S. Marines and Sailors...'\". But the image labeled \"8\" shows \"Kazakh Scientists Visit NMRC\".\n    *   Is it possible the summary refers to a different Page 8, or is the summary hallucinated/generic? Or did I misidentify the page number in the image?\n    *   Looking at the bottom of the last image (Image 5), the page number is clearly \"8\". The title is \"Kazakh Scientists Visit NMRC...\".\n    *   The summary says \"Page 8 shows 'rows of U.S. Marines and Sailors seated inside a military transport aircraft'\". This is a significant discrepancy.\n    *   However, the summary *also* says \"Page 8 appears to have the highest potential number of people based on the description of multiple rows of personnel in a transport aircraft.\"\n    *   If I trust the visual evidence of the provided pages:\n        *   Page 8 (Kazakh Scientists) has 10 people.\n        *   Page 3 (Afghan trainees) has a caption saying \"nine Afghan trainees\". Visually, I see about 5-6 people clearly.\n        *   Page 7 has two groups of 5.\n    *   If I trust the summary's description of Page 8 (Marines in aircraft), that would be > 10 people.\n    *   BUT, the summary is generated *about* the document. The images provided are the \"CURRENT RETRIEVED PAGES\". The summary says \"Based on the summaries...\". This implies the summary was generated from metadata or previous retrieval.\n    *   Crucially, the prompt asks me to analyze the *provided* images and text.\n    *   In the provided images, Page 8 is the Kazakh Scientists page. It has 10 people.\n    *   Is there another page? The retrieved pages are 8, 2, 6, 3, 7.\n    *   Let's look at Page 3 again. The caption says \"NAMRU-3 hosted nine Afghan trainees...\". The photo shows a group. It's hard to count exactly, but it looks like fewer than 10.\n    *   Let's look at Page 8 again. The caption lists 10 names. The photo shows 10 people.\n    *   So, between the visible pages, Page 8 has the most people (10).\n    *   What about the summary's claim about \"rows of U.S. Marines\"? That description doesn't match the image labeled Page 8. It's possible the summary is referring to a different version of the document or a different page entirely, or it's a hallucination in the summary generation. However, the summary *explicitly* identifies Page 8 as having the highest potential.\n    *   Wait, let's look closer at the summary text provided in the prompt: \"Page 8 shows 'rows of U.S. Marines and Sailors seated inside a military transport aircraft' which could contain 20+ people\".\n    *   This is very specific. If the summary says Page 8 has 20+ people, but the image labeled Page 8 only has 10, there is a conflict.\n    *   However, I must answer based on the *document*. The document provided has images. The image labeled 8 has 10 people.\n    *   Is it possible the summary is correct and the image retrieval failed to get the right page 8?\n    *   The prompt says: \"The page numbers of the CURRENT RETRIEVED PAGES that you should analyze: 8, 2, 6, 3, 7\".\n    *   And \"Images of the retrieved pages are attached\".\n    *   So I am analyzing the images attached.\n    *   In the attached images, Page 8 is the Kazakh Scientists page.\n    *   Therefore, based on the *visual evidence* of the retrieved pages, Page 8 has 10 people.\n    *   Page 3 has a caption mentioning 9 people, but visually fewer.\n    *   Page 7 has groups of 5.\n    *   So Page 8 is the winner among the retrieved pages.\n    *   Does the summary imply there is a *different* Page 8? No, usually page numbers are unique.\n    *   Maybe the summary is describing a different document or is just wrong about the content of Page 8 but right about the page number being the candidate.\n    *   Actually, looking really closely at the summary: \"Page 8 shows",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 236,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        },
+        {
+          "sample_id": "mmlb-0236",
+          "original_index": 236,
+          "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+          "question": "Among all the pictures, in which page the picture contains the most number of people? Give me the page no. as an integer.",
+          "ground_truth": "9",
+          "evidence_pages": [
+            9
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "Page 9",
+          "comparator_prediction": "<scratchpad>\n1.  **Analyze the Request:** The user wants to find the page number containing the picture with the *most* number of people among the provided pages (1, 4, 7, 8, 10, 12, 13, 14, 15).\n\n2.  **Examine Page 1:**\n    *   Contains a small photo of two people (Dr. Zou and Rear Adm. Ziemer).\n    *   Count: 2 people.\n\n3.  **Examine Page 4:**\n    *   Contains a large group photo of the \"Pacific Partnership 2012 Internal Medicine Department staff physicians\".\n    *   Caption lists names: Dr. Earl Wellington, Dr. Lynn Bemiller, Capt. Toro Endo, Lt. Cmdr. Jessica Lee, Lt. Cmdr. Valeria Tokarz, Cmdr. Charmagne Beckett, Lt. Cmdr. Wade Shields, Cmdr. Brian Bloom, Lt Cmdr. Gregory Price, and Cmdr. Steven Romero. That is 10 people listed.\n    *   Visual inspection of the photo confirms 10 people standing/sitting.\n    *   There is a smaller photo of one person (Cmdr. Beckett).\n    *   Max count on this page: 10.\n\n4.  **Examine Page 7:**\n    *   Top photo caption: \"From left: Lt. Cmdr. Jennifer Curry, Capt. Buhari Oyofo, Dr. Walter T. Gwenigale, Lt. Joseph Diclaro, and Dr. Fatorma Bolay.\"\n    *   Visual inspection: 5 people.\n    *   Bottom photo caption: \"From left: Lt. Cmdr. Jennifer Curry, Capt. Chris Martinez, Capt. Buhari Oyofo, Col. Vernon Graham, and Lt. Joseph Diclaro.\"\n    *   Visual inspection: 5 people.\n    *   Max count on this page: 5.\n\n5.  **Examine Page 8:**\n    *   Large group photo caption: \"Top row, from left: Gulnar Omasheva, Alexey Andryuchshenko, Sarah Pisarcik, Heidi St. John, Dr. Kenneth Yeh, Dr. Allen Richards, and Talgat Nurmakhanov. Bottom row, from left: Dr. Ekaterine Adeishvili, Lyazzat Musralina, and Dr. Ju Jiang.\"\n    *   Count top row: 7 people.\n    *   Count bottom row: 3 people.\n    *   Total count: 10 people.\n    *   Max count on this page: 10.\n\n6.  **Examine Page 10:**\n    *   Group photo caption: \"Back row, from left: Cmdr. Cindy Tamminga... Lt. Kristina Carter... Lt. Cmdr. Octavian Adam... Maj. Brandon Tourtillott... Lt. Col. Susan Dukes... Front row, from left: Lt. Col. Bradford Whitcomb... Maj. Devin Bryant... Sgt. Shanelle McNair... Lt. Col. Teresa Brininger...\"\n    *   Back row count: 6 people.\n    *   Front row count: 4 people.\n    *   Total count: 10 people.\n    *   Max count on this page: 10.\n\n7.  **Examine Page 12:**\n    *   Top photo: Shows a dining event. Several people are seated at tables, but faces are indistinct or obscured. It's hard to get an exact count, but visually looks like fewer than 10 distinct individuals clearly identifiable in the frame compared to the posed group shots.\n    *   Bottom photo: Caption lists 4 people (\"From left: Rear Adm. Bruce Doll... Capt. John Sanders and Dr. Leighann Sanders; NMRC Executive Officer Capt. Elizabeth Montcalm-Smith and Dr. Chris Smith.\").\n    *   Visual inspection: 4 people.\n    *   Max count on this page: Likely less than 10.\n\n8.  **Examine Page 13:**\n    *   Group photo caption: \"From left: Ellen Flannery... Molly Duman Sheels... Emmanuel Adu-Gyamfi... Robert Stahelin... Eileen Franke Villasante... and Katherine Taylor...\"\n    *   Count: 6 people.\n    *   Max count on this page: 6.\n\n9.  **Examine Page 14:**\n    *   Top photo: Shows 3 men (Cmdr. Szumlas, Rear Adm. Ziemer, and another man).\n    *   Bottom right photo: Shows a group of Cub Scouts and adults. Caption says \"HMC Laregen Valdez and HMC Jaime Inda helped the boys, aged 8-10... With parents (including two NAMRU-3 staff members) looking on\".\n    *   Visual inspection of the photo: I see roughly 4-5 boys and 2-3 adults. Total is around 7-8 people.\n    *   Max count on this page: ~8.\n\n10. **Examine Page 15:**\n    *   Top photos: Two photos showing officers with students.\n        *   Left photo: 2 officers + 2 students = 4 people.\n        *   Right photo: 1 officer + 3 students = 4 people.\n    *   Bottom right photo: Shows 1 officer (Lt. Danett Bishop).\n    *   Max count on this page: 4.\n\n11. **Comparison:**\n    *   Page 1: 2\n    *   Page 4: 10\n    *   Page 7: 5\n    *   Page 8: 10\n    *   Page 10: 10\n    *   Page 12: <10\n    *   Page 13: 6\n    *   Page 14: ~8\n    *   Page 15: 4\n\n    There is a tie between pages 4, 8, and 10, each having 10 people in their main group photo. However, usually, in these types of questions, if there is a tie, I should re-evaluate the counts carefully.\n    \n    Let's recount Page 4:\n    1. Dr. Earl Wellington\n    2. Dr. Lynn Bemiller\n    3. Capt. Toro Endo\n    4. Lt. Cmdr. Jessica Lee\n    5. Lt. Cmdr. Valeria Tokarz\n    6. Cmdr. Charmagne Beckett\n    7. Lt. Cmdr. Wade Shields\n    8. Cmdr. Brian Bloom\n    9. Lt Cmdr. Gregory Price\n    10. Cmdr. Steven Romero\n    Total: 10.\n\n    Let's recount Page 8:\n    Top Row:\n    1. Gulnar Omasheva\n    2. Alexey Andryuchshenko\n    3. Sarah Pisarcik\n    4. Heidi St. John\n    5. Dr. Kenneth Yeh\n    6. Dr. Allen Richards\n    7. Talgat Nurmakhanov\n    Bottom Row:\n    8. Dr. Ekaterine Adeishvili\n    9. Lyazzat Musralina\n    10. Dr. Ju Jiang\n    Total: 10.\n\n    Let's recount Page 10:\n    Back Row:\n    1. Cmdr. Cindy Tamminga\n    2. Lt. Kristina Carter\n    3. Lt. Cmdr. Octavian Adam\n    4. Maj. Brandon Tourtillott\n    5. Lt. Col. Susan Dukes\n    Front Row:\n    6. Lt. Col. Bradford Whitcomb\n    7. Maj. Devin Bryant\n    8. Sgt. Shanelle McNair\n    9. Lt. Col. Teresa Brininger\n    Wait, let me look closer at the image on page 10.\n    Back row: 1 (Tamminga), 2 (Carter), 3 (Adam), 4 (Tourtillott), 5 (Dukes). That's 5.\n    Front row: 6 (Whitcomb), 7 (Bryant), 8 (McNair), 9 (Brininger). That's 4.\n    Total: 9 people.\n    Let me re-read the caption carefully.\n    \"Back row, from left: Cmdr. Cindy Tamminga... Lt. Kristina Carter... Lt. Cmdr. Octavian Adam... Maj. Brandon Tourtillott... Lt. Col. Susan Dukes... Front row, from left: Lt. Col. Bradford Whitcomb... Maj. Devin Bryant... Sgt. Shanelle McNair... Lt. Col. Teresa Brininger...\"\n    Count: 5 in back + 4 in front = 9 people.\n    Okay, so Page 10 has 9 people. My initial quick count was wrong.\n\n    So the tie is between Page 4 and Page 8, both with 10 people.\n    Is there any other photo on these pages?\n    Page 4 has a small photo of 1 person.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 236,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 236
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 236
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 236
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0201",
+      "selections": [
+        {
+          "sample_id": "mmlb-0201",
+          "original_index": 201,
+          "doc_id": "Macbook_air.pdf",
+          "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+          "ground_truth": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+          "evidence_pages": [
+            30
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "` tag.\n    *   State the ports found on the right side based on the diagram and text.\n</think>\n\n<scratchpad>\n1.  **Key Elements Observed:**\n    *   **Page 30 Image:** Shows a diagram of the MacBook Air.\n        *   Left side of the device: Labeled \"MagSafe power port\".\n        *   Right side of the device: Labeled \"Port hatch\".\n        *   Magnified view of the right side (inside the hatch): Labels point to \"Headphone jack\", \"USB 2.0 port\", and \"Micro-DVI port\".\n    *   **Page 31 Text:**\n        *   \"Port hatch\": \"Open the port hatch to use the headphone jack, USB 2.0 port, and Micro-DVI port.\"\n        *   Descriptions confirm these are the ports associated with the hatch.\n    *   **Page 71 (Index):** Lists \"headphone jack 31\", \"micro-DVI port 31\", \"USB 2.0 31\", \"port hatch 31\".\n2.  **Relevance to Question:**\n    *   The question asks for ports on the *right side*.\n    *   The diagram on Page 30 clearly places the \"Port hatch\" on the right side of the laptop.\n    *   The text on Page 31 confirms that the hatch contains the headphone jack, USB 2.0 port, and Micro-DVI port.\n    *   The MagSafe power port is shown on the left side in the diagram.\n3.  **Conclusion:**\n    *   The ports on the right side are the Headphone jack, USB 2.0 port, and Micro-DVI port, all accessed via the Port hatch.\n</scratchpad>\n\n<answer>\nBased on the diagram on Page 30 and the descriptions on Page 31, the ports located on the right side of the MacBook Air are housed within a **Port hatch**. The specific jacks and ports accessible through this hatch are:\n\n*   **Headphone jack**\n*   **USB 2.0 port**\n*   **Micro-DVI port**\n\n(Note: The MagSafe power port is located on the left side of the device.)",
+          "comparator_prediction": "According to the diagram on page 30 and the descriptions on page 31, the MacBook Air has four jacks or ports located on the right side (behind the port hatch):\n\n1.  **MagSafe power port**\n2.  **Headphone jack**\n3.  **USB 2.0 port**\n4.  **Micro-DVI port**",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 201,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 201
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 201
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 201
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0724",
+      "selections": [
+        {
+          "sample_id": "mmlb-0724",
+          "original_index": 724,
+          "doc_id": "formwork-150318073913-conversion-gate01_95.pdf",
+          "question": "What structures are shown as examples of prefabricated formwork?",
+          "ground_truth": "['A large wall formwork system', 'A staircase formwork', 'A gang formwork system']",
+          "evidence_pages": [
+            50,
+            51,
+            52
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "Based on the provided document pages, the following structures are shown as examples of prefabricated formwork:\n\n1.  **Tunnel Formwork:** This is a primary example detailed in the document. It is described as coming in \"half units\" in the form of an inverted \"L\" which are bolted together (Page 51). Page 40 provides a detailed diagram of the \"Components of Tunnel Formwork,\" labeling parts such as Kicker Form, Vertical Panel, and Push Pull Prop.\n2.  **Curved Staircases:** Visual examples of curved staircases are shown on Page 45 and Page 38. The text on Page 38 explicitly states that prefabricated systems allow contractors to bid on \"curved\" work.\n3.  **Wall Panels / Gang Forming:** Large modular wall panels are shown being installed and transported. Page 45 depicts workers installing a large yellow modular unit, and Page",
+          "comparator_prediction": "` tag because the information is present in the retrieved pages.\n    *   List the specific structures found.\n\n    *Self-Correction during drafting:* The prompt asks \"What structures are shown...\". I should list them clearly.\n    *   Page 50 shows a staircase and a large modular unit (wall/floor).\n    *   Page 51 shows a foundation and a staircase.\n    *   Page 40 shows tunnel formwork.\n    *   Page 47 shows metal column formwork.\n    *   Page 52 shows wall forms.\n\n    So the main structures are: Staircases, Foundations, Tunnels, Columns, and Walls.\n\n    Let's double-check the images.\n    *   Image 3 (Page 50): Bottom right is definitely a staircase. Top right is a large yellow formwork unit, likely for walls or floors.\n    *   Image 4 (Page 51): Top left is a foundation/footing. Bottom left is a staircase.\n    *   Image 1 (Page 40): Tunnel formwork.\n    *   Image 2 (Page 47): Column formwork.\n    *   Image 5 (Page 52): Wall forms.\n\n    The answer should list these.\n\n    *Final check of constraints:*\n    *   Must use `<scratchpad>`.\n    *   Must use exactly one of `<answer>`, `<not_answerable>`, or `<query_update>`.\n    *   Since I found the info, I will use `<answer>`.\n\n    *Drafting the response:*\n    Based on the visual evidence in the retrieved pages:\n    - **Staircases:** Shown on Page 50 (bottom right) and Page 51 (bottom left).\n    - **Foundations:** Shown on Page 51 (top left).\n    - **Tunnels:** Shown and described on Page 40.\n    - **Columns:** Shown and described on Page 47.\n    - **Walls:** Shown on Page 50 (top right - large yellow unit), Page 52 (large panel), and Page 53 (stacked panels).\n\n    I will combine these into a coherent answer.\n</think>\n\n<scratchpad>\n1.  **List key elements observed:**\n    *   **Page 40:** Shows \"Tunnel formwork\" with a diagram of an inverted \"L\" shaped unit. Text mentions factory-made steel formwork.\n    *   **Page 47:** Shows \"Metal column formwork\" with a diagram of a column shutter and a photo of a tall metal frame.\n    *   **Page 50:** Title slide \"PREFABRICATED FORMWORK\". Contains two images on the right: top shows workers handling a large yellow modular unit (likely wall/floor); bottom shows a concrete staircase.\n    *   **Page 51:** Title \"ADVANTAGES...\". Left side has two images: top shows a foundation/footing structure with rebar; bottom shows a concrete staircase.\n    *   **Page 52:** Title \"GANG FORMING\". Top image shows a large wall panel being lifted by a crane.\n    *   **Page 53:** Title \"DRAWBACKS\". Right image shows stacked metal formwork panels.\n\n2.  **Identify specific details relating to the question:**\n    *   The question asks for \"structures shown as examples\".\n    *   Visuals clearly depict: Staircases (Pages 50, 51), Foundations (Page 51), Tunnels (Page 40), Columns (Page 47), and Walls (Pages 50, 52, 53).\n\n3.  **Make connections:**\n    *   The document summary confirms pages 50-54 address prefabricated formwork with examples of staircases, foundations, and modular units.\n    *   The retrieved pages (specifically 40, 47, 50, 51) contain the visual evidence matching the summary.\n\n4.  **Determine sufficiency:**\n    *   The provided pages contain sufficient visual and textual information to list the structures.\n\n5.  **Conclusion:**\n    *   I can answer the question using the provided context.\n</scratchpad>\n\n<answer>\nBased on the provided document pages, the following structures are shown as examples of prefabricated formwork:\n\n*   **Staircases:** Explicitly shown on Page 50 (bottom right) and Page 51 (bottom left).\n*   **Foundations:** Shown on Page 51 (top left) as a large rectangular structure with rebar.\n*   **Tunnels:** Described and illustrated on Page 40, showing tunnel formwork units.\n*   **Columns:** Described and illustrated on Page 47, showing metal column formwork.\n*   **Walls:** Shown on Page 50 (top right) as a large yellow modular unit, and on Page 52 where a large wall panel is being lifted by a crane.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 724,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 724
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 732
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 724
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0961",
+      "selections": [
+        {
+          "sample_id": "mmlb-0961",
+          "original_index": 961,
+          "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+          "question": "Cold is the catalyst for what reaction?",
+          "ground_truth": "the chemical reaction involving CFCs.",
+          "evidence_pages": [
+            21
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "`.\n    *   I need to explain *why* based on the evidence: the document is about physics (thermodynamics/energy), not chemistry (catalysis/reactions).\n\n6.  **Final Check:**\n    *   Did I miss anything? The summary says \"Given the query's focus on catalysts and chemical reactions, the document appears insufficient to answer this question directly\".\n    *   The retrieved page is just definitions of temperature.\n    *   Conclusion stands: Not answerable.\n\n7.  **Drafting the `<not_answerable>` response:**\n    *   State clearly that the document does not contain the information.\n    *   Reference the document summary which identifies the document as physics-focused and lacking chemistry content about catalysts.\n    *   Reference the retrieved page content which focuses on definitions of temperature and heat transfer, not chemical reactions.\n\n8.  **Wait, let me double check the instructions.**\n    *   \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer...\" -> Use `<not_answerable>`.\n    *   The summary says: \"This physics-focused document... does not directly address the chemistry question about cold as a catalyst for reactions.\"\n    *   This is a strong indicator.\n\n    Let's write the response.\n</think>\n\n<scratchpad>\n1.  **List key elements in the provided page images and extracted text:**\n    *   **Image:** A green infographic slide titled \"P1a: Temperature and Energy\".\n    *   **Text:** Definitions of Temperature (°C, K), Thermal Energy (Joules), explanations of why things are cold/hot (average energy), and descriptions of Heat Transfer (Hot to Cold, equilibrium).\n    *   **Summary:** Explicitly states the document is \"physics-focused,\" covers \"energy, thermodynamics, wave physics,\" and \"does not directly address the chemistry question about cold as a catalyst for reactions.\" It notes the document \"lacks specific chemistry content about catalysts and catalytic reactions.\"\n\n2.  **Identify specific details relating to the question:**\n    *   The question asks about \"cold\" acting as a \"catalyst\" for a \"reaction.\"\n    *   The page discusses \"cold\" only in the context of \"average energy is low\" and \"Heat travels: Hot to Cold.\"\n    *   There is no mention of chemical reactions, catalysts, or specific biological/chemical processes.\n\n3.  **Make connections between document information and the question:**\n    *   The document defines physical properties (temperature, thermal energy) rather than chemical processes.\n    *   The document summary explicitly warns that the document does not contain the specific chemistry content required to answer the question.\n\n4.  **Determine if the provided information is sufficient:**\n    *   No. The document is about physics (thermodynamics), not chemistry (catalysis). The summary confirms the absence of the relevant topic.\n\n5.  **Conclusion:**\n    *   The document does not contain the answer. The summary explicitly states the document lacks the necessary chemistry content.\n</scratchpad>\n\n<not_answerable>\nThe document does not contain the information needed to answer this question.\n\nAccording to the document summary, this is a physics-focused document covering energy, thermodynamics, and wave physics, which explicitly \"does not directly address the chemistry question about cold as a catalyst for reactions.\" Furthermore, the retrieved page (Page 3) focuses entirely on defining temperature, thermal energy, and heat transfer mechanisms, without mentioning chemical reactions or catalysts.",
+          "comparator_prediction": "`, `<not_answerable>`, or `<query_update>`.\n\n2.  **Scan the Document/Summary:**\n    *   **Document Summary:** Explicitly states: \"Page 21 explicitly states that cold temperatures act as a catalyst for chemical reactions involving CFCs, particularly in Antarctica.\"\n    *   **Retrieved Pages:** The list includes `21` multiple times.\n    *   **Images:** I see an image labeled \"P1h: UV Radiation on Earth and Atmosphere\".\n    *   **Text in Image (P1h):**\n        *   \"The ozone is thinning though by CFCs\"\n        *   \"To stop the Ozone thinning fast an international agreement was made in 1980; to stop using CFCs\"\n        *   \"The colder the area the faster the chemical reaction involving CFCs, the quicker the Ozone thins. The cold is a catalyst for the reaction\"\n\n3.  **Synthesize Findings:**\n    *   The document explicitly answers the question on Page 21 (labeled P1h in the image).\n    *   The text says: \"The cold is a catalyst for the reaction\" involving \"CFCs\" (Chlorofluorocarbons).\n    *   Specifically, it mentions \"chemical reaction involving CFCs\".\n\n4.  **Formulate Answer:**\n    *   The reaction involves CFCs (Chlorofluorocarbons).\n    *   Context: Ozone thinning/depletion.\n    *   Location: Antarctica (mentioned in summary and implied by \"colder the area\").\n\n5.  **Draft the Response:**\n    *   Use `<answer>` tag.\n    *   Explain that Page 21 (P1h) states cold is a catalyst for chemical reactions involving CFCs.\n    *   Mention the context of ozone thinning.\n\n6.  **Final Check:**\n    *   Does the retrieved page contain the info? Yes, the image for P1h is present.\n    *   Does the summary confirm it? Yes.\n    *   Is the answer direct? Yes.\n\n    *Self-Correction during drafting:* The prompt asks \"what reaction?\". The text says \"chemical reaction involving CFCs\". It doesn't name a specific chemical equation (like $Cl + O_3 \\rightarrow ClO + O_2$), but describes the reaction type. I should stick to what the text says: \"chemical reactions involving CFCs\".\n\n    *Refining the answer:* Based on the document, specifically Page 21 (P1h: UV Radiation on Earth and Atmosphere), cold acts as a catalyst for **chemical reactions involving CFCs** (Chlorofluorocarbons). This process contributes to the thinning of the ozone layer, particularly in colder areas like Antarctica.\n\n    Let's check the constraints again. \"If the provided pages contain sufficient information to answer the question... use <answer>\". Yes, they do.\n\n    Wait, I need to make sure I don't hallucinate. The text in the image says: \"The colder the area the faster the chemical reaction involving CFCs, the quicker the Ozone thins. The cold is a catalyst for the reaction\".\n    So the answer is \"chemical reactions involving CFCs\".\n\n    Let's write the scratchpad first.\n</think>\n\n<scratchpad>\n1.  **Key Elements Observed:**\n    *   **Page 21 (Image P1h):** Titled \"UV Radiation on Earth and Atmosphere\".\n    *   **Text Content:** Contains a section stating \"The colder the area the faster the chemical reaction involving CFCs, the quicker the Ozone thins. The cold is a catalyst for the reaction\".\n    *   **Document Summary:** Confirms Page 21 explicitly states cold temperatures act as a catalyst for chemical reactions involving CFCs.\n    *   **Other Pages:** Pages 1-19 cover Temperature, Specific Heat, Latent Heat, Heat Loss, Efficiency, Waves, Signals, and Earthquakes. None of these mention chemical catalysts or CFCs.\n\n2.  **Identify Specific Details:**\n    *   The specific reaction is described as \"chemical reaction involving CFCs\".\n    *   The context is ozone thinning/depletion.\n    *   The location associated with this is colder areas like Antarctica.\n\n3.  **Connections:**\n    *   The question asks \"Cold is the catalyst for what reaction?\".\n    *   The text on Page 21 directly answers this: \"The cold is a catalyst for the reaction\" (referring to the previous sentence about \"chemical reaction involving CFCs\").\n\n4.  **Sufficiency:**\n    *   The information is present in the provided images (specifically the P1h slide) and confirmed by the document summary. No further retrieval is needed.\n\n5.  **Conclusion:**\n    *   The answer is found in the document. Cold is the catalyst for chemical reactions involving CFCs.\n</scratchpad>\n\n<answer>\nBased on the document, specifically Page 21 (titled \"UV Radiation on Earth and Atmosphere\"), cold acts as a catalyst for **chemical reactions involving CFCs** (Chlorofluorocarbons).\n\nThe document explains that in colder areas, such as Antarctica, the cold temperature accelerates these chemical reactions, which leads to the thinning of the ozone layer. An international agreement was signed in 1980 to stop the production and use of CFCs to combat this issue.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 961,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        },
+        {
+          "sample_id": "mmlb-0961",
+          "original_index": 961,
+          "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+          "question": "Cold is the catalyst for what reaction?",
+          "ground_truth": "the chemical reaction involving CFCs.",
+          "evidence_pages": [
+            21
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "`.\n    *   I need to explain *why* based on the evidence: the document is about physics (thermodynamics/energy), not chemistry (catalysis/reactions).\n\n6.  **Final Check:**\n    *   Did I miss anything? The summary says \"Given the query's focus on catalysts and chemical reactions, the document appears insufficient to answer this question directly\".\n    *   The retrieved page is just definitions of temperature.\n    *   Conclusion stands: Not answerable.\n\n7.  **Drafting the `<not_answerable>` response:**\n    *   State clearly that the document does not contain the information.\n    *   Reference the document summary which identifies the document as physics-focused and lacking chemistry content about catalysts.\n    *   Reference the retrieved page content which focuses on definitions of temperature and heat transfer, not chemical reactions.\n\n8.  **Wait, let me double check the instructions.**\n    *   \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer...\" -> Use `<not_answerable>`.\n    *   The summary says: \"This physics-focused document... does not directly address the chemistry question about cold as a catalyst for reactions.\"\n    *   This is a strong indicator.\n\n    Let's write the response.\n</think>\n\n<scratchpad>\n1.  **List key elements in the provided page images and extracted text:**\n    *   **Image:** A green infographic slide titled \"P1a: Temperature and Energy\".\n    *   **Text:** Definitions of Temperature (°C, K), Thermal Energy (Joules), explanations of why things are cold/hot (average energy), and descriptions of Heat Transfer (Hot to Cold, equilibrium).\n    *   **Summary:** Explicitly states the document is \"physics-focused,\" covers \"energy, thermodynamics, wave physics,\" and \"does not directly address the chemistry question about cold as a catalyst for reactions.\" It notes the document \"lacks specific chemistry content about catalysts and catalytic reactions.\"\n\n2.  **Identify specific details relating to the question:**\n    *   The question asks about \"cold\" acting as a \"catalyst\" for a \"reaction.\"\n    *   The page discusses \"cold\" only in the context of \"average energy is low\" and \"Heat travels: Hot to Cold.\"\n    *   There is no mention of chemical reactions, catalysts, or specific biological/chemical processes.\n\n3.  **Make connections between document information and the question:**\n    *   The document defines physical properties (temperature, thermal energy) rather than chemical processes.\n    *   The document summary explicitly warns that the document does not contain the specific chemistry content required to answer the question.\n\n4.  **Determine if the provided information is sufficient:**\n    *   No. The document is about physics (thermodynamics), not chemistry (catalysis). The summary confirms the absence of the relevant topic.\n\n5.  **Conclusion:**\n    *   The document does not contain the answer. The summary explicitly states the document lacks the necessary chemistry content.\n</scratchpad>\n\n<not_answerable>\nThe document does not contain the information needed to answer this question.\n\nAccording to the document summary, this is a physics-focused document covering energy, thermodynamics, and wave physics, which explicitly \"does not directly address the chemistry question about cold as a catalyst for reactions.\" Furthermore, the retrieved page (Page 3) focuses entirely on defining temperature, thermal energy, and heat transfer mechanisms, without mentioning chemical reactions or catalysts.",
+          "comparator_prediction": "Cold is the catalyst for the reaction involving CFCs (Chlorofluorocarbons) and ozone thinning. According to the document, \"The colder the area the faster the chemical reaction involving CFCs, the quicker the Ozone thins. The cold is a catalyst for the reaction.\" This is particularly relevant in colder regions like Antarctica, where ozone thinning is more pronounced.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 961,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 961
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 961
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 961
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0706",
+      "selections": [
+        {
+          "sample_id": "mmlb-0706",
+          "original_index": 706,
+          "doc_id": "f1f5242528411b262be447e61e2eb10f.pdf",
+          "question": "what is the color of the stamp in the 6th page?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [
+            6
+          ],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something doesn't exist.\"\n    *   So, if I can determine from the summary that a stamp doesn't exist, I should use `<answer>`.\n    *   Let's re-read the `<answer>` condition: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something doesn't exist.\"\n    *   The summary says: \"there is no mention of any stamps... across any of the 20 pages.\"\n    *   So the answer is that there is no stamp.\n    *   I will construct an `<answer>` block explaining that the document is a scientific review and contains no stamps.\n\n    *   Wait, let me double check the `<not_answerable>` condition again. \"Use <not_answerable> when either: The document summary and current pages together suggest the document as a whole doesn't contain the answer\". This usually implies the information is missing entirely. But if the information is \"it doesn't exist\", that is technically an answer.\n    *   However, often \"not answerable\" is used when the model can't find the info. Here, the summary explicitly says \"no mention of any stamps\". This is a strong negative confirmation.\n    *   Let's look at the example logic. If I ask \"What is the capital of France?\" and the doc is about biology, I'd say not answerable. If I ask \"Is there a picture of a cat?\" and the doc is a text-only math paper, I'd say \"No, there isn't one\" -> Answer.\n    *   The prompt asks \"what is the color of the stamp\". If there is no stamp, the answer is \"There is no stamp\". This fits the \"something doesn't exist\" clause under `<answer>`.\n\n    *   Let's refine the plan.\n    *   Scratchpad: Note the document type (scientific review), note the summary's explicit statement about no stamps, note the visual inspection of page 6 showing no stamps.\n    *   Conclusion: The document does not contain a stamp.\n    *   Tag: `<answer>`\n\n    *   Wait, looking at the instruction again: \"Use <not_answerable> when either: ... OR the specific pages that should logically contain the answer are already provided in <retrieved_pages> but don't actually have the relevant information\".\n    *   If the question presupposes a stamp exists (\"what is the color\"), and it doesn't, is it \"not answerable\" or is the answer \"It doesn't exist\"?\n    *   Usually, if the entity doesn't exist, stating that is the correct answer.\n    *   Let's stick with `<answer>` because the summary provides the definitive reason: \"there is no mention of any stamps... across any of the 20 pages.\" This allows me to answer the question definitively (i.e., \"There is no stamp\").\n\n    *   Let's re-evaluate. Is it possible the user is testing my ability to hallucinate? Or is it a trick?\n    *   The summary says: \"The document appears to be purely academic in nature... rather than an official document that would typically contain stamps.\"\n    *   So, the answer is: There is no stamp in the document.\n\n    *   Let's draft the response.\n    *   Scratchpad:\n        1.  Document is a scientific review article (\"Pathogenetics. An introductory review\").\n        2.  Summary explicitly states: \"there is no mention of any stamps, official seals, or markings of any kind across any of the 20 pages.\"\n        3.  Page 6 image shows text and a figure about Fragile X syndrome, no stamps.\n        4.  Therefore, the premise of the question (that there is a stamp) is false.\n    *   Answer: State clearly that there is no stamp.\n\n    *   Wait, I need to be careful. Sometimes \"not answerable\" is preferred if the document simply doesn't have the info. But here the summary *says* it doesn't have the info (stamps).\n    *   Let's look at the instruction: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something doesn't exist.\"\n    *   This is the key. \"determine from the document summary that the answer is that something doesn't exist\".\n    *   The summary says \"no mention of any stamps\". This means the answer is \"nothing exists\".\n    *   So I will use `<answer>`.\n\n    *   Wait, looking at the provided text for page 6, it's just text. The image shows page 6.\n    *   Okay, I'm confident.\n\n    *   One more check: The prompt asks \"what is the color of the stamp in the 6th page?\".\n    *   If I say \"There is no stamp\", I am answering the question.\n    *   If I say \"Not answerable\", I am saying I can't find out.\n    *   Given the summary explicitly rules out stamps, I can answer \"There is no stamp\".\n\n    *   Final decision: Use `<answer>`.\n</think>\n\n<scratchpad>\n1.  **Key Elements Observed:**\n    *   **Page 1:** Title page of a scientific review article (\"Pathogenetics. An introductory review\") from \"The Egyptian Journal of Medical Human Genetics\". Contains title, author, abstract, keywords, and table of contents. No stamps.\n    *   **Page 6:** Contains text sections \"7.4. Static and dynamic mutation\" and \"7.5. Pathological and non-pathological mutation\". Includes Figure 3 (\"Dynamic Mutations Fragile X Mental Retardation\"). No stamps visible.\n    *   **Document Summary:** Explicitly states: \"Based on the page summaries, there is no mention of any stamps, official seals, or markings of any kind across any of the 20 pages.\" It also notes the document is \"purely academic in nature\" and \"rather than an official document that would typically contain stamps.\"\n\n2.  **Relation to Question:**\n    *   The question asks for the color of a stamp on page 6.\n    *   The document summary and visual inspection of page 6 confirm that there are no stamps in the document.\n\n3.  **Conclusion:**\n    *   The document is a scientific journal article, not an official document.\n    *   The summary explicitly confirms the absence of stamps throughout the entire document.\n    *   Therefore, the answer is that there is no stamp.\n\n4.  **Sufficiency:**\n    *   The information is sufficient to answer the question negatively based on the document summary and visual evidence.\n</scratchpad>\n\n<answer>\nThere is no stamp on the 6th page or anywhere else in the document. The document is a scientific review article titled \"Pathogenetics. An introductory review,\" and the document summary explicitly states that there is \"no mention of any stamps, official seals, or markings of any kind across any of the 2",
+          "comparator_prediction": "\".\n    *   The summary says: \"none of the page summaries mention any stamps...\". This is a strong indicator.\n    *   Also, the summary says: \"The query about a stamp color appears to be unrelated to the scientific content...\".\n    *   So, the most logical conclusion is that the document (as provided/described) does not contain a stamp.\n    *   Therefore, the answer is <not_answerable>.\n\n    *   *Alternative thought*: What if the \"stamp\" is a watermark? Not mentioned.\n    *   What if the \"stamp\" is the header/footer? No.\n    *   Okay, I will go with <not_answerable> because the summary explicitly states no stamps are mentioned and the text is empty.\n\n    *   *Wait*, let me double check the \"Critical Instruction\". \"If the specific pages... that should logically contain the answer are already provided... but don't actually have the relevant information\".\n    *   The question asks about page 6. Page 6 is provided.\n    *   Does page 6 have a stamp? The text doesn't say. The summary says \"none... mention any stamps\".\n    *   So, based on the provided info, there is no stamp.\n    *   So, <not_answerable>.\n\n    *   *Refinement*: The summary says \"To address this query, one would need to examine the actual physical document or high-resolution scans to identify any stamps, which are not captured in the text-based summaries provided.\" This implies the *current* data (text summaries) doesn't have it. But I have the *image* (implied).\n    *   If I am an AI with vision, I would look at the image. Since I am a text model receiving this prompt, I have to assume the \"visual images\" are part of the context I'm supposed to analyze.\n    *   However, I don't have the image pixels. I only have the text.\n    *   If the text is empty, and the summary says \"no stamp",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 706,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        },
+        {
+          "sample_id": "mmlb-0706",
+          "original_index": 706,
+          "doc_id": "f1f5242528411b262be447e61e2eb10f.pdf",
+          "question": "what is the color of the stamp in the 6th page?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [
+            6
+          ],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something doesn't exist.\"\n    *   So, if I can determine from the summary that a stamp doesn't exist, I should use `<answer>`.\n    *   Let's re-read the `<answer>` condition: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something doesn't exist.\"\n    *   The summary says: \"there is no mention of any stamps... across any of the 20 pages.\"\n    *   So the answer is that there is no stamp.\n    *   I will construct an `<answer>` block explaining that the document is a scientific review and contains no stamps.\n\n    *   Wait, let me double check the `<not_answerable>` condition again. \"Use <not_answerable> when either: The document summary and current pages together suggest the document as a whole doesn't contain the answer\". This usually implies the information is missing entirely. But if the information is \"it doesn't exist\", that is technically an answer.\n    *   However, often \"not answerable\" is used when the model can't find the info. Here, the summary explicitly says \"no mention of any stamps\". This is a strong negative confirmation.\n    *   Let's look at the example logic. If I ask \"What is the capital of France?\" and the doc is about biology, I'd say not answerable. If I ask \"Is there a picture of a cat?\" and the doc is a text-only math paper, I'd say \"No, there isn't one\" -> Answer.\n    *   The prompt asks \"what is the color of the stamp\". If there is no stamp, the answer is \"There is no stamp\". This fits the \"something doesn't exist\" clause under `<answer>`.\n\n    *   Let's refine the plan.\n    *   Scratchpad: Note the document type (scientific review), note the summary's explicit statement about no stamps, note the visual inspection of page 6 showing no stamps.\n    *   Conclusion: The document does not contain a stamp.\n    *   Tag: `<answer>`\n\n    *   Wait, looking at the instruction again: \"Use <not_answerable> when either: ... OR the specific pages that should logically contain the answer are already provided in <retrieved_pages> but don't actually have the relevant information\".\n    *   If the question presupposes a stamp exists (\"what is the color\"), and it doesn't, is it \"not answerable\" or is the answer \"It doesn't exist\"?\n    *   Usually, if the entity doesn't exist, stating that is the correct answer.\n    *   Let's stick with `<answer>` because the summary provides the definitive reason: \"there is no mention of any stamps... across any of the 20 pages.\" This allows me to answer the question definitively (i.e., \"There is no stamp\").\n\n    *   Let's re-evaluate. Is it possible the user is testing my ability to hallucinate? Or is it a trick?\n    *   The summary says: \"The document appears to be purely academic in nature... rather than an official document that would typically contain stamps.\"\n    *   So, the answer is: There is no stamp in the document.\n\n    *   Let's draft the response.\n    *   Scratchpad:\n        1.  Document is a scientific review article (\"Pathogenetics. An introductory review\").\n        2.  Summary explicitly states: \"there is no mention of any stamps, official seals, or markings of any kind across any of the 20 pages.\"\n        3.  Page 6 image shows text and a figure about Fragile X syndrome, no stamps.\n        4.  Therefore, the premise of the question (that there is a stamp) is false.\n    *   Answer: State clearly that there is no stamp.\n\n    *   Wait, I need to be careful. Sometimes \"not answerable\" is preferred if the document simply doesn't have the info. But here the summary *says* it doesn't have the info (stamps).\n    *   Let's look at the instruction: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something doesn't exist.\"\n    *   This is the key. \"determine from the document summary that the answer is that something doesn't exist\".\n    *   The summary says \"no mention of any stamps\". This means the answer is \"nothing exists\".\n    *   So I will use `<answer>`.\n\n    *   Wait, looking at the provided text for page 6, it's just text. The image shows page 6.\n    *   Okay, I'm confident.\n\n    *   One more check: The prompt asks \"what is the color of the stamp in the 6th page?\".\n    *   If I say \"There is no stamp\", I am answering the question.\n    *   If I say \"Not answerable\", I am saying I can't find out.\n    *   Given the summary explicitly rules out stamps, I can answer \"There is no stamp\".\n\n    *   Final decision: Use `<answer>`.\n</think>\n\n<scratchpad>\n1.  **Key Elements Observed:**\n    *   **Page 1:** Title page of a scientific review article (\"Pathogenetics. An introductory review\") from \"The Egyptian Journal of Medical Human Genetics\". Contains title, author, abstract, keywords, and table of contents. No stamps.\n    *   **Page 6:** Contains text sections \"7.4. Static and dynamic mutation\" and \"7.5. Pathological and non-pathological mutation\". Includes Figure 3 (\"Dynamic Mutations Fragile X Mental Retardation\"). No stamps visible.\n    *   **Document Summary:** Explicitly states: \"Based on the page summaries, there is no mention of any stamps, official seals, or markings of any kind across any of the 20 pages.\" It also notes the document is \"purely academic in nature\" and \"rather than an official document that would typically contain stamps.\"\n\n2.  **Relation to Question:**\n    *   The question asks for the color of a stamp on page 6.\n    *   The document summary and visual inspection of page 6 confirm that there are no stamps in the document.\n\n3.  **Conclusion:**\n    *   The document is a scientific journal article, not an official document.\n    *   The summary explicitly confirms the absence of stamps throughout the entire document.\n    *   Therefore, the answer is that there is no stamp.\n\n4.  **Sufficiency:**\n    *   The information is sufficient to answer the question negatively based on the document summary and visual evidence.\n</scratchpad>\n\n<answer>\nThere is no stamp on the 6th page or anywhere else in the document. The document is a scientific review article titled \"Pathogenetics. An introductory review,\" and the document summary explicitly states that there is \"no mention of any stamps, official seals, or markings of any kind across any of the 2",
+          "comparator_prediction": "The document does not contain the information needed to answer this question. While there is a red rectangular header box on Figure 3 labeled \"Dynamic Mutations Fragile X Mental Retardation,\" this is a graphical element of the figure and not a stamp. No other stamps are visible on page 6.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 706,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 706
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 720
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 706
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0685",
+      "selections": [
+        {
+          "sample_id": "mmlb-0685",
+          "original_index": 685,
+          "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+          "question": "Do more White or Black Americans (in %) think a female president will be elected in a lifetime?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": [
+            "...\".\n    *   The summary explicitly points to Page 10. The retrieved page list says \"10\". But the image is Page 8. This is confusing.\n    *   Let's assume the image provided *is* the page intended to be analyzed, even if the label says 10. Or perhaps the label \"10\" in the retrieved_pages tag is a mistake in the prompt generation, and the image is actually page 8.\n    *   Regardless, the content of the image (Page 8) does not contain the racial breakdown for the female president question.\n    *   The summary says Page 10 is the relevant page.\n    *   Therefore, the information is likely on Page 10, which is not currently visible (the visible image is Page 8).\n    *   Wait, if the retrieved_pages says \"10\", maybe the system thinks it retrieved page 10. But the image is page 8.\n    *   If I assume the image *is* the retrieved page, then the retrieved page is Page 8.\n    *   The summary says Page 10 is relevant.\n    *   So I need to query for Page 10.\n    *   Let's check the summary again: \"For the specific query about White vs. Black Americans' expectations of a female president, Page 10 is the most directly relevant page...\".\n    *   So the answer is likely on Page 10.\n    *   The current image is Page 8.\n    *   So I should issue a query update to get Page 10.\n\n    *   Wait, let me look at the image again very carefully. Is there any small print?\n    *   \"Note: Don't know responses not shown. Q46bb. Source: Voter callback survey conducted Nov. 10-14, 2016.\"\n    *   No racial breakdown.\n    *   The text says \"There are no significant differences in these opinions among men and women, or Clinton supporters and Trump backers.\" It does not mention race.\n\n    *   Conclusion: The current page (Page 8) does not have the answer. The document summary indicates Page 10 is the relevant page. The retrieved pages list says \"10\", but the image is Page 8. This implies a mismatch. I should treat the image as the current state. Since the image is Page 8 and lacks the data, and the summary points to Page 10, I need to retrieve Page 10.\n\n    *   Wait, is it possible the summary is referring to the *content* of the document generally, and the page numbers in the summary are hypothetical? \"Page 10 is the most directly relevant page\".\n    *   Okay, I will formulate a query update to retrieve Page 10.\n\n    *   Wait, looking at the instruction: \"If based on the document summary, you believe the answer exists in other parts of the document that haven't been retrieved yet: <query_update> ...\".\n    *   The summary says Page 10 is relevant. The current image is Page 8. So Page 10 hasn't been retrieved (or at least isn't the one shown).\n    *   I will create a query update.\n\n    *   Wait, let me double check the \"retrieved_pages\" tag. It says \"10\".\n    *   If the system says \"Retrieved Pages: 10\", and I see an image of Page 8, maybe the system made",
+            ""
+          ],
+          "comparator_prediction": "",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 685,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 685
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 709
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 685
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0606",
+      "selections": [
+        {
+          "sample_id": "mmlb-0606",
+          "original_index": 606,
+          "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+          "question": "Besides the two companies on page 42, what is the contact phone number of another two companies? Please write in string format.",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "` or `<query_update>`.\nGiven that the summary says \"contact details are less clear\" for Retail TouchPoints, maybe there i",
+          "comparator_prediction": [
+            "`.\nBut wait, the instruction says: \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer... OR if the specific pages/tables/figures/elements that should contain the answer are already in the current context but don't actually contain relevant information\".\nHere, the relevant pages (contact info pages) are retrieved (41, 43, 44). They contain contact info. But they only show one phone number for a non-page-42 company.\nThe question asks for \"another two companies\".\nThis implies there are two.\nSince I only see one (IHL Group), and the summary hints at potential missing info (\"full pages may contain additional contact details\"), it's highly likely the answer is not fully present or requires looking at other pages not retrieved (e.g., maybe page 40 or 45?).\nActually, looking at the summary: \"The document contains contact information slides (pages 41, 43, 44)...\". It lists these specific pages.\nIt says \"summaries only definitively show one phone number... so the full pages may contain additional contact details for Retail TouchPoints or other partners\".\nThis strongly suggests the answer is not in the current view or the current view is incomplete regarding the *text* extraction, but I have the *images*.\nIn the images, I definitely don't see a second phone number for another company.\nSo I cannot answer the question with the current information.\nI need to search for more pages. Which pages?\nThe summary mentions \"Retail TouchPoints or other partners\".\nMaybe page 40? Or page 45?\nThe summary says \"pages 41, 43, 44\" contai",
+            ""
+          ],
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 606,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        },
+        {
+          "sample_id": "mmlb-0606",
+          "original_index": 606,
+          "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+          "question": "Besides the two companies on page 42, what is the contact phone number of another two companies? Please write in string format.",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "` or `<query_update>`.\nGiven that the summary says \"contact details are less clear\" for Retail TouchPoints, maybe there i",
+          "comparator_prediction": "The document does not contain the information needed to answer this question. While the retrieved pages show contact information for three companies (IHL Group, AirTight Networks, and EarthLink), only IHL Group has a phone number listed (+1-615-591-2955). The other two companies (AirTight Networks and EarthLink) only have email addresses provided, with no phone numbers visible in the contact information slides. The question asks for phone numbers of two additional companies, but this information is not present in the document.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 606,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 606
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 606
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 606
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0392",
+      "selections": [
+        {
+          "sample_id": "mmlb-0392",
+          "original_index": 392,
+          "doc_id": "e79deb02a0c0e87511080836c5d4347b.pdf",
+          "question": "What is the title of the diagram on page 10?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": [
+            "\".\nThe summary says page 10 contains a contact list without figures or charts. But the user is asking for a diagram title. This suggests a potential conflict or that the user thinks there is a diagram.\nIf the summary says there are no figures/charts on page 10, but the user asks for a diagram title, I should probably check page 10 to be sure.\nHowever, the instruction says \"Do not request these same pages or elements again in a query update.\" - this refers to pages already retrieved. Page 10 is not retrieved.\nSo I should request page 10.\nActually, let's re-read the summary carefully. \"While the summary of page 10 indicates it contains a contact list without figures or charts...\". This sounds like the summary *of* page 10 (perhaps generated by OCR or metadata) says that.\nBut the user is asking \"What is the title of the diagram on page 10?\".\nIf the summary says there are no figures, maybe the user is mistaken, or maybe the summary is wrong.\nRegardless, I need to see page 10 to answer.\nThe current retrieved page is page 7.\nI need to get page 10.\nSo I will use `<query_update>` to request page 10.\n\nWait, looking at the image provided, it is page 7.\nThe question asks about page 10.\nI need to retrieve page 10.\nThe query update should ask for page 10 specifically.\n\nLet's refine the query update.\nOriginal question: \"What is the title of the diagram on page 10?\"\nNew query needs to retrieve page 10.\nMaybe \"Page 10\" or \"Appendix B\" or whatever is on page 10.\nThe summary mentions \"contact list\".\nI will ask for page 10.\n\nWait, I need to check if the image provided IS page 10.\nThe footer says \"Version 1.3\" and \"7\". So it is page 7.\nThe question asks about page 10.\nSo I definitely need page 10.\n\nPlan:\n1. Acknowledge the current page is 7.\n2. Note the question asks about page 10.\n3. Use query_update to request page 10.\n4. In notes, mention that the current page is 7, not 10, and the summary suggests page 10 has a contact list, but verification is needed for the diagram title.\n\nWait, looking at the instructions again: \"If based on the document summary, you believe the answer exists in other parts of the document that haven't been retrieved yet: <query_update>\".\nYes, this fits.\n\nOne detail: The summary says \"summary of page 10 indicates it contains a contact list without figures or charts\".\nIf the summary explicitly says there are no figures, maybe the answer is \"There is no diagram on page 10\".\nBut the summary also says \"necessitates direct examination to verify the summary's accuracy.\"\nThis implies I should check.\nAlso, the user might be referring to a different page if they are confused, but I should stick to the question.\nI will request page 10.\n\nQuery update text: \"Please retrieve page 10 of the document to verify its content and identify any diagrams present.\"\nNotes: Current page is 7. Question asks about page 10. Summary says page 10 has a contact list without figures, but accuracy needs verification.\n\nLet's double check the image. It's a list of names: Kay Fergason, Leslie Dughi, Corinne Mixon, Ashley Kalifeh, Joy Ryan. This looks like a contact list.\nThe footer says page 7.\nSo the current page is indeed a contact list, but it's page 7.\nThe summary says page 10 is a contact list. Maybe page 7 is part of that list or a previous section.\nAnyway, I need page 10.\n\nFinal decision: Query update.\n</think>\n\n<scratchpad>\n1. **Key Elements Observed**: The provided image is page 7 of the document (indicated by the footer \"7\"). It displays a list of names and their associated organizations/titles (e.g., Kay Fergason, American Medical Technologists; Leslie Dughi, Greenberg Traurig, LLP). This appears to be a contact list.\n2. **Relation to Question**: The question asks for the title of the diagram on **page 10**. The current image is page 7. Therefore, the relevant page is not in the current context.\n3. **Document Summary Analysis**: The summary states that \"the summary of page 10 indicates it contains a contact list without figures or charts,\" but also notes that \"direct examination [is] necessary to verify the summary's accuracy\" regarding the presence of a diagram. This suggests a potential discrepancy or the need for visual confirmation.\n4. **Sufficiency**: The current page (7) does not contain the information requested (page 10). The summary suggests page 10 might not have a diagram, but verification is required.\n5. **Action Needed**: I need to retrieve page 10 to answer the question definitively.\n</scratchpad>\n\n<query_update>\nPlease retrieve page 10 of the document to examine its content and identify the title of any diagram present.",
+            "The current retrieved page is page 7, which shows a contact list, not page 10. The question specifically asks about page 10. The document summary mentions page 10 contains a contact list but suggests verifying if a diagram exists there. To answer the question accurately, I need to view page 10 directly."
+          ],
+          "comparator_prediction": [
+            "\".\n    *   Since I don't have page 10, and the TOC points to \"Appendix C: SWOT Analysis\", I need to see page 10 to know if there is a diagram and what its title is. A SWOT analysis is often a diagram (a 2x2 matrix).\n    *   The prompt's `<document_summary>` claims page 10 has a \"Planning Summary\" table. But the TOC says Appendix C (SWOT) is on page 10. And Image 4 (Page 8) is the Planning Summary. It is highly likely the summary text in the prompt is slightly misaligned or refers to the content flowing from page 8.\n    *   Regardless, I cannot see page 10. I need to retrieve it.\n    *   The question asks specifically about a \"diagram\" on page 10.\n    *   The TOC says page 10 is \"Appendix C: SWOT Analysis\". A SWOT analysis is typically a diagram.\n    *   I need to retrieve page 10 to confirm the title of the diagram.\n    *   Wait, the instruction says: \"Do not request these same pages or elements again in a query update.\"\n    *   The retrieved pages are 10, 11, 5, 3.\n    *   Wait, looking at the `<retrieved_pages>` tag in the prompt: `10, 11, 5, 3`.\n    *   BUT, the images provided correspond to pages:\n        *   Image 1: Table of Contents (Page 1)\n        *   Image 2: Strategy Map (Page 2)\n        *   Image 3: Participants (Page 7)\n        *   Image 4: Appendix B (Page 8)\n    *   There is a mismatch between the `<retrieved_pages>` list (`10, 11, 5, 3`) and the actual images provided (Pages 1, 2, 7, 8).\n    *   The prompt says: \"The page numbers of the CURRENT RETRIEVED PAGES that you should analyze: <retrieved_pages> 10, 11, 5, 3 </retrieved_pages>\".\n    *   Then it shows images. The images clearly show page numbers 1, 2, 7, 8 at the bottom.\n    *   This is a trick or an error in the prompt setup. The text says \"10, 11, 5, 3\" but the images are 1, 2, 7, 8.\n    *   Let's look at the images again.\n        *   Image 1: \"Table of Contents\". No page number at bottom, but usually page 1.\n        *   Image 2: \"STRATEGY MAP\". Page number \"2\" at bottom right.\n        *   Image 3: List of names. Page number \"7\" at bottom right.\n        *   Image 4: \"Appendix B\". Page number \"8\" at bottom right.\n    *   So the images provided are Pages 1, 2, 7, 8.\n    *   The `<retrieved_pages>` tag says `10, 11, 5, 3`.\n    *   This is a contradiction. I must trust the visual evidence of the images provided. The images provided are 1, 2, 7, 8.\n    *   The question asks about page 10.\n    *   I do not have page 10 in the images.\n    *   The TOC (Image 1) says Page 10 is \"Appendix C: SWOT Analysis\".\n    *   I need to find the diagram on page 10.\n    *   Since I don't have page 10, I need to query for it.\n    *   Wait, the instruction says: \"If based on the document summary, you believe the answer exists in other parts of the document that haven't been retrieved yet: <query_update>\".\n    *   The document summary says: \"Based on the summaries, page 10 contains a 'Planning Summary' with a table about strategic plan meeting schedules...\". This summary text seems to describe the content of Page 8 (which is in the images).\n    *   The summary also says: \"...while page 11 features a circular 'Performance Management System' diagram.\"\n    *   The question asks for the title of the diagram on page 10.\n    *   The TOC say",
+            ""
+          ],
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 392,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 392
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 392
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 392
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0117",
+      "selections": [
+        {
+          "sample_id": "mmlb-0117",
+          "original_index": 117,
+          "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+          "question": "According to the survry,  what's the absolute percent change of respondents age above 65 viewing China's growing military power a very serious threat from 2020 to 2021?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": [
+            "demographic breakdown by age of respondents viewing China's growing military power as a very serious problem 2020 2021",
+            "I have reviewed the retrieved pages (6, 12, 14, 19, 20, 21). While Page 19 provides the overall statistics for \"China's growing military power\" (49% in 2020, 52% in 2021), and Page 12 provides age breakdowns for general feelings toward China, none of the pages contain the specific cross-tabulation of the \"very serious threat\" metric for \"China's growing military power\" broken down by age (specifically the 65+ group). The document summary indicated such demographic breakdowns exist, so I am searching for the specific table containing this data."
+          ],
+          "comparator_prediction": "",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 117,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 117
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 117
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 117
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0626",
+      "selections": [
+        {
+          "sample_id": "mmlb-0626",
+          "original_index": 626,
+          "doc_id": "2023.findings-emnlp.248.pdf",
+          "question": "For the dataset that uses Prover9 as the symbolic solver, how many examples in this dataset are used for evaluation?",
+          "ground_truth": "204",
+          "evidence_pages": [
+            5,
+            6
+          ],
+          "is_notanswerable_gt": false,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "tag.\n</think>\n\n<scratchpad>\n1.  **Identify the dataset associated with Prover9:**\n    *   On Page 2 (image 2), Table 1 (\"A summary of the symbolic formulations...\") lists the solvers used for different problem types.\n    *   In the row for \"First-Order Logic\" (FOL), the \"Solver\" column lists \"Prover9\".\n    *   The corresponding \"Dataset\" column for this row lists \"FOLIO\".\n    *   Therefore, the dataset that uses Prover9 is FOLIO.\n\n2.  **Find the evaluation set size for FOLIO:**\n    *   On Page 3 (image 3), under section \"4 Experiments\" and subsection \"Datasets\", there is a description of FOLIO.\n    *   The text states: \"We use the entire FOLIO test set for evaluation, consisting of 204 examples.\"\n    *   Additionally, on Page 4 (image 4), Table 5 (\"Statistics of the logical reasoning datasets\") lists \"FOLIO\" with a \"Test Size\" of \"204\".\n\n3.  **Conclusion:**\n    *   The dataset is FOLIO.\n    *   The number of examples used for evaluation is 204.\n</scratchpad>\n\n<answer>\nThe dataset that uses Prover9 as the symbolic solver is **FOLIO**. According to the document, specifically in Table 1 (Page 2) which maps solvers to datasets, Prover9 is used for FOLIO. The evaluation set size for this dataset is **204** examples, as stated in the \"Datasets\" section on Page 3 (\"We use the entire FOLIO test set for evaluation, consisting of 204 examples\") and confirmed in Table 5 on Page 4.",
+          "comparator_prediction": "The dataset that uses Prover9 as the symbolic solver is **FOLIO**. According to the document, **204 examples** from this dataset are used for evaluation.\n\nThis is determined through the following steps found in the text:\n1.  **Identification of the Dataset:** Table 1 on Page 5 maps the \"First-Order Logic\" (FOL) problem type to the **Prover9** solver and the **FOLIO** dataset.\n2.  **Evaluation Count:** Section 4 (\"Experiments\"), subsection \"Datasets\" on Page 6 explicitly states regarding FOLIO: \"We use the entire FOLIO test set for evaluation, consisting of **204 examples**.\"\n3.  **Confirmation:** Table 5 on Page 14 (\"Dataset Statistics\") lists the \"Test Size\" for FOLIO as **204**.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 626,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 626
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 626
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 626
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0701",
+      "selections": [
+        {
+          "sample_id": "mmlb-0701",
+          "original_index": 701,
+          "doc_id": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+          "question": "What is the name of the person who signed at the end of the opinion?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [
+            1
+          ],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_docmemo",
+          "legacy_correct": 0,
+          "comparator_correct": 1,
+          "delta": -1,
+          "direction": "loss",
+          "legacy_prediction": "The user wants to know the name of the person who signed at the end of the opinion.\n\n1.  **Analyze the provided pages:**\n    *   **Page 1:** This page contains the header information, case caption (\"Superior Court of Delaware. Re: Diane HANSON v. DELAWARE STATE PUBLIC INTEGRITY COMMISSION.\"), case number, date (Aug. 30, 2012), and counsel names. It also lists the judge: \"E. SCOTT BRADLEY, Judge.\" This is the beginning of the opinion.\n    *   **Page 15:** This page contains the end of the opinion. It has the section \"IX. Conclusion\". It ends with \"IT IS SO ORDERED.\" followed by citation information and \"END OF DOCUMENT\". There is no signature block visible on this page.\n\n2.  **Evaluate the document summary:**\n    *   The summary states: \"Page 15 is the most relevant page as it explicitly states 'the conclusion of a legal opinion' and notes that 'the order is finalized,' indicating this is where the signature block would be located.\"\n    *   However, looking closely at the image of Page 15, there is no signature block. It just says \"END OF DOCUMENT\".\n    *   The summary also says: \"To answer the query, one would need to examine the end of the opinion where the judge's name and signature would appear, typically found on the final page of the opinion document.\"\n    *   Wait, let's look at Page 1 again. It lists \"E. SCOTT BRADLEY, Judge.\" right before \"*1 Dear Counsel:\". This indicates he is the author.\n    *   Usually, in unpublished opinions like this (Westlaw format), the signature might be omitted or placed differently, or perhaps I missed it. Let me re-examine Page 15 very carefully.\n    *   Page 15 text: \"...I have concluded that it is not. The decision of the Delaware State Public Integrity Commission is reversed. IT IS SO ORDERED. Del.Super.,2012. Hanson v. Delaware State Public Integrity Com'n Not Reported in A.3d, 2012 WL 3860732 (Del.Super.) END OF DOCUMENT\".\n    *   There is absolutely no signature on Page 15.\n    *   Is there a signature on Page 1? No, just the judge's name in the header.\n    *   Often, in these digital legal databases, the actual handwritten signature or typed signature block at the bottom is sometimes stripped or not included in the preview, or it might be on a page not retrieved.\n    *   However, the question asks \"What is the name of the person who signed at the end of the opinion?\".\n    *   In legal opinions, the judge who writes the opinion signs it. On Page 1, the judge is identified as \"E. SCOTT BRADLEY, Judge.\"\n    *   Even though the physical signature isn't visible on the provided pages (Page 15 ends with \"END OF DOCUMENT\"), the judge who authored the opinion is clearly identified on Page 1.\n    *   Let's check if the prompt implies I should find a signature block. The summary says \"Page 15 is the most relevant page... indicating this is where the signature block would be located.\" But the image shows \"END OF DOCUMENT\".\n    *   Is it possible the signature is on Page 1? Sometimes judges sign at the top? No, usually at the bottom.\n    *   Is it possible the signature is missing from the retrieval? Yes.\n    *   But I have to answer based on the provided info.\n    *   The judge is E. Scott Bradley. He wrote the opinion (\"This is my decision...\"). Therefore, he is the person who would sign it.\n    *   Let's look really closely at Page 15 again. Is there faint text? No.\n    *   Let's look at Page 1 again. \"E. SCOTT BRADLEY, Judge.\" is listed under counsel.\n    *   If the document is an \"Unpublished Opinion\", sometimes they don't have signatures in the same way published ones do, or the signature is just the name.\n    *   The question asks for the name of the person who signed. Since the signature isn't visually present on the last page, but the author is clearly identified on the first page, the answer is likely the author's name.\n    *   Wait, looking at the instruction: \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer...\".\n    *   The summary says \"Page 15 is the most relevant page... indicating this is where the signature block would be located.\" But the image of Page 15 does *not* show a signature block. It shows \"END OF DOCUMENT\".\n    *   However, the judge's name is explicitly stated on Page 1: \"E. SCOTT BRADLEY, Judge.\"\n    *   In many legal contexts, identifying the judge who wrote the opinion is synonymous with identifying who signed it, even if the signature itself isn't in the snippet.\n    *   BUT, strictly speaking, if the signature isn't there, can I say who signed it?\n    *   Let's reconsider the \"not_answerable\" criteria. \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer\".\n    *   The summary suggests the signature *would* be on page 15. Page 15 is provided. It does not have a signature.\n    *   Does the document contain the answer? The document identifies the judge. It's highly probable the judge is the signer.\n    *   Let's look at the text on Page 15 again. \"IT IS SO ORDERED.\" This is the standard closing.\n    *   Is it possible the signature is on Page 1? No.\n    *   Is it possible the signature is missing from the OCR/Image? Yes.\n    *   If I assume the question implies the judge's name is the answer because they are the one who signs, I can answer.\n    *   However, if I am strict about \"signed at the end\", and the end doesn't show a signature, maybe I should query for more pages?\n    *   But wait, look at Page 1. \"E. SCOTT BRADLEY, Judge.\" is listed.\n    *   Let's look at the summary again. \"The user query asks for the name of the person who signed at the end of the opinion... Page 15 is the most relevant page... indicating this is where the signature block would be located.\"\n    *   The summary acknowledges the location. The image of Page 15 does *not* show it.\n    *   This suggests the information might be missing from the retrieval or the document type (unpublished) handles it differently.\n    *   Actually, usually in Westlaw unpublished opinions, the judge's name is listed in the header (which we see on Page 1). The signature block at the end is often omitted in the electronic version or just contains the name.\n    *   Given the explicit identification of \"E. SCOTT BRADLEY, Judge\" on Page 1, and the fact that he wrote the opinion (\"This is my decision...\"), he is the only logical candidate.\n    *   Can I answer? Yes, by inferring the signer is the author.\n    *   Or should I say not answerable because the signature isn't visible?\n    *   Let's look at the \"not_answerable\" condition: \"OR if the specific pages/tables/figures/elements that should logically contain the answer are already provided in <retrieved_pages> but don't actually have the relevant information\".\n    *   Page 15 is the page that *should* have the signature. It does not have it.\n    *   So, technically, the specific element (signature) is not in the provided pages.\n    *   However, the *name* of the person is in Page 1.\n    *   Let's try to find if there is a signature on Page 15 that I missed.\n    *   Image 2 (Page 15): Text ends with \"END OF DOCUMENT\". No signature.\n    *   Image 1 (Page 1): Header info. \"E. SCOTT BRADLEY, Judge.\"\n    *   If I answer \"E. Scott Bradley\", I am using information from Page 1, not the signature block on Page 15.\n    *   Is it safe to assume the judge signs? Yes.\n    *   Is it better to say \"Not Answerable\" because the signature block is missing?\n    *   Let's look at the instructions again. \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer\".\n    *   The document *does* contain the name of the judge. It's reasonable to conclude he is the signer.\n    *   However, the prompt asks \"What is the name of the person who signed at the end of the opinion?\".\n    *   If I say \"E. Scott Bradley\", I am answering correctly based on legal knowledge + text evidence of authorship.\n    *   If I say \"Not Answerable\", I am being pedantic about the visual absence of a signature mark.\n    *   Let's look at the summary again. \"Page 15 is the most relevant page... indicating",
+          "comparator_prediction": "The document does not contain the information needed to answer this question. The provided pages include the beginning and the end of the opinion. While the judge's name, E. Scott Bradley, is listed on Page 1, the end of the document on Page 15 concludes with the phrase \"END OF DOCUMENT\" and does not feature a signature block or a typed signature from the judge.",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 701,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/docmemo.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 701
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 717
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 701
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0920",
+      "selections": [
+        {
+          "sample_id": "mmlb-0920",
+          "original_index": 920,
+          "doc_id": "PWC_opportunity_of_lifetime.pdf",
+          "question": "Who is Amy? ",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "` seems appropriate because the specific pages that *should* contain the answer (employee profiles) have been retrieved and do not contain the answer. The summary also supports the likelihood that she isn't in the document.\n    *   Wait, let's re-read the instructions for `<not_answerable>`: \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer, OR if the specific pages/tables/figures/elements that should logically contain the answer are already provided in <retrieved_pages> but don't actually have the relevant information\".\n    *   This fits perfectly. Page 17 is the \"Meet our people\" page. It lists specific names. Amy is not one of them. The summary said she wasn't in the summaries. It is safe to conclude she is not in the document.\n\n6.  **Final Check:**\n    *   Did I miss anything in the image? No, just the four names.\n    *   Does the summary contradict this? No, it said \"None of the provided page summaries explicitly mention 'Amy'\".\n    *   Conclusion: The document does not contain the answer.\n\n    *Self-Correction/Refinement:* Is it possible Amy is mentioned in the text body? The text body talks about \"Living in the new normal...\". It doesn't seem to list names. The visual element is the main source of names here.\n    *   So, the answer is that the document does not contain information about Amy.\n\n    *Wait, looking closer at the prompt instructions:* \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer... use <not_answerable>\".\n    *   The summary says: \"None of the provided page summaries explicitly mention 'Amy'... This type of employee profile page would be the most logical place to find individual names like Amy if they are featured in the document.\"\n    *   I have looked at the most logical place (Page 17). She is not there.\n    *   Therefore, I am confident the document likely doesn't contain the answer.\n\n    *Alternative:* Could I use `<query_update>`? \"If based on the document summary, you believe the answer exists in other parts of the document that haven't been retrieved yet\".\n    *   The summary says: \"If Amy is not found in these pages, the document may not contain information about this specific individual\". This leans towards `not_answerable`.\n    *   Also, usually \"Meet our people\" pages are the *only* place for names in these brochures unless there's a specific case study.\n    *   I will stick with `<not_answerable>`.\n\n    *Wait, let me double check the `<not_answerable>` criteria again.*\n    \"OR if the specific pages/tables/figures/elements that should logically contain the answer are already provided in <retrieved_pages> but don't actually have the relevant information\"\n    *   Page 17 is the specific page for \"Meet our people\".\n    *   It does not have Amy.\n    *   So this condition is met.\n\n    *Let's write the response.*\n</think>\n\n<scratchpad>\n1.  **Key Elements Observed:** The retrieved page is Page 17, titled \"Meet our people\". It features a section showcasing four employees with circular portraits. The names listed under the portraits are Ghada (Consulting FftF), Ibrahim (Core Assurance), Pranav (Tax & Legal Services), and Haya (Deals Edge). There is also text about social distancing and technology, and social media contact info.\n2.  **Relation to Question:** The question asks \"Who is Amy?\". I need to find a person named Amy in the document.\n3.  **Connections:** The document summary explicitly states that Page 17 is the \"most relevant section for identifying individual employees\" and lists the names found there (Ghada, Ibrahim, Pranav, and Haya). It also notes that \"None of the provided page summaries explicitly mention 'Amy'\".\n4.  **Sufficiency:** I have examined the only page retrieved (Page 17), which is the designated page for employee introductions. Amy is not listed among the four individuals shown. The summary suggests that if she isn't in this section, she likely isn't in the document at all.\n5.  **Conclusion:** Based on the specific \"Meet our people\" page being the primary location for names and the absence of Amy there, combined with the summary indicating she wasn't mentioned in other summaries, the document does not contain information about Amy.\n</scratchpad>\n\n<not_answerable>\nThe document does not contain the information needed to answer this question.",
+          "comparator_prediction": "` because the specific pages that should contain employee info (Page 16) have been retrieved and checked, and the name is not there. The summary also confirms this likelihood.\n    *   Explain that the \"Meet our people\" page lists other individuals (Ghada, Ibrahim, Pranav, Haya) but not Amy.\n\n4.  **Final Check:**\n    *   Did I miss anything?\n    *   Image 3 (Page 16) clearly lists 4 people.\n    *   Image 1 (Page 15) is about values.\n    *   Image 2 (Page 17) is about applying/connecting.\n    *   Conclusion stands: Amy is not in the document.\n\n    *   Wait, let me double check the page mapping.\n    *   Retrieved pages: 16, 15, 17.\n    *   Image 1: Page 15 (bottom right corner).\n    *   Image 2: No page number visible, but fits the \"contact/info\" description of Page 17 from summary? Or maybe it's Page 16?\n    *   Image 3: \"Meet our people\". Summary says Page 16 is \"Meet our people\". So Image 3 is Page 16.\n    *   So where is Image 2?\n    *   If Image 3 is Page 16, then Image 1 is Page 15.\n    *   Then Image 2 must be Page 17.\n    *   Does Image 2 contain Amy? No, it contains social media links and a call to apply.\n    *   Does Image 3 contain Amy? No, it contains Ghada, Ibrahim, Pranav, Haya.\n    *   Does Image 1 contain Amy? No, it contains values and framework.\n    *   So, Amy is not found.\n\n    *   Wait, is it possible Image 2 is Page 16 and Image 3 is Page 17?\n    *   Summary: \"Page 16 (\"Meet our people\")\".\n    *   Image 3 Title: \"Meet our people\".\n    *   So Image 3 is definitely Page 16.\n    *   Summary: \"Page 17 (which may contain contact information)\".\n    *   Image 2 Right side: \"Connect with us!\", social media icons. This fits \"contact information\".\n    *   So Image 2 is Page 17.\n    *   So I have checked all relevant pages. Amy is not there.\n\n    *   One more check: Is \"Amy\" hidden in the text of Image 2? \"No matter which location you join...\", \"refine your soft skills\", \"meet the leadership team\", \"network with your peers\". No names.\n    *   Is \"Amy\" hidden in the text of Image 1? \"In joining PwC...\", \"Act with integrity\", \"Work together\". No names.\n    *   Is \"Amy\" hidden in the text of Image 3? \"Living in the new normal...\",",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 920,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 920
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 920
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 920
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0773",
+      "selections": [
+        {
+          "sample_id": "mmlb-0773",
+          "original_index": 773,
+          "doc_id": "2405.09818v1.pdf",
+          "question": "What do the red squares denote in Fig 1?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "\".\n\nSince Figure 1 is the specific figure mentioned in the question, and it is present in the retrieved pages (Page 2), and it does not contain red squares, the answer is that the document does not contain this information (or rather, the premise of the question is incorrect regarding the figure).\n\nLet's double check if there are any other figures. The text mentions Figures 2-4 on Page 1. But the question asks specifically about Figure 1.\nThe caption for Figure 1 explicitly defines the colors used: \"Text tokens are represented in green and image tokens are represented in blue.\" It does not mention red.\n\nSo, the answer is that there are no red squares in Figure 1.\n\nI will formulate the response as `<not_answerable>` because the specific figure requested (Figure 1) is present in the context, but it does not contain the element in question (red squares), implying the information isn't there or the question is based on a misunderstanding of the figure. Wait, strictly speaking, if the figure doesn't have them, the document doesn't contain the answer to \"what do they denote\" because they don't exist.\n\nActually, looking at the instruction: \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer... OR if the specific pages/tables/figures/elements that should contain the answer are already in the current context but don't actually contain relevant information\". This fits perfectly. The figure is there, but it doesn't have red squares.\n\nLet me verify one more time. Is it possible the \"Start Image\" or \"End Image\" boxes are considered red? No, they are light blue/cyan. Is it possible the arrows are red? No, they are black/dark grey.\nOkay, I am confident there are no red squares.\n\nResponse strategy: State that Figure 1 is present on Page 2, but upon inspection, it only contains green squares (text tokens) and blue squares (image tokens), as described in the caption. There are no red squares. Thus, the document does not contain information about what red squares denote in Figure 1.\n\nWait, is it possible the question implies a different figure? \"What do the red squares denote in Fig 1?\" No, it's specific.\nIs it possible I am blind? Let me zoom in on the image provided in the prompt.\nPage 2 Image:\n- Top row: Green square, Green square, Light Blue box \"Start Image\", Blue square, Blue square, Light Blue box \"End Image\".\n- Middle: \"Mixed-Modal Auto-Regressive LM\".\n- Below that: Green square, Green square, Green square, Light Blue box \"Start Image\", Blue square, Blue square.\n- Below that: \"Image Tokenizer\", \"IMAGE PROMPT\" (image of bananas).\n- Right side: \"TEXT OUTPUT\" (green box), \"IMAGE OUTPUT\" (image of bread), \"Image De-Tokenizer\".\n- Bottom: \"Mixed Modal Auto-Regressive LM\".\n- Tokens: Green squares, Blue squares, Light Blue boxes.\n\nDefinitely no red squares.\n\nSo the answer is `<not_answerable>`.\n\nOne nuance: The instruction says \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer\". Since Figure 1 is the *only* place where \"Fig 1\" would be, and it's right there, and it doesn't have red squares, I can confidently say the document doesn't contain the answer (because the object doesn't exist in the document).\n\nI will write the response accordingly.\n</think>\n\n<scratchpad>\n1.  **List key elements:** I examined Page 1 and Page 2. Page 2 contains Figure 1. The figure depicts a \"Mixed-Modal Auto-Regressive LM\" architecture.\n2.  **Identify specific details:** The figure contains green squares, blue squares, and light blue rectangular boxes labeled \"Start Image\" and \"End Image\". The caption explicitly states: \"Text tokens are represented in green and image tokens are represented in blue.\"\n3.  **Make connections:** The question asks about \"red squares\" in Figure 1. I scanned the entire Figure 1 on Page 2. There are no red squares visible in the diagram. The color coding is strictly green and blue as per the caption.\n4.  **Determine sufficiency:** The retrieved pages contain Figure 1. The figure does not contain red squares. Therefore, the document does not contain information about what red squares denote in Figure 1 because they are not present.\n5.  **Conclusion:** The question asks about an element that does not exist in the specified figure within the provided document.\n</scratchpad>\n\n<not_answerable>\nThe document does not contain the information needed to answer this question. Figure 1 is present on Page 2, but it does not contain any red squares; it only features green squares (representing text tokens) and blue squares (representing image tokens), as described in the figure's caption.",
+          "comparator_prediction": "` explaining they aren't there. The instruction says: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something does not exist.\"\n\nSo I will use `<answer>` to explain that there are no red squares.\n\nLet me re-read the caption carefully. \"Text tokens are represented in green and image tokens are represented in blue.\"\nThe diagram shows green and blue squares.\nThere are absolutely no red squares.\n\nTherefore, the answer is that there are no red squares in Figure 1.\n\nOne more check: Could \"red squares\" be a typo for \"blue squares\"? Or \"green squares\"? The question is specific. I must answer the question asked. If the question asks about X and X isn't there, I say X isn't there.\n\nHowever, often in these tasks, if the user asks about a specific visual element that isn't there, it might be a trick or a hallucination check. Or maybe I missed something. Let me look at the \"IMAGE OUTPUT\" box. It has a picture of bread. Not a square.\nLet me look at the \"IMAGE PROMPT\" box. It has a picture of bananas. Not a square.\nLet me look at the \"TEXT PROMPT\" box. It has text.\nLet me look at the \"TEXT OUTPUT\" box. It has text.\n\nOkay, I am confident. There are no red squares.\n\nWait, is it possible the \"red squares\" refers to the *arrows*? No, arrows are lines.\nIs it possible the \"red squares\" refers to the *borders*? No borders are red.\n\nOkay, I will formulate the response stating that Figure 1 does not contain red squares. It contains green squares (text tokens) and blue squares (image tokens).\n\nActually, looking at the instruction again: \"If based on the document summary and current pages, you're confident the entire document likely doesn't contain the answer... OR if the specific pages/tables/figures/elements that should contain the answer are already in the current context but don't actually contain relevant information\".\n\nThis fits the second condition of `<not_answerable>`: \"specific pages/tables/figures/elements that should contain the answer are already in the current context but don't actually contain relevant information\".\nBUT, the first condition of `<answer>` says: \"when you can determine from the document summary that the answer is that something does not exist\".\nSince I can visually confirm they don't exist, `<answer>` is appropriate to explain *why* (i.e., they aren't there).\nActually, usually `<not_answerable>` is used when the info is missing. Here the info is \"it's not there\".\nLet's look at the `<answer>` definition again: \"Use <answer> when you can answer the question with the provided pages, OR when you can determine from the document summary that the answer is that something does not exist.\"\nThis implies if I can say \"There are no red squares\", that counts as answering the question.\nSo I will use `<answer>`.\n\nWait, let me look really closely at the image again. Is there a legend? No.\nIs there a different color scheme? The text says \"Text tokens are represented in green and image tokens are represented in blue.\"\nMaybe the user meant \"blue squares\"? If I assume they meant blue, I can answer. But I shouldn't assume.\nI will state that there are no red squares, only green and blue.\n\nLet's check the document summary again. \"the specific detail about 'red squares' in Figure 1 is not explicitly mentioned in any page summary\". This confirms the text didn't mention it.\nMy visual analysis confirms the image doesn't have them.\n\nSo the answer is: There are no red squares in Figure 1. The figure depicts green squares (text tokens) and blue squares (image tokens).\n\nOne final check. Is it possible that the \"red squares\" are the \"Start Image\" and \"End Image\" boxes which might appear reddish in some lighting? No, they look light blue/cyan.\nIs it possible the \"red squares\" are the \"IMAGE PROMPT\" and \"IMAGE OUTPUT\" boxes? They are rounded rectangles with images inside.\nOkay, I'm sticking with \"no red squares\".\n\nWait, could the question be a trick and the answer is \"They denote nothing because they don't exist\"? Yes.\nOr is it possible I am blind? Let me zoom in on the image provided in the prompt.\nTop row: Green, Green, Start Image (light blue), Blue, Blue, End Image (light blue).\nMiddle row: Green, Green, Green, Start Image (light blue), Blue, Blue.\nBottom row: End Image (light blue), Green, Green, Green, Start Image (light blue), Blue.\nRight side: Green, Green, Green, Start Image (light blue), Blue, Blue.\nBottom Right: End Image (light blue), Green, Green, Green, Start Image (light blue), Blue.\nCaption: \"Text tokens are represented in green and image tokens are represented in blue.\"\n\nDefinitely no red squares.\n\nI will write the answer stating that Figure 1 does not contain red squares. It contains green squares representing text tokens and blue squares representing image tokens.\n\nWait, looking at the instruction for `<not_answerable>`: \"OR if the specific pages/tables/figures/elements that should contain the answer are already in th",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 773,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 773
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 773
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 773
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    },
+    {
+      "sample_id": "mmlb-0804",
+      "selections": [
+        {
+          "sample_id": "mmlb-0804",
+          "original_index": 804,
+          "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+          "question": "What is the title of the page that contains a line plot?",
+          "ground_truth": "Not answerable",
+          "evidence_pages": [],
+          "is_notanswerable_gt": true,
+          "comparison": "legacy_minus_official",
+          "legacy_correct": 1,
+          "comparator_correct": 0,
+          "delta": 1,
+          "direction": "win",
+          "legacy_prediction": "The user wants to find the title of the page that contains a line plot.\n\n1.  **Analyze the provided pages:**\n    *   **Page 6 (Platform overview):** This page lists high-level features (Plan, Build, Test, etc.) but does not show any charts or plots. It's text-heavy with numbered points.\n    *   **Page 8 (ValueEdge insights):** This page shows a screenshot of a dashboard titled \"Value & Insights > Dashboard\". The dashboard displays metrics like \"Flow Velocity\", \"Flow Load\", \"Flow Distribution\", \"Flow Efficiency\", and \"Flow Time\". Looking closely at the visual elements in the screenshot:\n        *   \"Flow Velocity\" shows a number (20.5) and a percentage change arrow.\n        *   \"Flow Load\" shows a number (11) and a percentage change arrow.\n        *   \"Flow Distribution\" shows a donut chart.\n        *   \"Flow Efficiency\" shows a percentage (51.3%) and a percentage change arrow.\n        *   \"Flow Time\" shows a percentage (28%) and a percentage change arrow.\n        *   There are no obvious line plots (graphs showing data points connected by lines over time) visible in this specific screenshot. It seems to be a snapshot of current metrics rather than a trend line. Wait, let me look closer. The \"Flow Velocity\" section has a small green arrow indicating change. The \"Flow Load\" has a green arrow. The \"Flow Efficiency\" has a red arrow. These are indicators, not line plots.\n    *   **Page 15 (ValueEdge ops):** This page shows a diagram illustrating the \"ValueEdge\" architecture with modules like \"Plan\", \"Build\", \"Test\", \"Deliver\", \"Run\". It also shows \"Acceleration Modules\" and \"Services\". No line plots here.\n\n2.  **Re-evaluating the Document Summary:**\n    *   The summary states: \"the most promising page for finding a line plot is Page 10, which explicitly describes the 'ValueEdge Insights' module dashboard with metrics including Flow Velocity, Flow Load, Flow Distribution, Flow Efficiency, and Flow Time—metrics that are typically displayed using line plots to show trends over time.\"\n    *   However, the retrieved pages are 10, 17, and 8. Wait, the `<retrieved_pages>` list says `10, 17, 8`.\n    *   Let's check the images provided against the page numbers.\n        *   Image 1: Header says \"microfocus.com/valueedge\" and page number \"6\". Title: \"Platform overview\".\n        *   Image 2: Header says \"microfocus.com/valueedge\" and page number \"8\". Title: \"ValueEdge insights\".\n        *   Image 3: Header says \"microfocus.com/valueedge\" and page number \"15\". Title: \"ValueEdge ops\".\n    *   There is a discrepancy. The `<retrieved_pages>` tag lists `10, 17, 8`, but the actual images provided correspond to pages 6, 8, and 15 based on the visible page numbers in the corners.\n    *   Let's look at the content of the images again.\n        *   Image 1 is Page 6.\n        *   Image 2 is Page 8.\n        *   Image 3 is Page 15.\n    *   The prompt says \"The page numbers of the CURRENT RETRIEVED PAGES... <retrieved_pages> 10, 17, 8\". This implies the system *thinks* these are pages 10, 17, and 8, or perhaps the images are mislabeled in my head. Let's look really closely at the images.\n        *   Image 1 top right corner: \"6\".\n        *   Image 2 top right corner: \"8\".\n        *   Image 3 top right corner: \"15\".\n    *   Okay, so the images provided are actually pages 6, 8, and 15. The `<retrieved_pages>` metadata says `10, 17, 8`. This is confusing. Usually, I should trust the visual evidence.\n    *   Let's re-read the `<document_summary>`. It says: \"the most promising page for finding a line plot is Page 10... Page 17 also contains an architecture diagram...\".\n    *   The summary suggests Page 10 has the line plot.\n    *   The retrieved pages list includes \"10\". But the image corresponding to the first image provided is clearly labeled \"6\". The second image is labeled \"8\". The third is labeled \"15\".\n    *   Wait, maybe the images are just out of order or the metadata is wrong. Let's assume the images provided are the ones I need to analyze.\n    *   Do any of the *visible* images contain a line plot?\n        *   Page 6: No.\n        *   Page 8: Shows a dashboard. The dashboard has gauges/donuts and numbers. I don't see a line plot.\n        *   Page 15: Shows a flow diagram. No line plot.\n    *   The summary claims Page 10 has a line plot. The retrieved pages list includes \"10\". However, the images provided do not seem to match page 10 (they are 6, 8, 15).\n    *   Is it possible that the first image *is* page 10 but the number \"6\" is visible? No, that's unlikely.\n    *   Is it possible the user made a mistake in the `<retrieved_pages>` tag vs the images?\n    *   Let's look at the instruction: \"The page numbers of the CURRENT RETRIEVED PAGES that you should analyze: <retrieved_pages> 10, 17, 8\".\n    *   And then \"Raw text extracted from the retrieved pages... <page_text>\". The text is empty.\n    *   And then \"Images of the retrieved pages are attached\".\n    *   So I have images. I need to identify which image corresponds to which page number if possible, or just analyze the images provided.\n    *   The images have page numbers printed on them: 6, 8, 15.\n    *   The retrieved pages list says 10, 17, 8.\n    *   There is a mismatch. Page 8 is in both lists. Page 6 and 15 are in the images but not the list. Page 10 and 17 are in the list but not the images (or at least not clearly identifiable as such).\n    *   Actually, looking at the images again:\n        *   Image 1: Page 6.\n        *   Image 2: Page 8.\n        *   Image 3: Page 15.\n    *   The retrieved pages list is `10, 17, 8`.\n    *   This is a significant inconsistency. However, I must work with what I have.\n    *   The question asks: \"What is the title of the page that contains a line plot?\"\n    *   The document summary says: \"the most promising page for finding a line plot is Page 10\".\n    *   The retrieved pages list includes \"10\".\n    *   BUT, the images provided are pages 6, 8, and 15. None of these clearly show a line plot. Page 8 shows a dashboard, but the visual elements are mostly numbers and donut charts.\n    *   If the retrieved pages list says 10, 17, 8, but the images are 6, 8, 15... I am in a bind.\n    *   Let's look at the images again very carefully. Maybe I missed a line plot.\n    *   Page 8 dashboard: \"Flow Velocity\", \"Flow Load\", \"Flow Distribution\" (donut), \"Flow Efficiency\", \"Flow Time\". Underneath the numbers, there are small arrows. No lines connecting points.\n    *   Page 15: Flow diagram.\n    *   Page 6: Text.\n    *   Conclusion: None of the *visible* images contain a line plot.\n    *   The document summary explicitly states Page 10 is the most promising candidate.\n    *   The retrieved pages list includes 10.\n    *   This suggests that the image provided for \"Page 10\" might actually be the one labeled \"6\" or \"15\" due to some indexing error in the retrieval system, OR the retrieval system failed to grab the correct page.\n    *   However, usually, in these tasks, if the retrieved pages list says X, Y, Z, and I see images, I should assume those images correspond to those pages. But the page numbers on the images contradict this (6, 8, 15 vs 10, 17, 8).\n    *   Let's assume the images are the ground truth for what I'm seeing.\n    *   If I don't see a line plot in the images, and the summary says Page 10 has it, and Page 10 is in the retrieved list...\n    *   Maybe the first image (Page 6) is actually Page 10? No, the text \"Platform overview\" and the number 6 are distinct.\n",
+          "comparator_prediction": "The user wants to find the title of the page that contains a line plot.\n\n1.  **Analyze the retrieved pages:**\n    *   **Page 1:** \"What's next for software delivery?\" - Text only. No charts.\n    *   **Page 2:** \"Cue value stream management\" - Text only. No charts.\n    *   **Page 5:** \"Meet ValueEdge™\" - Text and a list of features. No charts.\n    *   **Page 8:** \"ValueEdge insights\" - Contains a screenshot of a dashboard. The dashboard shows \"Flow Velocity\", \"Flow Load\", \"Flow Distribution\" (donut chart), \"Flow Efficiency\", \"Flow Time\". It looks like a grid of metrics cards. I need to look closely at the image. The \"Flow Distribution\" is a donut chart. The others are big numbers with small trend indicators (arrows). There are no obvious line plots here. Wait, let me re-examine the dashboard screenshot on page 8. It shows \"Advantage Online\", \"Advantage Datamart\", \"Advantage AoA\". Each has metrics. No line plots visible.\n    *   **Page 15:** \"ValueEdge ops\" - Contains a diagram showing \"Plan\", \"Build\", \"Test\", \"Deliver\", \"Run\" steps and modules below. This is a flowchart/diagram, not a line plot.\n\n2.  **Review the Document Summary:**\n    *   The summary states: \"While none of the page summaries explicitly mention a line plot... Page 10 is particularly relevant as it features a ValueEdge dashboard screenshot with Flow Metrics and donut charts, which often accompany line plots in analytics interfaces.\"\n    *   The summary also says: \"Pages 3, 4, 7, and 11 discuss value stream metrics, analytics, and KPIs where line plots are commonly used...\"\n    *   Crucially, the summary says: \"To find the line plot, I should examine pages that feature dashboards, metrics visualizations, or data flow diagrams in detail.\"\n    *   The summary explicitly mentions **Page 10** as having a dashboard screenshot.\n    *   The summary mentions **Pages 3, 4, 7, and 11** discussing metrics where line plots are common.\n\n3.  **Check Retrieved Pages vs. Summary:**\n    *   The retrieved pages are: 10, 17, 7, 3, 4.\n    *   Wait, the images provided correspond to pages 1, 2, 5, 8, 15 based on the page numbers visible in the corners of the images.\n    *   Let's check the page numbers in the images provided:\n        *   Image 1: Page 1 (\"What's next for software delivery?\")\n        *   Image 2: Page 2 (\"Cue value stream management\")\n        *   Image 3: Page 5 (\"Meet ValueEdge™\")\n        *   Image 4: Page 8 (\"ValueEdge insights\")\n        *   Image 5: Page 15 (\"ValueEdge ops\")\n    *   The `<retrieved_pages>` tag lists: `10, 17, 7, 3, 4`.\n    *   However, the images provided clearly show pages 1, 2, 5, 8, 15. There is a mismatch between the `<retrieved_pages>` list and the actual images provided.\n    *   Let's look at the `<page_text>` tag. It is empty.\n    *   Let's look at the images again.\n        *   Image 1 is Page 1.\n        *   Image 2 is Page 2.\n        *   Image 3 is Page 5.\n        *   Image 4 is Page 8.\n        *   Image 5 is Page 15.\n    *   The prompt says \"The page numbers of the CURRENT RETRIEVED PAGES that you should analyze: <retrieved_pages> 10, 17, 7, 3, 4 </retrieved_pages>\".\n    *   But the images provided are clearly pages 1, 2, 5, 8, 15.\n    *   Wait, I need to look closer at the prompt structure. Usually, the images correspond to the retrieved pages. If the retrieved pages are 10, 17, 7, 3, 4, then the images *should* be those pages.\n    *   Let's re-read the page numbers in the top corners of the images.\n        *   Image 1: Top right corner says \"1\".\n        *   Image 2: Top right corner says \"2\".\n        *   Image 3: Top right corner says \"5\".\n        *   Image 4: Top right corner says \"8\".\n        *   Image 5: Top right corner says \"15\".\n    *   This is a significant discrepancy. The system claims to have retrieved pages 10, 17, 7, 3, 4, but the images show 1, 2, 5, 8, 15.\n    *   However, I must analyze the *provided* images. The prompt says \"Images of the retrieved pages are attached at the end of this prompt.\"\n    *   If the images provided are actually pages 1, 2, 5, 8, 15, then I must analyze those.\n    *   BUT, looking at the document summary, it mentions Page 10 specifically for the dashboard.\n    *   Let's look at the images again. Is it possible the images are mislabeled or I am misinterpreting them?\n    *   Image 4 (Page 8) shows a dashboard. The summary said Page 10 has a dashboard. Maybe the summary is slightly off, or maybe Page 8 is the one intended.\n    *   Let's look for a line plot in the images provided (Pages 1, 2, 5, 8, 15).\n        *   Page 1: Text.\n        *   Page 2: Text.\n        *   Page 5: Text + list.\n        *   Page 8: Dashboard screenshot. It has \"Flow Velocity\", \"Flow Load\", \"Flow Distribution\" (donut), \"Flow Efficiency\", \"Flow Time\". No line plot visible. Just big numbers and arrows.\n        *   Page 15: Diagram.\n    *   So, none of the *visible* images contain a line plot.\n    *   The document summary says: \"Page 10 is particularly relevant as it features a ValueEdge dashboard screenshot...\".\n    *   The retrieved pages list says: \"10, 17, 7, 3, 4\".\n    *   This implies that Page 10 *was* supposed to be retrieved.\n    *   If the images provided are actually pages 1, 2, 5, 8, 15, then the retrieval failed or the mapping is wrong.\n    *   However, I must act based on the provided context.\n    *   Wait, let's look at the `<retrieved_pages>` again. It lists `10, 17, 7, 3, 4`.\n    *   The images provided are clearly labeled 1, 2, 5, 8, 15.\n    *   This is a contradiction.\n    *   Hypothesis: The images provided in the prompt are actually the pages corresponding to the retrieved list, but the OCR/page number extraction in the prompt generation was wrong? Or maybe the images *are* the pages 10, 17, 7, 3, 4 but the page numbers printed on them are different? No, that's unlikely. Page 1 is usually the cover.\n    *   Alternative Hypothesis: The prompt has a mismatch. I need to follow the instruction: \"Analyze the document thoroughly... You must analyze BOTH the visual images AND the extracted text\".\n    *   The extracted text is empty.\n    *   The images show pages 1, 2, 5, 8, 15.\n    *   The summary says Page 10 has the dashboard.\n    *   The summary says Pages 3, 4, 7, 11 discuss metrics.\n    *   The retrieved pages list includes 3, 4, 7.\n    *   But the images show 1, 2, 5, 8, 15.\n    *   This suggests the \"retrieved pages\" metadata is unreliable compared to the actual images.\n    *   However, I see a dashboard on Page 8. The summary says Page 10 has a dashboard. It's possible Page 8 is the one with the dashboard, and the summary is slightly inaccurate or referring to a similar page.\n    *   Does Page 8 have a line plot? Looking closely at the dashboard on Page 8...\n        *   \"Flow Velocity\": 20.5 (with arrow).\n        *   \"Flow Load\": 11 (with arrow).\n        *   \"Flow Distribution\": Donut chart.\n        *   \"Flow Efficiency\": 51.3% (with arrow).\n        *   \"Flow Time\": 28% (with arrow",
+          "legacy_score_source": {
+            "path": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+            "row_index": 804,
+            "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0"
+          },
+          "comparator_score_source": "scores/official.jsonl"
+        }
+      ],
+      "source_predictions": {
+        "legacy": {
+          "path": "research/results/T002/full_R2_results.json",
+          "source_index": 804
+        },
+        "official": {
+          "path": "research/results/T003/sd_official_results.json",
+          "source_index": 804
+        },
+        "docmemo": {
+          "path": "research/results/T002/full_R1_results.json",
+          "source_index": 804
+        }
+      },
+      "mechanism_status": "Not causally adjudicated; phase-two source inspection requires primary gate"
+    }
+  ]
+}

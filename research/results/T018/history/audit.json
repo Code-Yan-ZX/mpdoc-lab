@@ -1,0 +1,93 @@
+{
+  "legacy": {
+    "counters": {
+      "samples": 1091,
+      "duplicates": 16,
+      "invalid_pages": 12,
+      "list_gt30": 8,
+      "qa_label_order_differs": 509,
+      "qa_text_all_empty_due_invalid_index": 9,
+      "unique_historical_raw": 1072,
+      "raw_with_qa_final_match": 1072,
+      "first_vs_final_parser_changed": 27
+    },
+    "source_note": "Page/image sets reconstructed from verified saved list and wrapper source; original image payload/usage/finish missing. Image counts are log evidence only."
+  },
+  "official": {
+    "counters": {
+      "samples": 1091,
+      "duplicates": 110,
+      "invalid_pages": 70,
+      "list_gt30": 97,
+      "qa_label_order_differs": 405,
+      "qa_text_all_empty_due_invalid_index": 70,
+      "unique_historical_raw": 1091,
+      "raw_with_qa_final_match": 1091,
+      "first_vs_final_parser_changed": 140
+    },
+    "source_note": "Page/image sets reconstructed from verified saved list and wrapper source; original image payload/usage/finish missing. Image counts are log evidence only."
+  },
+  "log_sources_sha256": {
+    "research/results/T002/logs/full_R2.log": "abe97aacb170b85c062d5c2526828d39de282d90344549515c8552a11e318f25",
+    "research/results/T003/logs/sd_official.log": "c7e26da2ef8e79f32042fa1261e60d7eb973d987383cca4f1119ac1912baa79b",
+    "research/results/T003/logs/shard1.log": "aac4392527b4a3bd2e7115090fe1f7d98506fd95f117e5c4f8db479f4241acaa",
+    "research/results/T003/logs/shard2.log": "2b2f754afe7b0c75b7dd3e021451de07cbc9d98aac6589fea5f0f4dcf7b6ad50",
+    "research/results/T003/logs/shard3.log": "d3fe764bfe33ce1b7793f9f273a7572e4fa3ab96a327a79ff0a1af99b02e6648"
+  },
+  "parser_validation_candidates": 49,
+  "candidate_documents": 36,
+  "discovery_documents": [
+    "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+    "11-21-16-Updated-Post-Election-Release.pdf",
+    "2023.findings-emnlp.248.pdf",
+    "2311.16502v3.pdf",
+    "2405.09818v1.pdf",
+    "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+    "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+    "Macbook_air.pdf",
+    "NYU_graduate.pdf",
+    "PG_2020.03.09_US-Germany_FINAL.pdf",
+    "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+    "PH_2016.06.08_Economy-Final.pdf",
+    "PWC_opportunity_of_lifetime.pdf",
+    "Sinopolis-Chengdu.pdf",
+    "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+    "e79deb02a0c0e87511080836c5d4347b.pdf",
+    "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+    "f1f5242528411b262be447e61e2eb10f.pdf",
+    "formwork-150318073913-conversion-gate01_95.pdf",
+    "transform-software-delivery-with-valueedge-brochure.pdf"
+  ],
+  "case_count": 20,
+  "configuration": {
+    "legacy_retrieval_max_tokens": 4096,
+    "official_retrieval_max_tokens": 32768,
+    "common_qa_max_tokens": 2048,
+    "common_dpi": 150,
+    "legacy_cap": 9,
+    "official_wrapper_cap": null,
+    "common_extract_text": true,
+    "qa_thinking_explicit": false,
+    "legacy_context_source_report": 32768,
+    "official_context_source_report": 65536,
+    "actual_historical_context_per_request": null
+  },
+  "unknown_fields": [
+    "original QA raw completion",
+    "QA usage",
+    "QA finish_reason",
+    "original HTTP multimodal payload",
+    "exact historical per-request context usage"
+  ],
+  "parser_factor": "first opening/closing tag vs final complete tag after last </think>; same digit regex; held retrieval raw and document summary",
+  "summary_sources": {
+    "legacy": {
+      "path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+      "files": 135
+    },
+    "official": {
+      "path": "/home/yzx/doct/artifacts/SimpleDoc/outputs/qwen35_9b/summaries",
+      "files": 135
+    }
+  }
+}

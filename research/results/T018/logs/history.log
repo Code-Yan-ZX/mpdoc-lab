@@ -1,0 +1,64 @@
+{
+  "legacy": {
+    "counters": {
+      "samples": 1091,
+      "duplicates": 16,
+      "invalid_pages": 12,
+      "list_gt30": 8,
+      "qa_label_order_differs": 509,
+      "qa_text_all_empty_due_invalid_index": 9,
+      "unique_historical_raw": 1072,
+      "raw_with_qa_final_match": 1072,
+      "first_vs_final_parser_changed": 27
+    },
+    "source_note": "Page/image sets reconstructed from verified saved list and wrapper source; original image payload/usage/finish missing. Image counts are log evidence only."
+  },
+  "official": {
+    "counters": {
+      "samples": 1091,
+      "duplicates": 110,
+      "invalid_pages": 70,
+      "list_gt30": 97,
+      "qa_label_order_differs": 405,
+      "qa_text_all_empty_due_invalid_index": 70,
+      "unique_historical_raw": 1091,
+      "raw_with_qa_final_match": 1091,
+      "first_vs_final_parser_changed": 140
+    },
+    "source_note": "Page/image sets reconstructed from verified saved list and wrapper source; original image payload/usage/finish missing. Image counts are log evidence only."
+  },
+  "parser_validation_candidates": 49,
+  "candidate_documents": 36,
+  "case_count": 20,
+  "configuration": {
+    "legacy_retrieval_max_tokens": 4096,
+    "official_retrieval_max_tokens": 32768,
+    "common_qa_max_tokens": 2048,
+    "common_dpi": 150,
+    "legacy_cap": 9,
+    "official_wrapper_cap": null,
+    "common_extract_text": true,
+    "qa_thinking_explicit": false,
+    "legacy_context_source_report": 32768,
+    "official_context_source_report": 65536,
+    "actual_historical_context_per_request": null
+  },
+  "unknown_fields": [
+    "original QA raw completion",
+    "QA usage",
+    "QA finish_reason",
+    "original HTTP multimodal payload",
+    "exact historical per-request context usage"
+  ],
+  "parser_factor": "first opening/closing tag vs final complete tag after last </think>; same digit regex; held retrieval raw and document summary",
+  "summary_sources": {
+    "legacy": {
+      "path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+      "files": 135
+    },
+    "official": {
+      "path": "/home/yzx/doct/artifacts/SimpleDoc/outputs/qwen35_9b/summaries",
+      "files": 135
+    }
+  }
+}
