@@ -64,7 +64,9 @@ def main():
                 output_tokens=sum((e['response'].get('usage') or {}).get('completion_tokens',0) for e in successful),
                 finish_reasons=[e['response']['choices'][0]['finish_reason'] for e in successful])
     write(OUT/'ablation/physical_audit.json',dict(passed=True,physical_generation_requests=len(starts),
-        physical_failed_requests=sum(not e['success'] for e in ends.values()),generated_rows_checked=rows_checked,
+        physical_failed_requests=sum(not e['success'] and not e.get('client_terminated_by_executor') for e in ends.values()),
+        physical_requests_cancelled_for_budget_forecast=sum(bool(e.get('client_terminated_by_executor')) for e in ends.values()),
+        generated_rows_checked=rows_checked,
         arm_stats=arm_stats,all_actual_payloads_match_prefrozen_inputs=True,all_qa_outputs_original_postprocessor=True,
         no_untracked_sdk_retries=True,all_original_png_hashes_match=True))
     print(json.dumps(read(OUT/'ablation/physical_audit.json'),ensure_ascii=False,indent=2))

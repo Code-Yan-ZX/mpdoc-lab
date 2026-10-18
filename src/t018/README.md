@@ -1,6 +1,6 @@
 # T018 retained-prediction comparison
 
-No new answer or retrieval generation. `study.py` aligns original benchmark row identities,
+Stage one makes no new answer or retrieval generation. `study.py` aligns original benchmark row identities,
 hashes the three retained prediction sources, checks exact GT, preserves empty/list outputs,
 and uses the unchanged `evaluation/evaluate_responses.py` judge functions.
 
@@ -17,6 +17,8 @@ Recompute without API or GPU:
 TASK_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 "$TASK_PY" -m src.t018.study analyze
 "$TASK_PY" -m src.t018.audit
+"$TASK_PY" -m src.t018.factor_audit
+"$TASK_PY" -m src.t018.restore_assets --restore --roundtrip
 ```
 
 The audit replays every actual judge prompt through the original evaluator with an in-memory
@@ -25,7 +27,7 @@ source hashes, original conflicting duplicate identities, request accounting and
 SciPy McNemar/document bootstrap statistics. It also verifies the preexisting uncommitted
 files were preserved byte for byte.
 
-Only these explicit commands can make new remote judge requests (completed outputs are
+These explicit stage-one commands can make remote judge requests (completed outputs are
 skipped; no SDK retry; three harness attempts maximum per new prediction):
 
 ```bash
@@ -41,3 +43,27 @@ failures are never reused as valid judgments. Any residual error remains in the 
 and is explicitly bounded under both 0/1 assignments; these hypothetical assignments do not
 overwrite official scores. All confidence intervals are benchmark-internal, retained-prediction
 comparisons rather than evidence of across-generation repeatability.
+
+Stage two is **not a completed causal experiment**. Two 80-row input-defined cohorts and
+320 payloads were frozen, with original PDFs, exact PNG hashes and image order. The physical
+service accepted one 13-image capacity request. Four subsequent QA smoke requests were
+cancelled without returned outputs after the predeclared throughput rule projected even
+the minimum32 paired cohort beyond the remaining six-hour service budget. No factor scores
+or factor accuracy numbers exist. `resource_stop.json` and all cancellations are explicit;
+never turn the empty `P1_generated.jsonl` into an accuracy table.
+
+`generation_requests.jsonl` records all five physical requests. The four cancellation
+terminal records are executor bookkeeping, not fabricated server responses; partial model
+tokens and answers are unknown. `server_sessions.jsonl` includes failed warmup and successful
+service time. Both owned process groups and port8041 are released. The original 80-row
+plans remain intact for a separately budgeted continuation on available resources.
+
+Large exact PNG inputs live under `/home/yzx/doct/artifacts/T018/qa_images/`. The restore
+command regenerates them byte for byte from bound source PDFs and verifies every canonical
+request payload hash; it needs no network/model/GPU. Only `generate.py` and the explicit
+judge entrypoints (`judge.py`, `factor_judge.py`) can issue model calls. Recalculation/audit/
+restore commands above cannot. To inspect lifecycle without launching anything:
+
+```bash
+python3 -m src.t018.runtime status
+```

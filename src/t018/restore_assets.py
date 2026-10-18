@@ -20,6 +20,17 @@ def main(restore=False,roundtrip=False):
         assert sha(pdf)==row['pdf_sha256']
         for asset in req['assets']:
             assets[asset['sha256']]=(asset,pdf)
+    actual=[]
+    if (OUT/'generation_requests.jsonl').exists():
+        actual=[r for r in read(OUT/'generation_requests.jsonl') if r['event']=='request_start']
+        for req in actual:
+            if req['label']=='capacity':
+                row=next(r for r in read(OUT/'ablation/P1_cohort.jsonl') if r['pdf_pages']>=13)
+            else:
+                name,sid,arm=req['label'].split(':');row=cohorts[name.replace('_rep','')][sid]
+            pdf=ROOT/'data/MMLongBench/documents'/row['input']['doc_id']
+            assert sha(pdf)==row['pdf_sha256']
+            for asset in req['assets']:assets[asset['sha256']]=(asset,pdf)
     restored=0
     for digest,(asset,pdf) in assets.items():
         p=Path(asset['path'])
@@ -40,7 +51,7 @@ def main(restore=False,roundtrip=False):
             checked.append(digest)
     # Reconstruct the actual model kwargs, including exact data URLs, and check
     # their canonical hashes against preflight; never call any client.
-    for req in requests:
+    for req in requests+actual:
         payload=copy.deepcopy(req['payload'])
         for msg in payload['messages']:
             if not isinstance(msg['content'],list):continue
@@ -53,6 +64,7 @@ def main(restore=False,roundtrip=False):
         assert hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()==req['payload_sha256']
     write(OUT/'ablation/asset_recovery.json',dict(passed=True,unique_png_checked=len(assets),restored=restored,
         payloads_reconstructed=len(requests),roundtrip_digests=checked,model_requests=0,network_requests=0,
+        actual_generation_payloads_reconstructed=len(actual),
         source_note='Exact 150dpi original renderer and PDF hashes; bitmap cache outside git, fully restorable.'))
     print(read(OUT/'ablation/asset_recovery.json'))
 

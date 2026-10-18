@@ -88,7 +88,8 @@ def snapshot(journal,stage,planned=0):
     starts=[e for e in events if e['event']=='request_start']
     ends=[e for e in events if e['event']=='request_end']
     gen_path=OUT/'generation_requests.jsonl'
-    gen=sum(e['event']=='request_start' for e in read(gen_path)) if gen_path.exists() else 0
+    gen_events=read(gen_path) if gen_path.exists() else []
+    gen=sum(e['event']=='request_start' for e in gen_events)
     from src.t018.runtime import used_seconds,owned
     gpu_seconds=used_seconds()
     server_path=OUT/'server.json'
@@ -98,16 +99,22 @@ def snapshot(journal,stage,planned=0):
     wait_path=OUT/'resource_wait.jsonl'
     wait_events=read(wait_path) if wait_path.exists() else []
     blocked=[e['unix'] for e in wait_events if e['event']=='resource_unavailable_observed']
-    external_wait=(time.time()-min(blocked)) if blocked and not server_path.exists() else max(0,read(server_path)['launched_unix']-min(blocked)) if blocked else 0
+    sessions=read(OUT/'server_sessions.jsonl') if (OUT/'server_sessions.jsonl').exists() else []
+    launches=[s['launched_unix'] for s in sessions]
+    if server_path.exists():launches.append(read(server_path)['launched_unix'])
+    external_wait=max(0,(min(launches) if launches else time.time())-min(blocked)) if blocked else 0
     result=dict(stage=stage,utc=utc(),goal_started_utc=STARTED_AT,
         judge_requests_started=len(starts),judge_request_cap=CAP,
         judge_requests_remaining=CAP-len(starts),planned_minimum_requests=planned,
         judge_transport_failures=sum(not e['success'] for e in ends),
         judge_requests_without_end=len(starts)-len(ends),
         generation_requests=gen,generation_request_cap=400,
+        generation_completed_requests=sum(e['event']=='request_end' and e['success'] for e in gen_events),
+        generation_cancelled_requests=sum(bool(e.get('client_terminated_by_executor')) for e in gen_events),
+        generation_model_outputs_unknown_after_cancellation=sum(bool(e.get('actual_model_output_unknown')) for e in gen_events),
         own_gpu_service_seconds=gpu_seconds,gpu_service_limit_seconds=21600,
         external_resource_wait_seconds=external_wait,
-        resource_wait_note='Observed resource-unavailable interval; concurrent CPU work continues. No time subtracted from conservative active upper bound.',
+        resource_wait_note='Observed queue interval before first owned service launch; concurrent CPU work continues. Warmups charged separately to GPU service. No time subtracted from conservative active upper bound; raw availability timeline retained.',
         elapsed_wall_seconds=(datetime.now(timezone.utc)-datetime.fromisoformat(STARTED_AT)).total_seconds(),
         active_time_upper_bound='All wall time charged as active, including API latency; no resource wait subtracted.',
         active_time_limit_seconds=43200,

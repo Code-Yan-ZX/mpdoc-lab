@@ -1,6 +1,6 @@
 # STATUS
 
-**Current interpretation (2026-10-17): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
+**Current interpretation (2026-10-19): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
 Standing judge: **gpt-6-luna**. Historical scores below retain their labelled judges.
 DONE records execution completion, not validation of a method claim; T012 needs a mapping fix
 and T013's region intervention did not execute. Recount: `python3 scripts/summarize_experiments.py`.
@@ -11,7 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T018 | 统一gpt-6-luna确认legacy优势，条件性归因（user-directed） | T017 | RUNNING | - | 阶段一过：legacy/官方/DocMemo=693/646/679正确；主差+4.31pp，文档聚类CI[1.82,6.84]，145胜98负，p=.00309；legacy0617仍HTTP400，其0/1边界不改门。2167裁判请求，生成/GPU0；20原PDF病例、320输入CPU核验完成，两个实现因素已冻结，等待其他用户GPU释放。 |
+| T018 | 统一gpt-6-luna确认legacy优势，条件性归因（user-directed） | T017 | DONE | - | legacy/官方/DocMemo=693/646/679正确；主差+4.31pp，文档聚类CI[1.82,6.84]，145胜98负，p=.00309；0617未知0/1不改门。原因未确认：20原PDF病例、320输入隔离核验；资源预估最小32题超余服务预算，取消4个未返smoke，正式因果未运行。裁判2167/生成5（含4取消）/GPU0服务15.28min；自建进程/8041已释放。见T018_report.md。 |
 | T017 | Legacy 首轮上的问题约束驱动证据补全（user-directed） | T016 | DONE | - | gpt-6-luna固定原240题：A/B/C=60.83/61.67/60.83%；C−B −0.83pp，95%CI[−2.92,1.25]，p=.6875；质量过、效果门未过，不扩1091。480真实轨迹、720完整判分、10题原PDF病例、9轨迹归档+480journal恢复及独立终审完成；自建GPU0服务/进程组/端口已释放。见T017_report.md |
 | T000 | Environment inventory & migration | - | DONE | - | inventory in ENV.md; smoke-repro step voided by brain decision (rebuild baseline from scratch → T001) |
 | T001 | Baseline rebuild → **reduced scope, see T001_AMENDMENT_brain.md** | - | DONE | - | models (sha256-verified), data v1+V2, embeddings 135/135, Qwen3.5-9B vLLM serving check PASS; see T001_report.md |
