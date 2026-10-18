@@ -1,0 +1,90 @@
+{
+  "ground_truth_sha256": "a24949fffffac7fbd8a34a3516026e70b93285b249bc4791a33166f17bd2e03a",
+  "n": 1091,
+  "documents": 135,
+  "legacy_judge_source": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+  "legacy_judge_sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0",
+  "legacy_judge_valid": 1089,
+  "legacy_judge_provenance": "T008/T002 directive+log; unchanged original evaluator; raw valid JSON checked",
+  "historical_judge_launch_max_tokens": null,
+  "historical_judge_launch_note": "Exact launch command not retained; evaluator default 512, no parse failures. Same prompt/model/NA policy established; history configuration unknown is disclosed.",
+  "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+  "base_commit": "03a71a26de79451552824693e586a37e2d6135da",
+  "systems": {
+    "legacy": {
+      "source": "research/results/T002/full_R2_results.json",
+      "source_sha256": "9a0732f8931547f66ef5f561583f7dfe4afebf8379922fb1b4cfbe1f1c462f6e",
+      "input_sha256": "f863b57d0ba835ad99dc4ea7d073cd7d3860c18b2d040a87d70e1a55a0b9ae17",
+      "rows": 1091,
+      "reordered_rows": 0,
+      "exact_legacy_score_reuse": 1089,
+      "new_judgments_planned": 2,
+      "generation_failures": 0,
+      "empty_answers": 0,
+      "list_answers": 28
+    },
+    "official": {
+      "source": "research/results/T003/sd_official_results.json",
+      "source_sha256": "19c7915286e574715dd4737feabd670b1575846158730dcaacb69493374cae32",
+      "input_sha256": "b3b181c832f5e1a20075a8008b53ece5b4bfcee8b1a05b28fec9856768d44b84",
+      "rows": 1091,
+      "reordered_rows": 100,
+      "exact_legacy_score_reuse": 6,
+      "new_judgments_planned": 1085,
+      "generation_failures": 0,
+      "empty_answers": 28,
+      "list_answers": 39
+    },
+    "docmemo": {
+      "source": "research/results/T002/full_R1_results.json",
+      "source_sha256": "8bfc5dfc201e4016eb547873a4672090267394513bdb3f80208eaa12281c46e6",
+      "input_sha256": "419dc4312ff068140e59fc149313f59e47b6b90c3f36f44a7036f33d2428fdc7",
+      "rows": 1091,
+      "reordered_rows": 0,
+      "exact_legacy_score_reuse": 13,
+      "new_judgments_planned": 1073,
+      "generation_failures": 5,
+      "empty_answers": 58,
+      "list_answers": 0
+    }
+  },
+  "ambiguous_doc_question": [
+    {
+      "sample_id": "mmlb-0504",
+      "doc_id": "PRE_2022.09.29_NSL-politics_REPORT.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What proportion of the Spanish dominant Latinos express a negative impression of socialism?",
+      "answer": "46%",
+      "evidence_pages": [
+        97
+      ],
+      "answer_format": "Float"
+    },
+    {
+      "sample_id": "mmlb-0505",
+      "doc_id": "PRE_2022.09.29_NSL-politics_REPORT.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What proportion of the Spanish dominant Latinos express a negative impression of socialism?",
+      "answer": "Not answerable",
+      "evidence_pages": [],
+      "answer_format": "None"
+    }
+  ],
+  "stage1_estimate": {
+    "probes": 9,
+    "new_score_requests": 2160,
+    "judge_cap": 2600,
+    "generation_requests": 0,
+    "gpu_seconds": 0
+  },
+  "legacy_judge_invalid": [
+    {
+      "original_index": 95,
+      "explanation": "Evaluation error: Error code: 400 - {'error': {'message': 'The response was filtered due to the prompt triggering content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: *** (request id: 20261012091840729601162tDOyRChf)', 'type': 'upstream_error', 'param': 'prompt', 'code': 'content_filter'}}"
+    },
+    {
+      "original_index": 617,
+      "explanation": "Evaluation error: Error code: 400 - {'error': {'message': 'The response was filtered due to the prompt triggering content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: *** (request id: 20261012091906296439702zLvmFAyU)', 'type': 'upstream_error', 'param': 'prompt', 'code': 'content_filter'}}"
+    }
+  ]
+}

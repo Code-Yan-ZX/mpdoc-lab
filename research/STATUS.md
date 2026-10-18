@@ -11,6 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T018 | 统一gpt-6-luna确认legacy优势，条件性归因（user-directed） | T017 | RUNNING | - | 阶段一冻结原1091身份、主比较legacy−官方、文档聚类100k bootstrap/精确McNemar；只补历史预测判分，先9探针。硬上限裁判2600/生成400/单GPU6h/主动12h，阶段一未过不新增生成。见T018协议。 |
 | T017 | Legacy 首轮上的问题约束驱动证据补全（user-directed） | T016 | DONE | - | gpt-6-luna固定原240题：A/B/C=60.83/61.67/60.83%；C−B −0.83pp，95%CI[−2.92,1.25]，p=.6875；质量过、效果门未过，不扩1091。480真实轨迹、720完整判分、10题原PDF病例、9轨迹归档+480journal恢复及独立终审完成；自建GPU0服务/进程组/端口已释放。见T017_report.md |
 | T000 | Environment inventory & migration | - | DONE | - | inventory in ENV.md; smoke-repro step voided by brain decision (rebuild baseline from scratch → T001) |
 | T001 | Baseline rebuild → **reduced scope, see T001_AMENDMENT_brain.md** | - | DONE | - | models (sha256-verified), data v1+V2, embeddings 135/135, Qwen3.5-9B vLLM serving check PASS; see T001_report.md |
