@@ -15,6 +15,7 @@ from types import SimpleNamespace
 
 import httpx
 from openai import OpenAI
+from openai.types.chat import ChatCompletion
 
 from src.t018.study import ROOT,OUT,read,write,sha
 from src.t018.runtime import owned,used_seconds
@@ -69,7 +70,12 @@ def payload_assets(kwargs,assets):
 class IO:
     def __init__(self):
         self.path=OUT/'generation_requests.jsonl'
-        self.count=sum(r['event']=='request_start' for r in read(self.path)) if self.path.exists() else 0
+        previous=read(self.path) if self.path.exists() else []
+        self.count=sum(r['event']=='request_start' for r in previous)
+        self.recovered={}
+        for r in previous:
+            if r['event']=='request_end' and r['success']:
+                self.recovered.setdefault(r['label'],r)
         self.handle=self.path.open('a')
         self.frozen={(r['factor'],r['sample_id'],r['arm']):r
             for r in read(OUT/'ablation/frozen_payloads.jsonl')}
@@ -87,6 +93,10 @@ class IO:
             if name.endswith('_rep'):expected['seed']+=10000
             assert expected==metadata,'Actual input differs from frozen intervention payload'
         with LOCK:
+            if label in self.recovered:
+                prior=self.recovered[label]
+                self.append(dict(event='journal_response_recovery',label=label,source_request_id=prior['request_id'],unix=time.time()))
+                return ChatCompletion.model_validate(prior['response'])
             assert self.count<400,'Generation budget exhausted'
             record=read(OUT/'server.json');assert owned(record)
             assert used_seconds()+time.time()-record['launched_unix']<21600,'GPU-time budget exhausted'
