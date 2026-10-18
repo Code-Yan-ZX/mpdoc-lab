@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import numpy as np
 from src.t018.study import OUT,read,write,paired,correct,unresolved
+from src.t018.cohort import cohort_for
 
 
 def wider_ci(differences,docs):
@@ -18,10 +19,7 @@ def wider_ci(differences,docs):
 
 def analyze(factor,rep=False):
     name=factor+('_rep' if rep else '')
-    cohort=read(OUT/f'ablation/{factor}_cohort.jsonl')
-    if rep:
-        selected=set(read(OUT/'ablation/manifest.json')[factor]['replication_ids'])
-        cohort=[r for r in cohort if r['sample_id'] in selected]
+    cohort=cohort_for(factor,rep)
     scores={}
     for arm in ('old','new'):
         rows=read(OUT/f'ablation/scores/{name}_{arm}.jsonl')
@@ -33,6 +31,7 @@ def analyze(factor,rep=False):
     d=[correct(a)-correct(b) for a,b in zip(scores['new'],scores['old'])]
     result['cluster_bootstrap_ci97_5_pp']=wider_ci(d,[r['doc_id'] for r in manifest])
     result.update(factor=factor,replication=rep,
+        originally_planned_n=80,resource_restricted_n=len(cohort),
         old_correct=sum(map(correct,scores['old'])),new_correct=sum(map(correct,scores['new'])),
         unresolved_judge_errors={a:[r['sample_id'] for r in scores[a] if unresolved(r)] for a in scores},
         source_generation_failures={a:[r['sample_id'] for r in scores[a] if r.get('source_generation_failure')] for a in scores})

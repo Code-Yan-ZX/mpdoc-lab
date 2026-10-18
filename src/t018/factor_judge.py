@@ -5,7 +5,7 @@ import json
 import time
 
 from src.t018.study import ROOT,OUT,read,write,sha,fp,pred,valid
-from src.t018.judge import Journal,make_client,wrapper,snapshot,MODEL
+from src.t018.judge import Journal,make_client,wrapper,snapshot,MODEL,LOCK
 from evaluation.evaluate_responses import load_ground_truth,process_item
 
 
@@ -47,8 +47,9 @@ def main(factor,rep,workers):
                         MODEL,exact,dq,512,0.,True)
                     row=dict(result,**metadata,source_generation_failure=source_failure,
                         judge_attempts=0 if source_failure else attempt,judge_max_tokens=512)
-                    with (OUT/f'ablation/{label}_score_attempts.jsonl').open('a') as h:
-                        h.write(json.dumps(row,ensure_ascii=False)+'\n')
+                    with LOCK:
+                        with (OUT/f'ablation/{label}_score_attempts.jsonl').open('a') as h:
+                            h.write(json.dumps(row,ensure_ascii=False)+'\n')
                     if source_failure or valid(row):break
                 return row
             with out.open('a') as h,ThreadPoolExecutor(max_workers=workers) as pool:

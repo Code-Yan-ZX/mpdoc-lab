@@ -18,6 +18,7 @@ from openai import OpenAI
 
 from src.t018.study import ROOT,OUT,read,write,sha
 from src.t018.runtime import owned,used_seconds
+from src.t018.cohort import cohort_for
 from modules.step03_target_page_qa import convert_pdf_pages_to_base64_images,query_llm_with_images,postprocess_answer
 
 ART=Path('/home/yzx/doct/artifacts/T018')
@@ -152,9 +153,7 @@ def run(factor,rep=False,workers=4,smoke_only=False):
     assert sha(ROOT/meta['protocol'])==meta['protocol_sha256']
     for p,digest in meta['source_hashes'].items():assert sha(ROOT/p)==digest
     assert sha(OUT/f'ablation/{factor}_cohort.jsonl')==meta[factor]['sha256']
-    cohort=read(OUT/f'ablation/{factor}_cohort.jsonl')
-    if rep:
-        ids=set(meta[factor]['replication_ids']);cohort=[r for r in cohort if r['sample_id'] in ids]
+    cohort=cohort_for(factor,rep)
     name=factor+('_rep' if rep else '')
     target=OUT/f'ablation/{name}_generated.jsonl'
     existing=read(target) if target.exists() else []
@@ -174,8 +173,10 @@ def run(factor,rep=False,workers=4,smoke_only=False):
             sample_id=result['sample_id'],arm=result['arm'],error=result['error'])),flush=True)
     with target.open('a') as handle:
         smoke_ids={r['sample_id'] for r in cohort[:2]}
-        for row,arm in jobs:
-            if row['sample_id'] in smoke_ids:commit(work(io,row,factor,arm,rep),handle)
+        smoke_jobs=[(r,a) for r,a in jobs if r['sample_id'] in smoke_ids]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures=[pool.submit(work,io,r,factor,a,rep) for r,a in smoke_jobs]
+            for future in as_completed(futures):commit(future.result(),handle)
         assert not any(done[sid,a]['error'] for sid in smoke_ids for a in ('old','new')),'Mechanism smoke transport failed'
         if smoke_only:return
         rest=[(r,a) for r,a in jobs if r['sample_id'] not in smoke_ids]
