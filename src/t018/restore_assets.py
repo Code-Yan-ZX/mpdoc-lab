@@ -24,7 +24,7 @@ def main(restore=False,roundtrip=False):
     if (OUT/'generation_requests.jsonl').exists():
         actual=[r for r in read(OUT/'generation_requests.jsonl') if r['event']=='request_start']
         for req in actual:
-            if req['label']=='capacity':
+            if req['label'].startswith('capacity'):
                 row=next(r for r in read(OUT/'ablation/P1_cohort.jsonl') if r['pdf_pages']>=13)
             else:
                 name,sid,arm=req['label'].split(':');row=cohorts[name.replace('_rep','')][sid]

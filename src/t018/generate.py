@@ -87,7 +87,7 @@ class IO:
 
     def call(self,label,assets,kwargs):
         metadata=payload_assets(kwargs,assets)
-        if label!='capacity':
+        if not label.startswith('capacity'):
             name,sid,arm=label.split(':')
             expected=copy.deepcopy(self.frozen[name.replace('_rep',''),sid,arm]['payload'])
             if name.endswith('_rep'):expected['seed']+=10000
@@ -100,8 +100,8 @@ class IO:
             assert self.count<400,'Generation budget exhausted'
             record=read(OUT/'server.json');assert owned(record)
             assert used_seconds()+time.time()-record['launched_unix']<21600,'GPU-time budget exhausted'
-            from datetime import datetime,timezone
-            assert (datetime.now(timezone.utc)-datetime.fromisoformat('2026-10-18T15:24:12+00:00')).total_seconds()<43200
+            from src.t018.active_time import enforce
+            enforce()
             self.count+=1;rid=self.count
             self.append(dict(event='request_start',request_id=rid,label=label,unix=time.time(),
                 payload=metadata,assets=[{k:v for k,v in a.items() if k!='base64'} for a in assets],
@@ -119,8 +119,9 @@ class IO:
             raise RuntimeError('T018 generation transport failed: '+type(exc).__name__) from None
 
 
-def capacity(io):
-    path=OUT/'ablation/capacity.json'
+def capacity(io,label='capacity'):
+    assert label.startswith('capacity') and ':' not in label and '/' not in label
+    path=OUT/f'ablation/{label}.json'
     if path.exists():return
     row=next(r for r in read(OUT/'ablation/P1_cohort.jsonl') if r['pdf_pages']>=13)
     assets=[image(row['input']['doc_id'],p) for p in range(1,14)]
@@ -128,7 +129,7 @@ def capacity(io):
     content += [dict(type='image_url',image_url=dict(url='data:image/png;base64,'+a['base64'],detail='high')) for a in assets]
     kwargs=dict(model='docmemo-model',messages=[dict(role='user',content=content)],max_tokens=32,temperature=0,
                 extra_body={'chat_template_kwargs':{'enable_thinking':False}})
-    response=io.call('capacity',assets,kwargs)
+    response=io.call(label,assets,kwargs)
     write(path,dict(response=response.model_dump(mode='json'),assets=[{k:v for k,v in a.items() if k!='base64'} for a in assets],
                     expected_images=13,transport_success=True))
     assert '13' in (response.choices[0].message.content or ''),'Capacity probe did not return expected count'
@@ -200,6 +201,6 @@ def run(factor,rep=False,workers=4,smoke_only=False):
 
 if __name__=='__main__':
     logging.getLogger('httpx').setLevel(logging.WARNING)
-    p=argparse.ArgumentParser();p.add_argument('factor',choices=['P1','P2','capacity']);p.add_argument('--rep',action='store_true');p.add_argument('--workers',type=int,default=4);p.add_argument('--smoke-only',action='store_true');a=p.parse_args()
-    if a.factor=='capacity':capacity(IO())
+    p=argparse.ArgumentParser();p.add_argument('factor',choices=['P1','P2','capacity']);p.add_argument('--rep',action='store_true');p.add_argument('--workers',type=int,default=4);p.add_argument('--smoke-only',action='store_true');p.add_argument('--capacity-label',default='capacity');a=p.parse_args()
+    if a.factor=='capacity':capacity(IO(),a.capacity_label)
     else:run(a.factor,a.rep,a.workers,a.smoke_only)

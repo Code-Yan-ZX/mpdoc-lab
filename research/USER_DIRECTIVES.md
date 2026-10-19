@@ -50,3 +50,9 @@ below are historical. Current reconciled findings: [experiment review](reports/E
 > ④ SLEUTH 同口径实现，并增加相同候选页的对照。区分它的收益来自检索，还是后续证据提取和输入组织。
 > ⑤ 证据页内遮挡无关区域 / 裁剪放大。区分页内干扰与看不清，再决定是否投入自动区域定位裁判模型。
 > 我们都用 gpt-6-luna。
+
+### 2026-10-19 T018继续
+
+> 现在显卡空了 你查清楚呢。
+
+核实GPU1、2空闲；仅用GPU1在原累计预算内继续已冻结P1/P2双臂验证，不开发新方法。暂停间隔单列，保留此前取消记录和所有评分。执行补充见 [T018_resume.md](protocols/T018_resume.md)。

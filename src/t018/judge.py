@@ -16,6 +16,7 @@ from openai import OpenAI
 
 from src.t018.study import ROOT, OUT, SOURCES, LEGACY_EVAL, read, write, sha, fp, pred, valid
 from evaluation.evaluate_responses import load_ground_truth, process_item, evaluate_response
+from src.t018.active_time import active_seconds,enforce
 
 MODEL='gpt-6-luna'
 CAP=2600
@@ -43,9 +44,7 @@ class Journal:
         with LOCK:
             if self.count>=CAP:
                 raise RuntimeError('T018 client request budget exhausted')
-            elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(STARTED_AT)).total_seconds()
-            if elapsed>=12*3600:
-                raise RuntimeError('T018 conservative wall-time limit exhausted')
+            enforce()
             self.count+=1
             request_id=self.count
             self.append(dict(event='request_start',request_id=request_id,utc=utc(),
@@ -116,7 +115,8 @@ def snapshot(journal,stage,planned=0):
         external_resource_wait_seconds=external_wait,
         resource_wait_note='Observed queue interval before first owned service launch; concurrent CPU work continues. Warmups charged separately to GPU service. No time subtracted from conservative active upper bound; raw availability timeline retained.',
         elapsed_wall_seconds=(datetime.now(timezone.utc)-datetime.fromisoformat(STARTED_AT)).total_seconds(),
-        active_time_upper_bound='All wall time charged as active, including API latency; no resource wait subtracted.',
+        cumulative_active_seconds=active_seconds(),
+        active_time_upper_bound='Original completed 4208s plus all continuation wall time, including API latency. User-away gap excluded explicitly in active_time.json.',
         active_time_limit_seconds=43200,
         server_internal_retries='Unknown; not exposed by relay. Client HTTP attempts strictly logged, SDK retries=0.',
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())

@@ -21,7 +21,7 @@ def main():
     for rid,r in starts.items():
         payload=copy.deepcopy(r['payload'])
         assets={a['sha256']:a for a in r['assets']}
-        if r['label']!='capacity':
+        if not r['label'].startswith('capacity'):
             name,sid,arm=r['label'].split(':')
             expected=copy.deepcopy(frozen[name.replace('_rep',''),sid,arm]['payload'])
             if name.endswith('_rep'):expected['seed']+=10000
