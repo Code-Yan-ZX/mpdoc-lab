@@ -28,3 +28,11 @@
 接口与边界定义见extraction_contract_cases.json、toggle_gate.json；历史服务证据见historical_service_evidence.json，原QA/评价函数未修改。
 
 参考官方接口说明：[vLLM reasoning outputs](https://docs.vllm.ai/en/stable/features/reasoning_outputs/)、[Qwen3.5 vLLM recipe](https://github.com/vllm-project/recipes/blob/main/Qwen/Qwen3.5.md)。这些说明用于定位接口；本轮结论依据本地已安装0.30.0源码、实际tokenize与HTTP返回，不以在线新版本说明替代本地证据。
+
+## 进一步执行链证据
+
+T018 `ablation/native_model_inventory.json`与本轮17份文件hash全部一致，含四片权重、词表/tokenizer及模板；见t018_model_compatibility.json。结合T018实际未覆盖kwargs的QA请求、无模板覆盖的服务参数和raw，支持T018默认thinking路径，而不是从T019探针倒推。T002/T003仍无对应逐请求历史模板pin。
+
+两pipeline均从chat_history逆序取最后一个ReasoningAgent消息，JSON解析取final_answer（JSON失败时保留整条reasoning_reply）；所以query_update返回的tuple先成为JSON list，裁判将list按Python字符串格式嵌入提示。原postprocess优先首个answer标签，其后才NA/visual/query；非闭合标签end=-1、无标签则Answer:或整段原文。evaluator取非空final_answer或processed_response；均空且有ori_response才用备用抽取，之后将空值归一为''。T019没有添加ori_response，以保证原主抽取空值不会被第二次备用抽取替换。源函数/evaluator未变。
+
+历史服务日志时间窗补核：32768记录仅10月3日18:47–18:50，属于短检查，不能绑定10月4–5日R2；65536记录覆盖10月7日14:25至10月9日11:09，与官方部分运行窗相符，仍无完整逐题进程绑定。留存脚本当前内容不能补作历史HTTP证据。见historical_service_windows.json。
