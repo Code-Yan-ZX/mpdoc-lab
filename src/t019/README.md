@@ -61,3 +61,5 @@ $PY -m src.t019.verify
 
 Statistics use `score==1` and no error; unresolved failures remain in denominator. 95% paired intervals bootstrap documents (100000, seed20261019), not independent arms. Original-extraction D−C and D−B are primary; other contrasts and strict-final-only rescoring are diagnostic. No result overwrites T018 or proves its historical advantage source.
 Local QA money rate and relay billing tariff/invoice are unverified: report actual requests/tokens/GPU seconds/latency, currency amount unknown. Legacy wrapper price hints are not actual billing.
+
+The supplemental 3 NA probes used the same evaluator prompt: the empty prediction with GT `Not answerable` received score1 (expectations2/3, preserved). This is an observed original judge policy/behavior, not a transport/parser error. `scoring_audit.py` verifies actual probe payloads and reports empty-answer score credits separately without changing any original label. The9/9 answerable calibration gate remains as frozen. Never interpret empty credits in the strict-final-only column as completed answers or an unqualified quality improvement.
