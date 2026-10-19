@@ -3,6 +3,7 @@
 All commands run at repository root, Python env `/home/yzx/doct/artifacts/envs/mpdoc/bin/python`.
 Read `research/protocols/T019_thinking_budget.md` and `research/reports/T019_configuration.md` first.
 This is internal development on fixed80, not historical exact replay or independent generalization.
+The original local length field omitted prompt tokens because BatchEncoding len counted keys; the original80 are retained. See selection_length_audit.json and protocol deviations. Exact service token counts control context; prepare.py now names the retained selection proxy explicitly and correctly counts text tokens for future metadata.
 
 ## Immutable evidence and safe replay
 

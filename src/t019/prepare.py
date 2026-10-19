@@ -61,20 +61,23 @@ def main():
         total=0
         for p in pages:
             w,h=dimensions[doc][p-1];rh,rw=smart_resize(h,w,factor=32,min_pixels=65536,max_pixels=16777216);total+=(rh//32)*(rw//32)
-        ids=tokenizer.apply_chat_template(payload['messages'],add_generation_prompt=True,enable_thinking=True,tokenize=True)
+        ids=tokenizer.apply_chat_template(payload['messages'],add_generation_prompt=True,enable_thinking=True,tokenize=True,return_dict=False)
         row['input_length_local']=len(ids)+total-len(pages)
+        # Preserve the initially frozen selection rule as an explicit vision-length proxy.
+        # The first run accidentally used len(BatchEncoding)==2; actual capacity uses service tokenize.
+        row['selection_length_proxy']=2+total-len(pages)
         row['group']='NA' if row['input']['answer']=='Not answerable' else ('A_multi' if len(set(row['input']['evidence_pages']))>=2 else 'A_single')
         pool.append(row)
     cohort=[];strata=[]
     for group,quotas in [('A_single',[10,10,10]),('A_multi',[10,10,10]),('NA',[7,7,6])]:
-        group_rows=sorted((r for r in pool if r['group']==group),key=lambda r:(r['input_length_local'],r['sample_id']))
+        group_rows=sorted((r for r in pool if r['group']==group),key=lambda r:(r['selection_length_proxy'],r['sample_id']))
         for i,q in enumerate(quotas):
             subset=group_rows[len(group_rows)*i//3:len(group_rows)*(i+1)//3]
             assert len(subset)>=q
             for r in subset:r['length_stratum']=['low','middle','high'][i]
             chosen=sorted(subset,key=lambda r:__import__('hashlib').sha256(('T019:cohort:'+r['sample_id']).encode()).hexdigest())[:q]
             cohort+=chosen
-            strata.append(dict(group=group,length=['low','middle','high'][i],pool=len(subset),selected=q,range=[min(r['input_length_local'] for r in subset),max(r['input_length_local'] for r in subset)]))
+            strata.append(dict(group=group,length=['low','middle','high'][i],pool=len(subset),selected=q,range=[min(r['selection_length_proxy'] for r in subset),max(r['selection_length_proxy'] for r in subset)]))
     assert len(cohort)==80
     cohort=sorted(cohort,key=lambda r:__import__('hashlib').sha256(('T019:execution:'+r['sample_id']).encode()).hexdigest())
     write(OUT/'selection_pool.jsonl',[{k:v for k,v in r.items() if k not in ['texts','input','document_summary']} for r in pool])
