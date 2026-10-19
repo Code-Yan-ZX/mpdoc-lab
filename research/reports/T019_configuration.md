@@ -1,0 +1,17 @@
+# T019 QA执行配置对照（阶段一交付，后续追加实测）
+
+证据分级：H=历史请求，L=历史服务/运行日志，S=源码/留存脚本配置，P=当前服务实测，U=不可恢复。未显式设置不能解释为开启/关闭；同路径不能证明历史文件相同。当前探针不倒推历史。
+
+| 项目 | legacy T002-R2 | 官方SimpleDoc T003 | T018 P1/P2 | T019当前诊断 |
+|---|---|---|---|---|
+| 模型/tokenizer | S:Qwen3.5-9B本地路径；L:vLLM .30.0；逐请求revision/hash U | 同路径，官方代码d31a960；逐请求hash U | 冻结本地权重/模板hash，L:vLLM .30.0 | 运行前记录全文件hash及包版本 |
+| chat template | 未记录实际渲染；历史文件版本U | 同左 | 冻结chat_template.jinja默认追加<think>，未覆盖；渲染未逐请求保存 | 直接服务tokenize确认true/false/省略后三种前缀 |
+| thinking请求/生效 | S:未覆盖；历史HTTP与最终生效U | S:未覆盖；历史HTTP与最终生效U | H:QA未覆盖；S+冻结模板支持默认thinking前缀，实际content含思考/</think>可核查 | 显式chat_template_kwargs.enable_thinking=true/false；不得prompt模拟 |
+| 服务启动 | 留存serve_qwen35.sh:65536/.90/GPU0；早期L另有32768；缺逐请求绑定 | L与报告65536/.90；缺全部进程与题绑定 | 已存runtime/sessions：65536/.80/GPU1，max-seqs4/batched8192/13图；早期共享卸载4取消分开保存 | 新owned进程8042，65536/.80/单空闲GPU1，4并发/8192批/13图，无reasoning parser |
+| QA输出 | S:2048（检索4096，二者不同） | S:2048（检索32768） | H:2048 | A/C2048；B/D预检冻结L |
+| 输入/剩余 | 历史QA payload、usage U，不能算剩余 | 同左；部分text缓存历史状态U | H:每次usage；65536−prompt；当前text缺失统一原回退 | 精确服务tokenize两模式；要求每题+L不超65536 |
+| 思考/最终字段、预算 | S:只读取message.content；原QA响应未存，字段行为U | 同左 | H:完整原JSON/usage；不拆reasoning parser，content混合 | 无parser；服务实测字段，thinking和最终共用max_tokens，usage原样保留 |
+| 进裁判链 | message.content→postprocess_answer→final_answer→process_item优先final/processed，否则ori_response备用抽取 | 同链，官方源码hash/差异单列 | 同链；原raw保留 | 原逻辑主列；同raw修正另列，原评测代码不改 |
+| 边界处理 | first answer→NA→visual→query/notes→首个Answer:→原文；不排思考；无闭标签end=-1丢末字符；无返回no_response | 同代码行为，历史每题是否触发U | 可从raw复算，主分不重写 | 预定义协议完整/思考未完/误取span，验证边界病例 |
+
+来源与哈希将存 results/T019/history_audit.json / evidence/；原始历史预测与评分不变。

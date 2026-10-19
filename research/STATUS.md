@@ -11,6 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T019 | QA thinking/输出预算/抽取执行契约（user-directed） | T018 | RUNNING | 1 planned | 先配置审计/开关/容量门；80题四格仅评测基础，生成400/裁判700/单空闲GPU4h硬限；历史产物及七份未提交文件保留。 |
 | T018 | 统一gpt-6-luna确认legacy优势，条件性归因（user-directed） | T017 | DONE | - | legacy/官方/DocMemo=693/646/679；主差+4.31pp CI[1.82,6.84]，145/98、p=.00309。P1 parser80题+5.00pp CI[−4.76,14.93]；P2图片顺序80题−2.50pp CI[−8.75,3.53]，均未确认，按两因素停止。20+4原PDF病例；裁判2476/生成326（含4旧取消）/自建服务77.13min，最多同时1卡，已释放；旧数据及未提交工作保留。见T018_report.md。 |
 | T017 | Legacy 首轮上的问题约束驱动证据补全（user-directed） | T016 | DONE | - | gpt-6-luna固定原240题：A/B/C=60.83/61.67/60.83%；C−B −0.83pp，95%CI[−2.92,1.25]，p=.6875；质量过、效果门未过，不扩1091。480真实轨迹、720完整判分、10题原PDF病例、9轨迹归档+480journal恢复及独立终审完成；自建GPU0服务/进程组/端口已释放。见T017_report.md |
 | T000 | Environment inventory & migration | - | DONE | - | inventory in ENV.md; smoke-repro step voided by brain decision (rebuild baseline from scratch → T001) |
