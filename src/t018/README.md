@@ -44,19 +44,27 @@ and is explicitly bounded under both 0/1 assignments; these hypothetical assignm
 overwrite official scores. All confidence intervals are benchmark-internal, retained-prediction
 comparisons rather than evidence of across-generation repeatability.
 
-Stage two is **not a completed causal experiment**. Two 80-row input-defined cohorts and
-320 payloads were frozen, with original PDFs, exact PNG hashes and image order. The physical
-service accepted one 13-image capacity request. Four subsequent QA smoke requests were
-cancelled without returned outputs after the predeclared throughput rule projected even
-the minimum32 paired cohort beyond the remaining six-hour service budget. No factor scores
-or factor accuracy numbers exist. `resource_stop.json` and all cancellations are explicit;
-never turn the empty `P1_generated.jsonl` into an accuracy table.
+Stage two was initially stopped by a predeclared throughput forecast on a shared CPU-offload
+service. Its four cancelled requests and original `resource_stop.json` remain historical evidence,
+not QA outputs or accuracy labels. After the user reported free GPUs, the continuation protocol
+`research/protocols/T018_resume.md` resumed the original full80 cohorts on GPU1. The original
+2600/400 request caps and six-hour service cap continue across both runs. `active_time.json`
+carries the original4208 active seconds and explicitly excludes the user-away gap.
 
-`generation_requests.jsonl` records all five physical requests. The four cancellation
-terminal records are executor bookkeeping, not fabricated server responses; partial model
-tokens and answers are unknown. `server_sessions.jsonl` includes failed warmup and successful
-service time. Both owned process groups and port8041 are released. The original 80-row
-plans remain intact for a separately budgeted continuation on available resources.
+The controlled execution commands below issue real model requests; they are conditional branches,
+not a script to run all branches. P1 first; repeat P1 only if its main signal passes. Otherwise P2,
+and repeat its frozen32 only if P2 passes. Stop as defined in `T018_factors.md`.
+
+```bash
+python3 -m src.t018.runtime serve --gpu 1
+"$TASK_PY" -m src.t018.generate capacity --capacity-label capacity_resume1
+"$TASK_PY" -m src.t018.generate P1 --workers 8 --smoke-only
+"$TASK_PY" -m src.t018.generate P1 --workers 8
+"$TASK_PY" -m src.t018.factor_judge P1
+"$TASK_PY" -m src.t018.factor_analyze P1
+# Conditional: use P1 --rep, or P2 (and conditional P2 --rep), with the same entrypoints.
+python3 -m src.t018.runtime stop
+```
 
 Large exact PNG inputs live under `/home/yzx/doct/artifacts/T018/qa_images/`. The restore
 command regenerates them byte for byte from bound source PDFs and verifies every canonical
