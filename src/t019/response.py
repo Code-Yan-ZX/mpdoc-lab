@@ -1,5 +1,6 @@
 """Trace unchanged extraction, and derive a separate strict final-only column."""
 import re
+import json
 from modules.step03_target_page_qa import postprocess_answer
 
 def analyze(raw,thinking,finish=None):
@@ -33,6 +34,9 @@ def analyze(raw,thinking,finish=None):
         assert original==raw[start:end].strip()
     elif chosen=='answer_colon':assert original==raw[start:]
     elif chosen=='raw_fallback':assert original==raw or not raw
+    # The historical agent serializes its tuple through JSON before evaluation.
+    # Normalize here too, so actual judge text uses the same list representation.
+    original=json.loads(json.dumps(original,ensure_ascii=False))
     predicted=original or ''
     text=str(predicted)
     # Span overlaps thinking, including fallback/colon, rather than guessing by text.
@@ -60,6 +64,6 @@ def contract_checks():
       ('unclosed_visible_analysis','<scratchpad>Plan <answer>draft</answer>',False,'draft','')]
     rows=[]
     for name,raw,thinking,expected,corrected in cases:
-        r=analyze(raw,thinking);assert r['final_answer']==expected and r['corrected_answer']==corrected,name
+        r=analyze(raw,thinking);assert r['final_answer']==json.loads(json.dumps(expected)) and r['corrected_answer']==corrected,name
         rows.append(dict(name=name,raw=raw,thinking=thinking,**r))
     return rows

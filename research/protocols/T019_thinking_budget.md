@@ -16,7 +16,7 @@ Qwen3.5-9B本地原权重；同一GPU/服务/65536上下文、至多13图、150d
 
 ## 抽取、完整性与评分（预先定义）
 
-主结果原postprocess_answer，源码不改；无返回按原no_response、保留分母；原score==1且无error为正确，错误/解析失败保留分母。固定gpt-6-luna及evaluation/evaluate_responses.py原提示，max_tokens512/temperature0/--add_notanswerable；先原9个正确/空/错误探针。精确复用需身份(含GT和证据页)、实际裁判文本、模型/提示/NA协议全匹配且判分JSON有效；保存来源及hash，冲突不择优。SDK重试0；每次失败最多重试1次，每个HTTP尝试计费入账。
+主结果原postprocess_answer，源码不改；原agent的JSON序列化会把query_update的(query,notes) tuple变成list，记录与送判同样先JSON往返，不能以Python tuple字符串冒充实际裁判文本；无返回按原no_response、保留分母；原score==1且无error为正确，错误/解析失败保留分母。固定gpt-6-luna及evaluation/evaluate_responses.py原提示，max_tokens512/temperature0/--add_notanswerable；先原9个正确/空/错误探针。精确复用需身份(含GT和证据页)、实际裁判文本、模型/提示/NA协议全匹配且判分JSON有效；保存来源及hash，冲突不择优。SDK重试0；每次失败最多重试1次，每个HTTP尝试计费入账。
 
 完成率不以finish_reason判断。thinking=true时最终区段是最后一个</think>之后的内容（提示已打开<think>，响应无需重现）；无</think>则思考未结束、无可确认最终区段。false时整个content为最终区段。最终答案完整=最终区段中、任何完整或未结束的<scratchpad>分析块之外，存在非空的完整闭合<answer>或<not_answerable>标签；这是可检查的终答标签完整性，不代表事实正确。响应完整另包括最终区段的完整query_update+notes（原提示允许）；容量预检以响应完整检查能否完成生成，但不把query_update算为最终答案。完整性另记录视觉查询/query_update、非标签纯文，避免将未遵标签但语义完整等同错误。空答案=实际送判文本空白。没有最终答案=最终区段没有非空闭合终答标签；思考未结束与没有终答分别报告。length与正确性/完整性交叉列出。
 

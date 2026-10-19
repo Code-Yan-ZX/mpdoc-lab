@@ -26,7 +26,10 @@ def call(label,payload,kind='generation',base_url=None,key=None):
     events=read(journal) if journal.exists() else []
     # A completed label is recovered byte-for-byte; a start without end is never silently retried.
     prior=[r for r in events if r['event']=='request_end' and r['label']==label and r['success']]
-    if prior:return prior[0]
+    if prior:
+        start=next(r for r in events if r['event']=='request_start' and r['request_id']==prior[0]['request_id'])
+        assert start['payload_sha256']==digest(payload),'Recovered label has a different payload'
+        return prior[0]
     with LOCK:
         n=count(kind);assert n<({'generation':400,'judge':700}[kind]),f'{kind} budget exhausted'
         if kind=='generation':
@@ -43,7 +46,9 @@ def call(label,payload,kind='generation',base_url=None,key=None):
         with httpx.Client(trust_env=False,follow_redirects=False,timeout=1800 if kind=='generation' else 120) as client:
             r=client.post((base_url or 'http://127.0.0.1:8042/v1')+'/chat/completions',content=body,headers={'Content-Type':'application/json',**({'Authorization':'Bearer '+key} if key else {})})
         # Only response body/selected safe headers. Never persist auth/client headers.
-        result=dict(event='request_end',request_id=rid,label=label,unix=time.time(),seconds=time.monotonic()-begin,success=r.is_success,status_code=r.status_code,response=r.json(),response_text=r.text,headers={k:r.headers[k] for k in ['content-type','x-request-id'] if k in r.headers})
+        try:decoded=r.json();parse_error=None
+        except ValueError:decoded=None;parse_error='non_json_response'
+        result=dict(event='request_end',request_id=rid,label=label,unix=time.time(),seconds=time.monotonic()-begin,success=r.is_success and decoded is not None,status_code=r.status_code,response=decoded,response_text=r.text,response_parse_error=parse_error,headers={k:r.headers[k] for k in ['content-type','x-request-id'] if k in r.headers})
     except Exception as e:
         result=dict(event='request_end',request_id=rid,label=label,unix=time.time(),seconds=time.monotonic()-begin,success=False,error_type=type(e).__name__)
     with LOCK:append(journal,result)
@@ -51,6 +56,12 @@ def call(label,payload,kind='generation',base_url=None,key=None):
 
 def tokenize(label,payload):
     p=decode_payload(payload);p={k:v for k,v in p.items() if k in ['model','messages','chat_template_kwargs']};p['add_generation_prompt']=True;p['return_token_strs']=True
+    previous=OUT/'tokenize.jsonl'
+    if previous.exists():
+        cached=[r for r in read(previous) if r['label']==label and r['payload_sha256']==digest(p)]
+        if cached:
+            assert sha(cached[-1]['artifact'])==cached[-1]['sha256']
+            return cached[-1]
     start=time.monotonic()
     with httpx.Client(trust_env=False,timeout=240) as client:r=client.post('http://127.0.0.1:8042/tokenize',json=p)
     assert r.is_success,(label,r.status_code,r.text[:300])
