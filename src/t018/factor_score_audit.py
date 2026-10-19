@@ -8,11 +8,16 @@ from src.t018.cohort import cohort_for
 
 def main():
     gt=read(ROOT/'data/MMLongBench/samples.json')
+    events=read(OUT/'requests.jsonl')
+    starts=[r for r in events if r['event']=='request_start']
+    ends={r['request_id']:r for r in events if r['event']=='request_end'}
     results={};cache={}
     for name in ['P1','P1_rep','P2','P2_rep']:
         path=OUT/f'ablation/{name}_metrics.json'
         if not path.exists():continue
         metric=read(path);cohort=cohort_for(name[:2],name.endswith('_rep'))
+        discovery=set(read(OUT/'ablation/manifest.json')['discovery_documents'])
+        assert all(r['input']['doc_id'] not in discovery for r in cohort)
         indices={r['sample_id']:r for r in cohort};scores={}
         reused=0
         for arm in ['old','new']:
@@ -34,6 +39,24 @@ def main():
                     assert digest==ref['sha256'] and fp(source)==fp(r)
                     assert valid(source) and source['score']==r['score']
                     reused+=1
+                elif r.get('source_generation_failure'):
+                    assert isinstance(item.get('error'),str) and r['score']==0
+                else:
+                    request_label=f'{label}:{sid}:attempt{r["judge_attempts"]}'
+                    attempts=[s for s in starts if s['label']==request_label]
+                    assert attempts
+                    terminal=ends[attempts[-1]['request_id']]
+                    if terminal['success']:
+                        raw=terminal['response']['choices'][0]['message']['content']
+                        if raw is None:
+                            assert r['score']==0 and r['explanation'].startswith('Evaluation error:')
+                        else:
+                            assert raw.strip()==r['explanation']
+                            try:expected=json.loads(raw.strip()).get('binary_correctness',0)
+                            except ValueError:expected=-1
+                            assert r['score']==expected
+                    else:
+                        assert r['score']==0 and r['explanation'].startswith('Evaluation error:')
         ids=[r['sample_id'] for r in cohort]
         old=np.array([int(scores['old'][sid]['score']==1 and not scores['old'][sid].get('error')) for sid in ids])
         new=np.array([int(scores['new'][sid]['score']==1 and not scores['new'][sid].get('error')) for sid in ids])
