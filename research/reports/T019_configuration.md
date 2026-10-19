@@ -4,12 +4,12 @@
 
 | 项目 | legacy T002-R2 | 官方SimpleDoc T003 | T018 P1/P2 | T019当前诊断 |
 |---|---|---|---|---|
-| 模型/tokenizer | S:Qwen3.5-9B本地路径；L:vLLM .30.0；逐请求revision/hash U | 同路径，官方代码d31a960；逐请求hash U | 冻结本地权重/模板hash，L:vLLM .30.0 | 运行前记录全文件hash及包版本 |
-| chat template | 未记录实际渲染；历史文件版本U | 同左 | 冻结chat_template.jinja默认追加<think>，未覆盖；渲染未逐请求保存 | 直接服务tokenize确认true/false/省略后三种前缀 |
+| 模型/tokenizer | S:Qwen3.5-9B本地路径；L:vLLM .30.0；逐请求revision/hash U | 同路径，官方代码d31a960；逐请求hash U | 冻结本地权重/模板hash，L:vLLM .30.0 | P:17份模型/词表/模板hash已记录，Qwen2Tokenizer / tokenizers0.23.2 / transformers5.17.0 |
+| chat template | 未记录实际渲染；历史文件版本U | 同左 | 冻结chat_template.jinja默认追加`<think>`，未覆盖；渲染未逐请求保存 | 直接服务tokenize确认true/false/省略后三种前缀 |
 | thinking请求/生效 | S:未覆盖；历史HTTP与最终生效U | S:未覆盖；历史HTTP与最终生效U | H:QA未覆盖；S+冻结模板支持默认thinking前缀，实际content含思考/</think>可核查 | 显式chat_template_kwargs.enable_thinking=true/false；不得prompt模拟 |
 | 服务启动 | 留存serve_qwen35.sh:65536/.90/GPU0；早期L另有32768；缺逐请求绑定 | L与报告65536/.90；缺全部进程与题绑定 | 已存runtime/sessions：65536/.80/GPU1，max-seqs4/batched8192/13图；早期共享卸载4取消分开保存 | 新owned进程8042，65536/.80/单空闲GPU1，4并发/8192批/13图，无reasoning parser |
-| QA输出 | S:2048（检索4096，二者不同） | S:2048（检索32768） | H:2048 | A/C2048；B/D预检冻结L |
-| 输入/剩余 | 历史QA payload、usage U，不能算剩余 | 同左；部分text缓存历史状态U | H:每次usage；65536−prompt；当前text缺失统一原回退 | 精确服务tokenize两模式；要求每题+L不超65536 |
+| QA输出 | S:2048（检索4096，二者不同） | S:2048（检索32768） | H:2048 | H:A/C2048；B/D16384，正式判分前冻结 |
+| 输入/剩余 | 历史QA payload、usage U，不能算剩余 | 同左；部分text缓存历史状态U | H:每次usage；65536−prompt；当前text缺失统一原回退 | P:两模式实际2644–28438，剩余37098–62892，均可容16384 |
 | 思考/最终字段、预算 | S:只读取message.content；原QA响应未存，字段行为U | 同左 | H:完整原JSON/usage；不拆reasoning parser，content混合 | 无parser；服务实测字段，thinking和最终共用max_tokens，usage原样保留 |
 | 进裁判链 | message.content→postprocess_answer→final_answer→process_item优先final/processed，否则ori_response备用抽取 | 同链，官方源码hash/差异单列 | 同链；原raw保留 | 原逻辑主列；同raw修正另列，原评测代码不改 |
 | 边界处理 | first answer→NA→visual→query/notes→首个Answer:→原文；不排思考；无闭标签end=-1丢末字符；无返回no_response | 同代码行为，历史每题是否触发U | 可从raw复算，主分不重写 | 预定义协议完整/思考未完/误取span，验证边界病例 |
@@ -36,3 +36,9 @@ T018 `ablation/native_model_inventory.json`与本轮17份文件hash全部一致�
 两pipeline均从chat_history逆序取最后一个ReasoningAgent消息，JSON解析取final_answer（JSON失败时保留整条reasoning_reply）；所以query_update返回的tuple先成为JSON list，裁判将list按Python字符串格式嵌入提示。原postprocess优先首个answer标签，其后才NA/visual/query；非闭合标签end=-1、无标签则Answer:或整段原文。evaluator取非空final_answer或processed_response；均空且有ori_response才用备用抽取，之后将空值归一为''。T019没有添加ori_response，以保证原主抽取空值不会被第二次备用抽取替换。源函数/evaluator未变。
 
 历史服务日志时间窗补核：32768记录仅10月3日18:47–18:50，属于短检查，不能绑定10月4–5日R2；65536记录覆盖10月7日14:25至10月9日11:09，与官方部分运行窗相符，仍无完整逐题进程绑定。留存脚本当前内容不能补作历史HTTP证据。见historical_service_windows.json。
+
+## 最终容量与错标签核查
+
+T018留存320次QA的实际prompt为1073–39142，65536下剩余26394–64463，全部可容2048；不能据此恢复T002/T003的历史输入或finish。当前全部320正式请求usage与160种tokenize相等，实际输出上限未被剩余上下文压低。
+
+160种正式模板前缀逐一通过，false160条均先输出提示要求的scratchpad、无生成think开标签；14条误用think关闭scratchpad，导致strict_v0误丢真终答。原/strict_v0不改；同raw最小修正repair_v1另列，0生成、1新裁判，其余319精确复用。关闭模式不等于删除可见分析，也不能只搜索think关闭标签判定模式。原字段与完整边界记录见delimiter_audit.json及T019_delimiter_repair.md。

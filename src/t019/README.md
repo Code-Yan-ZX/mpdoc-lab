@@ -63,3 +63,16 @@ Statistics use `score==1` and no error; unresolved failures remain in denominato
 Local QA money rate and relay billing tariff/invoice are unverified: report actual requests/tokens/GPU seconds/latency, currency amount unknown. Legacy wrapper price hints are not actual billing.
 
 The supplemental 3 NA probes used the same evaluator prompt: the empty prediction with GT `Not answerable` received score1 (expectations2/3, preserved). This is an observed original judge policy/behavior, not a transport/parser error. `scoring_audit.py` verifies actual probe payloads and reports empty-answer score credits separately without changing any original label. The9/9 answerable calibration gate remains as frozen. Never interpret empty credits in the strict-final-only column as completed answers or an unqualified quality improvement.
+
+
+## Final offline reproduction and known extraction limits
+
+Use `python -m src.t019.recompute_offline` for a pure-file check of original/strict_v0/repair_v1 scores, paired intervals, frozen hashes and resource counts: no HTTP/model/GPU/process queries. This is the preferred later recomputation entry point.
+
+`python -m src.t019.repair_v1_analyze` reproduces the post hoc paired diagnosis; `python -m src.t019.final_audit` supplements the frozen audit with raw-only repair/provenance/case checks. `python -m src.t019.tables` renders report tables. `cost_details` inventories exact wire/PNG/token artifacts. See hash_notes.json for canonical-JSON versus raw UTF8 digest conventions.
+
+`repair_v1 prepare/score` were separate explicitly versioned post hoc stages (T019_delimiter_repair.md), not extra generation. They recovered14 false-mode answers after a mismatched visible-analysis closing delimiter; 319 labels were exactly reused,1 new judge call. The original and strict_v0 files remain unchanged. The strict_v0 column must not be called a validated repair: it discarded those14 real terminal tags. Per-contrast primary flags under paired.corrected describe fixed contrast names only; the primary result mode is original (analysis_scope.json).
+
+The observed false-mode responses all start visible scratchpad and have no generated think opening;14 use a think closing for that scratchpad. All160 actual service template prefixes were verified. Do not conflate this generated formatting error with service mode fallback, or claim the false mode removes prompt-requested analysis.
+
+A203.70-second diagnostic SIGSTOP affected10 judge wall-latency observations, flagged in scoring_hold_effects.json; raw latency values are retained and QA generation latency is unaffected. No requests failed or retried. Relay-internal retry/billing remains unobservable. Current total is346 generation /373 judge /84.47 GPU-service minutes; old source files remain preserved.

@@ -1,0 +1,158 @@
+{
+  "predefined_cases": 19,
+  "unique_cases": 11,
+  "all_reviewed": true,
+  "cases": [
+    {
+      "arm": "A",
+      "sample_id": "mmlb-0726",
+      "request_id": 90,
+      "categories": [
+        "extraction_from_scratchpad",
+        "extraction_from_analysis",
+        "nonlength_incomplete"
+      ],
+      "raw_content_sha256": "fb6dc6a0aaa1efc23e94502dd38ec4980af416f081ce707a4e820bc0b9e8b8ca",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 0,
+      "review": "可见scratchpad用think关闭标签结束，随后存在完整answer；strict_v0误丢该终答。不能把此结构标记当作hidden模式回退或事实错误。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "A",
+      "sample_id": "mmlb-0640",
+      "request_id": 236,
+      "categories": [
+        "extraction_unclosed_tag"
+      ],
+      "raw_content_sha256": "b4f17c27a13d8c2fcea03a8f7bdda378c44afc3ad1c546bf2f3c7c5f321a8308",
+      "original_judge_score": 1,
+      "repair_v1_judge_score": 0,
+      "review": "length截断的可见分析引用未闭合not_answerable；原抽取从该引用取到倒数第二字符，原裁判给1。不是完整终答。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "A",
+      "sample_id": "mmlb-0508",
+      "request_id": 323,
+      "categories": [
+        "query_update_complete"
+      ],
+      "raw_content_sha256": "15a7b07c27c927cfd0378767aedff46dd6ef898caafb413459e575c22577d91f",
+      "original_judge_score": 1,
+      "repair_v1_judge_score": 0,
+      "review": "stop且query_update+notes完整，是检索动作而非终答；JSON list形式确实送判，原裁判给1。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "B",
+      "sample_id": "mmlb-0640",
+      "request_id": 238,
+      "categories": [
+        "extraction_from_scratchpad",
+        "extraction_from_analysis",
+        "nonlength_incomplete"
+      ],
+      "raw_content_sha256": "aec67695da08b7cc1e5f0f1869dcd46fea50c4863fb1d14d24baa432d2a46c5e",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 0,
+      "review": "scratchpad错误使用think关闭标签，后有完整answer；原抽取已取得终答但strict_v0置空，v1只修此结构，不根据分数改文。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "B",
+      "sample_id": "mmlb-0478",
+      "request_id": 101,
+      "categories": [
+        "query_update_complete"
+      ],
+      "raw_content_sha256": "d6bd830b7872c2a4f3f5f87dbce3476436e5a007008d72dce77c5f452c4b9bfe",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 0,
+      "review": "stop完整返回query_update+notes，不含完整终答；不能由非length推断完成回答。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "C",
+      "sample_id": "mmlb-0537",
+      "request_id": 258,
+      "categories": [
+        "extraction_from_thinking",
+        "extraction_from_analysis"
+      ],
+      "raw_content_sha256": "2eb5d6a18158a04cf77b311b54feb74b0bff58fe642e2707d63decf448fd8dc7",
+      "original_judge_score": 1,
+      "repair_v1_judge_score": 1,
+      "review": "思考中提及answer开标签早于实际终答；原抽取跨入思考结束和可见分析，原/strict均判1，污染不等于这题答错。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "C",
+      "sample_id": "mmlb-0478",
+      "request_id": 99,
+      "categories": [
+        "extraction_unclosed_tag",
+        "thinking_unfinished"
+      ],
+      "raw_content_sha256": "9dda0025ed115ba3ec53fcb377b6f5bc97ffa54054ceb9dfa337264bb585e08f",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 0,
+      "review": "length且无思考结束；从思考中引用的未闭合query_update截取分析，JSON list送判，非最终query动作或终答。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "D",
+      "sample_id": "mmlb-0162",
+      "request_id": 220,
+      "categories": [
+        "extraction_from_thinking",
+        "extraction_from_analysis"
+      ],
+      "raw_content_sha256": "39b6e4fb0a86c403a2d91a694d4b0f297da81260f1f883ecabcc540dc69e0271",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 1,
+      "review": "原抽取取到思考中引用的answer指令，原0；同raw最终区段抽取1。得分来自固定裁判，非人工判。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "D",
+      "sample_id": "mmlb-0573",
+      "request_id": 153,
+      "categories": [
+        "extraction_unclosed_tag"
+      ],
+      "raw_content_sha256": "490a4cdefac1fb742a766fd195a0e95b89279ef90d350beb1031d842c64f25bd",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 0,
+      "review": "stop后实际为完整query_update/notes；首个not_answerable开标签在思考内且无闭合，原优先级误取该否定分析片段。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "D",
+      "sample_id": "mmlb-0343",
+      "request_id": 129,
+      "categories": [
+        "thinking_unfinished"
+      ],
+      "raw_content_sha256": "b05484d5b7d7008bd6e3cf9996962789fc733451fc8e26dd79ea1bafb8255d96",
+      "original_judge_score": 1,
+      "repair_v1_judge_score": 0,
+      "review": "16384 length仍在重复分析，无思考结束与完整终答；Answer:回退把分析送判，原裁判1。说明length不等于原评分错误，也说明16k非普遍充分。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    },
+    {
+      "arm": "D",
+      "sample_id": "mmlb-0545",
+      "request_id": 279,
+      "categories": [
+        "nonlength_incomplete",
+        "query_update_complete"
+      ],
+      "raw_content_sha256": "e5f374214adb4c1cea072708bbba46d734ce7924df4597df08f752a32b67a887",
+      "original_judge_score": 0,
+      "repair_v1_judge_score": 0,
+      "review": "stop且query_update+notes完整，但没有answer/NA终答；请求与响应完成不等于最终回答完成。",
+      "review_scope": "核对实际raw、标签位置、送判字符串与固定裁判标签，不人工重判事实正确性"
+    }
+  ]
+}

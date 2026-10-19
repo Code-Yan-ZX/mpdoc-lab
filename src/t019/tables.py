@@ -27,11 +27,15 @@ def main():
     rows=[]
     for a,v in arms.items():
         s=v['scores']['corrected'];extra=audit['current']['corrected'][a];rows.append([a,pct(s['overall']['correct']),pct(s['answerable']['correct'],60),pct(s['notanswerable']['correct'],20),extra.get('NA_empty',0)+extra.get('answerable_empty',0),extra.get('NA_empty_scored_correct',0),s['reused']])
-    pieces+=['## 同raw严格终答抽取（后处理诊断）',table(['组','总计','可答','不可答','空送判','空NA获分','精确复用判分'],rows),'严格抽取只取思考结束后、scratchpad之外的最后完整终答标签；否则空。不把该列变化与thinking/预算主效应合并。新增生成0；所有新裁判与精确复用来源均留存。原提示下空NA可能获分，依题而异；此类信用不代表答案完成或事实质量提高。']
+    pieces+=['## 同raw strict_v0严格终答抽取（预设后处理诊断）',table(['组','总计','可答','不可答','空送判','空NA获分','精确复用判分'],rows),'strict_v0只取思考结束后、scratchpad之外的最后完整终答标签；否则空。注意：false组14条scratchpad错误用think关闭，strict_v0会误丢其真实终答；下面不是已验证的抽取修复。不把该列变化与thinking/预算主效应合并。新增生成0；所有新裁判与精确复用来源均留存。原提示下空NA可能获分，依题而异；此类信用不代表答案完成或事实质量提高。']
     rows=[]
     for pair in ['D-C','D-B']:
         s=m['paired']['corrected'][pair];ci=s['ci95_document_paired_percentile'];rows.append([pair,f"{s['difference_pp']:+.2f}",f'[{ci[0]:.2f}, {ci[1]:.2f}]',s.get('win',0),s.get('loss',0)])
     pieces+=[table(['后处理诊断比较','Δpp','文档聚类95%CI','胜','负'],rows)]
-    pieces+=['## 总账',f"生成 {cost['generation']['requests']}/400；裁判 {cost['judge']['requests']}/700；单卡服务 {cost['own_gpu_service_seconds']/60:.2f}/240分钟。服务已停止={not cost['gpu_live']}。货币金额未知。实际HTTP请求、响应全部字段、usage、耗时、实际送判字符串及复用来源见results/T019/；含base64的精确wire、PNG和token数组在ARTIFACT_ROOT/T019，artifact_manifest.jsonl记录路径/hash。",'复算：`python -m src.t019.analyze`、`python -m src.t019.scoring_audit`、`python -m src.t019.cost_details`、`python -m src.t019.tables`。Python环境见src/t019/README.md；验证用`python -m src.t019.verify`。']
+    repair=read(OUT/'repair_v1_summary.json')
+    repair_rows=[]
+    for a,v in repair['arms'].items():repair_rows.append([a,v['changed'],pct(v['correct']),pct(v['answerable_correct'],60),pct(v['na_correct'],20),v['empty'],v['empty_na_credit']])
+    pieces+=['## 同raw repair_v1最小结束标签修正（post hoc）',table(['组','恢复文本数','总计','可答','不可答','空送判','空NA获分'],repair_rows),'仅把false组未关闭scratchpad中的think关闭标签当作可见分析结束，恢复其后的闭合终答；其他文本与strict_v0相同。14条变化，319条精确复用，仅新增1裁判、0生成。修正后A/B可识别终答为61/66，而非冻结严格协议的56/57；两种口径分列，不回写主完整率。仍需验证其余格式歧义和空NA规则。配对统计另见repair_v1_metrics.json，均为后处理诊断。']
+    pieces+=['## 总账',f"生成 {cost['generation']['requests']}/400；裁判 {cost['judge']['requests']}/700；单卡服务 {cost['own_gpu_service_seconds']/60:.2f}/240分钟。服务已停止={not cost['gpu_live']}。货币金额未知。实际HTTP请求、响应全部字段、usage、耗时、实际送判字符串及复用来源见results/T019/；含base64的精确wire、PNG和token数组在ARTIFACT_ROOT/T019，artifact_manifest.jsonl记录路径/hash。",'复算：`python -m src.t019.analyze`、`python -m src.t019.scoring_audit`、`python -m src.t019.cost_details`、`python -m src.t019.tables`。Python环境见src/t019/README.md；验证用`python -m src.t019.verify`及`python -m src.t019.final_audit`。']
     (ROOT/'research/reports/T019_tables.md').write_text('\n\n'.join(pieces)+'\n')
 if __name__=='__main__':main()
