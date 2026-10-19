@@ -50,6 +50,7 @@ def capacity():
 
 def freeze():
     assert not (OUT/'experiment_freeze.json').exists(),'Already frozen'
+    assert read(OUT/'image_audit.json')['passed']
     rows=read(OUT/'cohort.jsonl');large=read(OUT/'capacity_gate.json')['large_budget']
     tokens=[]
     def check(job):
@@ -66,7 +67,7 @@ def freeze():
             assert digest(p['messages'])==r['input_sha256']
             frozen.append(dict(sample_id=r['sample_id'],arm=arm,thinking=t,budget=b,payload=p,payload_sha256=digest(p),input_sha256=r['input_sha256'],assets=r['assets']))
     write(OUT/'frozen_requests.jsonl',frozen)
-    paths=['research/protocols/T019_thinking_budget.md','research/results/T019/cohort.jsonl','research/results/T019/cohort_freeze.json','research/results/T019/capacity_gate.json','research/results/T019/formal_capacity.jsonl','research/results/T019/frozen_requests.jsonl','modules/step03_target_page_qa.py','evaluation/evaluate_responses.py','prompts/doc_qa_prompt.txt']+[str(p.relative_to(ROOT)) for p in sorted((ROOT/'src/t019').glob('*.py'))]
+    paths=['research/protocols/T019_thinking_budget.md','research/results/T019/cohort.jsonl','research/results/T019/cohort_freeze.json','research/results/T019/image_audit.json','research/results/T019/capacity_gate.json','research/results/T019/formal_capacity.jsonl','research/results/T019/frozen_requests.jsonl','modules/step03_target_page_qa.py','evaluation/evaluate_responses.py','prompts/doc_qa_prompt.txt']+[str(p.relative_to(ROOT)) for p in sorted((ROOT/'src/t019').glob('*.py'))]
     write(OUT/'experiment_freeze.json',dict(unix=time.time(),large_budget=large,n=80,arms=['A','B','C','D'],main_comparisons=['D-C','D-B'],file_sha256={p:sha(ROOT/p) for p in paths},model_files=read(OUT/'history_audit.json')['model_files'],git_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),formal_scores_seen=False,minimum_remaining_context=min(r['remaining'] for r in tokens),generation_requests=count('generation'),judge_requests=count('judge')))
     print(json.dumps(dict(frozen=True,large_budget=large,context_min=min(r['remaining'] for r in tokens))),flush=True)
 
@@ -100,12 +101,18 @@ def generate(smoke=False):
         disabled=[r for r in sm if not r['thinking']]
         passed=all('</think>' not in r['raw_content'] and '<think>' not in r['raw_content'] for r in disabled) and all('</think>' in r['raw_content'] or r['finish_reason']=='length' for r in enabled)
         write(OUT/'smoke_gate.json',dict(passed=passed,n=8,smoke_ids=sorted(smoke_ids),scores_seen=False,wall_seconds=time.time()-start,completion_tokens=sum(r['usage']['completion_tokens'] for r in sm)))
-        # Worst full-capacity forecast with actual batch throughput; no accuracy involved.
+        # Preflight-based mode-specific estimate; hard service watchdog remains the absolute bound.
         wall=time.time()-start;throughput=sum(r['usage']['completion_tokens'] for r in sm)/wall
-        remaining_tokens=sum(r['budget'] for r in requests if (r['sample_id'],r['arm']) not in {(x['sample_id'],x['arm']) for x in total})
+        capacity=read(OUT/'capacity_results.jsonl')
+        large=freeze['large_budget']
+        observations={t:[r['usage']['completion_tokens'] for r in capacity if r['budget']==large and r['thinking']==t]+[r['usage']['completion_tokens'] for r in sm if r['thinking']==t] for t in [False,True]}
+        per_mode={t:max(2048,sum(observations[t])/len(observations[t]))*1.5 for t in [False,True]}
+        remaining_requests=[r for r in requests if (r['sample_id'],r['arm']) not in {(x['sample_id'],x['arm']) for x in total}]
+        remaining_tokens=sum(min(r['budget'],per_mode[r['thinking']]) for r in remaining_requests)
+        remaining_max_tokens=sum(r['budget'] for r in remaining_requests)
         projected=remaining_tokens/throughput*1.2+180
         server=read(OUT/'server.json');available=14400-used()-(time.time()-server['launched_unix'])
-        write(OUT/'resource_projection.json',dict(fits=projected<available,throughput_tokens_per_second=throughput,remaining_max_completion_tokens=remaining_tokens,projected_remaining_seconds=projected,available_seconds=available,margin=1.2,cleanup_seconds=180,formal_scores_seen=False))
+        write(OUT/'resource_projection.json',dict(fits=projected<available,throughput_tokens_per_second=throughput,remaining_max_completion_tokens=remaining_max_tokens,estimated_completion_tokens=remaining_tokens,per_mode_projection_cap=per_mode,estimate_note='1.5x observed per-mode mean (floor2048), clipped by each request cap; then1.2x time, not an absolute worst-case bound. Four-hour watchdog enforces absolute budget.',projected_remaining_seconds=projected,available_seconds=available,margin=1.2,cleanup_seconds=180,formal_scores_seen=False))
         assert passed,'Smoke input/switch mapping unresolved'
     else:assert len(read(path))==320
 if __name__=='__main__':

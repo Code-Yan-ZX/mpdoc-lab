@@ -24,7 +24,7 @@ def main():
             if any(flags.values()):saved.append(dict(system=system,sample_id=r['sample_id'],source=str(source.relative_to(ROOT)),source_sha256=sha(source),**flags,predicted_answer=a,evidence_level='saved postprocessed prediction only; raw extraction span and finish unknown'))
         systems[system]=dict(n=len(rows),**counts)
     write(OUT/'historical_saved_answer_flags.jsonl',saved)
-    summary={k:sum(bool(r[k]) for r in traces) for k in ['final_complete','empty_answer','thinking_unfinished','no_final_answer','extraction_from_thinking','extraction_unclosed_tag','extraction_has_analysis_markup']}
+    summary={k:sum(bool(r[k]) for r in traces) for k in ['final_complete','empty_answer','thinking_unfinished','no_final_answer','extraction_from_thinking','extraction_from_scratchpad','extraction_from_analysis','extraction_unclosed_tag','extraction_has_analysis_markup']}
     summary.update(n=len(traces),length=sum(r['finish_reason']=='length' for r in traces),current_template_evidence_only='T018 actual stored QA requests did not override; frozen same template prepends think. Not inferred from T019 probes.')
     write(OUT/'history_extraction_summary.json',dict(T018_raw=summary,T002_T003_saved_only=systems))
     print(__import__('json').dumps(dict(T018=summary,saved=systems),ensure_ascii=False))

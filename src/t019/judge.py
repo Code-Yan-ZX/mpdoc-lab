@@ -71,6 +71,8 @@ def score(mode,workers):
                 label=f'{mode}:{row["sample_id"]}:{row["arm"]}:{attempt}'
                 s=process_item(item,wrapper(label),MODEL_NAME,exact,dq,512,0.,True)
                 assert s is not None
+                assert s.get('ground_truth')==row['input']['answer'],'GT resolution differs from frozen identity'
+                assert str(s.get('predicted_answer') or '')==text,'Actual judge text differs from extraction'
                 result=dict(s,**meta,new_judge_requests=attempt+1,conflicting_cache_labels=sorted(scores) if len(scores)>1 else [])
                 append(OUT/'score_attempts.jsonl',result)
                 if valid(result):break

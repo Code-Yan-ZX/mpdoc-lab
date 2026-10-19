@@ -15,3 +15,16 @@
 | 边界处理 | first answer→NA→visual→query/notes→首个Answer:→原文；不排思考；无闭标签end=-1丢末字符；无返回no_response | 同代码行为，历史每题是否触发U | 可从raw复算，主分不重写 | 预定义协议完整/思考未完/误取span，验证边界病例 |
 
 来源与哈希将存 results/T019/history_audit.json / evidence/；原始历史预测与评分不变。
+
+## 当前实测（正式判分前）
+
+- Qwen3.5-9B；vLLM **0.30.0** / transformers **5.17.0** / torch **2.13.0** / openai **3.19.2**；官方当前客户端环境transformers4.50.3/openai2.33.0，仅为当前环境观察，历史版本未锁定。17份模型/词表/模板文件SHA256见history_audit.json。
+- `/tokenize`三题逐项确认false前缀为`<|im_start|>assistant\n<think>\n\n</think>\n\n`，true及省略为`<|im_start|>assistant\n<think>\n`。6次实际生成通过：true均返回思考结束标记，false无生成think标签。不是用prompt模拟。
+- 无reasoning parser。返回message有`content`、`reasoning`等字段；当前reasoning=null，思考与最终内容都在content。usage.completion_tokens为整个生成，completion_tokens_details=null，不能虚构分开的收费量。容量预检的tokenize.count和生成usage.prompt_tokens逐一相等。
+- 当前vLLM源码get_max_tokens取`min(上下文剩余,请求上限,模型覆盖上限,平台上限)`；确有隐性压低风险，因此正式160种输入逐一验证上下文足够。源码/实际参数与请求共同核对，不以请求上限冒充实际生成余量。
+- T018完整320次QA raw离线审计（不新增调用）：148 length，121未见思考结束，168有最终闭合终答；原抽取起点在思考区240，50未闭合标签截段。该计数按预定义边界，不等于240条事实错误，病例另查。
+- T002/T003留存final_answer中分别417/354含`</think>`，说明确有思考片段进入部分历史留存预测；没有历史raw不能重建每条thinking开关、完整性或finish。不能将T019开关探针倒推为历史全部开启。
+
+接口与边界定义见extraction_contract_cases.json、toggle_gate.json；历史服务证据见historical_service_evidence.json，原QA/评价函数未修改。
+
+参考官方接口说明：[vLLM reasoning outputs](https://docs.vllm.ai/en/stable/features/reasoning_outputs/)、[Qwen3.5 vLLM recipe](https://github.com/vllm-project/recipes/blob/main/Qwen/Qwen3.5.md)。这些说明用于定位接口；本轮结论依据本地已安装0.30.0源码、实际tokenize与HTTP返回，不以在线新版本说明替代本地证据。
