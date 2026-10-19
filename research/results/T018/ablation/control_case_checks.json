@@ -1,0 +1,28 @@
+{
+  "manual_source_checks": [
+    {
+      "factor": "P1",
+      "sample_id": "mmlb-0416",
+      "direction": "new_win",
+      "pdf_pages_checked": [
+        12
+      ],
+      "findings": "Original physical p12 shows total sales 11 (2014) and 43 (2018), ratio43/11=3.91. Old actual input has no PNGs, empty page text and literal three-character summary ..., hence no document facts; new input adds PNGs2/7/12 and reaches a final3.91 answer. Old finish=length2048, new=stop1603. Original answer extractor captures quoted tags/analysis too; unchanged across arms.",
+      "limits": "One paired illustration, not a cause-prevalence estimate."
+    },
+    {
+      "factor": "P1",
+      "sample_id": "mmlb-0283",
+      "direction": "new_loss",
+      "pdf_pages_checked": [
+        2,
+        5
+      ],
+      "findings": "Both inputs include p2 listing five modules. Old images span all physical1..10; new has1/2/3/4/7. Physical p5 specifically implements reasoner with FLAN-T5 or InstructGPT; new removes this direct implementation evidence. Both share6607-character malformed summary including an assertion that four of five rely on LLMs and references to specialized QA for reasoner. Both finish=length2048; old mentions five LLM modules before truncation, new keeps seeking reasoner details. Original extractor returns long partial analysis.",
+      "limits": "p2 annotation alone does not establish all five LLM backbones; p5 is relevant additional evidence. Shared summary provides alternative clues and conflicting assertions. Page removal, conflict resolution and truncation are not separately isolated; do not attribute the loss solely to any one of them."
+    }
+  ],
+  "labels_only_from_gpt6luna": true,
+  "new_judge_requests": 0,
+  "new_generation_requests": 0
+}
