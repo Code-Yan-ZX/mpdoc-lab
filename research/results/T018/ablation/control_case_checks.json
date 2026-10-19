@@ -20,6 +20,30 @@
       ],
       "findings": "Both inputs include p2 listing five modules. Old images span all physical1..10; new has1/2/3/4/7. Physical p5 specifically implements reasoner with FLAN-T5 or InstructGPT; new removes this direct implementation evidence. Both share6607-character malformed summary including an assertion that four of five rely on LLMs and references to specialized QA for reasoner. Both finish=length2048; old mentions five LLM modules before truncation, new keeps seeking reasoner details. Original extractor returns long partial analysis.",
       "limits": "p2 annotation alone does not establish all five LLM backbones; p5 is relevant additional evidence. Shared summary provides alternative clues and conflicting assertions. Page removal, conflict resolution and truncation are not separately isolated; do not attribute the loss solely to any one of them."
+    },
+    {
+      "factor": "P2",
+      "sample_id": "mmlb-0259",
+      "direction": "new_win",
+      "pdf_pages_checked": [
+        11,
+        17,
+        21
+      ],
+      "findings": "p11 Prepaid ARPU2008: Telkomsel53, XL35, Indosat34.6, Smartfren21.5, hence XL is second. p17 Online Games row has GameQQ.net and Kotakgame.com. Reverse alphabetical list is XL/Kotakgame.com/GameQQ.net. p21 is Mobile E-commerce, with no corresponding Online Games row. Both actual arms contain the same11/17/21 PNGs; order11/17/21 versus11/21/17. Both finish length2048; partial outputs discuss image/summary conflicts.",
+      "limits": "No missing target evidence between arms. A changed binary label does not reveal which partial sentence determined the judge result; no general positive contribution established."
+    },
+    {
+      "factor": "P2",
+      "sample_id": "mmlb-0060",
+      "direction": "new_loss",
+      "pdf_pages_checked": [
+        6,
+        7,
+        15
+      ],
+      "findings": "p15 Vietnam iOS7 Q3 is19%. p7 global iOS groups Earlier8%, iOS8 41%, iOS9 51%; Earlier does not isolate iOS7. p6 is overall OS share, not global iOS7 adoption. Both arms receive all three same PNGs, in6/7/15 versus15/6/7 order. Both length2048. New partial reasoning equates Earlier with iOS7 to propose19−8=11pp, then recognizes that the grouping prevents an exact answer; extracted fragments differ.",
+      "limits": "These pages do not establish exact global iOS7, but uninspected alternative pages cannot certify whole-document absence. Preserve original NA GT and existing gpt6luna labels; do not self-rejudge or assign the discrepancy solely to ordering, truncation or extraction."
     }
   ],
   "labels_only_from_gpt6luna": true,

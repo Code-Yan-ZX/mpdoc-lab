@@ -3,29 +3,30 @@
   "primary_advantage_supported": true,
   "secondary_docmemo_advantage_unconfirmed": true,
   "primary_gate_robust_to_unresolved_judge_error": true,
-  "attribution_status": "not_validated_resource_budget_feasibility_stop",
-  "formal_factor_experiments_completed": 0,
-  "formal_factor_scores": 0,
+  "attribution_status": "two_frozen_factors_completed_contribution_unconfirmed",
+  "formal_factor_experiments_completed": 2,
+  "formal_factor_scores": 320,
   "completed_original_identity_scores": 3273,
-  "case_source_checks": 20,
+  "case_source_checks": 24,
   "frozen_factor_input_payloads": 320,
-  "actual_generation_payloads_audited": 5,
-  "actual_formal_QA_outputs_received": 0,
+  "actual_generation_payloads_audited": 326,
+  "actual_formal_QA_outputs_received": 320,
   "cancellation_terminal_records_are_executor_bookkeeping_not_server_responses": true,
   "cancelled_partial_tokens_and_outputs_unknown": true,
   "no_training_new_method_model_swap_dataset_expansion_or_T012_T013_work": true,
   "existing_prediction_evaluation_sources_unchanged": true,
   "preexisting_uncommitted_files_preserved": 7,
-  "own_service_sessions": 2,
+  "own_service_sessions": 3,
   "unique_GPU_ids": [
-    0
+    0,
+    1
   ],
   "all_own_process_groups_stopped": true,
   "own_port8041_closed": true,
-  "judge_requests": 2167,
-  "generation_requests": 5,
-  "gpu_service_seconds": 916.8164834976196,
-  "stop_reason": "Predeclared throughput rule: minimum32 paired cohort forecast43870.7s exceeds remaining20691.9s; upper budgets not exhausted.",
+  "judge_requests": 2476,
+  "generation_requests": 326,
+  "gpu_service_seconds": 4627.772560596466,
+  "stop_reason": "Both predeclared candidate factors failed the frozen main signal gate; no repeat or further factor/generation. Budgets not exhausted.",
   "evidence_files": [
     "metrics.json",
     "gate.json",
@@ -35,13 +36,69 @@
     "ablation/asset_recovery.json",
     "ablation/resource_stop.json",
     "budget.json",
-    "server_sessions.jsonl"
+    "server_sessions.jsonl",
+    "ablation/P1_metrics.json",
+    "ablation/P2_metrics.json",
+    "ablation/score_audit.json",
+    "ablation/final_decision.json",
+    "ablation/control_cases.json",
+    "ablation/control_case_checks.json",
+    "ablation/text_cache_audit.json",
+    "ablation/native_model_inventory.json",
+    "resume_retention_audit.json"
   ],
   "frozen_statistic_commit": "5f9fae0",
   "aggregate_quality_correction_commit": "f018c9c",
   "factor_freeze_commit": "a569a46",
   "physical_QA_request_code_commit": "31c7a7c",
-  "final_audit_unix": 1792341093.1552615,
-  "conservative_active_wall_seconds_before_publication": 4109.782945,
-  "external_resource_queue_seconds": 506.80056524276733
+  "final_audit_unix": 1792388070.7408724,
+  "conservative_active_wall_seconds_before_publication": 8545.086010456085,
+  "external_resource_queue_seconds": 506.80056524276733,
+  "discovery_cases": 20,
+  "validation_cases": 4,
+  "maximum_concurrent_own_GPUs": 1,
+  "GPU_sequence_note": "GPU0 during original shared-offload attempts, then GPU1 during user-requested native continuation; no simultaneous own services.",
+  "cumulative_active_time_ledger": "active_time.json",
+  "user_away_gap_excluded": true,
+  "continuation_pre_generation_commit": "2647363",
+  "P1_final_commit": "2f43d89",
+  "final_control_results": {
+    "P1": {
+      "n": 80,
+      "old_correct": 41,
+      "new_correct": 45,
+      "win": 12,
+      "loss": 8,
+      "delta_pp": 5.0,
+      "cluster_bootstrap_ci95_pp": [
+        -4.761904761904762,
+        14.925373134328359
+      ],
+      "cluster_bootstrap_ci97_5_pp": [
+        -6.097560975609756,
+        16.417910447761194
+      ],
+      "quality_pass": true,
+      "signal_pass": false
+    },
+    "P2": {
+      "n": 80,
+      "old_correct": 54,
+      "new_correct": 52,
+      "win": 3,
+      "loss": 5,
+      "delta_pp": -2.5,
+      "cluster_bootstrap_ci95_pp": [
+        -8.75,
+        3.5294117647058822
+      ],
+      "cluster_bootstrap_ci97_5_pp": [
+        -9.722222222222221,
+        4.109589041095891
+      ],
+      "quality_pass": true,
+      "signal_pass": false
+    }
+  },
+  "publication_time_allowance_seconds": 180
 }

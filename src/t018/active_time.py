@@ -13,7 +13,7 @@ def active_seconds():
     ledger=json.loads(path.read_text())
     return ledger['previous_active_seconds']+sum(
         (segment.get('ended_unix') or time.time())-segment['started_unix']
-        for segment in ledger['continuation_segments'])
+        for segment in ledger['continuation_segments'])+ledger.get('publication_allowance_seconds',0)
 
 
 def enforce():

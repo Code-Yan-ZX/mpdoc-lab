@@ -18,6 +18,7 @@ def main():
     assert len(starts)==sum(r['event']=='request_start' for r in events)<=400
     assert len(ends)==sum(r['event']=='request_end' for r in events)
     assert set(starts)==set(ends)
+    assert set(starts)==set(range(1,len(starts)+1))
     for rid,r in starts.items():
         payload=copy.deepcopy(r['payload'])
         assets={a['sha256']:a for a in r['assets']}

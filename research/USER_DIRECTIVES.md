@@ -56,3 +56,5 @@ below are historical. Current reconciled findings: [experiment review](reports/E
 > 现在显卡空了 你查清楚呢。
 
 核实GPU1、2空闲；仅用GPU1在原累计预算内继续已冻结P1/P2双臂验证，不开发新方法。暂停间隔单列，保留此前取消记录和所有评分。执行补充见 [T018_resume.md](protocols/T018_resume.md)。
+
+T018续跑完成：P1/P2各80题双臂新生成，+5.00pp CI[−4.76,14.93]及−2.50pp CI[−8.75,3.53]均未确认贡献，按两因素停止条件结束；原预算合计2476次裁判、326次生成、77.13分钟服务，GPU1及自建进程组已释放。主优势+4.31pp结论不变，保留全部旧记录；无新方法。报告 [T018_report.md](reports/T018_report.md)。

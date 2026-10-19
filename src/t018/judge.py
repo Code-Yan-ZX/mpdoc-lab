@@ -116,7 +116,7 @@ def snapshot(journal,stage,planned=0):
         resource_wait_note='Observed queue interval before first owned service launch; concurrent CPU work continues. Warmups charged separately to GPU service. No time subtracted from conservative active upper bound; raw availability timeline retained.',
         elapsed_wall_seconds=(datetime.now(timezone.utc)-datetime.fromisoformat(STARTED_AT)).total_seconds(),
         cumulative_active_seconds=active_seconds(),
-        active_time_upper_bound='Original completed 4208s plus all continuation wall time, including API latency. User-away gap excluded explicitly in active_time.json.',
+        active_time_upper_bound='Original completed4208s plus continuation wall time, including API latency, and explicit publication allowance when closed; user-away gap excluded in active_time.json.',
         active_time_limit_seconds=43200,
         server_internal_retries='Unknown; not exposed by relay. Client HTTP attempts strictly logged, SDK retries=0.',
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())

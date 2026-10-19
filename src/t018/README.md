@@ -18,6 +18,10 @@ TASK_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 "$TASK_PY" -m src.t018.study analyze
 "$TASK_PY" -m src.t018.audit
 "$TASK_PY" -m src.t018.factor_audit
+"$TASK_PY" -m src.t018.factor_analyze P1
+"$TASK_PY" -m src.t018.factor_analyze P2
+"$TASK_PY" -m src.t018.factor_score_audit
+"$TASK_PY" -m src.t018.resume_audit
 "$TASK_PY" -m src.t018.restore_assets --restore --roundtrip
 ```
 
@@ -44,11 +48,21 @@ and is explicitly bounded under both 0/1 assignments; these hypothetical assignm
 overwrite official scores. All confidence intervals are benchmark-internal, retained-prediction
 comparisons rather than evidence of across-generation repeatability.
 
+Stage two is complete: P1 old/new41/45 of80, delta+5.0pp, document95%CI[-4.76,14.93];
+P2 old/new54/52 of80, delta-2.5pp, CI[-8.75,3.53]. Neither passed the frozen97.5%
+main signal gate, so neither repeat was triggered and no further factor/generation was run.
+This is unconfirmed contribution, not equivalence or method invalidity. All320 actual QA
+outputs and320 factor score rows are preserved;309 judge HTTP attempts were new and11
+scores were exactly reused. The source of the retained47-row advantage remains unresolved.
+
 Stage two was initially stopped by a predeclared throughput forecast on a shared CPU-offload
 service. Its four cancelled requests and original `resource_stop.json` remain historical evidence,
 not QA outputs or accuracy labels. After the user reported free GPUs, the continuation protocol
 `research/protocols/T018_resume.md` resumed the original full80 cohorts on GPU1. The original
-2600/400 request caps and six-hour service cap continue across both runs. `active_time.json`
+2600/400 request caps and six-hour service cap continue across both runs. Completed totals:
+2476 judge attempts,326 generation attempts (320 QA,2 capacity,4 prior cancellations),
+4627.77 service seconds. All owned groups/port8041 are stopped; GPU0 then GPU1 were used
+sequentially, with maximum one owned GPU at a time. `active_time.json`
 carries the original4208 active seconds and explicitly excludes the user-away gap.
 
 The controlled execution commands below issue real model requests; they are conditional branches,
