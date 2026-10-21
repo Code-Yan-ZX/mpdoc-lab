@@ -1,0 +1,50 @@
+{
+  "pid": 1803782,
+  "start_ticks": 262113939,
+  "pgid": 1803782,
+  "command": [
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python3.10",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/vllm",
+    "serve",
+    "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+    "--served-model-name",
+    "docmemo-model",
+    "--max-model-len",
+    "131072",
+    "--gpu-memory-utilization",
+    ".80",
+    "--max-num-seqs",
+    "8",
+    "--max-num-batched-tokens",
+    "8192",
+    "--limit-mm-per-prompt",
+    "{\"image\":512}",
+    "--trust-remote-code",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8045"
+  ],
+  "gpu": 2,
+  "port": 8045,
+  "state": "running",
+  "launched_unix": 1792596784.8647385,
+  "gpu_before": "0, 13480, 92\n1, 40694, 100\n2, 17, 0\n",
+  "context": 131072,
+  "max_tokens": 16384,
+  "native_thinking": false,
+  "reasoning_parser": null,
+  "CUDA_VISIBLE_DEVICES": "2",
+  "wrapper_pid": 1803773,
+  "wrapper_identity": {
+    "start_ticks": 262113915,
+    "pgid": 1803773,
+    "command": [
+      "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+      "scripts/t021_replica_runtime.py",
+      "serve"
+    ]
+  },
+  "source_record": "/home/yzx/doct/mpdoc-lab/research/results/T021/server.json",
+  "log": "/home/yzx/doct/mpdoc-lab/research/results/T021/scaling/gpu2_server.log"
+}

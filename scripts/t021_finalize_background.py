@@ -58,6 +58,12 @@ def main():
     if not completion.get('generation_and_grading_finished') or completion.get('analyzer_exit_code'):
         raise RuntimeError('Driver did not complete all baselines and judgments')
     subprocess.run([PY,'-m','src.t021.report','--final'], cwd=ROOT, check=True)
+    if (OUT/'scaling/gpu2_server.json').exists():
+        subprocess.run([PY,'scripts/t021_scaling_report.py'], cwd=ROOT, check=True)
+        replica = json.loads(subprocess.check_output(
+            [PY,'scripts/t021_replica_runtime.py','status'], cwd=ROOT, text=True))
+        if replica.get('live'):
+            raise RuntimeError('GPU 2 replica is still live; do not publish before release')
     if command('git','branch','--show-current') != branch:
         raise RuntimeError('Working branch changed; results remain local')
     if subprocess.run(['git','diff','--cached','--quiet'], cwd=ROOT).returncode:

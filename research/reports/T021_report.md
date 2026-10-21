@@ -1,7 +1,7 @@
 # T021：统一配置新基线
 
-- 状态：RUNNING；报告生成：2026-10-21 18:00:57 CST。
-- 仓库提交：`491f10f635a3ffa403473c9fdbb85107de8ce89d`；实际执行源码以 `run_freeze.json` 的摘要为准。
+- 状态：RUNNING；报告生成：2026-10-21 23:49:52 CST。
+- 仓库提交：`fcac508bac2421ac4dd95a92fd616236f9d3bf94`；实际执行源码以 `run_freeze.json` 的摘要为准。
 - GPU：1；尚未确认本次服务释放；不标记DONE。
 
 ## SUMMARY
@@ -12,14 +12,14 @@ Qwen3.5-9B、原生thinking关闭、输出上限16384、上下文131072；同一
 
 ## RESULTS
 
-进度快照：2026-10-21 18:00:57 CST，来源 [progress.json](../results/T021/progress.json)。以下为快照计数。
+进度快照：2026-10-21 23:49:52 CST，来源 [progress.json](../results/T021/progress.json)。以下为快照计数。
 
 | 方法 | smoke生成/6 | 正式生成/计划 | 正式已评分 |
 |---|---:|---:|---:|
-| SD | 6/6 | 6/1091 | 4 |
-| SDP | 6/6 | 7/1091 | 5 |
-| DocMemo | 6/6 | 5/1091 | 4 |
-| DocLens | 6/6 | 0/200 | 0 |
+| SD | 6/6 | 357/1091 | 355 |
+| SDP | 6/6 | 381/1091 | 379 |
+| DocMemo | 6/6 | 283/1091 | 283 |
+| DocLens | 6/6 | 117/200 | 116 |
 
 Smoke执行门：通过，来源 [smoke_gate.json](../results/T021/smoke_gate.json)；该门检查执行完整性，不以准确率选配置。
 
@@ -54,3 +54,40 @@ python -m src.t021.report
 ## QUESTIONS
 
 无新增用户确认请求；未完成阶段保持未完成状态。
+
+<!-- T021_GPU2_SCALING_BEGIN -->
+## GPU 2 并行运行补记
+
+更新：2026-10-21 23:51:12 CST。迁移状态：`migrated_running`。
+
+2026-10-21 用户追加授权使用空闲显卡。GPU 1 / 8044 继续 SD、SDP、DocLens；GPU 2 / 8045 接续 DocMemo 未完成题。
+新增服务从原服务记录复制 Qwen3.5-9B 启动命令，仅改端口并指定 GPU 2；模型别名、131072 上下文、16384 输出上限、原生 thinking 关闭、方法流程、提示词、样本身份及评分契约保持原配置。
+GPU2先处理与原卡已完成及当前题互斥的807题；原卡当前题自然收尾后，在完整样本边界恢复普通账本，再持续归并新分片的原始完整行。原轨迹和账本保留；分区、迁移与源码摘要核验见 `scaling/remainder_partition.json`、`scaling/migration.json`、`scaling/merge_offsets.json`。正文单卡字段来自原渲染器，本节补充此次双卡资源变更。
+
+切换：2026-10-21 23:49:58 CST；GPU 2 worker 启动：2026-10-21 23:43:43 CST；DocMemo 切换前已完成 284 题、剩余 807 题。
+
+| 服务 | 进程状态 | 累计 GPU 服务占用秒 | 已归档会话 |
+|---|---|---:|---:|
+| GPU 1 | 运行中 | 23078.9 | 0 |
+| GPU 2 | 运行中 | 1088.1 | 0 |
+
+两卡占用分别计算；运行中数字含截至更新时间的本会话。两卡秒数之和为 GPU 时间，不等同实验墙钟时间。缺少释放会话时不推断其完整占用。
+
+| 正式生成服务 | 已开始/已结束调用 | 未结束调用 | 已知输入/输出 tokens | 已结束但 usage 未知 | HTTP 耗时合计秒 |
+|---|---:|---:|---:|---:|---:|
+| GPU 1 | 3259/3256 | 3 | 35575073/3158591 | 35 | 81802.0 |
+| GPU 2 | 23/22 | 1 | 299128/13509 | 0 | 297.3 |
+
+调用与 tokens 合并正式请求账本及 `scaling/fresh_docmemo_shard/requests.jsonl`，按 request_id 去重后以实际 8044/8045 URL 归属；归并前也计入新卡调用。未知 usage 和未结束请求单列。HTTP 并发耗时之和不充当 GPU 占用。预检、smoke、裁判和最初传输事故成本仍按主报告原账本另列，未并入本表。
+
+| 方法 | 迁移前完成题/小时 | 迁移后完成题/小时 | 迁移后观察完成题/秒数 |
+|---|---:|---:|---:|
+| SD | 62.0 | 未知 | 未知/未知 |
+| SDP | 70.0 | 未知 | 未知/未知 |
+| DocMemo | 46.0 | 80.2 | 10/449 |
+| DocLens | 18.0 | 未知 | 未知/未知 |
+
+迁移后观察至少满 300 秒才显示速度。前后题目、负载与并发构成不同，以上只是实际吞吐快照；不预设加卡使速度翻倍，也不据此给出严格因果加速比。
+
+资源与操作依据：`scaling/gpu2_server.json`、两卡各自 `server_sessions.jsonl` / `runtime_completion.json`、`scaling/gpu2_occupancy.jsonl`、`scaling/migration.json` 和 `scaling/throughput.json`。
+<!-- T021_GPU2_SCALING_END -->
