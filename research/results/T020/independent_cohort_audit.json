@@ -1,0 +1,1660 @@
+{
+  "audit_version": "T020_independent_cohort_v1",
+  "created_utc": "2026-10-21T07:28:10.960564+00:00",
+  "passed": true,
+  "scope": "CPU-only metadata, deterministic cohort, legacy log/PDF source-binding audit; no model, GPU or accuracy judgment",
+  "n": 60,
+  "strata": {
+    "multi": 24,
+    "NA": 20,
+    "single": 16
+  },
+  "documents_n": 43,
+  "seed": 20261021,
+  "selection_reproduced": true,
+  "selection": [
+    {
+      "group": "multi",
+      "eligible": 225,
+      "priority_pool": 99,
+      "priority_selected": 16,
+      "n": 24
+    },
+    {
+      "group": "single",
+      "eligible": 294,
+      "priority_pool": 113,
+      "priority_selected": 8,
+      "n": 16
+    },
+    {
+      "group": "NA",
+      "eligible": 138,
+      "priority_pool": 72,
+      "priority_selected": 8,
+      "n": 20
+    }
+  ],
+  "selection_uses_new_method_scores": false,
+  "selection_answer_use": "Only fixed answerability strata via exact Not answerable label; annotated evidence-page count only defines single/multi strata. Neither legacy answers nor accuracy labels determine selection.",
+  "prior_small_development_overlap": {
+    "T015": {
+      "n": 240,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 35
+    },
+    "T016": {
+      "n": 80,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 21
+    },
+    "T017": {
+      "n": 240,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 35
+    },
+    "T018_P1": {
+      "n": 80,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 14
+    },
+    "T018_P2": {
+      "n": 80,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 20
+    },
+    "T019": {
+      "n": 80,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 20
+    },
+    "T019_capacity": {
+      "n": 5,
+      "sample_id_overlap": [],
+      "full_identity_overlap": [],
+      "identity_to_current_sample_id_mismatches": [],
+      "document_overlap_n": 1
+    }
+  },
+  "T018_full_history_identity_overlap_n": 60,
+  "T018_discovery_document_overlap": [
+    "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+    "2311.16502v3.pdf",
+    "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+    "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+    "PH_2016.06.08_Economy-Final.pdf",
+    "e79deb02a0c0e87511080836c5d4347b.pdf"
+  ],
+  "known_case_sample_overlap": [],
+  "notes": [
+    "T016 has no cohort.jsonl; prepare.py falls back to T015 IDs for its T016 exclusion/overlap field. Independent audit uses the actual T016 manifest (80 rows). This does not change sampling because all T015 IDs are already excluded; true T016 overlap is also zero.",
+    "No sample overlap with prior small cohorts does not imply held-out independence. Six T018 discovery PDFs and the entire T018 historical corpus overlap; this is development diagnosis.",
+    "Page IDs are 1-based physical PDF positions; renderer uses load_page(p-1), sorted unique valid IDs. Printed page numbers may differ.",
+    "This audit binds planned/selected pages to source PDFs, not future HTTP image bytes. Per-request rendering/image mapping needs separate runtime audit.",
+    "Historical raw QA prompt/token usage is unavailable; matching persisted legacy final_answer to the single log QA is source binding, not proof the historical answer was clean."
+  ],
+  "source_hashes": {
+    "research/results/T020/cohort.jsonl": "0d20f2ca0b51ab5f7dae45e591ca6d2dd01c667bcf36ef1795c2fed1b44f3fc6",
+    "research/results/T020/manifest.json": "e71f472b23a53603c954ccc6b7d6b5da19f19a6e98ae8706744fb50bc8492c57",
+    "src/t020/prepare.py": "9e46f615e06c1751d718812a2ac41d835d3fb921df09d48d5acc1eadcd244786",
+    "src/t017/study.py": "809219ec4c5610a0d4b6fa7fd97e9be787716baf1f7ea5363f6b8f69605eb9ee",
+    "modules/step03_target_page_qa.py": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633",
+    "research/results/T020/independent_cohort_audit_source.py": "d30c456707c48a162047017300fbab92ad687cbff5a26ff1873fbac1ec1ddb53"
+  },
+  "source_bindings": [
+    {
+      "sample_id": "mmlb-0004",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "pdf_sha256": "10e57152f44d1a2b2d5325c4aafec4970b573b672ab253fb233731f327e7856c",
+      "pdf_pages": 23,
+      "input_log_line": 161,
+      "first_retrieval_log_line": 170,
+      "only_qa_log_line": 180,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0007",
+      "doc_id": "Independents-Report.pdf",
+      "pdf_sha256": "bc1d3a07194f0423b4c2771bbb9bea45f80863518734fff7dab0930a6b467858",
+      "pdf_pages": 23,
+      "input_log_line": 279,
+      "first_retrieval_log_line": 288,
+      "only_qa_log_line": 298,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        4,
+        5,
+        22,
+        3
+      ],
+      "first_nine_then_renderer_pages": [
+        3,
+        4,
+        5,
+        22
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0011",
+      "doc_id": "Independents-Report.pdf",
+      "pdf_sha256": "bc1d3a07194f0423b4c2771bbb9bea45f80863518734fff7dab0930a6b467858",
+      "pdf_pages": 23,
+      "input_log_line": 435,
+      "first_retrieval_log_line": 444,
+      "only_qa_log_line": 454,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        15,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        19,
+        20,
+        3,
+        5,
+        6,
+        7,
+        8,
+        16,
+        18,
+        22
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        20
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0043",
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "pdf_sha256": "2495123a46df51c4c552350d7bdaefc5a3f0dfb5f16d5b741b65b9bd7126f547",
+      "pdf_pages": 63,
+      "input_log_line": 1683,
+      "first_retrieval_log_line": 1692,
+      "only_qa_log_line": 1702,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        12,
+        56,
+        13
+      ],
+      "first_nine_then_renderer_pages": [
+        12,
+        13,
+        56
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0073",
+      "doc_id": "2401.18059v1.pdf",
+      "pdf_sha256": "01319e2e6e6ecfd504ee1bbda41d023f9e060bd3505ab3c161baa1d6d696cf75",
+      "pdf_pages": 23,
+      "input_log_line": 2853,
+      "first_retrieval_log_line": 2862,
+      "only_qa_log_line": 2872,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        1,
+        2
+      ],
+      "first_nine_then_renderer_pages": [
+        1,
+        2
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0078",
+      "doc_id": "2312.10997v5.pdf",
+      "pdf_sha256": "396a0fadeb4cd40f5c8ccc36b73a0815f6cb4d7f6bfa53b6c48c1f9aba7c7e02",
+      "pdf_pages": 21,
+      "input_log_line": 3048,
+      "first_retrieval_log_line": 3057,
+      "only_qa_log_line": 3067,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        8,
+        16,
+        19,
+        20
+      ],
+      "first_nine_then_renderer_pages": [
+        6,
+        8,
+        16,
+        19,
+        20
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0085",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "pdf_sha256": "2d5559e514dc54f616ffea8d8e054117e32da672bdbf9797883dd815fa990ee5",
+      "pdf_pages": 42,
+      "input_log_line": 3321,
+      "first_retrieval_log_line": 3330,
+      "only_qa_log_line": 3340,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        16,
+        15,
+        38,
+        39,
+        40,
+        41
+      ],
+      "first_nine_then_renderer_pages": [
+        15,
+        16,
+        38,
+        39,
+        40,
+        41
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0101",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "pdf_sha256": "c99d936c7f64f74a7d62b99120eae3c005e0f3dc69d67a07569cc1730570cadc",
+      "pdf_pages": 27,
+      "input_log_line": 3945,
+      "first_retrieval_log_line": 3954,
+      "only_qa_log_line": 3964,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        22,
+        5
+      ],
+      "first_nine_then_renderer_pages": [
+        5,
+        22
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0103",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "pdf_sha256": "c99d936c7f64f74a7d62b99120eae3c005e0f3dc69d67a07569cc1730570cadc",
+      "pdf_pages": 27,
+      "input_log_line": 4023,
+      "first_retrieval_log_line": 4032,
+      "only_qa_log_line": 4042,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        10,
+        17,
+        12,
+        7,
+        8,
+        14,
+        16
+      ],
+      "first_nine_then_renderer_pages": [
+        7,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0113",
+      "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+      "pdf_sha256": "a1d2be648c1752c4ec86c398ae3e199fd0976a61c4fcd4060a5497750425b461",
+      "pdf_pages": 40,
+      "input_log_line": 4413,
+      "first_retrieval_log_line": 4422,
+      "only_qa_log_line": 4432,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        14,
+        21,
+        31,
+        33
+      ],
+      "first_nine_then_renderer_pages": [
+        6,
+        14,
+        21,
+        31,
+        33
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0116",
+      "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+      "pdf_sha256": "a1d2be648c1752c4ec86c398ae3e199fd0976a61c4fcd4060a5497750425b461",
+      "pdf_pages": 40,
+      "input_log_line": 4530,
+      "first_retrieval_log_line": 4539,
+      "only_qa_log_line": 4549,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        22,
+        7
+      ],
+      "first_nine_then_renderer_pages": [
+        7,
+        22
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0142",
+      "doc_id": "efd88e41c5f2606c57929cac6c1c0605.pdf",
+      "pdf_sha256": "6c5b29bf0cba703de3ce7baa19aaf61771596e906d388cee5fb40a1bda740d18",
+      "pdf_pages": 20,
+      "input_log_line": 5555,
+      "first_retrieval_log_line": 5564,
+      "only_qa_log_line": 5574,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        1,
+        3,
+        6,
+        9,
+        11,
+        15,
+        18,
+        20
+      ],
+      "first_nine_then_renderer_pages": [
+        1,
+        3,
+        6,
+        9,
+        11,
+        15,
+        18,
+        20
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0196",
+      "doc_id": "guojixueshengshenghuozhinanyingwen9.1.pdf",
+      "pdf_sha256": "b82471e5adf0c53bfeebddedf382cf81ee4ee2e3d8f4b21829adf525e7374463",
+      "pdf_pages": 40,
+      "input_log_line": 7681,
+      "first_retrieval_log_line": 7690,
+      "only_qa_log_line": 7700,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        34,
+        2,
+        19,
+        23
+      ],
+      "first_nine_then_renderer_pages": [
+        2,
+        19,
+        23,
+        34
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0217",
+      "doc_id": "05-03-18-political-release.pdf",
+      "pdf_sha256": "a1d9fc716060605412a10127c4e158febc9e2ae13af04cbcf88bcc789c474d49",
+      "pdf_pages": 17,
+      "input_log_line": 8500,
+      "first_retrieval_log_line": 8509,
+      "only_qa_log_line": 8519,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        12,
+        11,
+        16,
+        17
+      ],
+      "first_nine_then_renderer_pages": [
+        11,
+        12,
+        16,
+        17
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0218",
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "pdf_sha256": "11fc8671985f4a810ed635ba2df7ae29c2fc0632de230b2a02386b2fbad08103",
+      "pdf_pages": 27,
+      "input_log_line": 8539,
+      "first_retrieval_log_line": 8548,
+      "only_qa_log_line": 8558,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        2,
+        7,
+        16,
+        8,
+        3,
+        4,
+        14
+      ],
+      "first_nine_then_renderer_pages": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        14,
+        16
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0224",
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "pdf_sha256": "11fc8671985f4a810ed635ba2df7ae29c2fc0632de230b2a02386b2fbad08103",
+      "pdf_pages": 27,
+      "input_log_line": 8773,
+      "first_retrieval_log_line": 8782,
+      "only_qa_log_line": 8792,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        8,
+        9,
+        10,
+        17,
+        18,
+        19,
+        20
+      ],
+      "first_nine_then_renderer_pages": [
+        8,
+        9,
+        10,
+        17,
+        18,
+        19,
+        20
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0228",
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "pdf_sha256": "11fc8671985f4a810ed635ba2df7ae29c2fc0632de230b2a02386b2fbad08103",
+      "pdf_pages": 27,
+      "input_log_line": 8929,
+      "first_retrieval_log_line": 8938,
+      "only_qa_log_line": 8948,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        8,
+        9,
+        10,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25
+      ],
+      "first_nine_then_renderer_pages": [
+        8,
+        9,
+        10,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0231",
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "pdf_sha256": "004b6c63f504f3868b678e04339be94361434e405ff2cf54fbf84e894a71183c",
+      "pdf_pages": 16,
+      "input_log_line": 9046,
+      "first_retrieval_log_line": 9055,
+      "only_qa_log_line": 9065,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        16,
+        2,
+        12,
+        1
+      ],
+      "first_nine_then_renderer_pages": [
+        1,
+        2,
+        12,
+        16
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0232",
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "pdf_sha256": "004b6c63f504f3868b678e04339be94361434e405ff2cf54fbf84e894a71183c",
+      "pdf_pages": 16,
+      "input_log_line": 9085,
+      "first_retrieval_log_line": 9094,
+      "only_qa_log_line": 9104,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        1,
+        8,
+        14
+      ],
+      "first_nine_then_renderer_pages": [
+        1,
+        8,
+        14
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0274",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "pdf_sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+      "pdf_pages": 196,
+      "input_log_line": 10724,
+      "first_retrieval_log_line": 10733,
+      "only_qa_log_line": 10743,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        16
+      ],
+      "first_nine_then_renderer_pages": [
+        16
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0279",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "pdf_sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+      "pdf_pages": 196,
+      "input_log_line": 10919,
+      "first_retrieval_log_line": 10928,
+      "only_qa_log_line": 10938,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        108,
+        127,
+        128,
+        132
+      ],
+      "first_nine_then_renderer_pages": [
+        108,
+        127,
+        128,
+        132
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0297",
+      "doc_id": "2305.13186v3.pdf",
+      "pdf_sha256": "84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac",
+      "pdf_pages": 27,
+      "input_log_line": 11621,
+      "first_retrieval_log_line": 11630,
+      "only_qa_log_line": 11640,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        1,
+        2,
+        4
+      ],
+      "first_nine_then_renderer_pages": [
+        1,
+        2,
+        4
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0305",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "pdf_sha256": "a3dfbac95e5c99ea9aa9fb830bd5f338d3278c7df28a775bc314acedc22b20d5",
+      "pdf_pages": 40,
+      "input_log_line": 11933,
+      "first_retrieval_log_line": 11942,
+      "only_qa_log_line": 11952,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        23,
+        22,
+        20
+      ],
+      "first_nine_then_renderer_pages": [
+        20,
+        22,
+        23
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0323",
+      "doc_id": "obs-productdesc-en.pdf",
+      "pdf_sha256": "67356c31d3733fc786b769a585ee7a2e8aae4e98b0dc113e8511d45832c099e9",
+      "pdf_pages": 65,
+      "input_log_line": 12655,
+      "first_retrieval_log_line": 12664,
+      "only_qa_log_line": 12674,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        7,
+        8,
+        23
+      ],
+      "first_nine_then_renderer_pages": [
+        7,
+        8,
+        23
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0324",
+      "doc_id": "obs-productdesc-en.pdf",
+      "pdf_sha256": "67356c31d3733fc786b769a585ee7a2e8aae4e98b0dc113e8511d45832c099e9",
+      "pdf_pages": 65,
+      "input_log_line": 12694,
+      "first_retrieval_log_line": 12703,
+      "only_qa_log_line": 12713,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        12,
+        37,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        4
+      ],
+      "first_nine_then_renderer_pages": [
+        12,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0326",
+      "doc_id": "obs-productdesc-en.pdf",
+      "pdf_sha256": "67356c31d3733fc786b769a585ee7a2e8aae4e98b0dc113e8511d45832c099e9",
+      "pdf_pages": 65,
+      "input_log_line": 12772,
+      "first_retrieval_log_line": 12781,
+      "only_qa_log_line": 12791,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        22,
+        21
+      ],
+      "first_nine_then_renderer_pages": [
+        21,
+        22
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0327",
+      "doc_id": "obs-productdesc-en.pdf",
+      "pdf_sha256": "67356c31d3733fc786b769a585ee7a2e8aae4e98b0dc113e8511d45832c099e9",
+      "pdf_pages": 65,
+      "input_log_line": 12811,
+      "first_retrieval_log_line": 12820,
+      "only_qa_log_line": 12830,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "first_nine_then_renderer_pages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0340",
+      "doc_id": "welcome-to-nus.pdf",
+      "pdf_sha256": "7dea5266e6c8eaa3e3549c6796dfab684cc7fa808e14386d6cf1e413479a61b3",
+      "pdf_pages": 24,
+      "input_log_line": 13318,
+      "first_retrieval_log_line": 13327,
+      "only_qa_log_line": 13337,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        19,
+        20,
+        21
+      ],
+      "first_nine_then_renderer_pages": [
+        19,
+        20,
+        21
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0388",
+      "doc_id": "e79deb02a0c0e87511080836c5d4347b.pdf",
+      "pdf_sha256": "ca33492fafca0831b1a248f5ce5e8015cbe1f858100e8ebce55c7224f32a175e",
+      "pdf_pages": 17,
+      "input_log_line": 15223,
+      "first_retrieval_log_line": 15237,
+      "only_qa_log_line": 15247,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [],
+      "first_nine_then_renderer_pages": [],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0400",
+      "doc_id": "e79deb02a0c0e87511080836c5d4347b.pdf",
+      "pdf_sha256": "ca33492fafca0831b1a248f5ce5e8015cbe1f858100e8ebce55c7224f32a175e",
+      "pdf_pages": 17,
+      "input_log_line": 15702,
+      "first_retrieval_log_line": 15716,
+      "only_qa_log_line": 15726,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [],
+      "first_nine_then_renderer_pages": [],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0437",
+      "doc_id": "SnapNTell.pdf",
+      "pdf_sha256": "595241adee0bb0612dc89c287240b8c8b59d1c7f15fe6c15b04e7e43d722a1b9",
+      "pdf_pages": 20,
+      "input_log_line": 17155,
+      "first_retrieval_log_line": 17164,
+      "only_qa_log_line": 17174,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        5,
+        16,
+        2,
+        17,
+        18
+      ],
+      "first_nine_then_renderer_pages": [
+        2,
+        5,
+        16,
+        17,
+        18
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0460",
+      "doc_id": "STEPBACK.pdf",
+      "pdf_sha256": "1068e568b292ce57a6e980eab659fd084eb8a3c03bcedb2164cafc35337b5ad2",
+      "pdf_pages": 36,
+      "input_log_line": 18054,
+      "first_retrieval_log_line": 18063,
+      "only_qa_log_line": 18073,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        12,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "first_nine_then_renderer_pages": [
+        6,
+        12,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0484",
+      "doc_id": "camry_ebrochure.pdf",
+      "pdf_sha256": "d3f8049bc0c48b735b7c4e0d6399ed9e8188afd332f58829f44e1c39cfb13528",
+      "pdf_pages": 26,
+      "input_log_line": 18990,
+      "first_retrieval_log_line": 18999,
+      "only_qa_log_line": 19009,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        14,
+        4,
+        5,
+        15,
+        16
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        5,
+        14,
+        15,
+        16
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0525",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "pdf_sha256": "8d5e3496c76816158c84abc2155284bae16f713c7501bf8da10e58a2bf871374",
+      "pdf_pages": 25,
+      "input_log_line": 20592,
+      "first_retrieval_log_line": 20601,
+      "only_qa_log_line": 20611,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        15,
+        18,
+        19,
+        16,
+        8,
+        9
+      ],
+      "first_nine_then_renderer_pages": [
+        8,
+        9,
+        15,
+        16,
+        18,
+        19
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0563",
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "pdf_sha256": "67a67fe7666cc3ffdf8517220eed96b1f6b180b25bea2f2761f9d957d460a619",
+      "pdf_pages": 28,
+      "input_log_line": 22076,
+      "first_retrieval_log_line": 22085,
+      "only_qa_log_line": 22095,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        2,
+        11,
+        12,
+        24,
+        25
+      ],
+      "first_nine_then_renderer_pages": [
+        2,
+        11,
+        12,
+        24,
+        25
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0564",
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "pdf_sha256": "67a67fe7666cc3ffdf8517220eed96b1f6b180b25bea2f2761f9d957d460a619",
+      "pdf_pages": 28,
+      "input_log_line": 22115,
+      "first_retrieval_log_line": 22124,
+      "only_qa_log_line": 22134,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        15,
+        16,
+        21,
+        23
+      ],
+      "first_nine_then_renderer_pages": [
+        15,
+        16,
+        21,
+        23
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0570",
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "pdf_sha256": "6fff1e95a1b944a416a0b4e5d9d4112b9716106cfdd16c3b2b21d9bca8b6bafa",
+      "pdf_pages": 105,
+      "input_log_line": 22349,
+      "first_retrieval_log_line": 22358,
+      "only_qa_log_line": 22368,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        82,
+        83,
+        14,
+        71,
+        78,
+        76,
+        8,
+        80
+      ],
+      "first_nine_then_renderer_pages": [
+        8,
+        14,
+        71,
+        76,
+        78,
+        80,
+        82,
+        83
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0574",
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "pdf_sha256": "6fff1e95a1b944a416a0b4e5d9d4112b9716106cfdd16c3b2b21d9bca8b6bafa",
+      "pdf_pages": 105,
+      "input_log_line": 22505,
+      "first_retrieval_log_line": 22514,
+      "only_qa_log_line": 22524,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        18,
+        25,
+        31,
+        32,
+        37,
+        38,
+        41,
+        42,
+        44
+      ],
+      "first_nine_then_renderer_pages": [
+        18,
+        25,
+        31,
+        32,
+        37,
+        38,
+        41,
+        42,
+        44
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0577",
+      "doc_id": "e639029d16094ea71d964e2fb953952b.pdf",
+      "pdf_sha256": "773e1fc44166300d1473853e48b2b0c3f16164e3e125b52db8c616a34fdf8ea7",
+      "pdf_pages": 20,
+      "input_log_line": 22622,
+      "first_retrieval_log_line": 22631,
+      "only_qa_log_line": 22641,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        9,
+        5,
+        8
+      ],
+      "first_nine_then_renderer_pages": [
+        5,
+        8,
+        9
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0592",
+      "doc_id": "a5879805d70c854ea4361e43a84e3bb2.pdf",
+      "pdf_sha256": "b49aac986f8b13cdca3c429013ab668304e64eca8c72e85f9961acf3616d793e",
+      "pdf_pages": 15,
+      "input_log_line": 23219,
+      "first_retrieval_log_line": 23233,
+      "only_qa_log_line": 23243,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [],
+      "first_nine_then_renderer_pages": [],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0641",
+      "doc_id": "2023.acl-long.386.pdf",
+      "pdf_sha256": "0928396891b1b209c34dcc16f44f334beaec69cc18c8d15d4d411239d5e40e26",
+      "pdf_pages": 24,
+      "input_log_line": 25161,
+      "first_retrieval_log_line": 25170,
+      "only_qa_log_line": 25180,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        7,
+        8,
+        15,
+        6,
+        5
+      ],
+      "first_nine_then_renderer_pages": [
+        5,
+        6,
+        7,
+        8,
+        15
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0675",
+      "doc_id": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "pdf_sha256": "185095809183fcc58ed8dee7eac4da1011e042639ffa1bf1bdd817ed5049e4a0",
+      "pdf_pages": 28,
+      "input_log_line": 26497,
+      "first_retrieval_log_line": 26506,
+      "only_qa_log_line": 26516,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        5,
+        13,
+        14,
+        15
+      ],
+      "first_nine_then_renderer_pages": [
+        5,
+        13,
+        14,
+        15
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0745",
+      "doc_id": "efis-140411041451-phpapp01_95.pdf",
+      "pdf_sha256": "fedeac3e243be354fc875321e5f168441f2032e88ccadb9875267cb7cf7d67d6",
+      "pdf_pages": 32,
+      "input_log_line": 29233,
+      "first_retrieval_log_line": 29242,
+      "only_qa_log_line": 29252,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        15,
+        19,
+        24,
+        29,
+        30,
+        31,
+        32
+      ],
+      "first_nine_then_renderer_pages": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        15,
+        19,
+        24
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0764",
+      "doc_id": "2210.02442v1.pdf",
+      "pdf_sha256": "d21971c4900736af848def300a03954f54a5827c3d14dfef77b5abcd0819555d",
+      "pdf_pages": 24,
+      "input_log_line": 29974,
+      "first_retrieval_log_line": 29983,
+      "only_qa_log_line": 29993,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        7,
+        19,
+        20
+      ],
+      "first_nine_then_renderer_pages": [
+        6,
+        7,
+        19,
+        20
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0767",
+      "doc_id": "2210.02442v1.pdf",
+      "pdf_sha256": "d21971c4900736af848def300a03954f54a5827c3d14dfef77b5abcd0819555d",
+      "pdf_pages": 24,
+      "input_log_line": 30091,
+      "first_retrieval_log_line": 30100,
+      "only_qa_log_line": 30110,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        14,
+        15
+      ],
+      "first_nine_then_renderer_pages": [
+        14,
+        15
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0798",
+      "doc_id": "BRO-GL-MMONEY.pdf",
+      "pdf_sha256": "5967410aa6e7e69f0b8dfbcf1dcd15e4ffda0a7f4b87b406c48d73755a19cfeb",
+      "pdf_pages": 16,
+      "input_log_line": 31300,
+      "first_retrieval_log_line": 31309,
+      "only_qa_log_line": 31319,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        7,
+        8,
+        6,
+        4
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0808",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "pdf_sha256": "9c60be28b53db3b25cb758c7c50285f1ce475f94f926b77e53f59633f26c589c",
+      "pdf_pages": 61,
+      "input_log_line": 31690,
+      "first_retrieval_log_line": 31699,
+      "only_qa_log_line": 31709,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        36,
+        30,
+        31,
+        34,
+        37,
+        38,
+        39
+      ],
+      "first_nine_then_renderer_pages": [
+        30,
+        31,
+        34,
+        36,
+        37,
+        38,
+        39
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0811",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "pdf_sha256": "9c60be28b53db3b25cb758c7c50285f1ce475f94f926b77e53f59633f26c589c",
+      "pdf_pages": 61,
+      "input_log_line": 31807,
+      "first_retrieval_log_line": 31816,
+      "only_qa_log_line": 31826,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        12,
+        14,
+        15,
+        10,
+        17
+      ],
+      "first_nine_then_renderer_pages": [
+        10,
+        12,
+        14,
+        15,
+        17
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0837",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "pdf_sha256": "10adef9ab39eba5eb3679669e323145147d121892b1d3efd65407be301b40c97",
+      "pdf_pages": 36,
+      "input_log_line": 32822,
+      "first_retrieval_log_line": 32831,
+      "only_qa_log_line": 32841,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        4,
+        5
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        5
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0841",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "pdf_sha256": "10adef9ab39eba5eb3679669e323145147d121892b1d3efd65407be301b40c97",
+      "pdf_pages": 36,
+      "input_log_line": 32978,
+      "first_retrieval_log_line": 32987,
+      "only_qa_log_line": 32997,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        15,
+        14
+      ],
+      "first_nine_then_renderer_pages": [
+        14,
+        15
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0872",
+      "doc_id": "2311.16502v3.pdf",
+      "pdf_sha256": "48d87afcb1770e273491f946193f339c3e86ae85b46064e6e322ec732d42f2d1",
+      "pdf_pages": 117,
+      "input_log_line": 34187,
+      "first_retrieval_log_line": 34196,
+      "only_qa_log_line": 34206,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        98,
+        99,
+        100
+      ],
+      "first_nine_then_renderer_pages": [
+        98,
+        99,
+        100
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0904",
+      "doc_id": "stereo_headset.pdf",
+      "pdf_sha256": "d17cde8229847cb53926e578d70410cf46f9dbfb8a0d62cf675e18c3625507e3",
+      "pdf_pages": 151,
+      "input_log_line": 35479,
+      "first_retrieval_log_line": 35488,
+      "only_qa_log_line": 35498,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        2,
+        43,
+        45,
+        47,
+        48,
+        49,
+        54,
+        55,
+        57,
+        59
+      ],
+      "first_nine_then_renderer_pages": [
+        2,
+        43,
+        45,
+        47,
+        48,
+        49,
+        54,
+        55,
+        57
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0906",
+      "doc_id": "stereo_headset.pdf",
+      "pdf_sha256": "d17cde8229847cb53926e578d70410cf46f9dbfb8a0d62cf675e18c3625507e3",
+      "pdf_pages": 151,
+      "input_log_line": 35558,
+      "first_retrieval_log_line": 35567,
+      "only_qa_log_line": 35577,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        11,
+        16,
+        44,
+        48,
+        58,
+        62,
+        80,
+        81,
+        99,
+        111
+      ],
+      "first_nine_then_renderer_pages": [
+        11,
+        16,
+        44,
+        48,
+        58,
+        62,
+        80,
+        81,
+        99
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0923",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "pdf_sha256": "192f585da0105856e0b56f286049fa5a23ae36b81bf54ae87ed2bb08b6f9778f",
+      "pdf_pages": 24,
+      "input_log_line": 36221,
+      "first_retrieval_log_line": 36230,
+      "only_qa_log_line": 36240,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        10,
+        4,
+        5,
+        8,
+        9
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0931",
+      "doc_id": "PG_20.07.30_U.S.-Views-China_final.pdf",
+      "pdf_sha256": "a529a14b12bfa3986b6b86c5ad26622f50e688332c03d4670ec9fe1b7076eb10",
+      "pdf_pages": 22,
+      "input_log_line": 36533,
+      "first_retrieval_log_line": 36542,
+      "only_qa_log_line": 36552,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        9,
+        4,
+        11
+      ],
+      "first_nine_then_renderer_pages": [
+        4,
+        9,
+        11
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0938",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "pdf_sha256": "972056ce39de67fc3eef402099a8f58fa3388a5142b4314a286968e7999bbc74",
+      "pdf_pages": 20,
+      "input_log_line": 36806,
+      "first_retrieval_log_line": 36815,
+      "only_qa_log_line": 36825,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        1,
+        3,
+        4
+      ],
+      "first_nine_then_renderer_pages": [
+        1,
+        3,
+        4
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0945",
+      "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "pdf_sha256": "712e7090d0c3e1001c184ce23f7c371e3b706a0d1bda4e6de09147160875e0e4",
+      "pdf_pages": 20,
+      "input_log_line": 37079,
+      "first_retrieval_log_line": 37088,
+      "only_qa_log_line": 37098,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        3,
+        4,
+        5
+      ],
+      "first_nine_then_renderer_pages": [
+        3,
+        4,
+        5
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-0985",
+      "doc_id": "2305.14160v4.pdf",
+      "pdf_sha256": "035b1659c5305a0c8157594cf41446fe72ade8d48efa99eb036dfa522d3431c4",
+      "pdf_pages": 16,
+      "input_log_line": 38649,
+      "first_retrieval_log_line": 38658,
+      "only_qa_log_line": 38668,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        6,
+        7,
+        8,
+        11,
+        14
+      ],
+      "first_nine_then_renderer_pages": [
+        6,
+        7,
+        8,
+        11,
+        14
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-1008",
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "pdf_sha256": "017f1bbc1e37f2945a41fa2b5cf39d822e1e9d435a2c2b9c6b1cc76cd114a2df",
+      "pdf_pages": 198,
+      "input_log_line": 39546,
+      "first_retrieval_log_line": 39555,
+      "only_qa_log_line": 39565,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        69,
+        71,
+        90,
+        102,
+        107
+      ],
+      "first_nine_then_renderer_pages": [
+        69,
+        71,
+        90,
+        102,
+        107
+      ],
+      "page_filter_or_reorder_changed": false,
+      "all_raw_pages_distinct_positive_ints": true
+    },
+    {
+      "sample_id": "mmlb-1059",
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "pdf_sha256": "f8af08ff6c4147351ec3a6e5e2c74e104678ce68fb0d6d476b1e43f685c09a3f",
+      "pdf_pages": 85,
+      "input_log_line": 41554,
+      "first_retrieval_log_line": 41563,
+      "only_qa_log_line": 41573,
+      "qa_count": 1,
+      "raw_first_retrieval_pages": [
+        30,
+        46,
+        65,
+        66,
+        29
+      ],
+      "first_nine_then_renderer_pages": [
+        29,
+        30,
+        46,
+        65,
+        66
+      ],
+      "page_filter_or_reorder_changed": true,
+      "all_raw_pages_distinct_positive_ints": true
+    }
+  ],
+  "reproduce": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python research/results/T020/independent_cohort_audit_source.py"
+}

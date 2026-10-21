@@ -25,6 +25,8 @@ def call(label,payload,kind='generation',base_url=None,key=None):
     journal=OUT/f'{kind}_requests.jsonl'
     events=read(journal) if journal.exists() else []
     # A completed label is recovered byte-for-byte; a start without end is never silently retried.
+    pending=[r for r in events if r['event']=='request_start' and r['label']==label and not any(e['event']=='request_end' and e['request_id']==r['request_id'] for e in events)]
+    assert not pending,'Unresolved physical request: inspect journal before explicit retry label'
     prior=[r for r in events if r['event']=='request_end' and r['label']==label and r['success']]
     if prior:
         start=next(r for r in events if r['event']=='request_start' and r['request_id']==prior[0]['request_id'])

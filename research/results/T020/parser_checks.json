@@ -1,0 +1,92 @@
+[
+  {
+    "raw": "<scratchpad>x<answer>bad</answer></scratchpad><answer>good</answer>",
+    "expected": "good",
+    "result": {
+      "final_answer": "good",
+      "execution_failure": false,
+      "answer_type": "answer",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "<scratchpad>x</think><answer>good</answer>",
+    "expected": "good",
+    "result": {
+      "final_answer": "good",
+      "execution_failure": false,
+      "answer_type": "answer",
+      "delimiter_repair": true
+    }
+  },
+  {
+    "raw": "<scratchpad>x<answer>bad</answer>",
+    "expected": "",
+    "result": {
+      "final_answer": "",
+      "execution_failure": true,
+      "answer_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "<query_update>x</query_update><notes>y</notes>",
+    "expected": "",
+    "result": {
+      "final_answer": "",
+      "execution_failure": true,
+      "answer_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "<answer>cut",
+    "expected": "",
+    "result": {
+      "final_answer": "",
+      "execution_failure": true,
+      "answer_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "<answer>complete</answer>",
+    "expected": "complete",
+    "result": {
+      "final_answer": "complete",
+      "execution_failure": false,
+      "answer_type": "answer",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "",
+    "expected": "",
+    "result": {
+      "final_answer": "",
+      "execution_failure": true,
+      "answer_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "<query_update>find <answer>example</answer></query_update>",
+    "expected": "",
+    "result": {
+      "final_answer": "",
+      "execution_failure": true,
+      "answer_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  },
+  {
+    "raw": "<THINK><answer>analysis only</answer></THINK>",
+    "expected": "",
+    "result": {
+      "final_answer": "",
+      "execution_failure": true,
+      "answer_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  }
+]

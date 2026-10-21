@@ -1,0 +1,377 @@
+{
+  "sample_id": "mmlb-0142",
+  "review_type": "经代理原文复核的 oracle 证据：独立第二次核查",
+  "reviewer": "oracle_part2",
+  "version": "t020_independent_0142_v1",
+  "question": "How many pages include figures which have humans?",
+  "source_pdf": {
+    "path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/efd88e41c5f2606c57929cac6c1c0605.pdf",
+    "sha256": "6c5b29bf0cba703de3ce7baa19aaf61771596e906d388cee5fb40a1bda740d18",
+    "bytes": 1291838
+  },
+  "independence": "未向核查者显示或使用GT、首审记录、reader响应或裁判分数；仅使用cohort问题/初始页信息，及主代理指定需复核的候选19页。此记录是原文证据判断，不是准确率裁判。",
+  "initial_pages": [
+    1,
+    3,
+    6,
+    9,
+    11,
+    15,
+    18,
+    20
+  ],
+  "inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "inspection_methods": [
+    "全20页PDF contact sheet视觉检查",
+    "初始1/6/9/11/15/18/20及候选19单页原图核查",
+    "原PDF指定region按6x渲染；导出6/19原嵌入图像核对，未使用生成式图像或超分辨率"
+  ],
+  "initial_human_figure_pages": [
+    1,
+    3,
+    9,
+    11,
+    20
+  ],
+  "all_human_figure_pages": [
+    1,
+    3,
+    9,
+    11,
+    19,
+    20
+  ],
+  "page_findings": [
+    {
+      "page": 1,
+      "humans": true,
+      "region": "封面下方两张六边形人物照片"
+    },
+    {
+      "page": 3,
+      "humans": true,
+      "region": "与封面同样的人物照片，物理页仍另计"
+    },
+    {
+      "page": 6,
+      "humans": false,
+      "region": "左上小图只有天际线和倒影，按可辨人形口径未见人物"
+    },
+    {
+      "page": 9,
+      "humans": true,
+      "region": "右下三张六边形人物照片"
+    },
+    {
+      "page": 11,
+      "humans": true,
+      "region": "下半部人群照片"
+    },
+    {
+      "page": 15,
+      "humans": false,
+      "region": "贡献者姓名和组织列表，未见人物图像"
+    },
+    {
+      "page": 18,
+      "humans": false,
+      "region": "References与PHOTO CREDITS纯文字；提及people不构成人物图像"
+    },
+    {
+      "page": 19,
+      "humans": true,
+      "region": "左上六边形海滨小图；新增的页面级人物存在事实"
+    },
+    {
+      "page": 20,
+      "humans": true,
+      "region": "顶部海滨照片有小人形，下部渔民大图有清晰人物"
+    }
+  ],
+  "missing_status": "missing",
+  "oracle_pages": [
+    19
+  ],
+  "cumulative_pages": [
+    1,
+    3,
+    6,
+    9,
+    11,
+    15,
+    18,
+    19,
+    20
+  ],
+  "missing_fact": "物理19页的图像本身也含人。初始20页同场景照片不能证明该图在未读的19页也出现；题目按页计数，重复照片在不同物理页仍各计一页。",
+  "initial_alternative_check": "初始已含5个可辨人物图像页，18页photo credits只列前页人物照片来源，没有证明19页海滨图是否含人；不存在从初始页确定完整页集合的替代证据链。",
+  "sufficient_within_budget": true,
+  "regions": [
+    {
+      "page": 6,
+      "bbox_pdf_points": [
+        15,
+        45,
+        145,
+        185
+      ],
+      "content": "左上六边形城市天际线/水面倒影；放大未见可辨人形",
+      "artifact": {
+        "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_006_region_zoom.png",
+        "sha256": "ff0eb1096eddce0a62f689e2551ccd1a2b685c3eb17a68811751641e4b50be2e",
+        "bytes": 147430
+      }
+    },
+    {
+      "page": 19,
+      "bbox_pdf_points": [
+        25,
+        50,
+        165,
+        190
+      ],
+      "content": "左上六边形海滨步道人形，中央偏左单个人形清楚可辨，左边还有更小人影",
+      "artifact": {
+        "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_019_region_zoom.png",
+        "sha256": "77ceefbc5d8bfa3fef589450e6f041f6a8595556b3e1195eb2682ff4e5d8f7f2",
+        "bytes": 86570
+      }
+    },
+    {
+      "page": 20,
+      "bbox_pdf_points": [
+        110,
+        85,
+        580,
+        270
+      ],
+      "content": "顶部大幅海滨照片；中央偏左跑步/行走者及左侧小人影，与19页同一场景",
+      "artifact": {
+        "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_020_region_zoom.png",
+        "sha256": "f981fb635d0a72ccc3c11672ac8839663090127dc9f4b9b8a8a2ba625265b59b",
+        "bytes": 514277
+      }
+    }
+  ],
+  "uncertainties": [
+    "figures按问题常规含义包括照片及封面小照片，而不是仅编号的Figure。若采用另一口径需重新定义，但不能据此改变原图可见人物事实。",
+    "6页原嵌入图片仅255×223像素；结论是未见可辨人形，不能断言城市远景物理上绝无人。19页原嵌入图255×219像素，放大只显示已有像素；人形轮廓在原图及20页相同场景中均可辨。"
+  ],
+  "source_artifacts": [
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/contact_0.jpg",
+      "sha256": "a1dcec40a6d036eaa4190bf1128f65ef7292361434e2299487d7fad1538d4845",
+      "bytes": 102378
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/contact_1.jpg",
+      "sha256": "4f8f6ce300e764b5da65bfb86aadca7498fc75f8ca507fe4990044d1a57a00cc",
+      "bytes": 157503
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/contact_2.jpg",
+      "sha256": "a187e324de3eaf0a8120222dff64fb53d9d4999ca26e18a3e0264a0a78a69f7b",
+      "bytes": 156796
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/contact_3.jpg",
+      "sha256": "9642d0567ed0205af084812ae030ac8bd71c20b4f04ee1582c65927bd78eb9b7",
+      "bytes": 136875
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/full_text.txt",
+      "sha256": "c0fe9a274746d3b78e33a0db41724b8280666025a9e307c22883b0a5df68d3d1",
+      "bytes": 57484
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/image_regions.json",
+      "sha256": "cf47642b54b2b418b214e86967495eb0d6dc573916a5d1fa59f73694d7d6a4bb",
+      "bytes": 574
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/p19_image0_xref187.jpeg",
+      "sha256": "075e9658ae5cefeda13215d77625903640d3c6c19dc91527f213cce1ce85dfd0",
+      "bytes": 26834
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/p6_image0_xref71.jpeg",
+      "sha256": "a47f4926623c6658502fd3e6329b9364a93370b489b730619ae32525c68d2bb2",
+      "bytes": 54007
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_001.png",
+      "sha256": "128483d3086702b261a8ebf6178bc109f594a03f93a20edf365ec3ef2e506d8a",
+      "bytes": 1457479
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_002.png",
+      "sha256": "a57ad86afb6e29d8c24f78312bc98c8bf73cebb8b38e546c6ebd1a3732f62ee6",
+      "bytes": 6846
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_003.png",
+      "sha256": "1267299e58f4f0ed34e55cce172c3c0704ac9cfb1fef84c91fa131f6dd2e022f",
+      "bytes": 1459918
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_004.png",
+      "sha256": "51742d149c343e8f4f0464d80f8fb0d48b9c9366b94e6399e0de10268490a64c",
+      "bytes": 87475
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_005.png",
+      "sha256": "1d82242294b1fdad1e6d2b17647476b045cdbd088cba56ea8916e8444cddf8bc",
+      "bytes": 183059
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_006.png",
+      "sha256": "c000d3bce5e728cb1e31ce1a74bb5a30bf9789ba7d099ab84b24fddda0109fca",
+      "bytes": 253315
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_006_region_zoom.png",
+      "sha256": "ff0eb1096eddce0a62f689e2551ccd1a2b685c3eb17a68811751641e4b50be2e",
+      "bytes": 147430
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_007.png",
+      "sha256": "238f7e36b8f9530b1a07dc0b456b23e1c0fbc7997be99ae650e2b69369c5b0ea",
+      "bytes": 111406
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_008.png",
+      "sha256": "d987ceb0773f83d1b92cdd67d946e0bb157b0708b285f32c803391fe772903fd",
+      "bytes": 262258
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_009.png",
+      "sha256": "4e797e8d65aea2c3ce7a4fbd5a2015464b05fd33e05ddbc6b638228880a9281b",
+      "bytes": 571327
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_010.png",
+      "sha256": "95b7186acc3d0b4a9af63771d18f8775a9175d1a22094e14682578eaa63f37fe",
+      "bytes": 296590
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_011.png",
+      "sha256": "d2119cb1105fe1369d4c760d393f991ea51940081fccece1f6ce39b64f6a6574",
+      "bytes": 994478
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_012.png",
+      "sha256": "8ccf0f4a72a5edd580fc72379adaa09ad58ad25f10e170d6c73f88950d9bdf7d",
+      "bytes": 357676
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_013.png",
+      "sha256": "c8349de6aee3c8ca6bd75e325817a2b0f80283e83b60c7a09d659f6c7462e7b3",
+      "bytes": 304241
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_014.png",
+      "sha256": "27b0d64068c4a0cafa70ba2b0a2ed709cf51161e5f198959c3d5621411630e11",
+      "bytes": 280709
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_015.png",
+      "sha256": "514de79ddbec3a6a3fa503260c78f2e0a959de8620f6060ee7dbd489eaf7d50a",
+      "bytes": 280027
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_016.png",
+      "sha256": "046fe4635bd3f85f13b59254b165da785c74f868f892a7e507ffb4215fb5907c",
+      "bytes": 298247
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_017.png",
+      "sha256": "baa27c218e41d7af331aad4d83ee82c0ba20890c41d0464d239e92d3d96131cf",
+      "bytes": 264487
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_018.png",
+      "sha256": "a31d58c7054f3dd1de05337a45cca0fa59c15d2dc526d6dd8bb8ea9cab7ccd03",
+      "bytes": 231286
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_019.png",
+      "sha256": "b5ef5723f88451808e5eb6808edc46ec6a14f05a0ad980f151352bc75f30208c",
+      "bytes": 244580
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_019_region_zoom.png",
+      "sha256": "77ceefbc5d8bfa3fef589450e6f041f6a8595556b3e1195eb2682ff4e5d8f7f2",
+      "bytes": 86570
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_020.png",
+      "sha256": "3a8b9883b7dfed02fedd73778de69f3f724b05da310d0a12d3d8f9411021a7af",
+      "bytes": 751938
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T020/oracle_review/mmlb-0142-independent/page_020_region_zoom.png",
+      "sha256": "f981fb635d0a72ccc3c11672ac8839663090127dc9f4b9b8a8a2ba625265b59b",
+      "bytes": 514277
+    }
+  ],
+  "automatic_input_audit": {
+    "method": "read-only递归检查所有JSON字段名，任何answer/evidence子串均报告；没有修改输入文件",
+    "checks": [
+      {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T020/public_cohort.jsonl",
+        "sha256": "ac5f18cdd8c13977760730345eb1e3a8745dd399c52959dbfc61a1922136228f",
+        "bytes": 20804,
+        "row_count": 60,
+        "keys": [
+          "doc_id",
+          "initial_pages",
+          "page_count",
+          "pdf_sha256",
+          "question",
+          "sample_id"
+        ],
+        "prohibited_key_matches": [],
+        "passed": true
+      },
+      {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T020/public_smoke_cohort.jsonl",
+        "sha256": "71ddce82d6089abb12868fb43204cda36be6e60956d85a34ed63c3ae414800ef",
+        "bytes": 874,
+        "row_count": 3,
+        "keys": [
+          "doc_id",
+          "initial_pages",
+          "page_count",
+          "pdf_sha256",
+          "question",
+          "sample_id"
+        ],
+        "prohibited_key_matches": [],
+        "passed": true
+      }
+    ],
+    "scope_limit": "验证这两份public输入文件的字段白名单；不据此单独证明运行时所有控制器请求均无其他旁路泄漏。"
+  },
+  "api_gpu_calls": 0
+}
