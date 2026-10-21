@@ -1,0 +1,45 @@
+{
+  "audit_version": "T020_report_consistency_v1",
+  "created_utc": "2026-10-21T08:45:20.489672+00:00",
+  "status": "passed",
+  "scope": "One read-only report-to-existing-artifact consistency check; no new experiment, source research, tests or model calls.",
+  "api_calls": 0,
+  "gpu_seconds": 0,
+  "checks": {
+    "arm_tables_and_denominators_match": true,
+    "paired_wins_losses_delta_and_CI_rounding_match": true,
+    "oracle_new_facts_vs_same_page_reread_distinguished": true,
+    "automatic_fact_restoration_vs_judge_correctness_distinguished": true,
+    "C_same_page_attribution_correct_and_checker_benefit_not_claimed": true,
+    "C_empty_proposals_vs_actual_field_checks_distinguished": true,
+    "nominal_shared_query_costs_and_actual_repair_costs_match": true,
+    "request_counts": {
+      "generation": 677,
+      "judge": 330
+    },
+    "token_totals_and_four_unknown_usage_requests_match": true,
+    "gpu_minutes_interval": [
+      55.79,
+      56.68
+    ],
+    "two_sessions_released_and_port8043_not_live": true,
+    "v1_v2_preservation_and_only_one_reader_reread_description_matches": true,
+    "final_audit320_outputs_scores_and437_images_match": true
+  },
+  "source_hashes": {
+    "research/reports/T020_report.md": "284e6ebcc97b0c2b65103aea7ea8de4a2720b9e03d330d9bd534c0ad411355f0",
+    "research/results/T020/repaired_v2/metrics.json": "16a4c56a2dd87e1f59bf5d8211e1f8a08afd256a663a87f1da1adf17bd1bf2af",
+    "research/results/T020/repaired_v2/diagnostics.json": "2718d64a0dc3c02b71a0588dc5561cbd907b72af26644a6222db9029a7aa65ad",
+    "research/results/T020/repaired_v2/costs.json": "4a8a1993cf3a72b1582e71a7879a21b210874994df991c12962b4d85db6acc31",
+    "research/results/T020/repaired_v2/final_audit.json": "f5af23b203cd3c8c630a9aeef4ce4c814249b9b38d359502816f66980825530d",
+    "research/results/T020/runtime_completion.json": "a41eaf3dad2adad57ae0e580f2bada552d28ec876f4d2a4029a31400375d9983",
+    "research/results/T020/C_same_page_attribution.json": "0d54368195a6662fa09150ea07c4c1cee7b8e7d0948a6d52fd2b2bbd62f2d7d5",
+    "research/results/T020/controller_repair_delta.json": "c277614bc50699979711b773c4fe7b3e5859e216f2ffe186e5c6c2c20a914d82"
+  },
+  "material_errors": [],
+  "notes": [
+    "All numerical statements reviewed against the requested JSON artifacts; rounded CI endpoints and denominators are consistent.",
+    "C has4 score improvements, all same original reader messages/pages except seed. Report explicitly attributes these to rereading/decoding variation and does not claim applicability-check efficacy.",
+    "Fact restoration2/1/0 among confirmed7 and scored recovery1/3/1 among oracle-rescued7 have different denominators/meanings; report states the distinction."
+  ]
+}

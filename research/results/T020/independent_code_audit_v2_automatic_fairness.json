@@ -1,0 +1,1150 @@
+{
+  "audit_version": "T020_independent_code_v2_automatic_fairness",
+  "created_utc": "2026-10-21T07:48:56.355229+00:00",
+  "status": "passed",
+  "scope": "Only automatic fairness revision; earlier independent_code_audit.json preserved and not rerun/overwritten.",
+  "remote_api_calls": 0,
+  "gpu_seconds": 0,
+  "formal_scores_read": false,
+  "source_hashes": {
+    "src/t020/automatic.py": "fab9b998081ceb91c38fdad7ca23d94fdc1d2047171d7589521942ac85e37838",
+    "research/protocols/T020_automatic_fairness.md": "4b11b1c65f191dd983054d5fb1afcea95ae3d4c9a210e239d2d315f56ac66337",
+    "research/results/T020/analysis_freeze.json": "24fa90a883b1c91f9efed77284dcfb89a766af6eccffaf9c0a9234450993f8af",
+    "research/results/T020/analysis_freeze_before_fairness.json": "fb83935a1fd7f08b46f80d79d658c7adb0f0ece3e2e61fe1810af4d2078244a9",
+    "research/results/T020/independent_code_audit.json": "5d07b7fc58a84244a3d8127a7e62ed10f402e38aa44a90bc42648e5bfab99499",
+    "research/results/T020/independent_code_audit_v2_fairness_source.py": "e975f407325c493192e8a1f4255c6d50ae134c1539a38da34359e78039a6f4c3"
+  },
+  "checks": {
+    "analysis_freeze_source_and_protocol_hashes_match": true,
+    "previous_audit_preserved": true,
+    "shared_query_physical_calls": 1,
+    "query_output_limit": 1200,
+    "selector_calls_per_arm": {
+      "Q": 1,
+      "G": 1,
+      "C": 1
+    },
+    "selector_output_limits": {
+      "Q": 1600,
+      "G": 1600,
+      "C": 1600
+    },
+    "reader_output_limit_from_existing_interface": 16384,
+    "Q_candidates_exact_full_BM25_unread_top40": true,
+    "Q_candidates_contain_no_relation_fields": true,
+    "GC_candidate_payloads_identical": true,
+    "GC_pool_top20_plus_relations_filled_to40": true,
+    "explicit_relation_page70_outside_Q_top40_retained": true,
+    "Q_selection_page_cap4_enforced": true,
+    "C_incompatible_page_actually_rejected": true,
+    "public_and_first_response_whitelists_reject_GT_oracle_fields": true,
+    "selected_new_pages_really_forwarded_to_common_reader": true,
+    "all_reader_inputs_public_only": true,
+    "new_page_cap4_total13_enforced": true,
+    "small_or_exhausted_candidate_pool_sizes_checked": [
+      2,
+      3,
+      7,
+      25,
+      45,
+      70
+    ]
+  },
+  "synthetic_trace": {
+    "sample_id": "mmlb-0004",
+    "query_state": {
+      "query": "unique-target-token",
+      "gaps": [
+        "need target measurement"
+      ],
+      "requirements": {
+        "entity": "",
+        "year": "",
+        "metric": "",
+        "unit": "",
+        "scope": ""
+      }
+    },
+    "query_call": {
+      "request_id": 1,
+      "raw": "mocked",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "seconds": 0,
+      "success": true,
+      "payload_sha256": "195d91193abf77bf19576909805f1db59a5087e8d2db5f1fe7ae2e301cad8ce2"
+    },
+    "query_used": "unique-target-token",
+    "query_changed": true,
+    "retrieval_query_sha256": "ee46fbbbdfb275fe42066c213b7e375c577458735e9a6d245f7746ac2a700d91",
+    "original_query_ranking": [
+      {
+        "page": 1,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 2,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 3,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 4,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 5,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 6,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 7,
+        "bm25_score": 0.021353124471
+      },
+      {
+        "page": 8,
+        "bm25_score": 0.021353124471
+      }
+    ],
+    "rewritten_ranking": [
+      {
+        "page": 60,
+        "bm25_score": 11.571644306799
+      },
+      {
+        "page": 1,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 2,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 3,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 4,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 5,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 6,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 7,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 8,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 9,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 10,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 11,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 12,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 13,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 14,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 15,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 16,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 17,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 18,
+        "bm25_score": 0.0
+      },
+      {
+        "page": 19,
+        "bm25_score": 0.0
+      }
+    ],
+    "navigation": {
+      "scope": "synthetic70physicalpages"
+    },
+    "shared_candidate_pool": [
+      {
+        "page": 60,
+        "bm25_score": 11.571644306799,
+        "summary": "unique-target-token",
+        "relations": []
+      },
+      {
+        "page": 3,
+        "bm25_score": 0.0,
+        "summary": "generic description 3",
+        "relations": [
+          {
+            "source": 2,
+            "target": 3,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          },
+          {
+            "source": 4,
+            "target": 3,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "bm25_score": 0.0,
+        "summary": "generic description 4",
+        "relations": [
+          {
+            "source": 3,
+            "target": 4,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          },
+          {
+            "source": 5,
+            "target": 4,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "bm25_score": 0.0,
+        "summary": "generic description 5",
+        "relations": [
+          {
+            "source": 4,
+            "target": 5,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          },
+          {
+            "source": 6,
+            "target": 5,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "bm25_score": 0.0,
+        "summary": "generic description 6",
+        "relations": [
+          {
+            "source": 5,
+            "target": 6,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          },
+          {
+            "source": 7,
+            "target": 6,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "bm25_score": 0.0,
+        "summary": "generic description 7",
+        "relations": [
+          {
+            "source": 6,
+            "target": 7,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "bm25_score": 0.0,
+        "summary": "generic description 8",
+        "relations": [
+          {
+            "source": 7,
+            "target": 8,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "bm25_score": 0.0,
+        "summary": "generic description 9",
+        "relations": []
+      },
+      {
+        "page": 10,
+        "bm25_score": 0.0,
+        "summary": "generic description 10",
+        "relations": []
+      },
+      {
+        "page": 11,
+        "bm25_score": 0.0,
+        "summary": "generic description 11",
+        "relations": []
+      },
+      {
+        "page": 12,
+        "bm25_score": 0.0,
+        "summary": "generic description 12",
+        "relations": []
+      },
+      {
+        "page": 13,
+        "bm25_score": 0.0,
+        "summary": "generic description 13",
+        "relations": []
+      },
+      {
+        "page": 14,
+        "bm25_score": 0.0,
+        "summary": "generic description 14",
+        "relations": []
+      },
+      {
+        "page": 15,
+        "bm25_score": 0.0,
+        "summary": "generic description 15",
+        "relations": []
+      },
+      {
+        "page": 16,
+        "bm25_score": 0.0,
+        "summary": "generic description 16",
+        "relations": []
+      },
+      {
+        "page": 17,
+        "bm25_score": 0.0,
+        "summary": "generic description 17",
+        "relations": []
+      },
+      {
+        "page": 18,
+        "bm25_score": 0.0,
+        "summary": "generic description 18",
+        "relations": []
+      },
+      {
+        "page": 19,
+        "bm25_score": 0.0,
+        "summary": "generic description 19",
+        "relations": []
+      },
+      {
+        "page": 20,
+        "bm25_score": 0.0,
+        "summary": "generic description 20",
+        "relations": []
+      },
+      {
+        "page": 21,
+        "bm25_score": 0.0,
+        "summary": "generic description 21",
+        "relations": []
+      },
+      {
+        "page": 22,
+        "bm25_score": 0.0,
+        "summary": "generic description 22",
+        "relations": []
+      },
+      {
+        "page": 23,
+        "bm25_score": 0.0,
+        "summary": "generic description 23",
+        "relations": []
+      },
+      {
+        "page": 24,
+        "bm25_score": 0.0,
+        "summary": "generic description 24",
+        "relations": []
+      },
+      {
+        "page": 25,
+        "bm25_score": 0.0,
+        "summary": "generic description 25",
+        "relations": []
+      },
+      {
+        "page": 26,
+        "bm25_score": 0.0,
+        "summary": "generic description 26",
+        "relations": []
+      },
+      {
+        "page": 27,
+        "bm25_score": 0.0,
+        "summary": "generic description 27",
+        "relations": []
+      },
+      {
+        "page": 28,
+        "bm25_score": 0.0,
+        "summary": "generic description 28",
+        "relations": []
+      },
+      {
+        "page": 29,
+        "bm25_score": 0.0,
+        "summary": "generic description 29",
+        "relations": []
+      },
+      {
+        "page": 30,
+        "bm25_score": 0.0,
+        "summary": "generic description 30",
+        "relations": []
+      },
+      {
+        "page": 31,
+        "bm25_score": 0.0,
+        "summary": "generic description 31",
+        "relations": []
+      },
+      {
+        "page": 32,
+        "bm25_score": 0.0,
+        "summary": "generic description 32",
+        "relations": []
+      },
+      {
+        "page": 33,
+        "bm25_score": 0.0,
+        "summary": "generic description 33",
+        "relations": []
+      },
+      {
+        "page": 34,
+        "bm25_score": 0.0,
+        "summary": "generic description 34",
+        "relations": []
+      },
+      {
+        "page": 35,
+        "bm25_score": 0.0,
+        "summary": "generic description 35",
+        "relations": []
+      },
+      {
+        "page": 36,
+        "bm25_score": 0.0,
+        "summary": "generic description 36",
+        "relations": []
+      },
+      {
+        "page": 37,
+        "bm25_score": 0.0,
+        "summary": "generic description 37",
+        "relations": []
+      },
+      {
+        "page": 38,
+        "bm25_score": 0.0,
+        "summary": "generic description 38",
+        "relations": []
+      },
+      {
+        "page": 59,
+        "bm25_score": 0.0,
+        "summary": "generic description 59",
+        "relations": [
+          {
+            "source": 60,
+            "target": 59,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 61,
+        "bm25_score": 0.0,
+        "summary": "generic description 61",
+        "relations": [
+          {
+            "source": 60,
+            "target": 61,
+            "type": "physical_adjacent",
+            "verified_by": "physical PDF order"
+          }
+        ]
+      },
+      {
+        "page": 70,
+        "bm25_score": 0.0,
+        "summary": "generic description 70",
+        "relations": [
+          {
+            "source": 1,
+            "target": 70,
+            "type": "explicit_physical_page_reference",
+            "quote": "physical PDF page 70"
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "source": 1,
+        "target": 2,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 1,
+        "target": 70,
+        "type": "explicit_physical_page_reference",
+        "quote": "physical PDF page 70"
+      },
+      {
+        "source": 2,
+        "target": 1,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 2,
+        "target": 3,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 3,
+        "target": 2,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 3,
+        "target": 4,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 4,
+        "target": 3,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 4,
+        "target": 5,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 5,
+        "target": 4,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 5,
+        "target": 6,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 6,
+        "target": 5,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 6,
+        "target": 7,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 7,
+        "target": 6,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 7,
+        "target": 8,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 60,
+        "target": 59,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      },
+      {
+        "source": 60,
+        "target": 61,
+        "type": "physical_adjacent",
+        "verified_by": "physical PDF order"
+      }
+    ],
+    "Q_candidate_pool": [
+      {
+        "page": 60,
+        "bm25_score": 11.571644306799,
+        "summary": "unique-target-token"
+      },
+      {
+        "page": 3,
+        "bm25_score": 0.0,
+        "summary": "generic description 3"
+      },
+      {
+        "page": 4,
+        "bm25_score": 0.0,
+        "summary": "generic description 4"
+      },
+      {
+        "page": 5,
+        "bm25_score": 0.0,
+        "summary": "generic description 5"
+      },
+      {
+        "page": 6,
+        "bm25_score": 0.0,
+        "summary": "generic description 6"
+      },
+      {
+        "page": 7,
+        "bm25_score": 0.0,
+        "summary": "generic description 7"
+      },
+      {
+        "page": 8,
+        "bm25_score": 0.0,
+        "summary": "generic description 8"
+      },
+      {
+        "page": 9,
+        "bm25_score": 0.0,
+        "summary": "generic description 9"
+      },
+      {
+        "page": 10,
+        "bm25_score": 0.0,
+        "summary": "generic description 10"
+      },
+      {
+        "page": 11,
+        "bm25_score": 0.0,
+        "summary": "generic description 11"
+      },
+      {
+        "page": 12,
+        "bm25_score": 0.0,
+        "summary": "generic description 12"
+      },
+      {
+        "page": 13,
+        "bm25_score": 0.0,
+        "summary": "generic description 13"
+      },
+      {
+        "page": 14,
+        "bm25_score": 0.0,
+        "summary": "generic description 14"
+      },
+      {
+        "page": 15,
+        "bm25_score": 0.0,
+        "summary": "generic description 15"
+      },
+      {
+        "page": 16,
+        "bm25_score": 0.0,
+        "summary": "generic description 16"
+      },
+      {
+        "page": 17,
+        "bm25_score": 0.0,
+        "summary": "generic description 17"
+      },
+      {
+        "page": 18,
+        "bm25_score": 0.0,
+        "summary": "generic description 18"
+      },
+      {
+        "page": 19,
+        "bm25_score": 0.0,
+        "summary": "generic description 19"
+      },
+      {
+        "page": 20,
+        "bm25_score": 0.0,
+        "summary": "generic description 20"
+      },
+      {
+        "page": 21,
+        "bm25_score": 0.0,
+        "summary": "generic description 21"
+      },
+      {
+        "page": 22,
+        "bm25_score": 0.0,
+        "summary": "generic description 22"
+      },
+      {
+        "page": 23,
+        "bm25_score": 0.0,
+        "summary": "generic description 23"
+      },
+      {
+        "page": 24,
+        "bm25_score": 0.0,
+        "summary": "generic description 24"
+      },
+      {
+        "page": 25,
+        "bm25_score": 0.0,
+        "summary": "generic description 25"
+      },
+      {
+        "page": 26,
+        "bm25_score": 0.0,
+        "summary": "generic description 26"
+      },
+      {
+        "page": 27,
+        "bm25_score": 0.0,
+        "summary": "generic description 27"
+      },
+      {
+        "page": 28,
+        "bm25_score": 0.0,
+        "summary": "generic description 28"
+      },
+      {
+        "page": 29,
+        "bm25_score": 0.0,
+        "summary": "generic description 29"
+      },
+      {
+        "page": 30,
+        "bm25_score": 0.0,
+        "summary": "generic description 30"
+      },
+      {
+        "page": 31,
+        "bm25_score": 0.0,
+        "summary": "generic description 31"
+      },
+      {
+        "page": 32,
+        "bm25_score": 0.0,
+        "summary": "generic description 32"
+      },
+      {
+        "page": 33,
+        "bm25_score": 0.0,
+        "summary": "generic description 33"
+      },
+      {
+        "page": 34,
+        "bm25_score": 0.0,
+        "summary": "generic description 34"
+      },
+      {
+        "page": 35,
+        "bm25_score": 0.0,
+        "summary": "generic description 35"
+      },
+      {
+        "page": 36,
+        "bm25_score": 0.0,
+        "summary": "generic description 36"
+      },
+      {
+        "page": 37,
+        "bm25_score": 0.0,
+        "summary": "generic description 37"
+      },
+      {
+        "page": 38,
+        "bm25_score": 0.0,
+        "summary": "generic description 38"
+      },
+      {
+        "page": 39,
+        "bm25_score": 0.0,
+        "summary": "generic description 39"
+      },
+      {
+        "page": 40,
+        "bm25_score": 0.0,
+        "summary": "generic description 40"
+      },
+      {
+        "page": 41,
+        "bm25_score": 0.0,
+        "summary": "generic description 41"
+      }
+    ],
+    "selections": {
+      "Q": {
+        "pages": [
+          60,
+          3,
+          4,
+          5
+        ],
+        "decisions": [
+          {
+            "reported": {
+              "page": 60,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            "accepted": true,
+            "rule_reasons": [
+              "candidate_and_gap_valid"
+            ]
+          },
+          {
+            "reported": {
+              "page": 3,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            "accepted": true,
+            "rule_reasons": [
+              "candidate_and_gap_valid"
+            ]
+          },
+          {
+            "reported": {
+              "page": 4,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            "accepted": true,
+            "rule_reasons": [
+              "candidate_and_gap_valid"
+            ]
+          },
+          {
+            "reported": {
+              "page": 5,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            "accepted": true,
+            "rule_reasons": [
+              "candidate_and_gap_valid"
+            ]
+          },
+          {
+            "reported": {
+              "page": 6,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            "accepted": false,
+            "rule_reasons": [
+              "page_budget"
+            ]
+          },
+          {
+            "reported": {
+              "page": 7,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            "accepted": false,
+            "rule_reasons": [
+              "page_budget"
+            ]
+          }
+        ],
+        "selector_call": {
+          "request_id": 2,
+          "raw": "mocked",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "seconds": 0,
+          "success": true,
+          "payload_sha256": "12c8611f7304e0b683b7726579f5b3fb64499440adf30d7e993bc16a8c7a04f7"
+        },
+        "raw_decision": {
+          "selections": [
+            {
+              "page": 60,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            {
+              "page": 3,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            {
+              "page": 4,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            {
+              "page": 5,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            {
+              "page": 6,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            },
+            {
+              "page": 7,
+              "gap": "need target measurement",
+              "reason": "retrieval hit"
+            }
+          ]
+        }
+      },
+      "G": {
+        "pages": [
+          70
+        ],
+        "decisions": [
+          {
+            "reported": {
+              "page": 70,
+              "gap": "need target measurement",
+              "reason": "explicit physical page reference"
+            },
+            "accepted": true,
+            "rule_reasons": [
+              "candidate_and_gap_valid"
+            ]
+          }
+        ],
+        "selector_call": {
+          "request_id": 3,
+          "raw": "mocked",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "seconds": 0,
+          "success": true,
+          "payload_sha256": "790c217dc641971a627c05e012797f60bd8f34e0639b4a451e6a763b02919585"
+        },
+        "raw_decision": {
+          "selections": [
+            {
+              "page": 70,
+              "gap": "need target measurement",
+              "reason": "explicit physical page reference"
+            }
+          ]
+        }
+      },
+      "C": {
+        "pages": [
+          60
+        ],
+        "decisions": [
+          {
+            "reported": {
+              "page": 70,
+              "gap": "need target measurement",
+              "reason": "incompatible entity",
+              "compatibility": {
+                "entity": "incompatible",
+                "year": "unknown",
+                "metric": "unknown",
+                "unit": "unknown",
+                "scope": "unknown"
+              },
+              "decision": "pass"
+            },
+            "accepted": false,
+            "rule_reasons": [
+              "incompatible_field"
+            ]
+          },
+          {
+            "reported": {
+              "page": 60,
+              "gap": "need target measurement",
+              "reason": "compatible candidate",
+              "compatibility": {
+                "entity": "compatible",
+                "year": "compatible",
+                "metric": "compatible",
+                "unit": "compatible",
+                "scope": "compatible"
+              },
+              "decision": "pass"
+            },
+            "accepted": true,
+            "rule_reasons": [
+              "gap_contribution_and_no_incompatible_field"
+            ]
+          }
+        ],
+        "selector_call": {
+          "request_id": 4,
+          "raw": "mocked",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "seconds": 0,
+          "success": true,
+          "payload_sha256": "206e22b8335b3d144802dfe941c9bce0b23751eec1e4f9e4f9afca7057995721"
+        },
+        "raw_decision": {
+          "selections": [
+            {
+              "page": 70,
+              "gap": "need target measurement",
+              "reason": "incompatible entity",
+              "compatibility": {
+                "entity": "incompatible",
+                "year": "unknown",
+                "metric": "unknown",
+                "unit": "unknown",
+                "scope": "unknown"
+              },
+              "decision": "pass"
+            },
+            {
+              "page": 60,
+              "gap": "need target measurement",
+              "reason": "compatible candidate",
+              "compatibility": {
+                "entity": "compatible",
+                "year": "compatible",
+                "metric": "compatible",
+                "unit": "compatible",
+                "scope": "compatible"
+              },
+              "decision": "pass"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "synthetic_reader_calls": [
+    {
+      "arm": "Q",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        60
+      ],
+      "phase": "auto_smoke_v1",
+      "row": {
+        "sample_id": "mmlb-0004",
+        "input": {
+          "question": "generic original question",
+          "doc_id": "fixture.pdf"
+        },
+        "pdf_sha256": "fixture-pdf-sha"
+      }
+    },
+    {
+      "arm": "G",
+      "pages": [
+        1,
+        2,
+        70
+      ],
+      "phase": "auto_smoke_v1",
+      "row": {
+        "sample_id": "mmlb-0004",
+        "input": {
+          "question": "generic original question",
+          "doc_id": "fixture.pdf"
+        },
+        "pdf_sha256": "fixture-pdf-sha"
+      }
+    },
+    {
+      "arm": "C",
+      "pages": [
+        1,
+        2,
+        60
+      ],
+      "phase": "auto_smoke_v1",
+      "row": {
+        "sample_id": "mmlb-0004",
+        "input": {
+          "question": "generic original question",
+          "doc_id": "fixture.pdf"
+        },
+        "pdf_sha256": "fixture-pdf-sha"
+      }
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "These mocked tests verify wiring and hard limits, not actual navigation/model quality; lead agent must still run real automatic smoke before formal automatic generation.",
+    "Equal request counts/output limits do not imply equal actual tokens or read pages. Q has no relation metadata; G-Q combines relation metadata and expanded-candidate effects; only C-G holds candidate payloads exactly identical.",
+    "Q/G/C share one physical query; nominal per-arm query allocation must not triple count physical cost.",
+    "The candidate cap40 may discard low-BM25 relation targets when the pre-fill union exceeds40; this is explicit budgeted selection, not an unlimited relation graph."
+  ],
+  "reproduce": "PYTHONPATH=. /home/yzx/doct/artifacts/envs/mpdoc/bin/python research/results/T020/independent_code_audit_v2_fairness_source.py"
+}

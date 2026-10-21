@@ -1,0 +1,274 @@
+{
+  "audit_version": "T020_controller_repair_independent_v1",
+  "created_utc": "2026-10-21T08:25:49.655972+00:00",
+  "status": "passed",
+  "scope": "Frozen controller-format repair only; no automatic scores read, all generation mocked in temporary output directory.",
+  "api_calls": 0,
+  "gpu_seconds": 0,
+  "automatic_scores_read": false,
+  "source_hashes": {
+    "src/t020/controller_repair.py": "f2e41f29369e5627fee5af79557a9c8cf57efcfc2004adf77594eeac61c1e6d1",
+    "research/protocols/T020_controller_format_repair.md": "9e5b79faab397f9316c6ad6f153b9beb2cd78276c18c52ee53b171f0312d7b8e",
+    "src/t020/reader.py": "7d84d97040f873ac60cb167504249e1773769dcdb9a27fc2cf3943885c4a87b0",
+    "research/results/T020/auto_navigation.jsonl": "6d94d47b518719463aa0f3f88d34563c1952a97020ab8fd0f7eef8744b93602d",
+    "research/results/T020/automatic.jsonl": "81c9fae54244fc6ac21e01ae26fe81324611fc28e6a2ae1f05458fcda16ab1d7",
+    "research/results/T020/public_cohort.jsonl": "ac5f18cdd8c13977760730345eb1e3a8745dd399c52959dbfc61a1922136228f",
+    "research/results/T020/controller_repair_audit_source.py": "32701f267c3f0c82e03fd13a6850606a4e2d16f5ff62dd99028053758c23d88c"
+  },
+  "failed_pairs_from_all180_raws": [
+    [
+      "mmlb-0004",
+      "G"
+    ],
+    [
+      "mmlb-0484",
+      "C"
+    ],
+    [
+      "mmlb-0592",
+      "C"
+    ]
+  ],
+  "selection_rule_equivalence_on_saved_data": true,
+  "checks": {
+    "repair_pairs_exactly_all_three_length_and_invalid_json": true,
+    "original_query_state_candidates_messages_unchanged": true,
+    "only_four_uniform_schema_bounds_change": true,
+    "schema_bounds": {
+      "maxItems": 4,
+      "gap_maxLength": 160,
+      "reason_maxLength": 240,
+      "page_enum": "same original shared candidate pages"
+    },
+    "original_seed_and_1600_output_limit_unchanged": true,
+    "new_request_labels": true,
+    "no_question_specific_semantic_rule": true,
+    "hardcoded_sample_ids_only_freeze_failure_set": true,
+    "no_GT_oracle_or_scores_reads": true,
+    "reader_reused_exactly_when_page_set_unchanged": true,
+    "changed_pages_use_same_reader_arm_seed_and_decoder": true,
+    "unaffected177_answers_unchanged": true,
+    "all_unaffected_navigation_fields_unchanged": true,
+    "v1_files_immutable": true,
+    "new_generation_upper_bound": 6,
+    "existing_request_ledger_hard_limits_remain_in_force": true
+  },
+  "synthetic_selector_calls": [
+    {
+      "label": "controller_format_repair_v2:mmlb-0004:select:G",
+      "pair": [
+        "mmlb-0004",
+        "G"
+      ],
+      "seed": 896523015,
+      "max_tokens": 1600,
+      "prompt_unchanged": true,
+      "allowed_page_enum": [
+        12,
+        1,
+        17,
+        23,
+        3,
+        22,
+        8,
+        16,
+        19,
+        18,
+        15,
+        5,
+        2,
+        21,
+        20
+      ],
+      "old_payload_sha256": "96f5d421102755f9c03eda349847d89076028da7d53852f04fa006cf4c6f3d5e",
+      "new_payload_sha256": "9c218df54a2bf094338ad762ac8588f8925193d0db4485815972a6b04eb5f2af",
+      "exactly_four_schema_bounds_changed": true
+    },
+    {
+      "label": "controller_format_repair_v2:mmlb-0484:select:C",
+      "pair": [
+        "mmlb-0484",
+        "C"
+      ],
+      "seed": 1466678472,
+      "max_tokens": 1600,
+      "prompt_unchanged": true,
+      "allowed_page_enum": [
+        8,
+        7,
+        2,
+        1,
+        23,
+        18,
+        3,
+        20,
+        12,
+        21,
+        13,
+        10,
+        6,
+        22,
+        17,
+        9,
+        26,
+        25,
+        19,
+        11,
+        24
+      ],
+      "old_payload_sha256": "61b2f0a318589323437ef74b6e38f49e031a928d6622ceaf0d0a8b03a7a1c21d",
+      "new_payload_sha256": "99ca873844c4dbb20f468123cab242a9290e7835b40503f1cce8692370431c87",
+      "exactly_four_schema_bounds_changed": true
+    },
+    {
+      "label": "controller_format_repair_v2:mmlb-0592:select:C",
+      "pair": [
+        "mmlb-0592",
+        "C"
+      ],
+      "seed": 711137756,
+      "max_tokens": 1600,
+      "prompt_unchanged": true,
+      "allowed_page_enum": [
+        6,
+        14,
+        10,
+        3,
+        1,
+        5,
+        8,
+        9,
+        4,
+        2,
+        15,
+        13,
+        7,
+        11,
+        12
+      ],
+      "old_payload_sha256": "ade75ccb4e8441370a35c84cb3fafbbbac9b80e6193664ec77f0a18a6b295690",
+      "new_payload_sha256": "62bccd55309734bb79da8c00c3d350a3bfa44617fff46d22251b06a1e41364d1",
+      "exactly_four_schema_bounds_changed": true
+    }
+  ],
+  "synthetic_reader_calls": [
+    {
+      "label": "controller_format_repair_v2:mmlb-0484:C",
+      "sample_id": "mmlb-0484",
+      "arm": "C",
+      "seed": 20311505,
+      "original_seed": 20311505,
+      "decoder_unchanged": true
+    },
+    {
+      "label": "controller_format_repair_v2:mmlb-0592:C",
+      "sample_id": "mmlb-0592",
+      "arm": "C",
+      "seed": 20311613,
+      "original_seed": 20311613,
+      "decoder_unchanged": true
+    }
+  ],
+  "synthetic_repair_delta": [
+    {
+      "sample_id": "mmlb-0004",
+      "arm": "G",
+      "old_selector_request_id": 267,
+      "new_selector_request_id": 8001,
+      "old_pages": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "new_pages": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "reader_reused": true,
+      "old_generation_request_id": 287,
+      "new_generation_request_id": 287,
+      "old_payload_sha256": "96f5d421102755f9c03eda349847d89076028da7d53852f04fa006cf4c6f3d5e",
+      "new_payload_sha256": "9c218df54a2bf094338ad762ac8588f8925193d0db4485815972a6b04eb5f2af",
+      "prompt_unchanged": true,
+      "seed_unchanged": true
+    },
+    {
+      "sample_id": "mmlb-0484",
+      "arm": "C",
+      "old_selector_request_id": 477,
+      "new_selector_request_id": 8002,
+      "old_pages": [
+        4,
+        5,
+        14,
+        15,
+        16
+      ],
+      "new_pages": [
+        4,
+        5,
+        8,
+        14,
+        15,
+        16
+      ],
+      "reader_reused": false,
+      "old_generation_request_id": 506,
+      "new_generation_request_id": 9001,
+      "old_payload_sha256": "61b2f0a318589323437ef74b6e38f49e031a928d6622ceaf0d0a8b03a7a1c21d",
+      "new_payload_sha256": "99ca873844c4dbb20f468123cab242a9290e7835b40503f1cce8692370431c87",
+      "prompt_unchanged": true,
+      "seed_unchanged": true
+    },
+    {
+      "sample_id": "mmlb-0592",
+      "arm": "C",
+      "old_selector_request_id": 540,
+      "new_selector_request_id": 8003,
+      "old_pages": [],
+      "new_pages": [
+        6
+      ],
+      "reader_reused": false,
+      "old_generation_request_id": 563,
+      "new_generation_request_id": 9002,
+      "old_payload_sha256": "ade75ccb4e8441370a35c84cb3fafbbbac9b80e6193664ec77f0a18a6b295690",
+      "new_payload_sha256": "62bccd55309734bb79da8c00c3d350a3bfa44617fff46d22251b06a1e41364d1",
+      "prompt_unchanged": true,
+      "seed_unchanged": true
+    }
+  ],
+  "observed_read_paths": [
+    "auto_navigation.jsonl",
+    "automatic.jsonl",
+    "generation_requests.jsonl",
+    "public_cohort.jsonl"
+  ],
+  "source_read_expressions": [
+    "read(OUT / 'auto_navigation.jsonl')",
+    "read(OUT / 'automatic.jsonl')",
+    "read(OUT / 'generation_requests.jsonl')",
+    "read(OUT / 'public_cohort.jsonl')",
+    "read(p)"
+  ],
+  "findings": [],
+  "limitations": [
+    "This audit proves wiring with mocked responses, not successful real format repair; real requests remain in the single original ledger.",
+    "The implementation tests length plus no complete selections list; independent raw JSON parsing yields the identical three-case set in the actual180 saved selectors.",
+    "Limiting selection decision records to4 also limits how many rejected candidates C can enumerate. It is a general format bound, not an unchanged unrestricted output language; original v1 observations must remain separately visible.",
+    "The oracle filename appears only in creating an analysis-artifact symlink; it is not read or serialized to any controller or reader prompt.",
+    "GPU restart, cumulative elapsed-time enforcement and final release are managed by the lead agent/runtime; this audit does not launch a service."
+  ],
+  "reproduce": "PYTHONPATH=. /home/yzx/doct/artifacts/envs/mpdoc/bin/python research/results/T020/controller_repair_audit_source.py"
+}
