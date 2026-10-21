@@ -8,6 +8,7 @@ from src.t020.reader import public_row,generate
 from src.t017.engine import bm25_rank
 FIELDS=['entity','year','metric','unit','scope']
 QUERY_PROMPT='''Given the original question, currently read physical PDF pages, and the current reader response, identify missing information and rewrite a retrieval query preserving the question. Do not invent facts. Return JSON only: {"query":"...", "gaps":["..."], "requirements":{"entity":"...","year":"...","metric":"...","unit":"...","scope":"..."}}. At most 4 concise gaps. If none are apparent, search for independent confirming evidence.\n'''
+Q_PROMPT='''Select up to four new physical PDF pages from retrieval candidates that best fill the stated information gaps. Candidate summaries are navigation clues, never original evidence. Return JSON {"selections":[{"page":1,"gap":"gap it fills","reason":"selection reason"}]}. Do not answer the question.\n'''
 G_PROMPT='''Select up to four new physical PDF pages that best fill the stated gaps. Candidate summaries and edges are navigation clues, never original evidence. Use neighbor/table continuation relations where useful. Return JSON {"selections":[{"page":1,"gap":"gap it fills","reason":"selection reason"}]}. Do not answer the question.\n'''
 C_PROMPT='''Select up to four new physical PDF pages to fill gaps, checking applicability before merging evidence. Navigation summaries/edges are clues only. For every considered selection give explicit compatibility for entity, year, metric, unit and scope, each one of compatible/unknown/incompatible; unknown is allowed for unavailable metadata. Reject a candidate with any incompatible field or no concrete gap contribution. Return JSON {"selections":[{"page":1,"gap":"concrete gap it fills","reason":"decision reason","compatibility":{"entity":"unknown","year":"unknown","metric":"unknown","unit":"unknown","scope":"unknown"},"decision":"pass"}]}. Include rejected candidates with decision=reject and reasons. Do not answer the question.\n'''
 
@@ -45,8 +46,12 @@ def relation_pool(query,summaries,texts,initial):
   # Textual continuation is a navigation relation to the previous physical page, no semantic truth claim.
   if re.search(r'(?:table|statement|schedule).{0,80}continued',texts[a][:2000],re.I|re.S) and a-1 in summaries:
    edges.append(dict(source=a,target=a-1,type='continuation_heading',quote=re.search(r'(?:table|statement|schedule).{0,80}continued',texts[a][:2000],re.I|re.S).group(0)))
- ids={r['page'] for r in ranks[:12]}|{e['target'] for e in edges}
+ ids={r['page'] for r in ranks[:20]}|{e['target'] for e in edges}
  ids=[p for p in ids if p not in initial];ids=sorted(ids,key=lambda p:(-score[p],p))[:40]
+ for r in ranks:
+  if len(ids)>=40:break
+  if r['page'] not in initial and r['page'] not in ids:ids.append(r['page'])
+ ids=sorted(ids,key=lambda p:(-score[p],p))
  rows=[dict(page=p,bm25_score=score[p],summary=summaries[p],relations=[e for e in edges if e['target']==p]) for p in ids]
  return ranks,rows,edges
 
@@ -81,18 +86,19 @@ def execute(public,initial,page_count,first,phase):
  context=dict(question=public['question'],read_pages=initial,reader_response=first['raw_content'])
  state,qcall=textcall(f'{phase}:{sid}:query',QUERY_PROMPT+json.dumps(context),1200,schema_query())
  query=state.get('query') or public['question'];ranks,pool,edges=relation_pool(query,summaries,texts,initial)
- qpages=[r['page'] for r in ranks if r['page'] not in initial][:4]
- result=dict(sample_id=sid,query_state=state,query_call=qcall,query_used=query,query_changed=query!=public['question'],retrieval_query_sha256=digest(query),original_query_ranking=bm25_rank(public['question'],summaries)[:8],rewritten_ranking=ranks[:20],navigation=navmeta,shared_candidate_pool=pool,relations=edges,selections={'Q':dict(pages=qpages,decisions=[],selector_call=None)})
- for policy,prompt in [('G',G_PROMPT),('C',C_PROMPT)]:
-  obj,rec=textcall(f'{phase}:{sid}:select:{policy}',prompt+json.dumps(dict(question=public['question'],state=state,candidates=pool)),1600,schema_select(policy))
-  pages,decisions=select_valid(obj,policy,[r['page'] for r in pool])
+ qpool=[dict(page=r['page'],bm25_score=r['bm25_score'],summary=summaries[r['page']]) for r in ranks if r['page'] not in initial][:40]
+ result=dict(sample_id=sid,query_state=state,query_call=qcall,query_used=query,query_changed=query!=public['question'],retrieval_query_sha256=digest(query),original_query_ranking=bm25_rank(public['question'],summaries)[:8],rewritten_ranking=ranks[:20],navigation=navmeta,shared_candidate_pool=pool,relations=edges,Q_candidate_pool=qpool,selections={})
+ for policy,prompt in [('Q',Q_PROMPT),('G',G_PROMPT),('C',C_PROMPT)]:
+  candidates=qpool if policy=='Q' else pool
+  obj,rec=textcall(f'{phase}:{sid}:select:{policy}',prompt+json.dumps(dict(question=public['question'],state=state,candidates=candidates)),1600,schema_select(policy))
+  pages,decisions=select_valid(obj,policy,[r['page'] for r in candidates])
   result['selections'][policy]=dict(pages=pages,decisions=decisions,selector_call=rec,raw_decision=obj)
  return result
 
 def run(smoke=False,workers=4):
- source=OUT/('public_smoke_cohort.jsonl' if smoke else 'public_cohort.jsonl');rows=read(source)
- firsts=read(OUT/('smoke_reader_v4.jsonl' if smoke else 'stage1.jsonl'));firsts={r['sample_id']:r for r in firsts if smoke or r['arm']=='A'}
- phase='auto_smoke_v1' if smoke else 'auto_formal_v1';path=OUT/('auto_smoke.jsonl' if smoke else 'auto_navigation.jsonl');anspath=OUT/('auto_smoke_answers.jsonl' if smoke else 'automatic.jsonl')
+ source=OUT/('public_auto_smoke_cohort.jsonl' if smoke else 'public_cohort.jsonl');rows=read(source)
+ firsts=read(OUT/('auto_smoke_first.jsonl' if smoke else 'stage1.jsonl'));firsts={r['sample_id']:r for r in firsts if smoke or r['arm']=='A'}
+ phase='auto_smoke_v2' if smoke else 'auto_formal_v1';path=OUT/('auto_smoke_v2.jsonl' if smoke else 'auto_navigation.jsonl');anspath=OUT/('auto_smoke_v2_answers.jsonl' if smoke else 'automatic.jsonl')
  done={r['sample_id']:r for r in read(path)} if path.exists() else {};answerdone={(r['sample_id'],r['arm']) for r in read(anspath)} if anspath.exists() else set()
  if not smoke:
   frozen=read(OUT/'auto_freeze.json');assert read(OUT/'auto_authorization.json')['continue_automatic']
