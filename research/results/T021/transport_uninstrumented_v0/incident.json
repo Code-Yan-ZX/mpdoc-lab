@@ -14,5 +14,58 @@
   "not_scored": true,
   "effective_thinking": "unknown; no actual wire capture",
   "request_count_and_usage": "not fully recoverable; do not count as zero",
-  "formal_generations": 0
+  "formal_generations": 0,
+  "retained_instrumented_pilot_requests": [
+    {
+      "method": "sd",
+      "request_id": "ad189b0352654a34b5cfa21ba6e34145",
+      "ended": true,
+      "usage": {
+        "prompt_tokens": 7872,
+        "total_tokens": 8221,
+        "completion_tokens": 349,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "accounting": "recorded completion"
+    },
+    {
+      "method": "sd",
+      "request_id": "47fb95cf83f4418e9e1829dfc5956371",
+      "ended": false,
+      "usage": null,
+      "accounting": "recorded start, canceled with worker; usage remains unknown"
+    },
+    {
+      "method": "docmemo",
+      "request_id": "13659b17c6f94387acbdb2de4bb78cda",
+      "ended": true,
+      "usage": {
+        "prompt_tokens": 5633,
+        "total_tokens": 5957,
+        "completion_tokens": 324,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "accounting": "recorded completion"
+    },
+    {
+      "method": "docmemo",
+      "request_id": "8d1d53f5362c450ea12de85cbf069df1",
+      "ended": false,
+      "usage": null,
+      "accounting": "recorded start, canceled with worker; usage remains unknown"
+    }
+  ],
+  "investigation_note": "The SDK bypass affected SDP in mpdoc. Two completed calls from docmemo-env SD/DocMemo workers were recorded before cancellation; they are included in the three observed server completions. Two further recorded starts have no end and unknown usage. Additional unrecorded SDP attempts cannot be completely recovered.",
+  "pilot_accounting_reconciliation": {
+    "recorded_physical_starts": 4,
+    "recorded_completions": 2,
+    "recorded_unsettled_canceled": 2,
+    "known_recorded_tokens": 14178,
+    "server_completed_at_incident": 3,
+    "unrecorded_completed_lower_bound": 1,
+    "other_unrecorded_attempts": "unknown",
+    "warning": "Recorded completions are included in the server-access count; do not add these counts. Tokens from unsettled/unrecorded calls remain unknown."
+  }
 }

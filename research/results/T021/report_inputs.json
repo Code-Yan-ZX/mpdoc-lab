@@ -1,23 +1,24 @@
 {
-  "created_local": "2026-10-21 17:52:11 CST",
+  "created_local": "2026-10-21 18:00:57 CST",
   "report": "/home/yzx/doct/mpdoc-lab/research/reports/T021_report.md",
-  "report_sha256": "1692f97484992c276f4ea83978c14af20812668d60e4bfbc1368da608215e095",
+  "report_sha256": "c28cad7f7403676a3881a607fa5d0fc23ed41da3662ca128e68f062d2421502f",
   "status": "RUNNING",
   "final_requested": false,
   "final_validation_problems": [
     "尚无正式metrics.json",
-    "四方法smoke执行门尚未通过",
     "completion.json尚未确认全部新生成、判分及分析完成"
   ],
   "runtime_released": false,
   "input_sha256": {
-    "progress.json": "d884024c8a1702acbc76182e46250384c80b9040e54e8b13300b7f6c0a705b7b",
+    "progress.json": "e122c787ef45e480d2fdd855abf08ab1f9feb538f2d6bcdd64dd51ed1d4fcf47",
+    "smoke_gate.json": "6264872a4c477dae7e12467888da915714b7f654ac4c81906ca702ed15cf386a",
     "freeze.json": "61e5b3e4942aa2cffb1d0ec87fe90d2c0a5f635a225d56eae5c3df687b9e8c7f",
+    "run_freeze.json": "473f786543d06845ced459ef6556d50a7d90f21a7502de62776c667b83d2ee0f",
     "server.json": "36b73bb039c5f2dbe5c4732896c6d23087603fe95fdc54a507ebfa2d5aa7a7e7",
     "judge_probes.json": "08264fc84ab59e86e3ee8e0091d0ea7d8c294926c417d9e76c681d292322c255",
-    "preflight.json": "f313c2ee7d6a212ca2dd3ff32e05080c83cb332174596b97fb420f2e5fc49486",
-    "transport_uninstrumented_v0/incident.json": "642663c01a40a8ded46e737b0523d44762e155ce78deddece13ee6bd9c151c6e",
-    "executed_commands.jsonl": "7bf2129703c688c5e8b00a49809b32f125c31643b61dd95abb0714ce62e889f9"
+    "preflight.json": "bc6c5b56286c367ca7f0e166665425e7388cab7a08838bdf7d7a193d7bb2e0e4",
+    "transport_uninstrumented_v0/incident.json": "74a8b918def79f87ec5f8392c9917ca33237ca5b7df9d5777f6f77284310148b",
+    "executed_commands.jsonl": "9c024e7963fc8bb5cc920eec884f49ad92c6694b3ec1328db8c887f888fd071a"
   },
   "actual_commands": [
     {
@@ -181,6 +182,493 @@
       ],
       "unix": 1792576328.5983331,
       "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_audit.log"
+    },
+    {
+      "pid": 1459530,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576379.9094574,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sd_judge.log"
+    },
+    {
+      "pid": 1459540,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576380.064453,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sdp_judge.log"
+    },
+    {
+      "pid": 1459545,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576380.1374497,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_docmemo_judge.log"
+    },
+    {
+      "pid": 1459546,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576380.1538045,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_doclens_judge.log"
+    },
+    {
+      "pid": 1460408,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.preflight"
+      ],
+      "unix": 1792576424.171912,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/preflight.log"
+    },
+    {
+      "pid": 1460515,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--probes",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/probe_scores.jsonl"
+      ],
+      "unix": 1792576429.0174372,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/judge_probes.log"
+    },
+    {
+      "pid": 1460551,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sd",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd"
+      ],
+      "unix": 1792576431.2730699,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sd.log"
+    },
+    {
+      "pid": 1460552,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sdp",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp"
+      ],
+      "unix": 1792576431.2749722,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sdp.log"
+    },
+    {
+      "pid": 1460553,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "docmemo",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo"
+      ],
+      "unix": 1792576431.2760847,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_docmemo.log"
+    },
+    {
+      "pid": 1460554,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/doclens/bin/python",
+        "-m",
+        "src.t021.doclens",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens"
+      ],
+      "unix": 1792576431.277429,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_doclens.log"
+    },
+    {
+      "pid": 1460661,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.audit",
+        "--phase",
+        "smoke"
+      ],
+      "unix": 1792576436.2830129,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_audit.log"
+    },
+    {
+      "pid": 1461539,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576487.8612385,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sd_judge.log"
+    },
+    {
+      "pid": 1461540,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576487.9003072,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sdp_judge.log"
+    },
+    {
+      "pid": 1461541,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576487.9019754,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_docmemo_judge.log"
+    },
+    {
+      "pid": 1461542,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens/results.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576487.9033396,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_doclens_judge.log"
+    },
+    {
+      "pid": 1461693,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sd",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/priority1091.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd"
+      ],
+      "unix": 1792576494.177378,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sd.log"
+    },
+    {
+      "pid": 1461694,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sdp",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/priority1091.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sdp"
+      ],
+      "unix": 1792576494.1790144,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sdp.log"
+    },
+    {
+      "pid": 1461695,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "docmemo",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/priority1091.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/docmemo"
+      ],
+      "unix": 1792576494.180144,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_docmemo.log"
+    },
+    {
+      "pid": 1461696,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/doclens/bin/python",
+        "-m",
+        "src.t021.doclens",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/common200.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/doclens"
+      ],
+      "unix": 1792576494.1813738,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_doclens.log"
+    },
+    {
+      "pid": 1461697,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.report"
+      ],
+      "unix": 1792576494.2055047,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/progress_report.log"
+    },
+    {
+      "pid": 1463962,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/sd_0001.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576609.9089935,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sd_judge.log"
+    },
+    {
+      "pid": 1464067,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.report"
+      ],
+      "unix": 1792576615.2660573,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/progress_report.log"
+    },
+    {
+      "pid": 1464796,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/sdp_0001.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sdp/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576655.515956,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sdp_judge.log"
+    },
+    {
+      "pid": 1465468,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/docmemo_0001.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/docmemo/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576695.8205087,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_docmemo_judge.log"
+    },
+    {
+      "pid": 1466045,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/sd_0004.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576731.0417018,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sd_judge.log"
+    },
+    {
+      "pid": 1466144,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.report"
+      ],
+      "unix": 1792576736.1454904,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/progress_report.log"
+    },
+    {
+      "pid": 1466806,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/sdp_0005.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sdp/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576776.3928785,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sdp_judge.log"
+    },
+    {
+      "pid": 1467472,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/docmemo_0005.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/docmemo/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576816.6871545,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_docmemo_judge.log"
+    },
+    {
+      "pid": 1468249,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--results-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal_snapshots/sd_0006.jsonl",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd/scores.jsonl",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--workers",
+        "12"
+      ],
+      "unix": 1792576852.0049405,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sd_judge.log"
+    },
+    {
+      "pid": 1468351,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.report"
+      ],
+      "unix": 1792576857.1206236,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/progress_report.log"
     }
   ],
   "renderer_sha256": "8059b56b5bf1f84ba99ac8a27d8980b2bac5a9bbcd78b311cd1af53135b3376c"

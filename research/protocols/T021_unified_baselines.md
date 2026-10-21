@@ -53,9 +53,13 @@ SD = 官方 SimpleDoc；SDP = 本地 legacy SimpleDoc+；DocMemo 和 DocLens 使
 
 初次 smoke 中发现安装的 OpenAI SDK 默认使用 `httpx2`，绕过最初只挂接 `httpx` 的记录器。服务访问日志确认已有3条完成的HTTP 200记录，但其实际线载荷、thinking、总请求次数及token usage不能完整恢复。相关worker立即停止，原现场归档到 `research/results/T021/transport_uninstrumented_v0/`，其中 `incident.json` 保存证据；这些输出不进入评分和正式比较，未知成本保留为未知，不能按0计。
 
+后续逐账本对齐确认：SD/DocMemo旧环境还有4个已记录物理开始，其中2个已结束、已知14178 tokens，另2个随worker取消而usage未知。这2个完成已包含在上述3条服务完成日志中，不再相加；至少1个已完成请求没有完整线载荷，其他未记录尝试仍未知。完整对账保存在 `incident.json:pilot_accounting_reconciliation`。
+
 后续显式给同步/异步OpenAI客户端传入受记录的 `httpx` 后端并核验客户端类型，再重跑完整 smoke。原事故不覆盖；token统计只能先称为“有记录请求的已知成本”，服务时间则保留实际占用。模板预检和9个裁判探针已在独立工件记录，不能据此宣称四套方法的 smoke 已完成。
 
 在尚未进行smoke准确率评分时，DocLens的一个回答候选（0463，候选index5）反复分析并达到16384上限，但后续最终裁决完整结束。执行门区分中间候选与实际终答：中间采样的length、调用和tokens原样计入，不因此删除候选或改写方法；实际送判的终答须有明确完整字段且未在上限截断。该现象不证明所有中间步骤均有充分预算，也不声称继续增大上限能消除重复分析。四方法保持相同16384上限，并分别报告全部步骤length与最终回答length；这个执行门不读取准确率挑配置。
+
+首次执行门确实先于逐题smoke判分保存，见提交 `491f10f` 的工件；正式驱动又对完全相同的24条生成结果执行了一次核验并复用评分，没有重新生成。重复工件的 `checked_before_smoke_grades` 不能按字面解释为早于已经存在的首批评分；该时间字段的限定及逐项摘要对齐见 [smoke_gate_timing_audit.json](../results/T021/smoke_gate_timing_audit.json)。两次执行门均不以准确率选配置，正式配置另由 `run_freeze.json` 绑定。
 
 ## 评分和统计口径
 

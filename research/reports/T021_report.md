@@ -1,7 +1,7 @@
 # T021：统一配置新基线
 
-- 状态：RUNNING；报告生成：2026-10-21 17:52:11 CST。
-- 仓库提交：`1dcdb071fcf4f0d31b367c02f4d82600ca87310e`；实际执行源码以 `run_freeze.json` 的摘要为准。
+- 状态：RUNNING；报告生成：2026-10-21 18:00:57 CST。
+- 仓库提交：`491f10f635a3ffa403473c9fdbb85107de8ce89d`；实际执行源码以 `run_freeze.json` 的摘要为准。
 - GPU：1；尚未确认本次服务释放；不标记DONE。
 
 ## SUMMARY
@@ -12,16 +12,16 @@ Qwen3.5-9B、原生thinking关闭、输出上限16384、上下文131072；同一
 
 ## RESULTS
 
-进度快照：2026-10-21 17:52:03 CST，来源 [progress.json](../results/T021/progress.json)。以下为快照计数。
+进度快照：2026-10-21 18:00:57 CST，来源 [progress.json](../results/T021/progress.json)。以下为快照计数。
 
 | 方法 | smoke生成/6 | 正式生成/计划 | 正式已评分 |
 |---|---:|---:|---:|
-| SD | 6/6 | 0/1091 | 0 |
-| SDP | 6/6 | 0/1091 | 0 |
-| DocMemo | 6/6 | 0/1091 | 0 |
+| SD | 6/6 | 6/1091 | 4 |
+| SDP | 6/6 | 7/1091 | 5 |
+| DocMemo | 6/6 | 5/1091 | 4 |
 | DocLens | 6/6 | 0/200 | 0 |
 
-四方法smoke执行门尚无完成工件。
+Smoke执行门：通过，来源 [smoke_gate.json](../results/T021/smoke_gate.json)；该门检查执行完整性，不以准确率选配置。
 
 正式准确率：未发布。缺失/未决或校验状态：尚无正式metrics.json。
 
