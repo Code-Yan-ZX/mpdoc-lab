@@ -11,6 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T021 | 统一配置四套新基线与分阶段错误定位（user-directed） | T020 | RUNNING | 1 | 优先①②：Qwen3.5-9B/native thinking关闭/16384输出/131072上下文，SD/SDP/DocMemo各fresh1091，DocLens预冻结200（元信息v2：NA45/单页87/多页65/无有效标注3，200个ID不变）；6题smoke与200题无交集，原gpt-6-luna提示并发评终答。初次SDK httpx2绕过记录器，已知3个HTTP200、usage未知，停止归档且不评分；强制httpx后重跑。后续新版SDP60–80题拆找/选/读/用，独立确认通过才扩新方法；见T021_unified_baselines.md。 |
 | T020 | SDP跨页证据补全60题开发诊断（user-directed） | T019 | DONE | - | fresh A32/60；40可答A/R/O=19/20/26，O救7损0、6真新事实；Q/G/C=33/30/36（6/5、5/7、4/0），C四修复均无新页、相对R未确认，关系/检查收益未成立。3控制器格式修复前后总分不变；677生成/330裁判，单GPU1两会话55.79–56.68min已释放；437原图重渲染/320对齐通过，不扩样。见T020_report.md。 |
 | T019 | QA thinking/输出预算/抽取执行契约（user-directed） | T018 | DONE | - | 固定80题原抽取A/B/C/D=53/48/50/48；主D−C−2.50pp CI[−9.52,4.23]，D−B0 [−6.76,7.14]，未确认增益。C→D完整终答32→71，length48→3；抽取/NA信用问题已定位，同raw修正另列。346生成/373裁判/84.47min单卡服务已释放，历史及7未提交文件保留；不开发方法或解释历史优势。见T019_report.md。 |
 | T018 | 统一gpt-6-luna确认legacy优势，条件性归因（user-directed） | T017 | DONE | - | legacy/官方/DocMemo=693/646/679；主差+4.31pp CI[1.82,6.84]，145/98、p=.00309。P1 parser80题+5.00pp CI[−4.76,14.93]；P2图片顺序80题−2.50pp CI[−8.75,3.53]，均未确认，按两因素停止。20+4原PDF病例；裁判2476/生成326（含4旧取消）/自建服务77.13min，最多同时1卡，已释放；旧数据及未提交工作保留。见T018_report.md。 |

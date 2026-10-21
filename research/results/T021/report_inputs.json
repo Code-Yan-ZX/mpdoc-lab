@@ -1,0 +1,187 @@
+{
+  "created_local": "2026-10-21 17:52:11 CST",
+  "report": "/home/yzx/doct/mpdoc-lab/research/reports/T021_report.md",
+  "report_sha256": "1692f97484992c276f4ea83978c14af20812668d60e4bfbc1368da608215e095",
+  "status": "RUNNING",
+  "final_requested": false,
+  "final_validation_problems": [
+    "尚无正式metrics.json",
+    "四方法smoke执行门尚未通过",
+    "completion.json尚未确认全部新生成、判分及分析完成"
+  ],
+  "runtime_released": false,
+  "input_sha256": {
+    "progress.json": "d884024c8a1702acbc76182e46250384c80b9040e54e8b13300b7f6c0a705b7b",
+    "freeze.json": "61e5b3e4942aa2cffb1d0ec87fe90d2c0a5f635a225d56eae5c3df687b9e8c7f",
+    "server.json": "36b73bb039c5f2dbe5c4732896c6d23087603fe95fdc54a507ebfa2d5aa7a7e7",
+    "judge_probes.json": "08264fc84ab59e86e3ee8e0091d0ea7d8c294926c417d9e76c681d292322c255",
+    "preflight.json": "f313c2ee7d6a212ca2dd3ff32e05080c83cb332174596b97fb420f2e5fc49486",
+    "transport_uninstrumented_v0/incident.json": "642663c01a40a8ded46e737b0523d44762e155ce78deddece13ee6bd9c151c6e",
+    "executed_commands.jsonl": "7bf2129703c688c5e8b00a49809b32f125c31643b61dd95abb0714ce62e889f9"
+  },
+  "actual_commands": [
+    {
+      "pid": 1437389,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sd",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd"
+      ],
+      "unix": 1792575270.8056757,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sd.log"
+    },
+    {
+      "pid": 1437390,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sdp",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp"
+      ],
+      "unix": 1792575270.8402877,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sdp.log"
+    },
+    {
+      "pid": 1437391,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "docmemo",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo"
+      ],
+      "unix": 1792575270.8417099,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_docmemo.log"
+    },
+    {
+      "pid": 1437392,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/doclens/bin/python",
+        "-m",
+        "src.t021.doclens",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens"
+      ],
+      "unix": 1792575270.8427565,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_doclens.log"
+    },
+    {
+      "pid": 1457970,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.preflight"
+      ],
+      "unix": 1792576307.0891807,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/preflight.log"
+    },
+    {
+      "pid": 1458179,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.judge",
+        "--probes",
+        "--model",
+        "gpt-6-luna",
+        "--add_notanswerable",
+        "--output-file",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/probe_scores.jsonl"
+      ],
+      "unix": 1792576318.5323973,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/judge_probes.log"
+    },
+    {
+      "pid": 1458395,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sd",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sd"
+      ],
+      "unix": 1792576323.5543747,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sd.log"
+    },
+    {
+      "pid": 1458398,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sdp",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/sdp"
+      ],
+      "unix": 1792576323.5783162,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_sdp.log"
+    },
+    {
+      "pid": 1458399,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "docmemo",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/docmemo"
+      ],
+      "unix": 1792576323.5870364,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_docmemo.log"
+    },
+    {
+      "pid": 1458400,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/doclens/bin/python",
+        "-m",
+        "src.t021.doclens",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/smoke/doclens"
+      ],
+      "unix": 1792576323.588293,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_doclens.log"
+    },
+    {
+      "pid": 1458566,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021.audit",
+        "--phase",
+        "smoke"
+      ],
+      "unix": 1792576328.5983331,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/smoke_audit.log"
+    }
+  ],
+  "renderer_sha256": "8059b56b5bf1f84ba99ac8a27d8980b2bac5a9bbcd78b311cd1af53135b3376c"
+}

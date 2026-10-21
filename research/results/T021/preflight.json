@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "actual_native_off_template_suffix": "<|im_start|>user\nWhat is 17 times 23? Return <answer>the result</answer>.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "token_count": 31,
+  "max_tokens": 16384,
+  "context": 131072,
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "docmemo-model",
+        "object": "model",
+        "created": 1792576307,
+        "owned_by": "vllm",
+        "root": "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+        "parent": null,
+        "max_model_len": 131072,
+        "permission": [
+          {
+            "id": "modelperm-839a589a00719bde",
+            "object": "model_permission",
+            "created": 1792576307,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "parser_checks": [
+    {
+      "name": "analysis_tag",
+      "raw": "<scratchpad><answer>draft</answer></scratchpad><answer>final</answer>",
+      "answer": "final",
+      "status": "success",
+      "response_type": "answer",
+      "delimiter_repair": false
+    },
+    {
+      "name": "native_tag",
+      "raw": "<think><answer>draft</answer></think><answer>final</answer>",
+      "answer": "final",
+      "status": "success",
+      "response_type": "answer",
+      "delimiter_repair": false
+    },
+    {
+      "name": "mismatched_close",
+      "raw": "<scratchpad>draft</think><answer>final</answer>",
+      "answer": "final",
+      "status": "success",
+      "response_type": "answer",
+      "delimiter_repair": true
+    },
+    {
+      "name": "truncated",
+      "raw": "<answer>final",
+      "answer": "",
+      "status": "missing_terminal",
+      "response_type": "missing_terminal",
+      "delimiter_repair": false
+    },
+    {
+      "name": "analysis_only",
+      "raw": "<scratchpad><answer>draft</answer>",
+      "answer": "",
+      "status": "missing_terminal",
+      "response_type": "missing_terminal",
+      "delimiter_repair": false
+    },
+    {
+      "name": "query_only",
+      "raw": "<query_update>next</query_update><notes>N</notes>",
+      "answer": "",
+      "status": "missing_terminal",
+      "response_type": "missing_terminal",
+      "delimiter_repair": false
+    },
+    {
+      "name": "NA",
+      "raw": "<not_answerable>Not answerable</not_answerable>",
+      "answer": "Not answerable",
+      "status": "success",
+      "response_type": "not_answerable",
+      "delimiter_repair": false
+    },
+    {
+      "name": "doclens_json",
+      "raw": "{\"analysis\":\"draft\", \"prediction\":\"final\"}",
+      "answer": "final",
+      "status": "success",
+      "response_type": "json_prediction",
+      "delimiter_repair": false
+    },
+    {
+      "name": "doclens_no_prediction",
+      "raw": "{\"analysis\":\"draft\"}",
+      "answer": "",
+      "status": "missing_terminal",
+      "response_type": "missing_terminal",
+      "delimiter_repair": false
+    },
+    {
+      "name": "doclens_analysis_xml",
+      "raw": "{\"analysis\":\"draft <answer>wrong</answer>\",\"prediction\":\"right\"}",
+      "answer": "right",
+      "status": "success",
+      "response_type": "json_prediction",
+      "delimiter_repair": false
+    },
+    {
+      "name": "doclens_analysis_only_xml",
+      "raw": "{\"analysis\":\"draft <answer>wrong</answer>\"}",
+      "answer": "",
+      "status": "missing_terminal",
+      "response_type": "missing_terminal",
+      "delimiter_repair": false
+    }
+  ],
+  "generation_requests": 0,
+  "historical_inference": false
+}
