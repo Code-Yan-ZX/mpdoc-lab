@@ -145,6 +145,7 @@ def render(metrics):
               '- 新同期DocMemo每阶段一次尝试；旧实现超时后最多三次，其实际额外请求及旧评分逐例核查见docmemo_retry_audit.json。',
               '- 缺失原候选记录的样本按冻结来源重建并核对旧wire；12题仅CPU补原查询编码，没有新增在线GPU检索。',
               '- 首次裁判前曾检查证据页顺序校验，确认原evaluator保留顺序及重复，原validator无需修改；拟变更已在0-judge时撤销，原冻结代码、GT、evaluator和旧分保持。', '',
+              '- 首个评分守候会话意外消失；核对100/100物理裁判均完整结算、377评分保留、冻结源码未变后，由根进程以nohup续接，未重试任何请求。证据见grading_watch_resume_1.json；消失的具体原因未证实。', '',
               '## ANOMALIES', '',
               '每臂执行失败数见上表及metrics.json/execution，完整case ids及原raw保留在每臂results/traces；未补跑失败题，未按结果删题。所有未知HTTP/裁判必须单列处理，不能自动重试或计零。', '',
               '旧DocMemo重试是超时恢复，不是对已收到答案择优；超时服务器侧是否完成及内容不可观测。旧SDP−DocMemo净20的精确McNemar p=.2081848942，旧排序尚未建立稳定优势，不能预设新的模块解释必须为正。', '',
