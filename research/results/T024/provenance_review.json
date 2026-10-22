@@ -1,0 +1,100 @@
+{
+  "version": "T024_independent_provenance_review_v1",
+  "created_utc": "2026-10-22T11:00:19.667021+00:00",
+  "passed": true,
+  "review_scope": "候选来源、冻结资源、样本身份与归因边界；不读取或判断新QA正确性，不调用任何模型。",
+  "mechanically_verified": {
+    "pairs": 80,
+    "identical_T023_membership_order_public_and_annotated_inputs": true,
+    "official_fresh_rank_matches_T021_first_rank": 80,
+    "cached_online_candidate_sets_same": 55,
+    "cached_online_candidate_sets_different": 25,
+    "rank_only_changes_do_not_change_formatter_page_order": true,
+    "local_summary_hashes_verified": 80,
+    "page_embedding_content_hashes_verified_now": 80,
+    "formal_online_encodings": 80,
+    "formal_start_complete_pairs": 80,
+    "source_environment": "docmemo/Python3.10.22; torch2.6.0/transformers4.50.3/colpali0.3.9/peft0.14.0",
+    "source_manifest_and_phase_A2_hash_binding": true,
+    "protected_baseline_and_T023_snapshot_files_unchanged": 380,
+    "archived_first_pass_files_verified": 7,
+    "no_generation_or_judge_request_in_either_candidate_preparation": true
+  },
+  "cost_accounting": {
+    "formal_queries": 80,
+    "formal_process_wall_seconds": 147.200052827131,
+    "excluded_mpdoc_preflight_queries": 80,
+    "excluded_preflight_wall_seconds": 134.480264573358,
+    "all_actual_query_encodings": 160,
+    "all_candidate_preparation_wall_seconds": 281.680317400489,
+    "candidate_preparation_gpu_used": false,
+    "all_preparation_llm_requests": 0,
+    "all_preparation_network_attempts": 0,
+    "excluded_preflight_reason": "初次使用mpdoc依赖，未复现固定T021 SD实际docmemo环境；全部80已排除，未进入下游候选或QA；错误未用挑样本、改精度或替代旧候选掩盖。",
+    "cost_limit": "历史缓存生成成本不由本次lookup时间代表；在线候选在共同LLM流程之前真实计算一次并冻结，其CPU时间必须另行计入。"
+  },
+  "supported_paper_statements_now": [
+    "本地有效系统使用legacy SimpleDoc选页和QA流程；本次只改变输入该共同流程的候选资源。它不是独立SDP或SimpleDoc+验证器架构的复现。",
+    "同一80题及固定本地DocMemo页摘要下，历史缓存与新算官方在线候选存在真实候选集合差异：25题不同、55题相同。",
+    "本次官方在线候选由原SimpleDoc函数真实重新编码和评分得到，采用T021 SD实际docmemo环境及CPU float32适配，80题排名逐项复现历史首轮记录；旧记录仅用于事后来源校验。",
+    "两套候选都先冻结，再交给相同选页和QA代码；QA实际所选页和生成document_summary属于候选变化的自然中介，允许不同。",
+    "研究对象是两套既有候选资源来源在此固定下游系统中的条件效果。"
+  ],
+  "claims_requiring_finished_paired_judgments_and_wire_audit": [
+    "若实际wire证实仅候选输入变化，且gpt-6-luna配对结果给出足够精确的正向证据，可报告该80题固定本地摘要/legacy流程中的候选资源来源效果及其区间。",
+    "若区间跨0，应写本小试未确认稳定优势，保留方向和不确定性；不能据此断言候选完全没有贡献。",
+    "55题候选集合相同的导航prompt应逐字相同；这些题两次fresh输出的分歧不能解释为候选集合差异，应作为随机执行或服务非确定性的对照描述。"
+  ],
+  "unsupported_paper_statements": [
+    "本地全量优势已确定来自候选缓存。当前来源核查尚没有新的QA判分；未来单个80题小试也不能直接给出T021全量提升的解释比例。",
+    "缓存机制本身、序列化或省去一次计算提高了准确率。本次交换的是不同候选列表，未独立改变memoization而保持列表相同。",
+    "差异只来自bfloat16与float32，或只来自GPU与CPU。历史缓存与在线定义包含运行设备、数值精度和检索实现/依赖环境的资源组合，尚无单因素隔离。",
+    "官方原生CUDA/bfloat16实现已逐字复刻。实际采用的是T021 SD CPU/float32适配及其docmemo依赖。",
+    "检索排名不同就改变了模型输入。formatter按物理页排序，同集合的排名差异会消失。",
+    "两arm实际计算成本完全相同。固定的是下游调用/输出/页数上限；实际token、图片和候选准备成本必须分别报告。",
+    "初始mpdoc预检只发生80次以内正式编码或可以不计成本。实际编码共160次，其中80次错误环境预检被排除但需保留成本。",
+    "已证明摘要没有作用或候选是唯一原因；摘要与候选可能交互，本轮也未检验所有历史实现差异。",
+    "以25题候选不同子组替换80题作为事后主样本，或根据该子组结果扩样/调参。样本和主指标已预先冻结。"
+  ],
+  "causal_estimation_boundary": {
+    "treatment": "historical cached candidate lists versus freshly computed official-function candidate lists under T021 SD CPU float32/docmemo definition",
+    "downstream_fixed": "local page-summary strings, legacy navigation/QA sources and prompts, sampling seeds/settings, token/call/page caps",
+    "different_actual_exposure_cases": 25,
+    "same_candidate_negative_control_cases": 55,
+    "max_iter2_scope": "unchanged consequential selection-to-QA prefix; not a rerun or replacement of full frozen T021 max_iter3 baselines",
+    "not_isolated": [
+      "memoization itself",
+      "numeric precision alone",
+      "device alone",
+      "library version alone",
+      "global mediated fraction",
+      "all interactions with other summaries or code"
+    ]
+  },
+  "new_model_calls_by_this_review": 0,
+  "source_files_changed_by_this_review": 0,
+  "input_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/plan.json": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/freeze.json": "b760439de709f2a52a891d71c0603f9b4ecdbdd25c5a19e4f877877b9a71b4c1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/input.jsonl": "b0c0501364472fd9bb1665a730afd802dd72409592aee791a998ca4a89897287",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/candidate_provenance.jsonl": "8a076e7eb2621c4193ca664d2f6e717a2cc1e78aba76f0dbab11e5a0b17ac3f0",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/online_cache.json": "23516468262bb2808723ffaf6f723ac6d1e7a130b46a2175e7cb686a8ef2813c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/online_source_manifest.json": "bffd5ab39ab9b28c258a695685ba6c0fc836f1a087cfc1148e40d42f321f7af9",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/retrieval_freeze_v2.json": "9c105b12e54b012846a3077685223efdbfb6872c2c17f4b4e6a69f1b27517789",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/candidate_summary.json": "09c39c3620d866996b2018e8b1bd66be5b171f96176109ed3a1591a5d36fbfe0",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/preflight_archive.json": "3a9f8cb76eb4a3a02365a28347cc021d9b58c2d5dd443a79173a7d79f21dcd5e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/preflight_mpdoc/candidate_provenance.jsonl": "9d9fa3ed718392afb85091ab126f0ef7bd6034ccc23e8b7b1d8605304433769d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/preflight_mpdoc/online_sessions.jsonl": "266a6a466f53c9937cbb29fb6908126167debc628bb8f35de96624d4a5d1ceb3",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/online_requests.jsonl": "9ef6d4e3508c657a84204da86a6ac97683aa820059a1bd8697b4826dfc1e5ccd",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/online_sessions.jsonl": "92241314da8c203be63d8e20b3674a54b39ab0f0dc432c7668543ebfbb196857",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/baseline_snapshot.json": "b000da3dfdf4b54b5b46d4ad88b7bb09817753fb052d59f294cc8f3f87073dc5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/retrieval_environment_audit_final.json": "28594686ef745d514ad8185b9ab1a8e2aff92dafd7ca17b1dcb6e0ce241801f5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/executed_commands.jsonl": "09f5d8bab3fa5426b05b6002703cf79f7e6ef3dfe16f5b30a56713c08993f742",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/run_freeze.json": "473f786543d06845ced459ef6556d50a7d90f21a7502de62776c667b83d2ee0f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/revision_v2/formal/sd/results.jsonl": "656da7fe82c56e64ad246f767f1917ab468bf45ac0fa64a50816672f85b90cbf",
+    "/home/yzx/doct/mpdoc-lab/research/results/T023/cohort.jsonl": "b0c0501364472fd9bb1665a730afd802dd72409592aee791a998ca4a89897287",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T024_candidate_source.md": "3e29a1e881e8e6fa05ef57d1389fdee6636b715ea81e6ad4f23225cd63042bd2",
+    "/home/yzx/doct/mpdoc-lab/preprocess/generate_query_top_pages.py": "4be46c28006879a266f5d64a87d541e6e1b042602d1ca88dd3611ce9952c2166",
+    "/home/yzx/doct/artifacts/gen_top30.sh": "a967ce9b8987c5d8725bde5ab181b04e7c276c0ec1ce0a729abb909e1ff38d3f"
+  }
+}
