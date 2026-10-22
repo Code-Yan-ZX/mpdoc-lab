@@ -1,0 +1,70 @@
+{
+  "recorded_utc": "2026-10-22T09:15:11.699130+00:00",
+  "commands": [
+    {
+      "purpose": "metadata-only fixed sample and resource inventory",
+      "command": "python3 -m src.t023.prepare prepare",
+      "state": "completed"
+    },
+    {
+      "purpose": "zero-network legacy two/three-message prefix proof",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.prefix_check",
+      "state": "completed"
+    },
+    {
+      "purpose": "source/input freeze",
+      "command": "python3 -m src.t023.prepare freeze",
+      "state": "completed"
+    },
+    {
+      "purpose": "owned GPU2 runtime, automatic completion or cumulative3h release",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.runtime serve",
+      "state": "completed"
+    },
+    {
+      "purpose": "paired2 smoke",
+      "command": "nohup /home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.run --limit 2 --workers 2 > research/results/T023/logs/smoke.log 2>&1",
+      "state": "completed"
+    },
+    {
+      "purpose": "offline independent smoke proof",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.audit --allow-partial --output research/results/T023/smoke_audit.json",
+      "state": "completed"
+    },
+    {
+      "purpose": "fixed80 paired generation, skip2 completed smoke cases",
+      "command": "nohup /home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.run --workers 4 > research/results/T023/logs/full.log 2>&1",
+      "state": "completed"
+    },
+    {
+      "purpose": "standing original judge, no retries",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.grade grade --model gpt-6-luna --add_notanswerable",
+      "state": "completed"
+    },
+    {
+      "purpose": "paired statistics",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.grade analyze",
+      "state": "completed"
+    },
+    {
+      "purpose": "pre-registered descriptive original-PDF review packets",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.mechanism",
+      "state": "completed"
+    },
+    {
+      "purpose": "independent selection/wire inventory/stage costs",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.supplement",
+      "state": "completed"
+    },
+    {
+      "purpose": "independent completed wire/judge/source audit",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.audit",
+      "state": "completed"
+    },
+    {
+      "purpose": "historical read-only context",
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t023.historical_context",
+      "state": "completed"
+    }
+  ]
+}

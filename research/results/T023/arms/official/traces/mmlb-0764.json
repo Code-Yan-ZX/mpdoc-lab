@@ -1,0 +1,209 @@
+{
+ "input": {
+  "doc_id": "2210.02442v1.pdf",
+  "question": "How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?"
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-0764",
+ "final_answer": "Based on the data presented in **Table 1** on page 6, there are **6** strategies that outperform the uniform sampling baseline (labeled \"Unif.\") on the CIFAR-10-LT dataset.\n\nThe comparison is made using Area Under the Curve (AUC) scores at two different budget levels (10% and 20% of the dataset). The strategies that achieved higher AUC scores than the uniform baseline in at least one of these regimes are:\n\n1.  **Consistency** (Outperforms at 20% budget: 93.4 vs 93.1)\n2.  **VAAL** (Outperforms at both 10% and 20% budgets)\n3.  **Margin** (Outperforms at both 10% and 20% budgets)\n4.  **Entropy** (Outperforms at 10% budget: 92.0 vs 91.6)\n5.  **Coreset** (Outperforms at 20% budget: 93.6 vs 93.1)\n6.  **BALD** (Outperforms at 10% budget: 92.8 vs 91.6)\n\nNote: The \"Random\" strategy performed identically to the uniform baseline (91.6 at 10% and 93.1 at 20%), so it is not counted as outperforming it.",
+ "final_extraction": {
+  "answer": "Based on the data presented in **Table 1** on page 6, there are **6** strategies that outperform the uniform sampling baseline (labeled \"Unif.\") on the CIFAR-10-LT dataset.\n\nThe comparison is made using Area Under the Curve (AUC) scores at two different budget levels (10% and 20% of the dataset). The strategies that achieved higher AUC scores than the uniform baseline in at least one of these regimes are:\n\n1.  **Consistency** (Outperforms at 20% budget: 93.4 vs 93.1)\n2.  **VAAL** (Outperforms at both 10% and 20% budgets)\n3.  **Margin** (Outperforms at both 10% and 20% budgets)\n4.  **Entropy** (Outperforms at 10% budget: 92.0 vs 91.6)\n5.  **Coreset** (Outperforms at 20% budget: 93.6 vs 93.1)\n6.  **BALD** (Outperforms at 10% budget: 92.8 vs 91.6)\n\nNote: The \"Random\" strategy performed identically to the uniform baseline (91.6 at 10% and 93.1 at 20%), so it is not counted as outperforming it.",
+  "status": "success",
+  "response_type": "answer",
+  "repair": "scratchpad_think_close",
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "Based on the data presented in **Table 1** on page 6, there are **6** strategies that outperform the uniform sampling baseline (labeled \"Unif.\") on the CIFAR-10-LT dataset.\n\nThe comparison is made using Area Under the Curve (AUC) scores at two different budget levels (10% and 20% of the dataset). The strategies that achieved higher AUC scores than the uniform baseline in at least one of these regimes are:\n\n1.  **Consistency** (Outperforms at 20% budget: 93.4 vs 93.1)\n2.  **VAAL** (Outperforms at both 10% and 20% budgets)\n3.  **Margin** (Outperforms at both 10% and 20% budgets)\n4.  **Entropy** (Outperforms at 10% budget: 92.0 vs 91.6)\n5.  **Coreset** (Outperforms at 20% budget: 93.6 vs 93.1)\n6.  **BALD** (Outperforms at 10% budget: 92.8 vs 91.6)\n\nNote: The \"Random\" strategy performed identically to the uniform baseline (91.6 at 10% and 93.1 at 20%), so it is not counted as outperforming it.",
+ "response_type": "answer",
+ "relevant_pages": [
+  1,
+  6,
+  19,
+  20,
+  21
+ ],
+ "pages_for_qa": [
+  1,
+  6,
+  19,
+  20,
+  21
+ ],
+ "document_summary": "The document systematically addresses the \"cold start problem\" in vision active learning, where standard active querying strategies often fail to outperform random (uniform) selection during the initial phase. It proposes a novel strategy leveraging contrastive learning and label diversity to select \"hard-to-contrast\" data, which effectively mitigates selection bias and improves performance. While the document extensively details performance on medical imaging datasets (PathMNIST, OrganAMNIST, BloodMNIST) and CIFAR-10-LT, showing that the proposed method significantly surpasses baselines like Random, Entropy, and BALD, it does not explicitly state a total count of strategies outperforming the baseline on CIFAR-10-LT in the summaries provided. However, the experimental results sections (specifically Figures 6, 13, and 14, and Tables 7 and 9) visually demonstrate that the proposed \"Hard-to-Contrast\" and \"Ours\" strategies consistently outperform the uniform sampling baseline across various budgets and datasets. To answer the specific query, one must examine the detailed results tables or figure captions in the CIFAR-10-LT sections to count how many specific baseline methods (e.g., Consistency, VAAL, Margin) are shown to be outperformed by the proposed method in the low-budget regime.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"2210.02442v1.pdf\", \"question\": \"How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?\", \"relevant_pages\": [1, 6, 19, 20, 21], \"document_summary\": \"The document systematically addresses the \\\"cold start problem\\\" in vision active learning, where standard active querying strategies often fail to outperform random (uniform) selection during the initial phase. It proposes a novel strategy leveraging contrastive learning and label diversity to select \\\"hard-to-contrast\\\" data, which effectively mitigates selection bias and improves performance. While the document extensively details performance on medical imaging datasets (PathMNIST, OrganAMNIST, BloodMNIST) and CIFAR-10-LT, showing that the proposed method significantly surpasses baselines like Random, Entropy, and BALD, it does not explicitly state a total count of strategies outperforming the baseline on CIFAR-10-LT in the summaries provided. However, the experimental results sections (specifically Figures 6, 13, and 14, and Tables 7 and 9) visually demonstrate that the proposed \\\"Hard-to-Contrast\\\" and \\\"Ours\\\" strategies consistently outperform the uniform sampling baseline across various budgets and datasets. To answer the specific query, one must examine the detailed results tables or figure captions in the CIFAR-10-LT sections to count how many specific baseline methods (e.g., Consistency, VAAL, Margin) are shown to be outperformed by the proposed method in the low-budget regime.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"2210.02442v1.pdf\", \"question\": \"How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?\", \"final_answer\": \"Based on the data presented in **Table 1** on page 6, there are **6** strategies that outperform the uniform sampling baseline (labeled \\\"Unif.\\\") on the CIFAR-10-LT dataset.\\n\\nThe comparison is made using Area Under the Curve (AUC) scores at two different budget levels (10% and 20% of the dataset). The strategies that achieved higher AUC scores than the uniform baseline in at least one of these regimes are:\\n\\n1.  **Consistency** (Outperforms at 20% budget: 93.4 vs 93.1)\\n2.  **VAAL** (Outperforms at both 10% and 20% budgets)\\n3.  **Margin** (Outperforms at both 10% and 20% budgets)\\n4.  **Entropy** (Outperforms at 10% budget: 92.0 vs 91.6)\\n5.  **Coreset** (Outperforms at 20% budget: 93.6 vs 93.1)\\n6.  **BALD** (Outperforms at 10% budget: 92.8 vs 91.6)\\n\\nNote: The \\\"Random\\\" strategy performed identically to the uniform baseline (91.6 at 10% and 93.1 at 20%), so it is not counted as outperforming it.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"2210.02442v1.pdf\", \"question\": \"How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?\", \"final_answer\": \"Based on the data presented in **Table 1** on page 6, there are **6** strategies that outperform the uniform sampling baseline (labeled \\\"Unif.\\\") on the CIFAR-10-LT dataset.\\n\\nThe comparison is made using Area Under the Curve (AUC) scores at two different budget levels (10% and 20% of the dataset). The strategies that achieved higher AUC scores than the uniform baseline in at least one of these regimes are:\\n\\n1.  **Consistency** (Outperforms at 20% budget: 93.4 vs 93.1)\\n2.  **VAAL** (Outperforms at both 10% and 20% budgets)\\n3.  **Margin** (Outperforms at both 10% and 20% budgets)\\n4.  **Entropy** (Outperforms at 10% budget: 92.0 vs 91.6)\\n5.  **Coreset** (Outperforms at 20% budget: 93.6 vs 93.1)\\n6.  **BALD** (Outperforms at 10% budget: 92.8 vs 91.6)\\n\\nNote: The \\\"Random\\\" strategy performed identically to the uniform baseline (91.6 at 10% and 93.1 at 20%), so it is not counted as outperforming it.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"2210.02442v1.pdf\", \"question\": \"How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?\", \"relevant_pages\": [1, 6, 19, 20, 21], \"document_summary\": \"The document systematically addresses the \\\"cold start problem\\\" in vision active learning, where standard active querying strategies often fail to outperform random (uniform) selection during the initial phase. It proposes a novel strategy leveraging contrastive learning and label diversity to select \\\"hard-to-contrast\\\" data, which effectively mitigates selection bias and improves performance. While the document extensively details performance on medical imaging datasets (PathMNIST, OrganAMNIST, BloodMNIST) and CIFAR-10-LT, showing that the proposed method significantly surpasses baselines like Random, Entropy, and BALD, it does not explicitly state a total count of strategies outperforming the baseline on CIFAR-10-LT in the summaries provided. However, the experimental results sections (specifically Figures 6, 13, and 14, and Tables 7 and 9) visually demonstrate that the proposed \\\"Hard-to-Contrast\\\" and \\\"Ours\\\" strategies consistently outperform the uniform sampling baseline across various budgets and datasets. To answer the specific query, one must examine the detailed results tables or figure captions in the CIFAR-10-LT sections to count how many specific baseline methods (e.g., Consistency, VAAL, Margin) are shown to be outperformed by the proposed method in the low-budget regime.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?",
+   "candidates": [
+    21,
+    19,
+    7,
+    6,
+    20,
+    3,
+    23,
+    15,
+    4,
+    2,
+    1,
+    14,
+    9,
+    8,
+    13,
+    24,
+    10,
+    17,
+    16,
+    11,
+    5,
+    18,
+    22,
+    12
+   ],
+   "candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe document systematically addresses the \"cold start problem\" in vision active learning, where standard active querying strategies often fail to outperform random (uniform) selection during the initial phase. It proposes a novel strategy leveraging contrastive learning and label diversity to select \"hard-to-contrast\" data, which effectively mitigates selection bias and improves performance. While the document extensively details performance on medical imaging datasets (PathMNIST, OrganAMNIST, BloodMNIST) and CIFAR-10-LT, showing that the proposed method significantly surpasses baselines like Random, Entropy, and BALD, it does not explicitly state a total count of strategies outperforming the baseline on CIFAR-10-LT in the summaries provided. However, the experimental results sections (specifically Figures 6, 13, and 14, and Tables 7 and 9) visually demonstrate that the proposed \"Hard-to-Contrast\" and \"Ours\" strategies consistently outperform the uniform sampling baseline across various budgets and datasets. To answer the specific query, one must examine the detailed results tables or figure captions in the CIFAR-10-LT sections to count how many specific baseline methods (e.g., Consistency, VAAL, Margin) are shown to be outperformed by the proposed method in the low-budget regime.\n</document_summary>\n\n<selected_pages>\n1, 6, 19, 20, 21\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    1,
+    6,
+    19,
+    20,
+    21
+   ],
+   "pages_for_qa": [
+    1,
+    6,
+    19,
+    20,
+    21
+   ],
+   "image_physical_pages": [
+    1,
+    6,
+    19,
+    20,
+    21
+   ],
+   "image_sha256": [
+    "8feba68164973cbf1c8fa846bd5daa7392e3e8bb7a5b9a61b97e47b62edbe109",
+    "6de5b19988c780ea3ba3964b74c4068d60a77feb37962abb415c85d5c16a36c5",
+    "51b51c17f060cd9a2558ef5436a1a7e52de9f0816cbd7a301259ec084d2c83a4",
+    "e0a4358dda4f1fbab0fec1bf36977bda46e986be37d683d400a9d6c19b87d1dd",
+    "c647340412267ce3a3e2ff7e48adcf06883823ecc854d6a3276862af46b4bd73"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": false,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?",
+   "pages_for_qa": [
+    1,
+    6,
+    19,
+    20,
+    21
+   ],
+   "image_physical_pages": [
+    1,
+    6,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1.  **Analyze the Request:** The user wants to know how many strategies outperform the uniform sampling baseline on the CIFAR-10-LT dataset. I need to look for a comparison table or chart involving \"Uniform Sampling\" (or similar) and other strategies specifically for CIFAR-10-LT.\n\n2.  **Scan Retrieved Pages:**\n    *   **Page 1:** Title page and Introduction. Mentions experiments on CIFAR-10-LT but no specific results tables.\n    *   **Page 6:** Contains Table 1 (\"Diversity is a significant add-on...\"). This table compares querying strategies on PathMNIST, OrganAMNIST, BloodMNIST, and CIFAR-10-LT.\n        *   Under the \"CIFAR-10-LT\" section, there are columns for \"10%\" and \"20%\" budgets.\n        *   The first row is labeled \"Unif.\" (Uniform).\n        *   Subsequent rows list other strategies: Random, Consistency, VAAL, Margin, Entropy, Coreset, BALD.\n        *   I need to compare the AUC scores of these strategies against the \"Unif.\" row for CIFAR-10-LT.\n    *   **Page 19:** Contains Table 7 (\"Diversity is a significant add-on...\"). This table focuses on CIFAR-10 and CIFAR-10-LT.\n        *   It lists strategies: Consistency, VAAL, Margin, Entropy, Coreset, BALD.\n        *   It does *not* explicitly list \"Uniform\" as a row to compare against in the same way Table 1 does, although the text mentions comparing with random/uniform. Wait, let me re-examine Table 1 on Page 6.\n    *   **Page 20 & 21:** Figures 9 and 10. Figure 9 shows curves for different strategies on CIFAR-10-LT. Figure 10 shows class distribution. These are less precise for counting exact outperformance instances than a table.\n\n3.  **Detailed Analysis of Table 1 (Page 6):**\n    *   **Dataset:** CIFAR-10-LT.\n    *   **Columns:** 10% budget, 20% budget.\n    *   **Baseline:** \"Unif.\" (Uniform).\n    *   **Strategies to check:**\n        *   **Random:**\n            *   10%: 91.6 ± 1.1 vs Unif. 91.6 ± 1.1. (Equal, not strictly outperforming).\n            *   20%: 93.1 ± 0.6 vs Unif. 93.1 ± 0.6. (Equal).\n        *   **Consistency:**\n            *   10%: 91.4 ± 1.1 vs Unif. 91.6 ± 1.1. (Lower).\n            *   20%: 93.4 ± 0.2 vs Unif. 93.1 ± 0.6. (**Outperforms**).\n        *   **VAAL:**\n            *   10%: 92.6 ± 0.2 vs Unif. 91.6 ± 1.1. (**Outperforms**).\n            *   20%: 93.7 ± 0.4 vs Unif. 93.1 ± 0.6. (**Outperforms**).\n        *   **Margin:**\n            *   10%: 91.7 ± 0.9 vs Unif. 91.6 ± 1.1. (**Outperforms**).\n            *   20%: 93.2 ± 0.2 vs Unif. 93.1 ± 0.6. (**Outperforms**).\n        *   **Entropy:**\n            *   10%: 92.0 ± 1.2 vs Unif. 91.6 ± 1.1. (**Outperforms**).\n            *   20%: 91.9 ± 1.3 vs Unif. 93.1 ± 0.6. (Lower).\n        *   **Coreset:**\n            *   10%: 91.5 ± 0.4 vs Unif. 91.6 ± 1.1. (Lower).\n            *   20%: 93.6 ± 0.2 vs Unif. 93.1 ± 0.6. (**Outperforms**).\n        *   **BALD:**\n            *   10%: 92.8 ± 0.1 vs Unif. 91.6 ± 1.1. (**Outperforms**).\n            *   20%: 90.8 ± 2.4 vs Unif. 93.1 ± 0.6. (Lower).\n\n4.  **Synthesize Findings:**\n    *   Strategies that outperform Uniform on CIFAR-10-LT (at least in one budget setting):\n        1.  Consistency (20%)\n        2.  VAAL (10%, 20%)\n        3.  Margin (10%, 20%)\n        4.  Entropy (10%)\n        5.  Coreset (20%)\n        6.  BALD (10%)\n    *   Total count of distinct strategies: 6.\n    *   Note: \"Random\" performs identically to Uniform, so it doesn't \"outperform\".\n\n5.  **Formulate Answer:** Based on Table 1 on page 6, I can identify the specific strategies and their performance relative to the uniform baseline. There are 6 strategies that show higher AUC scores than the uniform baseline in at least one of the tested budgets (10% or 20%).\n\n    *   Consistency\n    *   VAAL\n    *   Margin\n    *   Entropy\n    *   Coreset\n    *   BALD\n\n    The question asks \"How many strategies\". The answer is 6.\n\n    Let's double check the values.\n    Unif 10%: 91.6\n    Unif 20%: 93.1\n\n    Consistency: 91.4 (no), 93.4 (yes) -> Count = 1\n    VAAL: 92.6 (yes), 93.7 (yes) -> Count = 1\n    Margin: 91.7 (yes), 93.2 (yes) -> Count = 1\n    Entropy: 92.0 (yes), 91.9 (no) -> Count = 1\n    Coreset: 91.5 (no), 93.6 (yes) -> Count = 1\n    BALD: 92.8 (yes), 90.8 (no) -> Count = 1\n\n    Total unique strategies outperforming: 6.\n\n    Is there any ambiguity? \"Outperform\" usually means strictly greater.\n    Random is equal.\n    So the count is 6.\n\n    Wait, let me look at Table 7 on page 19 just in case it has more info or different strategies.\n    Table 7 lists: Consistency, VAAL, Margin, Entropy, Coreset, BALD. Same set of strategies. It doesn't list Uniform as a row to compare against directly in the table body, but the caption says \"compared on CIFAR-10 and CIFAR-10-LT\". The text says \"In the low budget regime... active querying strategies benefit from enforcing the label diversity...\". This implies they are better than the baseline (which is often uniform/random in these contexts). But Table 1 is the definitive source for numerical comparison against \"Unif.\".\n\n    So, relying on Table 1 is correct.\n\n    Final check of the question: \"How many strategies outperform the uniform sampling baseline on CIFAR-10-LT?\"\n    Answer: 6.\n    Explanation: List them and reference Table 1.\n</think>\n\n<answer>\nBased on the data presented in **Table 1** on page 6, there are **6** strategies that outperform the uniform sampling baseline (labeled \"Unif.\") on the CIFAR-10-LT dataset.\n\nThe comparison is made using Area Under the Curve (AUC) scores at two different budget levels (10% and 20% of the dataset). The strategies that achieved higher AUC scores than the uniform baseline in at least one of these regimes are:\n\n1.  **Consistency** (Outperforms at 20% budget: 93.4 vs 93.1)\n2.  **VAAL** (Outperforms at both 10% and 20% budgets)\n3.  **Margin** (Outperforms at both 10% and 20% budgets)\n4.  **Entropy** (Outperforms at 10% budget: 92.0 vs 91.6)\n5.  **Coreset** (Outperforms at 20% budget: 93.6 vs 93.1)\n6.  **BALD** (Outperforms at 10% budget: 92.8 vs 91.6)\n\nNote: The \"Random\" strategy performed identically to the uniform baseline (91.6 at 10% and 93.1 at 20%), so it is not counted as outperforming it.\n</answer>"
+  }
+ ],
+ "seconds": 60.87560499785468,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/SimpleDoc/outputs/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8048/v1",
+  "base_url_qa": "http://127.0.0.1:8048/v1",
+  "retrieval_base_url": "http://127.0.0.1:8048/v1",
+  "qa_base_url": "http://127.0.0.1:8048/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20261786,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T023/arms/official",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "c5f4ffe4e079141312b1d377dc34dc0ec7a046ea",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T023 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t023_transport": 20261786,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "official",
+ "job_id": "official:mmlb-0764",
+ "plan_sha256": "bb205381ff85c6704c7f9d2cf9db54e55cc59f7369281bb1380dc29e870ea52f",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/SimpleDoc/outputs/qwen35_9b/summaries/2210.02442v1.pdf.json"
+}

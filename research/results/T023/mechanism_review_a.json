@@ -1,0 +1,392 @@
+{
+  "version": "T023_descriptive_mechanism_review_a_v1",
+  "cases": [
+    {
+      "sample_id": "mmlb-0278",
+      "existing_scores_copied": {
+        "local": 1,
+        "official": 0
+      },
+      "selected_qa_pages": {
+        "local": [
+          108,
+          132,
+          111,
+          88,
+          89
+        ],
+        "official": [
+          108,
+          111,
+          128,
+          160
+        ]
+      },
+      "original_pdf_facts": [
+        {
+          "page": 108,
+          "visual_quote": "Search Budgets vs Search Opportunities",
+          "observation": "Paid Search → Conversions列的2007、2008两行均显示1.5。"
+        },
+        {
+          "page": 132,
+          "visual_quote": "Heroes Happen Here Launch",
+          "observation": "右侧CAR%图有绿、红、蓝三根柱；唯一绿柱标Conversation Marketing，4.13%。"
+        },
+        {
+          "page": 95,
+          "visual_quote": "Engagement: A New Perspective on Marketing",
+          "observation": "当前PDF该标注页是参与度测量策略正文。"
+        },
+        {
+          "page": 107,
+          "visual_quote": "Understanding Search Engine Marketing",
+          "observation": "当前PDF该标注页是71%/50%/44%搜索行为统计。"
+        },
+        {
+          "page": 128,
+          "visual_quote": "Social Influence Marketing Metrics: Share of Voice",
+          "observation": "页面为IBM等公司的份额饼图及折线图。"
+        },
+        {
+          "page": 160,
+          "visual_quote": "Example: Persistent Website Digital Report",
+          "observation": "顶部Oct-07至Apr-08图有7根绿柱，属于该网站报告。"
+        }
+      ],
+      "process_quotes": [
+        {
+          "arm": "local",
+          "field": "generated_document_summary",
+          "quote": "a specific mention of a \"launch\" event (likely the \"Heroes Happen Here\" launch referenced in the query) on Page 132"
+        },
+        {
+          "arm": "official",
+          "field": "generated_document_summary",
+          "quote": "page 128 describes a \"Persistent Website Digital Report\""
+        },
+        {
+          "arm": "official",
+          "field": "generated_document_summary",
+          "quote": "(Page 160)"
+        },
+        {
+          "arm": "local",
+          "field": "predicted_answer",
+          "quote": "Total Conversions: 1.5 + 1.5 = 3."
+        },
+        {
+          "arm": "official",
+          "field": "predicted_answer",
+          "quote": "Assuming this chart represents the \"heroes happen here\" launch"
+        }
+      ],
+      "description_zh": "local实际选入108和132，并在QA中相加搜索转换值及132的绿柱；official未选132，QA把网站报告的7根绿柱用于此问，并反复混淆128/160页码。必要事实可在local实际取得的原108/132图中核见，不能以未取标注95/107判作证据缺失。",
+      "source_summary_check_zh": "两套原页摘要的128均对应Share of Voice、160均对应Persistent Website Digital Report；official导航生成概述却把128说成Persistent并将160与heroes联系，页码/活动混淆发生在生成导航概述阶段。两套132原摘要都提CAR 4.13%、2.24%、1.63%，未在本次核查中找到local独有的必要事实。",
+      "limits_zh": "这是选页和导航概述变化的实例描述；没有交换单一摘要特征的额外干预，不能断言由某一摘要句或摘要密度造成，也不重新裁判答案。",
+      "packet_source": {
+        "path": "/home/yzx/doct/artifacts/T023/mechanism/packets/mmlb-0278.json",
+        "sha256": "c45d744dd6066c27996a4beaf3e250efd0d18b3628b4fec50fcf40931f36df8c"
+      },
+      "original_pdf_source": {
+        "path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+        "sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+        "bytes": 15398470
+      },
+      "viewed_page_images": [
+        {
+          "page": 95,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0278-p095.png",
+          "sha256": "ccd969de5938f6a6ff3cbb1c222ffc7748fbed408fb24eb32e5c20096dab7a1e"
+        },
+        {
+          "page": 107,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0278-p107.png",
+          "sha256": "06d1d80e41c14f0a65214864e43993d227d3eec8538ee1e6cb8a7cb48ccf1687"
+        },
+        {
+          "page": 108,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0278-p108.png",
+          "sha256": "3c13cca6f687c95acf20714543cbe9039284f0b566a4bdf393020eafde3bdb4e"
+        },
+        {
+          "page": 128,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0278-p128.png",
+          "sha256": "d63f71401987165ffce795cb0b4e155c88e942ab8c47f7d0031e920a5903a666"
+        },
+        {
+          "page": 132,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0278-p132.png",
+          "sha256": "1c003cd932d271a7a161589b421d68d6a58cc343392428046d584a8e30225ce8"
+        },
+        {
+          "page": 160,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0278-p160.png",
+          "sha256": "f126a102e120e7efd85a4a42396fb283709f3ddb2e63cd81d5d4f052361508ec"
+        }
+      ],
+      "rendering": {
+        "dpi": 110,
+        "tool": "PyMuPDF Page.get_pixmap(dpi=110, alpha=False).tobytes(\"png\")",
+        "local_only": true
+      }
+    },
+    {
+      "sample_id": "mmlb-0303",
+      "existing_scores_copied": {
+        "local": 0,
+        "official": 1
+      },
+      "selected_qa_pages": {
+        "local": [
+          5,
+          4,
+          2
+        ],
+        "official": [
+          4,
+          5
+        ]
+      },
+      "original_pdf_facts": [
+        {
+          "page": 4,
+          "visual_quote": "Total # of Claims",
+          "observation": "Table 1该行SciTAB列为1,225。同页正文另写手工分析100 samples，476 atomic reasoning steps；这些是原文中的不同统计口径。"
+        },
+        {
+          "page": 5,
+          "visual_quote": "Reasoning Steps",
+          "observation": "Figure 3横轴5对应最高柱，柱顶标20，纵轴Percentages (%)。"
+        }
+      ],
+      "process_quotes": [
+        {
+          "arm": "local",
+          "field": "generated_document_summary",
+          "quote": "identify which step count (e.g., 11) corresponds to the highest percentage frequency"
+        },
+        {
+          "arm": "official",
+          "field": "generated_document_summary",
+          "quote": "the exact count of claims with the highest percentage of reasoning steps"
+        },
+        {
+          "arm": "local",
+          "field": "raw_qa",
+          "quote": "1225 * 0.20 = 245."
+        },
+        {
+          "arm": "local",
+          "field": "raw_qa",
+          "quote": "Final decision: The answer is 5 reasoning steps."
+        },
+        {
+          "arm": "official",
+          "field": "predicted_answer",
+          "quote": "1,225 \\times 0.20"
+        }
+      ],
+      "description_zh": "两arm均取到了4/5。local导航概述将任务导向识别最高比例的step count，QA原文已讨论并计算245，却最终按步骤类别解释问题而答5；official导航概述强调exact count of claims，QA组合表1的1,225与图3的20%输出245。分歧可见于问题解释和事实组合，无法用是否取到标注4/5概括。",
+      "limits_zh": "页顺序不同且local多取了2，因此不能单独识别导航概述的因果份额。本文只追踪已生成推理与输入之间的联系；保留已有judge决定，并保留原文100 analyzed samples与总claims不同口径的上下文，不另行制定评分。",
+      "packet_source": {
+        "path": "/home/yzx/doct/artifacts/T023/mechanism/packets/mmlb-0303.json",
+        "sha256": "6bbb93906d444145605990276190e8bf2837b354853d22e91ba0cc348472c261"
+      },
+      "original_pdf_source": {
+        "path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2305.13186v3.pdf",
+        "sha256": "84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac",
+        "bytes": 2418832
+      },
+      "viewed_page_images": [
+        {
+          "page": 4,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0303-p004.png",
+          "sha256": "606fa2802cf84a9e479ce73a44f40cf6a5a0d3c50b5af1327ee0c250b37b6192"
+        },
+        {
+          "page": 5,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0303-p005.png",
+          "sha256": "748a860d756c3250786bd4df9667b1995b83f54408eb2cc4f7c224b90f75c92d"
+        }
+      ],
+      "rendering": {
+        "dpi": 110,
+        "tool": "PyMuPDF Page.get_pixmap(dpi=110, alpha=False).tobytes(\"png\")",
+        "local_only": true
+      }
+    },
+    {
+      "sample_id": "mmlb-0713",
+      "existing_scores_copied": {
+        "local": 0,
+        "official": 1
+      },
+      "selected_navigation_pages": {
+        "local": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "official": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "selected_qa_pages": {
+        "local": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "official": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "mechanical_qa_input_comparison": {
+        "image_hash_order_equal": true,
+        "sampling_fields_equal": true,
+        "full_qa_text_equal_after_replacing_exact_single_generated_docsummary": true,
+        "common_qa_text_sha256": "dec58e767ffa769c1fadf7fb2172b76b38cf2441d369334b3db98062765d5920",
+        "common_qa_text_characters": 5306
+      },
+      "original_pdf_facts": [
+        {
+          "page": 1,
+          "visual_quote": "Part I: Summary Information And Justification",
+          "observation": "页内为Overview编号问题/答案及说明段落，和后页的数据表布局不同。"
+        },
+        {
+          "page": 2,
+          "visual_quote": "Performance Information Table",
+          "observation": "该标题和一行数据表出现在页面底部。"
+        },
+        {
+          "page": 10,
+          "pdf_text_quote": "Service Component Reference Model (SRM) Table",
+          "observation": "不在本次QA的1-9图像内，但原PDF及该页摘要提供表格信息。"
+        },
+        {
+          "page": 14,
+          "visual_quote": "Technical Reference Model (TRM) Table",
+          "observation": "该页上半部为清晰网格数据表，亦不在QA的1-9图像内。"
+        },
+        {
+          "page": 15,
+          "visual_quote": "The Life cycle cost estimate is risk adjusted",
+          "observation": "末页为预算/进度估计说明文字。"
+        }
+      ],
+      "process_quotes": [
+        {
+          "arm": "local",
+          "field": "generated_document_summary",
+          "quote": "almost every page (Pages 1 through 14) explicitly contains at least one table"
+        },
+        {
+          "arm": "official",
+          "field": "generated_document_summary",
+          "quote": "specifically pages 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, and 14, contains detailed data tables"
+        },
+        {
+          "arm": "local",
+          "field": "raw_qa",
+          "quote": "If the summary says \"Pages 1 through 14\", I should trust that."
+        },
+        {
+          "arm": "local",
+          "field": "predicted_answer",
+          "quote": "all 9 retrieved pages contain tables."
+        },
+        {
+          "arm": "official",
+          "field": "predicted_answer",
+          "quote": "Combining the visual confirmation of the table on Page 2 with the summary's confirmation of tables on Pages 3 through 14"
+        }
+      ],
+      "description_zh": "两arm导航都列1-15，原9页预算使QA都只收到1-9；图像顺序hash、采样字段及去掉唯一generated document_summary后的完整QA文本一致。local原页摘要将第1页标成table，导航概述宣称1-14几乎每页有表；QA显式依赖该概述把第1页表单计入，并将范围局限于9个已取页。official导航概述列3-14，QA将视觉见到的第2页与概述提供的3-14合并，输出13。这个样例明确显示页面集合相同也能经生成文档概述改变QA内容。",
+      "source_summary_check_zh": "local原第1页摘要包含<table_summary>Table 1: Summary Information and Justification...，official第1页摘要没有该table标签；official第2页摘要本身是残缺格式指令，但QA仍从图像识别出底部Performance Information Table。源摘要质量与单例最终判分并非简单单调关系。",
+      "limits_zh": "可以核查此对QA输入的唯一文本差异是生成docsummary；没有新增反事实重试，因此不推断特定词句的稳定效应，不把一次输出差异扩展成整体优势机制，不自行给第1页表单定义新的正确性标准。",
+      "packet_source": {
+        "path": "/home/yzx/doct/artifacts/T023/mechanism/packets/mmlb-0713.json",
+        "sha256": "148544424fbe0fb4e17ad923b7cfa2782369c1f5513ed125c58a5ccd0be251eb"
+      },
+      "original_pdf_source": {
+        "path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+        "sha256": "c340ba25ac7d837244e99d7bd692ae79fd3280682287874eaf0748da60e03171",
+        "bytes": 308854
+      },
+      "viewed_page_images": [
+        {
+          "page": 1,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0713-p001.png",
+          "sha256": "65b2976903cb11655f54d9c22295fe89ac1a7dc7249033e31a73ad0a47cd9260"
+        },
+        {
+          "page": 2,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0713-p002.png",
+          "sha256": "0ecc8c967c4d01011abcfcd80b6a39b1f3791a5cdb9b76cd6b4ee6ab123b61e8"
+        },
+        {
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0713-p014.png",
+          "sha256": "484fc4122f82c3962dd89dd0a571d92ef662cab91059081587a003ddfef0db5f"
+        },
+        {
+          "page": 15,
+          "path": "/home/yzx/doct/artifacts/T023/mechanism/review_a/mmlb-0713-p015.png",
+          "sha256": "36572c4f4641c23f6293a31885697bae7983b42da82cc7eebe2b23c8141ae5e8"
+        }
+      ],
+      "rendering": {
+        "dpi": 110,
+        "tool": "PyMuPDF Page.get_pixmap(dpi=110, alpha=False).tobytes(\"png\")",
+        "local_only": true
+      }
+    }
+  ],
+  "scope": "First three preregistered answerable discordant packets, descriptive human-readable process inspection only.",
+  "new_model_requests": 0,
+  "new_scores": 0,
+  "judge_decisions_changed": false,
+  "claim_limit": "No causal attribution to summary density, no correctness inference from annotation overlap, no computed accuracy."
+}

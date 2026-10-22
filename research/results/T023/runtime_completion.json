@@ -1,0 +1,57 @@
+{
+  "live": false,
+  "session": {
+    "pid": 2875839,
+    "start_ticks": 268431552,
+    "pgid": 2875839,
+    "command": [
+      "/home/yzx/doct/artifacts/envs/mpdoc/bin/python3.10",
+      "/home/yzx/doct/artifacts/envs/mpdoc/bin/vllm",
+      "serve",
+      "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+      "--served-model-name",
+      "docmemo-model",
+      "--max-model-len",
+      "131072",
+      "--gpu-memory-utilization",
+      ".80",
+      "--max-num-seqs",
+      "8",
+      "--max-num-batched-tokens",
+      "8192",
+      "--limit-mm-per-prompt",
+      "{\"image\":512}",
+      "--trust-remote-code",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8048"
+    ],
+    "wrapper_pid": 2875831,
+    "wrapper_identity": {
+      "start_ticks": 268431541,
+      "pgid": 2875831,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t023.runtime",
+        "serve"
+      ]
+    },
+    "gpu": 2,
+    "port": 8048,
+    "launched_unix": 1792659960.9898505,
+    "gpu_before": "0, 18052, 99\n1, 17690, 100\n2, 17, 0\n",
+    "state": "released",
+    "remaining_seconds_at_launch": 10800,
+    "context": 131072,
+    "max_tokens": 16384,
+    "native_thinking": false,
+    "command_source": "research/results/T021/server.json; only port argument changed",
+    "stopped_unix": 1792662113.2157733,
+    "occupied_seconds": 2152.2259228229523,
+    "exit_code": 0,
+    "reason": "all_frozen_jobs_completed"
+  },
+  "cumulative_seconds": 2152.2259228229523
+}

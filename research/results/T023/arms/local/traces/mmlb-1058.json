@@ -1,0 +1,223 @@
+{
+ "input": {
+  "doc_id": "AMAZON_2017_10K.pdf",
+  "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal "
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-1058",
+ "final_answer": "Amazon's FY2017 debt to EBITDA ratio is approximately **1.548**.\n\nThis is calculated as follows:\n1.  **Total Debt:** According to Note 5 (Page 56), the \"Total debt\" as of December 31, 2017, was **$24,942 million**.\n2.  **EBITDA:** Since EBITDA is not explicitly stated, it is derived from the Consolidated Statements of Cash Flows (Page 37) using the formula: Net Income + Depreciation & Amortization + Interest Expense + Income Taxes.\n    *   **Net Income:** $3,033 million.\n    *   **Depreciation & Amortization:** $11,478 million (\"Depreciation of property and equipment... and other amortization\").\n    *   **Interest Expense:** Approximated by cash paid for interest ($328 million for long-term debt + $319 million for capital/finance lease obligations = **$647 million**).\n    *   **Income Taxes:** Approximated by cash paid for income taxes (**$957 million**).\n    *   **Calculated EBITDA:** $3,033 + $11,478 + $647 + $957 = **$16,115 million**.\n3.  **Ratio:** $24,942 million / $16,115 million ≈ **1.548**.",
+ "final_extraction": {
+  "answer": "Amazon's FY2017 debt to EBITDA ratio is approximately **1.548**.\n\nThis is calculated as follows:\n1.  **Total Debt:** According to Note 5 (Page 56), the \"Total debt\" as of December 31, 2017, was **$24,942 million**.\n2.  **EBITDA:** Since EBITDA is not explicitly stated, it is derived from the Consolidated Statements of Cash Flows (Page 37) using the formula: Net Income + Depreciation & Amortization + Interest Expense + Income Taxes.\n    *   **Net Income:** $3,033 million.\n    *   **Depreciation & Amortization:** $11,478 million (\"Depreciation of property and equipment... and other amortization\").\n    *   **Interest Expense:** Approximated by cash paid for interest ($328 million for long-term debt + $319 million for capital/finance lease obligations = **$647 million**).\n    *   **Income Taxes:** Approximated by cash paid for income taxes (**$957 million**).\n    *   **Calculated EBITDA:** $3,033 + $11,478 + $647 + $957 = **$16,115 million**.\n3.  **Ratio:** $24,942 million / $16,115 million ≈ **1.548**.",
+  "status": "success",
+  "response_type": "answer",
+  "repair": null,
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "Amazon's FY2017 debt to EBITDA ratio is approximately **1.548**.\n\nThis is calculated as follows:\n1.  **Total Debt:** According to Note 5 (Page 56), the \"Total debt\" as of December 31, 2017, was **$24,942 million**.\n2.  **EBITDA:** Since EBITDA is not explicitly stated, it is derived from the Consolidated Statements of Cash Flows (Page 37) using the formula: Net Income + Depreciation & Amortization + Interest Expense + Income Taxes.\n    *   **Net Income:** $3,033 million.\n    *   **Depreciation & Amortization:** $11,478 million (\"Depreciation of property and equipment... and other amortization\").\n    *   **Interest Expense:** Approximated by cash paid for interest ($328 million for long-term debt + $319 million for capital/finance lease obligations = **$647 million**).\n    *   **Income Taxes:** Approximated by cash paid for income taxes (**$957 million**).\n    *   **Calculated EBITDA:** $3,033 + $11,478 + $647 + $957 = **$16,115 million**.\n3.  **Ratio:** $24,942 million / $16,115 million ≈ **1.548**.",
+ "response_type": "answer",
+ "relevant_pages": [
+  37,
+  40,
+  46,
+  52,
+  56,
+  57
+ ],
+ "pages_for_qa": [
+  37,
+  40,
+  46,
+  52,
+  56,
+  57
+ ],
+ "document_summary": "The user query requires calculating the debt-to-EBITDA ratio for Amazon's fiscal year 2017, which necessitates identifying specific values for total debt and earnings before interest, taxes, depreciation, and amortization (EBITDA) from the provided 10-K report. Based on the page summaries, the document contains detailed financial tables and notes regarding debt obligations (Pages 34, 56, 57) and cash flow components like depreciation and amortization (Page 37, 46, 52), which are the primary building blocks for deriving the necessary figures. However, the summaries do not explicitly state a pre-calculated \"Debt to EBITDA\" ratio, nor do they provide a direct EBITDA figure; therefore, the calculation must be performed by synthesizing data from the Consolidated Statements of Cash Flows (to derive EBITDA via Net Income adjustments) and the Long-Term Debt notes. The strategic approach involves locating the precise debt amounts in Note 5 (Page 56) or the Balance Sheet (Page 40) and reconstructing EBITDA from the Operating Activities section of the Cash Flow Statement (Page 37) by adding back depreciation and amortization to net income, while ensuring the correct debt definition (e.g., total debt vs. long-term debt) is applied based on standard financial reporting conventions for this ratio.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"AMAZON_2017_10K.pdf\", \"question\": \"what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal \", \"relevant_pages\": [37, 40, 46, 52, 56, 57], \"document_summary\": \"The user query requires calculating the debt-to-EBITDA ratio for Amazon's fiscal year 2017, which necessitates identifying specific values for total debt and earnings before interest, taxes, depreciation, and amortization (EBITDA) from the provided 10-K report. Based on the page summaries, the document contains detailed financial tables and notes regarding debt obligations (Pages 34, 56, 57) and cash flow components like depreciation and amortization (Page 37, 46, 52), which are the primary building blocks for deriving the necessary figures. However, the summaries do not explicitly state a pre-calculated \\\"Debt to EBITDA\\\" ratio, nor do they provide a direct EBITDA figure; therefore, the calculation must be performed by synthesizing data from the Consolidated Statements of Cash Flows (to derive EBITDA via Net Income adjustments) and the Long-Term Debt notes. The strategic approach involves locating the precise debt amounts in Note 5 (Page 56) or the Balance Sheet (Page 40) and reconstructing EBITDA from the Operating Activities section of the Cash Flow Statement (Page 37) by adding back depreciation and amortization to net income, while ensuring the correct debt definition (e.g., total debt vs. long-term debt) is applied based on standard financial reporting conventions for this ratio.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"AMAZON_2017_10K.pdf\", \"question\": \"what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal \", \"final_answer\": \"Amazon's FY2017 debt to EBITDA ratio is approximately **1.548**.\\n\\nThis is calculated as follows:\\n1.  **Total Debt:** According to Note 5 (Page 56), the \\\"Total debt\\\" as of December 31, 2017, was **$24,942 million**.\\n2.  **EBITDA:** Since EBITDA is not explicitly stated, it is derived from the Consolidated Statements of Cash Flows (Page 37) using the formula: Net Income + Depreciation & Amortization + Interest Expense + Income Taxes.\\n    *   **Net Income:** $3,033 million.\\n    *   **Depreciation & Amortization:** $11,478 million (\\\"Depreciation of property and equipment... and other amortization\\\").\\n    *   **Interest Expense:** Approximated by cash paid for interest ($328 million for long-term debt + $319 million for capital/finance lease obligations = **$647 million**).\\n    *   **Income Taxes:** Approximated by cash paid for income taxes (**$957 million**).\\n    *   **Calculated EBITDA:** $3,033 + $11,478 + $647 + $957 = **$16,115 million**.\\n3.  **Ratio:** $24,942 million / $16,115 million \\u2248 **1.548**.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"AMAZON_2017_10K.pdf\", \"question\": \"what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal \", \"final_answer\": \"Amazon's FY2017 debt to EBITDA ratio is approximately **1.548**.\\n\\nThis is calculated as follows:\\n1.  **Total Debt:** According to Note 5 (Page 56), the \\\"Total debt\\\" as of December 31, 2017, was **$24,942 million**.\\n2.  **EBITDA:** Since EBITDA is not explicitly stated, it is derived from the Consolidated Statements of Cash Flows (Page 37) using the formula: Net Income + Depreciation & Amortization + Interest Expense + Income Taxes.\\n    *   **Net Income:** $3,033 million.\\n    *   **Depreciation & Amortization:** $11,478 million (\\\"Depreciation of property and equipment... and other amortization\\\").\\n    *   **Interest Expense:** Approximated by cash paid for interest ($328 million for long-term debt + $319 million for capital/finance lease obligations = **$647 million**).\\n    *   **Income Taxes:** Approximated by cash paid for income taxes (**$957 million**).\\n    *   **Calculated EBITDA:** $3,033 + $11,478 + $647 + $957 = **$16,115 million**.\\n3.  **Ratio:** $24,942 million / $16,115 million \\u2248 **1.548**.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"AMAZON_2017_10K.pdf\", \"question\": \"what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal \", \"relevant_pages\": [37, 40, 46, 52, 56, 57], \"document_summary\": \"The user query requires calculating the debt-to-EBITDA ratio for Amazon's fiscal year 2017, which necessitates identifying specific values for total debt and earnings before interest, taxes, depreciation, and amortization (EBITDA) from the provided 10-K report. Based on the page summaries, the document contains detailed financial tables and notes regarding debt obligations (Pages 34, 56, 57) and cash flow components like depreciation and amortization (Page 37, 46, 52), which are the primary building blocks for deriving the necessary figures. However, the summaries do not explicitly state a pre-calculated \\\"Debt to EBITDA\\\" ratio, nor do they provide a direct EBITDA figure; therefore, the calculation must be performed by synthesizing data from the Consolidated Statements of Cash Flows (to derive EBITDA via Net Income adjustments) and the Long-Term Debt notes. The strategic approach involves locating the precise debt amounts in Note 5 (Page 56) or the Balance Sheet (Page 40) and reconstructing EBITDA from the Operating Activities section of the Cash Flow Statement (Page 37) by adding back depreciation and amortization to net income, while ensuring the correct debt definition (e.g., total debt vs. long-term debt) is applied based on standard financial reporting conventions for this ratio.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+   "candidates": [
+    57,
+    34,
+    74,
+    36,
+    77,
+    40,
+    33,
+    56,
+    76,
+    79,
+    23,
+    82,
+    29,
+    4,
+    52,
+    49,
+    84,
+    3,
+    78,
+    48,
+    46,
+    75,
+    19,
+    5,
+    42,
+    83,
+    1,
+    2,
+    37,
+    81
+   ],
+   "candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe user query requires calculating the debt-to-EBITDA ratio for Amazon's fiscal year 2017, which necessitates identifying specific values for total debt and earnings before interest, taxes, depreciation, and amortization (EBITDA) from the provided 10-K report. Based on the page summaries, the document contains detailed financial tables and notes regarding debt obligations (Pages 34, 56, 57) and cash flow components like depreciation and amortization (Page 37, 46, 52), which are the primary building blocks for deriving the necessary figures. However, the summaries do not explicitly state a pre-calculated \"Debt to EBITDA\" ratio, nor do they provide a direct EBITDA figure; therefore, the calculation must be performed by synthesizing data from the Consolidated Statements of Cash Flows (to derive EBITDA via Net Income adjustments) and the Long-Term Debt notes. The strategic approach involves locating the precise debt amounts in Note 5 (Page 56) or the Balance Sheet (Page 40) and reconstructing EBITDA from the Operating Activities section of the Cash Flow Statement (Page 37) by adding back depreciation and amortization to net income, while ensuring the correct debt definition (e.g., total debt vs. long-term debt) is applied based on standard financial reporting conventions for this ratio.\n</document_summary>\n\n<selected_pages>\n37, 40, 46, 52, 56, 57\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    37,
+    40,
+    46,
+    52,
+    56,
+    57
+   ],
+   "pages_for_qa": [
+    37,
+    40,
+    46,
+    52,
+    56,
+    57
+   ],
+   "image_physical_pages": [
+    37,
+    40,
+    46,
+    52,
+    56,
+    57
+   ],
+   "image_sha256": [
+    "ae0f7d6d052e98a91b1a36d698b8eabb2a32ee068bf591e51ab5e3fff57b861c",
+    "9132bc15491d9c329fb7b1ce9d581972bed627caf2913d8bc80b04d4702cb3ed",
+    "652eddecb71f9cda6a2b70f030c0198cef7739e12014402692ad4461aad57940",
+    "e4846e7cb977848432eddf5382817784100a98380cb9469a7bf7929d42154998",
+    "bc17e40bbf42545a7ffd4394aa310bae28a76fb6773f9e4c3b658eafaaccbf75",
+    "b0209bbe250b9846ad21b416ff45d11613850f21778c957d0153b9d086c3c4bd"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": false,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+   "pages_for_qa": [
+    37,
+    40,
+    46,
+    52,
+    56,
+    57
+   ],
+   "image_physical_pages": [
+    37,
+    40,
+    46,
+    52,
+    56,
+    57
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1.  **Identify the goal:** Calculate Amazon's FY2017 Debt-to-EBITDA ratio.\n2.  **Determine required data points:**\n    *   **Total Debt:** Need the total debt amount for FY2017.\n    *   **EBITDA:** Need Earnings Before Interest, Taxes, Depreciation, and Amortization for FY2017.\n3.  **Locate Total Debt:**\n    *   Page 56 (Note 5 - Long-Term Debt) provides a table titled \"Face value of our total long-term debt obligations\".\n    *   In the column for \"December 31, 2017\", the row \"Total debt\" shows a value of **$24,942 million**.\n    *   This matches the \"Long-term debt\" line item on the Balance Sheet (Page 40) plus the current portion (which is $100 million on Page 56). $24,743 + $100 = $24,843? Wait, let's re-read Page 56.\n    *   Page 56 Table: \"Total debt\" is 24,942. \"Less current portion...\" is (100). \"Face value of long-term debt\" is 24,842.\n    *   Page 40 Balance Sheet: \"Long-term debt\" is 24,743.\n    *   Let's check the math on Page 56. Summing the individual notes for 2017: 1000+1000+1000+1000+1250+1000+2000+1250+1000+3500+1250+2750+1500+3500+2250 = 24,250. Plus Credit Facility (592) = 24,842. Plus Other long-term debt (100) = 24,942.\n    *   So, Total Debt = **$24,942 million**.\n4.  **Locate EBITDA:**\n    *   EBITDA is not explicitly stated as a single line item in the provided text. It must be calculated.\n    *   Formula: EBITDA = Net Income + Interest Expense + Taxes + Depreciation & Amortization.\n    *   **Net Income:** From Page 37 (Consolidated Statements of Cash Flows), Net Income for 2017 is **$3,033 million**.\n    *   **Depreciation & Amortization:** From Page 37, \"Depreciation of property and equipment... and other amortization...\" is **$11,478 million**.\n    *   **Interest Expense:** We need to add back interest paid.\n        *   From Page 37 (Supplemental Cash Flow Information):\n            *   \"Cash paid for interest on long-term debt\": **$328 million**.\n            *   \"Cash paid for interest on capital and finance lease obligations\": **$319 million**.\n            *   Total Interest Paid = 328 + 319 = **$647 million**.\n        *   *Self-Correction/Refinement:* EBITDA usually uses the interest expense recognized in the Income Statement, not just cash paid. However, without the Income Statement, we often use cash interest paid as a proxy or look for \"Interest expense\" in the notes.\n        *   Let's check Page 56/57 text for interest expense details.\n        *   Page 56 text mentions: \"In October 2016, we entered into a $500 million secured revolving credit facility...\".\n        *   Page 57 text mentions: \"The other debt... had a weighted-average interest rate of 3.4% and 5.8% as of December 31, 2016 and 2017.\"\n        *   Is there a more precise number for Interest Expense?\n        *   Often, analysts calculate EBITDA as Net Income + D&A + Interest + Taxes.\n        *   Let's try to find \"Income tax expense\". Page 37 shows \"Deferred income taxes\" adjustment (-29). It doesn't show the actual tax expense directly.\n        *   Let's look for \"Interest expense\" specifically.\n        *   On Page 37, under \"Adjustments to reconcile net income...\", there isn't a line for interest.\n        *   However, we can infer the components.\n        *   Let's assume the standard calculation: EBITDA = Net Income + D&A + Interest + Taxes.\n        *   We have Net Income ($3,033) and D&A ($11,478).\n        *   We need Interest and Taxes.\n        *   Let's look at the \"Other operating expense, net\" or similar lines. No.\n        *   Let's look at the \"Supplemental Cash Flow Information\" again.\n            *   Cash paid for interest on long-term debt: 328.\n            *   Cash paid for interest on capital and finance lease obligations: 319.\n            *   Total Cash Interest Paid = 647.\n        *   Is there a difference between cash paid and expense? Usually small unless there are significant changes in accrued interest.\n        *   What about Taxes?\n        *   Without the Income Statement, exact tax expense is hard to pin down. However, sometimes \"EBITDA\" in these contexts implies a simplified version or relies on available cash flow data.\n        *   Let's reconsider the definition. Sometimes EBITDA is approximated as Net Income + D&A + Interest.\n        *   Let's try to calculate with the available numbers.\n        *   Net Income: 3,033\n        *   D&A: 11,478\n        *   Interest (approx): 647 (Cash paid).\n        *   Taxes: ?\n        *   Let's search the text for \"taxes\" or \"income tax\".\n        *   Page 37: \"Cash paid for income taxes, net of refunds\" = 957.\n        *   Page 37: \"Deferred income taxes\" = (29).\n        *   This suggests the actual tax expense might be close to cash paid + deferred change. 957 - 29 = 928? Or 957 + 29? Deferred tax asset/liability changes affect the expense.\n        *   Let's look for a simpler path. Is there a \"EBITDA\" line anywhere? No.\n        *   Let's assume the question expects us to use the Cash Flow Statement components.\n        *   Common approximation: EBITDA = Net Income + D&A + Interest Expense.\n        *   If we use Cash Interest Paid (647) and ignore Taxes (assuming Net Income is after tax, so we add back tax expense), we need the tax expense.\n        *   Let's estimate Tax Expense. Net Income = 3033. Effective tax rate for Amazon in 2017 was roughly 10-12%. 3033 / (1 - 0.11) ~ 3415. Tax expense ~ 382.\n        *   Let's try to find the exact tax expense.\n        *   Actually, let's look at the \"Other operating expense, net\" line on Page 37. It's 202.\n        *   Let's go back to the most robust method: EBITDA = Net Income + Interest + Taxes + D&A.\n        *   We have Net Income (3033).\n        *   We have D&A (11478).\n        *   We have Interest Paid (647).\n        *   We have Taxes Paid (957).\n        *   Let's assume the question allows for the use of cash flow data as a proxy for accrual data if accrual data isn't explicit.\n        *   Calculation A (using cash flows): 3033 + 11478 + 647 + 957 = 16,115.\n        *   Calculation B (using only interest, assuming tax is negligible or included differently?): 3033 + 11478 + 647 = 15,158.\n        *   Let's check if there is a more precise way to get Interest Expense.\n        *   Page 56 says \"Interest on the Notes issued in 2012 is payable semi-annually...\".\n        *   Let's assume the \"Cash paid for interest\" is the best proxy for Interest Expense given the constraints.\n        *   What about Taxes? Net Income is after tax. To get to EBITDA, we must add back the tax expense.\n        *   Can we derive tax expense?\n        *   Pre-tax Income = Net Income + Tax Expense.\n        *   EBIT = Pre-tax Income + Interest Expense.\n        *   EBITDA = EBIT + D&A.\n        *   So EBITDA = Net Income + Tax Expense + Interest Expense + D&A.\n        *   We definitely need Tax Expense.\n        *   Is it possible the document provides \"Income tax expense\"?\n        *   Scanning Page 37 again. \"Cash paid for income taxes, net of refunds\" is 957.\n        *   Scanning Page 56/57. No mention of total tax expense.\n        *   Let's look at the \"Other operating expense, net\" on Page 37. 202.\n        *   Maybe I can find the tax rate.\n        *   Let's try to calculate EBITDA using the standard formula with the best estimates.\n        *   Net Income: 3,033\n        *   D&A: 11,478\n        *   Interest: 647 (Sum of cash paid for interest on long-term debt and capital/finance leases).\n        *   Taxes: This is the missing piece.\n        *   However, many financial analyses for Amazon in this period used the Cash Flow Statement to derive EBITDA because the Income Statement wasn't always easily parsed or available in the snippet.\n        *   Let's assume the \"Cash paid for income taxes\" is a reasonable proxy for \"Income Tax Expense\" for this exercise, or that the user accepts the sum of Net Income + D&A + Interest + Taxes Paid.\n        *   Let's try to refine the Interest number.\n        *   Page 56: \"Interest on the Notes issued in 2012...\".\n        *   Let's stick to the Cash Flow Statement numbers as they are the most reliable \"hard\" numbers in the provided text.\n        *   Values:\n            *   Net Income: 3,033\n            *   D&A: 11,478\n            *   Interest Paid: 328 + 319 = 647\n            *   Tax Paid: 957\n        *   Sum: 3,033 + 11,478 + 647 + 957 = 16,115.\n        *   Ratio: 24,942 / 16,115 = 1.5477... -> 1.548.\n        *   Alternative: Maybe \"EBITDA\" is defined differently here? No, standard definition applies.\n        *   Is there any other interpretation?\n        *   What if \"Other operating expense, net\" includes some interest/tax? Unlikely.\n        *   Let's check if the document mentions EBITDA explicitly. The summary says \"nor do they provide a direct EBITDA figure\".\n        *   Okay, I will proceed with the calculation: Net Income + D&A + Interest + Taxes.\n        *   Wait, is \"Cash paid for income taxes\" the right proxy?\n        *   If I assume the effective tax rate is roughly constant or use the cash paid as a proxy, the result is 1.548.\n        *   Let's double check the Debt number.\n        *   Page 56: \"Total debt\" = 24,942.\n        *   Page 40: \"Long-term debt\" = 24,743. Current portion is 100 (from Page 56). 24,743 + 100 = 24,843.\n        *   Why the discrepancy? 24,942 vs 24,843. Difference is ~100.\n        *   Page 56 table sums to 24,942.\n        *   Page 40 Balance Sheet lists \"Long-term debt\" as 24,743.\n        *   Usually, Total Debt = Long Term Debt + Current Portion of Long Term Debt.\n        *   If Page 56 says \"Total debt\" is 24,942, and \"Less current portion\" is 100, then \"Face value of long-term debt\" is 24,842.\n        *   The Balance Sheet says \"Long-term debt\" is 24,743.\n        *   There is a difference of 99 between 24,842 and 24,743.\n        *   This could be due to unamortized discounts/premiums.\n        *   Page 56 text: \"As of December 31, 2016 and 2017, the net unamortized discount on the Notes was $90 million and $99 million.\"\n        *   So the carrying value on the balance sheet (24,743) is Face Value (24,842) minus Discount (99). 24,842 - 99 = 24,743. This matches perfectly.\n        *   For Debt-to-EBITDA ratios, the convention is typically to use **Total Debt** (Face Value of all debt obligations), not the carrying value on the balance sheet.\n        *   Therefore, the numerator should be **24,942** (Total Debt from Page 56).\n        *   Now back to EBITDA.\n        *   Numerator: 24,942.\n        *   Denominator: EBITDA.\n        *   Components:\n            *   Net Income: 3,033\n            *   D&A: 11,478\n            *   Interest: 647 (328 + 319).\n            *   Taxes: 957 (Cash paid).\n        *   Sum: 16,115.\n        *   Ratio: 24,942 / 16,115 = 1.54775...\n        *   Rounding to three decimals: **1.548**.\n\n        *   Let's consider if \"Taxes\" should be added. Yes, EBITDA is Earnings Before Interest, Taxes, Depreciation, and Amortization. Net Income is After Tax. So we must add back Taxes.\n        *   Is there a better source for Taxes?\n        *   If I don't add taxes, EBITDA = 3033 + 11478 + 647 = 15,158. Ratio = 24942 / 15158 = 1.645.\n        *   Which is more accurate? Adding back taxes is part of the definition. Using \"Cash paid for taxes\" as a proxy for \"Tax Expense\" is the best we can do with the provided pages.\n        *   Let's verify the \"Cash paid for interest\" again.\n        *   Page 37: \"Cash paid for interest on long-term debt\" (328) + \"Cash paid for interest on capital and finance lease obligations\" (319). Total 647.\n        *   Are there other interest items? \"Other expense (income), net\" is (292). This might include interest income.\n        *   But for EBITDA, we add back the interest *expense*.\n        *   The cash paid for interest is the most direct measure of interest cost available.\n        *   So, EBITDA = 3033 + 11478 + 647 + 957 = 16,115.\n        *   Ratio = 1.548.\n\n        *   Wait, is it possible the \"Other operating expense, net\" (202) or \"Other expense (income), net\" ((292)) affects this?\n        *   Usually, EBITDA starts with Net Income.\n        *   Net Income = Revenue - Expenses (including Interest and Tax).\n        *   So adding back Interest and Tax gets us to EBIT. Then adding D&A gets us to EBITDA.\n        *   The logic holds.\n        *   Final check on numbers.\n        *   Debt: 24,942 (Page 56).\n        *   Net Income: 3,033 (Page 37).\n        *   D&A: 11,478 (Page 37).\n        *   Interest: 328 + 319 = 647 (Page 37).\n        *   Taxes: 957 (Page 37).\n        *   Total EBITDA = 16,115.\n        *   Ratio = 24,942 / 16,115 = 1.54775...\n        *   Rounded to 3 decimals: 1.548.\n\n        *   One nuance: Does \"Total debt\" include the current portion? Yes, \"Total debt\" on Page 56 is the sum of all notes + credit facility + other long term debt. The line \"Less current portion\" is subtracted to get \"Face value of long-term debt\". So \"Total debt\" (24,942) is the correct numerator.\n        *   Another nuance: Is there any other debt? \"Other long-term liabilities\" on Page 40 is 20,975. This usually includes deferred revenue, etc. Not debt.\n        *   So 24,942 is the solid number for debt.\n\n        *   Is there any reason to doubt the Tax proxy?\n        *   If the tax rate was significantly different from the cash paid ratio, it would matter.\n        *   Given the constraints, this is the most logical derivation.\n        *   I will formulate the answer based on this calculation.\n</scratchpad>\n\n<answer>\nAmazon's FY2017 debt to EBITDA ratio is approximately **1.548**.\n\nThis is calculated as follows:\n1.  **Total Debt:** According to Note 5 (Page 56), the \"Total debt\" as of December 31, 2017, was **$24,942 million**.\n2.  **EBITDA:** Since EBITDA is not explicitly stated, it is derived from the Consolidated Statements of Cash Flows (Page 37) using the formula: Net Income + Depreciation & Amortization + Interest Expense + Income Taxes.\n    *   **Net Income:** $3,033 million.\n    *   **Depreciation & Amortization:** $11,478 million (\"Depreciation of property and equipment... and other amortization\").\n    *   **Interest Expense:** Approximated by cash paid for interest ($328 million for long-term debt + $319 million for capital/finance lease obligations = **$647 million**).\n    *   **Income Taxes:** Approximated by cash paid for income taxes (**$957 million**).\n    *   **Calculated EBITDA:** $3,033 + $11,478 + $647 + $957 = **$16,115 million**.\n3.  **Ratio:** $24,942 million / $16,115 million ≈ **1.548**.\n</answer>"
+  }
+ ],
+ "seconds": 132.5112380818464,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8048/v1",
+  "base_url_qa": "http://127.0.0.1:8048/v1",
+  "retrieval_base_url": "http://127.0.0.1:8048/v1",
+  "qa_base_url": "http://127.0.0.1:8048/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20262080,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T023/arms/local",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "c5f4ffe4e079141312b1d377dc34dc0ec7a046ea",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T023 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t023_transport": 20262080,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "local",
+ "job_id": "local:mmlb-1058",
+ "plan_sha256": "bb205381ff85c6704c7f9d2cf9db54e55cc59f7369281bb1380dc29e870ea52f",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/AMAZON_2017_10K.pdf.json"
+}

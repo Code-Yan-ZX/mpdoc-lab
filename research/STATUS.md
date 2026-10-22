@@ -1,6 +1,6 @@
 # STATUS
 
-**Current interpretation (2026-10-21): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
+**Current interpretation (2026-10-22): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
 Standing judge: **gpt-6-luna**. Historical scores below retain their labelled judges.
 DONE records execution completion, not validation of a method claim; T012 needs a mapping fix
 and T013's region intervention did not execute. Recount: `python3 scripts/summarize_experiments.py`.
@@ -11,7 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T023 | 既有页摘要来源配对归因小试（user-directed） | T022 | RUNNING | 2 | 预冻80题80文档、同legacy候选/代码/预算，只换DocMemo与官方SD页摘要；完整选页→QA，gpt-6-luna，先2配对smoke；旧基线保护，新方法停止。见T023_summary_source.md。 |
+| T023 | 既有页摘要来源配对归因小试（user-directed） | T022 | DONE | - | 80题80文档，同候选/legacy/预算仅交换摘要，完整选页→QA；local48/80 vs official47/80，7胜6负、p1.00、95%CI[-7.5,+10.0]pp，未确认优势来源，不等于无贡献。73题QA页集合改变；320生成/131新裁判+14旧raw复用+15执行0，0未决。12855断言与独立统计通过；GPU2累计2152.226秒已释放，固定18基线资产未改、不扩样/不试新方法。见T023_report.md。 |
 | T022 | SDP来源核查、固定72题事实诊断及单方向公平小试（user-directed） | T021 | DONE | - | 来源55文件与公开前身匹配，上游基commit未知；72题原文复核完成（15执行/8选/8用/2读/2找/7NA/3未知/27正确）。同页同2调用事实抽取小试：dev普通4/12vs事实5/12，文档不交confirm7/24vs9/24，3胜1负p=.625、CI[-8.33,25]pp，原正确退化5vs3；未通过确认，不扩全量。144生成/41新裁判、0未决，GPU2会话514.114秒已释放，独立终审通过，固定基线未重跑/未改。见T022_report.md。 |
 | T021 | 统一配置四套新基线与分阶段错误定位（user-directed） | T020 | DONE | - | 原生成/评分保留；revision_v2全3473同raw重抽完成，81恢复/31撤销，仅112变化重评、3361精确复用，无未决。全量正确SD628/SDP664/DocMemo644，DocLens共同200题133；16QA小试完成：旧length新16k4/4终答、32k2/4，续读4/6终答且2/6正确，未确认通用执行修复，不扩全量。3147明确终答复用、326路径分组待处理；GPU2已释放。交接时72题事实诊断未执行，现已在T022完成；见T021_revision_v2_report.md。 |
 | T020 | SDP跨页证据补全60题开发诊断（user-directed） | T019 | DONE | - | fresh A32/60；40可答A/R/O=19/20/26，O救7损0、6真新事实；Q/G/C=33/30/36（6/5、5/7、4/0），C四修复均无新页、相对R未确认，关系/检查收益未成立。3控制器格式修复前后总分不变；677生成/330裁判，单GPU1两会话55.79–56.68min已释放；437原图重渲染/320对齐通过，不扩样。见T020_report.md。 |

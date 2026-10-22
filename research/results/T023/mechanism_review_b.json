@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "sample_id": "mmlb-0805",
+      "scores_local_official": "1/0",
+      "title": "截图页进入QA后读出工作区名",
+      "packet_path": "/home/yzx/doct/artifacts/T023/mechanism/packets/mmlb-0805.json",
+      "packet_sha256": "bddd34598b7f28d7557dc751cc97df54c134cbb56d26326d6137499fe45223ea",
+      "observations": [
+        "物理10页、印刷页8的ValueEdge Insights截图，右上角可见default_workspace；原PDF图片已实际查看。",
+        "local选[10,17,8,7,3]，official选[6,17,18]。两套物理10页原摘要均提dashboard截图；未见local摘要独有的工作区名。",
+        "official导航将workspace解释为办公场景/门户，QA沿此概述给出不可答；local QA从截图给出名称。页码8是印刷页码，不是wire图片对齐错误。"
+      ],
+      "quotes": [
+        {
+          "physical_page": 10,
+          "text": "default_workspace"
+        }
+      ],
+      "interpretation": "可描述选到界面截图的局部收益；不能据此证明更高摘要密度或独有事实。",
+      "manual_review_assigns_no_scores": true,
+      "inspected_image": {
+        "path": "/home/yzx/doct/artifacts/T023/mechanism/review-images/0805-physical-10.png",
+        "sha256": "22a48f257597fcb138bad37ff3b53029588e876e136af04a139decad6446ff93"
+      }
+    },
+    {
+      "sample_id": "mmlb-0198",
+      "scores_local_official": "1/execution_zero",
+      "title": "导航概述把地图放错页，未选地图后请求继续找",
+      "packet_path": "/home/yzx/doct/artifacts/T023/mechanism/packets/mmlb-0198.json",
+      "packet_sha256": "8e2dfe5fa03a7f985acda59ccf58788860f6fed16dadafb34d11d613639bc093",
+      "observations": [
+        "实际查看物理34页地图，图中J邻近新清华学堂；物理16页文字表列Ten Years After Café及地址Across from the New Tsinghua Xuetang。",
+        "local选[34,16,25]，official选[24,16,17]；物理24页原PDF是Libraries。",
+        "两套物理24页原静态摘要均正确说library，物理34页均正确说Campus Map；official此次生成的document_summary把地图归于24并漏选34，QA返回query_update。",
+        "official为预注册执行失败记0，未发送正确性裁判；local为原裁判1。"
+      ],
+      "quotes": [
+        {
+          "physical_page": 16,
+          "text": "Ten Years After Café"
+        },
+        {
+          "physical_page": 16,
+          "text": "Across from the New Tsinghua Xuetang"
+        },
+        {
+          "physical_page": 24,
+          "text": "Libraries"
+        },
+        {
+          "physical_page": 34,
+          "text": "Campus Map"
+        }
+      ],
+      "interpretation": "错误位于本次生成导航概述与选页，不能说官方原页摘要把24页误写成地图。",
+      "manual_review_assigns_no_scores": true,
+      "inspected_image": {
+        "path": "/home/yzx/doct/artifacts/T023/mechanism/review-images/0198-physical-34.png",
+        "sha256": "7220361ad3c81966504dc0c24c1a7e84ef005f5e1bce858c94d680e473679fca"
+      }
+    },
+    {
+      "sample_id": "mmlb-0439",
+      "scores_local_official": "0/1",
+      "title": "两组均拿到同一统计表，QA选择了不同运算口径",
+      "packet_path": "/home/yzx/doct/artifacts/T023/mechanism/packets/mmlb-0439.json",
+      "packet_sha256": "9950c331dca405e989d180e8d209599ee633ac717e88941843b4c58ed9615382",
+      "observations": [
+        "原PDF物理13页Table8的Summary行依次有14910、10453、10102、7568；物理12页仅引用表8。",
+        "local选[13]，official选[13,12]；两组rawQA均读出所需数值。",
+        "local按各步骤分别移除数量比较，给1923 fewer；official按累计移除比较，给2885。分数来自原裁判，人工不改判。"
+      ],
+      "quotes": [
+        {
+          "physical_page": 13,
+          "text": "14910 10453 10102 7568"
+        }
+      ],
+      "interpretation": "不能把差异解释成local没找对统计表或official多获得必要数值。操作理解与导航概述/额外页同时变化，未隔离各中介。",
+      "manual_review_assigns_no_scores": true
+    }
+  ],
+  "review_type": "descriptive original-PDF and raw-trace review, not correctness judging",
+  "new_model_or_judge_requests": 0
+}
