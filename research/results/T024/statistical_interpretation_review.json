@@ -1,0 +1,4281 @@
+{
+  "passed": true,
+  "model_or_api_calls": 0,
+  "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+  "groups": {
+    "all": {
+      "pairs": 80,
+      "equality_counts": {
+        "same_complete_navigation_wire": 55,
+        "same_navigation_raw_text": 32,
+        "same_generated_document_summary": 32,
+        "same_qa_page_order": 45,
+        "same_qa_page_set": 45,
+        "same_complete_qa_wire": 32,
+        "same_qa_raw_text": 10,
+        "same_final_answer_text": 18
+      },
+      "cached_correct": 49,
+      "online_correct": 49,
+      "score_discordant_ids": [
+        "mmlb-0278",
+        "mmlb-0303",
+        "mmlb-0586",
+        "mmlb-0458",
+        "mmlb-0198",
+        "mmlb-0429",
+        "mmlb-0397",
+        "mmlb-0859"
+      ],
+      "same_navigation_wire_but_discordant_score_ids": [
+        "mmlb-0303",
+        "mmlb-0586",
+        "mmlb-0458",
+        "mmlb-0429",
+        "mmlb-0397"
+      ],
+      "same_qa_wire_but_discordant_score_ids": [
+        "mmlb-0586",
+        "mmlb-0429"
+      ],
+      "cached_execution_failure_ids": [
+        "mmlb-0586",
+        "mmlb-0012",
+        "mmlb-0188",
+        "mmlb-1085"
+      ],
+      "online_execution_failure_ids": [
+        "mmlb-0780",
+        "mmlb-0012",
+        "mmlb-0078",
+        "mmlb-0429",
+        "mmlb-0188",
+        "mmlb-1085",
+        "mmlb-0764"
+      ]
+    },
+    "same_candidate_set": {
+      "pairs": 55,
+      "equality_counts": {
+        "same_complete_navigation_wire": 55,
+        "same_navigation_raw_text": 32,
+        "same_generated_document_summary": 32,
+        "same_qa_page_order": 41,
+        "same_qa_page_set": 41,
+        "same_complete_qa_wire": 32,
+        "same_qa_raw_text": 10,
+        "same_final_answer_text": 16
+      },
+      "cached_correct": 33,
+      "online_correct": 34,
+      "score_discordant_ids": [
+        "mmlb-0303",
+        "mmlb-0586",
+        "mmlb-0458",
+        "mmlb-0429",
+        "mmlb-0397"
+      ],
+      "same_navigation_wire_but_discordant_score_ids": [
+        "mmlb-0303",
+        "mmlb-0586",
+        "mmlb-0458",
+        "mmlb-0429",
+        "mmlb-0397"
+      ],
+      "same_qa_wire_but_discordant_score_ids": [
+        "mmlb-0586",
+        "mmlb-0429"
+      ],
+      "cached_execution_failure_ids": [
+        "mmlb-0586",
+        "mmlb-0012",
+        "mmlb-0188"
+      ],
+      "online_execution_failure_ids": [
+        "mmlb-0012",
+        "mmlb-0078",
+        "mmlb-0429",
+        "mmlb-0188",
+        "mmlb-0764"
+      ]
+    },
+    "different_candidate_set": {
+      "pairs": 25,
+      "equality_counts": {
+        "same_complete_navigation_wire": 0,
+        "same_navigation_raw_text": 0,
+        "same_generated_document_summary": 0,
+        "same_qa_page_order": 4,
+        "same_qa_page_set": 4,
+        "same_complete_qa_wire": 0,
+        "same_qa_raw_text": 0,
+        "same_final_answer_text": 2
+      },
+      "cached_correct": 16,
+      "online_correct": 15,
+      "score_discordant_ids": [
+        "mmlb-0278",
+        "mmlb-0198",
+        "mmlb-0859"
+      ],
+      "same_navigation_wire_but_discordant_score_ids": [],
+      "same_qa_wire_but_discordant_score_ids": [],
+      "cached_execution_failure_ids": [
+        "mmlb-1085"
+      ],
+      "online_execution_failure_ids": [
+        "mmlb-0780",
+        "mmlb-1085"
+      ]
+    }
+  },
+  "primary_statistical_result": {
+    "expected_n": 80,
+    "complete_pairs": 80,
+    "complete": true,
+    "wins": 4,
+    "losses": 4,
+    "ties": 72,
+    "win_ids": [
+      "mmlb-0458",
+      "mmlb-0198",
+      "mmlb-0429",
+      "mmlb-0859"
+    ],
+    "loss_ids": [
+      "mmlb-0278",
+      "mmlb-0303",
+      "mmlb-0586",
+      "mmlb-0397"
+    ],
+    "delta": 0.0,
+    "delta_bounds": [
+      0.0,
+      0.0
+    ],
+    "exact_mcnemar_p": 1.0,
+    "document_cluster_bootstrap95": [
+      -0.075,
+      0.075
+    ],
+    "document_clusters": 80,
+    "bootstrap_repetitions": 20000,
+    "bootstrap_seed": 20261024
+  },
+  "interpretations": [
+    "Both arms scored 49/80; the paired observed difference is zero, with exact McNemar p=1 and document-bootstrap 95% interval [-7.5,+7.5] percentage points.",
+    "The 55 equal-candidate-set pairs transmitted identical complete navigation payloads, yet generated selections/answers and five terminal scores varied. These five score discrepancies cannot be caused by a candidate-content difference in those pairs.",
+    "Among equal complete QA payloads, mmlb-0586 and mmlb-0429 differ in terminal-score outcome because one arm lacks a valid final answer and receives the registered execution-zero overlay. This is generation/terminal-format variation, not observed disagreement between two valid GPT judge calls.",
+    "On the 25 changed-candidate-set pairs, cached candidates scored 16/25 versus 15/25 (2 wins, 1 loss). This is a descriptive subset with a wide interval [-8,+20] percentage points and does not establish a stable candidate-source advantage.",
+    "Identical seeds and payloads did not produce identical outputs in every pair; this review identifies the observed variation but does not isolate its backend cause.",
+    "The pilot provides no affirmative attribution of the historical full-benchmark local advantage to candidate source; it also does not establish equivalence or prove a zero population effect.",
+    "The contrast concerns the two existing candidate resources, including their generation environments/precision/device history; it does not isolate cache storage or any one encoder implementation difference.",
+    "The fixed historical baseline outputs and scores were not regenerated or updated. No new method or outcome-driven expansion was tested."
+  ],
+  "details": [
+    {
+      "sample_id": "mmlb-0021",
+      "document": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        6,
+        8,
+        18,
+        3,
+        20
+      ],
+      "online_selected_pages": [
+        6,
+        8,
+        18,
+        3,
+        20
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "0e91c37262644994c5d94d53fa1e4bc5d72ef1c095ce48fb844bc0e7090977d8"
+        ],
+        "online": [
+          "0e91c37262644994c5d94d53fa1e4bc5d72ef1c095ce48fb844bc0e7090977d8"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "c08753730751df7c3c10bdbd7d6aca647a3b511611add163eb56509e72c0003e"
+        ],
+        "online": [
+          "c08753730751df7c3c10bdbd7d6aca647a3b511611add163eb56509e72c0003e"
+        ]
+      },
+      "cached_trace_sha256": "de9dd5b93176cd09fdd0ac37eaf3f87de48f36819bb8a62cb54e798ca747e7b6",
+      "online_trace_sha256": "3aa95cfdb3878bd31f564634d3aaceb6470e44c79958030f7add66aa4415c563"
+    },
+    {
+      "sample_id": "mmlb-0968",
+      "document": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10,
+        11
+      ],
+      "online_selected_pages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "b2c35e4717feee70e84aec1cb2b851679d6510e2917361aea426ede34564e416"
+        ],
+        "online": [
+          "f7cc003b6d90e8f28bb78efc833f09b810521129fef76db1fdac2664126c134b"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "01b3b8fe0ff400c1d8abf6f4a0fb7457a04263a937783dbc867b76c29d36909e"
+        ],
+        "online": [
+          "e308fc86544005e76bb9cf08f144dc47b844c127856a2f19647a969ea41486d3"
+        ]
+      },
+      "cached_trace_sha256": "3dd285612cab2d7da9872ed644a3471849da96c7764181c709a444696bdab811",
+      "online_trace_sha256": "b3f4c321f970af96e0c0ba81899b26a95d106d6a6c331452c263b4929386adff"
+    },
+    {
+      "sample_id": "mmlb-0331",
+      "document": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [],
+      "online_selected_pages": [],
+      "navigation_wire_sha256": {
+        "cached": [
+          "fc9899516895568e25ca40f5cd3d25551cfa284b7c9f42e4394eec0c3319fd94"
+        ],
+        "online": [
+          "fc9899516895568e25ca40f5cd3d25551cfa284b7c9f42e4394eec0c3319fd94"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f05482f4566672ceca7fd109a3200f5a9e044207ee6f8ce18c1882cfdc24f651"
+        ],
+        "online": [
+          "f05482f4566672ceca7fd109a3200f5a9e044207ee6f8ce18c1882cfdc24f651"
+        ]
+      },
+      "cached_trace_sha256": "5bf8e7f9a1b0b7de712640f3a8c43459bbf6fb94a848ccf0c0f8b1791e44d039",
+      "online_trace_sha256": "ff4062ed861c346eeb77f1b039a71cbf33e239ffb472046e422f51785dc48e6f"
+    },
+    {
+      "sample_id": "mmlb-0549",
+      "document": "2005.12872v3.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        22,
+        7,
+        6,
+        5
+      ],
+      "online_selected_pages": [
+        22,
+        7,
+        20,
+        6
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "47b4d2c8976e38ef404d21e141c43ef10254d2982c3a2be80355a319a56caee7"
+        ],
+        "online": [
+          "47b4d2c8976e38ef404d21e141c43ef10254d2982c3a2be80355a319a56caee7"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "6b505d143288371858684837ce2b0727a3517cd8e1d3ded4b0ae2be7bd850d0d"
+        ],
+        "online": [
+          "fa79efb2f231a17adeb64bf0df0b1c32145c63c9a4907d8784062f649b040c38"
+        ]
+      },
+      "cached_trace_sha256": "07c240252f3d3e64264be3a7f892a1b0cb5a796f1b689580883759ad2a55fcc0",
+      "online_trace_sha256": "32981b8d639f15a680f3d98d8ce963b645bed9b8c8874aa61c98e9b95285edab"
+    },
+    {
+      "sample_id": "mmlb-0278",
+      "document": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 1,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        108,
+        127
+      ],
+      "online_selected_pages": [
+        108,
+        111,
+        112,
+        114,
+        127,
+        128,
+        131,
+        132
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "0b75086cb1cb558e7bed718d4c13fbf7e0da75723e913b6a5d20f4887e7673a4"
+        ],
+        "online": [
+          "fafa70fbd6b36ca7a2759cda33259b5a5f334152080f4f3beb09ce027b14f24e"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "8abae14155c0521311af625efd4863a53a84f8b7b5b0c8245c81151c11302c9e"
+        ],
+        "online": [
+          "63c6d11b9f33e25a6efba31e289d22875e6515bd7d2f3be6d24967f2ac0ba7bc"
+        ]
+      },
+      "cached_trace_sha256": "176b17bae0dc6bf212c625577e89fc3f8b6c84a07cd4b82694b053dfc102091b",
+      "online_trace_sha256": "2e97e7d4915aa52299fd7546ab708efb61c65ddecad6bf22c5a3efd6ef4711b5"
+    },
+    {
+      "sample_id": "mmlb-0971",
+      "document": "2310.09158v1.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        11,
+        5,
+        12,
+        14,
+        15
+      ],
+      "online_selected_pages": [
+        11,
+        21,
+        6,
+        12
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "5891d134f31336b542c2f4710e64e9dd3ed1eb5c0a39befe37a10833a137f4d2"
+        ],
+        "online": [
+          "5891d134f31336b542c2f4710e64e9dd3ed1eb5c0a39befe37a10833a137f4d2"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "4f638259be43e893cf9990f94f152d02421473d5fe022ce109583198ed357186"
+        ],
+        "online": [
+          "578f546b4024d83904a6368608b321cf2e25aa264df77c258d15b90382ff925a"
+        ]
+      },
+      "cached_trace_sha256": "13385c8d1018ba2cade5ebcd69e4ec0cf902c4218a8548bd833ff60b96bba157",
+      "online_trace_sha256": "94e2b5c94a6fa3e1014073784a7a5099f43401de33a73559c62f2987b336b6e1"
+    },
+    {
+      "sample_id": "mmlb-0780",
+      "document": "Sinopolis-Chengdu.pdf",
+      "group": "NA",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        17,
+        12,
+        23,
+        42
+      ],
+      "online_selected_pages": [
+        17
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "8b8bab664cb084ef43c87a6048e449b1334f5588da637e98f0d9bc6ca2f70325"
+        ],
+        "online": [
+          "45fab48ea8eedf338ec72040f2cb6734b9523acd4c768fda6cf861356b7dba08"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "43bbbb2d953455b0c5adb0165f4b10ef50998d8f933388457c77eeef7b31a070"
+        ],
+        "online": [
+          "479b38bc8d5e023c0529b41edbbbebf181ee2f252435a21331ec435af68902ce"
+        ]
+      },
+      "cached_trace_sha256": "39866c58fcd9ec99121b43d79ce199dc5dcc2d85c87bf106f609dc3e8da90c08",
+      "online_trace_sha256": "4d10b337e1aac4ede1b8ab133e727ec3ee14d952180c7d8b725a982a33a9cc63"
+    },
+    {
+      "sample_id": "mmlb-0303",
+      "document": "2305.13186v3.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 1,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        5,
+        4,
+        2
+      ],
+      "online_selected_pages": [
+        5,
+        4,
+        13
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "36f419433e72a7986525385cd13b0de9530d833fe502bae6804d15bbc8924747"
+        ],
+        "online": [
+          "36f419433e72a7986525385cd13b0de9530d833fe502bae6804d15bbc8924747"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "dad210e22232301bc2300403adf9da2ce7bcc661a3d0782bac644b75c83f60d6"
+        ],
+        "online": [
+          "31406b28f9e5af360996e29e825941a639a6d7713f45932038de9984ef6cfa64"
+        ]
+      },
+      "cached_trace_sha256": "57fea473534c96cbfed43380dabb1ca91e6b5198caedd8008c16e2451eed9b37",
+      "online_trace_sha256": "12dd58a786e5c1f77be7411b65a158a7e69954537c8e2261a72d40f306e16ae9"
+    },
+    {
+      "sample_id": "mmlb-0586",
+      "document": "a5879805d70c854ea4361e43a84e3bb2.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 1,
+      "score_discordant": true,
+      "cached_execution_status": "failed",
+      "online_execution_status": "success",
+      "cached_extraction_status": "missing_terminal",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        14,
+        15
+      ],
+      "online_selected_pages": [
+        14,
+        15
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "5edc3fa43588e08fd693125f9d4436387e5c1a1e0b22baf96e7ebf19627adcee"
+        ],
+        "online": [
+          "5edc3fa43588e08fd693125f9d4436387e5c1a1e0b22baf96e7ebf19627adcee"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "186ff7162af27738e95fb003b55f958b38749e878c872bf1a6b4081e5633a8f2"
+        ],
+        "online": [
+          "186ff7162af27738e95fb003b55f958b38749e878c872bf1a6b4081e5633a8f2"
+        ]
+      },
+      "cached_trace_sha256": "5c79c728d32d2d1efdfdfc0588f8b7e4fd9a5859f35c11d2d64c55e7349c0367",
+      "online_trace_sha256": "f04652c36a0a6664d75cef4508e2be86e0724663be9e0f20fe8faee6908ee1ff"
+    },
+    {
+      "sample_id": "mmlb-0918",
+      "document": "PWC_opportunity_of_lifetime.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "online_selected_pages": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "9bc03fe3bfbf91de3d596be5af429e88e765cca4e7220fe1f5220292c123ccb5"
+        ],
+        "online": [
+          "9bc03fe3bfbf91de3d596be5af429e88e765cca4e7220fe1f5220292c123ccb5"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "d165f43cc2ac6607d8733d6445b7ca3ee893d699a290c3909b9814cf545aa378"
+        ],
+        "online": [
+          "d165f43cc2ac6607d8733d6445b7ca3ee893d699a290c3909b9814cf545aa378"
+        ]
+      },
+      "cached_trace_sha256": "646f4f0a1d6f04bf14f10bb66875598262db1b0a77f2f9d20f5618c1012f966d",
+      "online_trace_sha256": "17705bc6e8e462c82c689b6fcb01853351b573208f60bc6a1cbf70e4e3a1b2ee"
+    },
+    {
+      "sample_id": "mmlb-0713",
+      "document": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "online_selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f531eb71f6aa8d5bd0a1f4417129d7c98a8c503261a6aadd9560d03586dde99b"
+        ],
+        "online": [
+          "f531eb71f6aa8d5bd0a1f4417129d7c98a8c503261a6aadd9560d03586dde99b"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "662345be2af6cb8e9663faf09f2d025f208cd8b6118804c3a4e4f252507ce278"
+        ],
+        "online": [
+          "662345be2af6cb8e9663faf09f2d025f208cd8b6118804c3a4e4f252507ce278"
+        ]
+      },
+      "cached_trace_sha256": "eccf24cf12b20a47c7cba444a3a982ad2bf90aa35c45ce6c8a1d47e7d5155c70",
+      "online_trace_sha256": "12de3aead90a7b1e95596c31c03853cba89afad860ed1f8182a4b51d26593f6f"
+    },
+    {
+      "sample_id": "mmlb-0805",
+      "document": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10,
+        17,
+        8,
+        7,
+        3
+      ],
+      "online_selected_pages": [
+        10,
+        17,
+        8,
+        7,
+        3
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f968e70b6ec2afbb1f3158f5242d99e25d1015be440db7939a7553e970bb5e56"
+        ],
+        "online": [
+          "f968e70b6ec2afbb1f3158f5242d99e25d1015be440db7939a7553e970bb5e56"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "0d781e43f078ee079387d91eb37b7422e49e004003d1bd417cdc754f94fc0ed5"
+        ],
+        "online": [
+          "0d781e43f078ee079387d91eb37b7422e49e004003d1bd417cdc754f94fc0ed5"
+        ]
+      },
+      "cached_trace_sha256": "77782e00da1a2fe5fa109542c8fedff0960f7b0cf184c49ef8ee8fdb71775e1c",
+      "online_trace_sha256": "f393015dbd59b64a966c90bf7f5424dd98ac6d21da5ad55709ee7a7db9d67af6"
+    },
+    {
+      "sample_id": "mmlb-0043",
+      "document": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        12
+      ],
+      "online_selected_pages": [
+        12,
+        20,
+        38,
+        53
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "869deb9f0e8473619a923726c558ad18599512628d77d0488b55665e86fece98"
+        ],
+        "online": [
+          "869deb9f0e8473619a923726c558ad18599512628d77d0488b55665e86fece98"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "7e64e62a1bfa1b3d06096627c2db6192ab120b35f53e73718a50a74bd42ea55c"
+        ],
+        "online": [
+          "9d1ec26548e0433916298af1ee67d8493a46a56354e0d36654c1b17cf9008e49"
+        ]
+      },
+      "cached_trace_sha256": "fcacfd9991bd15f2050f78945f38de47bc388cf41cac0a6ff570714af076f2b4",
+      "online_trace_sha256": "cd5baf758a69daf688b676a2251d127973e4a48b3827ae161c6ad4f6f6f57823"
+    },
+    {
+      "sample_id": "mmlb-0995",
+      "document": "Guide-for-international-students-web.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        7,
+        6,
+        41,
+        51,
+        54
+      ],
+      "online_selected_pages": [
+        7,
+        6,
+        9,
+        70
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "c950dbd25d3aed14133fa4f942c0526605a091036acc71d197583fa7188f966d"
+        ],
+        "online": [
+          "6f314c37beb9909243bc9d5ba37a3ee121e075cb4691d98cc72084f47bdb9668"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "20a8d9ce4a105e36d7a1f0faa8a178d9168dc1d19fd46af3f674d4d272e4121c"
+        ],
+        "online": [
+          "b088d83de8ffc803db9df244b465aba48969a4bb2c40d4aa881861b7dcfb3a85"
+        ]
+      },
+      "cached_trace_sha256": "137e3d4519591797c76edf21fd05a71d358639d53857ceac4270b817f04f0d03",
+      "online_trace_sha256": "a3deca06ee7b3922691aa6c535f2f2b84f439064149f7fad3f99758ac3e03c52"
+    },
+    {
+      "sample_id": "mmlb-0241",
+      "document": "698bba535087fa9a7f9009e172a7f763.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        3,
+        7,
+        18,
+        19
+      ],
+      "online_selected_pages": [
+        3,
+        7,
+        18,
+        19
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "33eec12ea6b9fc48ea9f878638cda6ae7661118d6e91e90106f690fe2c97066b"
+        ],
+        "online": [
+          "33eec12ea6b9fc48ea9f878638cda6ae7661118d6e91e90106f690fe2c97066b"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "96d7cb61219d5e73968003774ece810e7b9ea374bca66ccf9b5b4a78f3089caf"
+        ],
+        "online": [
+          "96d7cb61219d5e73968003774ece810e7b9ea374bca66ccf9b5b4a78f3089caf"
+        ]
+      },
+      "cached_trace_sha256": "127620e947e3b090dca8b029a321e62eb1f499cac27180ac0c5e8cab3d3bdced",
+      "online_trace_sha256": "6a1883363646cb70553866a32b3c78d7ec331c59796a39c70488418a00dcd379"
+    },
+    {
+      "sample_id": "mmlb-0676",
+      "document": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        6,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "online_selected_pages": [
+        5,
+        6,
+        8,
+        13,
+        14,
+        15,
+        16,
+        17,
+        25
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "a9880350793b433031ddbfb6d7b75ea04ee7fa32eafc4eb694dd9087c9fd2d00"
+        ],
+        "online": [
+          "a9880350793b433031ddbfb6d7b75ea04ee7fa32eafc4eb694dd9087c9fd2d00"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "fb4aa1f8aa4c29a717b87408ed2f0297294bd4c9e95057c26f0edf0af23efd09"
+        ],
+        "online": [
+          "fbb1db340653ac9a2167b7f727559fc92f3f72f8b6323763255ffa8139646d4e"
+        ]
+      },
+      "cached_trace_sha256": "7815ef55f2c29835403eee2f7d67c9182a9817484ee450f1429bcb77d8cdf588",
+      "online_trace_sha256": "3b1ac9ebbb7aa5c093521cfc5794d7e0890c5db50cb2fe98f3996424f4627ddb"
+    },
+    {
+      "sample_id": "mmlb-0981",
+      "document": "2305.14160v4.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        3,
+        4,
+        11,
+        13
+      ],
+      "online_selected_pages": [
+        3,
+        4,
+        11,
+        13
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "d5251eeacc6fc52ce8cd0b58f6bf3ea6b00d7ed46890028f3ad7189e25f973f4"
+        ],
+        "online": [
+          "d5251eeacc6fc52ce8cd0b58f6bf3ea6b00d7ed46890028f3ad7189e25f973f4"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "3db4e96a5f61945aeaa6fa700e13a74f8c14d249deffc58bbad06b8f0010372e"
+        ],
+        "online": [
+          "3db4e96a5f61945aeaa6fa700e13a74f8c14d249deffc58bbad06b8f0010372e"
+        ]
+      },
+      "cached_trace_sha256": "07ace7fad8e08f23c50fd3b3e21757365f2dd25e8d1b5437305870184489afae",
+      "online_trace_sha256": "7738e7cf51345f79f1dc1390ae749fddbec828ba64dbe7bd7d0890ec3ba59638"
+    },
+    {
+      "sample_id": "mmlb-0841",
+      "document": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        14,
+        15
+      ],
+      "online_selected_pages": [
+        14,
+        15
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "bc5a92bfe77811e20893d1c2d4014b4583f62a3f1dd1519257de1f139ee7ce1a"
+        ],
+        "online": [
+          "bc5a92bfe77811e20893d1c2d4014b4583f62a3f1dd1519257de1f139ee7ce1a"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "cd38400da34d23b79005534800fdbc5344e80b9dcf475a8da70f1099a7182241"
+        ],
+        "online": [
+          "97d17fe9c6853a774061211b90b0122b56b09b4d851dfc34a5380bba4db769c1"
+        ]
+      },
+      "cached_trace_sha256": "da19c953d0f054db52f00b9823c4568872351fe4b1e9a6c9e46c19fce492802c",
+      "online_trace_sha256": "f58b4c16405f71dee0f95aaf07168aa2be27fc41ad957aa027d1ec3c8a8fb135"
+    },
+    {
+      "sample_id": "mmlb-0882",
+      "document": "2312.09390v1.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        2
+      ],
+      "online_selected_pages": [
+        2
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f1cbe53911b03eaeb4f5992568999c998feeb6b68233329a43b3d668cf3d4b4f"
+        ],
+        "online": [
+          "71e8ad65636f39cce4f9ba8dc5ac97a7e4bebee4a929c5dcdce43439c22268e5"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f69bf49a01dc82b60da493101bee76971fce1399320503bd17b09b3f04bdfee2"
+        ],
+        "online": [
+          "4fb5b7e058f52574e0e85ced147552e028096d1820a167f2200f815754b275b8"
+        ]
+      },
+      "cached_trace_sha256": "c34ced8a2be713fc69d28ecf26e3c3b69757c28e21335bf218b94f290f694dc3",
+      "online_trace_sha256": "8f5b033f8064204780ecd0a8193eba7ed680c170321661f69cb59c9e43998798"
+    },
+    {
+      "sample_id": "mmlb-0352",
+      "document": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        20,
+        22,
+        21
+      ],
+      "online_selected_pages": [
+        20,
+        22,
+        21
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "2a44eb2c7cec84870645a2b52c10c691b378005b6ff92bd3c9a57763fe12308a"
+        ],
+        "online": [
+          "2a44eb2c7cec84870645a2b52c10c691b378005b6ff92bd3c9a57763fe12308a"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "99263e4d5b067e25dd15c46ee9a673369912105adc5e531a6367836b0dce6b7f"
+        ],
+        "online": [
+          "99263e4d5b067e25dd15c46ee9a673369912105adc5e531a6367836b0dce6b7f"
+        ]
+      },
+      "cached_trace_sha256": "63cbbc91dc44ef3001ce700a28fdd61dfe2197f3362160e091e58b9634e3c72f",
+      "online_trace_sha256": "85f103b4e626bf14752697ad464513fcc000834f538ab254cfd4209b9d7fd305"
+    },
+    {
+      "sample_id": "mmlb-0310",
+      "document": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "group": "NA",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "online_selected_pages": [
+        8,
+        9
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "cb3c4343c481b320de1c9ee46835cc220723c687120eede7177f177535b8fce5"
+        ],
+        "online": [
+          "b6ad0b9a6c929b30bb5036585f3214f84d2d847480351fe548cdfb4cf6a2283d"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "2672c0c4c0124fab13aca70d614cf58c7d773acd892a47047bfba33d144f837b"
+        ],
+        "online": [
+          "36cf22cbcede39deaf28b34e280faf9a9e06e5205608ef375815c099bab5520a"
+        ]
+      },
+      "cached_trace_sha256": "d091bbae690c068f5d3709a97843fe468cac5ee060a050709726a20d15a60e76",
+      "online_trace_sha256": "7148dc7cf4bad5b0e3c83893141c54c84d08864a14c51ae7f926ece9bd2a4763"
+    },
+    {
+      "sample_id": "mmlb-0057",
+      "document": "reportq32015-151009093138-lva1-app6891_95.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        21,
+        26,
+        27,
+        32
+      ],
+      "online_selected_pages": [
+        21,
+        26,
+        27,
+        32
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "5d1bcd27a6261b535f6ee31a0f85eaec1e026e33fd8a4f2648dcbf927cb13538"
+        ],
+        "online": [
+          "5d1bcd27a6261b535f6ee31a0f85eaec1e026e33fd8a4f2648dcbf927cb13538"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "591d0d6cb7c236955ac4466cb7a380ef38de298f0b1b5330e559d18961300d33"
+        ],
+        "online": [
+          "591d0d6cb7c236955ac4466cb7a380ef38de298f0b1b5330e559d18961300d33"
+        ]
+      },
+      "cached_trace_sha256": "89a5600b3ec325fc89c11876643841d14a6539d2870f497280fa892bc2cf934d",
+      "online_trace_sha256": "98195e7d32ccc463767688412375fb8cff609f577b12f345f466f2590c7db1c8"
+    },
+    {
+      "sample_id": "mmlb-0012",
+      "document": "Independents-Report.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "failed",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "missing_terminal",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "online_selected_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "a337d4852c1f8f7093292f1b1f3530e330a19af09f7118527a9f23c0a3e28432"
+        ],
+        "online": [
+          "a337d4852c1f8f7093292f1b1f3530e330a19af09f7118527a9f23c0a3e28432"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "30508cda95668abd26f007a191f67397f1be747e8f039491e0006dca74eba1fd"
+        ],
+        "online": [
+          "30508cda95668abd26f007a191f67397f1be747e8f039491e0006dca74eba1fd"
+        ]
+      },
+      "cached_trace_sha256": "d613ffc22f7087613ed74b8cfd207ec9ed511f7c4f36773db4a6c554953789cd",
+      "online_trace_sha256": "4ced0b05f1484a6d3c2481d55436399e0fc88301f6c126d092f854b69528e695"
+    },
+    {
+      "sample_id": "mmlb-0645",
+      "document": "tacl_a_00660.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "online_selected_pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "38cbc3a309349e1a3ddfdcaf67274114a0621fe5216f41f0b51c44a75501f105"
+        ],
+        "online": [
+          "38cbc3a309349e1a3ddfdcaf67274114a0621fe5216f41f0b51c44a75501f105"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "2397f22b3dda755be219c997f2a255af6b2960df1f01ce8f54da61bee2dc0667"
+        ],
+        "online": [
+          "2397f22b3dda755be219c997f2a255af6b2960df1f01ce8f54da61bee2dc0667"
+        ]
+      },
+      "cached_trace_sha256": "7a12681d6ce7f618ddb9bd0dc3f8fa4d0f9b1caf5d1c82bc7d41f97711277fca",
+      "online_trace_sha256": "8e0693f1fa39673eda54340bb10c0754afd9395569f00219dc3efb2780f79e48"
+    },
+    {
+      "sample_id": "mmlb-0954",
+      "document": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "group": "NA",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        5,
+        8,
+        11
+      ],
+      "online_selected_pages": [
+        5,
+        8
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "ab793848e72e54d8615ed9a4e1257bfc6159428609be09b98eff2f02a30ef841"
+        ],
+        "online": [
+          "8c904eb3820eac97d3339edbc845bd6af13b1bed28755f40ab75d58dba92adde"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "9b2da958c1f3960688cb90fdcd1d87a7f948bfae5f59f22051e67ec1bd8a7b16"
+        ],
+        "online": [
+          "a8b0a4f4a638e26f3238acc64acaff105968ce8b22c819a3602a9686127c1632"
+        ]
+      },
+      "cached_trace_sha256": "e776ee89cf227c558500517cd1a4678f06655728ced5c2cab44e4f51ba3f5f31",
+      "online_trace_sha256": "3498ce0c6db0a016604b4caaf8017c5c7205720b6f72a3f3fbb63fc845c1b85f"
+    },
+    {
+      "sample_id": "mmlb-0990",
+      "document": "SAO-StudentSupport_Guidebook-Content.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        25,
+        21,
+        22
+      ],
+      "online_selected_pages": [
+        25,
+        24,
+        32
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "8d310f225e811c3bfd8c5339580922382bca52df090a6a6d61ecaeabc7453f53"
+        ],
+        "online": [
+          "b07c2fa68dc5e0277a6d1c851344257c4c79a79755fffd093da7b457fec42ce4"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "23758e49622d484d305f88faa1b3857dc6e063f637f6fc22430134372f26b525"
+        ],
+        "online": [
+          "d95cbb6c111d41e36e6100e46c8ea0842d4f560ea6c30c12dc912223ed14d54c"
+        ]
+      },
+      "cached_trace_sha256": "7a9a94f25e7a8350fa289919ed21e06eb075ac88755c56ed192fc31cd8bf752e",
+      "online_trace_sha256": "d89fcbafaece7de7a10df90524dfb56151a4c03f615984ac1047d6ec34495742"
+    },
+    {
+      "sample_id": "mmlb-0975",
+      "document": "2312.04350v3.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        22,
+        9,
+        7,
+        2,
+        25
+      ],
+      "online_selected_pages": [
+        7,
+        8,
+        9,
+        22,
+        23,
+        24
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "ca486a9507b90da498983159bd8d37115b3c17dd0e0e6e9472196f3bf7045255"
+        ],
+        "online": [
+          "ca486a9507b90da498983159bd8d37115b3c17dd0e0e6e9472196f3bf7045255"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "1f84481cab460f03f77389699f47f99ff776117579e1a63ca23561095a6c674c"
+        ],
+        "online": [
+          "e4dfa880746c9510703f977e9609cc0b7180ab9a8b00effa83bb2d197c0d4ecc"
+        ]
+      },
+      "cached_trace_sha256": "e5396865f73809985c90499af6facffd65b088c5effb784d5d38ce65686ff2c6",
+      "online_trace_sha256": "d04f0ae3358427f3049f9300f77c3e198cc29950e2c8ad2f27edbc5ab1bfba64"
+    },
+    {
+      "sample_id": "mmlb-0458",
+      "document": "STEPBACK.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 0,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        5,
+        6,
+        7,
+        8,
+        12
+      ],
+      "online_selected_pages": [
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        19
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "a9ce8692e7f20c7b9ad775945cc3fe4d37418079e637109108059f67906109c4"
+        ],
+        "online": [
+          "a9ce8692e7f20c7b9ad775945cc3fe4d37418079e637109108059f67906109c4"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "674a7e4336fe25df2df6ba2723cd70ad1ebdaee9f8a3eb45cf7a4073548752cc"
+        ],
+        "online": [
+          "7de72cea6bc89293e3cd3386775028a3bc77eb4ac823dbd2571fd05cec4d1ed7"
+        ]
+      },
+      "cached_trace_sha256": "ec13593f316482f616c887c4d9db00f97e74da82e6b84d72489c98d1ab72d000",
+      "online_trace_sha256": "4c22a35aa99acfabc381035da2d11b350c3d0f3d5720c7e848442bcfd0195216"
+    },
+    {
+      "sample_id": "mmlb-0750",
+      "document": "efis-140411041451-phpapp01_95.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "online_selected_pages": [
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "4cd69e040faae54a54d0d7e081949f61409db45525d49cc99fe549a500d166c2"
+        ],
+        "online": [
+          "ecd49cd76919c18d6e685912534c0e3a1c5d556c2a0f39eff86c0d64ce4aa9aa"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "7543101198e6b86f962d983e7fea57d373ac193096e56bea751e6dac326e059a"
+        ],
+        "online": [
+          "b51e00d2ed8224376c8bc228182bff8a02670d0a1f87cd8374838846948a2ff3"
+        ]
+      },
+      "cached_trace_sha256": "b3f46306b3bf6ad5786f5f92ae7eddba724cb367f53721e774eec7e27f9c1965",
+      "online_trace_sha256": "6d38ca34f8cbc63e0dfc559f01779a5a7b9888e608421e3bb8fc5cfb068d4651"
+    },
+    {
+      "sample_id": "mmlb-0233",
+      "document": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        8,
+        14
+      ],
+      "online_selected_pages": [
+        1,
+        8,
+        14
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "c9d3bd536cf8277ff3ad59189766fc4248634601d34f872fbaf38aad25a782cb"
+        ],
+        "online": [
+          "c9d3bd536cf8277ff3ad59189766fc4248634601d34f872fbaf38aad25a782cb"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "94a01eb30d3752c31adfc9c5872cab3963d8aa6f01abac54c100e7b0407de5ee"
+        ],
+        "online": [
+          "d8126e170ae4e7dba65b2eea040c8b6fd97c4947e91b8f2f53c904d1400f96a2"
+        ]
+      },
+      "cached_trace_sha256": "ef1b37b3d29a5db386fac075022463ada29ccfc4834f4de108059b2619ae89ba",
+      "online_trace_sha256": "4a77f90b353829b70dbf5dc6dcc3b3b6568bdd947610229ceb8c70f393637585"
+    },
+    {
+      "sample_id": "mmlb-0078",
+      "document": "2312.10997v5.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        6,
+        8
+      ],
+      "online_selected_pages": [
+        6,
+        8
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "27e59d9b4a7e7dc3920b0ccf76c35b0577ff046cfb40991c72de0ab48ab86677"
+        ],
+        "online": [
+          "27e59d9b4a7e7dc3920b0ccf76c35b0577ff046cfb40991c72de0ab48ab86677"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "b91535e5873f1a8ffcffeade42da2c218c244da31337656e47d4e808b52eb145"
+        ],
+        "online": [
+          "b91535e5873f1a8ffcffeade42da2c218c244da31337656e47d4e808b52eb145"
+        ]
+      },
+      "cached_trace_sha256": "719e87ab077d3be2a758c39a6ebc445a5b235736cfcce5032dac32c22f688e87",
+      "online_trace_sha256": "ca0cde2ab472b2c85c22e17c7cbd93cd66a9d3eb31e23ec07cb696161198dbc6"
+    },
+    {
+      "sample_id": "mmlb-0256",
+      "document": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "group": "NA",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        4
+      ],
+      "online_selected_pages": [
+        4
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "8e5abf59567c102ae783a14f74436f37e1a8cda9a0977f77cd802167c74cab1a"
+        ],
+        "online": [
+          "52855ba3793a469bd93b7538db4a624584528cc63397582aa95330841d5b6c4d"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "e29d8c65020ffbe1cbeedc5bfca47b89c40152a715c3a1214fc16f08d870615c"
+        ],
+        "online": [
+          "4c3ac1d6d9d8c2848df670072813c6a6f06d6f2f3dceb80ad66965285a3e001e"
+        ]
+      },
+      "cached_trace_sha256": "95576c307b79b42020836673a1e147bf4f8a417d1e46ada594fd3eef0803c962",
+      "online_trace_sha256": "8f1f069112510ad4c760dfcf82d6ed7e2f3800ab0d4c1c4d530d0eaafa1ed966"
+    },
+    {
+      "sample_id": "mmlb-0729",
+      "document": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "online_selected_pages": [
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "eb18a9f76003e19e4c7fa34c3ccfa20c46c33cc34d3c2688a7986c7d098b345b"
+        ],
+        "online": [
+          "eb18a9f76003e19e4c7fa34c3ccfa20c46c33cc34d3c2688a7986c7d098b345b"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "36cc383c883661a37cc8a8037cc5a402ecf64f9c997d87e455a1eead58478fb4"
+        ],
+        "online": [
+          "36cc383c883661a37cc8a8037cc5a402ecf64f9c997d87e455a1eead58478fb4"
+        ]
+      },
+      "cached_trace_sha256": "d7555373419e7c87c776fe4c846e25360b334704461c0e82993793c05a2c8aaa",
+      "online_trace_sha256": "27f7e968098a35ed5f0dc0aaa8f5378d38a025d31a094503d152d948548414cf"
+    },
+    {
+      "sample_id": "mmlb-0198",
+      "document": "guojixueshengshenghuozhinanyingwen9.1.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 0,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        34,
+        16,
+        17
+      ],
+      "online_selected_pages": [
+        34,
+        16
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "11d3e2c115dc8343f065deb5519b2d7c6fd0032ece8965143a862a44e757373e"
+        ],
+        "online": [
+          "f50a056ed18c442c1e131bbc1a531f4770302df8f989ad4f5e5fd114f41ea77e"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "405d0c9d2471d4fab9e8ffbe10b810770f2f4530b20ece2779314563fc0fd001"
+        ],
+        "online": [
+          "0f1494cc6ae3211eb8b0e1ac88056c92ed904b8d5f03ccc12096ee4838d0fdb1"
+        ]
+      },
+      "cached_trace_sha256": "7d27902fa6320516033b2e85e84e037b1cbda9460422044cf1cf03c4310d01e2",
+      "online_trace_sha256": "e249ce733114b8e683c36c559fadcda65db6e997cdcadb7fe9731abf559849b0"
+    },
+    {
+      "sample_id": "mmlb-0499",
+      "document": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10,
+        9,
+        5,
+        3,
+        24,
+        25,
+        26,
+        28,
+        30
+      ],
+      "online_selected_pages": [
+        10,
+        5,
+        11,
+        9,
+        12,
+        3
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "143a331a5ba3e2e2ecedbd448e12f497a1f5657cb85680436f7b0c2403c28d3f"
+        ],
+        "online": [
+          "143a331a5ba3e2e2ecedbd448e12f497a1f5657cb85680436f7b0c2403c28d3f"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "88d882d768d9ac0a1a00b6136e58e21d6321e942e6fb7e9f739bd0b5dd57f6d9"
+        ],
+        "online": [
+          "802d033711a76d526288e81a7f864af9259ef21c7875d757ff2a44104acfc0d4"
+        ]
+      },
+      "cached_trace_sha256": "b54818786fea87c19897ba9cb8d54497d00da5a01001d7de7aa1eedf1cb6b4ca",
+      "online_trace_sha256": "64e24adceb692a1621b7ee1e2081ff6782439cc1115aa1d7051ca360fee2c530"
+    },
+    {
+      "sample_id": "mmlb-0908",
+      "document": "NYU_graduate.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        30,
+        27,
+        22
+      ],
+      "online_selected_pages": [
+        30,
+        27,
+        22
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "aec7fa25bac9a1103946cb2d444f0ce2c2978e9b9ebd856fe4c58f19bb15fc42"
+        ],
+        "online": [
+          "aec7fa25bac9a1103946cb2d444f0ce2c2978e9b9ebd856fe4c58f19bb15fc42"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "99f4e638775b0a9bd80d86ac7d04fb3f2b9d98939ca43302b1e52652ae569d78"
+        ],
+        "online": [
+          "922569634adbddccf805f6196d46dcf22bf9703eb7eaf8edfb35d5a0b5397470"
+        ]
+      },
+      "cached_trace_sha256": "332d76c2c4007cc935c2f614810c0279f96af5aa5486e945b149e24a8cd7f52e",
+      "online_trace_sha256": "1e45aadf742f1bbe326c9883de7bcff6c07b4943cb6880889a9f9d55adc296da"
+    },
+    {
+      "sample_id": "mmlb-0369",
+      "document": "afe620b9beac86c1027b96d31d396407.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        15
+      ],
+      "online_selected_pages": [
+        15
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "e3b1bb56aa46b2bf2adc0d915aa2e4dad38ac951a2c2609d0fbc70bc5a99283a"
+        ],
+        "online": [
+          "e3b1bb56aa46b2bf2adc0d915aa2e4dad38ac951a2c2609d0fbc70bc5a99283a"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f22994f94d3f172a7726573ee7e2631de0c9c2e049c2af4a3c41367a80cdd305"
+        ],
+        "online": [
+          "f22994f94d3f172a7726573ee7e2631de0c9c2e049c2af4a3c41367a80cdd305"
+        ]
+      },
+      "cached_trace_sha256": "c8a3a2f0c8b5cd6d0fca79f5de0248a447f67ac7351d458e76db252db0486713",
+      "online_trace_sha256": "071691d7bc6eb98a834534c16d2622a98d7dfcee2ac6d66d55ff919761f2245b"
+    },
+    {
+      "sample_id": "mmlb-0677",
+      "document": "ISEP_student_handbook_2020.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        3,
+        4,
+        5,
+        22
+      ],
+      "online_selected_pages": [
+        3,
+        22
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "e6f9d7859b3a7baeb5284020ef8bbf4518d29a97ef246ea3860d431dd9d7f0a9"
+        ],
+        "online": [
+          "e6f9d7859b3a7baeb5284020ef8bbf4518d29a97ef246ea3860d431dd9d7f0a9"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "258f8626f6328611a9d4bdc48163197b23716644741cd3f450e087aa96981a6d"
+        ],
+        "online": [
+          "d6038ef493d6a4da1803ab77ba8d6c231e36344a3062a82c935d69a775c23071"
+        ]
+      },
+      "cached_trace_sha256": "8dc0cae0c3734c4d721de3b48c7bd530b5025e10cce2e5c8eca19e7f6d713b5c",
+      "online_trace_sha256": "941fc8d1786c7b13dcda979de668a2b991309058fbfa0caadce81ca85f71350a"
+    },
+    {
+      "sample_id": "mmlb-0035",
+      "document": "earlybird-110722143746-phpapp02_95.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        15,
+        16
+      ],
+      "online_selected_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        15,
+        16
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f378eadb77d727eb37fa88edf07353f15ea86fe0847c10dfef36430efe6c25c7"
+        ],
+        "online": [
+          "c64c62dfbb696636027b06a59387febfbfc904065e93104c98ccf0333b94802f"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "dcb85c47fd55686ed65f8beb38aa5ead6603ad47f80cad43c4874f7758e836f4"
+        ],
+        "online": [
+          "8b33020a5079df6e30175d38119941b62155dd13332b425a48b99fed52b1d148"
+        ]
+      },
+      "cached_trace_sha256": "c6ea807a272d50c353c2457a8a935026dd3c4e2b91fdf42d71e9c3e802c7fa66",
+      "online_trace_sha256": "93028a6a461b86ce2da1ef34a3255046d3d8b81ed880f6af7fd80ddc13ca16aa"
+    },
+    {
+      "sample_id": "mmlb-0552",
+      "document": "StudentSupport_Guidebook.pdf",
+      "group": "NA",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        12,
+        43
+      ],
+      "online_selected_pages": [
+        43,
+        12,
+        35
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "c801a2e9c9bff98f9540607c96ec70b4063e36691b5f33d5525113ba573e0ac8"
+        ],
+        "online": [
+          "c8d72bcf2632085bbf6163f38e51d0be7425f0693c85c2bb25ee8dad06e0b9d6"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f97d6721c77505fcc9a0521def1875f77a317c315d04265b467c12c74e4f8d8e"
+        ],
+        "online": [
+          "7ac87ce19bdbdbd5be4a941a6218d2479b4b85aacfeb973a9dc5638f5b6e144f"
+        ]
+      },
+      "cached_trace_sha256": "3cbb34e4389e2bd50db66d30d731c31ec77e43b26c9a70d1e6bc588075ddd50b",
+      "online_trace_sha256": "24c531bf7388f0ff35d2831398a578106ddb2b08bb522296618fe86bf7d09a7e"
+    },
+    {
+      "sample_id": "mmlb-0660",
+      "document": "DSA-278777.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        4,
+        3
+      ],
+      "online_selected_pages": [
+        4,
+        3
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "694e8cfd044276c4e80534d76699c9f77b818081ebc8b009a41d3d29ecfe9515"
+        ],
+        "online": [
+          "694e8cfd044276c4e80534d76699c9f77b818081ebc8b009a41d3d29ecfe9515"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "c3a3b79c38ecc5f2dce3e2b3ddefd9838089787f3cc8e75909a07abbf295b38d"
+        ],
+        "online": [
+          "c3a3b79c38ecc5f2dce3e2b3ddefd9838089787f3cc8e75909a07abbf295b38d"
+        ]
+      },
+      "cached_trace_sha256": "60aad543e16e0bc2e705eee88bed2a4c889898bb5086fe9a1b6d04f11dbea2b5",
+      "online_trace_sha256": "d417bbba87141dc4efc1444c4e993aeb2b6663dda91758b906438e4bd92dddef"
+    },
+    {
+      "sample_id": "mmlb-0003",
+      "document": "PH_2016.06.08_Economy-Final.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        22,
+        23
+      ],
+      "online_selected_pages": [
+        22,
+        23,
+        19,
+        20
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "047c307736527115bc89d4357242bbca8c5956304813a3bc9df94a5bcd7b522b"
+        ],
+        "online": [
+          "047c307736527115bc89d4357242bbca8c5956304813a3bc9df94a5bcd7b522b"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "0c63d44415bd441448a565c4e0dabd9235fff739c57f9a072295ffb29be69ba2"
+        ],
+        "online": [
+          "fdd6c4dbf9c50475a1ffdfb992dd94caa3419b8ea552ef41d8d5e04fd87bccd7"
+        ]
+      },
+      "cached_trace_sha256": "21d7abe4e8572aeead7233cd3c86522d0b11649553828fd21641e4542878a9d4",
+      "online_trace_sha256": "823ad4a9bb7c4f7782639d335be025d6554f62efe257c069c0c9134fe2914aac"
+    },
+    {
+      "sample_id": "mmlb-0439",
+      "document": "SnapNTell.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        13
+      ],
+      "online_selected_pages": [
+        13
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "268f7ded910ceaa0b7d50fb53324e29779b4440421eb53d151f998038e3433ca"
+        ],
+        "online": [
+          "268f7ded910ceaa0b7d50fb53324e29779b4440421eb53d151f998038e3433ca"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "bbf405c8cdfd3c4c99d3326057a52cec781b36c0de24850a48ac6b2299f16e3a"
+        ],
+        "online": [
+          "1166d234cf60a53d3f3e538fd0b7a685147f33f15c18e16d8bca2d265c4fbb3c"
+        ]
+      },
+      "cached_trace_sha256": "e2d9c7485260a0b15394f605ac84f9d7507812b4407c8fea5b1af52f74745ce0",
+      "online_trace_sha256": "ac0c4f45992fb7b60a117b9ac1d9ddb13415bd54453e4aaecb3e4f6ec0a607e5"
+    },
+    {
+      "sample_id": "mmlb-0287",
+      "document": "2310.07609v1.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        3,
+        4,
+        5,
+        10
+      ],
+      "online_selected_pages": [
+        3,
+        4,
+        5,
+        10
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "096050f4933ab789fc6e3fc43313ec9beb80875dffb1b6916f1c38edccf7b0f7"
+        ],
+        "online": [
+          "096050f4933ab789fc6e3fc43313ec9beb80875dffb1b6916f1c38edccf7b0f7"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "d88f0e729d0020b35b44c2614249e95088304395276cf1fa847c4c68bc3571e1"
+        ],
+        "online": [
+          "d88f0e729d0020b35b44c2614249e95088304395276cf1fa847c4c68bc3571e1"
+        ]
+      },
+      "cached_trace_sha256": "e377d11217c90bbb0a5787a08062baf26329515af9d44694bb1e6fa8eb76cf6b",
+      "online_trace_sha256": "fe906d1e288e4939321eb3ee9c338bc172a753d87a9e1fb2e8776e1a6121a5a8"
+    },
+    {
+      "sample_id": "mmlb-1017",
+      "document": "COSTCO_2021_10K.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        38,
+        40,
+        36,
+        37,
+        41,
+        49,
+        60,
+        61,
+        62
+      ],
+      "online_selected_pages": [
+        52,
+        38,
+        20
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "4e8de9fb1bbe7168e429651a5160abfadfb77d471c4b9fc6b2b3cee62883d7b3"
+        ],
+        "online": [
+          "186060de834fd9154c20a32b5ffcf8a5cbdace5b1f8ae2fe83e1056575534c56"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "2567f4c13c34cc911afc36aab977539b1bdd2001286089eaed448036ede112b9"
+        ],
+        "online": [
+          "6abe60c3d7699c48f68c2d21002e29ab91e875d0a0271d7a5209fa6ecece7401"
+        ]
+      },
+      "cached_trace_sha256": "0b2faf532d9b0ae3eeb2738eba820c1f38cf6f4606058e1f6fe3e7db4eb6ffa6",
+      "online_trace_sha256": "a71e8cfe65a3db6cad519ef137b83108eb0945398208694615715eaf25c148d0"
+    },
+    {
+      "sample_id": "mmlb-0943",
+      "document": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        9
+      ],
+      "online_selected_pages": [
+        9,
+        8,
+        10
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "85a93e43187568066e8983d4c477ef5953b63c350946cbee0a31376648cf5763"
+        ],
+        "online": [
+          "85a93e43187568066e8983d4c477ef5953b63c350946cbee0a31376648cf5763"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "8f4458fcbd63f8db571859ef3030eb3c4baa1dea2a8160da6d87ca08a1be5965"
+        ],
+        "online": [
+          "2bb8c3036f8681f057860d92c96e77ba7044b1ecd0011809814db9bca87965b1"
+        ]
+      },
+      "cached_trace_sha256": "4b0dd2a310777e680d08361442b6e12ea20516600556cdcaff35b923be8e37d7",
+      "online_trace_sha256": "946339ad5c5b83c7fbc49a1ab80ab3747e64b2b59715481bc934bad18b2ddec9"
+    },
+    {
+      "sample_id": "mmlb-0338",
+      "document": "welcome-to-nus.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10,
+        11
+      ],
+      "online_selected_pages": [
+        10,
+        11
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "9e39d3dd2b0a50cf4c5c1edc437806b85587d4e76454018c2510319efedc43de"
+        ],
+        "online": [
+          "9e39d3dd2b0a50cf4c5c1edc437806b85587d4e76454018c2510319efedc43de"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "09023aaa3af6f70017ecb8a17ea6f8f8fa70fff7cb273d8fbb45d04d3907401a"
+        ],
+        "online": [
+          "09023aaa3af6f70017ecb8a17ea6f8f8fa70fff7cb273d8fbb45d04d3907401a"
+        ]
+      },
+      "cached_trace_sha256": "caf25edf48dd9ce0e254ea89cf11eadaa8ee974fcb2cd23e3d6bdcdc6315117d",
+      "online_trace_sha256": "3a4dbe4fab1cb4b449cd172bda7d7452b2e9ce616897e09ec4300f3d845ff7bf"
+    },
+    {
+      "sample_id": "mmlb-0707",
+      "document": "f1f5242528411b262be447e61e2eb10f.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        7,
+        8
+      ],
+      "online_selected_pages": [
+        7,
+        8,
+        5,
+        15
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "412548b9428889d85ebe919dd0f7a9f77f0c8d5090f41f8c1c1929ed19b47292"
+        ],
+        "online": [
+          "412548b9428889d85ebe919dd0f7a9f77f0c8d5090f41f8c1c1929ed19b47292"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "119248635cedea158b1f62832fefc84cf0b54ddf19bc80dcf811433767a936d6"
+        ],
+        "online": [
+          "b5a0a848644f8790dc77bea1c8de1d689322aca30b453fa886eb78cfc1e6fc38"
+        ]
+      },
+      "cached_trace_sha256": "ed96e5d5b52fc508d9c9515bdc346edb7b76b9e6d13e3ca79ba6ebbb5d7fda05",
+      "online_trace_sha256": "ad66101d6939beecb2461cfbcac1ea570a27cce5207ae2e0e60811a5ac5d0ed1"
+    },
+    {
+      "sample_id": "mmlb-0429",
+      "document": "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 0,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        9,
+        28,
+        57
+      ],
+      "online_selected_pages": [
+        9,
+        28,
+        57
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "57fe9a8ea38709048af4dc914d1ede5c17e3dbfd9654eb3fc9eafb56b30a8928"
+        ],
+        "online": [
+          "57fe9a8ea38709048af4dc914d1ede5c17e3dbfd9654eb3fc9eafb56b30a8928"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "a28273e53a85593f742d478924bc15195c2cb9086869ffc7db2b2afa1546136a"
+        ],
+        "online": [
+          "a28273e53a85593f742d478924bc15195c2cb9086869ffc7db2b2afa1546136a"
+        ]
+      },
+      "cached_trace_sha256": "eb126cb88be672d7bff6cffd8301602123c562debd1e3d07d3295eab620fdeb6",
+      "online_trace_sha256": "e7468c5e8e0475569db35fc837cedf0352d3763a7f2a856a77502f74cabc6c5c"
+    },
+    {
+      "sample_id": "mmlb-0188",
+      "document": "2303.08559v2.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "failed",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "missing_terminal",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        5,
+        18,
+        3
+      ],
+      "online_selected_pages": [
+        5,
+        18,
+        3
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "e47cf77f709af91c4d6d3f98a31496d5e45dc817b7e1119a2191ae92cd26c144"
+        ],
+        "online": [
+          "e47cf77f709af91c4d6d3f98a31496d5e45dc817b7e1119a2191ae92cd26c144"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "18b1ffbe4206682ff06c528994f3725b9867850d2eba755e32657b61ef5f1a0d"
+        ],
+        "online": [
+          "18b1ffbe4206682ff06c528994f3725b9867850d2eba755e32657b61ef5f1a0d"
+        ]
+      },
+      "cached_trace_sha256": "e01d72876e36e7b13523bd577d8bcefb314a4165f35d447ebf10bf5758b0f2e3",
+      "online_trace_sha256": "02fd9b42045335916020969f4006602acb43b25578ac2f70d942d8981d62fce1"
+    },
+    {
+      "sample_id": "mmlb-0820",
+      "document": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "group": "multi",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        15,
+        14,
+        11,
+        10,
+        9,
+        4,
+        3,
+        5,
+        7
+      ],
+      "online_selected_pages": [
+        15,
+        14,
+        11,
+        10,
+        9,
+        4,
+        3,
+        5,
+        7
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "75c386b7d8f6a501b8ef55a39fd1acba4e2124de243aa0037282f8c0153e2bd4"
+        ],
+        "online": [
+          "75c386b7d8f6a501b8ef55a39fd1acba4e2124de243aa0037282f8c0153e2bd4"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f2a61017d174eeb5bb81e39beef7b1fc0b9157ce8bef7e63389f43b981be26f5"
+        ],
+        "online": [
+          "f2a61017d174eeb5bb81e39beef7b1fc0b9157ce8bef7e63389f43b981be26f5"
+        ]
+      },
+      "cached_trace_sha256": "9cbfbd64aff8c6c4018a392fcbf1a825348c7ccfcb14c29e0f15cba0fc6735da",
+      "online_trace_sha256": "118ecfa1fb254dfcf631a5aab2a7505df130c2164f06b11d31b0ee3997babf3c"
+    },
+    {
+      "sample_id": "mmlb-0134",
+      "document": "379f44022bb27aa53efd5d322c7b57bf.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        3,
+        6,
+        8,
+        9,
+        10,
+        12,
+        14
+      ],
+      "online_selected_pages": [
+        3,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "1f2ca5afd4eaf286c31797ce20438d45a3514d76aaf3e4c193ac9d07993a9270"
+        ],
+        "online": [
+          "1f2ca5afd4eaf286c31797ce20438d45a3514d76aaf3e4c193ac9d07993a9270"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "2c66c3bac4774d741fbf6603df145b955918659d4773b309d38207091e33bdb1"
+        ],
+        "online": [
+          "f1947ff4fad1d22bf0066dc9b5192f6189351d6b15724315388efade4ee49441"
+        ]
+      },
+      "cached_trace_sha256": "c43fb182adbbbaf5c8305816de3312dca401f99d0b91ffc7c76f92d52d6da4fb",
+      "online_trace_sha256": "19ec511293ab42a9e9fb17fb846c5908d18787ab2984d77b53127d1999793863"
+    },
+    {
+      "sample_id": "mmlb-0612",
+      "document": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+      "group": "NA",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        9,
+        10,
+        14,
+        37,
+        38,
+        39,
+        40
+      ],
+      "online_selected_pages": [
+        9,
+        14,
+        11,
+        37,
+        38,
+        39,
+        40
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "ea49165719ae7ccd1a886f05d612b0fcb8f7acb13f8e8c4bfddf27c3f3d8db7b"
+        ],
+        "online": [
+          "b3cb03d75c5d15730f36c21e6ef51e81b6cd26e9cbb2e451003a0142b8dd3d6b"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "8ebfc4c8393333a30e42bc51b1f6261d3dabd4ed3f2e01321d0564688d63d02d"
+        ],
+        "online": [
+          "9386ba515c02705283dac202bda30ab57e18efc942d689cc270ef6c21cce721a"
+        ]
+      },
+      "cached_trace_sha256": "6a27dcefa2e5f541c04668bf61954b831fd3b0252454e97eee9f16286b4483f9",
+      "online_trace_sha256": "dc436c3a9651735996321a026469176f66f23bda792277e461f088159fc7461a"
+    },
+    {
+      "sample_id": "mmlb-0397",
+      "document": "e79deb02a0c0e87511080836c5d4347b.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 1,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        13,
+        14,
+        17
+      ],
+      "online_selected_pages": [
+        13,
+        14,
+        17
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "e980126b5a0e41e481d9282d758595d6b373bb50d42e050794fd4d519fe3fefe"
+        ],
+        "online": [
+          "e980126b5a0e41e481d9282d758595d6b373bb50d42e050794fd4d519fe3fefe"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "ed40a080d8f6924a6e06fb927661ace97b0f968ac36d4fb600c3670ef02b021b"
+        ],
+        "online": [
+          "134c3d26819464f4b373cf816c5eee8520ff3d50ba178170c9c1280d6637efcc"
+        ]
+      },
+      "cached_trace_sha256": "3c7497fd594f77b3c6ae53004d2f75814d4ed2ee52a15394279904b11391dab5",
+      "online_trace_sha256": "bd3f8d704aa0cda18e769bd2a2be053a84865d501ab37f6636599325529f9178"
+    },
+    {
+      "sample_id": "mmlb-1085",
+      "document": "BESTBUY_2023_10K.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "failed",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "missing_terminal",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        32,
+        48,
+        56,
+        66
+      ],
+      "online_selected_pages": [
+        39,
+        48,
+        32,
+        33,
+        66
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "4a883b09a5e9f8fec0534063d1da93fb8a8510b4853d2c143c81171d37f15447"
+        ],
+        "online": [
+          "d415dc4d4776f43c4055ae7895e543ec0e6ba1a5033abcafb6b7ca97ca3aa902"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f5026b0f74e0bb6a2d42ea3ef095e039d8bf3eeeb5ebd5312da7a7c45c45c205"
+        ],
+        "online": [
+          "42e01d8f287420b4613f256834160f064b153b3bf397fb811165d21f6835e4cd"
+        ]
+      },
+      "cached_trace_sha256": "33b7330b7a2602d876200784b8fbe2961836ac1b4c697f05a9cf705297bbd8c2",
+      "online_trace_sha256": "0fec6022491d72a2c76b900915fda3b8da6fff5b38ef87b5fff9cfc0db5b5da5"
+    },
+    {
+      "sample_id": "mmlb-0929",
+      "document": "PG_20.07.30_U.S.-Views-China_final.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        5,
+        11
+      ],
+      "online_selected_pages": [
+        5,
+        11
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "065286b84f7cc0e34b72e747775d13c2e2a63673f22898f66df939a22a4d3ab2"
+        ],
+        "online": [
+          "065286b84f7cc0e34b72e747775d13c2e2a63673f22898f66df939a22a4d3ab2"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "0b05cc70a1b4c177c5cec49c9314a96e00c70c87dc0893de714acf2cdf42f77a"
+        ],
+        "online": [
+          "0b05cc70a1b4c177c5cec49c9314a96e00c70c87dc0893de714acf2cdf42f77a"
+        ]
+      },
+      "cached_trace_sha256": "42e9f432212a7e6fbdf155a3dc5ce3fc244f72d84f5747ebcb669ebc15bbe74c",
+      "online_trace_sha256": "a8e10e679e6cd806738df1bdebac59e36004473b3861488c69ce1f3d26619d51"
+    },
+    {
+      "sample_id": "mmlb-0629",
+      "document": "2023.findings-emnlp.248.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "online_selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "da661e596641bf744f3c86cb6306fefed6a4159eeea0cb289793ec3aa05eed91"
+        ],
+        "online": [
+          "da661e596641bf744f3c86cb6306fefed6a4159eeea0cb289793ec3aa05eed91"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "782d1cb5266290f87e9b6526591757706bb957a31d1600397a1dec8f3a10e417"
+        ],
+        "online": [
+          "9a2b4b4027e41fdb7786a21022dd5b2079823aab4f4df1bd1f61cf9ea57d4fae"
+        ]
+      },
+      "cached_trace_sha256": "0773a6ff54b07479a82aaa5cdf76703111131b0f80acd8e891f804993dc6d60d",
+      "online_trace_sha256": "1f340ba97733a781a511c5d41e29bcf58f3409e768eaa720d45d0167ae80b8a4"
+    },
+    {
+      "sample_id": "mmlb-1058",
+      "document": "AMAZON_2017_10K.pdf",
+      "group": "multi",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        40,
+        56,
+        57,
+        37,
+        79
+      ],
+      "online_selected_pages": [
+        40,
+        38,
+        29,
+        37,
+        56,
+        57,
+        46
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "ff36ddd2a01627320e839b93bd3446636f053de08a542dd5cb368b3d0d9617e8"
+        ],
+        "online": [
+          "032d66f162fa1ebe4fe892630d42a9be5aaf877f2339e1662d4b991e9af9ce21"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "d0e3060d95056bf4e7e1b2c97df80e537b97c163addf9bb9678de3fff84dd293"
+        ],
+        "online": [
+          "b2d4a2acbe4457fcf6541dc86af41e5e378b9c687e647351ffd81a4ff0bf9f84"
+        ]
+      },
+      "cached_trace_sha256": "f76547631e21f7e222ae0deb4db9d52d69b9f353c18753fc62a392035265c4d8",
+      "online_trace_sha256": "db02adf9f7c6654424da866ac064e71e863e6a549f0ec35c059ca1729d092818"
+    },
+    {
+      "sample_id": "mmlb-1033",
+      "document": "NETFLIX_2015_10K.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        40,
+        47,
+        20,
+        21,
+        60,
+        62
+      ],
+      "online_selected_pages": [
+        47,
+        20,
+        40,
+        60
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "7856dfa7a3a8b794499a2431fec42f29c7b41d3650c36f65de8bc2e1d98af824"
+        ],
+        "online": [
+          "1ee93de058e99ab913eb58d58a8aa097dea99f0a89c0ae2c0848b6acb6c3f0f7"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "20e9774d30e2c713fb1999fcba908e3e11592a68e270ba6491406017ae9eb6ce"
+        ],
+        "online": [
+          "35fd753e1af78837d27b69b90b77843de5a86ac839497f3bf0b24f4aa70e9db1"
+        ]
+      },
+      "cached_trace_sha256": "1ebf946d4dffe9ec767e1b283ece3a3823401420c06b4f1e979dca302d978cb9",
+      "online_trace_sha256": "84159b9f91d385fffd0aa80f29b8695d6854a330a75c0ab5dac6cb70c949d39b"
+    },
+    {
+      "sample_id": "mmlb-0207",
+      "document": "05-03-18-political-release.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        4,
+        8,
+        9,
+        16,
+        17
+      ],
+      "online_selected_pages": [
+        4,
+        8,
+        9,
+        16,
+        17
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "20f317141a21685f92181a26b2991d440ffdc396367889af4805c1dc969b4c80"
+        ],
+        "online": [
+          "20f317141a21685f92181a26b2991d440ffdc396367889af4805c1dc969b4c80"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "7fb7a24455cbaaaca484960b2c31844aade66bde66aa326881e28d6b74e03367"
+        ],
+        "online": [
+          "cc9fb5ae64ebc9fac95ff9fcad35a411806ac048180e9ae89b555d40d5e368d0"
+        ]
+      },
+      "cached_trace_sha256": "6cfff6002e2e1b3550dad299e621e0dce22976fb877010d533abacc77c7c4cb6",
+      "online_trace_sha256": "44ca85524cd6e2fb3ed8d625fcbd11fd5cabfce2fc8abb834604b2ad285e7f59"
+    },
+    {
+      "sample_id": "mmlb-0764",
+      "document": "2210.02442v1.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "failed",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "missing_terminal",
+      "cached_selected_pages": [
+        19,
+        20,
+        6,
+        7
+      ],
+      "online_selected_pages": [
+        19,
+        20,
+        6,
+        7
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "17a533d91266f5ab5a104481442d6178c85e98ebc32db07e36c09d54665b2473"
+        ],
+        "online": [
+          "17a533d91266f5ab5a104481442d6178c85e98ebc32db07e36c09d54665b2473"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "3a4d3ff46442ec85cf51945c8395d6f9737ee918b82fa8b4e0e161da30dda9e9"
+        ],
+        "online": [
+          "3a4d3ff46442ec85cf51945c8395d6f9737ee918b82fa8b4e0e161da30dda9e9"
+        ]
+      },
+      "cached_trace_sha256": "882e37cbb0c9724670ae28d08485154bca41479c5c1bc8abcc6872900c500fe9",
+      "online_trace_sha256": "6c6dd4a09cc517beeee1ff53493cc8e4fd4061bb37dca91a7e5c2593dcc0ddaa"
+    },
+    {
+      "sample_id": "mmlb-0013",
+      "document": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        2,
+        3,
+        8,
+        11
+      ],
+      "online_selected_pages": [
+        1,
+        2,
+        3,
+        8,
+        11
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f4d9d315e709572404f38c2edd89c1d7b19954982b266063afea48238ba541d4"
+        ],
+        "online": [
+          "f4d9d315e709572404f38c2edd89c1d7b19954982b266063afea48238ba541d4"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "ec226f93df4146ac54387685bfb76c89333dc0cc67ce5537d5164c24894cdc95"
+        ],
+        "online": [
+          "ec226f93df4146ac54387685bfb76c89333dc0cc67ce5537d5164c24894cdc95"
+        ]
+      },
+      "cached_trace_sha256": "d4c7ade13ca486e90a713caa10ce2b63621b8d2e05fbe9a3b36b873b8d4a2b24",
+      "online_trace_sha256": "b77d0741e919a67c0083eff90dd185e7267d205c10842dc56bfad7b08b517a0f"
+    },
+    {
+      "sample_id": "mmlb-0130",
+      "document": "fd76bbefe469561966e5387aa709c482.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        8,
+        7,
+        15,
+        16,
+        17,
+        11,
+        10,
+        9
+      ],
+      "online_selected_pages": [
+        8,
+        7,
+        15,
+        16,
+        17,
+        11,
+        10,
+        9
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "278abec9e9542132ca64dfd9e26c93cf1f1e7ee12221f996b3e6785cb33d1b14"
+        ],
+        "online": [
+          "278abec9e9542132ca64dfd9e26c93cf1f1e7ee12221f996b3e6785cb33d1b14"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "427da4bb5c36f3137daeddd1fe0d17693bbd5404949608bb18a9d9f6f827b35f"
+        ],
+        "online": [
+          "427da4bb5c36f3137daeddd1fe0d17693bbd5404949608bb18a9d9f6f827b35f"
+        ]
+      },
+      "cached_trace_sha256": "4c5f5b32fc64656cb3d89a48675f436dace6894ba95480d4308e7049316299e1",
+      "online_trace_sha256": "462acbe77e34f76e367209eb86866bfe25d6405565a3d58f36250f50c70329aa"
+    },
+    {
+      "sample_id": "mmlb-0358",
+      "document": "PG_2020.05.21_International-Cooperation-COVID_FINAL.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        9,
+        14,
+        15
+      ],
+      "online_selected_pages": [
+        9,
+        14,
+        15
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "64da20493f721c7e2c9b0b970d84eb61fbe6c803293829fc7baa8aa7af038e5f"
+        ],
+        "online": [
+          "64da20493f721c7e2c9b0b970d84eb61fbe6c803293829fc7baa8aa7af038e5f"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "1cc158e7dcbd651c3902be0204ff3621d5a71b2a1c380a4554f7c7c8ac636caa"
+        ],
+        "online": [
+          "1cc158e7dcbd651c3902be0204ff3621d5a71b2a1c380a4554f7c7c8ac636caa"
+        ]
+      },
+      "cached_trace_sha256": "fef2f6ab3ad88938b47705f1e88495046629829d0738af7b1f00497967ded6dd",
+      "online_trace_sha256": "194a2ba3971b519edda901c7c4c04f07910acd6d1e1eee1fb3186b01287df76c"
+    },
+    {
+      "sample_id": "mmlb-0446",
+      "document": "RAR.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        8,
+        21,
+        22
+      ],
+      "online_selected_pages": [
+        8,
+        21,
+        22
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "a1d210f296da5f1c3731968c98767c3a40f56f79cec0f8d42e00fd1bdec89319"
+        ],
+        "online": [
+          "a1d210f296da5f1c3731968c98767c3a40f56f79cec0f8d42e00fd1bdec89319"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "f57a88f1b63f36694d8c92d57a5765359ae7c0c38d0ab5f4d3bb0c265708d858"
+        ],
+        "online": [
+          "f57a88f1b63f36694d8c92d57a5765359ae7c0c38d0ab5f4d3bb0c265708d858"
+        ]
+      },
+      "cached_trace_sha256": "2686ed3f88be4a00e02c58f295886f8196392d1880fb33e92b35faad87408efa",
+      "online_trace_sha256": "3254b8abfd02d56d56559e42f7f9a75902a179bcbbc8824d9e895ccbaf824313"
+    },
+    {
+      "sample_id": "mmlb-0486",
+      "document": "camry_ebrochure.pdf",
+      "group": "NA",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10,
+        11,
+        14
+      ],
+      "online_selected_pages": [
+        10,
+        11,
+        14
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "20e29925b3875121d7d2efffd0662416a672050c77029cee75c4d177e2c92d9c"
+        ],
+        "online": [
+          "20e29925b3875121d7d2efffd0662416a672050c77029cee75c4d177e2c92d9c"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "0256c3c639447ead457e980f80e7f331cb657f27c224c98682617d8c77a13b7a"
+        ],
+        "online": [
+          "0256c3c639447ead457e980f80e7f331cb657f27c224c98682617d8c77a13b7a"
+        ]
+      },
+      "cached_trace_sha256": "aea7b7dd97cc548a44ac202444bcbe65091ece00a60f80c20bbca26295f8f054",
+      "online_trace_sha256": "7e3a30b03e4f85f47e55a6f5c26cc5665a54f41ee876cd917ba990734a15d259"
+    },
+    {
+      "sample_id": "mmlb-0634",
+      "document": "2023.acl-long.386.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "online_selected_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "0b47da345e6d35a96b373434e0c94243c55503db77da0c44f6fa72e2b7f85613"
+        ],
+        "online": [
+          "0b47da345e6d35a96b373434e0c94243c55503db77da0c44f6fa72e2b7f85613"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "a33ac1ebdd54991790d75ac03f80364ca4ded6050e78b4b94e80771da2ccce9c"
+        ],
+        "online": [
+          "81b9528895f972b47d56369c41e07125ff9efc63f1f203aec1fa71c10dc8adcd"
+        ]
+      },
+      "cached_trace_sha256": "105023467d2d796417b084bcfe887a245b06d569b9e4729f3dfce99a33e4612a",
+      "online_trace_sha256": "d7538c9938b98ffd474d9e5b4c611bfc8ecf573c4fe1e103c1088fe75d5cba6c"
+    },
+    {
+      "sample_id": "mmlb-0949",
+      "document": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1
+      ],
+      "online_selected_pages": [
+        1
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "5f6ac9b3dc4c33e056f7f62d1e3cf5173401be9dd085a21751f06d77abeaddd6"
+        ],
+        "online": [
+          "5f6ac9b3dc4c33e056f7f62d1e3cf5173401be9dd085a21751f06d77abeaddd6"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "34fcddd919c66e330cf3446688aefc09f24aec8b871c8435da6eb99a4e325922"
+        ],
+        "online": [
+          "b59700fe8ff345760c04f4448f6339d1e28eded8dc8abfb025b3a51c26b2cda0"
+        ]
+      },
+      "cached_trace_sha256": "9e42d42e366f514296161519b845ad6c2d690c3719b5b634c2427da8363c26f9",
+      "online_trace_sha256": "1d39226572fd87d9811b2fce0ff4434fdc98a3f03194ec02286cf2f094be211f"
+    },
+    {
+      "sample_id": "mmlb-0416",
+      "document": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        12,
+        7,
+        16,
+        8,
+        9
+      ],
+      "online_selected_pages": [
+        12,
+        7,
+        16,
+        8,
+        9
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "c9b6fcbff8565af4d74f9d8a2be87fd9a9db7d7746f955273f2ff962ce90a6f7"
+        ],
+        "online": [
+          "c9b6fcbff8565af4d74f9d8a2be87fd9a9db7d7746f955273f2ff962ce90a6f7"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "d69518bf49dff1c131396268f1bd1dd750219880c9cfaeb4a1b182670ccd3898"
+        ],
+        "online": [
+          "d69518bf49dff1c131396268f1bd1dd750219880c9cfaeb4a1b182670ccd3898"
+        ]
+      },
+      "cached_trace_sha256": "2aac727cc99f8877e1f19216c3aa3e76d4040f8bbddfe9e5ed5b04786562b9de",
+      "online_trace_sha256": "3607abb0048f3501713adc7bf4cdfbcb5b2061515a49f06dcafce6db5a621ab0"
+    },
+    {
+      "sample_id": "mmlb-0795",
+      "document": "BRO-GL-MMONEY.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        7,
+        6,
+        8,
+        11
+      ],
+      "online_selected_pages": [
+        7,
+        6,
+        8,
+        11
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "7564e1d42faf12dd0f2c81a1afb5cead1d45b4040a9b81aabfb01bbe1a48a727"
+        ],
+        "online": [
+          "7564e1d42faf12dd0f2c81a1afb5cead1d45b4040a9b81aabfb01bbe1a48a727"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "ea178aa30f4c95aefa756426a5866dcda5d6f1cb7a595ba8d954223c9b2b4700"
+        ],
+        "online": [
+          "ea178aa30f4c95aefa756426a5866dcda5d6f1cb7a595ba8d954223c9b2b4700"
+        ]
+      },
+      "cached_trace_sha256": "507486fac1e7c138f8f4a240b207e2e40dcd160fe86161a6a0c6ba5e565cadf2",
+      "online_trace_sha256": "8cadcbe4c55bb1877a18816658caecd0497ec4d330d9b4db0e0bae40aa09c3dd"
+    },
+    {
+      "sample_id": "mmlb-0265",
+      "document": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": true,
+      "same_final_answer_text": true,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        15,
+        14
+      ],
+      "online_selected_pages": [
+        15,
+        14
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "42b64b9051a6d3a690c50a8ddf8c83de29708c39e8f5e3e89505cf1140448b4a"
+        ],
+        "online": [
+          "42b64b9051a6d3a690c50a8ddf8c83de29708c39e8f5e3e89505cf1140448b4a"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "2d1b68ae7848862d09c6d2b0e5d2a029280708f0a594b716fc6fa57263d504c6"
+        ],
+        "online": [
+          "2d1b68ae7848862d09c6d2b0e5d2a029280708f0a594b716fc6fa57263d504c6"
+        ]
+      },
+      "cached_trace_sha256": "4df2eb32b5ea9d8951f7d0efa535d489204c4c77893d2ec239f31c926b16d33c",
+      "online_trace_sha256": "526e19000bfa495a1a4a7c984d800c86f5642d44f9ded8d91c6df06db4092364"
+    },
+    {
+      "sample_id": "mmlb-0149",
+      "document": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        12
+      ],
+      "online_selected_pages": [
+        12,
+        8,
+        9,
+        11
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "44f167388c96ffe6152ce121beac50095a2679f5b627e09fbdf69b3a3ec17731"
+        ],
+        "online": [
+          "7f11e9bdf79022bd3b9b457840ef77aad8a6bf61a214a7e852f9e7804a2a01b6"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "8e2b14cd3f4f6c8f049a721a893980a1ed079b37bbb162c39f4713b9e95f74fe"
+        ],
+        "online": [
+          "74b4ce350272fd486001d677b43deccb1ec77d73a8e487f8eb349c9f51966a99"
+        ]
+      },
+      "cached_trace_sha256": "0dc091b067b6af696381a69c0d035a95d1a6b8164e836c57b00d94535a89c751",
+      "online_trace_sha256": "2826fbdd4b583b87e5345bfdfa7602cdb15a8227ae4ec4ffccca30f7a6b1a78a"
+    },
+    {
+      "sample_id": "mmlb-0859",
+      "document": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 0,
+      "score_discordant": true,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10,
+        11
+      ],
+      "online_selected_pages": [
+        10,
+        11,
+        12,
+        17,
+        18,
+        19
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "a34d96013999a10c4c62e4d17cc8cba529799879eec3ba481846a6ef7a547831"
+        ],
+        "online": [
+          "c94432bd202971bcfda6b93c1a09ce6bd70651149725bb75cd2c3d133c845e8c"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "0ca92de51b1107d689e90efda23050f401827c3440ecd810a8b41f7088864f38"
+        ],
+        "online": [
+          "33725704b820b508dcbbf5dbaea4ef9ca69f80facbae7afbb96ff2cd47488a93"
+        ]
+      },
+      "cached_trace_sha256": "6507d59f577a6f5513e1a6d1a548eeed4f71d8b73acbce7e3368989b5a700480",
+      "online_trace_sha256": "83d7098e6000c5570f59ef329249c21f1ae07334e6b29a93f38fac70d83342a3"
+    },
+    {
+      "sample_id": "mmlb-0164",
+      "document": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        12,
+        10,
+        11
+      ],
+      "online_selected_pages": [
+        12
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "648830d414ec7c6839c66767db0cb9d2c55ed7856bf814688b45b4c77241e687"
+        ],
+        "online": [
+          "c57745b6918008afc45832eb2caa0df5e8fd47203f0f3957ead7b6cead195f30"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "5d7077f78dbedb3018adab25ef347be10bbfcb9da671c07c01b4e6ab06e78306"
+        ],
+        "online": [
+          "e148a280d27ad4724003bf3991e3d360f8f3c51e1c9f1d1d27a89d9c788bb6bb"
+        ]
+      },
+      "cached_trace_sha256": "8cc4802686c14f2c4e55f7a49bace2ddfa6ee1d9158cc60f2e6b36386a09bee4",
+      "online_trace_sha256": "027f909be291d11364dd1ceef869df7cf561269d8f71f8985219b6b0f4c44cef"
+    },
+    {
+      "sample_id": "mmlb-0118",
+      "document": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": true,
+      "same_generated_document_summary": true,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": true,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 0,
+      "online_score": 0,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        15,
+        14,
+        10
+      ],
+      "online_selected_pages": [
+        15,
+        14,
+        10
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "26be9e9232c751b2df78eac8df209f65505675c26e7e74e0f5a39d74b5eb0bda"
+        ],
+        "online": [
+          "26be9e9232c751b2df78eac8df209f65505675c26e7e74e0f5a39d74b5eb0bda"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "06943942a6fb5dd64b97442670fc8f24a50c934f64b865b64a15e98545e63dec"
+        ],
+        "online": [
+          "06943942a6fb5dd64b97442670fc8f24a50c934f64b865b64a15e98545e63dec"
+        ]
+      },
+      "cached_trace_sha256": "517119dddd103e83fac541df8d669c62cb55c9bd145e5bdd826670a949594c80",
+      "online_trace_sha256": "2c4cee6783d8a93d546150bbc73469b8f62417740fb6b918712c05bb1b7cdedf"
+    },
+    {
+      "sample_id": "mmlb-0171",
+      "document": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        10
+      ],
+      "online_selected_pages": [
+        10
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "09532d1b6b1f58b57e0c2a6798adab347d39adf5bb2099591748fdd4b7980f17"
+        ],
+        "online": [
+          "42698de9f1e68eced7d02dd72157443167256189707d4259b6df0def6ff1ce77"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "fe7cef447ce1986a72e97b5a32c2e782bb2750dd6b06bb9b40949439d305e599"
+        ],
+        "online": [
+          "b781327cf9e4c30c98445837839630da395b9e8a730251c7905e862d5503fea4"
+        ]
+      },
+      "cached_trace_sha256": "aa9410a5e30f1565b804625d7c9ef1031b0e141a17d35b4bf12c3e48c2ba5d99",
+      "online_trace_sha256": "47959ac2d47ee4f008f173670c10d1b35094f111adea289bac2750c38fa6eb07"
+    },
+    {
+      "sample_id": "mmlb-0933",
+      "document": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "group": "single",
+      "same_candidate_set": true,
+      "same_complete_navigation_wire": true,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": true,
+      "same_qa_page_set": true,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        1,
+        3
+      ],
+      "online_selected_pages": [
+        1,
+        3
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "ecceb4aed76b304316c3ac2e7366ee78a39a49765401e02821cd418b360202d1"
+        ],
+        "online": [
+          "ecceb4aed76b304316c3ac2e7366ee78a39a49765401e02821cd418b360202d1"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "7008c35e44b8144eb64423b19104adb8cbb6abb22231422ab57bff1d66513b4b"
+        ],
+        "online": [
+          "e97ada2893d4d69660a3b7f35ade7ffb840dbcab8ef530439cd1895e14895ea2"
+        ]
+      },
+      "cached_trace_sha256": "a46380798fe6d1759c955880234e9e9399e07446b8a8a7c6dc80d673c1b3c453",
+      "online_trace_sha256": "70193ef1f5b00f489906e6fff67dd83011c0c7bdee77918d7c6a4714af4ddc73"
+    },
+    {
+      "sample_id": "mmlb-0533",
+      "document": "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        16,
+        17,
+        31
+      ],
+      "online_selected_pages": [
+        16
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "2f3481388df8bbe5bc30caf01822f595209b44878ed06cf3daafafa459b24669"
+        ],
+        "online": [
+          "613fa63687ac6272d70805376e7087f5f8aaa5addf944ac7b20944cca089675a"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "86321a694a0edf9e0b69771724a13938e88bd3f8e9e6c9093db46167e7564ce7"
+        ],
+        "online": [
+          "d3f31a45fa9586d119730be07fc6b7bb2829b0af59ed47ac33c096a4b35b24ae"
+        ]
+      },
+      "cached_trace_sha256": "3c3498f91a2f64f173b91fba1647d6ae0c78d7f6bebbe630e7b38bb8093fbc56",
+      "online_trace_sha256": "b3c75d9c3c1dcfda10a9771ef2b33f99fa5edd00c1c7341034077f817b177df8"
+    },
+    {
+      "sample_id": "mmlb-0807",
+      "document": "PI_2017.10.04_Automation_FINAL.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        36,
+        38
+      ],
+      "online_selected_pages": [
+        36,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f38c7acbbfe91c462a73a21a6bfed69d81e339e45922805967f47e03677ce262"
+        ],
+        "online": [
+          "2262a532c4d1cb9577ce2e4cc31b042f441c5e754714e0c3a05bb277b8a181ee"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "ea35acf034f679ae44fa17e6d6e1844ddfc0ede873994af83864e1869af36140"
+        ],
+        "online": [
+          "d788d4c967f7b125f1d3e0f2acebaecb93337fe1a4c1102ff41dc97b20d55a3b"
+        ]
+      },
+      "cached_trace_sha256": "02b0377eefc8de630b209f819b0b648312902768d634397937cd87bae14e6cfd",
+      "online_trace_sha256": "857ba6ce6bebdc60effbb0eaca5459d9d2bb0d33b959973890e0b68d4a2d793e"
+    },
+    {
+      "sample_id": "mmlb-1089",
+      "document": "3M_2018_10K.pdf",
+      "group": "single",
+      "same_candidate_set": false,
+      "same_complete_navigation_wire": false,
+      "same_navigation_raw_text": false,
+      "same_generated_document_summary": false,
+      "same_qa_page_order": false,
+      "same_qa_page_set": false,
+      "same_complete_qa_wire": false,
+      "same_qa_raw_text": false,
+      "same_final_answer_text": false,
+      "cached_score": 1,
+      "online_score": 1,
+      "score_discordant": false,
+      "cached_execution_status": "success",
+      "online_execution_status": "success",
+      "cached_extraction_status": "success",
+      "online_extraction_status": "success",
+      "cached_selected_pages": [
+        107,
+        104,
+        105,
+        106,
+        108,
+        99,
+        109
+      ],
+      "online_selected_pages": [
+        104,
+        105,
+        106,
+        107
+      ],
+      "navigation_wire_sha256": {
+        "cached": [
+          "f4c34a7653dfafc6b99a8fc838703981ac764f1727b715416dde11d88ac80bf7"
+        ],
+        "online": [
+          "c6c508385e89840c43a566988097985d4ae90c8ef524317d32f0bb60a2304599"
+        ]
+      },
+      "qa_wire_sha256": {
+        "cached": [
+          "544d7a041fe46f1831fcf40c50b27f4ecadaa8faa9d38d723c8df208234bb0bc"
+        ],
+        "online": [
+          "7b0b43ee08776a83cb052933fef76fe78ca05e4332e3fc86532f8e3f6f1d8e9f"
+        ]
+      },
+      "cached_trace_sha256": "6c28b3fff43018a98895778668d22624c43be531849c045c597cef833934cce9",
+      "online_trace_sha256": "c0949c82f95e340f7e1f17b878205637097b889022d03d2fc0249af58068dd33"
+    }
+  ],
+  "inputs": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/plan.json": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/freeze.json": "b760439de709f2a52a891d71c0603f9b4ecdbdd25c5a19e4f877877b9a71b4c1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/metrics.json": "2d785bfdf6c1e927caa7c9a2f01c62c5b202ed32280304a124bd7e60ba5ac657",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/judgments.jsonl": "270109f82d3eb0185cfd7ef2a8ff2bc7436254a5f9c80dc922c0f9c067d13561",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/statistical_interpretation_review.py": "88a2d6e94e69dc28ef792d2d443cc7f6b271a366af407bf4b958b1b5cddc3828",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/cached/results.jsonl": "07d2579a8baca3342bdfdf9d3de7c14c0584960d579434cdd1a846e53a21e95d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/cached/requests.jsonl": "1bdbfc9b8602d006a8ce81461fce7fa5dea72a3df0c8d9027936c11048a14b38",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/online/results.jsonl": "13f6f47601e03276980a18c988a58164e8e33e0cfabf632b4bf077b342ace778",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/online/requests.jsonl": "a5727f6bdf2d84a258ba313f61fdf981a1ea9713eddeba25d05cce0ca9816e78"
+  },
+  "reproduction_command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python research/results/T024/statistical_interpretation_review.py"
+}

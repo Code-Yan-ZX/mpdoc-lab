@@ -1,0 +1,36 @@
+{
+  "version": "T024_independent_offline_audit_v1",
+  "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+  "passed": true,
+  "complete": true,
+  "errors": [],
+  "pending": [],
+  "counts": {
+    "assertions": 15894,
+    "baseline_files": 380,
+    "resource_files": 673,
+    "candidate_frontend_rows": 80,
+    "discarded_preflight_frontend_rows": 80,
+    "all_actual_frontend_queries": 160,
+    "generation_requests": 320,
+    "physical_page_comparisons": 17,
+    "terminal_results": 160,
+    "paired_results": 80,
+    "judge_reuse_rows": 31,
+    "judge_physical_replays": 118,
+    "judge_requests": 114,
+    "judgment_rows": 160
+  },
+  "model_or_api_calls": 0,
+  "normalized_retrieval_only_candidate_diff": true,
+  "render_subset": {
+    "first_frozen_case_pairs": 2,
+    "unique_pdf_pages_rerendered": 10
+  },
+  "notes": [
+    "Different selected QA pages/document summaries are permitted mediators.",
+    "Identical local page-summary files and original strings are used for both arms.",
+    "Actual normalized payloads are compared after replacing the independently reconstructed candidate-dependent summary field.",
+    "No hidden SDK retries: frozen transport source forces max_retries=0; every HTTP send has a physical ledger pair."
+  ]
+}

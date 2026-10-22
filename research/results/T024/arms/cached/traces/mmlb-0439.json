@@ -1,0 +1,176 @@
+{
+ "input": {
+  "doc_id": "SnapNTell.pdf",
+  "question": "In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?"
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-0439",
+ "final_answer": "According to Table 8 on Page 13, the total number of entities filtered out during the 1st Wiki filtering was 4,457 (calculated as 14,910 original entities minus 10,453 remaining). During the 3rd Wiki filtering, 2,534 entities were filtered out (calculated as 10,102 remaining after the 2nd Google filtering minus 7,568 remaining after the 3rd Wiki filtering). Therefore, 1,923 more entities were filtered out in the 1st Wiki filtering compared to the 3rd Wiki filtering (4,457 - 2,534 = 1,923).",
+ "final_extraction": {
+  "answer": "According to Table 8 on Page 13, the total number of entities filtered out during the 1st Wiki filtering was 4,457 (calculated as 14,910 original entities minus 10,453 remaining). During the 3rd Wiki filtering, 2,534 entities were filtered out (calculated as 10,102 remaining after the 2nd Google filtering minus 7,568 remaining after the 3rd Wiki filtering). Therefore, 1,923 more entities were filtered out in the 1st Wiki filtering compared to the 3rd Wiki filtering (4,457 - 2,534 = 1,923).",
+  "status": "success",
+  "response_type": "answer",
+  "repair": null,
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "According to Table 8 on Page 13, the total number of entities filtered out during the 1st Wiki filtering was 4,457 (calculated as 14,910 original entities minus 10,453 remaining). During the 3rd Wiki filtering, 2,534 entities were filtered out (calculated as 10,102 remaining after the 2nd Google filtering minus 7,568 remaining after the 3rd Wiki filtering). Therefore, 1,923 more entities were filtered out in the 1st Wiki filtering compared to the 3rd Wiki filtering (4,457 - 2,534 = 1,923).",
+ "response_type": "answer",
+ "relevant_pages": [
+  13
+ ],
+ "pages_for_qa": [
+  13
+ ],
+ "document_summary": "The document introduces \"SnapNTell,\" a novel dataset designed to evaluate Vision-Language Models on entity-centric Visual Question Answering. The construction of this dataset involved a rigorous multi-stage filtering process to ensure high-quality, verifiable entities and images. Specifically, the summaries indicate that the dataset underwent three sequential filtering steps: an initial Wikipedia filtering, a Google image availability check, and a final Wikipedia filtering step to remove ambiguous pages. Page 13 explicitly contains a table detailing the entity counts before and after each of these three stages, showing a reduction from an initial pool of 14,910 entities down to the final 7,568. To answer the specific query regarding the difference in filtered entities between the 1st and 3rd Wiki filtering stages, one must consult the statistics provided in the table on Page 13. This page provides the necessary numerical data to calculate the exact number of entities removed in the second stage versus the third, allowing for a direct comparison.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"SnapNTell.pdf\", \"question\": \"In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?\", \"relevant_pages\": [13], \"document_summary\": \"The document introduces \\\"SnapNTell,\\\" a novel dataset designed to evaluate Vision-Language Models on entity-centric Visual Question Answering. The construction of this dataset involved a rigorous multi-stage filtering process to ensure high-quality, verifiable entities and images. Specifically, the summaries indicate that the dataset underwent three sequential filtering steps: an initial Wikipedia filtering, a Google image availability check, and a final Wikipedia filtering step to remove ambiguous pages. Page 13 explicitly contains a table detailing the entity counts before and after each of these three stages, showing a reduction from an initial pool of 14,910 entities down to the final 7,568. To answer the specific query regarding the difference in filtered entities between the 1st and 3rd Wiki filtering stages, one must consult the statistics provided in the table on Page 13. This page provides the necessary numerical data to calculate the exact number of entities removed in the second stage versus the third, allowing for a direct comparison.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"SnapNTell.pdf\", \"question\": \"In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?\", \"final_answer\": \"According to Table 8 on Page 13, the total number of entities filtered out during the 1st Wiki filtering was 4,457 (calculated as 14,910 original entities minus 10,453 remaining). During the 3rd Wiki filtering, 2,534 entities were filtered out (calculated as 10,102 remaining after the 2nd Google filtering minus 7,568 remaining after the 3rd Wiki filtering). Therefore, 1,923 more entities were filtered out in the 1st Wiki filtering compared to the 3rd Wiki filtering (4,457 - 2,534 = 1,923).\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"SnapNTell.pdf\", \"question\": \"In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?\", \"final_answer\": \"According to Table 8 on Page 13, the total number of entities filtered out during the 1st Wiki filtering was 4,457 (calculated as 14,910 original entities minus 10,453 remaining). During the 3rd Wiki filtering, 2,534 entities were filtered out (calculated as 10,102 remaining after the 2nd Google filtering minus 7,568 remaining after the 3rd Wiki filtering). Therefore, 1,923 more entities were filtered out in the 1st Wiki filtering compared to the 3rd Wiki filtering (4,457 - 2,534 = 1,923).\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"SnapNTell.pdf\", \"question\": \"In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?\", \"relevant_pages\": [13], \"document_summary\": \"The document introduces \\\"SnapNTell,\\\" a novel dataset designed to evaluate Vision-Language Models on entity-centric Visual Question Answering. The construction of this dataset involved a rigorous multi-stage filtering process to ensure high-quality, verifiable entities and images. Specifically, the summaries indicate that the dataset underwent three sequential filtering steps: an initial Wikipedia filtering, a Google image availability check, and a final Wikipedia filtering step to remove ambiguous pages. Page 13 explicitly contains a table detailing the entity counts before and after each of these three stages, showing a reduction from an initial pool of 14,910 entities down to the final 7,568. To answer the specific query regarding the difference in filtered entities between the 1st and 3rd Wiki filtering stages, one must consult the statistics provided in the table on Page 13. This page provides the necessary numerical data to calculate the exact number of entities removed in the second stage versus the third, allowing for a direct comparison.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?",
+   "candidates": [
+    13,
+    3,
+    12,
+    11,
+    2,
+    4,
+    5,
+    9,
+    16,
+    14,
+    18,
+    10,
+    17,
+    6,
+    8,
+    7,
+    1,
+    20,
+    19,
+    15
+   ],
+   "candidate_source": "frozen_historical_cache_injected",
+   "original_adapter_candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe document introduces \"SnapNTell,\" a novel dataset designed to evaluate Vision-Language Models on entity-centric Visual Question Answering. The construction of this dataset involved a rigorous multi-stage filtering process to ensure high-quality, verifiable entities and images. Specifically, the summaries indicate that the dataset underwent three sequential filtering steps: an initial Wikipedia filtering, a Google image availability check, and a final Wikipedia filtering step to remove ambiguous pages. Page 13 explicitly contains a table detailing the entity counts before and after each of these three stages, showing a reduction from an initial pool of 14,910 entities down to the final 7,568. To answer the specific query regarding the difference in filtered entities between the 1st and 3rd Wiki filtering stages, one must consult the statistics provided in the table on Page 13. This page provides the necessary numerical data to calculate the exact number of entities removed in the second stage versus the third, allowing for a direct comparison.\n</document_summary>\n\n<selected_pages>\n13\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    13
+   ],
+   "pages_for_qa": [
+    13
+   ],
+   "image_physical_pages": [
+    13
+   ],
+   "image_sha256": [
+    "90a13148a8798bab4db605d3f2cf3755fa346d16e04ce077decc4d1e58d5b7a3"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": false,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "In the 3rd Wiki filtering, how many more entities were filtered out compared to the 1st Wiki filtering?",
+   "pages_for_qa": [
+    13
+   ],
+   "image_physical_pages": [
+    13
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1.  **Key Elements Observed:** The provided page (Page 13) contains \"Table 8: Filtering statistics of the entity dataset.\" This table lists various entity categories and columns for \"Original Entity\", \"1st Wiki filtering\", \"2nd Google filtering\", and \"3rd Wiki filtering\". At the bottom of the table, there is a \"Summary\" row which aggregates the total counts for each column.\n2.  **Specific Details:** The \"Summary\" row shows the total count of entities remaining after each filtering stage.\n    *   Original Entity Total: 14910\n    *   1st Wiki filtering Total: 10453\n    *   3rd Wiki filtering Total: 7568\n3.  **Connections to Question:** The question asks for the difference in the number of entities filtered out between the 1st and 3rd Wiki filtering stages.\n    *   Entities filtered out in 1st Wiki filtering = Original - 1st Wiki Total = 14910 - 10453 = 4457.\n    *   Entities filtered out in 3rd Wiki filtering = 2nd Google Total - 3rd Wiki Total = 10102 - 7568 = 2534.\n    *   Difference = (Entities filtered in 1st) - (Entities filtered in 3rd) = 4457 - 2534 = 1923.\n4.  **Sufficiency:** The table on Page 13 provides all the necessary numbers to perform this calculation.\n</scratchpad>\n\n<answer>\nAccording to Table 8 on Page 13, the total number of entities filtered out during the 1st Wiki filtering was 4,457 (calculated as 14,910 original entities minus 10,453 remaining). During the 3rd Wiki filtering, 2,534 entities were filtered out (calculated as 10,102 remaining after the 2nd Google filtering minus 7,568 remaining after the 3rd Wiki filtering). Therefore, 1,923 more entities were filtered out in the 1st Wiki filtering compared to the 3rd Wiki filtering (4,457 - 2,534 = 1,923).\n</answer>"
+  }
+ ],
+ "seconds": 19.92234647506848,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8049/v1",
+  "base_url_qa": "http://127.0.0.1:8049/v1",
+  "retrieval_base_url": "http://127.0.0.1:8049/v1",
+  "qa_base_url": "http://127.0.0.1:8049/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20261461,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/cached",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "6e1d272284f361997d42b97b091df4dc3a88bd51",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T024 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t024_transport": 20261461,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "cached",
+ "job_id": "cached:mmlb-0439",
+ "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/SnapNTell.pdf.json",
+ "candidate_source_arm": "cached",
+ "candidate_injection_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json"
+}

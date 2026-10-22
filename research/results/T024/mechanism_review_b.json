@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "sample_id": "mmlb-0429",
+      "packet_path": "/home/yzx/doct/artifacts/T024/mechanism/packets/mmlb-0429.json",
+      "packet_sha256": "059af2e1c19a8bf71ba28a51de2f6dcb948ac2887cde4631ec52e20799e3b016",
+      "original_pdf_source": {
+        "path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+        "sha256": "40a74d3fc5e73c81465206a4043c19b850daf66fc5617756f5894d25ad054b4b",
+        "bytes": 5296218
+      },
+      "shared_page_summary_source": {
+        "path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf.json",
+        "sha256": "15a228e9c47ee241ff80f45bece0e7ffd4966a7c983b625cd622e08a85f4820e",
+        "bytes": 67615
+      },
+      "existing_standing_results": {
+        "cached": {
+          "score": 1,
+          "kind": "standing_judge",
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T024:d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324:mmlb-0429:4b1427b37aceecd264ddf8ed480a890ef967ff7fd3185a2b7f36e640fd8bc65e",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T024/judge_requests.jsonl"
+          }
+        },
+        "online": {
+          "score": 0,
+          "kind": "execution_failure_zero",
+          "judgment_source": {
+            "kind": "execution_failure_zero",
+            "physical_request": false
+          }
+        }
+      },
+      "images_actually_inspected": [
+        {
+          "physical_page": 9,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0429/page-0009-150dpi.png",
+          "sha256": "422f16f48a75097d5169ad4fda8d99a7c27c6f8824a9d2722692b2cd30b0870f",
+          "bytes": 859590
+        },
+        {
+          "physical_page": 28,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0429/page-0028-150dpi.png",
+          "sha256": "f626a0c15144c1e671b14f24304cebdb8e67359904680404b48267f3bd8e210a",
+          "bytes": 2571729
+        },
+        {
+          "physical_page": 57,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0429/page-0057-150dpi.png",
+          "sha256": "3899556da407dda8f5b0b4615ff490fe09b61ee2537dc8ba4c344a0b4a710a3d",
+          "bytes": 2474124
+        }
+      ],
+      "full_raw_navigation_and_qa_reviewed_both_arms": true,
+      "manual_review_assigns_no_scores": true,
+      "original_pdf_text_extraction_empty_on_reviewed_pages": true,
+      "annotation_page_coverage_used_as_necessary_fact_proof": false,
+      "title": "相同候选、相同完整QA输入下，对共同导航摘要中第三只熊的不同处理",
+      "mechanical_control_facts": {
+        "candidate_sets_identical": true,
+        "navigation_request_http_body_sha256_both": "0b6730c0ad02f3cd4ff4ae4069a707e0c7942affafbdc495a271bf826cf060aa",
+        "navigation_outputs_identical": true,
+        "generated_document_summary_identical": true,
+        "selected_qa_pages_both": [
+          9,
+          28,
+          57
+        ],
+        "qa_request_http_body_sha256_both": "66157eeb977eb14f3d9c485eba41a47be4fa72f7f617df06076a2e33521a2b8d",
+        "qa_images_identical": true,
+        "sampling_seed_both": 20261451,
+        "both_qa_http_status": 200,
+        "both_qa_finish_reason": "stop",
+        "qa_attempts_per_arm": 1
+      },
+      "original_pdf_visual_facts": [
+        {
+          "physical_page": 9,
+          "observation": "图中有一只棕色卡通熊，旁边是BEAR WITH ME，气泡写Code is ahead, soon... I promise :)。"
+        },
+        {
+          "physical_page": 28,
+          "observation": "左侧为人脸缩略图网格，右侧有一只棕色卡通熊，气泡写almost at the code...。"
+        },
+        {
+          "physical_page": 57,
+          "observation": "图中是面对面的猫和狗及CAT VS DOG DETECTOR，没有看见熊插图。"
+        }
+      ],
+      "shared_summary_observations": [
+        "两arm使用同一原页摘要文件，30份候选摘要记录相同，仅排序元信息不同。以bear文本检索，p9和p28记录描述熊；p28的summary和image_summary两处复述同一页熊插图。",
+        "两arm生成的document_summary完全相同，却声称熊出现在至少三处语境、almost at the code...有两处独立实例。这是共同生成导航概述中的数量主张，所审阅原图和共享页摘要没有证明新增第三处。"
+      ],
+      "raw_qa_behavior": {
+        "cached": "在scratchpad里识别p9和p28的熊、p57无熊，虽提及概述中的第三处说法，仍生成answer并给出2。",
+        "online": "也识别同两处熊、p57无熊，但接受共同概述所暗示的另一处almost at the code...，返回query_update和notes请求继续寻找，而非终答。",
+        "terminal_handling": "online是missing_terminal/navigation_only，在固定两消息前缀结束后记执行失败0；没有该arm的正确性裁判raw。两QA均stop且HTTP200，非length/网络失败。"
+      },
+      "mechanism_interpretation": "完整导航和QA请求字节相同，而QA输出在answer与query_update之间分叉；应归为同输入生成波动及对共同概述主张的不同依赖，不能算缓存候选带来必要页或必要事实收益。",
+      "limitations": [
+        "只实际审阅导出相关物理页9/28/57，没有穷尽整份PPT，故不从此人工确认全PPT总数。",
+        "概述可能把同页复述当成独立实例只是合理解释，未做单因素干预验证。",
+        "同seed同请求出现不同输出的底层执行原因未被隔离；不能进一步声称是某个特定GPU算子或采样缺陷。",
+        "保留原gpt-6-luna对cached的1及预注册online执行0，不人工重判。"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0859",
+      "packet_path": "/home/yzx/doct/artifacts/T024/mechanism/packets/mmlb-0859.json",
+      "packet_sha256": "f31a5fc438fbe9576769eb5e73464ecc78104c4be78c616c2c8a2b8f4d67b7cf",
+      "original_pdf_source": {
+        "path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/bigdatatrends-120723191058-phpapp02_95.pdf",
+        "sha256": "8cbcce574c75ffb1e78905910616493ad88242e98047aa93ec648a798a64ece3",
+        "bytes": 2891511
+      },
+      "shared_page_summary_source": {
+        "path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/bigdatatrends-120723191058-phpapp02_95.pdf.json",
+        "sha256": "8f59dfdd70e6487da9e923fcaff967b8969390d5b151a274a2ff7134675d47ac",
+        "bytes": 45420
+      },
+      "existing_standing_results": {
+        "cached": {
+          "score": 1,
+          "kind": "standing_judge",
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T024:d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324:mmlb-0859:5521ef1de03f980e56c80b87e8239afa5596702ba56cb934985a5d7ec7009e99",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T024/judge_requests.jsonl"
+          }
+        },
+        "online": {
+          "score": 0,
+          "kind": "standing_judge",
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T024:d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324:mmlb-0859:c26a0f68258ca5ef3784d17c9d23a59b4df9f60296dbd1d3c94a8bba90a859c6",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T024/judge_requests.jsonl"
+          }
+        }
+      },
+      "images_actually_inspected": [
+        {
+          "physical_page": 10,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0859/page-0010-150dpi.png",
+          "sha256": "bc92b8070ce39f6637f2883616244bae9c7700043dd3c2c1d06b0f5746ce5965",
+          "bytes": 558099
+        },
+        {
+          "physical_page": 11,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0859/page-0011-150dpi.png",
+          "sha256": "7c9893f676f0af68b94f2073102f2c1d882f6d70cf9004266403065e8e391c25",
+          "bytes": 725546
+        },
+        {
+          "physical_page": 12,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0859/page-0012-150dpi.png",
+          "sha256": "ecae2b8b7548a16565c566dd2c5837cbc17c7fcf388369ba2b86cf2a3cf4003a",
+          "bytes": 466406
+        },
+        {
+          "physical_page": 17,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0859/page-0017-150dpi.png",
+          "sha256": "8a2d3f85157839822f615fbd8cfb3ae60e769de43e3c3ab342739aa040512fad",
+          "bytes": 250346
+        },
+        {
+          "physical_page": 18,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0859/page-0018-150dpi.png",
+          "sha256": "e3cd6ca7719c618399e041578c513f6dbd51570aa9bb2b954ad990e702b0c7f0",
+          "bytes": 353833
+        },
+        {
+          "physical_page": 19,
+          "path": "/home/yzx/doct/artifacts/T024/mechanism/mmlb-0859/page-0019-150dpi.png",
+          "sha256": "cada6d77d8b8da846b8b96a31e6eefdcbb090732c02b3c193ed1add76b8aaa29",
+          "bytes": 468133
+        }
+      ],
+      "full_raw_navigation_and_qa_reviewed_both_arms": true,
+      "manual_review_assigns_no_scores": true,
+      "original_pdf_text_extraction_empty_on_reviewed_pages": true,
+      "annotation_page_coverage_used_as_necessary_fact_proof": false,
+      "title": "两组均取得收入阈值条图，QA在边界条形和生成概述之间采用不同解释",
+      "mechanical_control_facts": {
+        "candidate_sets_identical": false,
+        "exclusive_candidate_pages": {
+          "cached": [
+            2,
+            21,
+            22
+          ],
+          "online": [
+            15,
+            19,
+            48
+          ]
+        },
+        "cached_selected_qa_pages": [
+          10,
+          11
+        ],
+        "online_selected_qa_pages": [
+          10,
+          11,
+          12,
+          17,
+          18,
+          19
+        ],
+        "page10_image_sha256_both": "bc92b8070ce39f6637f2883616244bae9c7700043dd3c2c1d06b0f5746ce5965",
+        "page11_image_sha256_both": "7c9893f676f0af68b94f2073102f2c1d882f6d70cf9004266403065e8e391c25",
+        "cached_qa_request_http_body_sha256": "6cb6a18174d278fa9345ed438cf55fa5fe2c1609340ae331083ae8534018b1a0",
+        "online_qa_request_http_body_sha256": "f5095e2ece6c5db3f150041492f13509e5910deea921b22b6ca4d6b43208d924",
+        "sampling_seed_both": 20261881,
+        "both_qa_http_status": 200,
+        "both_qa_finish_reason": "stop",
+        "qa_attempts_per_arm": 1
+      },
+      "original_pdf_visual_facts": [
+        {
+          "physical_page": 10,
+          "observation": "原图是Vendors With Big Data Revenues Over $100M横向条图，横轴0/250/500/750/1000刻度；IBM、Intel、HP条形较长，Fujitsu与Accenture条形右端也位于250竖线右侧，下一行CSC在250左侧。图没有为Fujitsu/Accenture条形标精确数值。"
+        },
+        {
+          "physical_page": 11,
+          "observation": "原图为2011纯big-data厂商年收入图，纵轴美元百万，最高Vertica标84，其后Opera Solutions75、Mu Sigma55。"
+        },
+        {
+          "physical_page": 12,
+          "observation": "原图是2012到2017总市场收入预测折线，标5.1/10.2/16.8/32.1/48.0/53.4十亿美元，不是各厂商250M阈值清单。"
+        },
+        {
+          "physical_page": 17,
+          "observation": "原图表比较数据库系统97%、整体企业94%、平均组织50%的数据增长率。"
+        },
+        {
+          "physical_page": 18,
+          "observation": "原图是Walmart交易、Google/AT&T数据量、邮件数量和游戏存储等数据规模文字列表。"
+        },
+        {
+          "physical_page": 19,
+          "observation": "原图是2005/2010/2015全球数据增长条图，单位EB，不是厂商收入条图。"
+        }
+      ],
+      "shared_summary_observations": [
+        "两arm共用的p10静态摘要指出IBM、Intel、HP领先，也列Fujitsu/Accenture等其余公司；只概述over100M图，没有给出250M阈值下的精确计数。p11静态摘要给纯厂商收入最高84M。",
+        "cached新生成document_summary保持需要细读收入条图的不确定口径；online新生成概述则推断top three likely exceed 250M，并在随后QA全文中被再次引用。",
+        "候选独有页为cached[2,21,22]与online[15,19,48]；实际online额外QA页是[12,17,18,19]，其中仅p19属online独有候选。上述额外实际QA图均已人工查看。"
+      ],
+      "raw_qa_behavior": {
+        "cached": "直接按p10条形相对250竖线判断，在scratchpad中将Fujitsu/Accenture也纳入阈值以上，生成answer给5。",
+        "online": "在scratchpad中先看到Fujitsu略超过250、Accenture近250，并自述可计5/4/3等不同口径；随后明确回看只强调IBM/Intel/HP的生成概述，最终以clearly exceeding为限定生成3。",
+        "standing_labels_only": "两arm均有stop终答，原gpt-6-luna为cached1/online0；本复核不重新给正确性分。"
+      },
+      "mechanism_interpretation": "用于比较250阈值的同一p10条图已实际输入两arm，故不能解释为online没召回/没选到必要页，或cached独有候选提供了该阈值事实。全文更符合边界条形读取和生成概述依赖的分歧；候选变化同时影响选页集合、生成概述和QA上下文，未隔离哪个中介导致结果。",
+      "limitations": [
+        "不把annotation evidence_page10的覆盖直接当成事实恢复；上述条形与250刻度关系来自实际原图检查。",
+        "p10没有逐条精确数字，复核不将模型估算的280/260等写成原图标注事实。",
+        "只对导出六张相关原图作观察，未声称完整候选独有页都无其他相关内容。",
+        "不能单例证明额外页导致干扰、生成概述是唯一原因，或候选缓存带来稳定总体提升。",
+        "所有既有gpt-6-luna结果保留，不人工改判。"
+      ]
+    }
+  ],
+  "review_type": "descriptive original-PDF visual facts, shared page-summary and full raw navigation/QA review; no correctness judging",
+  "created_utc": "2026-10-22T11:34:43.728642+00:00",
+  "new_model_or_judge_requests": 0,
+  "source_or_freeze_changes": 0,
+  "scope_note": "按冻结顺序已选的最后两个可答分歧案例；不能将这两个方向相同的案例外推成总体优势或改变80题主比较。",
+  "input_sha256": {
+    "/home/yzx/doct/artifacts/T024/mechanism/packets/mmlb-0429.json": "059af2e1c19a8bf71ba28a51de2f6dcb948ac2887cde4631ec52e20799e3b016",
+    "/home/yzx/doct/artifacts/T024/mechanism/packets/mmlb-0859.json": "f31a5fc438fbe9576769eb5e73464ecc78104c4be78c616c2c8a2b8f4d67b7cf"
+  }
+}

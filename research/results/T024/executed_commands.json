@@ -7,16 +7,6 @@
     "The rejected generation preflight made zero physical LLM requests and is preserved separately.",
     "Early-stage entries are canonical reproduction entry points, not a claim to have captured their original shell argv. Formal online environment and run identity are recorded and checked by provenance_v2."
   ],
-  "running_entry_point": "nohup /home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.run --workers 4 > research/results/T024/logs/full.log 2>&1",
-  "pending_entry_points": [
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.grade grade --model gpt-6-luna --add_notanswerable",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.grade analyze",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.audit",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.independent_statistics",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.mechanism --render",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.supplement",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.complete"
-  ],
   "completed_stage_entry_points": [
     "python3 -m src.t024.prepare initialize",
     "python3 -m src.t024.prepare retrieval-freeze",
@@ -29,6 +19,15 @@
     "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.run --verify-only",
     "nohup /home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.runtime serve > research/results/T024/logs/runtime.log 2>&1",
     "nohup /home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.run --sample-ids mmlb-0021 mmlb-0968 --workers 2 > research/results/T024/logs/smoke.log 2>&1",
-    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.audit --allow-partial --output research/results/T024/smoke_audit.json"
-  ]
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.audit --allow-partial --output research/results/T024/smoke_audit.json",
+    "nohup /home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.run --workers 4 > research/results/T024/logs/full.log 2>&1",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.grade grade --model gpt-6-luna --add_notanswerable",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.grade analyze",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.audit",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.independent_statistics",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.mechanism --render",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.supplement"
+  ],
+  "status": "Recorded run and reproduction entry points; completion.json provides the independently verified completion state.",
+  "completion_entry_point": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t024.complete"
 }

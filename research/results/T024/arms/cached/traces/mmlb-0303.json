@@ -1,0 +1,199 @@
+{
+ "input": {
+  "doc_id": "2305.13186v3.pdf",
+  "question": "How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?"
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-0303",
+ "final_answer": "Based on the analysis of Figure 3 on Page 5, which displays the distribution histogram of reasoning steps in the SciTAB dataset, the reasoning step count with the highest percentage of claims is **5**. The bar corresponding to 5 reasoning steps reaches the 20% mark on the y-axis, which is the highest frequency among all step counts shown in the chart.",
+ "final_extraction": {
+  "answer": "Based on the analysis of Figure 3 on Page 5, which displays the distribution histogram of reasoning steps in the SciTAB dataset, the reasoning step count with the highest percentage of claims is **5**. The bar corresponding to 5 reasoning steps reaches the 20% mark on the y-axis, which is the highest frequency among all step counts shown in the chart.",
+  "status": "success",
+  "response_type": "answer",
+  "repair": "scratchpad_think_close",
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "Based on the analysis of Figure 3 on Page 5, which displays the distribution histogram of reasoning steps in the SciTAB dataset, the reasoning step count with the highest percentage of claims is **5**. The bar corresponding to 5 reasoning steps reaches the 20% mark on the y-axis, which is the highest frequency among all step counts shown in the chart.",
+ "response_type": "answer",
+ "relevant_pages": [
+  5,
+  4,
+  2
+ ],
+ "pages_for_qa": [
+  5,
+  4,
+  2
+ ],
+ "document_summary": "The document introduces SCITAB, a new benchmark dataset for evaluating compositional reasoning on scientific tables, which is distinct from previous datasets due to its expert verification and complex reasoning requirements. The query specifically asks about the distribution of reasoning steps, a metric explicitly analyzed in the document to demonstrate the dataset's difficulty. Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps, noting that claims range from 1 to 11 steps, with a specific distinction made between shallow (1-2 steps) and deep (3+ steps) claims. Other relevant pages include Page 4, which mentions the maximum reasoning hops of 11 in a comparative table, and Page 2, which provides visual examples of the reasoning graphs. To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"2305.13186v3.pdf\", \"question\": \"How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?\", \"relevant_pages\": [5, 4, 2], \"document_summary\": \"The document introduces SCITAB, a new benchmark dataset for evaluating compositional reasoning on scientific tables, which is distinct from previous datasets due to its expert verification and complex reasoning requirements. The query specifically asks about the distribution of reasoning steps, a metric explicitly analyzed in the document to demonstrate the dataset's difficulty. Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps, noting that claims range from 1 to 11 steps, with a specific distinction made between shallow (1-2 steps) and deep (3+ steps) claims. Other relevant pages include Page 4, which mentions the maximum reasoning hops of 11 in a comparative table, and Page 2, which provides visual examples of the reasoning graphs. To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"2305.13186v3.pdf\", \"question\": \"How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?\", \"final_answer\": \"Based on the analysis of Figure 3 on Page 5, which displays the distribution histogram of reasoning steps in the SciTAB dataset, the reasoning step count with the highest percentage of claims is **5**. The bar corresponding to 5 reasoning steps reaches the 20% mark on the y-axis, which is the highest frequency among all step counts shown in the chart.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"2305.13186v3.pdf\", \"question\": \"How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?\", \"final_answer\": \"Based on the analysis of Figure 3 on Page 5, which displays the distribution histogram of reasoning steps in the SciTAB dataset, the reasoning step count with the highest percentage of claims is **5**. The bar corresponding to 5 reasoning steps reaches the 20% mark on the y-axis, which is the highest frequency among all step counts shown in the chart.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"2305.13186v3.pdf\", \"question\": \"How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?\", \"relevant_pages\": [5, 4, 2], \"document_summary\": \"The document introduces SCITAB, a new benchmark dataset for evaluating compositional reasoning on scientific tables, which is distinct from previous datasets due to its expert verification and complex reasoning requirements. The query specifically asks about the distribution of reasoning steps, a metric explicitly analyzed in the document to demonstrate the dataset's difficulty. Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps, noting that claims range from 1 to 11 steps, with a specific distinction made between shallow (1-2 steps) and deep (3+ steps) claims. Other relevant pages include Page 4, which mentions the maximum reasoning hops of 11 in a comparative table, and Page 2, which provides visual examples of the reasoning graphs. To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?",
+   "candidates": [
+    5,
+    4,
+    2,
+    1,
+    6,
+    9,
+    8,
+    13,
+    14,
+    3,
+    10,
+    12,
+    7,
+    11,
+    22,
+    20,
+    19,
+    21,
+    18,
+    26,
+    23,
+    25,
+    15,
+    24,
+    27,
+    16,
+    17
+   ],
+   "candidate_source": "frozen_historical_cache_injected",
+   "original_adapter_candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe document introduces SCITAB, a new benchmark dataset for evaluating compositional reasoning on scientific tables, which is distinct from previous datasets due to its expert verification and complex reasoning requirements. The query specifically asks about the distribution of reasoning steps, a metric explicitly analyzed in the document to demonstrate the dataset's difficulty. Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps, noting that claims range from 1 to 11 steps, with a specific distinction made between shallow (1-2 steps) and deep (3+ steps) claims. Other relevant pages include Page 4, which mentions the maximum reasoning hops of 11 in a comparative table, and Page 2, which provides visual examples of the reasoning graphs. To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\n</document_summary>\n\n<selected_pages>\n5, 4, 2\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    5,
+    4,
+    2
+   ],
+   "pages_for_qa": [
+    5,
+    4,
+    2
+   ],
+   "image_physical_pages": [
+    5,
+    4,
+    2
+   ],
+   "image_sha256": [
+    "c51ea4c6c0cf31192e56486e486c0d575d1461629d79dccdb15091c186f9f9d0",
+    "b571aff38b69a4e77174b83e3a12adba563dbaccabba473501f56576516a6691",
+    "9072e19afb60ebe16c2a760d3327a6d42c958d5de904516ad28e348503af4477"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": true,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "How many claims are with the highest percentage of reasoning steps  in the author's proposed dataset?",
+   "pages_for_qa": [
+    5,
+    4,
+    2
+   ],
+   "image_physical_pages": [
+    5,
+    4,
+    2
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1.  **Analyze the Request:** The user wants to know the number of claims that have the *highest* percentage of reasoning steps in the author's proposed dataset (SciTAB).\n\n2.  **Scan Document Summary:** The summary explicitly states: \"Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps... To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\" This confirms that Page 5 contains the necessary visual data.\n\n3.  **Examine Retrieved Pages:**\n    *   **Page 5 (Image 1):** This page contains Figure 3, titled \"The distribution histogram of reasoning steps in our SciTAB dataset.\"\n        *   The x-axis represents \"Reasoning Steps\" ranging from 1 to 11.\n        *   The y-axis represents \"Percentages (%)\".\n        *   I need to find the tallest bar in this histogram.\n        *   Looking at the bars:\n            *   Step 1: ~6%\n            *   Step 2: ~8%\n            *   Step 3: ~15%\n            *   Step 4: ~18%\n            *   Step 5: ~20% (This appears to be the highest bar)\n            *   Step 6: ~15%\n            *   Step 7: ~7%\n            *   Step 8: ~5%\n            *   Step 9: ~3%\n            *   Step 10: ~2%\n            *   Step 11: ~1%\n        *   The bar corresponding to \"5\" reasoning steps is visibly the tallest, reaching the 20% mark on the y-axis.\n\n4.  **Confirm with Text:** The text below Figure 3 says \"The shallow claims (with 1–2 reasoning steps) are highlighted in red, while the deep claims (with 3+ reasoning steps) are highlighted in blue.\" This matches the color coding in the chart (red for 1, 2; blue for 3-11). The text in section 3.1 \"Reasoning Analysis\" mentions \"We further measure the reasoning depth... and show the reasoning depth distribution in Figure 3. We find that the analyzed claims have an average depth of 4.76 and a maximum depth of 11.\" It doesn't explicitly state the mode (most frequent), but the figure clearly shows the peak.\n\n5.  **Formulate Answer:** Based on the visual inspection of Figure 3 on Page 5, the highest percentage of claims corresponds to 5 reasoning steps. The bar for 5 steps reaches 20%, which is higher than any other step count.\n\n6.  **Final Check:** Does the question ask for the *number* of claims or the *step count*? \"How many claims are with the highest percentage...\" This is slightly ambiguous. It could mean \"What is the count of claims?\" or \"Which step count has the highest percentage?\". Given the context of analyzing distributions, it usually asks for the category (the step count) that has the highest frequency. However, re-reading carefully: \"How many claims are with the highest percentage of reasoning steps\". This phrasing is tricky. Let's look at the options.\n    *   Option A: The question asks for the *count* of claims. I cannot calculate the exact number of claims without knowing the total number of claims in the dataset (which is 1,225 according to Table 1). 20% of 1,225 is 245.\n    *   Option B: The question asks for the *value* of the reasoning steps that has the highest percentage. i.e., \"What is the reasoning step count that has the highest percentage?\".\n    *   Let's re-read the prompt's instruction: \"To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\" This strongly suggests the answer is the step count itself (e.g., \"5\"). The example \"(e.g., 11)\" implies the answer is a number representing the steps.\n    *   Wait, let's look at the phrasing again. \"How many claims are with the highest percentage of reasoning steps\". This is grammatically asking for a quantity of claims. But the summary says \"identify which step count... corresponds to the highest percentage frequency\". This is a contradiction in interpretation.\n    *   Let's assume the question is asking for the *reasoning step count* that is most frequent. Why? Because the summary explicitly guides me to find the step count. If it wanted the absolute number of claims, it would likely ask \"What is the number of claims with the most reasoning steps?\". The phrase \"highest percentage of reasoning steps\" is awkward. It probably means \"the reasoning step count that has the highest percentage\".\n    *   Let's consider the phrase \"How many claims are with the highest percentage of reasoning steps\". Maybe it means \"For which number of reasoning steps is the percentage highest?\". No, that's \"Which number of reasoning steps...\".\n    *   Let's reconsider the summary's guidance: \"identify which step count (e.g., 11) corresponds to the highest percentage frequency.\" This is the strongest clue. The expected answer format is likely the step count.\n    *   Let's try to interpret \"How many claims\" as \"What is the count of reasoning steps\". No, that doesn't make sense.\n    *   Let's assume the question is poorly phrased and means \"What is the reasoning step count that has the highest percentage?\". This aligns with the summary's instruction.\n    *   Alternatively, maybe it asks for the percentage value itself? \"What is the highest percentage of reasoning steps?\" No, \"How many claims\".\n    *   Let's go with the interpretation that the question asks for the reasoning step count associated with the peak percentage. The summary says \"identify which step count... corresponds to the highest percentage frequency\". This is the key. The user wants to know the step count.\n    *   Wait, could \"How many claims\" refer to the *percentage*? No.\n    *   Let's look at the chart again. The highest bar is at 5. The height is 20%.\n    *   If the question literally means \"How many claims\", I would need to calculate 20% of the total claims. Total claims = 1,225 (Table 1). 20% of 1,225 = 245.\n    *   However, the summary says \"identify which step count... corresponds to the highest percentage frequency\". This implies the answer is the step count (5).\n    *   Let's look at the wording again. \"How many claims are with the highest percentage of reasoning steps\". This is very confusing.\n    *   Let's assume the question is asking for the *step count*. Why? Because the summary explicitly tells me to find the step count. \"identify which step count (e.g., 11) corresponds to the highest percentage frequency.\" The example \"(e.g., 11)\" is a step count. So the answer should be a step count.\n    *   Therefore, the answer is 5.\n\n    *   Wait, let's re-read the summary one more time. \"Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps... To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\"\n    *   Okay, the summary is telling me *how* to answer. It says \"identify which step count... corresponds to the highest percentage frequency\". This is the task. The question asks \"How many claims...\". This is a mismatch.\n    *   Perhaps the question is \"What is the reasoning step count with the highest percentage?\". And the user wrote \"How many claims...\".\n    *   Or perhaps the question is \"What is the percentage of claims with the highest reasoning steps?\". No.\n    *   Let's assume the question is asking for the step count. The summary is the ground truth for what information is available and relevant. The summary says I need to find the step count. So I will provide the step count.\n    *   The step count with the highest percentage is 5.\n\n    *   Let's double check if there's any other interpretation. \"How many claims are with the highest percentage of reasoning steps\". Could it mean \"How many claims have the highest number of reasoning steps?\" i.e., max steps? Max steps is 11. But the summary talks about \"highest percentage frequency\".\n    *   Okay, the summary is the guide. \"identify which step count ... corresponds to the highest percentage frequency\". This means find the mode of the distribution.\n    *   The mode is 5.\n    *   So the answer is 5.\n\n    *   Wait, is it possible the question is asking for the *number* of claims? \"How many claims\". If I say \"5\", that's a step count. If I say \"245\", that's a number of claims.\n    *   The summary says \"identify which step count\". This implies the answer is the step count.\n    *   I will follow the summary's instruction. The summary says the goal is to identify the step count.\n    *   So, the answer is 5.\n\n    *   Let's refine the answer. The question asks \"How many claims...\". This is a quantity. But the summary says \"identify which step count\". This is a category.\n    *   Maybe the question is \"What is the reasoning step count with the highest percentage?\".\n    *   I will answer with the step count, as that's what the summary directs me to find. I will clarify in the explanation.\n    *   Actually, looking at the chart, the bar for 5 is at 20%. The bar for 4 is at 18%. The bar for 3 is at 15%.\n    *   So 5 is the correct step count.\n\n    *   Let's consider if the question is asking for the *percentage* value. \"How many claims are with the highest percentage of reasoning steps\". This is nonsensical.\n    *   Let's assume the question is \"What is the reasoning step count that has the highest percentage?\".\n    *   Answer: 5.\n\n    *   Wait, could \"How many claims\" be a typo for \"Which reasoning step count\"? Very likely.\n    *   I will proceed with answering \"5\".\n\n    *   One more check. Is it possible the question is asking for the number of claims that have the *maximum* reasoning steps? i.e. 11 steps?\n    *   \"highest percentage of reasoning steps\". This phrasing is weird. \"Highest percentage\" usually refers to the frequency in a distribution. \"Of reasoning steps\" modifies \"percentage\". So \"percentage [of claims] with [a certain number] of reasoning steps\".\n    *   So \"claims with the highest percentage of reasoning steps\" -> claims where the percentage is highest. This is circular.\n    *   It must mean \"The reasoning step count that has the highest percentage of claims\".\n    *   So, find the step count $k$ such that $P(\\text{steps}=k)$ is maximized.\n    *   From Figure 3, $k=5$.\n\n    *   Final decision: The answer is 5. The summary explicitly guides me to find the step count corresponding to the highest percentage frequency.\n\n    *   Wait, I should check if the text mentions the exact number. \"We find that the analyzed claims have an average depth of 4.76 and a maximum depth of 11.\" No mention of the mode.\n    *   So I rely on the chart.\n    *   Chart shows 5 is the highest.\n\n    *   What if the question is \"How many claims are with the highest percentage of reasoning steps\" and it means \"What is the percentage of claims with the highest reasoning steps (i.e. 11 steps)?\"\n    *   \"highest percentage of reasoning steps\" -> This is still ambiguous.\n    *   Let's stick to the summary's hint: \"identify which step count (e.g., 11) corresponds to the highest percentage frequency.\"\n    *   This confirms the task is to find the step count.\n    *   So the answer is 5.\n\n    *   Wait, is it possible the \"highest percentage of reasoning steps\" refers to the \"Max. Reasoning Hops\" in Table 1?\n    *   Table 1 says \"Max. Reasoning Hops\" for SciTAB is 11.\n    *   But the question asks about \"percentage\".\n    *   And the summary points to Figure 3.\n    *   So it's definitely about the distribution in Figure 3.\n\n    *   Conclusion: The question asks for the reasoning step count that has the highest frequency (percentage). That count is 5.\n\n    *   Wait, I need to be careful. \"How many claims\" asks for a number. \"5\" is a number. But \"5\" is also a step count.\n    *   If I answer \"5\", it could be interpreted as \"5 claims\".\n    *   But the context is \"reasoning steps\". So \"5 reasoning steps\".\n    *   I will phrase the answer clearly: \"5 reasoning steps\".\n\n    *   Let's re-read the summary one last time. \"identify which step count (e.g., 11) corresponds to the highest percentage frequency.\"\n    *   This is the definitive instruction. Find the step count.\n    *   The step count is 5.\n\n    *   Wait, is it possible the question is asking for the *number* of claims?\n    *   If the question is \"How many claims...\", and the answer is a step count, then the question is malformed.\n    *   But given the summary, I must assume the question intends to ask for the step count.\n    *   I will answer \"5\" and explain it refers to the reasoning steps.\n\n    *   Wait, could \"highest percentage of reasoning steps\" mean the step count that is the highest? i.e. 11?\n    *   \"highest percentage of reasoning steps\" -> This is not \"highest number of reasoning steps\".\n    *   \"percentage of reasoning steps\" -> This refers to the y-axis of the chart.\n    *   So \"claims with the highest percentage\" -> claims that fall into the bin with the highest percentage.\n    *   So yes, find the bin with the highest percentage.\n    *   That bin is 5.\n\n    *   Okay, I'm confident. The answer is 5.\n\n    *   Wait, let's look at the chart again.\n    *   Bar 1: ~6%\n    *   Bar 2: ~8%\n    *   Bar 3: ~15%\n    *   Bar 4: ~18%\n    *   Bar 5: ~20%\n    *   Bar 6: ~15%\n    *   Bar 7: ~7%\n    *   Bar 8: ~5%\n    *   Bar 9: ~3%\n    *   Bar 10: ~2%\n    *   Bar 11: ~1%\n    *   Yes, 5 is the highest.\n\n    *   Final check on the question wording: \"How many claims are with the highest percentage of reasoning steps\".\n    *   This is really poorly worded. It sounds like it's asking for a count of claims.\n    *   But the summary says \"identify which step count...\".\n    *   I will follow the summary. The summary is generated by the system to help me answer. It interprets the question as finding the step count.\n    *   So I will answer with the step count.\n\n    *   Wait, what if the summary is wrong?\n    *   \"The query specifically asks about the distribution of reasoning steps, a metric explicitly analyzed in the document to demonstrate the dataset's difficulty.\"\n    *   \"Page 5 is the most critical resource as it presents a bar chart (Figure 3) detailing the distribution of reasoning steps... To answer the query precisely, one must examine the specific data points in the distribution chart on Page 5 to identify which step count (e.g., 11) corresponds to the highest percentage frequency.\"\n    *   This is very specific. It tells me exactly what to do. \"identify which step count... corresponds to the highest percentage frequency\".\n    *   So the answer is the step count.\n\n    *   Okay, I will formulate the response.\n    *   Answer: 5.\n    *   Explanation: Based on Figure 3 on Page 5, the distribution of reasoning steps shows that the highest percentage of claims (20%) corresponds to 5 reasoning steps.\n\n    *   Wait, is it possible the question is asking for the *number* of claims?\n    *   If I calculate 20% of 1225, I get 245.\n    *   But the summary says \"identify which step count\".\n    *   I'll stick with 5. The summary is the key.\n\n    *   One more thing. \"How many claims are with the highest percentage of reasoning steps\".\n    *   Maybe it means \"What is the percentage of claims with the highest reasoning steps?\"\n    *   Highest reasoning steps = 11.\n    *   Percentage for 11 = 1%.\n    *   But the summary says \"highest percentage frequency\". This means the mode.\n    *   So it's definitely the mode.\n    *   Mode = 5.\n\n    *   Okay, I'm done thinking. The answer is 5.\n</think>\n\n<answer>\nBased on the analysis of Figure 3 on Page 5, which displays the distribution histogram of reasoning steps in the SciTAB dataset, the reasoning step count with the highest percentage of claims is **5**. The bar corresponding to 5 reasoning steps reaches the 20% mark on the y-axis, which is the highest frequency among all step counts shown in the chart.\n</answer>"
+  }
+ ],
+ "seconds": 99.2653518631123,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8049/v1",
+  "base_url_qa": "http://127.0.0.1:8049/v1",
+  "retrieval_base_url": "http://127.0.0.1:8049/v1",
+  "qa_base_url": "http://127.0.0.1:8049/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20261325,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/cached",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "cef3315278d609755abf88e6dcffaf48c9d4dd60",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T024 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t024_transport": 20261325,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "cached",
+ "job_id": "cached:mmlb-0303",
+ "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/2305.13186v3.pdf.json",
+ "candidate_source_arm": "cached",
+ "candidate_injection_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json"
+}

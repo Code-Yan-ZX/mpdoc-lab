@@ -1,0 +1,185 @@
+{
+ "input": {
+  "doc_id": "DSA-278777.pdf",
+  "question": "Which port has the alternative function that capture Trigger from port 10-13?"
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-0660",
+ "final_answer": "Based on the provided document, **Port 1** has the alternative function of Capture Trigger.\n\nAccording to the \"PIN DESCRIPTIONS\" on Page 4, specifically under the section for **Port 1**, the text states: \"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\" The accompanying table explicitly lists **P1.1** with the alternative function \"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\".\n\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.",
+ "final_extraction": {
+  "answer": "Based on the provided document, **Port 1** has the alternative function of Capture Trigger.\n\nAccording to the \"PIN DESCRIPTIONS\" on Page 4, specifically under the section for **Port 1**, the text states: \"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\" The accompanying table explicitly lists **P1.1** with the alternative function \"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\".\n\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.",
+  "status": "success",
+  "response_type": "answer",
+  "repair": "scratchpad_think_close",
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "Based on the provided document, **Port 1** has the alternative function of Capture Trigger.\n\nAccording to the \"PIN DESCRIPTIONS\" on Page 4, specifically under the section for **Port 1**, the text states: \"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\" The accompanying table explicitly lists **P1.1** with the alternative function \"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\".\n\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.",
+ "response_type": "answer",
+ "relevant_pages": [
+  4,
+  3
+ ],
+ "pages_for_qa": [
+  4,
+  3
+ ],
+ "document_summary": "The user query asks about a specific alternative function (Capture Trigger) associated with pins 10-13 on Port 1. Based on the document summaries, Page 4 is the primary candidate as it explicitly details the alternative functions for Port 1 pins in variants like the 8032AH and 8052AH. Specifically, the summary for Page 4 mentions that Port 1 pins P1.0 and P1.1 serve as inputs for Timer/Counter 2 (T2) and its capture/reload trigger (T2EX). While the query specifies pins 10-13, standard MCS-51 architecture places the T2EX capture trigger on P1.1 (pin 11), which falls within the requested range. Page 3 is also selected as a secondary reference because it provides the physical pinout diagrams (40-pin DIP and 44-pin PLCC) necessary to confirm the exact pin numbers corresponding to Port 1. The document-level strategy involves cross-referencing the functional description in Page 4 with the physical pin mapping in Page 3 to verify if the capture trigger functionality is indeed assigned to pins 10-13 or if the user's pin numbering differs from the standard convention.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"DSA-278777.pdf\", \"question\": \"Which port has the alternative function that capture Trigger from port 10-13?\", \"relevant_pages\": [4, 3], \"document_summary\": \"The user query asks about a specific alternative function (Capture Trigger) associated with pins 10-13 on Port 1. Based on the document summaries, Page 4 is the primary candidate as it explicitly details the alternative functions for Port 1 pins in variants like the 8032AH and 8052AH. Specifically, the summary for Page 4 mentions that Port 1 pins P1.0 and P1.1 serve as inputs for Timer/Counter 2 (T2) and its capture/reload trigger (T2EX). While the query specifies pins 10-13, standard MCS-51 architecture places the T2EX capture trigger on P1.1 (pin 11), which falls within the requested range. Page 3 is also selected as a secondary reference because it provides the physical pinout diagrams (40-pin DIP and 44-pin PLCC) necessary to confirm the exact pin numbers corresponding to Port 1. The document-level strategy involves cross-referencing the functional description in Page 4 with the physical pin mapping in Page 3 to verify if the capture trigger functionality is indeed assigned to pins 10-13 or if the user's pin numbering differs from the standard convention.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"DSA-278777.pdf\", \"question\": \"Which port has the alternative function that capture Trigger from port 10-13?\", \"final_answer\": \"Based on the provided document, **Port 1** has the alternative function of Capture Trigger.\\n\\nAccording to the \\\"PIN DESCRIPTIONS\\\" on Page 4, specifically under the section for **Port 1**, the text states: \\\"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\\\" The accompanying table explicitly lists **P1.1** with the alternative function \\\"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\\\".\\n\\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"DSA-278777.pdf\", \"question\": \"Which port has the alternative function that capture Trigger from port 10-13?\", \"final_answer\": \"Based on the provided document, **Port 1** has the alternative function of Capture Trigger.\\n\\nAccording to the \\\"PIN DESCRIPTIONS\\\" on Page 4, specifically under the section for **Port 1**, the text states: \\\"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\\\" The accompanying table explicitly lists **P1.1** with the alternative function \\\"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\\\".\\n\\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"DSA-278777.pdf\", \"question\": \"Which port has the alternative function that capture Trigger from port 10-13?\", \"relevant_pages\": [4, 3], \"document_summary\": \"The user query asks about a specific alternative function (Capture Trigger) associated with pins 10-13 on Port 1. Based on the document summaries, Page 4 is the primary candidate as it explicitly details the alternative functions for Port 1 pins in variants like the 8032AH and 8052AH. Specifically, the summary for Page 4 mentions that Port 1 pins P1.0 and P1.1 serve as inputs for Timer/Counter 2 (T2) and its capture/reload trigger (T2EX). While the query specifies pins 10-13, standard MCS-51 architecture places the T2EX capture trigger on P1.1 (pin 11), which falls within the requested range. Page 3 is also selected as a secondary reference because it provides the physical pinout diagrams (40-pin DIP and 44-pin PLCC) necessary to confirm the exact pin numbers corresponding to Port 1. The document-level strategy involves cross-referencing the functional description in Page 4 with the physical pin mapping in Page 3 to verify if the capture trigger functionality is indeed assigned to pins 10-13 or if the user's pin numbering differs from the standard convention.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "Which port has the alternative function that capture Trigger from port 10-13?",
+   "candidates": [
+    4,
+    2,
+    8,
+    16,
+    18,
+    11,
+    7,
+    14,
+    17,
+    3,
+    20,
+    15,
+    1,
+    12,
+    5,
+    6,
+    9,
+    19,
+    13,
+    10,
+    21
+   ],
+   "candidate_source": "frozen_official_online_ranking_injected",
+   "original_adapter_candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe user query asks about a specific alternative function (Capture Trigger) associated with pins 10-13 on Port 1. Based on the document summaries, Page 4 is the primary candidate as it explicitly details the alternative functions for Port 1 pins in variants like the 8032AH and 8052AH. Specifically, the summary for Page 4 mentions that Port 1 pins P1.0 and P1.1 serve as inputs for Timer/Counter 2 (T2) and its capture/reload trigger (T2EX). While the query specifies pins 10-13, standard MCS-51 architecture places the T2EX capture trigger on P1.1 (pin 11), which falls within the requested range. Page 3 is also selected as a secondary reference because it provides the physical pinout diagrams (40-pin DIP and 44-pin PLCC) necessary to confirm the exact pin numbers corresponding to Port 1. The document-level strategy involves cross-referencing the functional description in Page 4 with the physical pin mapping in Page 3 to verify if the capture trigger functionality is indeed assigned to pins 10-13 or if the user's pin numbering differs from the standard convention.\n</document_summary>\n\n<selected_pages>\n4, 3\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    4,
+    3
+   ],
+   "pages_for_qa": [
+    4,
+    3
+   ],
+   "image_physical_pages": [
+    4,
+    3
+   ],
+   "image_sha256": [
+    "60761967a86d2f581ffb6c21907cf7e044e7b628a0301c7200f9bc9e20a5f44c",
+    "defa9e88f65df87c8f25454e394db4c412207f928e391054478fbd8873f5feb1"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": true,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "Which port has the alternative function that capture Trigger from port 10-13?",
+   "pages_for_qa": [
+    4,
+    3
+   ],
+   "image_physical_pages": [
+    4,
+    3
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1.  **Analyze the Question:** The user is asking \"Which port has the alternative function that capture Trigger from port 10-13?\". This implies they want to know which *Port* (e.g., Port 0, Port 1, etc.) contains the pins that perform the \"Capture Trigger\" function, specifically looking at the range of pins numbered 10 through 13.\n\n2.  **Analyze the Document Summary:** The summary states that Page 4 details alternative functions for Port 1 pins. It mentions that P1.0 and P1.1 serve as inputs for Timer/Counter 2 (T2) and its capture/reload trigger (T2EX). It notes that the query specifies pins 10-13, but standard architecture places T2EX on P1.1 (Pin 11). The summary suggests cross-referencing Page 4 (functions) with Page 3 (physical pinout) to confirm the pin numbers.\n\n3.  **Analyze Page 4 (Image):**\n    *   There is a table under the section \"Port 1\".\n    *   The table lists \"Port Pin\" and \"Alternative Function\".\n    *   Row 1: P1.0 -> T2 (Timer/Counter 2 External Input).\n    *   Row 2: P1.1 -> T2EX (Timer/Counter 2 Capture/Reload Trigger).\n    *   Text above the table confirms: \"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\"\n    *   This confirms that the \"Capture Trigger\" function is located on **Port 1**.\n\n4.  **Analyze Page 3 (Image):**\n    *   Figure 2 shows the physical pinout for the 8X5X controller.\n    *   Looking at the DIP package diagram (left side):\n        *   Pin 10 is labeled `RXD P3.0`.\n        *   Pin 11 is labeled `TXD P3.1`.\n        *   Pin 12 is labeled `INT0 P3.2`.\n        *   Pin 13 is labeled `INT1 P3.3`.\n    *   Looking at the PLCC package diagram (right side):\n        *   Pin 11 corresponds to `P1.1 (T2EX)` (Wait, let me look closer at the PLCC diagram).\n        *   Actually, let's re-examine the PLCC diagram carefully.\n        *   Top row of PLCC: P1.4, P1.3, P1.2, P1.1 (T2EX), P1.0 (AD0)...\n        *   Wait, the PLCC diagram labels are rotated. Let's trace the pins.\n        *   The PLCC diagram shows `P1.1 (T2EX)` near the top right corner area.\n        *   However, the question asks about \"port 10-13\". In the context of the question, \"port 10-13\" likely refers to the *physical pin numbers* 10, 11, 12, and 13.\n        *   On the DIP package (Page 3), Pins 10, 11, 12, 13 correspond to P3.0, P3.1, P3.2, P3.3. Their functions are RXD, TXD, INT0, INT1. None of these are the Capture Trigger.\n        *   On the PLCC package (Page 3), the pinout is different.\n        *   Let's look at the text on Page 4 again. It says \"Port 1 pins P1.0 and P1.1... serve the T2 and T2EX functions\".\n        *   The question asks \"Which port has the alternative function that capture Trigger from port 10-13?\". This phrasing is slightly ambiguous. Does it mean \"Which port has the capture trigger function, given that the pins are numbered 10-13?\" OR \"Which port has the capture trigger function, and I am looking at pins 10-13?\"\n        *   Given the document summary's hint (\"standard MCS-51 architecture places the T2EX capture trigger on P1.1 (pin 11)\"), it seems the user might be confused about the pin number or is referring to a specific variant where the pin numbers shift.\n        *   However, the most direct interpretation is identifying the port associated with the \"Capture Trigger\" function.\n        *   From Page 4, the \"Capture Trigger\" (T2EX) is explicitly listed under **Port 1** (specifically P1.1).\n        *   The phrase \"from port 10-13\" in the question is likely a typo for \"pins 10-13\" or a misunderstanding by the user of the pinout. Or perhaps they are asking if *any* of the ports 10-13 (which doesn't make sense, ports are 0-3) have this function.\n        *   Let's assume the question means \"Which port has the alternative function [of] Capture Trigger [on] port [pins] 10-13?\"\n        *   If we look at the DIP pinout on Page 3, pins 10-13 are P3.0-P3.3. They do not have the capture trigger function.\n        *   If we look at the PLCC pinout on Page 3, pin 11 is P1.1 (T2EX). So on the PLCC package, the Capture Trigger is on Pin 11.\n        *   But the question asks \"Which **port**\". The answer is Port 1.\n        *   The \"10-13\" part is confusing. Let's re-read the question carefully: \"Which port has the alternative function that capture Trigger from port 10-13?\"\n        *   Maybe the user thinks the pins are named \"Port 10\", \"Port 11\"... No, that's unlikely.\n        *   Maybe the user is referring to the pin numbers 10, 11, 12, 13.\n        *   On the DIP package, pins 10-13 are P3.0-P3.3.\n        *   On the PLCC package, pin 11 is P1.1 (T2EX).\n        *   Regardless of the pin number confusion, the function \"Capture Trigger\" (T2EX) is exclusively associated with **Port 1** in the provided text (Page 4).\n        *   The document summary explicitly links the capture trigger to Port 1 pins P1.0 and P1.1.\n        *   Therefore, the correct answer regarding the *Port* is Port 1. The mention of \"10-13\" might be a distractor or a specific condition (like the PLCC package where pin 11 is involved, though 10-13 is a range).\n        *   Actually, let's look at the PLCC diagram again. Pin 11 is P1.1 (T2EX). Pin 10 is P1.0 (T2). Pin 12 is Reserved. Pin 13 is Reserved.\n        *   So on the PLCC package, the Capture Trigger (T2EX) is on Pin 11.\n        *   The question asks \"Which port...\". The answer is Port 1.\n        *   The \"from port 10-13\" part is grammatically weird. It probably means \"from pins 10-13\".\n        *   Since the function is found on Port 1, and specifically on Pin 11 (which is in the 10-13 range), the answer is Port 1.\n\n5.  **Conclusion:** The document clearly identifies the \"Capture Trigger\" (T2EX) function as belonging to Port 1 (specifically P1.1). While the physical pin number varies by package (Pin 11 on PLCC, Pin 1 on DIP), the *Port* is consistently Port 1. The question asks for the Port.\n\n6.  **Formulate Answer:** State that Port 1 has the alternative function of Capture Trigger (T2EX). Mention that according to the document, this function is on P1.1. Clarify that while the question mentions pins 10-13, the function is located on Port 1, specifically P1.1 (which corresponds to Pin 11 on the PLCC package shown in Figure 2).\n\nWait, let me double check the \"port 10-13\" phrasing. Could it mean \"Port 1, pins 0-3\"? No, \"10-13\" is specific.\nCould it mean \"Port 10\"? No, there is no Port 10.\nCould it mean \"Port 1, pins 0-3\"? That would be \"Port 1, pins 0-3\".\nMaybe the user meant \"Port 1, pins 0-3\" but typed \"10-13\"?\nOr maybe they are looking at the DIP pinout where pins 10-13 are P3.0-P3.3 and asking if *those* have the function? The answer would be \"No\".\nBut the question asks \"Which port HAS the alternative function\". This implies existence.\nSo, assuming the function exists, which port is it? It's Port 1.\nThe \"from port 10-13\" is likely a garbled attempt to say \"on pins 10-13\" or \"in the range of pins 10-13\".\nSince Pin 11 (in the 10-13 range) on the PLCC package is P1.1 (T2EX), the answer holds up.\nThe answer is Port 1.\n\nLet's refine the answer to be precise.\nThe document states that Port 1 pins P1.0 and P1.1 serve the T2 and T2EX (Capture/Reload Trigger) functions.\nFigure 2 shows that on the PLCC package, Pin 11 is P1.1 (T2EX).\nTherefore, Port 1 is the port with the Capture Trigger function.\nThe mention of \"10-13\" likely refers to the physical pin numbers on the PLCC package where Pin 11 is the relevant one.\n\nFinal check:\nQuestion: Which port has the alternative function that capture Trigger from port 10-13?\nAnswer: Port 1.\nReasoning: Page 4 explicitly lists P1.1 as T2EX (Capture/Reload Trigger). Page 3 (PLCC diagram) shows Pin 11 is P1.1. Pin 11 is within the range 10-13. Thus, Port 1 is the correct answer.\n\nOne detail: The text on Page 4 says \"Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions\".\nThe table on Page 4 confirms:\nP1.0 -> T2\nP1.1 -> T2EX (Timer/Counter 2 Capture/Reload Trigger)\nThis is definitive.\n\nThe phrase \"from port 10-13\" is almost certainly a typo for \"pins 10-13\" or \"pin 11\".\nI will answer based on the clear identification of the function on Port 1.\n\n<answer>\nBased on the provided document, **Port 1** has the alternative function of Capture Trigger.\n\nAccording to the \"PIN DESCRIPTIONS\" on Page 4, specifically under the section for **Port 1**, the text states: \"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\" The accompanying table explicitly lists **P1.1** with the alternative function \"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\".\n\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.\n</answer>\n</think>\n\n<answer>\nBased on the provided document, **Port 1** has the alternative function of Capture Trigger.\n\nAccording to the \"PIN DESCRIPTIONS\" on Page 4, specifically under the section for **Port 1**, the text states: \"In the 8032AH, 8052AH and 8752BH, Port 1 pins P1.0 and P1.1 also serve the T2 and T2EX functions, respectively.\" The accompanying table explicitly lists **P1.1** with the alternative function \"**T2EX (Timer/Counter 2 Capture/Reload Trigger)**\".\n\nWhile the question references pins 10-13, the physical pinout in Figure 2 (Page 3) shows that on the PLCC package, **Pin 11** corresponds to **P1.1 (T2EX)**. Pin 11 falls within the 10-13 range mentioned in the query. Therefore, the port containing the Capture Trigger function is Port 1.\n</answer>"
+  }
+ ],
+ "seconds": 80.0246869395487,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8049/v1",
+  "base_url_qa": "http://127.0.0.1:8049/v1",
+  "retrieval_base_url": "http://127.0.0.1:8049/v1",
+  "qa_base_url": "http://127.0.0.1:8049/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20261682,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/research/results/T024/online_cache.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/online",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "6e1d272284f361997d42b97b091df4dc3a88bd51",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T024 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t024_transport": 20261682,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "online",
+ "job_id": "online:mmlb-0660",
+ "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/DSA-278777.pdf.json",
+ "candidate_source_arm": "online",
+ "candidate_injection_path": "/home/yzx/doct/mpdoc-lab/research/results/T024/online_cache.json"
+}

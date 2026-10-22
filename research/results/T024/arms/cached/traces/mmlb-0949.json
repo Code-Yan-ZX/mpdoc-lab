@@ -1,0 +1,173 @@
+{
+ "input": {
+  "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+  "question": "WHAT IS USCA CASE NUMBER?"
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-0949",
+ "final_answer": "The USCA case number is 21-13199. This information is clearly displayed in two locations on the document: in the header as \"USCA11 Case: 21-13199\" and in the body of the document as \"No. 21-13199\". The document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit.",
+ "final_extraction": {
+  "answer": "The USCA case number is 21-13199. This information is clearly displayed in two locations on the document: in the header as \"USCA11 Case: 21-13199\" and in the body of the document as \"No. 21-13199\". The document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit.",
+  "status": "success",
+  "response_type": "answer",
+  "repair": null,
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "The USCA case number is 21-13199. This information is clearly displayed in two locations on the document: in the header as \"USCA11 Case: 21-13199\" and in the body of the document as \"No. 21-13199\". The document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit.",
+ "response_type": "answer",
+ "relevant_pages": [
+  1
+ ],
+ "pages_for_qa": [
+  1
+ ],
+ "document_summary": "The user query asks for the USCA case number, which is the specific identifier for cases in the United States Courts of Appeals. Based on the provided summaries, the document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit regarding a ballot-access challenge by the Libertarian Party of Georgia. Page 1 explicitly states on the cover sheet that the case number is No. 21-13199. Therefore, the document directly contains the requested information on its first page, while the subsequent pages detail the court's reasoning and final decision regarding the appeal.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"a4f3ced0696009fec3179f493e4f28c4.pdf\", \"question\": \"WHAT IS USCA CASE NUMBER?\", \"relevant_pages\": [1], \"document_summary\": \"The user query asks for the USCA case number, which is the specific identifier for cases in the United States Courts of Appeals. Based on the provided summaries, the document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit regarding a ballot-access challenge by the Libertarian Party of Georgia. Page 1 explicitly states on the cover sheet that the case number is No. 21-13199. Therefore, the document directly contains the requested information on its first page, while the subsequent pages detail the court's reasoning and final decision regarding the appeal.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"a4f3ced0696009fec3179f493e4f28c4.pdf\", \"question\": \"WHAT IS USCA CASE NUMBER?\", \"final_answer\": \"The USCA case number is 21-13199. This information is clearly displayed in two locations on the document: in the header as \\\"USCA11 Case: 21-13199\\\" and in the body of the document as \\\"No. 21-13199\\\". The document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"a4f3ced0696009fec3179f493e4f28c4.pdf\", \"question\": \"WHAT IS USCA CASE NUMBER?\", \"final_answer\": \"The USCA case number is 21-13199. This information is clearly displayed in two locations on the document: in the header as \\\"USCA11 Case: 21-13199\\\" and in the body of the document as \\\"No. 21-13199\\\". The document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit.\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"a4f3ced0696009fec3179f493e4f28c4.pdf\", \"question\": \"WHAT IS USCA CASE NUMBER?\", \"relevant_pages\": [1], \"document_summary\": \"The user query asks for the USCA case number, which is the specific identifier for cases in the United States Courts of Appeals. Based on the provided summaries, the document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit regarding a ballot-access challenge by the Libertarian Party of Georgia. Page 1 explicitly states on the cover sheet that the case number is No. 21-13199. Therefore, the document directly contains the requested information on its first page, while the subsequent pages detail the court's reasoning and final decision regarding the appeal.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "WHAT IS USCA CASE NUMBER?",
+   "candidates": [
+    3,
+    6,
+    7,
+    1,
+    8,
+    9,
+    2,
+    5,
+    4,
+    17,
+    10,
+    14,
+    12,
+    15,
+    16,
+    11,
+    13
+   ],
+   "candidate_source": "frozen_historical_cache_injected",
+   "original_adapter_candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe user query asks for the USCA case number, which is the specific identifier for cases in the United States Courts of Appeals. Based on the provided summaries, the document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit regarding a ballot-access challenge by the Libertarian Party of Georgia. Page 1 explicitly states on the cover sheet that the case number is No. 21-13199. Therefore, the document directly contains the requested information on its first page, while the subsequent pages detail the court's reasoning and final decision regarding the appeal.\n</document_summary>\n\n<selected_pages>\n1\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    1
+   ],
+   "pages_for_qa": [
+    1
+   ],
+   "image_physical_pages": [
+    1
+   ],
+   "image_sha256": [
+    "ff4b14fa11566c07b99c602e7b5284d5d6677aa721d0066406abbfabec5afe07"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": false,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "WHAT IS USCA CASE NUMBER?",
+   "pages_for_qa": [
+    1
+   ],
+   "image_physical_pages": [
+    1
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1. Key elements observed in the provided page image:\n   - Header: \"USCA11 Case: 21-13199\", \"Date Filed: 01/05/2022\", \"Page: 1 of 17\"\n   - Court name: \"United States Court of Appeals For the Eleventh Circuit\"\n   - Case number prominently displayed: \"No. 21-13199\"\n   - Parties involved: Martin Cowen, Allen Buckley, Aaron Gilmer, John Monds, Libertarian Party of Georgia, Inc. vs. unnamed defendants\n   - Document type: Legal opinion/court decision\n\n2. Specific details relating to the question:\n   - The question asks for the USCA case number\n   - The header clearly shows \"USCA11 Case: 21-13199\"\n   - The body of the document shows \"No. 21-13199\"\n\n3. Connections between document information and question:\n   - The document explicitly contains the USCA case number in multiple locations\n   - Both the header and the main body identify the case number as 21-13199\n\n4. Sufficiency of information:\n   - The provided page contains all necessary information to answer the question\n   - The case number is clearly visible and unambiguous\n\n5. No need for additional pages as the answer is present on the current page\n</scratchpad>\n\n<answer>\nThe USCA case number is 21-13199. This information is clearly displayed in two locations on the document: in the header as \"USCA11 Case: 21-13199\" and in the body of the document as \"No. 21-13199\". The document is a legal opinion from the United States Court of Appeals for the Eleventh Circuit.\n</answer>"
+  }
+ ],
+ "seconds": 17.20035928534344,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8049/v1",
+  "base_url_qa": "http://127.0.0.1:8049/v1",
+  "retrieval_base_url": "http://127.0.0.1:8049/v1",
+  "qa_base_url": "http://127.0.0.1:8049/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20261971,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/cached",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "6e1d272284f361997d42b97b091df4dc3a88bd51",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T024 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t024_transport": 20261971,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "cached",
+ "job_id": "cached:mmlb-0949",
+ "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/a4f3ced0696009fec3179f493e4f28c4.pdf.json",
+ "candidate_source_arm": "cached",
+ "candidate_injection_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json"
+}

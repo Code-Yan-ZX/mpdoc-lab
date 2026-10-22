@@ -1,0 +1,203 @@
+{
+ "input": {
+  "doc_id": "tacl_a_00660.pdf",
+  "question": "How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\"1\",\"2\"]"
+ },
+ "method": "sdp",
+ "sample_id": "mmlb-0645",
+ "final_answer": "[\"3\",\"2\",\"3\"]",
+ "final_extraction": {
+  "answer": "[\"3\",\"2\",\"3\"]",
+  "status": "success",
+  "response_type": "answer",
+  "repair": null,
+  "reason": "complete_terminal"
+ },
+ "final_answer_agent": "[\"3\",\"2\",\"3\"]",
+ "response_type": "answer",
+ "relevant_pages": [
+  6,
+  7,
+  8,
+  9
+ ],
+ "pages_for_qa": [
+  6,
+  7,
+  8,
+  9
+ ],
+ "document_summary": "The document is a survey paper categorizing automated correction strategies for Large Language Models into three distinct phases: training-time, generation-time, and post-hoc. The query asks for the specific number of strategies plotted for each category, which implies the existence of visual figures summarizing these methods. Page 6 explicitly mentions Figure 2, which illustrates three typical strategies for training-time correction. Page 7 describes Figure 3, which illustrates two strategies for generation-time correction. Page 8 and Page 9 reference Figure 4, which categorizes post-hoc correction strategies into three distinct groups (Self-Correction, External Feedback, Multi-Agent Debate). Therefore, the document likely contains the specific counts (3, 2, and 3 respectively) within these figures and their accompanying descriptions. The strategic approach is to verify the exact counts by examining the figures and their captions on Pages 6, 7, 8, and 9, as these pages contain the direct visual evidence and textual descriptions required to answer the query.",
+ "chat_messages": [
+  {
+   "content": "{\"doc_id\": \"tacl_a_00660.pdf\", \"question\": \"How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\\\"1\\\",\\\"2\\\"]\", \"relevant_pages\": [6, 7, 8, 9], \"document_summary\": \"The document is a survey paper categorizing automated correction strategies for Large Language Models into three distinct phases: training-time, generation-time, and post-hoc. The query asks for the specific number of strategies plotted for each category, which implies the existence of visual figures summarizing these methods. Page 6 explicitly mentions Figure 2, which illustrates three typical strategies for training-time correction. Page 7 describes Figure 3, which illustrates two strategies for generation-time correction. Page 8 and Page 9 reference Figure 4, which categorizes post-hoc correction strategies into three distinct groups (Self-Correction, External Feedback, Multi-Agent Debate). Therefore, the document likely contains the specific counts (3, 2, and 3 respectively) within these figures and their accompanying descriptions. The strategic approach is to verify the exact counts by examining the figures and their captions on Pages 6, 7, 8, and 9, as these pages contain the direct visual evidence and textual descriptions required to answer the query.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  },
+  {
+   "content": "{\"doc_id\": \"tacl_a_00660.pdf\", \"question\": \"How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\\\"1\\\",\\\"2\\\"]\", \"final_answer\": \"[\\\"3\\\",\\\"2\\\",\\\"3\\\"]\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "reasoning_messages": [
+  {
+   "content": "{\"doc_id\": \"tacl_a_00660.pdf\", \"question\": \"How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\\\"1\\\",\\\"2\\\"]\", \"final_answer\": \"[\\\"3\\\",\\\"2\\\",\\\"3\\\"]\", \"response_type\": \"answer\"}",
+   "role": "user",
+   "name": "ReasoningAgent"
+  }
+ ],
+ "retriever_messages": [
+  {
+   "content": "{\"doc_id\": \"tacl_a_00660.pdf\", \"question\": \"How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\\\"1\\\",\\\"2\\\"]\", \"relevant_pages\": [6, 7, 8, 9], \"document_summary\": \"The document is a survey paper categorizing automated correction strategies for Large Language Models into three distinct phases: training-time, generation-time, and post-hoc. The query asks for the specific number of strategies plotted for each category, which implies the existence of visual figures summarizing these methods. Page 6 explicitly mentions Figure 2, which illustrates three typical strategies for training-time correction. Page 7 describes Figure 3, which illustrates two strategies for generation-time correction. Page 8 and Page 9 reference Figure 4, which categorizes post-hoc correction strategies into three distinct groups (Self-Correction, External Feedback, Multi-Agent Debate). Therefore, the document likely contains the specific counts (3, 2, and 3 respectively) within these figures and their accompanying descriptions. The strategic approach is to verify the exact counts by examining the figures and their captions on Pages 6, 7, 8, and 9, as these pages contain the direct visual evidence and textual descriptions required to answer the query.\"}",
+   "role": "user",
+   "name": "RetrieverAgent"
+  }
+ ],
+ "trace": [
+  {
+   "event": "candidates",
+   "question_used": "How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\"1\",\"2\"]",
+   "candidates": [
+    5,
+    6,
+    4,
+    8,
+    2,
+    7,
+    9,
+    10,
+    11,
+    13,
+    12,
+    1,
+    3,
+    15,
+    14,
+    22,
+    23,
+    21,
+    17,
+    19,
+    16,
+    20,
+    18
+   ],
+   "candidate_source": "frozen_official_online_ranking_injected",
+   "original_adapter_candidate_source": "cached_original_query_colqwen_top30"
+  },
+  {
+   "event": "retrieval_raw",
+   "raw_content": "<document_summary>\nThe document is a survey paper categorizing automated correction strategies for Large Language Models into three distinct phases: training-time, generation-time, and post-hoc. The query asks for the specific number of strategies plotted for each category, which implies the existence of visual figures summarizing these methods. Page 6 explicitly mentions Figure 2, which illustrates three typical strategies for training-time correction. Page 7 describes Figure 3, which illustrates two strategies for generation-time correction. Page 8 and Page 9 reference Figure 4, which categorizes post-hoc correction strategies into three distinct groups (Self-Correction, External Feedback, Multi-Agent Debate). Therefore, the document likely contains the specific counts (3, 2, and 3 respectively) within these figures and their accompanying descriptions. The strategic approach is to verify the exact counts by examining the figures and their captions on Pages 6, 7, 8, and 9, as these pages contain the direct visual evidence and textual descriptions required to answer the query.\n</document_summary>\n\n<selected_pages>\n6, 7, 8, 9\n</selected_pages>"
+  },
+  {
+   "event": "qa_images",
+   "requested_pages": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "pages_for_qa": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "image_physical_pages": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "image_sha256": [
+    "ad58b36d676dbdd48f287bced7b8bccdf77b1394ea029dda2188b8f6e2859b1f",
+    "8cc4f5a4ba67ca865e079d8607460a448c52f098f3f93ffa3ca86e4222a629fb",
+    "5c26427db2674d10c70ad05a78df012685d03e0bf156b587e77cb58786215353",
+    "41fd64f03c45e8f176bd22e3e72449cde17067c48963805e34b03f4ea50c7543"
+   ],
+   "alignment_repair": "preserve selected order; remove invalid/duplicate labels",
+   "order_changed_from_legacy": false,
+   "removed_labels": 0,
+   "image_dpi": 150
+  },
+  {
+   "event": "qa_input",
+   "question_used": "How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\"1\",\"2\"]",
+   "pages_for_qa": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "image_physical_pages": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "event": "qa_raw",
+   "raw_content": "<scratchpad>\n1.  **Analyze the Request:** The user wants to know the number of strategies plotted for \"training-time correction\", \"generation-time correction\", and \"post-hoc correction\" respectively. The answer needs to be in a specific list format.\n\n2.  **Examine the Document Summary:**\n    *   The summary states: \"Page 6 explicitly mentions Figure 2, which illustrates three typical strategies for training-time correction.\" -> Count = 3.\n    *   The summary states: \"Page 7 describes Figure 3, which illustrates two strategies for generation-time correction.\" -> Count = 2.\n    *   The summary states: \"Page 8 and Page 9 reference Figure 4, which categorizes post-hoc correction strategies into three distinct groups...\" -> Count = 3.\n    *   The summary concludes: \"Therefore, the document likely contains the specific counts (3, 2, and 3 respectively)...\"\n\n3.  **Verify with Provided Images:**\n    *   **Image 1 (Page 489):** Shows \"Figure 2: Three typical strategies of training-time correction...\". This confirms the count of 3 for training-time.\n    *   **Image 2 (Page 490):** Shows \"Figure 3: The illustrations of the two typical strategies of generation-time correction...\". This confirms the count of 2 for generation-time.\n    *   **Image 4 (Page 492):** Shows \"Figure 4: Three post-hoc correction strategies: self-correction (a), external feedback (b), multi-agent debate (c).\" This confirms the count of 3 for post-hoc.\n\n4.  **Synthesize Findings:**\n    *   Training-time correction: 3 strategies (Direct Optimizing Human Feedback, Reward Modeling and RLHF, Self-Training).\n    *   Generation-time correction: 2 strategies (Generate-then-Rank, Feedback-Guided Decoding).\n    *   Post-hoc correction: 3 strategies (Self-Correction, Correction with External Feedback, Multi-Agent Debate).\n\n5.  **Formulate Answer:** The counts are 3, 2, and 3. The requested format is `[\"3\",\"2\",\"3\"]`.\n\n6.  **Final Check:** Does the information exist in the provided pages? Yes. Do I need to query more pages? No. Is the answer unambiguous? Yes.\n</scratchpad>\n\n<answer>\n[\"3\",\"2\",\"3\"]\n</answer>"
+  }
+ ],
+ "seconds": 23.207526790443808,
+ "config": {
+  "summaries_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "documents_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+  "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+  "retrieval_model": "docmemo-model",
+  "qa_model": "docmemo-model",
+  "base_url_retrieval": "http://127.0.0.1:8049/v1",
+  "base_url_qa": "http://127.0.0.1:8049/v1",
+  "retrieval_base_url": "http://127.0.0.1:8049/v1",
+  "qa_base_url": "http://127.0.0.1:8049/v1",
+  "api_key": "EMPTY",
+  "api_key_file": "/home/yzx/doct/artifacts/secrets/api_key",
+  "retrieval_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt_file": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "retrieval_prompt": "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt",
+  "qa_prompt": "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt",
+  "max_tokens_retrieval": 16384,
+  "max_tokens_qa": 16384,
+  "max_rounds": 2,
+  "max_iter": 2,
+  "max_pages": 9,
+  "max_page_retrieval": 30,
+  "image_dpi": 150,
+  "extract_text": true,
+  "text_only": false,
+  "use_embedding_based_retrieval": true,
+  "retrieval_temperature": 0.6,
+  "max_call_retries": 3,
+  "cache_seed": null,
+  "seed": 20261667,
+  "embedding_device": "cpu",
+  "query_top_pages_file": "/home/yzx/doct/mpdoc-lab/research/results/T024/online_cache.json",
+  "use_maxsim_scores": false,
+  "force_top5_maxsim": false,
+  "maxsim_budget_replace": false,
+  "output_dir": "/home/yzx/doct/mpdoc-lab/research/results/T024/arms/online",
+  "source": "/home/yzx/doct/mpdoc-lab",
+  "source_commit": "eff73fe1acb0157deb61cb6e33c84a5d8dfc8b02",
+  "generated_response_cache": false,
+  "native_thinking": false,
+  "embedding_placement": "CPU float32; one lazy encoder per worker",
+  "agent_round_semantics": "T024 max_iter=2: original retrieval then QA; inert third retrieval omitted",
+  "adapter_repairs": [
+   "final-only extraction",
+   "SD/SDP physical image order matches selected labels"
+  ],
+  "seed_transmitted_by_t024_transport": 20261667,
+  "terminal_parser": "src.t021_revision.response.extract_final"
+ },
+ "arm": "online",
+ "job_id": "online:mmlb-0645",
+ "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+ "final_finish_reason": "stop",
+ "summary_resource_path": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries/tacl_a_00660.pdf.json",
+ "candidate_source_arm": "online",
+ "candidate_injection_path": "/home/yzx/doct/mpdoc-lab/research/results/T024/online_cache.json"
+}

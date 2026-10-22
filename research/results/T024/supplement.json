@@ -1,0 +1,8377 @@
+{
+  "version": "T024_supplement_v1",
+  "source_sha256": "68f6f5c66cf7282d3b83c944e16a31c33dbb7a3b95e49dae23b96c4a920a1f52",
+  "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
+  "passed": true,
+  "model_or_judge_calls": 0,
+  "metadata_exact_T023_membership_order_and_fields": true,
+  "case_pairs": 80,
+  "documents": 80,
+  "strata": {
+    "single": 35,
+    "multi": 25,
+    "NA": 20
+  },
+  "wire_files": 640,
+  "wire_inventory_equals_ledger": true,
+  "all_wire_body_and_stored_hashes_checked": true,
+  "expected_wire_files_if_two_calls_per_job": 640,
+  "observed_exactly_640_wire_files": true,
+  "stage_costs": {
+    "cached": {
+      "retrieval": {
+        "calls": 80,
+        "prompt_tokens": 503940,
+        "completion_tokens": 19792,
+        "total_tokens": 523732,
+        "image_exposures": 0,
+        "length_choices": 0,
+        "unknown_usage_calls": 0,
+        "model_http_seconds": 497.7018530368805,
+        "http_status": {
+          "200": 80
+        }
+      },
+      "qa": {
+        "calls": 80,
+        "prompt_tokens": 725501,
+        "completion_tokens": 90495,
+        "total_tokens": 815996,
+        "image_exposures": 323,
+        "length_choices": 1,
+        "unknown_usage_calls": 0,
+        "model_http_seconds": 2248.2638313770294,
+        "http_status": {
+          "200": 80
+        }
+      }
+    },
+    "online": {
+      "retrieval": {
+        "calls": 80,
+        "prompt_tokens": 505228,
+        "completion_tokens": 20135,
+        "total_tokens": 525363,
+        "image_exposures": 0,
+        "length_choices": 0,
+        "unknown_usage_calls": 0,
+        "model_http_seconds": 519.5957159996033,
+        "http_status": {
+          "200": 80
+        }
+      },
+      "qa": {
+        "calls": 80,
+        "prompt_tokens": 745101,
+        "completion_tokens": 116493,
+        "total_tokens": 861594,
+        "image_exposures": 331,
+        "length_choices": 3,
+        "unknown_usage_calls": 0,
+        "model_http_seconds": 2830.919018507004,
+        "http_status": {
+          "200": 80
+        }
+      }
+    }
+  },
+  "candidate_source_cost": {
+    "online_queries": 80,
+    "session_count": 2,
+    "process_wall_seconds": 147.200052827131,
+    "model_load_wall_seconds": 10.19608433963731,
+    "cache_read_wall_seconds": 0.009900105185806751,
+    "query_wall_seconds": 92.28613833617419,
+    "query_cpu_seconds": 366.515187874,
+    "timing": {
+      "cached_lookup_wall_seconds": 0.0010274541564285755,
+      "maxsim_wall_seconds": 0.6060211984440684,
+      "page_embeddings_load_wall_seconds": 0.19259728770703077,
+      "query_embedding_wall_seconds": 91.34428274212405,
+      "query_processing_wall_seconds": 0.05152590433135629
+    },
+    "cached_lookup_wall_seconds": 0.0010274541564285755,
+    "excluded_mpdoc_preflight_wall_seconds": 134.480264573358,
+    "historical_cache_preparation_cost": "not measured; original historical preprocessing is not rerun",
+    "scope": "Fresh docmemo CPU online source cost is separate from downstream LLM HTTP time; injected candidate-file reading is not reported as online retrieval cost."
+  },
+  "outcomes": {
+    "cached": {
+      "execution_status": {
+        "success": 76,
+        "failed": 4
+      },
+      "final_finish_reason": {
+        "stop": 79,
+        "length": 1
+      },
+      "final_extraction_status": {
+        "success": 76,
+        "missing_terminal": 4
+      },
+      "final_extraction_reason": {
+        "complete_terminal": 74,
+        "navigation_only": 3,
+        "recovered_line_anchored_terminal_suffix": 2,
+        "unclosed_analysis_requires_stop": 1
+      },
+      "stage_calls": {
+        "{\"qa\": 1, \"retrieval\": 1}": 80
+      }
+    },
+    "online": {
+      "execution_status": {
+        "success": 73,
+        "failed": 7
+      },
+      "final_finish_reason": {
+        "stop": 77,
+        "length": 3
+      },
+      "final_extraction_status": {
+        "success": 73,
+        "missing_terminal": 7
+      },
+      "final_extraction_reason": {
+        "complete_terminal": 72,
+        "unclosed_analysis_requires_stop": 3,
+        "navigation_only": 4,
+        "recovered_line_anchored_terminal_suffix": 1
+      },
+      "stage_calls": {
+        "{\"qa\": 1, \"retrieval\": 1}": 80
+      }
+    }
+  },
+  "same_candidate_set_ids": [
+    "mmlb-0021",
+    "mmlb-0331",
+    "mmlb-0549",
+    "mmlb-0971",
+    "mmlb-0303",
+    "mmlb-0586",
+    "mmlb-0918",
+    "mmlb-0713",
+    "mmlb-0805",
+    "mmlb-0043",
+    "mmlb-0241",
+    "mmlb-0676",
+    "mmlb-0981",
+    "mmlb-0841",
+    "mmlb-0352",
+    "mmlb-0057",
+    "mmlb-0012",
+    "mmlb-0645",
+    "mmlb-0975",
+    "mmlb-0458",
+    "mmlb-0233",
+    "mmlb-0078",
+    "mmlb-0729",
+    "mmlb-0499",
+    "mmlb-0908",
+    "mmlb-0369",
+    "mmlb-0677",
+    "mmlb-0660",
+    "mmlb-0003",
+    "mmlb-0439",
+    "mmlb-0287",
+    "mmlb-0943",
+    "mmlb-0338",
+    "mmlb-0707",
+    "mmlb-0429",
+    "mmlb-0188",
+    "mmlb-0820",
+    "mmlb-0134",
+    "mmlb-0397",
+    "mmlb-0929",
+    "mmlb-0629",
+    "mmlb-0207",
+    "mmlb-0764",
+    "mmlb-0013",
+    "mmlb-0130",
+    "mmlb-0358",
+    "mmlb-0446",
+    "mmlb-0486",
+    "mmlb-0634",
+    "mmlb-0949",
+    "mmlb-0416",
+    "mmlb-0795",
+    "mmlb-0265",
+    "mmlb-0118",
+    "mmlb-0933"
+  ],
+  "same_actual_navigation_prompt_ids": [
+    "mmlb-0021",
+    "mmlb-0331",
+    "mmlb-0549",
+    "mmlb-0971",
+    "mmlb-0303",
+    "mmlb-0586",
+    "mmlb-0918",
+    "mmlb-0713",
+    "mmlb-0805",
+    "mmlb-0043",
+    "mmlb-0241",
+    "mmlb-0676",
+    "mmlb-0981",
+    "mmlb-0841",
+    "mmlb-0352",
+    "mmlb-0057",
+    "mmlb-0012",
+    "mmlb-0645",
+    "mmlb-0975",
+    "mmlb-0458",
+    "mmlb-0233",
+    "mmlb-0078",
+    "mmlb-0729",
+    "mmlb-0499",
+    "mmlb-0908",
+    "mmlb-0369",
+    "mmlb-0677",
+    "mmlb-0660",
+    "mmlb-0003",
+    "mmlb-0439",
+    "mmlb-0287",
+    "mmlb-0943",
+    "mmlb-0338",
+    "mmlb-0707",
+    "mmlb-0429",
+    "mmlb-0188",
+    "mmlb-0820",
+    "mmlb-0134",
+    "mmlb-0397",
+    "mmlb-0929",
+    "mmlb-0629",
+    "mmlb-0207",
+    "mmlb-0764",
+    "mmlb-0013",
+    "mmlb-0130",
+    "mmlb-0358",
+    "mmlb-0446",
+    "mmlb-0486",
+    "mmlb-0634",
+    "mmlb-0949",
+    "mmlb-0416",
+    "mmlb-0795",
+    "mmlb-0265",
+    "mmlb-0118",
+    "mmlb-0933"
+  ],
+  "different_actual_navigation_prompt_ids": [
+    "mmlb-0968",
+    "mmlb-0278",
+    "mmlb-0780",
+    "mmlb-0995",
+    "mmlb-0882",
+    "mmlb-0310",
+    "mmlb-0954",
+    "mmlb-0990",
+    "mmlb-0750",
+    "mmlb-0256",
+    "mmlb-0198",
+    "mmlb-0035",
+    "mmlb-0552",
+    "mmlb-1017",
+    "mmlb-0612",
+    "mmlb-1085",
+    "mmlb-1058",
+    "mmlb-1033",
+    "mmlb-0149",
+    "mmlb-0859",
+    "mmlb-0164",
+    "mmlb-0171",
+    "mmlb-0533",
+    "mmlb-0807",
+    "mmlb-1089"
+  ],
+  "same_actual_qa_page_set_ids": [
+    "mmlb-0021",
+    "mmlb-0331",
+    "mmlb-0586",
+    "mmlb-0918",
+    "mmlb-0713",
+    "mmlb-0805",
+    "mmlb-0241",
+    "mmlb-0981",
+    "mmlb-0841",
+    "mmlb-0882",
+    "mmlb-0352",
+    "mmlb-0057",
+    "mmlb-0012",
+    "mmlb-0645",
+    "mmlb-0233",
+    "mmlb-0078",
+    "mmlb-0256",
+    "mmlb-0729",
+    "mmlb-0908",
+    "mmlb-0369",
+    "mmlb-0035",
+    "mmlb-0660",
+    "mmlb-0439",
+    "mmlb-0287",
+    "mmlb-0338",
+    "mmlb-0429",
+    "mmlb-0188",
+    "mmlb-0820",
+    "mmlb-0397",
+    "mmlb-0929",
+    "mmlb-0629",
+    "mmlb-0207",
+    "mmlb-0764",
+    "mmlb-0013",
+    "mmlb-0130",
+    "mmlb-0358",
+    "mmlb-0446",
+    "mmlb-0486",
+    "mmlb-0949",
+    "mmlb-0416",
+    "mmlb-0795",
+    "mmlb-0265",
+    "mmlb-0118",
+    "mmlb-0171",
+    "mmlb-0933"
+  ],
+  "annotation_overlap_descriptive": {
+    "cached": {
+      "per_case": [
+        {
+          "sample_id": "mmlb-0021",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            3,
+            6,
+            8,
+            18,
+            20
+          ],
+          "annotated_in_candidate_pages": [
+            3
+          ],
+          "annotated_in_qa_pages": [
+            3
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0968",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10,
+            11
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            35,
+            36,
+            39
+          ],
+          "qa_pages": [
+            10,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            10,
+            11
+          ],
+          "annotated_in_qa_pages": [
+            10,
+            11
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0331",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0549",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            22
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "qa_pages": [
+            5,
+            6,
+            7,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            22
+          ],
+          "annotated_in_qa_pages": [
+            22
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0278",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            95,
+            107
+          ],
+          "candidate_pages": [
+            47,
+            48,
+            50,
+            84,
+            87,
+            88,
+            89,
+            92,
+            104,
+            106,
+            107,
+            108,
+            109,
+            111,
+            112,
+            113,
+            114,
+            117,
+            118,
+            119,
+            127,
+            128,
+            131,
+            132,
+            150,
+            155,
+            158,
+            160,
+            161,
+            167
+          ],
+          "qa_pages": [
+            108,
+            127
+          ],
+          "annotated_in_candidate_pages": [
+            107
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [
+            95
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0971",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            5,
+            11,
+            12,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0780",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            6,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            22,
+            23,
+            25,
+            26,
+            27,
+            35,
+            37,
+            40,
+            42,
+            48,
+            51,
+            60,
+            68,
+            69,
+            76,
+            80,
+            92
+          ],
+          "qa_pages": [
+            12,
+            17,
+            23,
+            42
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0303",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            4,
+            5
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "qa_pages": [
+            2,
+            4,
+            5
+          ],
+          "annotated_in_candidate_pages": [
+            4,
+            5
+          ],
+          "annotated_in_qa_pages": [
+            4,
+            5
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0586",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "qa_pages": [
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0918",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            7,
+            9,
+            11,
+            13
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "qa_pages": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "annotated_in_candidate_pages": [
+            7,
+            9,
+            11,
+            13
+          ],
+          "annotated_in_qa_pages": [
+            7,
+            11,
+            13
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0713",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "annotated_in_qa_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0805",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            3,
+            7,
+            8,
+            10,
+            17
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0043",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            5,
+            7,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            20,
+            24,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            46,
+            47,
+            48,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            62,
+            63
+          ],
+          "qa_pages": [
+            12
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0995",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            7
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            14,
+            15,
+            29,
+            37,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            48,
+            49,
+            51,
+            54,
+            60,
+            64,
+            66,
+            67,
+            70,
+            75
+          ],
+          "qa_pages": [
+            6,
+            7,
+            41,
+            51,
+            54
+          ],
+          "annotated_in_candidate_pages": [
+            7
+          ],
+          "annotated_in_qa_pages": [
+            7
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0241",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12,
+            15,
+            17
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            3,
+            7,
+            18,
+            19
+          ],
+          "annotated_in_candidate_pages": [
+            12,
+            15,
+            17
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0676",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            5,
+            6
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            6,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "annotated_in_candidate_pages": [
+            5,
+            6
+          ],
+          "annotated_in_qa_pages": [
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0981",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3,
+            4
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "qa_pages": [
+            3,
+            4,
+            11,
+            13
+          ],
+          "annotated_in_candidate_pages": [
+            3,
+            4
+          ],
+          "annotated_in_qa_pages": [
+            3,
+            4
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0841",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            14,
+            15
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "qa_pages": [
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            14,
+            15
+          ],
+          "annotated_in_qa_pages": [
+            14,
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0882",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            20,
+            28,
+            31,
+            32,
+            33,
+            34,
+            35,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            48
+          ],
+          "qa_pages": [
+            2
+          ],
+          "annotated_in_candidate_pages": [
+            2
+          ],
+          "annotated_in_qa_pages": [
+            2
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0352",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            20,
+            21
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            20,
+            21,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            20,
+            21
+          ],
+          "annotated_in_qa_pages": [
+            20,
+            21
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0310",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            24,
+            26,
+            27,
+            28,
+            30,
+            32,
+            34,
+            36,
+            37,
+            38
+          ],
+          "qa_pages": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0057",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            26,
+            27
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "qa_pages": [
+            21,
+            26,
+            27,
+            32
+          ],
+          "annotated_in_candidate_pages": [
+            26,
+            27
+          ],
+          "annotated_in_qa_pages": [
+            26,
+            27
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0012",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3,
+            6,
+            16,
+            18,
+            19,
+            20,
+            22
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            3,
+            6,
+            16,
+            18,
+            19,
+            20,
+            22
+          ],
+          "annotated_in_qa_pages": [
+            3,
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0645",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            6,
+            7,
+            9
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [
+            6,
+            7,
+            9
+          ],
+          "annotated_in_qa_pages": [
+            6,
+            7,
+            9
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0954",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            33,
+            39,
+            40,
+            41,
+            44,
+            53,
+            60,
+            61,
+            64,
+            65
+          ],
+          "qa_pages": [
+            5,
+            8,
+            11
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0990",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            25
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            28,
+            29,
+            30,
+            32,
+            34,
+            36,
+            37,
+            39,
+            42,
+            44
+          ],
+          "qa_pages": [
+            21,
+            22,
+            25
+          ],
+          "annotated_in_candidate_pages": [
+            25
+          ],
+          "annotated_in_qa_pages": [
+            25
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0975",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            2,
+            7,
+            9,
+            22,
+            25
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0458",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ],
+          "qa_pages": [
+            5,
+            6,
+            7,
+            8,
+            12
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0750",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            14,
+            32
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [
+            14,
+            32
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0233",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "qa_pages": [
+            1,
+            8,
+            14
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0078",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            6,
+            17
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "qa_pages": [
+            6,
+            8
+          ],
+          "annotated_in_candidate_pages": [
+            6,
+            17
+          ],
+          "annotated_in_qa_pages": [
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0256",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            18,
+            20,
+            21,
+            23,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "qa_pages": [
+            4
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0729",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            16
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            16
+          ],
+          "annotated_in_qa_pages": [
+            16
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0198",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            16,
+            34
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            4,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            39
+          ],
+          "qa_pages": [
+            16,
+            17,
+            34
+          ],
+          "annotated_in_candidate_pages": [
+            16,
+            34
+          ],
+          "annotated_in_qa_pages": [
+            16,
+            34
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0499",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            9,
+            10
+          ],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "qa_pages": [
+            3,
+            5,
+            9,
+            10,
+            24,
+            25,
+            26,
+            28,
+            30
+          ],
+          "annotated_in_candidate_pages": [
+            9,
+            10
+          ],
+          "annotated_in_qa_pages": [
+            9,
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0908",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            28
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "qa_pages": [
+            22,
+            27,
+            30
+          ],
+          "annotated_in_candidate_pages": [
+            28
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0369",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0677",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            3
+          ],
+          "annotated_in_qa_pages": [
+            3
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0035",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            11,
+            13,
+            15,
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            31,
+            38
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            35,
+            38,
+            39
+          ],
+          "qa_pages": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            13,
+            15,
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            11,
+            13,
+            15,
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            31,
+            38
+          ],
+          "annotated_in_qa_pages": [
+            11,
+            13,
+            15,
+            16
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0552",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            30,
+            31,
+            34,
+            35,
+            37,
+            38,
+            42,
+            43,
+            44
+          ],
+          "qa_pages": [
+            12,
+            43
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0660",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "qa_pages": [
+            3,
+            4
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0003",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2,
+            22,
+            23
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            22,
+            23
+          ],
+          "annotated_in_candidate_pages": [
+            2,
+            22,
+            23
+          ],
+          "annotated_in_qa_pages": [
+            22,
+            23
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0439",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            13
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            13
+          ],
+          "annotated_in_candidate_pages": [
+            13
+          ],
+          "annotated_in_qa_pages": [
+            13
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0287",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3,
+            4
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            10
+          ],
+          "annotated_in_candidate_pages": [
+            3,
+            4
+          ],
+          "annotated_in_qa_pages": [
+            3,
+            4
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-1017",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            38,
+            53
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            21,
+            23,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            47,
+            48,
+            49,
+            60,
+            61,
+            62,
+            63,
+            66,
+            67,
+            71,
+            72
+          ],
+          "qa_pages": [
+            36,
+            37,
+            38,
+            40,
+            41,
+            49,
+            60,
+            61,
+            62
+          ],
+          "annotated_in_candidate_pages": [
+            38
+          ],
+          "annotated_in_qa_pages": [
+            38
+          ],
+          "annotated_missing_from_candidates": [
+            53
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0943",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            9
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            9
+          ],
+          "annotated_in_candidate_pages": [
+            9
+          ],
+          "annotated_in_qa_pages": [
+            9
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0338",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            10,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0707",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            8
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            7,
+            8
+          ],
+          "annotated_in_candidate_pages": [
+            8
+          ],
+          "annotated_in_qa_pages": [
+            8
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0429",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            9,
+            28
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            27,
+            28,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            44,
+            48,
+            56,
+            57,
+            58,
+            61,
+            62,
+            63
+          ],
+          "qa_pages": [
+            9,
+            28,
+            57
+          ],
+          "annotated_in_candidate_pages": [
+            9,
+            28
+          ],
+          "annotated_in_qa_pages": [
+            9,
+            28
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0188",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            5,
+            16
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "qa_pages": [
+            3,
+            5,
+            18
+          ],
+          "annotated_in_candidate_pages": [
+            5,
+            16
+          ],
+          "annotated_in_qa_pages": [
+            5
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0820",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            15,
+            29
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            15,
+            29
+          ],
+          "annotated_in_qa_pages": [
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0134",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            3,
+            6,
+            8,
+            9,
+            10,
+            12,
+            14
+          ],
+          "annotated_in_candidate_pages": [
+            3
+          ],
+          "annotated_in_qa_pages": [
+            3
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0612",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42
+          ],
+          "qa_pages": [
+            9,
+            10,
+            14,
+            37,
+            38,
+            39,
+            40
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0397",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            13,
+            14,
+            17
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-1085",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            40
+          ],
+          "candidate_pages": [
+            1,
+            6,
+            8,
+            21,
+            22,
+            23,
+            24,
+            27,
+            29,
+            30,
+            31,
+            32,
+            33,
+            36,
+            37,
+            38,
+            39,
+            44,
+            46,
+            48,
+            56,
+            58,
+            64,
+            66,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "qa_pages": [
+            32,
+            48,
+            56,
+            66
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [
+            40
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0929",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            5
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "qa_pages": [
+            5,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            5
+          ],
+          "annotated_in_qa_pages": [
+            5
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0629",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-1058",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            38,
+            56,
+            71
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            19,
+            23,
+            29,
+            33,
+            34,
+            36,
+            37,
+            40,
+            42,
+            46,
+            48,
+            49,
+            52,
+            56,
+            57,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            81,
+            82,
+            83,
+            84
+          ],
+          "qa_pages": [
+            37,
+            40,
+            56,
+            57,
+            79
+          ],
+          "annotated_in_candidate_pages": [
+            56
+          ],
+          "annotated_in_qa_pages": [
+            56
+          ],
+          "annotated_missing_from_candidates": [
+            38,
+            71
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-1033",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            47
+          ],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            9,
+            16,
+            18,
+            19,
+            20,
+            21,
+            33,
+            34,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            53,
+            54,
+            60,
+            62,
+            64,
+            67,
+            69,
+            70,
+            71,
+            72
+          ],
+          "qa_pages": [
+            20,
+            21,
+            40,
+            47,
+            60,
+            62
+          ],
+          "annotated_in_candidate_pages": [
+            47
+          ],
+          "annotated_in_qa_pages": [
+            47
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0207",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            4,
+            8,
+            9,
+            16,
+            17
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0764",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            6,
+            7,
+            19,
+            20
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0013",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            8,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            2
+          ],
+          "annotated_in_qa_pages": [
+            2
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0130",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            7
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            16,
+            17
+          ],
+          "annotated_in_candidate_pages": [
+            7
+          ],
+          "annotated_in_qa_pages": [
+            7
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0358",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "qa_pages": [
+            9,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0446",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            8
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            8,
+            21,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            8
+          ],
+          "annotated_in_qa_pages": [
+            8
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0486",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "qa_pages": [
+            10,
+            11,
+            14
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0634",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "annotated_in_candidate_pages": [
+            2
+          ],
+          "annotated_in_qa_pages": [
+            2
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0949",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            1
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            1
+          ],
+          "annotated_in_candidate_pages": [
+            1
+          ],
+          "annotated_in_qa_pages": [
+            1
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0416",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            7,
+            8,
+            9,
+            12,
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            12
+          ],
+          "annotated_in_qa_pages": [
+            12
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0795",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            6
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "qa_pages": [
+            6,
+            7,
+            8,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            6
+          ],
+          "annotated_in_qa_pages": [
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0265",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            15
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "qa_pages": [
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            15
+          ],
+          "annotated_in_qa_pages": [
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0149",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            31,
+            32,
+            34,
+            35
+          ],
+          "qa_pages": [
+            12
+          ],
+          "annotated_in_candidate_pages": [
+            12
+          ],
+          "annotated_in_qa_pages": [
+            12
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0859",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            16,
+            17,
+            18,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            37,
+            38,
+            40,
+            42,
+            43,
+            45,
+            46,
+            47,
+            49,
+            51,
+            52
+          ],
+          "qa_pages": [
+            10,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0164",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12
+          ],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            30,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41
+          ],
+          "qa_pages": [
+            10,
+            11,
+            12
+          ],
+          "annotated_in_candidate_pages": [
+            12
+          ],
+          "annotated_in_qa_pages": [
+            12
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0118",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            15
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "qa_pages": [
+            10,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            15
+          ],
+          "annotated_in_qa_pages": [
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0171",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            22,
+            25,
+            26,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "qa_pages": [
+            10
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0933",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            1
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            1,
+            3
+          ],
+          "annotated_in_candidate_pages": [
+            1
+          ],
+          "annotated_in_qa_pages": [
+            1
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0533",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            16
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            6,
+            7,
+            8,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            31,
+            32,
+            34,
+            35,
+            39,
+            40,
+            41
+          ],
+          "qa_pages": [
+            16,
+            17,
+            31
+          ],
+          "annotated_in_candidate_pages": [
+            16
+          ],
+          "annotated_in_qa_pages": [
+            16
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0807",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            36
+          ],
+          "candidate_pages": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            19,
+            20,
+            21,
+            22,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            48,
+            51,
+            57
+          ],
+          "qa_pages": [
+            36,
+            38
+          ],
+          "annotated_in_candidate_pages": [
+            36
+          ],
+          "annotated_in_qa_pages": [
+            36
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-1089",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            104
+          ],
+          "candidate_pages": [
+            14,
+            31,
+            32,
+            41,
+            49,
+            50,
+            51,
+            52,
+            63,
+            64,
+            66,
+            67,
+            68,
+            69,
+            83,
+            95,
+            96,
+            97,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            124
+          ],
+          "qa_pages": [
+            99,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109
+          ],
+          "annotated_in_candidate_pages": [
+            104
+          ],
+          "annotated_in_qa_pages": [
+            104
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        }
+      ],
+      "all_annotated_in_candidates_count": 56,
+      "all_annotated_in_qa_count": 43,
+      "interpretation": "Descriptive annotation overlap only; no claim of necessary facts, correctness, answerability, or a causal mechanism."
+    },
+    "online": {
+      "per_case": [
+        {
+          "sample_id": "mmlb-0021",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            3,
+            6,
+            8,
+            18,
+            20
+          ],
+          "annotated_in_candidate_pages": [
+            3
+          ],
+          "annotated_in_qa_pages": [
+            3
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0968",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10,
+            11
+          ],
+          "candidate_pages": [
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            35,
+            36,
+            39
+          ],
+          "qa_pages": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "annotated_in_candidate_pages": [
+            10,
+            11
+          ],
+          "annotated_in_qa_pages": [
+            10,
+            11
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0331",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0549",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            22
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "qa_pages": [
+            6,
+            7,
+            20,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            22
+          ],
+          "annotated_in_qa_pages": [
+            22
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0278",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            95,
+            107
+          ],
+          "candidate_pages": [
+            47,
+            48,
+            50,
+            52,
+            67,
+            84,
+            85,
+            87,
+            88,
+            89,
+            92,
+            106,
+            107,
+            108,
+            111,
+            112,
+            114,
+            117,
+            127,
+            128,
+            131,
+            132,
+            150,
+            155,
+            158,
+            160,
+            161,
+            163,
+            166,
+            167
+          ],
+          "qa_pages": [
+            108,
+            111,
+            112,
+            114,
+            127,
+            128,
+            131,
+            132
+          ],
+          "annotated_in_candidate_pages": [
+            107
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [
+            95
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0971",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            6,
+            11,
+            12,
+            21
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0780",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            6,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            22,
+            23,
+            25,
+            26,
+            27,
+            35,
+            37,
+            40,
+            42,
+            44,
+            48,
+            51,
+            60,
+            68,
+            69,
+            76,
+            80,
+            92
+          ],
+          "qa_pages": [
+            17
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0303",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            4,
+            5
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "qa_pages": [
+            4,
+            5,
+            13
+          ],
+          "annotated_in_candidate_pages": [
+            4,
+            5
+          ],
+          "annotated_in_qa_pages": [
+            4,
+            5
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0586",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "qa_pages": [
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0918",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            7,
+            9,
+            11,
+            13
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "qa_pages": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "annotated_in_candidate_pages": [
+            7,
+            9,
+            11,
+            13
+          ],
+          "annotated_in_qa_pages": [
+            7,
+            11,
+            13
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0713",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "annotated_in_qa_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0805",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            3,
+            7,
+            8,
+            10,
+            17
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0043",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            5,
+            7,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            20,
+            24,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            46,
+            47,
+            48,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            62,
+            63
+          ],
+          "qa_pages": [
+            12,
+            20,
+            38,
+            53
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0995",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            7
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            29,
+            32,
+            37,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            51,
+            54,
+            56,
+            60,
+            64,
+            66,
+            67,
+            70,
+            75
+          ],
+          "qa_pages": [
+            6,
+            7,
+            9,
+            70
+          ],
+          "annotated_in_candidate_pages": [
+            7
+          ],
+          "annotated_in_qa_pages": [
+            7
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0241",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12,
+            15,
+            17
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            3,
+            7,
+            18,
+            19
+          ],
+          "annotated_in_candidate_pages": [
+            12,
+            15,
+            17
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0676",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            5,
+            6
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            5,
+            6,
+            8,
+            13,
+            14,
+            15,
+            16,
+            17,
+            25
+          ],
+          "annotated_in_candidate_pages": [
+            5,
+            6
+          ],
+          "annotated_in_qa_pages": [
+            5,
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0981",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3,
+            4
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "qa_pages": [
+            3,
+            4,
+            11,
+            13
+          ],
+          "annotated_in_candidate_pages": [
+            3,
+            4
+          ],
+          "annotated_in_qa_pages": [
+            3,
+            4
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0841",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            14,
+            15
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "qa_pages": [
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            14,
+            15
+          ],
+          "annotated_in_qa_pages": [
+            14,
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0882",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            28,
+            29,
+            31,
+            32,
+            33,
+            34,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            48
+          ],
+          "qa_pages": [
+            2
+          ],
+          "annotated_in_candidate_pages": [
+            2
+          ],
+          "annotated_in_qa_pages": [
+            2
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0352",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            20,
+            21
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            20,
+            21,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            20,
+            21
+          ],
+          "annotated_in_qa_pages": [
+            20,
+            21
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0310",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            24,
+            26,
+            27,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38
+          ],
+          "qa_pages": [
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0057",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            26,
+            27
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "qa_pages": [
+            21,
+            26,
+            27,
+            32
+          ],
+          "annotated_in_candidate_pages": [
+            26,
+            27
+          ],
+          "annotated_in_qa_pages": [
+            26,
+            27
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0012",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3,
+            6,
+            16,
+            18,
+            19,
+            20,
+            22
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            3,
+            6,
+            16,
+            18,
+            19,
+            20,
+            22
+          ],
+          "annotated_in_qa_pages": [
+            3,
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0645",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            6,
+            7,
+            9
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [
+            6,
+            7,
+            9
+          ],
+          "annotated_in_qa_pages": [
+            6,
+            7,
+            9
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0954",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            33,
+            39,
+            40,
+            41,
+            43,
+            44,
+            46,
+            53,
+            60,
+            64
+          ],
+          "qa_pages": [
+            5,
+            8
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0990",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            25
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            13,
+            14,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            34,
+            36,
+            39,
+            44
+          ],
+          "qa_pages": [
+            24,
+            25,
+            32
+          ],
+          "annotated_in_candidate_pages": [
+            25
+          ],
+          "annotated_in_qa_pages": [
+            25
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0975",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            7,
+            8,
+            9,
+            22,
+            23,
+            24
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0458",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ],
+          "qa_pages": [
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            19
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0750",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            14,
+            32
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "qa_pages": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "annotated_in_candidate_pages": [
+            14,
+            32
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0233",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "qa_pages": [
+            1,
+            8,
+            14
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0078",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            6,
+            17
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "qa_pages": [
+            6,
+            8
+          ],
+          "annotated_in_candidate_pages": [
+            6,
+            17
+          ],
+          "annotated_in_qa_pages": [
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0256",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "qa_pages": [
+            4
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0729",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            16
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            16
+          ],
+          "annotated_in_qa_pages": [
+            16
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0198",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            16,
+            34
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            39
+          ],
+          "qa_pages": [
+            16,
+            34
+          ],
+          "annotated_in_candidate_pages": [
+            16,
+            34
+          ],
+          "annotated_in_qa_pages": [
+            16,
+            34
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0499",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            9,
+            10
+          ],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "qa_pages": [
+            3,
+            5,
+            9,
+            10,
+            11,
+            12
+          ],
+          "annotated_in_candidate_pages": [
+            9,
+            10
+          ],
+          "annotated_in_qa_pages": [
+            9,
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0908",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            28
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "qa_pages": [
+            22,
+            27,
+            30
+          ],
+          "annotated_in_candidate_pages": [
+            28
+          ],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0369",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0677",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            3,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            3
+          ],
+          "annotated_in_qa_pages": [
+            3
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0035",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            11,
+            13,
+            15,
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            31,
+            38
+          ],
+          "candidate_pages": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            33,
+            35,
+            38,
+            39
+          ],
+          "qa_pages": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            13,
+            15,
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            11,
+            13,
+            15,
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            31,
+            38
+          ],
+          "annotated_in_qa_pages": [
+            11,
+            13,
+            15,
+            16
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0552",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            30,
+            31,
+            34,
+            35,
+            37,
+            38,
+            41,
+            42,
+            43,
+            44
+          ],
+          "qa_pages": [
+            12,
+            35,
+            43
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0660",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "qa_pages": [
+            3,
+            4
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0003",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2,
+            22,
+            23
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "qa_pages": [
+            19,
+            20,
+            22,
+            23
+          ],
+          "annotated_in_candidate_pages": [
+            2,
+            22,
+            23
+          ],
+          "annotated_in_qa_pages": [
+            22,
+            23
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0439",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            13
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            13
+          ],
+          "annotated_in_candidate_pages": [
+            13
+          ],
+          "annotated_in_qa_pages": [
+            13
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0287",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3,
+            4
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            10
+          ],
+          "annotated_in_candidate_pages": [
+            3,
+            4
+          ],
+          "annotated_in_qa_pages": [
+            3,
+            4
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-1017",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            38,
+            53
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            19,
+            20,
+            21,
+            23,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            47,
+            48,
+            49,
+            52,
+            60,
+            62,
+            63,
+            66,
+            67,
+            71
+          ],
+          "qa_pages": [
+            20,
+            38,
+            52
+          ],
+          "annotated_in_candidate_pages": [
+            38
+          ],
+          "annotated_in_qa_pages": [
+            38
+          ],
+          "annotated_missing_from_candidates": [
+            53
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0943",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            9
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            8,
+            9,
+            10
+          ],
+          "annotated_in_candidate_pages": [
+            9
+          ],
+          "annotated_in_qa_pages": [
+            9
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0338",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            10,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0707",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            8
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            5,
+            7,
+            8,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            8
+          ],
+          "annotated_in_qa_pages": [
+            8
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0429",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            9,
+            28
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            27,
+            28,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            44,
+            48,
+            56,
+            57,
+            58,
+            61,
+            62,
+            63
+          ],
+          "qa_pages": [
+            9,
+            28,
+            57
+          ],
+          "annotated_in_candidate_pages": [
+            9,
+            28
+          ],
+          "annotated_in_qa_pages": [
+            9,
+            28
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0188",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            5,
+            16
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "qa_pages": [
+            3,
+            5,
+            18
+          ],
+          "annotated_in_candidate_pages": [
+            5,
+            16
+          ],
+          "annotated_in_qa_pages": [
+            5
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0820",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            15,
+            29
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "qa_pages": [
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            15,
+            29
+          ],
+          "annotated_in_qa_pages": [
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0134",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            3
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            3,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "annotated_in_candidate_pages": [
+            3
+          ],
+          "annotated_in_qa_pages": [
+            3
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0612",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            29,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "qa_pages": [
+            9,
+            11,
+            14,
+            37,
+            38,
+            39,
+            40
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0397",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            13,
+            14,
+            17
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-1085",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            40
+          ],
+          "candidate_pages": [
+            1,
+            6,
+            20,
+            21,
+            22,
+            23,
+            24,
+            27,
+            29,
+            30,
+            32,
+            33,
+            36,
+            37,
+            38,
+            39,
+            44,
+            46,
+            48,
+            55,
+            56,
+            58,
+            64,
+            66,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "qa_pages": [
+            32,
+            33,
+            39,
+            48,
+            66
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [
+            40
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0929",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            5
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "qa_pages": [
+            5,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            5
+          ],
+          "annotated_in_qa_pages": [
+            5
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0629",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-1058",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            38,
+            56,
+            71
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            23,
+            29,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            46,
+            48,
+            49,
+            52,
+            56,
+            57,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            81,
+            82,
+            83,
+            84
+          ],
+          "qa_pages": [
+            29,
+            37,
+            38,
+            40,
+            46,
+            56,
+            57
+          ],
+          "annotated_in_candidate_pages": [
+            38,
+            56
+          ],
+          "annotated_in_qa_pages": [
+            38,
+            56
+          ],
+          "annotated_missing_from_candidates": [
+            71
+          ],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-1033",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            47
+          ],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            15,
+            16,
+            18,
+            19,
+            20,
+            33,
+            34,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            54,
+            60,
+            62,
+            64,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "qa_pages": [
+            20,
+            40,
+            47,
+            60
+          ],
+          "annotated_in_candidate_pages": [
+            47
+          ],
+          "annotated_in_qa_pages": [
+            47
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0207",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            4,
+            8,
+            9,
+            16,
+            17
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0764",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            6,
+            7,
+            19,
+            20
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0013",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            8,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            2
+          ],
+          "annotated_in_qa_pages": [
+            2
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0130",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            7
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            16,
+            17
+          ],
+          "annotated_in_candidate_pages": [
+            7
+          ],
+          "annotated_in_qa_pages": [
+            7
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0358",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "qa_pages": [
+            9,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0446",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            8
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            8,
+            21,
+            22
+          ],
+          "annotated_in_candidate_pages": [
+            8
+          ],
+          "annotated_in_qa_pages": [
+            8
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0486",
+          "answerable_annotation": false,
+          "annotated_evidence_pages": [],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "qa_pages": [
+            10,
+            11,
+            14
+          ],
+          "annotated_in_candidate_pages": [],
+          "annotated_in_qa_pages": [],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": false,
+          "all_annotated_in_qa": false
+        },
+        {
+          "sample_id": "mmlb-0634",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            2
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "qa_pages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "annotated_in_candidate_pages": [
+            2
+          ],
+          "annotated_in_qa_pages": [
+            2
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0949",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            1
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "qa_pages": [
+            1
+          ],
+          "annotated_in_candidate_pages": [
+            1
+          ],
+          "annotated_in_qa_pages": [
+            1
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0416",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "qa_pages": [
+            7,
+            8,
+            9,
+            12,
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            12
+          ],
+          "annotated_in_qa_pages": [
+            12
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0795",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            6
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "qa_pages": [
+            6,
+            7,
+            8,
+            11
+          ],
+          "annotated_in_candidate_pages": [
+            6
+          ],
+          "annotated_in_qa_pages": [
+            6
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0265",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            15
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "qa_pages": [
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            15
+          ],
+          "annotated_in_qa_pages": [
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0149",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            31,
+            32,
+            34
+          ],
+          "qa_pages": [
+            8,
+            9,
+            11,
+            12
+          ],
+          "annotated_in_candidate_pages": [
+            12
+          ],
+          "annotated_in_qa_pages": [
+            12
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0859",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17,
+            18,
+            19,
+            24,
+            25,
+            26,
+            27,
+            28,
+            37,
+            38,
+            40,
+            42,
+            43,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52
+          ],
+          "qa_pages": [
+            10,
+            11,
+            12,
+            17,
+            18,
+            19
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0164",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            12
+          ],
+          "candidate_pages": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            30,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            41,
+            42
+          ],
+          "qa_pages": [
+            12
+          ],
+          "annotated_in_candidate_pages": [
+            12
+          ],
+          "annotated_in_qa_pages": [
+            12
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0118",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            15
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "qa_pages": [
+            10,
+            14,
+            15
+          ],
+          "annotated_in_candidate_pages": [
+            15
+          ],
+          "annotated_in_qa_pages": [
+            15
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0171",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            10
+          ],
+          "candidate_pages": [
+            1,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            19,
+            20,
+            22,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "qa_pages": [
+            10
+          ],
+          "annotated_in_candidate_pages": [
+            10
+          ],
+          "annotated_in_qa_pages": [
+            10
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0933",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            1
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "qa_pages": [
+            1,
+            3
+          ],
+          "annotated_in_candidate_pages": [
+            1
+          ],
+          "annotated_in_qa_pages": [
+            1
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0533",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            16
+          ],
+          "candidate_pages": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            31,
+            32,
+            34,
+            35,
+            39,
+            40,
+            41
+          ],
+          "qa_pages": [
+            16
+          ],
+          "annotated_in_candidate_pages": [
+            16
+          ],
+          "annotated_in_qa_pages": [
+            16
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-0807",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            36
+          ],
+          "candidate_pages": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19,
+            20,
+            21,
+            22,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            48,
+            51
+          ],
+          "qa_pages": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39
+          ],
+          "annotated_in_candidate_pages": [
+            36
+          ],
+          "annotated_in_qa_pages": [
+            36
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        },
+        {
+          "sample_id": "mmlb-1089",
+          "answerable_annotation": true,
+          "annotated_evidence_pages": [
+            104
+          ],
+          "candidate_pages": [
+            14,
+            30,
+            31,
+            32,
+            41,
+            49,
+            50,
+            51,
+            52,
+            56,
+            66,
+            67,
+            68,
+            69,
+            76,
+            83,
+            95,
+            96,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            124
+          ],
+          "qa_pages": [
+            104,
+            105,
+            106,
+            107
+          ],
+          "annotated_in_candidate_pages": [
+            104
+          ],
+          "annotated_in_qa_pages": [
+            104
+          ],
+          "annotated_missing_from_candidates": [],
+          "qa_pages_outside_candidate_set": [],
+          "all_annotated_in_candidates": true,
+          "all_annotated_in_qa": true
+        }
+      ],
+      "all_annotated_in_candidates_count": 56,
+      "all_annotated_in_qa_count": 44,
+      "interpretation": "Descriptive annotation overlap only; no claim of necessary facts, correctness, answerability, or a causal mechanism."
+    }
+  },
+  "interpretation": "Same-candidate-set pairs have equal complete navigation prompts. Fresh same-input generation differences do not establish differential candidate exposure."
+}
