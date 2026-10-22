@@ -1,5 +1,5 @@
 {
-  "version": "T024_generation_freeze_v1",
+  "version": "T024_generation_freeze_v2",
   "created_utc": "2026-10-22T10:54:19.715920+00:00",
   "plan_sha256": "d3f2042186ba7bbc3075962ca94e6374194446a3459b66ec184acef1e58f8324",
   "cohort_sha256": "a3c7344a73b07705e6cbb96a315d344ec0e9808650d7171b6adc60d5b50c796c",
@@ -55,7 +55,7 @@
     "/home/yzx/doct/mpdoc-lab/src/t024/audit.py": "39e79e7c5d8b0b74124b04bfeec0780feedba75627ec53071260df5bed6d7ae4",
     "/home/yzx/doct/mpdoc-lab/src/t024/candidate_summary.py": "102ae0d7070d1b85fe94566033deac3c00d781f87c100f9ea5ac2862260ab4a7",
     "/home/yzx/doct/mpdoc-lab/src/t024/finalize.py": "7815f2e941285274479bf59c7b1cc432a3fa4ee3baacfd22a6582c761026effa",
-    "/home/yzx/doct/mpdoc-lab/src/t024/grade.py": "b9251e357bb488bb6dfeedc38414c97a7fb5162a5d0028d5605a52f787008611",
+    "/home/yzx/doct/mpdoc-lab/src/t024/grade.py": "da8753db9fa151a4a92f299be9eeaad685555a974b04b58596239d8ebd3bf6ee",
     "/home/yzx/doct/mpdoc-lab/src/t024/prepare.py": "d16df26522099efa50706aa80ae041bc18337db4a67553a1a1f12a943a80a6ce",
     "/home/yzx/doct/mpdoc-lab/src/t024/provenance.py": "fc145d083129430c07ca8225c80ba8ca4f66e529bd02de0ed8d5cdbb3ddce36f",
     "/home/yzx/doct/mpdoc-lab/src/t024/provenance_v2.py": "64bf0727d13a1695f386520ea96c22cc713dfaa14f138866ceb850bf07f54c14",
@@ -67,7 +67,8 @@
     "/home/yzx/doct/mpdoc-lab/utils/openai_helper.py": "1c19e31894145d891f7ea1eb52fe245bf939f01d896a2c6763cef43c4be81f6e",
     "/home/yzx/doct/mpdoc-lab/utils/pipeline_utils.py": "786732d04189cc07f2b85468bc0526b8f52d12cbe9bdcf4d3c393aeaeebc1cd6",
     "/home/yzx/doct/mpdoc-lab/utils/remote_embedding_client.py": "10a832b6b36a26f760b9c657877dc9d8feab6594b9a74aef9e020fe25a869e66",
-    "/home/yzx/doct/mpdoc-lab/research/protocols/T024_environment_correction.md": "6c7cca781d3dd7af156ad6d70c2b6cf153fc074efdb8987cf46f3dac44de226b"
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T024_environment_correction.md": "6c7cca781d3dd7af156ad6d70c2b6cf153fc074efdb8987cf46f3dac44de226b",
+    "/home/yzx/doct/mpdoc-lab/src/t024/preflight_refreeze.py": "7e3c0198fdb3d152c71736be88a8509f4036571e78dcf47e62aed879e67e9b5b"
   },
   "resources": {
     "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json": "b1c63e9a2612ad61d6a1d6e7c8b1a5081566d798f3ba2e92580f7b18e4c0f4cf",
@@ -753,5 +754,14 @@
   "frontend_environment_correction": {
     "formal_freeze": "/home/yzx/doct/mpdoc-lab/research/results/T024/retrieval_freeze_v2.json",
     "discarded_preflight": "research/results/T024/preflight_archive.json"
+  },
+  "pre_generation_source_guard_correction": {
+    "recorded_utc": "2026-10-22T10:58:24.541985+00:00",
+    "previous_freeze_path": "/home/yzx/doct/mpdoc-lab/research/results/T024/preflight_generation_freeze_v1.json",
+    "previous_freeze_sha256": "50413cab79870e75c599a6bdc2a247977c6e33b307eb06bfb2742cd746bf60fe",
+    "rejected_run_log_sha256": "3dd2c24647d429b7cf7a42f679a0e60045a0398fb207969fc811bc7cdd707f24",
+    "physical_generation_requests_before_correction": 0,
+    "changed_source": "/home/yzx/doct/mpdoc-lab/src/t024/grade.py",
+    "reason": "Cost-only additive frontend timing fix raced with generation freeze; guard rejected before any worker or request. Plan, cohort, generation, evaluator and budgets unchanged."
   }
 }
