@@ -1,0 +1,79 @@
+{
+  "test": "T023 legacy max_iter=2 vs 3 no-model prefix check",
+  "passed": true,
+  "sample": {
+    "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+    "question": "According to the report, how do 5% of the Latinos see economic upward mobility for their children?"
+  },
+  "mock_selected_pages": [
+    1
+  ],
+  "mocked": [
+    "retriever.initialize_client",
+    "reasoner.initialize_client"
+  ],
+  "real_local_rendering": true,
+  "model_requests": 0,
+  "network_attempts": 0,
+  "wire_transport_installed": false,
+  "scope": "Formatter/client inputs; actual normalized HTTP equality is audited by the T023 runner.",
+  "request_prefix_equal": true,
+  "message_prefix_equal": true,
+  "max_iter2": {
+    "request_count": 2,
+    "request_stages": [
+      "retrieval",
+      "qa"
+    ],
+    "request_sha256": [
+      "53e68b4bb298465740fd7f7968a3c7835a88c31cb28660928d82fbe72f1c1d5d",
+      "a94190a6879758adbb3129f569186e27112c960a7ee7e37c691b7102a241ad3e"
+    ],
+    "message_names": [
+      "RetrieverAgent",
+      "ReasoningAgent"
+    ],
+    "message_sha256": [
+      "9c94973d3582e4f9c5986424582840ad38d32a0397435d0550ec38eae853b867",
+      "f71ebebc6894da734e387c118efc0c1f47e212ecb06e6765a5ec566e64c16b3b"
+    ]
+  },
+  "max_iter3": {
+    "request_count": 3,
+    "request_stages": [
+      "retrieval",
+      "qa",
+      "retrieval"
+    ],
+    "request_sha256": [
+      "53e68b4bb298465740fd7f7968a3c7835a88c31cb28660928d82fbe72f1c1d5d",
+      "a94190a6879758adbb3129f569186e27112c960a7ee7e37c691b7102a241ad3e",
+      "53e68b4bb298465740fd7f7968a3c7835a88c31cb28660928d82fbe72f1c1d5d"
+    ],
+    "message_names": [
+      "RetrieverAgent",
+      "ReasoningAgent",
+      "RetrieverAgent"
+    ],
+    "message_sha256": [
+      "9c94973d3582e4f9c5986424582840ad38d32a0397435d0550ec38eae853b867",
+      "f71ebebc6894da734e387c118efc0c1f47e212ecb06e6765a5ec566e64c16b3b",
+      "9c94973d3582e4f9c5986424582840ad38d32a0397435d0550ec38eae853b867"
+    ]
+  },
+  "interpretation": "max_iter=2 executes the unchanged first selection and QA, then stops. max_iter=3 adds one retrieval whose output cannot affect that completed QA. T023 is a new two-message diagnostic configuration, not a replacement T021 baseline.",
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t023/prefix_check.py": "c1abba99e9edecb4ca429da0287df50eefc5b18c6952549d68ba3e69e8546e6e",
+    "/home/yzx/doct/mpdoc-lab/src/t021/baselines.py": "d99abc7b8269b5a5147c43c8d3cbb236fe1590f9e62a3567e090dd2d02a48d4f",
+    "/home/yzx/doct/mpdoc-lab/src/t021/response.py": "65ce8e48b748b6d3c77ae3ae425ad9996d2d3d2a4bf220e9249528cf425c4d00",
+    "/home/yzx/doct/mpdoc-lab/pipeline/groupchat_controller.py": "cee3644f1058b1073aff57ce3d4b3dbe59409ea54471ed3483d9ba9899dd1053",
+    "/home/yzx/doct/mpdoc-lab/agent/retriever_agent.py": "37542281ec9478a428d8b8cc5c8a6d89f34e7728486dfeff2fc2f9c52f68153f",
+    "/home/yzx/doct/mpdoc-lab/agent/reasoning_agent.py": "c63f141454f42536a4cb940b7beb98883cb6e13cd2669acc8af1c7def503cf8e",
+    "/home/yzx/doct/mpdoc-lab/modules/step02_page_retrieval.py": "0354e5ccd3f79df9a93aa8ca109b389ee0f0272c51223cbaa364b68f90566428",
+    "/home/yzx/doct/mpdoc-lab/modules/step03_target_page_qa.py": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633",
+    "/home/yzx/doct/mpdoc-lab/prompts/page_retrieval_prompt.txt": "c877d866e77dbd00dee1192be96aec4be25470cd86c6b35b2a47e5b07abbdb1e",
+    "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt": "b65d455fb603f7d1b9b1ebc2c3bffae28c74bd93b8975ace26a764e8716f732d"
+  },
+  "autogen_groupchat_source": "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/autogen/agentchat/groupchat.py",
+  "autogen_groupchat_sha256": "bdd2bccd45f6086f1f479a643c6597ed99fb0c5c0bbe57746e9691bf7bce044a"
+}
