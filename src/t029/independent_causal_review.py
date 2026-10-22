@@ -188,6 +188,7 @@ def review():
     check(native_set_mismatches == 0 and native_rank_differences == 30, 'native/C0 identical candidate sets with 30 rank differences')
     report_source = (ROOT / 'src/t029/report.py').read_text()
     check('The report requires every frozen job and score' in report_source
+          and 'Status: PARTIAL' in report_source
           and 'Unsettled physical requests cannot be reported as complete' in report_source,
           'report refuses incomplete outcomes and unsettled cost snapshots')
     return dict(version='T029_independent_causal_design_review_v1', created_utc=datetime.now(timezone.utc).isoformat(),
@@ -221,7 +222,7 @@ def review():
             'Document bootstrap uncertainty is conditional on this realized set of model outputs/seeds and reused exact-answer judgments. It does not include new-seed generation or judge stochasticity.',
             'The 32 cross-GPU and 16 same-GPU repeat cohorts differ and use the same seed. They diagnose execution/GPU reproducibility descriptively; their flip-rate difference is not an isolated GPU effect or a new-seed variance estimate.',
             'Equal generation budgets and per-case GPU pairing do not imply equal actual token/page/GPU or historical preprocessing cost; report measured costs separately.',
-            'report.render checks numerical completion and settled cost snapshots but still emits Status:DONE with human-analysis/mechanism placeholders; successful rendering alone is not final causal-review completion. Fill the placeholders and require independent final audits before marking the research complete.',
+            'report.render checks numerical completion and settled cost snapshots and now emits Status:PARTIAL pending causal/mechanism interpretation. Successful rendering alone is not final review completion. Fill the placeholders and require independent final audits before marking the research complete; the root changed this draft-status guard after the initial independent review without changing generation, grading, or statistics.',
             'A nonzero anchor term or positive fixed-benchmark contrast is not a background-invariant module benefit. A CI spanning 0 does not prove no effect. Do not call Q a new reading algorithm or assert cross-dataset superiority.'
         ], actual_bugs_demonstrated=[], uncertainty_not_mislabeled_as_bug=True)
 

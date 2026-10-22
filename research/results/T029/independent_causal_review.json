@@ -1,12 +1,12 @@
 {
   "version": "T029_independent_causal_design_review_v1",
-  "created_utc": "2026-10-22T16:24:20.530025+00:00",
+  "created_utc": "2026-10-22T16:28:16.132440+00:00",
   "passed": true,
   "passed_meaning": "Frozen design/source/tool review and targeted CPU fixtures passed; no T029 effect, full-run fidelity, completion, or model ranking is validated.",
   "plan_sha256": "2fbbd53ca81eec381d67f7487c29a324e5ffee43fef44bd574b701272b441ae2",
   "generation_freeze_sha256": "1bc2a69509c1d651558170603dddc0a3cf2d0abe2d7797791cbfb198485dbfb3",
   "grading_freeze_sha256": "b769771e795b388753087b5ca1a0181272120d0b567b51b78358311729221534",
-  "source_sha256": "714d4ad7bdc97c0d824f7113f37e0a2fce6ee3767c872c32cba90445b1db73c0",
+  "source_sha256": "495e256b2ff83a20bf306d6527e59c9e612783814806bae26d7bfc939d4cb301",
   "checked_source_sha256": {
     "/home/yzx/doct/mpdoc-lab/src/t029/__init__.py": "eb475e92e3c14f3588599c37a9db5cb6b9ae33575bf8646222044268017ed221",
     "/home/yzx/doct/mpdoc-lab/src/t029/prepare.py": "26bf8e8d5590737b6af6aa5f19f0f67ed262d2a1cb46d389f52a11656d3329e2",
@@ -165,7 +165,7 @@
     "Document bootstrap uncertainty is conditional on this realized set of model outputs/seeds and reused exact-answer judgments. It does not include new-seed generation or judge stochasticity.",
     "The 32 cross-GPU and 16 same-GPU repeat cohorts differ and use the same seed. They diagnose execution/GPU reproducibility descriptively; their flip-rate difference is not an isolated GPU effect or a new-seed variance estimate.",
     "Equal generation budgets and per-case GPU pairing do not imply equal actual token/page/GPU or historical preprocessing cost; report measured costs separately.",
-    "report.render checks numerical completion and settled cost snapshots but still emits Status:DONE with human-analysis/mechanism placeholders; successful rendering alone is not final causal-review completion. Fill the placeholders and require independent final audits before marking the research complete.",
+    "report.render checks numerical completion and settled cost snapshots and now emits Status:PARTIAL pending causal/mechanism interpretation. Successful rendering alone is not final review completion. Fill the placeholders and require independent final audits before marking the research complete; the root changed this draft-status guard after the initial independent review without changing generation, grading, or statistics.",
     "A nonzero anchor term or positive fixed-benchmark contrast is not a background-invariant module benefit. A CI spanning 0 does not prove no effect. Do not call Q a new reading algorithm or assert cross-dataset superiority."
   ],
   "actual_bugs_demonstrated": [],
