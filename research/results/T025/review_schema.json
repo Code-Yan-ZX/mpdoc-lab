@@ -1,0 +1,31 @@
+{
+  "version": "T025_fact_path_review_v1",
+  "protocol": "research/protocols/T025_discordant_trace_attribution.md",
+  "required_fields": {
+    "review_index": "0-based global fixed index",
+    "sample_id": "original mmlb ID",
+    "direction": "sdp_win|sdp_loss; fixed old judge",
+    "losing_method": "sd|sdp",
+    "primary_stage": "execution|source_integrity|answerability|find|select|read|use|unknown",
+    "subtype": "concrete observed distinction",
+    "primary_reason": "what existing trace and original evidence establish; no causal component claim",
+    "secondary_stages": "list, may be empty",
+    "packet_sha256": "sha of immutable ART/T025/packets/id.json",
+    "trace_sha256": "dict sd/sdp original hashes",
+    "original_evidence": "list of {physical_page,fact,verified_by:pdf_text|rendered_image,image_path?}; execution-only may instead explain no fact-level root-cause inference",
+    "raw_observations": "list of {method,event:retrieval_raw|qa_raw|v2_terminal,quote,interpretation}; exact contiguous verbatim original substring, at least losing and winning sides",
+    "necessary_fact_comparison": "{sd: what was available/read/used, sdp: same, outcome_relevant_difference: ...}; execution-only can record undecided content root cause",
+    "first_behavior_difference": "concrete first semantic/decision difference; separate from earliest input fork which root joins from mechanical records",
+    "confidence": "high|medium|low with scope in reason",
+    "limitations": "list of what cannot be concluded",
+    "review_status": "completed"
+  },
+  "notes": [
+    "Correctness labels must never be assigned/changed by reviewer; copy old standing judge only.",
+    "All quoted raw evidence must be mechanically checkable. Never invent a quote or silently shorten by inserting ellipsis.",
+    "PDF annotations guide lookup but are not proof of fact absence or presence.",
+    "For execution-zero primary, mandatory evidence is old failure + actual QA finish/terminal; do not claim content diagnosis without facts.",
+    "Fact-based find/select/read/use require original PDF evidence and both traces; visually inspect charts/maps if a visual fact is asserted.",
+    "Append one complete record per sample; do not wait to write an entire shard."
+  ]
+}
