@@ -2,6 +2,8 @@
 
 Private research workspace for multi-page document VQA.
 
+- **Full attribution running (T029):** [双卡全1091题受控归因协议](research/protocols/T029_full_attribution.md). The user authorized the full benchmark on GPU1/2. All29 existing-component arms and48 endpoint repeat cases are frozen; two independent audits passed the116 real smoke jobs, and full generation with standing gpt-6-luna grading is underway. This tests SDP against both SD and DocMemo without assuming either historical difference must reproduce. The old628/664/644 scores remain fixed; no new method is being developed.
+
 - **Latest SD-change attribution:** [T028：36病例完整因子实测](research/reports/T028_report.md). In the fixed diagnostic cohort, SD-condition14/36 → summary-resource-only25/36 → summary+candidate26/36. Summary replacement gains11–13 cases in every candidate/cap background; candidate gains0–1 remain unconfirmed. Adding the 9-page cap to the local resources leaves26/36. This identifies the existing summary-production resource bundle as the main pilot signal, not summary length or an isolated PDF-text/thinking setting. The selected pilot does not apportion the old full-benchmark net36. All320 logical results resolved under the gpt-6-luna scoring contract; fixed results preserved, GPU2 released, no new method tested.
 
 - Source/module reference: [SDP方法定义卡](research/methods/SDP.md) and [T027：明确底座与新增模块边界](research/reports/T027_report.md). The backbone uses ColQwen candidates, SimpleDoc summary navigation and multimodal QA, plus DocMemo-produced static summaries. The post-reading filtering interface remains design-only and paused under the latest user directive; T028 is the current attribution result.

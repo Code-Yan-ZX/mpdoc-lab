@@ -138,7 +138,7 @@ def render(metrics):
                     [[stage, value['physical_requests'], value['settled_requests'], value['prompt_tokens'],
                       value['completion_tokens'], value['total_tokens']]
                      for stage, value in metrics['costs'].items()]), '',
-              '完整实际请求相同时共用本轮fresh响应，逻辑对照全部保留；生成不跨replica/GPU复用。图像页数、实际GPU占用和各阶段分解见物理账本及runtime completion；共同预算不意味着实际算力相等。', '',
+              '完整实际请求相同时共用本轮fresh响应，逻辑对照全部保留；生成不跨replica/GPU复用。图像页数、实际GPU占用和各阶段分解见物理账本及runtime completion；共同预算不意味着实际算力相等。表中不包含历史摘要/文档记忆/embedding预处理成本；不能据此声称端到端预处理成本相同。', '',
               '## DEVIATIONS', '',
               '- 首次真实生成前，将误随I切换的有效/重复页处理移回O；旧源及freeze保留，0-call修订见pre_generation_code_corrections.json。',
               '- 所有PNG共同无损canonical RGB编码，保持像素与几何，避免压缩字节差被误称图像几何效应。旧wire复现区分原PNG字节与解码像素。',
