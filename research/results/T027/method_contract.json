@@ -205,7 +205,7 @@
     "summary_provenance": "T022_SDP_provenance.md",
     "regenerate_preprocessing": false
   },
-  "disabled": {
+  "component_enabled": {
     "nine_page_cap": false,
     "extra_agent_failure_retries": false,
     "independent_plus": false,
@@ -274,8 +274,8 @@
     ],
     "proposed_difference": "逐事实检查主体、时间、单位和范围是否满足问题；显式冲突与未知分开，不把未知等同不适用。",
     "outputs": [
-      "fact_id对应的适用/冲突/未知记录及原文理由",
-      "交给共同合并器的事实选择与未决条件"
+      "每个fact_id的keep/drop/uncertain决定与来源理由",
+      "交给共同渲染器的原始事实ID选择与未决条件"
     ],
     "difference_from_T022": "T022只改变读取任务、合并器相同；本候选固定实际事实输入，研究读后使用规则。",
     "shared_renderer": "仅将keep/uncertain事实ID对应的原始文本送入final；不改写事实，不把各臂长理由或新答案提示送入final。",
@@ -286,7 +286,7 @@
       {
         "id": "A",
         "role": "ordinary_processing",
-        "step1": "普通事实压缩/整合（有用的主动处理）"
+        "step1": "普通相关事实选择/整理（有用的主动处理，不改写事实）"
       },
       {
         "id": "G",
@@ -302,8 +302,9 @@
     "primary_contrast": "M-G",
     "secondary_contrast": "M-A",
     "shared_step2": "完全相同的最终合并器；3臂相同总调用、输入事实、页图暴露与输出上限",
-    "shared_schema": "所有第一步使用相同fact_id/决定/理由/未决项结构与长度上限；不以空调用凑预算。",
-    "unselected": true,
+    "shared_schema": "所有第一步使用相同fact_id/keep-drop-uncertain/理由/未决项结构与长度上限；覆盖同一批全部ID，遗漏按共同uncertain处理；不以空调用凑预算。",
+    "sample_selection_done": false,
+    "prompts_frozen": false,
     "run_authorized_by_this_contract": false,
     "interpretation": "这是设计中的局部机制对照，不等于工作底座已有效，也不是全球新颖性证明。"
   },
@@ -354,7 +355,7 @@
     "/home/yzx/doct/mpdoc-lab/src/t021/response.py": "65ce8e48b748b6d3c77ae3ae425ad9996d2d3d2a4bf220e9249528cf425c4d00",
     "/home/yzx/doct/mpdoc-lab/src/t021_revision/response.py": "b89e1749ff7e37bc72ac90c81f89242d99ad08fbf8aec11544bd31348c30c3dc",
     "/home/yzx/doct/mpdoc-lab/src/t026/working_variant.py": "c1b48f98d84de14316a8a79fb18c5423af2e45f8ac9586b0596db8d810b77e4c",
-    "/home/yzx/doct/mpdoc-lab/src/t027/method_contract.py": "1833535b55c3f75d40d7c9ba107272133cbdc34063671accf255e77dcfcc9fbd"
+    "/home/yzx/doct/mpdoc-lab/src/t027/method_contract.py": "a75062a6b1cf077463fcdf9e863bd5d0f65e870625965fe0c15ba3056aa52b0e"
   },
   "new_generation_calls": 0,
   "new_judge_calls": 0,
