@@ -1,0 +1,1002 @@
+{
+  "version": "T028_existing_cube_working_endpoint_derived_v1",
+  "created_utc": "2026-10-22T15:01:20.770468+00:00",
+  "plan_sha256": "9b987d677a63e0ee5cf2fbdf382b1b5cbdbbdba5c234744d75c18db5896f5e28",
+  "grade_freeze_sha256": "f6e5b633c45f7d7da4f619f748aa2d21f26f9ebc4af94d10e9977834ce00db08",
+  "source_sha256": "8dfac9800cf17e83c3bb797d002810f78128c8dbbce107785783e2da65e536f3",
+  "new_API_calls": 0,
+  "meaning": {
+    "historical_like_endpoint": "s1c1p1 - s0c0p0: all three existing changes",
+    "working_endpoint": "s1c1p0 - s0c0p0: existing summary+candidate changes with cap removed, one attempt both sides",
+    "working_decomposition": "anchor_S + anchor_C + anchor_SxC exactly",
+    "cap_difference": "historical-like endpoint minus working endpoint = P effect given S1,C1"
+  },
+  "scope": "fixed diagnostic cases, not a population confirmation or reassignment of old36 causal contributions",
+  "predeclaration_path": "/home/yzx/doct/mpdoc-lab/research/results/T028/logs/working_endpoint_predeclaration.json",
+  "views": {
+    "primary_fixed36": {
+      "expected_n": 36,
+      "document_clusters": 31,
+      "weighted": false,
+      "weight_sum": 36.0,
+      "case_ids": [
+        "mmlb-0191",
+        "mmlb-1033",
+        "mmlb-0874",
+        "mmlb-0474",
+        "mmlb-0795",
+        "mmlb-0805",
+        "mmlb-0708",
+        "mmlb-0606",
+        "mmlb-0393",
+        "mmlb-0946",
+        "mmlb-1039",
+        "mmlb-1003",
+        "mmlb-0833",
+        "mmlb-0677",
+        "mmlb-1007",
+        "mmlb-0221",
+        "mmlb-0638",
+        "mmlb-0085",
+        "mmlb-0641",
+        "mmlb-0501",
+        "mmlb-0522",
+        "mmlb-0262",
+        "mmlb-0934",
+        "mmlb-0117",
+        "mmlb-0179",
+        "mmlb-0303",
+        "mmlb-0370",
+        "mmlb-0951",
+        "mmlb-0010",
+        "mmlb-0304",
+        "mmlb-0647",
+        "mmlb-0903",
+        "mmlb-0025",
+        "mmlb-1027",
+        "mmlb-0394",
+        "mmlb-0801"
+      ],
+      "bootstrap_repetitions": 20000,
+      "bootstrap_seed": 20261028,
+      "bootstrap_method": "paired document-cluster percentile ratio bootstrap; same draws for all arms/contrasts",
+      "confidence_scope": "Pointwise exploratory intervals; no multiplicity adjustment, no population confirmation.",
+      "effects": {
+        "SxC_given_P0": {
+          "coefficients": {
+            "s0c0p0": 1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": -1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": -1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0,
+          "effect_pp": 0.0,
+          "estimate_bounds": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95": [
+            -0.14285714285714285,
+            0.16666666666666666
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -14.285714285714285,
+            16.666666666666664
+          ],
+          "weighted_correct_count_contrast": 0.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 3,
+          "raw_zero_cases": 31,
+          "pairwise_binary_contrast": false
+        },
+        "SxC_given_P1": {
+          "coefficients": {
+            "s0c0p0": 0.0,
+            "s0c0p1": 1.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": -1.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": -1.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.027777777777777776,
+          "effect_pp": 2.7777777777777777,
+          "estimate_bounds": [
+            0.027777777777777776,
+            0.027777777777777776
+          ],
+          "document_cluster_bootstrap95": [
+            -0.10526315789473684,
+            0.18421052631578946
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -10.526315789473683,
+            18.421052631578945
+          ],
+          "weighted_correct_count_contrast": 1.0,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 2,
+          "raw_zero_cases": 32,
+          "pairwise_binary_contrast": false
+        },
+        "working_S_C_minus_SD": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.3333333333333333,
+          "effect_pp": 33.33333333333333,
+          "estimate_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "document_cluster_bootstrap95": [
+            0.10810810810810811,
+            0.5428571428571428
+          ],
+          "document_cluster_bootstrap95_pp": [
+            10.81081081081081,
+            54.285714285714285
+          ],
+          "weighted_correct_count_contrast": 12.0,
+          "raw_correct_count_contrast": 12.0,
+          "raw_positive_cases": 17,
+          "raw_negative_cases": 5,
+          "raw_zero_cases": 14,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_S": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.3055555555555556,
+          "effect_pp": 30.555555555555557,
+          "estimate_bounds": [
+            0.3055555555555556,
+            0.3055555555555556
+          ],
+          "document_cluster_bootstrap95": [
+            0.09375,
+            0.5
+          ],
+          "document_cluster_bootstrap95_pp": [
+            9.375,
+            50.0
+          ],
+          "weighted_correct_count_contrast": 11.0,
+          "raw_correct_count_contrast": 11.0,
+          "raw_positive_cases": 15,
+          "raw_negative_cases": 4,
+          "raw_zero_cases": 17,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_C": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.027777777777777776,
+          "effect_pp": 2.7777777777777777,
+          "estimate_bounds": [
+            0.027777777777777776,
+            0.027777777777777776
+          ],
+          "document_cluster_bootstrap95": [
+            -0.08823529411764706,
+            0.14705882352941177
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -8.823529411764707,
+            14.705882352941178
+          ],
+          "weighted_correct_count_contrast": 1.0,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 3,
+          "raw_negative_cases": 2,
+          "raw_zero_cases": 31,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_SxC": {
+          "coefficients": {
+            "s0c0p0": 1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": -1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": -1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0,
+          "effect_pp": 0.0,
+          "estimate_bounds": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95": [
+            -0.14285714285714285,
+            0.16666666666666666
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -14.285714285714285,
+            16.666666666666664
+          ],
+          "weighted_correct_count_contrast": 0.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 3,
+          "raw_zero_cases": 31,
+          "pairwise_binary_contrast": false
+        },
+        "historical_like_111_minus_000": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.3333333333333333,
+          "effect_pp": 33.33333333333333,
+          "estimate_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "document_cluster_bootstrap95": [
+            0.10810810810810811,
+            0.5428571428571428
+          ],
+          "document_cluster_bootstrap95_pp": [
+            10.81081081081081,
+            54.285714285714285
+          ],
+          "weighted_correct_count_contrast": 12.0,
+          "raw_correct_count_contrast": 12.0,
+          "raw_positive_cases": 17,
+          "raw_negative_cases": 5,
+          "raw_zero_cases": 14,
+          "pairwise_binary_contrast": true
+        },
+        "cap_given_local_S_C": {
+          "coefficients": {
+            "s0c0p0": 0.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": -1.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0,
+          "effect_pp": 0.0,
+          "estimate_bounds": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "weighted_correct_count_contrast": 0.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 0,
+          "raw_negative_cases": 0,
+          "raw_zero_cases": 36,
+          "pairwise_binary_contrast": true
+        }
+      }
+    },
+    "original_discordant_subset": {
+      "expected_n": 30,
+      "document_clusters": 26,
+      "weighted": false,
+      "weight_sum": 30.0,
+      "case_ids": [
+        "mmlb-0805",
+        "mmlb-0606",
+        "mmlb-0393",
+        "mmlb-0946",
+        "mmlb-1039",
+        "mmlb-1003",
+        "mmlb-0833",
+        "mmlb-0677",
+        "mmlb-1007",
+        "mmlb-0221",
+        "mmlb-0638",
+        "mmlb-0085",
+        "mmlb-0641",
+        "mmlb-0501",
+        "mmlb-0522",
+        "mmlb-0262",
+        "mmlb-0934",
+        "mmlb-0117",
+        "mmlb-0179",
+        "mmlb-0303",
+        "mmlb-0370",
+        "mmlb-0951",
+        "mmlb-0010",
+        "mmlb-0304",
+        "mmlb-0647",
+        "mmlb-0903",
+        "mmlb-0025",
+        "mmlb-1027",
+        "mmlb-0394",
+        "mmlb-0801"
+      ],
+      "bootstrap_repetitions": 20000,
+      "bootstrap_seed": 20261028,
+      "bootstrap_method": "paired document-cluster percentile ratio bootstrap; same draws for all arms/contrasts",
+      "confidence_scope": "Pointwise exploratory intervals; no multiplicity adjustment, no population confirmation.",
+      "effects": {
+        "SxC_given_P0": {
+          "coefficients": {
+            "s0c0p0": 1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": -1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": -1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.03333333333333333,
+          "effect_pp": 3.3333333333333335,
+          "estimate_bounds": [
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "document_cluster_bootstrap95": [
+            -0.12903225806451613,
+            0.22580645161290322
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -12.903225806451612,
+            22.58064516129032
+          ],
+          "weighted_correct_count_contrast": 1.0,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 2,
+          "raw_zero_cases": 26,
+          "pairwise_binary_contrast": false
+        },
+        "SxC_given_P1": {
+          "coefficients": {
+            "s0c0p0": 0.0,
+            "s0c0p1": 1.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": -1.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": -1.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.06666666666666667,
+          "effect_pp": 6.666666666666667,
+          "estimate_bounds": [
+            0.06666666666666667,
+            0.06666666666666667
+          ],
+          "document_cluster_bootstrap95": [
+            -0.06896551724137931,
+            0.25
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -6.896551724137931,
+            25.0
+          ],
+          "weighted_correct_count_contrast": 2.0,
+          "raw_correct_count_contrast": 2.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 1,
+          "raw_zero_cases": 27,
+          "pairwise_binary_contrast": false
+        },
+        "working_S_C_minus_SD": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.4,
+          "effect_pp": 40.0,
+          "estimate_bounds": [
+            0.4,
+            0.4
+          ],
+          "document_cluster_bootstrap95": [
+            0.14814814814814814,
+            0.6428571428571429
+          ],
+          "document_cluster_bootstrap95_pp": [
+            14.814814814814813,
+            64.28571428571429
+          ],
+          "weighted_correct_count_contrast": 12.0,
+          "raw_correct_count_contrast": 12.0,
+          "raw_positive_cases": 16,
+          "raw_negative_cases": 4,
+          "raw_zero_cases": 10,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_S": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.3333333333333333,
+          "effect_pp": 33.33333333333333,
+          "estimate_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "document_cluster_bootstrap95": [
+            0.07407407407407407,
+            0.5714285714285714
+          ],
+          "document_cluster_bootstrap95_pp": [
+            7.4074074074074066,
+            57.14285714285714
+          ],
+          "weighted_correct_count_contrast": 10.0,
+          "raw_correct_count_contrast": 10.0,
+          "raw_positive_cases": 14,
+          "raw_negative_cases": 4,
+          "raw_zero_cases": 12,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_C": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.03333333333333333,
+          "effect_pp": 3.3333333333333335,
+          "estimate_bounds": [
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "document_cluster_bootstrap95": [
+            -0.07142857142857142,
+            0.15151515151515152
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -7.142857142857142,
+            15.151515151515152
+          ],
+          "weighted_correct_count_contrast": 1.0,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 1,
+          "raw_zero_cases": 27,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_SxC": {
+          "coefficients": {
+            "s0c0p0": 1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": -1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": -1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.03333333333333333,
+          "effect_pp": 3.3333333333333335,
+          "estimate_bounds": [
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "document_cluster_bootstrap95": [
+            -0.12903225806451613,
+            0.22580645161290322
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -12.903225806451612,
+            22.58064516129032
+          ],
+          "weighted_correct_count_contrast": 1.0,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 2,
+          "raw_zero_cases": 26,
+          "pairwise_binary_contrast": false
+        },
+        "historical_like_111_minus_000": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.4,
+          "effect_pp": 40.0,
+          "estimate_bounds": [
+            0.4,
+            0.4
+          ],
+          "document_cluster_bootstrap95": [
+            0.14814814814814814,
+            0.6428571428571429
+          ],
+          "document_cluster_bootstrap95_pp": [
+            14.814814814814813,
+            64.28571428571429
+          ],
+          "weighted_correct_count_contrast": 12.0,
+          "raw_correct_count_contrast": 12.0,
+          "raw_positive_cases": 16,
+          "raw_negative_cases": 4,
+          "raw_zero_cases": 10,
+          "pairwise_binary_contrast": true
+        },
+        "cap_given_local_S_C": {
+          "coefficients": {
+            "s0c0p0": 0.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": -1.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 30,
+          "unresolved_case_ids": [],
+          "estimate": 0.0,
+          "effect_pp": 0.0,
+          "estimate_bounds": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "weighted_correct_count_contrast": 0.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 0,
+          "raw_negative_cases": 0,
+          "raw_zero_cases": 30,
+          "pairwise_binary_contrast": true
+        }
+      }
+    },
+    "exploratory_stratum_weighted": {
+      "expected_n": 36,
+      "document_clusters": 31,
+      "weighted": true,
+      "weight_sum": 1090.9999999999998,
+      "case_ids": [
+        "mmlb-0191",
+        "mmlb-1033",
+        "mmlb-0874",
+        "mmlb-0474",
+        "mmlb-0795",
+        "mmlb-0805",
+        "mmlb-0708",
+        "mmlb-0606",
+        "mmlb-0393",
+        "mmlb-0946",
+        "mmlb-1039",
+        "mmlb-1003",
+        "mmlb-0833",
+        "mmlb-0677",
+        "mmlb-1007",
+        "mmlb-0221",
+        "mmlb-0638",
+        "mmlb-0085",
+        "mmlb-0641",
+        "mmlb-0501",
+        "mmlb-0522",
+        "mmlb-0262",
+        "mmlb-0934",
+        "mmlb-0117",
+        "mmlb-0179",
+        "mmlb-0303",
+        "mmlb-0370",
+        "mmlb-0951",
+        "mmlb-0010",
+        "mmlb-0304",
+        "mmlb-0647",
+        "mmlb-0903",
+        "mmlb-0025",
+        "mmlb-1027",
+        "mmlb-0394",
+        "mmlb-0801"
+      ],
+      "bootstrap_repetitions": 20000,
+      "bootstrap_seed": 20261028,
+      "bootstrap_method": "paired document-cluster percentile ratio bootstrap; same draws for all arms/contrasts",
+      "confidence_scope": "Pointwise exploratory intervals; no multiplicity adjustment, no population confirmation.",
+      "effects": {
+        "SxC_given_P0": {
+          "coefficients": {
+            "s0c0p0": 1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": -1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": -1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": -0.15765352887259398,
+          "effect_pp": -15.765352887259398,
+          "estimate_bounds": [
+            -0.15765352887259398,
+            -0.15765352887259398
+          ],
+          "document_cluster_bootstrap95": [
+            -0.45543291890386234,
+            0.044532725332004454
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -45.543291890386236,
+            4.453272533200446
+          ],
+          "weighted_correct_count_contrast": -172.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 3,
+          "raw_zero_cases": 31,
+          "pairwise_binary_contrast": false
+        },
+        "SxC_given_P1": {
+          "coefficients": {
+            "s0c0p0": 0.0,
+            "s0c0p1": 1.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": -1.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": -1.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": -0.15047357164680725,
+          "effect_pp": -15.047357164680724,
+          "estimate_bounds": [
+            -0.15047357164680725,
+            -0.15047357164680725
+          ],
+          "document_cluster_bootstrap95": [
+            -0.44764054529130237,
+            0.05499603256375344
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -44.764054529130235,
+            5.499603256375344
+          ],
+          "weighted_correct_count_contrast": -164.16666666666669,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 2,
+          "raw_zero_cases": 32,
+          "pairwise_binary_contrast": false
+        },
+        "working_S_C_minus_SD": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0788776861187494,
+          "effect_pp": 7.88776861187494,
+          "estimate_bounds": [
+            0.0788776861187494,
+            0.0788776861187494
+          ],
+          "document_cluster_bootstrap95": [
+            -0.35239330841513355,
+            0.5349264273684335
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -35.23933084151336,
+            53.49264273684335
+          ],
+          "weighted_correct_count_contrast": 86.05555555555559,
+          "raw_correct_count_contrast": 12.0,
+          "raw_positive_cases": 17,
+          "raw_negative_cases": 5,
+          "raw_zero_cases": 14,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_S": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.22935125776555665,
+          "effect_pp": 22.935125776555665,
+          "estimate_bounds": [
+            0.22935125776555665,
+            0.22935125776555665
+          ],
+          "document_cluster_bootstrap95": [
+            0.03040007207263538,
+            0.5401694519859608
+          ],
+          "document_cluster_bootstrap95_pp": [
+            3.040007207263538,
+            54.016945198596076
+          ],
+          "weighted_correct_count_contrast": 250.22222222222226,
+          "raw_correct_count_contrast": 11.0,
+          "raw_positive_cases": 15,
+          "raw_negative_cases": 4,
+          "raw_zero_cases": 17,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_C": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0071799572257867416,
+          "effect_pp": 0.7179957225786742,
+          "estimate_bounds": [
+            0.0071799572257867416,
+            0.0071799572257867416
+          ],
+          "document_cluster_bootstrap95": [
+            -0.42704465872416864,
+            0.4400050641370405
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -42.70446587241686,
+            44.00050641370405
+          ],
+          "weighted_correct_count_contrast": 7.833333333333333,
+          "raw_correct_count_contrast": 1.0,
+          "raw_positive_cases": 3,
+          "raw_negative_cases": 2,
+          "raw_zero_cases": 31,
+          "pairwise_binary_contrast": true
+        },
+        "anchor_SxC": {
+          "coefficients": {
+            "s0c0p0": 1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": -1.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": -1.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 1.0,
+            "s1c1p1": 0.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": -0.15765352887259398,
+          "effect_pp": -15.765352887259398,
+          "estimate_bounds": [
+            -0.15765352887259398,
+            -0.15765352887259398
+          ],
+          "document_cluster_bootstrap95": [
+            -0.45543291890386234,
+            0.044532725332004454
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -45.543291890386236,
+            4.453272533200446
+          ],
+          "weighted_correct_count_contrast": -172.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 2,
+          "raw_negative_cases": 3,
+          "raw_zero_cases": 31,
+          "pairwise_binary_contrast": false
+        },
+        "historical_like_111_minus_000": {
+          "coefficients": {
+            "s0c0p0": -1.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": 0.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0788776861187494,
+          "effect_pp": 7.88776861187494,
+          "estimate_bounds": [
+            0.0788776861187494,
+            0.0788776861187494
+          ],
+          "document_cluster_bootstrap95": [
+            -0.35239330841513355,
+            0.5349264273684335
+          ],
+          "document_cluster_bootstrap95_pp": [
+            -35.23933084151336,
+            53.49264273684335
+          ],
+          "weighted_correct_count_contrast": 86.05555555555559,
+          "raw_correct_count_contrast": 12.0,
+          "raw_positive_cases": 17,
+          "raw_negative_cases": 5,
+          "raw_zero_cases": 14,
+          "pairwise_binary_contrast": true
+        },
+        "cap_given_local_S_C": {
+          "coefficients": {
+            "s0c0p0": 0.0,
+            "s0c0p1": 0.0,
+            "s0c1p0": 0.0,
+            "s0c1p1": 0.0,
+            "s1c0p0": 0.0,
+            "s1c0p1": 0.0,
+            "s1c1p0": -1.0,
+            "s1c1p1": 1.0
+          },
+          "complete": true,
+          "known_cases": 36,
+          "unresolved_case_ids": [],
+          "estimate": 0.0,
+          "effect_pp": 0.0,
+          "estimate_bounds": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "document_cluster_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "weighted_correct_count_contrast": 0.0,
+          "raw_correct_count_contrast": 0.0,
+          "raw_positive_cases": 0,
+          "raw_negative_cases": 0,
+          "raw_zero_cases": 36,
+          "pairwise_binary_contrast": true
+        }
+      }
+    }
+  }
+}

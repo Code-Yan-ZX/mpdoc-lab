@@ -1,0 +1,28 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+chat_manager (to RetrieverAgent):
+
+{"doc_id": "NUS-Business-School-BBA-Brochure-2024.pdf", "question": "How many weeks do students need to reach work experience milestone and get 8 units?"}
+
+--------------------------------------------------------------------------------
+Using the qwen llm func
+ChatCompletionMessage(content='<document_summary>\nThe user is asking for specific duration details regarding the "Work Experience Milestone" and the credit units associated with it. Based on the document summaries, the most relevant information is located on Page 11, which explicitly outlines the "Global & Experiential" curriculum requirements. This page describes a four-year progression where the "Work Experience Milestone" (comprising workshops and an internship) is a key component of the first year. While Page 11 identifies this milestone as a requirement, it does not specify the exact number of weeks needed to complete it. However, Page 17 details the "Work Study Internship Programme" (WSIP), describing it as a long-term, credit-bearing opportunity that can range from 8 weeks to 24 weeks, which may be the specific program the user is inquiring about. Page 7 provides the context that the Field Service Project (which includes the work experience component) is an 8-unit requirement. Therefore, the document indicates that the work experience is an 8-unit milestone, but the specific duration in weeks is likely detailed in the WSIP section or the specific internship guidelines found within the curriculum roadmap on Pages 11 and 17.\n</document_summary>\n\n<selected_pages>\n11, 17\n</selected_pages>', refusal=None, role='assistant', annotations=None, audio=None, function_call=None, tool_calls=None, reasoning=None)
+Using the extract_relevant_page func
+Using the extract_document_summary func
+RetrieverAgent (to chat_manager):
+
+{"doc_id": "NUS-Business-School-BBA-Brochure-2024.pdf", "question": "How many weeks do students need to reach work experience milestone and get 8 units?", "relevant_pages": [11, 17], "document_summary": "The user is asking for specific duration details regarding the \"Work Experience Milestone\" and the credit units associated with it. Based on the document summaries, the most relevant information is located on Page 11, which explicitly outlines the \"Global & Experiential\" curriculum requirements. This page describes a four-year progression where the \"Work Experience Milestone\" (comprising workshops and an internship) is a key component of the first year. While Page 11 identifies this milestone as a requirement, it does not specify the exact number of weeks needed to complete it. However, Page 17 details the \"Work Study Internship Programme\" (WSIP), describing it as a long-term, credit-bearing opportunity that can range from 8 weeks to 24 weeks, which may be the specific program the user is inquiring about. Page 7 provides the context that the Field Service Project (which includes the work experience component) is an 8-unit requirement. Therefore, the document indicates that the work experience is an 8-unit milestone, but the specific duration in weeks is likely detailed in the WSIP section or the specific internship guidelines found within the curriculum roadmap on Pages 11 and 17."}
+
+--------------------------------------------------------------------------------
+
+Next speaker: ReasoningAgent
+
+[ReasoningAgent] Triggered for question: How many weeks do students need to reach work experience milestone and get 8 units?
+[ReasoningAgent] Retrieved 2 images for doc_id: NUS-Business-School-BBA-Brochure-2024.pdf
+ReasoningAgent (to chat_manager):
+
+{"doc_id": "NUS-Business-School-BBA-Brochure-2024.pdf", "question": "How many weeks do students need to reach work experience milestone and get 8 units?", "final_answer": "", "response_type": "missing_terminal"}
+
+--------------------------------------------------------------------------------
+
+>>>>>>>> TERMINATING RUN (9a8f0af8-e2c1-486e-a071-b1930c5387d8): Maximum rounds (2) reached
+{"job_id": "r1:s0c1p0:mmlb-1003", "execution_status": "success", "physical_calls": 0, "reused_calls": 2, "elapsed_seconds": 4.596195983234793}
