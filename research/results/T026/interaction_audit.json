@@ -1,0 +1,955 @@
+{
+  "task": "T026",
+  "version": "historical_retry_cap_factorial_and_actual_difference_audit_v1",
+  "created_utc": "2026-10-22T13:14:03.848448+00:00",
+  "scope": "Read-only historical files; no API/judge/encoder/GPU, baseline rerun, new method or score mutation.",
+  "correctness_policy": "All 1091 original rows retained; correct iff score==1 and no error; paired identity=(doc_id,question,sorted GT evidence_pages), so conflicting doc/question duplicate retained twice.",
+  "cells": {
+    "A0": {
+      "retry_attempts": 3,
+      "cap": 9,
+      "score": "research/results/T002/full_R2_eval_gpt6luna.jsonl",
+      "result": "research/results/T002/full_R2_results.json",
+      "correct": 692,
+      "accuracy_pct": 63.42804766269477,
+      "validation": {
+        "rows": 1091,
+        "full_identity_rows": 1091,
+        "doc_question_identities": 1090,
+        "negative_scores_counted_incorrect": 0,
+        "error_rows_counted_incorrect": 0,
+        "predictions_bound_to_original_results": "Exact text equality, treating original null and judge empty string as the same absent prediction"
+      }
+    },
+    "A1": {
+      "retry_attempts": 1,
+      "cap": 9,
+      "score": "research/results/T010/A1_eval_gpt6luna.jsonl",
+      "result": "research/results/T010/A1_results.json",
+      "correct": 682,
+      "accuracy_pct": 62.51145737855178,
+      "validation": {
+        "rows": 1091,
+        "full_identity_rows": 1091,
+        "doc_question_identities": 1090,
+        "negative_scores_counted_incorrect": 0,
+        "error_rows_counted_incorrect": 0,
+        "predictions_bound_to_original_results": "Exact text equality, treating original null and judge empty string as the same absent prediction"
+      }
+    },
+    "A2": {
+      "retry_attempts": 3,
+      "cap": 0,
+      "score": "research/results/T010/A2_eval_gpt6luna.jsonl",
+      "result": "research/results/T010/A2_results.json",
+      "correct": 683,
+      "accuracy_pct": 62.60311640696609,
+      "validation": {
+        "rows": 1091,
+        "full_identity_rows": 1091,
+        "doc_question_identities": 1090,
+        "negative_scores_counted_incorrect": 2,
+        "error_rows_counted_incorrect": 0,
+        "predictions_bound_to_original_results": "Exact text equality, treating original null and judge empty string as the same absent prediction"
+      }
+    },
+    "A3": {
+      "retry_attempts": 1,
+      "cap": 0,
+      "score": "research/results/T010/A3_eval_gpt6luna.jsonl",
+      "result": "research/results/T010/A3_results.json",
+      "correct": 699,
+      "accuracy_pct": 64.06966086159487,
+      "validation": {
+        "rows": 1091,
+        "full_identity_rows": 1091,
+        "doc_question_identities": 1090,
+        "negative_scores_counted_incorrect": 2,
+        "error_rows_counted_incorrect": 0,
+        "predictions_bound_to_original_results": "Exact text equality, treating original null and judge empty string as the same absent prediction"
+      }
+    }
+  },
+  "bootstrap": {
+    "method": "Paired document-cluster percentile bootstrap; sample 135 document clusters with replacement, retaining complete paired rows in each cluster; question-weighted ratio estimator",
+    "documents": 135,
+    "rows": 1091,
+    "replicates": 100000,
+    "numpy_rng": "default_rng / PCG64",
+    "seed": 20261022,
+    "independent_arm_bootstrap": false
+  },
+  "effects": {
+    "retry_enabled_given_cap9": {
+      "formula": "A0-A1",
+      "signed_correct_count_contrast": 10.0,
+      "effect_pp": 0.916590284142988,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -1.334604385128694,
+        3.2377428307123033
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-1.0": 78,
+        "0.0": 925,
+        "1.0": 88
+      },
+      "wins": 88,
+      "losses": 78,
+      "exact_two_sided_mcnemar_p": 0.4849565608422809
+    },
+    "retry_enabled_given_no_cap": {
+      "formula": "A2-A3",
+      "signed_correct_count_contrast": -16.0,
+      "effect_pp": -1.466544454628781,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -4.059040590405904,
+        1.049618320610687
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-1.0": 96,
+        "0.0": 915,
+        "1.0": 80
+      },
+      "wins": 80,
+      "losses": 96,
+      "exact_two_sided_mcnemar_p": 0.258133761283964
+    },
+    "cap9_enabled_given_retry3": {
+      "formula": "A0-A2",
+      "signed_correct_count_contrast": 9.0,
+      "effect_pp": 0.8249312557286892,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -1.900469693580854,
+        3.568163065097575
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-1.0": 95,
+        "0.0": 892,
+        "1.0": 104
+      },
+      "wins": 104,
+      "losses": 95,
+      "exact_two_sided_mcnemar_p": 0.5707535104620824
+    },
+    "cap9_enabled_given_retry1": {
+      "formula": "A1-A3",
+      "signed_correct_count_contrast": -17.0,
+      "effect_pp": -1.5582034830430798,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -4.0968342644320295,
+        0.9174311926605505
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-1.0": 96,
+        "0.0": 916,
+        "1.0": 79
+      },
+      "wins": 79,
+      "losses": 96,
+      "exact_two_sided_mcnemar_p": 0.22637499879272155
+    },
+    "retry_enabled_average": {
+      "formula": "(A0-A1+A2-A3)/2",
+      "signed_correct_count_contrast": -3.0,
+      "effect_pp": -0.27497708524289644,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -1.8393109919815886,
+        1.2741807604415045
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-0.5": 131,
+        "-1.0": 6,
+        "0.0": 831,
+        "0.5": 109,
+        "1.0": 14
+      }
+    },
+    "cap9_enabled_average": {
+      "formula": "(A0-A2+A1-A3)/2",
+      "signed_correct_count_contrast": -4.0,
+      "effect_pp": -0.36663611365719523,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -2.2232734153263953,
+        1.4642549526270456
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-0.5": 120,
+        "-1.0": 20,
+        "0.0": 815,
+        "0.5": 120,
+        "1.0": 16
+      }
+    },
+    "retry_cap_interaction": {
+      "formula": "A0-A1-A2+A3 = y11-y01-y10+y00",
+      "signed_correct_count_contrast": 26.0,
+      "effect_pp": 2.383134738771769,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -1.2762369501427246,
+        6.145251396648045
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-1.0": 110,
+        "-2.0": 14,
+        "0.0": 820,
+        "1.0": 130,
+        "2.0": 17
+      }
+    },
+    "both_enabled_minus_both_disabled": {
+      "formula": "A0-A3 (joint package contrast; NOT interaction)",
+      "signed_correct_count_contrast": -7.0,
+      "effect_pp": -0.6416131989000917,
+      "document_cluster_bootstrap_percentile_ci95_pp": [
+        -2.9126441711073796,
+        1.6334016319893618
+      ],
+      "ci_excludes_zero": false,
+      "row_contrast_histogram": {
+        "-1.0": 88,
+        "0.0": 922,
+        "1.0": 81
+      },
+      "wins": 81,
+      "losses": 88,
+      "exact_two_sided_mcnemar_p": 0.6445422120603311
+    }
+  },
+  "prior_recount_crosscheck": {
+    "all_three_factorial_point_estimates_match": true,
+    "prior_bootstrap_was_row_paired_not_document_cluster": true,
+    "prior_factorial": {
+      "retry_on_average": {
+        "n": 1091,
+        "delta_pp": -0.27497708524289644,
+        "paired_bootstrap_ci95_pp": [
+          -1.8790100824931255,
+          1.3290559120073326
+        ]
+      },
+      "cap_on_average": {
+        "n": 1091,
+        "delta_pp": -0.36663611365719523,
+        "paired_bootstrap_ci95_pp": [
+          -2.1081576535288726,
+          1.374885426214482
+        ]
+      },
+      "interaction_A0_minus_A1_minus_A2_plus_A3": {
+        "n": 1091,
+        "delta_pp": 2.383134738771769,
+        "paired_bootstrap_ci95_pp": [
+          -1.008249312557287,
+          5.866177818515124
+        ]
+      }
+    }
+  },
+  "old_report_errors": [
+    "Original analyze_t010.py deduplicates by doc/question and treats negative scores as truthy correct.",
+    "Original analyzer reverses cap effect at retry1 and retry effect without cap.",
+    "A0-A3 is the all-on versus all-off contrast, not the factorial interaction; the true interaction is A0-A1-A2+A3.",
+    "EXPERIMENT_REVIEW already corrected the point estimates; averaging opposite conditional signs cannot show zero conditional effects or zero interaction."
+  ],
+  "factorial_interpretation": "Observed conditional signs reverse; interaction point estimate +2.383pp is compatible with a combination effect, but its document-cluster 95% CI crosses zero. Four single historical generations with an older reused A0 are not repeated, contemporaneous trials. The interaction is neither confirmed nor excluded; marginal nonsignificance cannot justify claiming each module has zero effect.",
+  "t021_actual_mechanisms": {
+    "full_fixed_accuracy": {
+      "sd": 628,
+      "sdp": 664
+    },
+    "discordant_pairs": 224,
+    "discordant_pairs_with_extra_outer_retry_http_calls": 0,
+    "physical_requests_per_discordant_pair_per_method": 3,
+    "retry_direct_recovery_cannot_explain_any_of_fixed_36_net_cases": true,
+    "unique_full_cohort_qa_retry_case": {
+      "sample_id": "mmlb-1072",
+      "in_discordant_cohort": false,
+      "unchanged_old_scores": {
+        "sd": 0,
+        "sdp": 0
+      },
+      "score_source_paths": {
+        "sd": "research/results/T021/revision_v2/formal/sd/scores.jsonl",
+        "sdp": "research/results/T021/revision_v2/formal/sdp/scores.jsonl"
+      },
+      "trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-1072.json",
+      "trace_sha256": "656bcc3d649183d16249d7f6e9f6dd85b95ba77c81a5f73005ede501a60bb39a",
+      "original_result_calls": 4,
+      "original_request_ids": [
+        "7a1949a74aa84342b12195ca4f28794f",
+        "f6f4e0578b754f5c9c60f60b9d0d3492",
+        "bf6491fcd9504acfb89506264e13e2c5",
+        "c5747dbe453941809a43f672c7bbcef0"
+      ],
+      "ordered_trace_events": [
+        {
+          "event": "candidates"
+        },
+        {
+          "event": "retrieval_raw",
+          "raw_content_is_none": false
+        },
+        {
+          "event": "qa_images"
+        },
+        {
+          "event": "qa_input",
+          "pages_for_qa": [
+            39,
+            40,
+            31,
+            44,
+            59
+          ]
+        },
+        {
+          "event": "qa_raw",
+          "raw_content_is_none": true
+        },
+        {
+          "event": "qa_input",
+          "pages_for_qa": [
+            39,
+            40,
+            31,
+            44,
+            59
+          ]
+        },
+        {
+          "event": "qa_raw",
+          "raw_content_is_none": false
+        },
+        {
+          "event": "candidates"
+        },
+        {
+          "event": "retrieval_raw",
+          "raw_content_is_none": false
+        }
+      ],
+      "interpretation": "Same-grade case: the single observed QA outer retry cannot contribute to the fixed SD-vs-SDP net difference."
+    },
+    "cap_actually_removed_pages_discordant_cases": {
+      "count": 20,
+      "directions": {
+        "sdp_loss": 15,
+        "sdp_win": 5
+      },
+      "sample_ids": [
+        "mmlb-0010",
+        "mmlb-0025",
+        "mmlb-0039",
+        "mmlb-0049",
+        "mmlb-0304",
+        "mmlb-0431",
+        "mmlb-0473",
+        "mmlb-0599",
+        "mmlb-0601",
+        "mmlb-0705",
+        "mmlb-0713",
+        "mmlb-0729",
+        "mmlb-0736",
+        "mmlb-0747",
+        "mmlb-0828",
+        "mmlb-0899",
+        "mmlb-0903",
+        "mmlb-0934",
+        "mmlb-0965",
+        "mmlb-1007"
+      ],
+      "causal_effect": "NOT IDENTIFIED; 5 wins/15 losses is co-occurrence and must not be treated as cap ablation."
+    },
+    "cap_did_not_remove_pages_discordant_cases": {
+      "count": 204,
+      "directions": {
+        "sdp_loss": 79,
+        "sdp_win": 125
+      },
+      "net_fixed_wins": 46,
+      "sample_ids": [
+        "mmlb-0007",
+        "mmlb-0017",
+        "mmlb-0019",
+        "mmlb-0024",
+        "mmlb-0029",
+        "mmlb-0043",
+        "mmlb-0048",
+        "mmlb-0056",
+        "mmlb-0057",
+        "mmlb-0061",
+        "mmlb-0064",
+        "mmlb-0071",
+        "mmlb-0079",
+        "mmlb-0080",
+        "mmlb-0081",
+        "mmlb-0085",
+        "mmlb-0093",
+        "mmlb-0095",
+        "mmlb-0096",
+        "mmlb-0102",
+        "mmlb-0104",
+        "mmlb-0113",
+        "mmlb-0116",
+        "mmlb-0117",
+        "mmlb-0119",
+        "mmlb-0122",
+        "mmlb-0137",
+        "mmlb-0147",
+        "mmlb-0148",
+        "mmlb-0154",
+        "mmlb-0155",
+        "mmlb-0156",
+        "mmlb-0160",
+        "mmlb-0162",
+        "mmlb-0179",
+        "mmlb-0185",
+        "mmlb-0192",
+        "mmlb-0197",
+        "mmlb-0204",
+        "mmlb-0210",
+        "mmlb-0214",
+        "mmlb-0217",
+        "mmlb-0218",
+        "mmlb-0221",
+        "mmlb-0234",
+        "mmlb-0237",
+        "mmlb-0239",
+        "mmlb-0240",
+        "mmlb-0243",
+        "mmlb-0253",
+        "mmlb-0258",
+        "mmlb-0262",
+        "mmlb-0273",
+        "mmlb-0279",
+        "mmlb-0281",
+        "mmlb-0293",
+        "mmlb-0295",
+        "mmlb-0296",
+        "mmlb-0298",
+        "mmlb-0299",
+        "mmlb-0302",
+        "mmlb-0303",
+        "mmlb-0307",
+        "mmlb-0309",
+        "mmlb-0315",
+        "mmlb-0317",
+        "mmlb-0323",
+        "mmlb-0327",
+        "mmlb-0339",
+        "mmlb-0359",
+        "mmlb-0363",
+        "mmlb-0364",
+        "mmlb-0370",
+        "mmlb-0376",
+        "mmlb-0379",
+        "mmlb-0388",
+        "mmlb-0392",
+        "mmlb-0393",
+        "mmlb-0394",
+        "mmlb-0399",
+        "mmlb-0400",
+        "mmlb-0406",
+        "mmlb-0415",
+        "mmlb-0417",
+        "mmlb-0423",
+        "mmlb-0433",
+        "mmlb-0435",
+        "mmlb-0439",
+        "mmlb-0442",
+        "mmlb-0444",
+        "mmlb-0446",
+        "mmlb-0449",
+        "mmlb-0457",
+        "mmlb-0461",
+        "mmlb-0463",
+        "mmlb-0465",
+        "mmlb-0475",
+        "mmlb-0478",
+        "mmlb-0479",
+        "mmlb-0481",
+        "mmlb-0487",
+        "mmlb-0501",
+        "mmlb-0502",
+        "mmlb-0504",
+        "mmlb-0508",
+        "mmlb-0512",
+        "mmlb-0515",
+        "mmlb-0517",
+        "mmlb-0518",
+        "mmlb-0522",
+        "mmlb-0535",
+        "mmlb-0539",
+        "mmlb-0543",
+        "mmlb-0544",
+        "mmlb-0547",
+        "mmlb-0576",
+        "mmlb-0584",
+        "mmlb-0591",
+        "mmlb-0592",
+        "mmlb-0600",
+        "mmlb-0606",
+        "mmlb-0614",
+        "mmlb-0621",
+        "mmlb-0630",
+        "mmlb-0634",
+        "mmlb-0637",
+        "mmlb-0638",
+        "mmlb-0641",
+        "mmlb-0645",
+        "mmlb-0647",
+        "mmlb-0648",
+        "mmlb-0649",
+        "mmlb-0652",
+        "mmlb-0668",
+        "mmlb-0673",
+        "mmlb-0677",
+        "mmlb-0679",
+        "mmlb-0687",
+        "mmlb-0695",
+        "mmlb-0696",
+        "mmlb-0697",
+        "mmlb-0701",
+        "mmlb-0704",
+        "mmlb-0710",
+        "mmlb-0716",
+        "mmlb-0719",
+        "mmlb-0724",
+        "mmlb-0751",
+        "mmlb-0753",
+        "mmlb-0755",
+        "mmlb-0758",
+        "mmlb-0768",
+        "mmlb-0775",
+        "mmlb-0778",
+        "mmlb-0780",
+        "mmlb-0781",
+        "mmlb-0793",
+        "mmlb-0798",
+        "mmlb-0801",
+        "mmlb-0805",
+        "mmlb-0808",
+        "mmlb-0827",
+        "mmlb-0831",
+        "mmlb-0833",
+        "mmlb-0857",
+        "mmlb-0859",
+        "mmlb-0863",
+        "mmlb-0870",
+        "mmlb-0873",
+        "mmlb-0875",
+        "mmlb-0879",
+        "mmlb-0883",
+        "mmlb-0884",
+        "mmlb-0889",
+        "mmlb-0905",
+        "mmlb-0911",
+        "mmlb-0912",
+        "mmlb-0921",
+        "mmlb-0929",
+        "mmlb-0943",
+        "mmlb-0946",
+        "mmlb-0951",
+        "mmlb-0960",
+        "mmlb-0968",
+        "mmlb-0970",
+        "mmlb-0979",
+        "mmlb-0985",
+        "mmlb-0986",
+        "mmlb-0988",
+        "mmlb-0994",
+        "mmlb-0995",
+        "mmlb-1001",
+        "mmlb-1003",
+        "mmlb-1006",
+        "mmlb-1015",
+        "mmlb-1021",
+        "mmlb-1027",
+        "mmlb-1034",
+        "mmlb-1038",
+        "mmlb-1039",
+        "mmlb-1057",
+        "mmlb-1075",
+        "mmlb-1078",
+        "mmlb-1089"
+      ],
+      "causal_effect": "NOT IDENTIFIED; 125 wins/79 losses is the fixed-cohort complement, not a cap-off rerun or estimated removal effect."
+    },
+    "first_retrieval_same_parameters_outside_summaries": 224,
+    "same_candidate_set": 144,
+    "different_candidate_set": 80
+  },
+  "actual_differences": [
+    {
+      "item": "candidate_source",
+      "sd": "Live CPU float32 ColQwen2.5 query scoring over retained page embeddings, top30",
+      "sdp": "Previously generated GPU ColQwen2.5 original-question top30 cache",
+      "active": true,
+      "note": "Candidate rank itself is sorted numerically in the prompt; candidate set and absent/empty summary filtering can change actual navigation input."
+    },
+    {
+      "item": "summary_resource",
+      "sd": "Official SimpleDoc local historical reproduction page summaries; defaults no appended PDF text, extract first summary tag pair",
+      "sdp": "DocMemo-produced page summaries; append nonempty PDF text and retain returned body",
+      "active": true,
+      "note": "Same nominal page-summary prompt. Jointly bundles PDF-text input, response extraction, and historical generation context; not a controlled short-vs-long length treatment."
+    },
+    {
+      "item": "qa_page_cap",
+      "sd": "max_pages=10 argument is inert in official ReasoningAgent",
+      "sdp": "Effective truncation to first9 selected labels before rendering",
+      "active": true
+    },
+    {
+      "item": "outer_failure_retry",
+      "sd": "No ordinary-agent external loop; SDK transport retries are separate",
+      "sdp": "Up to3 attempts in retrieval and QA ordinary agents",
+      "active": true,
+      "note": "Configured but no additional physical retry call in any of the224 discordances; direct recovery contribution to net36 is zero in these traces."
+    },
+    {
+      "item": "retrieval_failure_fallback",
+      "sd": "Returns Python dict on failed retrieval",
+      "sdp": "Returns JSON string on exhausted retry",
+      "active": "error-only branch",
+      "note": "No extra physical retry/error recovery branch supplies any of the224 discordances; common controller expects JSON content."
+    }
+  ],
+  "inherited_or_inactive": {
+    "byte_identical_core": [
+      "modules/step03_target_page_qa.py",
+      "prompts/doc_qa_prompt.txt",
+      "prompts/page_retrieval_prompt.txt",
+      "pipeline/groupchat_controller.py"
+    ],
+    "disabled": [
+      "MaxSim score injection",
+      "force-top5 MaxSim",
+      "MaxSim budget replacement",
+      "plus verifier/reranker/local expansion"
+    ],
+    "not_called": [
+      "pipeline/run_simpledoc_chat.py CLI entry",
+      "pipeline/run_simpledoc_plus_chat.py",
+      "pipeline/groupchat_plus_controller.py",
+      "agent/retriever_plus_agent.py",
+      "agent/reasoning_plus_agent.py",
+      "modules/step03_target_page_qa_plus.py",
+      "modules/simpledoc_plus/hooks.py",
+      "modules/simpledoc_plus/verifier.py"
+    ],
+    "no_actual_query_rewrite": true,
+    "one_qa_round_not_three_qa_cycles": true,
+    "shared_t021_adapters": [
+      "Physical image/label alignment and invalid/duplicate label removal",
+      "Output max_tokens16384 and native thinking disabled",
+      "Offline common v2 final-only extraction; original v1 parser remained in controller during generation"
+    ],
+    "same_actual_first_wire_non_summary_parameters_in_all224": true
+  },
+  "t010_to_t021_nontransportability": [
+    {
+      "condition": "output_budget",
+      "t010": "CLI retrieval4096 / QA2048; retrieval may further lower based on input length",
+      "t021": "Actual HTTP transport forces16384 for both",
+      "evidence": [
+        "research/results/T019/evidence/run_R2.sh",
+        "/home/yzx/doct/artifacts/batch_chain_v2.sh",
+        "src/t021/transport.py"
+      ]
+    },
+    {
+      "condition": "image_label_alignment",
+      "t010": "Original renderer sorts/deduplicates physical images while selected-label order may differ",
+      "t021": "Both methods align images and labels in selected order",
+      "evidence": [
+        "modules/step03_target_page_qa.py",
+        "src/t021/baselines.py"
+      ]
+    },
+    {
+      "condition": "extraction_and_control",
+      "t010": "Original ordinary-agent postprocess; retained extracted final_answer may contain reasoning/tag fragments",
+      "t021": "Shared final-only parser during generation plus v2 offline final-only revision",
+      "evidence": [
+        "research/results/T010/A1_results.json",
+        "src/t021/baselines.py",
+        "research/results/T021/revision_v2/freeze.json"
+      ]
+    },
+    {
+      "condition": "thinking_and_wire_audit",
+      "t010": "No complete per-request wire ledger proving a common explicit thinkingfalse; old retained outputs contain think fragments; do not infer actual flag solely from CLI",
+      "t021": "Transport explicitly transmits enable_thinkingfalse and records old request wire",
+      "evidence": [
+        "/home/yzx/doct/artifacts/batch_chain_v2.sh",
+        "src/t021/transport.py"
+      ]
+    },
+    {
+      "condition": "generation_timing_randomness",
+      "t010": "A0 reused an older T002 generation; A1/A2/A3 generated in sequential later phases across3 service endpoints; single generation each",
+      "t021": "Fresh baseline generations under T021; fixed scores628/664; no seed actually transmitted in224 wire pairs",
+      "evidence": [
+        "/home/yzx/doct/artifacts/batch_chain_v2.sh",
+        "research/reports/T010_report.md",
+        "research/results/T025/mechanical_comparison.jsonl"
+      ]
+    },
+    {
+      "condition": "response_cache",
+      "t010": "AG2 cache_seed42 configuration; actual cache-hit status lacks physical request ledger",
+      "t021": "cache_seedNone, generated response cachefalse with recorded physical calls",
+      "evidence": [
+        "research/results/T019/evidence/run_R2.sh",
+        "src/t021/baselines.py"
+      ]
+    },
+    {
+      "condition": "estimand",
+      "t010": "Within legacy local summary/cache environment, toggle retry and cap only; no official SD arm",
+      "t021": "SD vs SDP jointly varies summary resources, candidates and cap/retry implementation",
+      "evidence": [
+        "research/reports/T010_report.md",
+        "src/t021/baselines.py"
+      ]
+    }
+  ],
+  "evidence_note": "T022 source comparison/trace ledgers and T025 original-wire comparison are previously audited evidence; this script binds their bytes and recomputes current aggregate statements, without rerunning encoder/model/QA.",
+  "source_diffs": {
+    "official_vs_legacy__agent__reasoning_agent.py.diff": {
+      "identical": false,
+      "diff_bytes": 2265
+    },
+    "official_vs_legacy__agent__retriever_agent.py.diff": {
+      "identical": false,
+      "diff_bytes": 11036
+    },
+    "official_vs_legacy__modules__step02_page_retrieval.py.diff": {
+      "identical": false,
+      "diff_bytes": 2382
+    },
+    "official_vs_legacy__modules__step03_target_page_qa.py.diff": {
+      "identical": true,
+      "diff_bytes": 0
+    },
+    "official_vs_legacy__pipeline__groupchat_controller.py.diff": {
+      "identical": true,
+      "diff_bytes": 0
+    },
+    "official_vs_legacy__pipeline__run_simpledoc_chat.py.diff": {
+      "identical": false,
+      "diff_bytes": 4628
+    },
+    "official_vs_legacy__preprocess__generate_summaries.py.diff": {
+      "identical": true,
+      "diff_bytes": 0
+    },
+    "official_vs_legacy__prompts__doc_qa_prompt.txt.diff": {
+      "identical": true,
+      "diff_bytes": 0
+    },
+    "official_vs_legacy__prompts__general_summary_prompt.txt.diff": {
+      "identical": true,
+      "diff_bytes": 0
+    },
+    "official_vs_legacy__prompts__page_retrieval_prompt.txt.diff": {
+      "identical": true,
+      "diff_bytes": 0
+    },
+    "official_vs_legacy__utils__openai_helper.py.diff": {
+      "identical": false,
+      "diff_bytes": 2506
+    }
+  },
+  "t021_frozen_config": {
+    "model": "Qwen3.5-9B",
+    "served_model": "docmemo-model",
+    "native_thinking": false,
+    "max_tokens": 16384,
+    "context": 131072,
+    "judge": "gpt-6-luna"
+  },
+  "t022_trace_counts": {
+    "sd": {
+      "qa_calls_by_case": {
+        "1": 1090,
+        "0": 1
+      },
+      "candidate_calls_by_case": {
+        "2": 1090,
+        "0": 1
+      }
+    },
+    "sdp": {
+      "qa_calls_by_case": {
+        "1": 1090,
+        "2": 1
+      },
+      "candidate_calls_by_case": {
+        "2": 1091
+      }
+    }
+  },
+  "input_manifest": {
+    "research/results/T002/full_R2_eval_gpt6luna.jsonl": {
+      "sha256": "6ba8c5116b8ef324274df8136b2d68d17887fe19796b9dac75fb8dd5189be2f0",
+      "bytes": 4059186
+    },
+    "research/results/T002/full_R2_results.json": {
+      "sha256": "9a0732f8931547f66ef5f561583f7dfe4afebf8379922fb1b4cfbe1f1c462f6e",
+      "bytes": 5591817
+    },
+    "research/results/T010/A1_eval_gpt6luna.jsonl": {
+      "sha256": "595696450d34bf37ebcc58789177bd077614add78c104db7ec7e0f1f946978e2",
+      "bytes": 3948415
+    },
+    "research/results/T010/A1_results.json": {
+      "sha256": "f5c8bafda79816c1b877fc77beeeaffcda3dc7debf0854546efb5e5476cebd50",
+      "bytes": 5445281
+    },
+    "research/results/T010/A2_eval_gpt6luna.jsonl": {
+      "sha256": "8d4bb86675cb045a4a37ceee2803fe105cbc0103c636963f70b69a95e55838dd",
+      "bytes": 3992143
+    },
+    "research/results/T010/A2_results.json": {
+      "sha256": "a7e9d6456f62dde21d15e3c3289b368defd72b3b7d7acf8a3b8b5317c517288b",
+      "bytes": 5429277
+    },
+    "research/results/T010/A3_eval_gpt6luna.jsonl": {
+      "sha256": "1a3ca6d9437d4706cc15a8cc032832011fbff994b3dbc22cc08440435ebaef60",
+      "bytes": 3815807
+    },
+    "research/results/T010/A3_results.json": {
+      "sha256": "c142dfc55450dcfd1af8d9b66fb92ab1f55c43b99ffd0c969be3505bb2cde2f1",
+      "bytes": 5279290
+    },
+    "research/results/experiment_review/metrics.json": {
+      "sha256": "b3992b1ad4a683c10ec58f2812f3d6a8f39408472273d99594e6b7f6174f36ff",
+      "bytes": 28609
+    },
+    "research/results/T022/provenance/official_vs_legacy__agent__reasoning_agent.py.diff": {
+      "sha256": "ffdf8d5e109e24685345beb0822614165eb336708ccfd6990968abc8a70a90c5",
+      "bytes": 2265
+    },
+    "research/results/T022/provenance/official_vs_legacy__agent__retriever_agent.py.diff": {
+      "sha256": "f179baa1b1e30c4ee20f01ac08e653a518e3a9e4dc99a7b0c15c8e7b6bec9be5",
+      "bytes": 11036
+    },
+    "research/results/T022/provenance/official_vs_legacy__modules__step02_page_retrieval.py.diff": {
+      "sha256": "4fba6f282cef2bdb955875e88937ca12491cd05afc86f6e95d3dde24c0565922",
+      "bytes": 2382
+    },
+    "research/results/T022/provenance/official_vs_legacy__modules__step03_target_page_qa.py.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "research/results/T022/provenance/official_vs_legacy__pipeline__groupchat_controller.py.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "research/results/T022/provenance/official_vs_legacy__pipeline__run_simpledoc_chat.py.diff": {
+      "sha256": "687aa9173563aae31eac6b497ef2f84a61ae3deeddd631a786b0fb2e1c04efba",
+      "bytes": 4628
+    },
+    "research/results/T022/provenance/official_vs_legacy__preprocess__generate_summaries.py.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "research/results/T022/provenance/official_vs_legacy__prompts__doc_qa_prompt.txt.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "research/results/T022/provenance/official_vs_legacy__prompts__general_summary_prompt.txt.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "research/results/T022/provenance/official_vs_legacy__prompts__page_retrieval_prompt.txt.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "research/results/T022/provenance/official_vs_legacy__utils__openai_helper.py.diff": {
+      "sha256": "a782167ce93d0bbe93063f5f637142511b2fad39e15da8ff87e4ce0ea95c7a8a",
+      "bytes": 2506
+    },
+    "research/results/T021/run_freeze.json": {
+      "sha256": "473f786543d06845ced459ef6556d50a7d90f21a7502de62776c667b83d2ee0f",
+      "bytes": 143451
+    },
+    "src/t021/baselines.py": {
+      "sha256": "d99abc7b8269b5a5147c43c8d3cbb236fe1590f9e62a3567e090dd2d02a48d4f",
+      "bytes": 15859
+    },
+    "src/t021/transport.py": {
+      "sha256": "f05924a2f7fb444889fca3c4850a29f6e31b3e139c49833cb7b4bf17f0faa287",
+      "bytes": 8518
+    },
+    "research/results/T019/evidence/run_R2.sh": {
+      "sha256": "3871c0d1fcc65f66e71fd37e40445f3ed533547c5efe84aebad1b0ca92b803f9",
+      "bytes": 1301
+    },
+    "/home/yzx/doct/artifacts/batch_chain_v2.sh": {
+      "sha256": "538f757f8cbc7a1446902e0223d1d51dba2f7807cee730895908fef11a14aec4",
+      "bytes": 7281
+    },
+    "research/reports/T010_report.md": {
+      "sha256": "09eabed539354a3c19150b34baa17616db9f83df4ce84fa5b0ad215ad49fe8e5",
+      "bytes": 4396
+    },
+    "research/results/T022/provenance/call_graph.json": {
+      "sha256": "286fa9db4141975bcc1897176fc7bb70dbcb57d877fccf005e946e88a2bb1235",
+      "bytes": 3845
+    },
+    "research/results/T022/provenance/trace_summary.json": {
+      "sha256": "59374e2ced15ad3e381142ca9117dd3a31cd94317cee1e2aac3f5f573ac23ea6",
+      "bytes": 5090
+    },
+    "research/results/T022/provenance/sdp_trace_cases.json": {
+      "sha256": "081ade9da7d057ff4d9fd1b9f632e386bc37ff8f7e6e113a5ef156f7fe6539c1",
+      "bytes": 760464
+    },
+    "research/results/T025/mechanical_comparison.jsonl": {
+      "sha256": "7209bea94d2d0750d94b3ba850c8cdcc87ce0dc50a5483644a9fea8d417319c6",
+      "bytes": 17021659
+    },
+    "research/results/T021/revision_v2/formal/sd/scores.jsonl": {
+      "sha256": "3ea9005027b3403c382211cc17dfafebbe1dc7b334c7553f92c803b14fe7b3bf",
+      "bytes": 2843860
+    },
+    "research/results/T021/revision_v2/formal/sdp/scores.jsonl": {
+      "sha256": "6871dd9eec215534c26efeab2d15157d3a25e330c1e5c34ac4dabb58cfb81f59",
+      "bytes": 2843088
+    },
+    "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-1072.json": {
+      "sha256": "656bcc3d649183d16249d7f6e9f6dd85b95ba77c81a5f73005ede501a60bb39a",
+      "bytes": 21508
+    },
+    "research/results/T021/formal/sdp/results.jsonl": {
+      "sha256": "2acec27ccf6cd72bbc8e9a6dc163cf1188d125095a4a09aa5ababef854405ef8",
+      "bytes": 3317350
+    },
+    "modules/step03_target_page_qa.py": {
+      "sha256": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633",
+      "bytes": 26441
+    },
+    "research/results/T021/revision_v2/freeze.json": {
+      "sha256": "ccdd88a090d5bd28f9a11c2683f9c901f3c16cf4574fae62bd7ace98917b4353",
+      "bytes": 1233
+    },
+    "src/t026/interaction_audit.py": {
+      "sha256": "496c386ac1597ca9d7445c070bcb1eefe0f89286a9bde53451c56910fa8dfc26",
+      "bytes": 20592
+    }
+  },
+  "new_generation_calls": 0,
+  "new_judge_calls": 0,
+  "new_encoder_calls": 0,
+  "gpu_calls": 0
+}
