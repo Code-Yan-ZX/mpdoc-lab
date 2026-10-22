@@ -124,7 +124,7 @@ class Audit:
                 self.check(sha(side['trace_path'])==side['trace_sha256']==review['trace_sha256'][method],'original trace hash '+sid+'/'+method)
                 self.check(old_scores[method][sid]==case['scores_by_method'][method],'original judge unchanged '+sid+'/'+method)
                 corpus[method]={event:'\n'.join(str(e.get('raw_content','')) for e in side['trace']['trace'] if e.get('event')==event) for event in ['qa_raw','retrieval_raw']}
-                corpus[method]['v2_terminal']='\n'.join(strings(side['result_v2']))
+                corpus[method]['v2_terminal']=side['result_v2']['predicted_answer']
             observed=set()
             for obs in review['raw_observations']:
                 method,event,quote=obs.get('method'),obs.get('event'),obs.get('quote')
