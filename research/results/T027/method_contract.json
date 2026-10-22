@@ -1,0 +1,363 @@
+{
+  "schema": "SDP_method_contract_v1",
+  "display_name": "基于SimpleDoc的本地实现",
+  "project_label": "SDP",
+  "paper_short_name": "SimpleDoc-local",
+  "name_is_algorithmic_novelty_claim": false,
+  "attribution_of_old36": {
+    "status": "unresolved",
+    "prerequisite_for_future_research": false,
+    "never_transfer_to_new_module": true
+  },
+  "versions": {
+    "historical": {
+      "id": "T021-SDP-v2",
+      "kind": "frozen_historical_system",
+      "extraction": "offline revision-v2",
+      "cases": 1091,
+      "correct": 664,
+      "reference_sd_correct": 628,
+      "max_pages": 9,
+      "max_call_retries": 3
+    },
+    "working": {
+      "id": "sdp_working_uncapped_single_attempt",
+      "kind": "unscored_working_backbone",
+      "entry": "pipeline/run_sdp_working.py",
+      "max_pages": 0,
+      "max_call_retries": 1,
+      "correct": null,
+      "accuracy": null,
+      "inherits_historical_score": false,
+      "online_extraction": "original T021 v1",
+      "comparable_future_scoring": "shared offline revision-v2",
+      "full_old_baseline_rerun_required_to_start": false
+    }
+  },
+  "modules": [
+    {
+      "id": "page_summary_resource",
+      "name": "离线页摘要",
+      "origin": "DocMemo预处理流程（只复用静态产物）",
+      "stage": "offline_resource",
+      "inputs": "PDF页图像、可提取页文字",
+      "outputs": "物理页码→静态页摘要",
+      "note": "不是DocMemo记忆模块；生成成本未计入历史在线成本。",
+      "code": [
+        {
+          "path": "/home/yzx/doct/artifacts/DocMemo/preprocess/generate_summaries.py",
+          "symbol": "summarize_page",
+          "line": 38,
+          "file_sha256": "01d931f050b639fb1c15cdd12cf424be06a3cd2e0be23719389cfa5b4737616b"
+        }
+      ],
+      "new_algorithm": false,
+      "independently_validated_sdp_gain": false
+    },
+    {
+      "id": "candidate_retrieval",
+      "name": "ColQwen2.5候选页召回",
+      "origin": "既有ColQwen2.5多向量检索＋本地离线缓存读取",
+      "stage": "offline_producer_online_lookup",
+      "inputs": "原问题、文档页embedding",
+      "outputs": "候选物理页top30",
+      "note": "工作配置在线读取既有结果，不运行新的编码器；缓存文件不是新的召回算法。",
+      "code": [
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/preprocess/generate_query_top_pages.py",
+          "symbol": "main",
+          "line": 98,
+          "file_sha256": "4be46c28006879a266f5d64a87d541e6e1b042602d1ca88dd3611ce9952c2166"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/agent/retriever_agent.py",
+          "symbol": "_load_query_top_pages_cache",
+          "line": 19,
+          "file_sha256": "37542281ec9478a428d8b8cc5c8a6d89f34e7728486dfeff2fc2f9c52f68153f"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/agent/retriever_agent.py",
+          "symbol": "custom_generate_reply",
+          "line": 116,
+          "file_sha256": "37542281ec9478a428d8b8cc5c8a6d89f34e7728486dfeff2fc2f9c52f68153f"
+        }
+      ],
+      "new_algorithm": false,
+      "independently_validated_sdp_gain": false
+    },
+    {
+      "id": "summary_selection",
+      "name": "SimpleDoc摘要导航选页",
+      "origin": "继承SimpleDoc流程和导航提示",
+      "stage": "online",
+      "inputs": "原问题、候选页摘要（按物理页数字排序）",
+      "outputs": "所选页码、问题相关导航概述",
+      "note": "同样属于SD；不是SDP新增选页算法。",
+      "code": [
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/modules/step02_page_retrieval.py",
+          "symbol": "query_llm_for_page_retrieval",
+          "line": 65,
+          "file_sha256": "0354e5ccd3f79df9a93aa8ca109b389ee0f0272c51223cbaa364b68f90566428"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/modules/step02_page_retrieval.py",
+          "symbol": "extract_relevant_pages",
+          "line": 137,
+          "file_sha256": "0354e5ccd3f79df9a93aa8ca109b389ee0f0272c51223cbaa364b68f90566428"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/modules/step02_page_retrieval.py",
+          "symbol": "extract_document_summary",
+          "line": 167,
+          "file_sha256": "0354e5ccd3f79df9a93aa8ca109b389ee0f0272c51223cbaa364b68f90566428"
+        }
+      ],
+      "new_algorithm": false,
+      "independently_validated_sdp_gain": false
+    },
+    {
+      "id": "visual_qa",
+      "name": "SimpleDoc所选页多模态QA",
+      "origin": "继承SimpleDoc ReasoningAgent及QA核心",
+      "stage": "online",
+      "inputs": "原问题、所选PDF页图像、页号、导航概述、可用页文字",
+      "outputs": "QA原始回复、终答或继续检索请求",
+      "note": "历史无text_doc缓存时页文字为空；不能写成每题都实际输入了PDF文字。",
+      "code": [
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/agent/reasoning_agent.py",
+          "symbol": "custom_generate_reply",
+          "line": 21,
+          "file_sha256": "c63f141454f42536a4cb940b7beb98883cb6e13cd2669acc8af1c7def503cf8e"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/modules/step03_target_page_qa.py",
+          "symbol": "convert_pdf_pages_to_base64_images",
+          "line": 89,
+          "file_sha256": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/modules/step03_target_page_qa.py",
+          "symbol": "query_llm_with_images",
+          "line": 146,
+          "file_sha256": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633"
+        }
+      ],
+      "new_algorithm": false,
+      "independently_validated_sdp_gain": false
+    },
+    {
+      "id": "controller",
+      "name": "SimpleDoc交替调度",
+      "origin": "继承普通GroupChat controller",
+      "stage": "execution",
+      "inputs": "检索Agent与QA Agent的消息",
+      "outputs": "按聊天消息预算交替调度",
+      "note": "max_iter=3是检索→一次QA→末检索，不是三轮QA；末检索没有后续QA。",
+      "code": [
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/pipeline/groupchat_controller.py",
+          "symbol": "create_groupchat",
+          "line": 10,
+          "file_sha256": "cee3644f1058b1073aff57ce3d4b3dbe59409ea54471ed3483d9ba9899dd1053"
+        }
+      ],
+      "new_algorithm": false,
+      "independently_validated_sdp_gain": false
+    },
+    {
+      "id": "evaluation_adapter",
+      "name": "运行与评价适配",
+      "origin": "共享T021适配与离线revision-v2评测",
+      "stage": "infrastructure",
+      "inputs": "原始请求/回复与物理页图像",
+      "outputs": "页图对齐、wire账本、统一终答",
+      "note": "SD/SDP共享；在线v1与离线v2分开声明，不是SDP创新。",
+      "code": [
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/src/t021/baselines.py",
+          "symbol": "_patch_simpledoc",
+          "line": 109,
+          "file_sha256": "d99abc7b8269b5a5147c43c8d3cbb236fe1590f9e62a3567e090dd2d02a48d4f"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/src/t021/response.py",
+          "symbol": "extract_final",
+          "line": 24,
+          "file_sha256": "65ce8e48b748b6d3c77ae3ae425ad9996d2d3d2a4bf220e9249528cf425c4d00"
+        },
+        {
+          "path": "/home/yzx/doct/mpdoc-lab/src/t021_revision/response.py",
+          "symbol": "extract_final",
+          "line": 269,
+          "file_sha256": "b89e1749ff7e37bc72ac90c81f89242d99ad08fbf8aec11544bd31348c30c3dc"
+        }
+      ],
+      "new_algorithm": false,
+      "independently_validated_sdp_gain": false
+    }
+  ],
+  "resources": {
+    "summary_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+    "candidate_cache": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json",
+    "candidate_cache_sha256": "b1c63e9a2612ad61d6a1d6e7c8b1a5081566d798f3ba2e92580f7b18e4c0f4cf",
+    "summary_provenance": "T022_SDP_provenance.md",
+    "regenerate_preprocessing": false
+  },
+  "disabled": {
+    "nine_page_cap": false,
+    "extra_agent_failure_retries": false,
+    "independent_plus": false,
+    "verifier": false,
+    "docmemo_memory": false,
+    "real_query_rewrite": false,
+    "multiple_qa_cycles": false,
+    "maxsim_score_injection": false,
+    "force_top5": false,
+    "budget_replacement": false
+  },
+  "existing_attempts": [
+    {
+      "id": "operator_coverage",
+      "name": "操作需求驱动证据覆盖控制",
+      "report": "research/reports/T015_report.md",
+      "conclusion": "未确认超过通用充分性主动对照，格式门未过；不能将次要臂最高分替换主结论。",
+      "status": "implemented_not_confirmed",
+      "report_sha256": "31624f11bb749483cbf43aa91d8f6050d3ec461d5d2b709bd7f6f704e060de2b"
+    },
+    {
+      "id": "question_constraints",
+      "name": "问题约束驱动补读",
+      "report": "research/reports/T017_report.md",
+      "conclusion": "相对普通补读未确认收益。",
+      "status": "implemented_not_confirmed",
+      "report_sha256": "54d9628c32c120c2da37dc4731a5512f0a6803eb14eda867b77ba7026930127e"
+    },
+    {
+      "id": "neighbor_expansion",
+      "name": "邻页/续表扩展",
+      "report": "research/reports/T020_report.md",
+      "conclusion": "未确认关系扩展收益；不能把oracle补齐空间当作自动算法收益。",
+      "status": "implemented_not_confirmed",
+      "report_sha256": "c8327ee829365cd19781608a1298cd9eeb81e897ea153010cbbca73be1a9444e"
+    },
+    {
+      "id": "pre_read_applicability",
+      "name": "读页前五字段适用性筛查",
+      "report": "research/reports/T020_report.md",
+      "conclusion": "本批改善均未新增页，相对同页重读未确认；不同于读后固定事实的合并实验。",
+      "status": "implemented_not_confirmed",
+      "report_sha256": "c8327ee829365cd19781608a1298cd9eeb81e897ea153010cbbca73be1a9444e"
+    },
+    {
+      "id": "fact_first_reader",
+      "name": "先抽原页事实再普通合并",
+      "report": "research/reports/T022_report.md",
+      "conclusion": "未通过确认；两臂合并器相同，事实优先臂没有独有必要事实恢复，不换名重复宣称新方向。",
+      "status": "implemented_not_confirmed",
+      "report_sha256": "8e088fda65f59be1a7160e7219b0e7e704a50ddb738b22a2043b8b0435abd92e"
+    }
+  ],
+  "next_candidate": {
+    "name": "读后事实适用性筛选",
+    "id": "post_read_fact_applicability",
+    "status": "design_only",
+    "implemented": false,
+    "novelty_verified": false,
+    "quality_gain_verified": false,
+    "location": "共用原页事实读取之后、共用最终合并之前",
+    "inputs": [
+      "原问题",
+      "同一份原页reader实际产物（可含误读，不是已认证真实事实）",
+      "每条事实的ID/页号/原文片段及实际可读条件"
+    ],
+    "proposed_difference": "逐事实检查主体、时间、单位和范围是否满足问题；显式冲突与未知分开，不把未知等同不适用。",
+    "outputs": [
+      "fact_id对应的适用/冲突/未知记录及原文理由",
+      "交给共同合并器的事实选择与未决条件"
+    ],
+    "difference_from_T022": "T022只改变读取任务、合并器相同；本候选固定实际事实输入，研究读后使用规则。",
+    "shared_renderer": "仅将keep/uncertain事实ID对应的原始文本送入final；不改写事实，不把各臂长理由或新答案提示送入final。",
+    "source_truth_boundary": "fact records是实际模型阅读产物，可含误读；条件相容不等于事实真实性认证。",
+    "identical_final_requests": "执行协议中先固定精确相同final请求的处理/复用规则，禁止看结果后决定。",
+    "difference_from_T020": "T020五字段筛查发生在原页事实取得之前；本候选要求先有同一份真实读后事实。",
+    "arms": [
+      {
+        "id": "A",
+        "role": "ordinary_processing",
+        "step1": "普通事实压缩/整合（有用的主动处理）"
+      },
+      {
+        "id": "G",
+        "role": "generic_review",
+        "step1": "通用相关性与充分性复核"
+      },
+      {
+        "id": "M",
+        "role": "applicability",
+        "step1": "逐事实显式适用条件复核"
+      }
+    ],
+    "primary_contrast": "M-G",
+    "secondary_contrast": "M-A",
+    "shared_step2": "完全相同的最终合并器；3臂相同总调用、输入事实、页图暴露与输出上限",
+    "shared_schema": "所有第一步使用相同fact_id/决定/理由/未决项结构与长度上限；不以空调用凑预算。",
+    "unselected": true,
+    "run_authorized_by_this_contract": false,
+    "interpretation": "这是设计中的局部机制对照，不等于工作底座已有效，也不是全球新颖性证明。"
+  },
+  "future_evidence_requirements": {
+    "fixed": [
+      "预先冻结的样本与全部失败分母",
+      "PDF身份/物理页号/实际图像字节",
+      "摘要与候选资源",
+      "模型服务和采样字段，记录实际wire seed",
+      "调用/输出/页面预算",
+      "共同终答提取与原gpt-6-luna evaluator"
+    ],
+    "report": [
+      "总体、可答、NA",
+      "配对救回/改错与原正确题退化",
+      "执行失败与模块实际触发率",
+      "必要事实恢复及适用判断的原文机制核查",
+      "实际tokens/调用/图片暴露/耗时",
+      "文档聚类配对区间"
+    ],
+    "no_full_baseline_rerun_as_gate": true,
+    "no_gt_or_oracle_as_runtime_input": true,
+    "no_new_accuracy_from_human_or_agent": true,
+    "new_module_gain_must_be_directly_controlled": true
+  },
+  "paper_description": "我们以SimpleDoc的摘要导航与多模态问答流程为基础，使用ColQwen2.5候选页检索，并复用DocMemo预处理产生的静态页摘要。上述继承组件构成实验底座；后续新增机制的贡献在相同执行条件下单独评估。",
+  "source_bindings": {
+    "/home/yzx/doct/artifacts/DocMemo/preprocess/generate_summaries.py": "01d931f050b639fb1c15cdd12cf424be06a3cd2e0be23719389cfa5b4737616b",
+    "/home/yzx/doct/mpdoc-lab/agent/reasoning_agent.py": "c63f141454f42536a4cb940b7beb98883cb6e13cd2669acc8af1c7def503cf8e",
+    "/home/yzx/doct/mpdoc-lab/agent/retriever_agent.py": "37542281ec9478a428d8b8cc5c8a6d89f34e7728486dfeff2fc2f9c52f68153f",
+    "/home/yzx/doct/mpdoc-lab/data/MMLongBench/query_top_pages/top_pages_k30_full.json": "b1c63e9a2612ad61d6a1d6e7c8b1a5081566d798f3ba2e92580f7b18e4c0f4cf",
+    "/home/yzx/doct/mpdoc-lab/modules/step02_page_retrieval.py": "0354e5ccd3f79df9a93aa8ca109b389ee0f0272c51223cbaa364b68f90566428",
+    "/home/yzx/doct/mpdoc-lab/modules/step03_target_page_qa.py": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633",
+    "/home/yzx/doct/mpdoc-lab/pipeline/groupchat_controller.py": "cee3644f1058b1073aff57ce3d4b3dbe59409ea54471ed3483d9ba9899dd1053",
+    "/home/yzx/doct/mpdoc-lab/pipeline/run_sdp_working.py": "537b1137b71fe4eb35e6fb34340d3e5ff9a49081be326f8c9b0204cf3b867f3c",
+    "/home/yzx/doct/mpdoc-lab/preprocess/generate_query_top_pages.py": "4be46c28006879a266f5d64a87d541e6e1b042602d1ca88dd3611ce9952c2166",
+    "/home/yzx/doct/mpdoc-lab/research/reports/T015_report.md": "31624f11bb749483cbf43aa91d8f6050d3ec461d5d2b709bd7f6f704e060de2b",
+    "/home/yzx/doct/mpdoc-lab/research/reports/T017_report.md": "54d9628c32c120c2da37dc4731a5512f0a6803eb14eda867b77ba7026930127e",
+    "/home/yzx/doct/mpdoc-lab/research/reports/T020_report.md": "c8327ee829365cd19781608a1298cd9eeb81e897ea153010cbbca73be1a9444e",
+    "/home/yzx/doct/mpdoc-lab/research/reports/T022_SDP_provenance.md": "87c6fe1ff7f49e6eba5a362af9a0a466a678120de570583de47e707756a26608",
+    "/home/yzx/doct/mpdoc-lab/research/reports/T022_report.md": "8e088fda65f59be1a7160e7219b0e7e704a50ddb738b22a2043b8b0435abd92e",
+    "/home/yzx/doct/mpdoc-lab/research/reports/T026_report.md": "1168434d97bb1ee690b8371e8df5599cfcc4990d066b6abe8b74f5d2637fe67e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/revision_v2/formal/sd/scores.jsonl": "3ea9005027b3403c382211cc17dfafebbe1dc7b334c7553f92c803b14fe7b3bf",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/revision_v2/formal/sdp/scores.jsonl": "6871dd9eec215534c26efeab2d15157d3a25e330c1e5c34ac4dabb58cfb81f59",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/run_freeze.json": "473f786543d06845ced459ef6556d50a7d90f21a7502de62776c667b83d2ee0f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T026/working_variant.json": "b2a74d9ef1236c8217b5d584c2bdad70ebe364f36ee6900a0387ac1fc40bbe43",
+    "/home/yzx/doct/mpdoc-lab/src/t021/baselines.py": "d99abc7b8269b5a5147c43c8d3cbb236fe1590f9e62a3567e090dd2d02a48d4f",
+    "/home/yzx/doct/mpdoc-lab/src/t021/response.py": "65ce8e48b748b6d3c77ae3ae425ad9996d2d3d2a4bf220e9249528cf425c4d00",
+    "/home/yzx/doct/mpdoc-lab/src/t021_revision/response.py": "b89e1749ff7e37bc72ac90c81f89242d99ad08fbf8aec11544bd31348c30c3dc",
+    "/home/yzx/doct/mpdoc-lab/src/t026/working_variant.py": "c1b48f98d84de14316a8a79fb18c5423af2e45f8ac9586b0596db8d810b77e4c",
+    "/home/yzx/doct/mpdoc-lab/src/t027/method_contract.py": "1833535b55c3f75d40d7c9ba107272133cbdc34063671accf255e77dcfcc9fbd"
+  },
+  "new_generation_calls": 0,
+  "new_judge_calls": 0,
+  "new_encoder_calls": 0,
+  "gpu_calls": 0
+}
