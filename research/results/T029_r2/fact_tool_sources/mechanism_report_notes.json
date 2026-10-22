@@ -1,0 +1,86 @@
+[
+  {
+    "sample_id": "mmlb-1056",
+    "classification": "导航带入具体债务科目",
+    "conclusion": "SD把总长期义务20301/45718当长期债务；work读40的7694/24743并结合利息848得0.052。",
+    "factor_paths": "S在两C固定下0→1；C单独不变，P未触发；DM亦1。",
+    "limitations": "S0本已有848，S1包改变选页及来源支持，不能归为短度或独创QA。"
+  },
+  {
+    "sample_id": "mmlb-0579",
+    "classification": "事实已有，末页身份与终结失败",
+    "conclusion": "三主臂均读物理20/印16；work/DM把断句当仍有续页而query_update无终答，SD依摘要推断答no。",
+    "factor_paths": "N1 Q0同5页按O排序可失败0→terminal1；Q/T/A又可反向。",
+    "limitations": "SD既有1不证明其末页推理完整；22个0是execution_failure_zero，非22次judge判错。"
+  },
+  {
+    "sample_id": "mmlb-0859",
+    "classification": "同图阈值对象被读错",
+    "conclusion": "同图10已输入；Accenture条末在250线右侧，SD计入数5，work/DM排除数4。",
+    "factor_paths": "S/C及O条件性正反方向；TIA A0完整终答先4后5自修正得1，A1数4得0。",
+    "limitations": "第8页只是厂商分类无金额；T/I实际别名，不能当独立收益或重复实验。"
+  },
+  {
+    "sample_id": "mmlb-0903",
+    "classification": "同页步骤重组；部分分差未解释",
+    "conclusion": "51/52原圈号1–4；主work/SD终答重组3步、DM保留4步。",
+    "factor_paths": "S0帽16→9为0→1；N1 Q/T/A有分差，但Q0控制终答也含完整4步却既有0。",
+    "limitations": "该Q0与若干得1终答之间评分语义原因未建立，不能都写成QA修复事实。"
+  },
+  {
+    "sample_id": "mmlb-0120",
+    "classification": "同图国家/年龄/数字错绑定",
+    "conclusion": "同第5图，30–49应U.S.72/Germany35；work用72/71算差1、DM用71/35算差36，两者score0；SD算差37且score1。",
+    "factor_paths": "S两条实际QA只改generated summary，S1损1→0；O与Q方向相反，TIA T1A1损。",
+    "limitations": "71是U.S.50–64值；无新图或目标数首次进入，不将S效应独立归短度。"
+  },
+  {
+    "sample_id": "mmlb-0832",
+    "classification": "直接标题源与作业名冲突",
+    "conclusion": "2为Unit1正式标题，3为Unit2，15是作业表；work读2正确，SD和DM用作业名代Unit1。",
+    "factor_paths": "S0→S1为0→1；固定S1 N0→N1为1→0，N1漏2且static摘要覆盖。",
+    "limitations": "SD query summary已有正确标题却未采纳；N整体包未单拆结构/13提示/覆盖。"
+  },
+  {
+    "sample_id": "mmlb-0960",
+    "classification": "同因果链的问题指向改变",
+    "conclusion": "20/21的CFC→臭氧→UV→burn链三主臂均见；work/SD yes，DM将cause限定为direct cause而答no。该限定未在原问提出，其产生来源未确定。",
+    "factor_paths": "N/O/Q会将已有间接链的yes改no；TIA只有A实际变化，无新事实。",
+    "limitations": "这是原问与模型改述的行为核对，不能证明格式词Directly导致限定，也非新健康因果判断；部分短答来源为冻结T021 exact复用。"
+  },
+  {
+    "sample_id": "mmlb-0704",
+    "classification": "同caption角色使用与上下文帽",
+    "conclusion": "caption1各主臂均见；work优先回答背景联邦案Hanson，DM按主案caption答PIC。",
+    "factor_paths": "S1 10→9页仅删除15为0→1；N/O/Q交互；TIA T1A0一个共享length无终答失败。",
+    "limitations": "不能将Q包/排序某一页独立归因；保留同caption已进入及模型完成性问题。"
+  },
+  {
+    "sample_id": "mmlb-1007",
+    "classification": "具体兼容事实进入；排他性不足",
+    "conclusion": "SD缺28；work/DM读One40 stand兼容OnePOD Wearable及Apple Watch句，既有yes1。",
+    "factor_paths": "候选两C都含28，实际导航决定进入；N1 O改变九页子集，非纯排序。",
+    "limitations": "原兼容句没有only，终答排他性靠目录关联/缺省推断，得1不补足此事实缺口。"
+  },
+  {
+    "sample_id": "mmlb-0270",
+    "classification": "同图相邻标记被合并",
+    "conclusion": "同slide11，绿4黄3；work/SD分出MenloPark/PaloAlto贴邻两黄，DM合为一处读黄2。",
+    "factor_paths": "同3页O换序可1→0；TIA A只修绿5→4但黄仍2、分仍0。",
+    "limitations": "图例点、红ZONE节点/小站点另类，不能混计；额外页不提供新program总数。"
+  },
+  {
+    "sample_id": "mmlb-0066",
+    "classification": "事实已有，要求显式元比较而拒答",
+    "conclusion": "原12是A.1/A.2，13是更长A.3；work已见A.3但要求显式词数比较而not_answerable，SD/DM答A.3。",
+    "factor_paths": "S1页数13→帽9保留3/13为0→1；14桥臂与TIA全1。",
+    "limitations": "辅助计词163/195/508有明确抽取口径，非官方词数；DM把A.3误引12，实际13。"
+  },
+  {
+    "sample_id": "mmlb-0881",
+    "classification": "导航错绑页码；正确页上的计数与终结仍失败",
+    "conclusion": "S1 N0将Figure9说明错绑页6而非16，work只给query_update；DM回到16却length无终答。原内容左2/右17差15，SD虽终答15，raw却右15/左0，结果抵消。",
+    "factor_paths": "S0读16既有1；S1读6为0；N1恢复16，Q0错数11，Q1预算内无terminal，TIA亦未救回分数。",
+    "limitations": "头像与对话内容emoji分开计数；原150dpi与500dpi局部查看分别留hash/区域。SD得1不代表逐项视觉计数忠实，不人工改分。"
+  }
+]
