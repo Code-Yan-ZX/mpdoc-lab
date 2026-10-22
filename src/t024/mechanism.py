@@ -163,8 +163,12 @@ def inputs(output):
     code_path = Path(__file__).resolve()
     source_bindings = {str(resolve(key)): value.get('sha256') if isinstance(value, dict) else value
                        for key, value in frozen['sources'].items()}
-    require(source_bindings.get(str(code_path)) == sha(code_path.read_bytes()),
-            'Mechanism extractor is not bound by the generation freeze')
+    if str(code_path) in source_bindings:
+        require(source_bindings[str(code_path)] == sha(code_path.read_bytes()),
+                'Frozen mechanism extractor source changed')
+    else:
+        require(code_path.name in frozen.get('independent_analysis_excluded_from_generation_sources', []),
+                'Unfrozen mechanism extractor is not explicitly excluded as independent analysis')
     require(plan['analysis']['mechanism_review'] == EXPECTED_REVIEW, 'Preregistered review rule differs')
     require(plan['selection']['mechanism_review'] == REGISTERED_REVIEW,
             'Registered mechanism scope differs')

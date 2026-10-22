@@ -86,8 +86,12 @@ def analyze(output):
     require(frozen['cohort_sha256'] == sha((output / 'cohort.jsonl').read_bytes()), 'Frozen cohort differs')
     bindings = {str(resolve(path)): spec.get('sha256') if isinstance(spec, dict) else spec
                 for group in ['sources', 'resources'] for path, spec in frozen[group].items()}
-    require(bindings.get(str(Path(__file__).resolve())) == sha(Path(__file__).read_bytes()),
-            'Supplement source is not bound before generation')
+    code_path = Path(__file__).resolve()
+    if str(code_path) in bindings:
+        require(bindings[str(code_path)] == sha(code_path.read_bytes()), 'Frozen supplement source changed')
+    else:
+        require(code_path.name in frozen.get('independent_analysis_excluded_from_generation_sources', []),
+                'Unfrozen supplement is not explicitly excluded as independent analysis')
     cases = rows(output / 'cohort.jsonl')
     previous_path = ROOT / 'research/results/T023/cohort.jsonl'
     previous = rows(previous_path)

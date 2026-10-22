@@ -1,0 +1,25 @@
+{
+  "version": "T024_independent_offline_analysis_guard_correction_v1",
+  "created_utc": "2026-10-22T11:07:27.335811+00:00",
+  "authorization": "Root explicitly authorized this offline compatibility repair; frozen generation sources, plan and freeze remain unchanged.",
+  "reason": "Both independent utilities were explicitly excluded from generation source bindings; permit that declared analysis scope while retaining frozen-source checks when present and output self-hash binding.",
+  "model_or_api_calls": 0,
+  "analysis_or_score_calculations": 0,
+  "generation_freeze_sha256": "b760439de709f2a52a891d71c0603f9b4ecdbdd25c5a19e4f877877b9a71b4c1",
+  "explicitly_excluded_analysis_sources": [
+    "mechanism.py",
+    "supplement.py"
+  ],
+  "changes": {
+    "src/t024/mechanism.py": {
+      "before_sha256": "3c52e10ceca208aa50ea10d668992be4e4509271f219010b272f8aed9bb0217a",
+      "after_sha256": "a0158711d1017b95762cd6e24266674c027b52cce238a909173df380628e3534",
+      "patch": "--- src/t024/mechanism.py (before)\n+++ src/t024/mechanism.py (after)\n@@ -163,8 +163,12 @@\n     code_path = Path(__file__).resolve()\n     source_bindings = {str(resolve(key)): value.get('sha256') if isinstance(value, dict) else value\n                        for key, value in frozen['sources'].items()}\n-    require(source_bindings.get(str(code_path)) == sha(code_path.read_bytes()),\n-            'Mechanism extractor is not bound by the generation freeze')\n+    if str(code_path) in source_bindings:\n+        require(source_bindings[str(code_path)] == sha(code_path.read_bytes()),\n+                'Frozen mechanism extractor source changed')\n+    else:\n+        require(code_path.name in frozen.get('independent_analysis_excluded_from_generation_sources', []),\n+                'Unfrozen mechanism extractor is not explicitly excluded as independent analysis')\n     require(plan['analysis']['mechanism_review'] == EXPECTED_REVIEW, 'Preregistered review rule differs')\n     require(plan['selection']['mechanism_review'] == REGISTERED_REVIEW,\n             'Registered mechanism scope differs')\n"
+    },
+    "src/t024/supplement.py": {
+      "before_sha256": "208972410ea796f270992ea8f2a912c2e0c7b175e0c6df8ebc449d617d7ff51e",
+      "after_sha256": "68f6f5c66cf7282d3b83c944e16a31c33dbb7a3b95e49dae23b96c4a920a1f52",
+      "patch": "--- src/t024/supplement.py (before)\n+++ src/t024/supplement.py (after)\n@@ -86,8 +86,12 @@\n     require(frozen['cohort_sha256'] == sha((output / 'cohort.jsonl').read_bytes()), 'Frozen cohort differs')\n     bindings = {str(resolve(path)): spec.get('sha256') if isinstance(spec, dict) else spec\n                 for group in ['sources', 'resources'] for path, spec in frozen[group].items()}\n-    require(bindings.get(str(Path(__file__).resolve())) == sha(Path(__file__).read_bytes()),\n-            'Supplement source is not bound before generation')\n+    code_path = Path(__file__).resolve()\n+    if str(code_path) in bindings:\n+        require(bindings[str(code_path)] == sha(code_path.read_bytes()), 'Frozen supplement source changed')\n+    else:\n+        require(code_path.name in frozen.get('independent_analysis_excluded_from_generation_sources', []),\n+                'Unfrozen supplement is not explicitly excluded as independent analysis')\n     cases = rows(output / 'cohort.jsonl')\n     previous_path = ROOT / 'research/results/T023/cohort.jsonl'\n     previous = rows(previous_path)\n"
+    }
+  }
+}
