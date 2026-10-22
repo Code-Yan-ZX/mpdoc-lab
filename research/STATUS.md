@@ -11,6 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T022 | SDP来源核查、固定72题事实诊断及单方向公平小试（user-directed） | T021 | RUNNING | - | T021-v2固定不重跑；只读核查来源，保留72题成员/顺序完成原文与trace复核；随后冻结唯一改动及同预算开发/确认对照。 |
 | T021 | 统一配置四套新基线与分阶段错误定位（user-directed） | T020 | DONE | - | 原生成/评分保留；revision_v2全3473同raw重抽完成，81恢复/31撤销，仅112变化重评、3361精确复用，无未决。全量正确SD628/SDP664/DocMemo644，DocLens共同200题133；16QA小试完成：旧length新16k4/4终答、32k2/4，续读4/6终答且2/6正确，未确认通用执行修复，不扩全量。3147明确终答复用、326路径分组待处理；GPU2已释放。后续72题事实诊断未执行，见T021_revision_v2_report.md。 |
 | T020 | SDP跨页证据补全60题开发诊断（user-directed） | T019 | DONE | - | fresh A32/60；40可答A/R/O=19/20/26，O救7损0、6真新事实；Q/G/C=33/30/36（6/5、5/7、4/0），C四修复均无新页、相对R未确认，关系/检查收益未成立。3控制器格式修复前后总分不变；677生成/330裁判，单GPU1两会话55.79–56.68min已释放；437原图重渲染/320对齐通过，不扩样。见T020_report.md。 |
 | T019 | QA thinking/输出预算/抽取执行契约（user-directed） | T018 | DONE | - | 固定80题原抽取A/B/C/D=53/48/50/48；主D−C−2.50pp CI[−9.52,4.23]，D−B0 [−6.76,7.14]，未确认增益。C→D完整终答32→71，length48→3；抽取/NA信用问题已定位，同raw修正另列。346生成/373裁判/84.47min单卡服务已释放，历史及7未提交文件保留；不开发方法或解释历史优势。见T019_report.md。 |

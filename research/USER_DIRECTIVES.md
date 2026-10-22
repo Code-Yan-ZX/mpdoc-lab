@@ -1,5 +1,13 @@
 # User Directives (given directly to executor, not via task files)
 
+## 2026-10-22：接续来源核查、72题诊断和创新方向小试
+
+用户原文：
+
+> 接续交接文档，先核查SDP的实际来源与实现差异，再完成已有72题诊断，选择一个创新方向做公平的小规模验证。固定基线不重跑。
+
+执行：开展T022；固定T021-v2所有生成、评分和冻结资产，仅追加SDP来源证据、原72题原文/轨迹诊断，以及诊断后冻结的一个方向的开发与确认对照。遵守同证据/同预算、gpt-6-luna原裁判、保留NA及原正确题和实际成本；不重跑固定基线，不自动扩全量。协议见[ T022 ](protocols/T022_provenance_diagnostic_pilot.md)。
+
 **Current judge policy (reaffirmed 2026-10-16): `gpt-6-luna`.** Older judge instructions
 below are historical. Current reconciled findings: [experiment review](reports/EXPERIMENT_REVIEW.md).
 
