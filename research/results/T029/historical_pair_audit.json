@@ -1,0 +1,78 @@
+{
+  "version": "T029_fixed_historical_pair_audit_v1",
+  "created_utc": "2026-10-22T15:59:16.798362+00:00",
+  "new_API_calls": 0,
+  "plan_sha256": "2fbbd53ca81eec381d67f7487c29a324e5ffee43fef44bd574b701272b441ae2",
+  "historical_correct_counts": {
+    "sd": 628,
+    "sdp": 664,
+    "docmemo": 644
+  },
+  "n": 1091,
+  "documents": 135,
+  "bootstrap_repetitions": 20000,
+  "bootstrap_seed": 20261029,
+  "effects": {
+    "sdp_minus_sd": {
+      "coefficients": {
+        "sd": -1,
+        "sdp": 1,
+        "docmemo": 0
+      },
+      "complete": true,
+      "known_cases": 1091,
+      "unresolved_case_ids": [],
+      "estimate": 0.03299725022914757,
+      "raw_net": 36.0,
+      "effect_pp": 3.2997250229147568,
+      "estimate_bounds": [
+        0.03299725022914757,
+        0.03299725022914757
+      ],
+      "document_cluster_bootstrap95": [
+        0.005550288036852316,
+        0.059369420804051116
+      ],
+      "document_cluster_bootstrap95_pp": [
+        0.5550288036852316,
+        5.936942080405112
+      ],
+      "positive_cases": 130,
+      "negative_cases": 94,
+      "zero_cases": 867,
+      "pairwise_binary_contrast": true,
+      "exact_two_sided_mcnemar_p": 0.019157338863390237
+    },
+    "sdp_minus_docmemo": {
+      "coefficients": {
+        "sd": 0,
+        "sdp": 1,
+        "docmemo": -1
+      },
+      "complete": true,
+      "known_cases": 1091,
+      "unresolved_case_ids": [],
+      "estimate": 0.01833180568285976,
+      "raw_net": 20.0,
+      "effect_pp": 1.833180568285976,
+      "estimate_bounds": [
+        0.01833180568285976,
+        0.01833180568285976
+      ],
+      "document_cluster_bootstrap95": [
+        -0.011183597390493905,
+        0.048094604713320784
+      ],
+      "document_cluster_bootstrap95_pp": [
+        -1.1183597390493905,
+        4.809460471332079
+      ],
+      "positive_cases": 124,
+      "negative_cases": 104,
+      "zero_cases": 863,
+      "pairwise_binary_contrast": true,
+      "exact_two_sided_mcnemar_p": 0.20818489418414488
+    }
+  },
+  "interpretation": "Historical positive point differences are not assumed to be stable positive module contributions; new paired experiments remain necessary."
+}
