@@ -1,0 +1,1152 @@
+{
+  "version": "T022_fact_first_reader_v1",
+  "rule": {
+    "seed": 2026102201,
+    "dev_quotas": {
+      "select_wrong": 6,
+      "answerable_correct": 3,
+      "NA_wrong": 2,
+      "NA_correct": 1
+    },
+    "confirm_quotas": {
+      "answerable_wrong": 12,
+      "answerable_correct": 6,
+      "NA_wrong": 3,
+      "NA_correct": 3
+    },
+    "selection": "stratified ascending SHA256(T022-v1:split:stratum:seed:sample_id); IDs then sorted within split",
+    "extra_page_rule": "first three physical pages in the FIRST saved original-query candidate rank that have not appeared in any actual baseline QA input; no GT/evidence annotations",
+    "require_at_least_one_unread_candidate": true,
+    "confirmation_one_case_per_doc": true,
+    "confirmation_excluded_all_current_diagnostic_docs": [
+      "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "2005.12872v3.pdf",
+      "2023.acl-long.386.pdf",
+      "2023.findings-emnlp.248.pdf",
+      "2303.08559v2.pdf",
+      "2307.09288v2.pdf",
+      "2309.17421v2.pdf",
+      "2310.05634v2.pdf",
+      "2310.07609v1.pdf",
+      "2311.16502v3.pdf",
+      "2312.04350v3.pdf",
+      "2312.09390v1.pdf",
+      "2312.10997v5.pdf",
+      "3276a5b991c49cf5f9a4af0f7d6fce67.pdf",
+      "379f44022bb27aa53efd5d322c7b57bf.pdf",
+      "698bba535087fa9a7f9009e172a7f763.pdf",
+      "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+      "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+      "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "ADOBE_2015_10K.pdf",
+      "AMAZON_2017_10K.pdf",
+      "BESTBUY_2023_10K.pdf",
+      "Bergen-Brochure-en-2022-23.pdf",
+      "COSTCO_2021_10K.pdf",
+      "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "Independents-Report.pdf",
+      "Macbook_air.pdf",
+      "NETFLIX_2015_10K.pdf",
+      "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+      "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "RAR.pdf",
+      "STEPBACK.pdf",
+      "User_Manual_1500S_Classic_EN.pdf",
+      "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "e79deb02a0c0e87511080836c5d4347b.pdf",
+      "earlybird-110722143746-phpapp02_95.pdf",
+      "efis-140411041451-phpapp01_95.pdf",
+      "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "formwork-150318073913-conversion-gate01_95.pdf",
+      "honor_watch_gs_pro.pdf",
+      "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "obs-productdesc-en.pdf",
+      "tacl_a_00660.pdf",
+      "watch_d.pdf"
+    ],
+    "confirmation_excluded_prior_T020_and_T021pilot_ids": [
+      "mmlb-0004",
+      "mmlb-0007",
+      "mmlb-0011",
+      "mmlb-0028",
+      "mmlb-0032",
+      "mmlb-0043",
+      "mmlb-0044",
+      "mmlb-0056",
+      "mmlb-0062",
+      "mmlb-0073",
+      "mmlb-0078",
+      "mmlb-0085",
+      "mmlb-0086",
+      "mmlb-0101",
+      "mmlb-0103",
+      "mmlb-0113",
+      "mmlb-0116",
+      "mmlb-0142",
+      "mmlb-0196",
+      "mmlb-0217",
+      "mmlb-0218",
+      "mmlb-0224",
+      "mmlb-0228",
+      "mmlb-0231",
+      "mmlb-0232",
+      "mmlb-0274",
+      "mmlb-0279",
+      "mmlb-0297",
+      "mmlb-0305",
+      "mmlb-0323",
+      "mmlb-0324",
+      "mmlb-0326",
+      "mmlb-0327",
+      "mmlb-0340",
+      "mmlb-0353",
+      "mmlb-0357",
+      "mmlb-0388",
+      "mmlb-0400",
+      "mmlb-0437",
+      "mmlb-0460",
+      "mmlb-0468",
+      "mmlb-0484",
+      "mmlb-0525",
+      "mmlb-0540",
+      "mmlb-0563",
+      "mmlb-0564",
+      "mmlb-0569",
+      "mmlb-0570",
+      "mmlb-0574",
+      "mmlb-0577",
+      "mmlb-0592",
+      "mmlb-0635",
+      "mmlb-0641",
+      "mmlb-0675",
+      "mmlb-0745",
+      "mmlb-0752",
+      "mmlb-0764",
+      "mmlb-0767",
+      "mmlb-0798",
+      "mmlb-0808",
+      "mmlb-0811",
+      "mmlb-0837",
+      "mmlb-0841",
+      "mmlb-0864",
+      "mmlb-0872",
+      "mmlb-0904",
+      "mmlb-0906",
+      "mmlb-0923",
+      "mmlb-0931",
+      "mmlb-0938",
+      "mmlb-0945",
+      "mmlb-0985",
+      "mmlb-1008",
+      "mmlb-1009",
+      "mmlb-1020",
+      "mmlb-1041",
+      "mmlb-1059",
+      "mmlb-1075"
+    ],
+    "invalid_doc_exclusions": [
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "mi_phone.pdf"
+    ],
+    "confirmation_pool_count": 560,
+    "limitation": "This is a score-stratified mechanism pilot, not a representative 1091 accuracy estimate. The dataset was used in historical development; confirmation means no current-turn case/PDF tuning."
+  },
+  "cases": [
+    {
+      "sample_id": "mmlb-0067",
+      "split": "dev",
+      "input": {
+        "answer": "If it can be partially verified by the knowledge graph G",
+        "answer_format": "Str",
+        "doc_id": "2310.05634v2.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [
+          2,
+          3
+        ],
+        "question": "According to author's definition on conscious incompetence, when can a sentence map to both [NA] and a list of sub-graph knowledge?"
+      },
+      "input_sha256": "20b7bf143242818eac66f0c1fd01b62c0cae4835ac622dcaac2fd14902ba32bc",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "ab8ba847c61d9591d985167cab38d336e757116423e3f8ff1a70c7122751fc89",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0067.json",
+      "baseline_trace_sha256": "2519fb8aee3dad6697b48c28208f3890ac8a9bd7763bd3e9d626d4e313260f6b",
+      "pages": [
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "sample_id": "mmlb-0081",
+      "split": "dev",
+      "input": {
+        "answer": "['Iterative Retrieval ', 'Recursive Retrieval ', 'Adaptive Retrieval ']",
+        "answer_format": "List",
+        "doc_id": "2312.10997v5.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [
+          10,
+          11
+        ],
+        "question": "Which subsection does the section \"AUGMENTATION PROCESS IN RAG\" include?"
+      },
+      "input_sha256": "4f76fd29fb6c7d603ac43f95a546e9e99aff3fa8a35404417ba7e751e973c3b5",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "38d3f141520dac737011dc19bd3b30ae6b869e9d46a18640da916f85147db9d0",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0081.json",
+      "baseline_trace_sha256": "ff394b86efda1717b38883a6d7fe646d020ebad992e2a130f30b29dfc242ba97",
+      "pages": [
+        2,
+        1,
+        5
+      ]
+    },
+    {
+      "sample_id": "mmlb-0098",
+      "split": "dev",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "watch_d.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [],
+        "question": "What will happen when you press twice the down button?"
+      },
+      "input_sha256": "d63871394c0b5f3448de477a8da4a19435d3197d590737775de52f347eff2a20",
+      "group": "NA",
+      "stratum": "NA_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "69b918ee636b3db942e2975b58fd11819ead25951294f99851067edabcb1a42b",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0098.json",
+      "baseline_trace_sha256": "8e0d1922850dc69948fb992989ce0ba3306098eda1fbebd98beae528107edec1",
+      "pages": [
+        15,
+        14,
+        2
+      ]
+    },
+    {
+      "sample_id": "mmlb-0115",
+      "split": "dev",
+      "input": {
+        "answer": "['China', 'North Korea', 'Russia', 'Iran']",
+        "answer_format": "List",
+        "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          16
+        ],
+        "question": "Please list all countries whose power and influence respondents would like to see diminished in the results of this report on Questions Q41a-t."
+      },
+      "input_sha256": "85cf51d02eb70c2ac3f57a0a1f424e2843a4f2349eae67e3a18f09f24fa4c557",
+      "group": "single",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "4ed73f2187daf68b71f2ecaddbba68f7cec20d8aec2974661049b588bacbe4aa",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0115.json",
+      "baseline_trace_sha256": "cc6e5597b4971ddd685cd59f72d863e5e5887893ce443dad21c7ea9ede0d8f8b",
+      "pages": [
+        5,
+        4,
+        15
+      ]
+    },
+    {
+      "sample_id": "mmlb-0133",
+      "split": "dev",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "379f44022bb27aa53efd5d322c7b57bf.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [],
+        "question": "What is the telephone no for the Care Quality Commission"
+      },
+      "input_sha256": "279031f630f0153cb69c3951e4a410adedbd7d48b5ed8c0d33a0d8e3ad57573b",
+      "group": "NA",
+      "stratum": "NA_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "ed706402607152c8e39cab60a67c3e846b533d1a80c850ad3da8d1f4675675bd",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0133.json",
+      "baseline_trace_sha256": "f1581474410d42b591f552b385f459ee5503e55a71a16be72ce2f19bb22b2090",
+      "pages": [
+        9,
+        12,
+        13
+      ]
+    },
+    {
+      "sample_id": "mmlb-0161",
+      "split": "dev",
+      "input": {
+        "answer": "44",
+        "answer_format": "Int",
+        "doc_id": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          9
+        ],
+        "question": "How many districts were sampled during Wave III?"
+      },
+      "input_sha256": "7d08024c397c4d6ff268c0090e1dee145594a5b0e2fcb8f9bb7922ef1c484c60",
+      "group": "single",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "b37652cd79495502a5c6b259dfd60cf7d8fe311f659ac0113bdc5fcd67e89658",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0161.json",
+      "baseline_trace_sha256": "3794064ece814297e91266da55256cdc0047ee8236fe9ad4ae48990f464fe127",
+      "pages": [
+        3,
+        1,
+        5
+      ]
+    },
+    {
+      "sample_id": "mmlb-0446",
+      "split": "dev",
+      "input": {
+        "answer": "Mercedes-Benz E-Class Sedan",
+        "answer_format": "Str",
+        "doc_id": "RAR.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [
+          8
+        ],
+        "question": "In the Ranking Prompt Example, what is the correct type of the car provided?"
+      },
+      "input_sha256": "098f6f9f503989ae1db5b49fd424c868a4db2adc3f3ea2fa3ba5892df9b3d1c6",
+      "group": "single",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "5bc401a3a5d2173acd18ad66daebba5d0059b04556109b9534524952704d253a",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0446.json",
+      "baseline_trace_sha256": "4afb4186350700b5a8deee52b36e01a15f67c872f3bcc5201e8c88fe6a9de3ca",
+      "pages": [
+        8,
+        25,
+        9
+      ]
+    },
+    {
+      "sample_id": "mmlb-0457",
+      "split": "dev",
+      "input": {
+        "answer": "16.7%",
+        "answer_format": "Float",
+        "doc_id": "STEPBACK.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [
+          5,
+          6
+        ],
+        "question": "How much lower is the accuracy of GPT-4 on SituatedQA compared to MMLU Chemistry?"
+      },
+      "input_sha256": "0c735cc294a6845ef2fe0b3e357b23f9feb5f752a90f7d6c8b1efcb92b9c5606",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "f595bf7d2d07ddb082e2556bb5b7303efaef60865c53d6718e3c0a0b1e203d5d",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0457.json",
+      "baseline_trace_sha256": "44d81ba96b54cedbe2a5a76c9264271f2a527116d7dcc6499115dd923f120c7b",
+      "pages": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "sample_id": "mmlb-0646",
+      "split": "dev",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "tacl_a_00660.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [],
+        "question": "How many strategies are plotted for training-time generation, generation-time generation, and post-hoc generation, respectively? Write the answer in the list format, e.g., [\"1\",\"2\"]"
+      },
+      "input_sha256": "aa085f49b031fed02b447e17b000d50f2568192c2a0d0d6c79d7b7668ccd1b19",
+      "group": "NA",
+      "stratum": "NA_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "cd8c47c3660791df3f68f5149ff94630f6d1e17d50309860eaf8d6da355b03c5",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0646.json",
+      "baseline_trace_sha256": "356e53aeb72965424cd3e1ea7259b4a38a9ba6845b5b678dcf5c7994ad63e076",
+      "pages": [
+        13,
+        1,
+        11
+      ]
+    },
+    {
+      "sample_id": "mmlb-0674",
+      "split": "dev",
+      "input": {
+        "answer": "30",
+        "answer_format": "Float",
+        "doc_id": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+        "doc_type": "Brochure",
+        "evidence_pages": [
+          9,
+          19,
+          25,
+          26,
+          27,
+          28
+        ],
+        "question": "How many website url does the document have?"
+      },
+      "input_sha256": "bf0d30c8f6670961860a69138c51f9f9fc93694c934e40030c3462ec35365828",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "6f5b047543650f9568ec97f4236b39f56747076bf028707508e753a66dd91e46",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0674.json",
+      "baseline_trace_sha256": "498fac29ef39e26b11370f221fa7b2e6ef0717d818fff65d0d94940e6e835b3a",
+      "pages": [
+        23,
+        17,
+        26
+      ]
+    },
+    {
+      "sample_id": "mmlb-0888",
+      "split": "dev",
+      "input": {
+        "answer": "6",
+        "answer_format": "Int",
+        "doc_id": "2312.09390v1.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [
+          1,
+          2,
+          5,
+          7,
+          32,
+          47
+        ],
+        "question": "For the paper by Long Ouyang published in 2022, how many times has it been cited? \n"
+      },
+      "input_sha256": "dad8adf80f7067081958663c1afd4847f6f26356d7b7c7054c621217607e0dca",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "1da0bb71345aeb999755bb51b4585686bc324dd5cfb67c39f6de56d6a1d5a029",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0888.json",
+      "baseline_trace_sha256": "d66d58bef55f566dbc04d1f78de8e3d74381cb60434d2ede5681a272602bf8d8",
+      "pages": [
+        7,
+        47,
+        1
+      ]
+    },
+    {
+      "sample_id": "mmlb-1025",
+      "split": "dev",
+      "input": {
+        "answer": "1358000",
+        "answer_format": "Float",
+        "doc_id": "COSTCO_2021_10K.pdf",
+        "doc_type": "Financial report",
+        "evidence_pages": [
+          29
+        ],
+        "question": "How much shares did COSTCO repurchase in FY2021?"
+      },
+      "input_sha256": "dfd463fa1356145489cab84f648a5557653c51ffce48ec858377e03603c45703",
+      "group": "single",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "719c6522e8bb84dd5794787dd5a5e9ab74b587083ea4d9a14a819b0cd90630f7",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-1025.json",
+      "baseline_trace_sha256": "c8f81c490743a09213b294dc7ac94ddea90596192111d2653232a44ed5e11705",
+      "pages": [
+        3,
+        21,
+        49
+      ]
+    },
+    {
+      "sample_id": "mmlb-0027",
+      "split": "confirm",
+      "input": {
+        "answer": "Basic flat & layered maps",
+        "answer_format": "Str",
+        "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+        "doc_type": "Tutorial/Workshop",
+        "evidence_pages": [
+          10
+        ],
+        "question": "What is the title of module 1?"
+      },
+      "input_sha256": "cfa1c4e588ed66254e5a0451659bad02db8bff1739794f136a5c42978d2d5f30",
+      "group": "single",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "1ab030464f1f9ec9c7374b6dae3dd855061e01532ff45258c06d73bc0fa76295",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0027.json",
+      "baseline_trace_sha256": "d703d3bb24429319b31970f12fe8a9062c598e7d42948c5a77d11bcfd3c34e4c",
+      "pages": [
+        3,
+        89,
+        90
+      ]
+    },
+    {
+      "sample_id": "mmlb-0102",
+      "split": "confirm",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "2024.ug.eprospectus.pdf",
+        "doc_type": "Brochure",
+        "evidence_pages": [],
+        "question": "Student from which major has a picture of playing tennis in this brochure?"
+      },
+      "input_sha256": "b1591c50a5c006f26d525efb1cf1f5b4bfcf0769e177b7e951a9c7f85d380604",
+      "group": "NA",
+      "stratum": "NA_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "417890f71928f43dc1f168e0c89e8f99e36ab366620a71dd9e50ae5bf066dd54",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0102.json",
+      "baseline_trace_sha256": "d4df54b32174878a3c429edce8bff479a4f049f1db56276584e31c8060b7b5af",
+      "pages": [
+        9,
+        3,
+        20
+      ]
+    },
+    {
+      "sample_id": "mmlb-0197",
+      "split": "confirm",
+      "input": {
+        "answer": "6",
+        "answer_format": "Int",
+        "doc_id": "guojixueshengshenghuozhinanyingwen9.1.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [
+          23,
+          25,
+          26
+        ],
+        "question": "How many QR codes are shown in the \"Academics and Related Resources\" part of this guidebook?"
+      },
+      "input_sha256": "d81ae7341132507328a48632446bb2f447466001b0715a7b61bc5cf9161850c7",
+      "group": "multi",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "b1944b6fe4264b53271c769f2c4591f7303df3349ffa65aa487afb8294ca3005",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0197.json",
+      "baseline_trace_sha256": "256d8784b382085c3acda45236c75c6547e99d07a2d482a6e85cfd7f5b407c70",
+      "pages": [
+        19,
+        13,
+        8
+      ]
+    },
+    {
+      "sample_id": "mmlb-0216",
+      "split": "confirm",
+      "input": {
+        "answer": "128",
+        "answer_format": "Int",
+        "doc_id": "05-03-18-political-release.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          12,
+          17
+        ],
+        "question": "How many Demoncratic people in the survey of U.S. adults conducted April 25- May 1, 2019 said neither the Republican Party nor the Democratic Party  has ‘high ethical standards'?"
+      },
+      "input_sha256": "0fe5ec8e4e2a04c38074422843620e9bfadd308537682017c6f4a694bd65b1f1",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "ab37b13e4421ac9ea1e89d5693c0467268268020ffdb1b057bcd911560921524",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0216.json",
+      "baseline_trace_sha256": "41b1e27ab1be03c444681e09f22de002966ba91ef64ba94c0b50babcfc922334",
+      "pages": [
+        4,
+        3,
+        7
+      ]
+    },
+    {
+      "sample_id": "mmlb-0266",
+      "split": "confirm",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [],
+        "question": "How many lines go through the Union Square/Market Street station in Toronto in the slides?"
+      },
+      "input_sha256": "0eabcf232a0976bb12ecfed6b53b799d674e559427ba9bc5bd24ac2c0bbbe5f9",
+      "group": "NA",
+      "stratum": "NA_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "5ea2f4296b7f5a672ae93fce1f5bbe32cc49fce4afc0426bc9f258eb18e30350",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0266.json",
+      "baseline_trace_sha256": "0c2990c43777b28b07d8fe939f99f2c0ccbc0b35945872e8b5ec91f2887bb586",
+      "pages": [
+        15,
+        7,
+        9
+      ]
+    },
+    {
+      "sample_id": "mmlb-0292",
+      "split": "confirm",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "2303.05039v2.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [],
+        "question": "What is the average number of words per user used for the experiments in the dataset from which a data sample of a user's LIWC score is shown? Please write the answer in float format."
+      },
+      "input_sha256": "0f58ea4e99dfafd4b19cba6b7c5b4b2c796b03d5031cd422b3eb988c07de6500",
+      "group": "NA",
+      "stratum": "NA_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "892af0e68f9bf37cf6ba646a27b99d9607e1863f0d2fc06ca8d1d710deb3c572",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0292.json",
+      "baseline_trace_sha256": "87d5bceb95c397eff064cb9992f2116a4be3b81e94c8f2cd5dc679058c1b9634",
+      "pages": [
+        2,
+        5,
+        3
+      ]
+    },
+    {
+      "sample_id": "mmlb-0299",
+      "split": "confirm",
+      "input": {
+        "answer": "5",
+        "answer_format": "Int",
+        "doc_id": "2305.13186v3.pdf",
+        "doc_type": "Academic paper",
+        "evidence_pages": [
+          2
+        ],
+        "question": "How many reasoning steps are involved in the figure 1 in the paper? "
+      },
+      "input_sha256": "ff720b1d6ae97e70149626125fc258a3b6e9bbddd41aa9fecf8cf70e8c2ee022",
+      "group": "single",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "failed",
+      "baseline_result_sha256": "9470941fe65fa40465947c227cbf6f1eae0c412166a4cef858cf017de28528ec",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0299.json",
+      "baseline_trace_sha256": "6e4b4bfd25fff3e5713c358c9b7185ca9c84c6fa49c04242c9cf5848ca344f88",
+      "pages": [
+        2,
+        9,
+        20
+      ]
+    },
+    {
+      "sample_id": "mmlb-0313",
+      "split": "confirm",
+      "input": {
+        "answer": "2",
+        "answer_format": "Int",
+        "doc_id": "bdf54dxa.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [
+          11
+        ],
+        "question": "Which step in the figure at the top of page 10 poured the salt to the dishwasher? Write the answer in int format."
+      },
+      "input_sha256": "321347f7d25de6ee95e1d0802b90b405b517588229e871430699f260d2d58114",
+      "group": "single",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "0dfeac63cd6a90a1f4bfd2450a20ced4aa5aeb528c572f918439950f1a90a6ff",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0313.json",
+      "baseline_trace_sha256": "33afcdd41b58a1aaeeac37d6c5a5affd68d21d31fba481e1f8954f16ca35aa0f",
+      "pages": [
+        30,
+        9,
+        47
+      ]
+    },
+    {
+      "sample_id": "mmlb-0329",
+      "split": "confirm",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+        "doc_type": "Brochure",
+        "evidence_pages": [],
+        "question": "How many people with sun glassess are there in  Page 5?"
+      },
+      "input_sha256": "7a75d507ebf310a8f99ecfe2c15cb2af17efdb9411e2133a6f8ff7a7bced2452",
+      "group": "NA",
+      "stratum": "NA_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "f5215180633837210a58217c75886014116916680e3ee052d5bb2610a9e38424",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0329.json",
+      "baseline_trace_sha256": "ab09aa68810060c0a46601d58a770eceeef387755dab5340975c07d003a4e7da",
+      "pages": [
+        4,
+        13,
+        9
+      ]
+    },
+    {
+      "sample_id": "mmlb-0378",
+      "split": "confirm",
+      "input": {
+        "answer": "6",
+        "answer_format": "Int",
+        "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+        "doc_type": "Financial report",
+        "evidence_pages": [
+          2,
+          3,
+          4,
+          13
+        ],
+        "question": "How many figures are there in total in the article?"
+      },
+      "input_sha256": "130c4bf20f516ff1b1e6e68975bffc301bba2ec21042e7862db813af75e0c4b4",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "df0ee4aa6b45fc0e31a1c64a6a0b2e320b48c93c7abc26b5e3f9c1c7e4d54c5b",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0378.json",
+      "baseline_trace_sha256": "f20c073422e29ebc817ddae7db3de1dbf653e0c9491543259ed9a4f295f380b9",
+      "pages": [
+        20,
+        18,
+        10
+      ]
+    },
+    {
+      "sample_id": "mmlb-0416",
+      "split": "confirm",
+      "input": {
+        "answer": "3.91",
+        "answer_format": "Float",
+        "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          12
+        ],
+        "question": "What multiple of the 2014 e-commerce sales was achieved in 2018?"
+      },
+      "input_sha256": "5fc4fe3cb776a52b5196afe50d14b31add5d80b9eb7a9e07f19cd4df120cc10c",
+      "group": "single",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "2fdd6bd6a3fff46644eecf1128c315d697b3bae74b8fd7c779d31fc4e954fc47",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0416.json",
+      "baseline_trace_sha256": "942a7bdab5fef6888b1daaa7dd6b68b792f26abe4d8fb4443cebd1d7ab939b75",
+      "pages": [
+        2,
+        1,
+        14
+      ]
+    },
+    {
+      "sample_id": "mmlb-0433",
+      "split": "confirm",
+      "input": {
+        "answer": "Dog",
+        "answer_format": "Str",
+        "doc_id": "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+        "doc_type": "Tutorial/Workshop",
+        "evidence_pages": [
+          58,
+          60,
+          61
+        ],
+        "question": "Which animal did the detector ultimately recognize the person as?"
+      },
+      "input_sha256": "3fef064072d0bbba2ead4057b95576373a9a7944fbd79cb8720aafa24450e1fd",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "42f38d4e7ed34621a5b946407ad1cec1e8f610d38076ada036805b2c83821936",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0433.json",
+      "baseline_trace_sha256": "aba8e84ff6ea46ae399152c2b3f9242ecb05fb7183c4b8b626648f51d6bd111d",
+      "pages": [
+        57,
+        3,
+        36
+      ]
+    },
+    {
+      "sample_id": "mmlb-0497",
+      "split": "confirm",
+      "input": {
+        "answer": "21",
+        "answer_format": "Int",
+        "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          5
+        ],
+        "question": "What's the average value of all orange bars in the chart about the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic?"
+      },
+      "input_sha256": "4e02586c079e778505d3e2fbddbf2cb2aac72a2db6e84bd58b7f0882e4927549",
+      "group": "single",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "30a7daaa7ab23da0e0f1a8880ed5cec639831b1c317eafe928e80c98525778cf",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0497.json",
+      "baseline_trace_sha256": "66a28c1cdfffa25bac688cfd5f60f70be0d7d4cc976077f618bd1fdc92455174",
+      "pages": [
+        19,
+        22,
+        14
+      ]
+    },
+    {
+      "sample_id": "mmlb-0556",
+      "split": "confirm",
+      "input": {
+        "answer": "['OCBC', 'citibank', 'DBS']",
+        "answer_format": "List",
+        "doc_id": "StudentSupport_Guidebook.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [
+          34
+        ],
+        "question": "What is the bank names shown in the figure of this document?"
+      },
+      "input_sha256": "e459bdfa9ffdc8fae02b9f6152dc301e8ed6288c589724078a53e9885d2f022c",
+      "group": "single",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "3d8274e955cc633c25d100fff3d8d87fa90437335d6659adef1fb0e033004bf0",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0556.json",
+      "baseline_trace_sha256": "d23043bce3af0fd351c28e492f5fb94c4db605db1141e1b4787a188635c4c6be",
+      "pages": [
+        37,
+        31,
+        19
+      ]
+    },
+    {
+      "sample_id": "mmlb-0602",
+      "split": "confirm",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [],
+        "question": "What percentage of respondents of the sector in which 15% are doing promotions to customers over cellphone use wifi at stores?\n"
+      },
+      "input_sha256": "8832a8b156502a3e3a24a7cb201a64725d7007747adac51a9149e00b78855a49",
+      "group": "NA",
+      "stratum": "NA_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "e5aadbdf5875f5b1b8b9aa68689bc312bc38f23f66674b1be89fd125d448f99f",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0602.json",
+      "baseline_trace_sha256": "75b5a12f0e89a604762a17dac71e4ab2b796eb93dfbc9e699dde6f15503c5bf0",
+      "pages": [
+        12,
+        13,
+        37
+      ]
+    },
+    {
+      "sample_id": "mmlb-0666",
+      "split": "confirm",
+      "input": {
+        "answer": "after",
+        "answer_format": "Str",
+        "doc_id": "owners-manual-2170416.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [
+          7,
+          8
+        ],
+        "question": "In the \"Before Using Your Refrigerator\" Section, \"Installing it properly\" is the step before or after the step \"Plugging it in\"? "
+      },
+      "input_sha256": "45e9273e16c64614a304c86ae0e353a05fab7f39bc5f04d6405d218421048cdc",
+      "group": "multi",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "dad1431fac688e5430607320b03ab1312d4c1c022f07aefc9794469b276a0945",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0666.json",
+      "baseline_trace_sha256": "f838a2f8da578fb8205274fbff6ddad778888bd9a88ee02b1d39a4c09b7cf75a",
+      "pages": [
+        4,
+        9,
+        28
+      ]
+    },
+    {
+      "sample_id": "mmlb-0688",
+      "split": "confirm",
+      "input": {
+        "answer": "3",
+        "answer_format": "Int",
+        "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          7,
+          34
+        ],
+        "question": "How many charts are related to mudslinging?"
+      },
+      "input_sha256": "dc0d567037d9a13c5d82ba74bb458014bfe41f21dcb65cd186bfc4d79d1ebce1",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "failed",
+      "baseline_result_sha256": "d4b29f86481da41a37663cae91fb83cc845564d8f1768c807a29fff46b8da769",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0688.json",
+      "baseline_trace_sha256": "7cbb692f771bb95e9e46aeac0613fddc18d228d300d2f412f115dddfb75b904d",
+      "pages": [
+        9,
+        3,
+        19
+      ]
+    },
+    {
+      "sample_id": "mmlb-0742",
+      "split": "confirm",
+      "input": {
+        "answer": "Not answerable",
+        "answer_format": "None",
+        "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [],
+        "question": "How many percent of Airbus focused tweets are in English?"
+      },
+      "input_sha256": "09b8747fc2790ab6c080d41ba3b97a55108a147a47de77de3d04f966953ff07c",
+      "group": "NA",
+      "stratum": "NA_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "97fd065d84903029fecdc93dec570cc78039ed50340acaa084b414fd2e9d3937",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0742.json",
+      "baseline_trace_sha256": "9fc4a0ace587953295224620032f5e5e73909fcb0dc1d6b1f5cc7fdba19a460b",
+      "pages": [
+        18,
+        14,
+        19
+      ]
+    },
+    {
+      "sample_id": "mmlb-0821",
+      "split": "confirm",
+      "input": {
+        "answer": "4548",
+        "answer_format": "Int",
+        "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+        "doc_type": "Research report / Introduction",
+        "evidence_pages": [
+          21,
+          29
+        ],
+        "question": "How many U.S. adults express their opinions on if social media provides an accurate picture of how society feels about important issues? "
+      },
+      "input_sha256": "e8093557287948c27c4e81e1ae3fd2015668bdc16e5499e6f4b0c95f1f077cf8",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "d851f755e20f73749572c1b767c5d0068c2e128696621a4c11efc18fb5dc493b",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0821.json",
+      "baseline_trace_sha256": "ed68ef9bb8082e3c952a0e2a4bf052c7bfde3065d8696e7adc3bb94c888a39a2",
+      "pages": [
+        24,
+        25,
+        6
+      ]
+    },
+    {
+      "sample_id": "mmlb-0905",
+      "split": "confirm",
+      "input": {
+        "answer": "6",
+        "answer_format": "Int",
+        "doc_id": "stereo_headset.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [
+          51,
+          52,
+          53
+        ],
+        "question": "How many figures are provided in Pages 51-53?\n"
+      },
+      "input_sha256": "7dbf09ee88759068fc78ace5f37647ddcdd445770fb156ec3deb728131dd9506",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "b5aa87b15510de546ecb3f0c6d29f0cd50bc6f640e1e0ed8da5c18ce74b3dbeb",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0905.json",
+      "baseline_trace_sha256": "897731c9243adabe1a8db36052dc2c67aff75cb114664096b06c9de7a28cacec",
+      "pages": [
+        117,
+        31,
+        18
+      ]
+    },
+    {
+      "sample_id": "mmlb-0941",
+      "split": "confirm",
+      "input": {
+        "answer": "Blue",
+        "answer_format": "Str",
+        "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+        "doc_type": "Financial report",
+        "evidence_pages": [
+          0
+        ],
+        "question": "WHAT IS ITC LIMITED LOGO COLOR?"
+      },
+      "input_sha256": "13bd59e9e393e24d49b46e9201afc09fbbecdd37a5d2ed2537454e53e0419b46",
+      "group": "unannotated",
+      "stratum": "answerable_correct",
+      "baseline_score": 1,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "65c0acb794223e34a41ebf4d4baca486e8530a0538ccfc183412c938ac685b01",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0941.json",
+      "baseline_trace_sha256": "e92467ec24aec65c06f911b92ed03c3ebb91cef3bb04c1fb3dafe9004cb9c32f",
+      "pages": [
+        1,
+        3,
+        13
+      ]
+    },
+    {
+      "sample_id": "mmlb-0956",
+      "split": "confirm",
+      "input": {
+        "answer": "18",
+        "answer_format": "Int",
+        "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+        "doc_type": "Brochure",
+        "evidence_pages": [
+          2,
+          18,
+          19
+        ],
+        "question": "On what page does the first part end?"
+      },
+      "input_sha256": "578e115177a41c57da4a894ac91e664a9b4dbcd68f55f1f01c249ac90f241fcb",
+      "group": "multi",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "f1ad2cd33bf518e1379904048a14b1e3003cbe00138f8039cd41af50a76ca0cb",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0956.json",
+      "baseline_trace_sha256": "eca1c80351568a44b0afa2f769a10bc65c9aa3181779711b3275448e5a5462e4",
+      "pages": [
+        45,
+        42,
+        11
+      ]
+    },
+    {
+      "sample_id": "mmlb-0993",
+      "split": "confirm",
+      "input": {
+        "answer": "6",
+        "answer_format": "Int",
+        "doc_id": "Guide-for-international-students-web.pdf",
+        "doc_type": "Guidebook",
+        "evidence_pages": [
+          3
+        ],
+        "question": "How many social media accounts does NTU have?"
+      },
+      "input_sha256": "5e044f558e7aed8bb4281c754cc197d338a1f18812633d7f3f5405ed1439507b",
+      "group": "single",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "f32dcd4982a0bc5b989141262d643758f5cbde4a8c8a9423aa5fef4faeb474bc",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0993.json",
+      "baseline_trace_sha256": "00e0a153a7d205d2c7b8a5edf2ca1b7c025db1105f01e73764c12464daa422e2",
+      "pages": [
+        33,
+        43,
+        36
+      ]
+    },
+    {
+      "sample_id": "mmlb-1006",
+      "split": "confirm",
+      "input": {
+        "answer": "4",
+        "answer_format": "Int",
+        "doc_id": "2021-Apple-Catalog.pdf",
+        "doc_type": "Brochure",
+        "evidence_pages": [
+          22
+        ],
+        "question": "Regarding macbook high security solution, which numbers of features are not presented in the illustration?"
+      },
+      "input_sha256": "bd25d16c15bbda46874b3c8bcda8a27b5f139f904fa31468754ca6935f1155f6",
+      "group": "single",
+      "stratum": "answerable_wrong",
+      "baseline_score": 0,
+      "baseline_execution_status": "success",
+      "baseline_result_sha256": "1300e4c55cd99cd4bcddc04d88ae6be04b27fe7c270a876a6fa13302525a9f84",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-1006.json",
+      "baseline_trace_sha256": "bb51180e78a33c4f5a349aa22edb37b6242c6629c232706f6c5cc9fa3f385ada",
+      "pages": [
+        19,
+        21,
+        24
+      ]
+    }
+  ],
+  "reviewed72_sha256": "504fe45e774c495b4050c1ccd5fc2a0837d28b432e22038de1706441bdf31429",
+  "baseline_results_sha256": "6e68fe6772bfc490613be3e882b0ae027919494aa1d8c691e1441f8b1a8987ca",
+  "baseline_scores_sha256": "6871dd9eec215534c26efeab2d15157d3a25e330c1e5c34ac4dabb58cfb81f59"
+}

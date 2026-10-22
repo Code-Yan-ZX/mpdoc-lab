@@ -1,0 +1,51 @@
+--- ag2ai_SimpleDoc_d31a960/modules/step02_page_retrieval.py
++++ mpdoc_lab_T021/modules/step02_page_retrieval.py
+@@ -62,7 +62,8 @@
+     
+     return parser.parse_args()
+ 
+-def query_llm_for_page_retrieval(question, page_summaries, model_name, client, max_tokens, prompt_file):
++def query_llm_for_page_retrieval(question, page_summaries, model_name, client, max_tokens, prompt_file,
++                                 temperature=0.6, formatted_summaries_override=None):
+     """
+     Sends a query and page summaries to the LLM to retrieve relevant pages.
+ 
+@@ -73,6 +74,9 @@
+         client: The API client wrapper.
+         max_tokens (int): Maximum tokens for response.
+         prompt_file (str): Path to the prompt template file.
++        temperature (float): LLM temperature.
++        formatted_summaries_override (str): If provided, use this string directly
++            instead of building from page_summaries dict (enables score injection).
+ 
+     Returns:
+         openai.ChatCompletionMessage: The response from the LLM.
+@@ -82,10 +86,13 @@
+         prompt = f.read()
+ 
+     # Format page summaries into a structured string
+-    formatted_summaries = ""
+-    for page_num, page_data in sorted(page_summaries.items(), key=lambda x: int(x[0])):
+-        if "summary" in page_data and page_data["summary"]:
+-            formatted_summaries += f"Page {page_num}: {page_data['summary']}\n\n"
++    if formatted_summaries_override is not None:
++        formatted_summaries = formatted_summaries_override
++    else:
++        formatted_summaries = ""
++        for page_num, page_data in sorted(page_summaries.items(), key=lambda x: int(x[0])):
++            if "summary" in page_data and page_data["summary"]:
++                formatted_summaries += f"Page {page_num}: {page_data['summary']}\n\n"
+ 
+     # Format the prompt with the page summaries and user question
+     prompt = prompt.format(PAGE_SUMMARIES=formatted_summaries, USER_QUERY=question)
+@@ -104,8 +111,8 @@
+                     "content": prompt
+                 }
+             ],
+-            temperature=0.6,
+-            top_p=0.95,
++            temperature=temperature,
++            top_p=0.95 if temperature > 0 else 1.0,
+             extra_body={"top_k": 20, "min_p": 0}, # , "chat_template_kwargs": {"enable_thinking": False}
+             max_tokens=adjusted_max_tokens,
+             # reasoning_effort='none',

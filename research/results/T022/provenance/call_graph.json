@@ -1,0 +1,126 @@
+{
+  "executed_t021_sdp": [
+    [
+      "src/t021/worker.py",
+      "src/t021/transport.py:install"
+    ],
+    [
+      "src/t021/worker.py",
+      "src/t021/baselines.py:run_one"
+    ],
+    [
+      "src/t021/baselines.py:_load",
+      "ROOT/agent/retriever_agent.py"
+    ],
+    [
+      "src/t021/baselines.py:_load",
+      "ROOT/agent/reasoning_agent.py"
+    ],
+    [
+      "src/t021/baselines.py:_load",
+      "ROOT/pipeline/groupchat_controller.py:create_groupchat"
+    ],
+    [
+      "ROOT/pipeline/groupchat_controller.py",
+      "ROOT/agent/retriever_agent.py:custom_generate_reply"
+    ],
+    [
+      "ROOT/agent/retriever_agent.py",
+      "ROOT/modules/step02_page_retrieval.py:query_llm_for_page_retrieval"
+    ],
+    [
+      "ROOT/modules/step02_page_retrieval.py",
+      "ROOT/prompts/page_retrieval_prompt.txt"
+    ],
+    [
+      "ROOT/agent/retriever_agent.py",
+      "data/MMLongBench/query_top_pages/top_pages_k30_full.json"
+    ],
+    [
+      "ROOT/agent/retriever_agent.py",
+      "ART/mmlb/qwen35_9b/summaries/*.json"
+    ],
+    [
+      "ROOT/pipeline/groupchat_controller.py",
+      "ROOT/agent/reasoning_agent.py:custom_generate_reply"
+    ],
+    [
+      "ROOT/agent/reasoning_agent.py",
+      "ROOT/modules/step03_target_page_qa.py"
+    ],
+    [
+      "ROOT/modules/step03_target_page_qa.py",
+      "ROOT/prompts/doc_qa_prompt.txt"
+    ],
+    [
+      "ROOT/modules/step03_target_page_qa.py",
+      "data/MMLongBench/documents/*.pdf"
+    ],
+    [
+      "ROOT/agent/{retriever,reasoning}_agent.py",
+      "ROOT/utils/openai_helper.py:initialize_client"
+    ],
+    [
+      "src/t021/baselines.py:_patch_simpledoc",
+      "src/t021/response.py:postprocess_answer (agent during original generation)"
+    ],
+    [
+      "same frozen raw (offline)",
+      "src/t021_revision/response.py (current v2 final-only extraction)"
+    ]
+  ],
+  "executed_t021_sd": "Same normal imports relative to ART/SimpleDoc; source checkout d31a960, live CPU ColQwen2.5 query scoring and official summary resource; no local ordinary runner.",
+  "not_t021_sdp": [
+    "pipeline/run_simpledoc_chat.py CLI entry",
+    "pipeline/run_simpledoc_plus_chat.py",
+    "pipeline/groupchat_plus_controller.py",
+    "agent/retriever_plus_agent.py",
+    "agent/reasoning_plus_agent.py",
+    "modules/step03_target_page_qa_plus.py",
+    "modules/simpledoc_plus/hooks.py",
+    "modules/simpledoc_plus/verifier.py"
+  ],
+  "separate_plus_static_call_graph": [
+    [
+      "pipeline/run_simpledoc_plus_chat.py",
+      "pipeline/groupchat_plus_controller.py"
+    ],
+    [
+      "pipeline/groupchat_plus_controller.py",
+      "agent/retriever_plus_agent.py"
+    ],
+    [
+      "pipeline/groupchat_plus_controller.py",
+      "agent/reasoning_plus_agent.py"
+    ],
+    [
+      "agent/retriever_plus_agent.py",
+      "modules/step02_page_retrieval.py"
+    ],
+    [
+      "agent/retriever_plus_agent.py",
+      "modules/simpledoc_plus/hooks.py:apply_post_retrieval_hooks"
+    ],
+    [
+      "agent/reasoning_plus_agent.py",
+      "modules/step03_target_page_qa_plus.py"
+    ],
+    [
+      "pipeline/run_simpledoc_plus_chat.py",
+      "modules/simpledoc_plus/verifier.py:PostHocVerifier (configuration dependent)"
+    ]
+  ],
+  "active_adapters": [
+    "physical page image/label alignment preserving selected order and removing invalid/duplicate labels",
+    "model transport max_tokens16384/native thinkingfalse/context131072",
+    "CPU live encoder for sd only",
+    "original parser during agent control; terminal-only v2 extraction offline"
+  ],
+  "not_enabled": [
+    "MaxSim score injection",
+    "force-top5 MaxSim",
+    "MaxSim budget replacement",
+    "plus verifier/reranker/local expansion"
+  ],
+  "evidence": "Static import graph plus frozen source bytes plus retained per-sample events/configuration; broad dependency inventory does not assert all files executed."
+}

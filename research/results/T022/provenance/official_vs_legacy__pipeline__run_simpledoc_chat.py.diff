@@ -1,0 +1,99 @@
+--- ag2ai_SimpleDoc_d31a960/pipeline/run_simpledoc_chat.py
++++ mpdoc_lab_T021/pipeline/run_simpledoc_chat.py
+@@ -1,10 +1,13 @@
+ import os
+ import json
++import gc
+ import argparse
+ from tqdm import tqdm
+ from types import SimpleNamespace
+ 
+-from groupchat_controller import create_groupchat
++from autogen import GroupChat, GroupChatManager
++from agent.retriever_agent import RetrieverAgent
++from agent.reasoning_agent import ReasoningAgent
+ 
+ 
+ def parse_arguments():
+@@ -27,9 +30,27 @@
+     parser.add_argument("--text_only", action="store_true", default=False)
+     parser.add_argument("--max_iter", type=int, default=3)
+     parser.add_argument("--max_pages", type=int, default=10)
++    parser.add_argument("--max_call_retries", type=int, default=3,
++                        help="T010 PATCH: per-LLM-call retries in Retriever/Reasoning agents (1 disables retry)")
+     parser.add_argument("--max_page_retrieval", type=int, default=30)
+     parser.add_argument("--cache_seed", type=int, default=123, help="Seed for OpenAI cache")
+     parser.add_argument("--use_embedding_based_retrieval", action="store_true", default=True)
++    parser.add_argument("--query_top_pages_file", type=str, default="",
++                        help="Path to pre-computed query->top_pages cache JSON (bypasses live ColQwen)")
++    parser.add_argument("--use_maxsim_scores", action="store_true", default=False,
++                        help="Inject ColQwen MaxSim relevance scores into page selection prompt")
++    parser.add_argument("--force_top5_maxsim", action="store_true", default=False,
++                        help="Force-include top-5 MaxSim pages into selected pages (requires --use_maxsim_scores)")
++    parser.add_argument("--maxsim_budget_replace", action="store_true", default=False,
++                        help="Fixed-budget VGDA control: keep the page count equal to the LLM selection "
++                             "size, but replace the lowest-MaxSim selected pages with the highest-MaxSim "
++                             "candidate pages (requires --use_maxsim_scores). Reviewer 2, major point 3.")
++    parser.add_argument("--colqwen_url", type=str, default="http://127.0.0.1:8001",
++                        help="Base URL of the ColQwen embedding server (used with --use_maxsim_scores)")
++    parser.add_argument("--retrieval_temperature", type=float, default=0.6,
++                        help="Temperature for retrieval LLM (default 0.6, set 0 for deterministic)")
++    parser.add_argument("--embeddings_dir", type=str, default="data/MMLongBench/embeddings",
++                        help="Directory containing pre-computed ColQwen page embeddings")
+     return parser.parse_args()
+ 
+ 
+@@ -54,16 +75,28 @@
+         all_results = []
+         processed_inputs = set()
+ 
+-    # # Run each sample through the GroupChat pipeline
+-    # all_results = []
++    # Create agents once to avoid memory leak from repeated agent creation
++    retriever = RetrieverAgent(args)
++    reasoner = ReasoningAgent(args)
++
++    def _custom_selector(last, groupchat):
++        if last is None:
++            return retriever
++        return reasoner if last == retriever else retriever
+ 
+     for sample in tqdm(samples, desc="Running SimpleDoc Chat"):
+         sample_key = json.dumps(sample, sort_keys=True)
+         if sample_key in processed_inputs:
+-            print("Yes")
+             continue
+-        manager = create_groupchat(args)
+-        chat_result = manager.initiate_chat(message={"content": json.dumps(sample)}, recipient=manager.groupchat.agents[0])
++        groupchat = GroupChat(
++            agents=[retriever, reasoner],
++            messages=[],
++            max_round=args.max_iter
++        )
++        groupchat.select_speaker = _custom_selector
++
++        manager = GroupChatManager(groupchat=groupchat, llm_config=False)
++        chat_result = manager.initiate_chat(message={"content": json.dumps(sample)}, recipient=retriever)
+ 
+         reasoning_reply = None
+         retriever_output = None
+@@ -79,7 +112,7 @@
+ 
+             if reasoning_reply and retriever_output:
+                 break
+-        
++
+         try:
+             parsed_reasoning = json.loads(reasoning_reply)
+             final_answer_clean = parsed_reasoning.get("final_answer", reasoning_reply)
+@@ -99,6 +132,10 @@
+         with open(args.output_file, "w", encoding="utf-8") as f:
+             json.dump(all_results, f, indent=2, ensure_ascii=False)
+ 
++        # Release per-iteration objects
++        del manager, groupchat, chat_result
++        gc.collect()
++
+     print(f"All results saved to {args.output_file}")
+ 
+ if __name__ == "__main__":

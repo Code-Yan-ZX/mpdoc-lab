@@ -1,0 +1,11 @@
+--- mpdoc_lab_root/agent/retriever_agent.py
++++ mpdoc_lab_T021/agent/retriever_agent.py
+@@ -157,7 +157,7 @@
+ 
+     import time as _time
+     import traceback as _tb
+-    max_retries = 3
++    max_retries = max(1, int(getattr(agent.args, "max_call_retries", 3)))  # T010 PATCH: configurable, default unchanged (3)
+     llm_response = None
+     for _attempt in range(max_retries):
+         try:

@@ -1,0 +1,60 @@
+--- ag2ai_SimpleDoc_d31a960/agent/reasoning_agent.py
++++ mpdoc_lab_T021/agent/reasoning_agent.py
+@@ -23,6 +23,8 @@
+     question = msg["question"]
+     doc_id = msg["doc_id"]
+     retrieved_pages = msg["relevant_pages"]
++    if getattr(agent.args, "max_pages", 0) > 0 and len(retrieved_pages) > agent.args.max_pages:
++        retrieved_pages = retrieved_pages[:agent.args.max_pages]
+     document_summary = msg.get("document_summary", "")
+ 
+     print(f"[ReasoningAgent] Triggered for question: {question}")
+@@ -44,20 +46,34 @@
+     )
+     print(f"[ReasoningAgent] Retrieved {len(images)} images for doc_id: {doc_id}")
+ 
+-    print(f"[ReasoningAgent] Sending query to model: {agent.args.qa_model}")
+-    llm_response = query_llm_with_images(
+-        question,
+-        images,
+-        agent.args.qa_model,
+-        agent.client,
+-        agent.args.max_tokens_qa,
+-        agent.args.qa_prompt_file,
+-        retrieved_pages,
+-        page_texts,
+-        document_summary,
+-        args=agent.args,
+-        client_img=agent.client_img
+-    )
++    import time as _time
++    import traceback as _tb
++    llm_response = None
++    max_retries = max(1, int(getattr(agent.args, "max_call_retries", 3)))  # T010 PATCH: configurable, default unchanged (3)
++    for _attempt in range(max_retries):
++        try:
++            llm_response = query_llm_with_images(
++                question,
++                images,
++                agent.args.qa_model,
++                agent.client,
++                agent.args.max_tokens_qa,
++                agent.args.qa_prompt_file,
++                retrieved_pages,
++                page_texts,
++                document_summary,
++                args=agent.args,
++                client_img=agent.client_img
++            )
++        except Exception as _exc:
++            print(f"[ReasoningAgent] VLM error (attempt {_attempt+1}/{max_retries}): {_exc}")
++            _tb.print_exc()
++            llm_response = None
++        if llm_response is not None:
++            break
++        if _attempt < max_retries - 1:
++            print(f"[ReasoningAgent] VLM returned None, retrying ({_attempt+2}/{max_retries})...")
++            _time.sleep(5)
+ 
+     if llm_response:
+         answer, response_type = postprocess_answer(llm_response)
