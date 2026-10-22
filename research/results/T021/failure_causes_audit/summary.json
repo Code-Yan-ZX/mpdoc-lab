@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "created_local": "2026-10-22T14:04:10.431575+08:00",
+  "purpose": "Read-only structural failure audit; no generation, judging, result edits, or correctness claims.",
+  "candidate_definition": "Original final finish_reason=stop; one unclosed opening scratchpad; complete line-anchored answer/not_answerable block at the output suffix, allowing only page-tag footers; no analysis tags inside its body. Candidates require review before any offline extraction amendment.",
+  "classification_order": [
+    "exception",
+    "final_output_length",
+    "empty_qa_transport_error",
+    "last_explicit_query_after_any_terminal",
+    "strict_terminal_suffix_candidate",
+    "terminal_followed_by_more_analysis",
+    "other_missing_terminal"
+  ],
+  "notes": [
+    "Cause counts are mutually exclusive observations, not proof of answer correctness.",
+    "Question completion_tokens sum multiple calls; last_qa_completion_tokens comes from the matching physical response.",
+    "all_final_truncated includes successful rows; failed_final_truncated counts failures only.",
+    "A query at the preserved chat boundary does not prove that further retrieval would solve the question.",
+    "All successful rows are also scanned for repeated/nested lexical analysis tags, multiple terminal blocks, protocol tags/analysis cues in extracted answers, and final length.",
+    "Success review flags can include quoted tags or legitimate content; they require extraction review and never automatically change scores."
+  ],
+  "methods": {
+    "sd": {
+      "total": 1091,
+      "failed": 122,
+      "failed_common200": 28,
+      "causes_all": {
+        "explicit_terminal_suffix_offline_recovery_candidate": 17,
+        "query_update_at_chat_boundary": 81,
+        "final_output_length": 19,
+        "context_overflow_empty_qa": 2,
+        "http_500_empty_qa": 2,
+        "other_exception": 1
+      },
+      "causes_common200": {
+        "explicit_terminal_suffix_offline_recovery_candidate": 3,
+        "query_update_at_chat_boundary": 19,
+        "final_output_length": 4,
+        "context_overflow_empty_qa": 1,
+        "http_500_empty_qa": 1
+      },
+      "failed_final_truncated": 19,
+      "all_final_truncated": 19,
+      "all_traces_read_for_extraction_review": 1091,
+      "successful_rows_flagged_for_extraction_review": 19,
+      "successful_review_flag_counts": {
+        "lexical_repeated_analysis_openers": 12,
+        "lexical_nested_analysis_tags": 3,
+        "multiple_line_anchored_terminal_blocks": 9
+      },
+      "successful_final_truncated_ids": [],
+      "request_errors_all": {
+        "context_overflow": 2,
+        "http_500": 2
+      },
+      "samples_with_request_errors": {
+        "context_overflow": [
+          "mmlb-0618",
+          "mmlb-1072"
+        ],
+        "http_500": [
+          "mmlb-0619",
+          "mmlb-1083"
+        ]
+      },
+      "recovery_candidate_ids": [
+        "mmlb-0024",
+        "mmlb-0406",
+        "mmlb-0462",
+        "mmlb-0108",
+        "mmlb-0183",
+        "mmlb-0210",
+        "mmlb-0231",
+        "mmlb-0267",
+        "mmlb-0284",
+        "mmlb-0408",
+        "mmlb-0503",
+        "mmlb-0573",
+        "mmlb-0601",
+        "mmlb-0693",
+        "mmlb-0794",
+        "mmlb-1007",
+        "mmlb-1086"
+      ],
+      "query_boundary_qa_counts": {
+        "1": 81
+      },
+      "query_boundary_chat_max_round_counts": {
+        "3": 81
+      },
+      "query_boundary_with_post_qa_retrieval": 81,
+      "query_boundary_visible_outside_analysis": 79
+    },
+    "sdp": {
+      "total": 1091,
+      "failed": 113,
+      "failed_common200": 27,
+      "causes_all": {
+        "final_output_length": 27,
+        "query_update_at_chat_boundary": 69,
+        "explicit_terminal_suffix_offline_recovery_candidate": 17
+      },
+      "causes_common200": {
+        "final_output_length": 8,
+        "query_update_at_chat_boundary": 14,
+        "explicit_terminal_suffix_offline_recovery_candidate": 5
+      },
+      "failed_final_truncated": 27,
+      "all_final_truncated": 27,
+      "all_traces_read_for_extraction_review": 1091,
+      "successful_rows_flagged_for_extraction_review": 11,
+      "successful_review_flag_counts": {
+        "multiple_line_anchored_terminal_blocks": 5,
+        "lexical_repeated_analysis_openers": 7,
+        "lexical_nested_analysis_tags": 2
+      },
+      "successful_final_truncated_ids": [],
+      "request_errors_all": {
+        "http_500": 1
+      },
+      "samples_with_request_errors": {
+        "http_500": [
+          "mmlb-1072"
+        ]
+      },
+      "recovery_candidate_ids": [
+        "mmlb-0102",
+        "mmlb-0564",
+        "mmlb-0721",
+        "mmlb-0846",
+        "mmlb-0860",
+        "mmlb-0131",
+        "mmlb-0169",
+        "mmlb-0310",
+        "mmlb-0378",
+        "mmlb-0547",
+        "mmlb-0656",
+        "mmlb-0680",
+        "mmlb-0710",
+        "mmlb-0758",
+        "mmlb-0945",
+        "mmlb-0986",
+        "mmlb-1089"
+      ],
+      "query_boundary_qa_counts": {
+        "1": 69
+      },
+      "query_boundary_chat_max_round_counts": {
+        "3": 69
+      },
+      "query_boundary_with_post_qa_retrieval": 69,
+      "query_boundary_visible_outside_analysis": 68
+    },
+    "docmemo": {
+      "total": 1091,
+      "failed": 140,
+      "failed_common200": 27,
+      "causes_all": {
+        "explicit_terminal_suffix_offline_recovery_candidate": 55,
+        "read_timeout_exception": 12,
+        "query_update_at_chat_boundary": 52,
+        "complete_terminal_followed_by_more_analysis": 2,
+        "final_output_length": 19
+      },
+      "causes_common200": {
+        "explicit_terminal_suffix_offline_recovery_candidate": 11,
+        "read_timeout_exception": 1,
+        "query_update_at_chat_boundary": 13,
+        "complete_terminal_followed_by_more_analysis": 2
+      },
+      "failed_final_truncated": 19,
+      "all_final_truncated": 21,
+      "all_traces_read_for_extraction_review": 1091,
+      "successful_rows_flagged_for_extraction_review": 60,
+      "successful_review_flag_counts": {
+        "lexical_repeated_analysis_openers": 56,
+        "lexical_nested_analysis_tags": 18,
+        "multiple_line_anchored_terminal_blocks": 24,
+        "final_length": 2,
+        "extracted_answer_contains_protocol_tags": 1,
+        "extracted_answer_contains_analysis_cue": 1
+      },
+      "successful_final_truncated_ids": [
+        "mmlb-0577",
+        "mmlb-0605"
+      ],
+      "request_errors_all": {
+        "read_timeout": 58
+      },
+      "samples_with_request_errors": {
+        "read_timeout": [
+          "mmlb-0024",
+          "mmlb-0043",
+          "mmlb-0062",
+          "mmlb-0069",
+          "mmlb-0072",
+          "mmlb-0075",
+          "mmlb-0079",
+          "mmlb-0091",
+          "mmlb-0107",
+          "mmlb-0110",
+          "mmlb-0121",
+          "mmlb-0162",
+          "mmlb-0166",
+          "mmlb-0195",
+          "mmlb-0241",
+          "mmlb-0281",
+          "mmlb-0298",
+          "mmlb-0376",
+          "mmlb-0388",
+          "mmlb-0392",
+          "mmlb-0437",
+          "mmlb-0532",
+          "mmlb-0693",
+          "mmlb-0763",
+          "mmlb-0781",
+          "mmlb-0864",
+          "mmlb-0945",
+          "mmlb-0970",
+          "mmlb-1004",
+          "mmlb-1011",
+          "mmlb-1061",
+          "mmlb-1075"
+        ]
+      },
+      "recovery_candidate_ids": [
+        "mmlb-0024",
+        "mmlb-0405",
+        "mmlb-0548",
+        "mmlb-0550",
+        "mmlb-0564",
+        "mmlb-0571",
+        "mmlb-0628",
+        "mmlb-0638",
+        "mmlb-0721",
+        "mmlb-0889",
+        "mmlb-1016",
+        "mmlb-0002",
+        "mmlb-0047",
+        "mmlb-0062",
+        "mmlb-0079",
+        "mmlb-0087",
+        "mmlb-0116",
+        "mmlb-0130",
+        "mmlb-0136",
+        "mmlb-0148",
+        "mmlb-0151",
+        "mmlb-0212",
+        "mmlb-0248",
+        "mmlb-0283",
+        "mmlb-0297",
+        "mmlb-0306",
+        "mmlb-0308",
+        "mmlb-0342",
+        "mmlb-0441",
+        "mmlb-0513",
+        "mmlb-0543",
+        "mmlb-0547",
+        "mmlb-0565",
+        "mmlb-0573",
+        "mmlb-0641",
+        "mmlb-0652",
+        "mmlb-0663",
+        "mmlb-0665",
+        "mmlb-0726",
+        "mmlb-0746",
+        "mmlb-0747",
+        "mmlb-0764",
+        "mmlb-0771",
+        "mmlb-0792",
+        "mmlb-0813",
+        "mmlb-0825",
+        "mmlb-0874",
+        "mmlb-0887",
+        "mmlb-0912",
+        "mmlb-0969",
+        "mmlb-0975",
+        "mmlb-1008",
+        "mmlb-1040",
+        "mmlb-1045",
+        "mmlb-1089"
+      ],
+      "query_boundary_qa_counts": {
+        "1": 52
+      },
+      "query_boundary_chat_max_round_counts": {
+        "3": 52
+      },
+      "query_boundary_with_post_qa_retrieval": 52,
+      "query_boundary_visible_outside_analysis": 52
+    },
+    "doclens": {
+      "total": 200,
+      "failed": 1,
+      "failed_common200": 1,
+      "causes_all": {
+        "final_output_length": 1
+      },
+      "causes_common200": {
+        "final_output_length": 1
+      },
+      "failed_final_truncated": 1,
+      "all_final_truncated": 1,
+      "all_traces_read_for_extraction_review": 200,
+      "successful_rows_flagged_for_extraction_review": 0,
+      "successful_review_flag_counts": {},
+      "successful_final_truncated_ids": [],
+      "request_errors_all": {
+        "context_overflow": 10
+      },
+      "samples_with_request_errors": {
+        "context_overflow": [
+          "mmlb-0464",
+          "mmlb-0872"
+        ]
+      },
+      "recovery_candidate_ids": [],
+      "query_boundary_qa_counts": {},
+      "query_boundary_chat_max_round_counts": {},
+      "query_boundary_with_post_qa_retrieval": 0,
+      "query_boundary_visible_outside_analysis": 0
+    }
+  },
+  "sources": {
+    "common200": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/common200.jsonl",
+      "bytes": 89141,
+      "sha256": "c7030bc3967a47961c79932677300565b5255690232937b705c5175e0a33d51f"
+    },
+    "sd_results": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd/results.jsonl",
+      "bytes": 3315528,
+      "sha256": "ac72d31d1d4fec84952db0b0ef43a734b0fcbb0cef4ae5c66c9298e3bce5a1e3"
+    },
+    "sd_requests": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd/requests.jsonl",
+      "bytes": 15079010,
+      "sha256": "343d53daf882ab91c1999d1a3391246c400c063f190d259fa6e4cf4409ad0c8c"
+    },
+    "sdp_results": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sdp/results.jsonl",
+      "bytes": 3317350,
+      "sha256": "2acec27ccf6cd72bbc8e9a6dc163cf1188d125095a4a09aa5ababef854405ef8"
+    },
+    "sdp_requests": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sdp/requests.jsonl",
+      "bytes": 14648229,
+      "sha256": "d49de7a2c47b9b758d28140197ca4d85aefba4f736540beb4fce2cb6c4420c33"
+    },
+    "docmemo_results": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/docmemo/results.jsonl",
+      "bytes": 4033010,
+      "sha256": "d7609e0c139b3a351afbce24405d38617483275987d93f171bf8b7ab17c22e48"
+    },
+    "docmemo_requests": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/docmemo/requests.jsonl",
+      "bytes": 12151016,
+      "sha256": "c482eef67391f2befffbc2e394dbab98de2a02133a3a84d7994e7689d5ea8219"
+    },
+    "doclens_results": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/doclens/results.jsonl",
+      "bytes": 807606,
+      "sha256": "9c9b481baf6354fbc616f6cf59315de57f8722db9346e152ccc3b943bb9dc4ac"
+    },
+    "doclens_requests": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/doclens/requests.jsonl",
+      "bytes": 13978118,
+      "sha256": "12a9b63e984bdc0535f79031e11ea73ce24672a52f61d8d0592666cd39566a9c"
+    },
+    "src/t021/response.py": {
+      "path": "/home/yzx/doct/mpdoc-lab/src/t021/response.py",
+      "sha256": "65ce8e48b748b6d3c77ae3ae425ad9996d2d3d2a4bf220e9249528cf425c4d00"
+    },
+    "src/t021/baselines.py": {
+      "path": "/home/yzx/doct/mpdoc-lab/src/t021/baselines.py",
+      "sha256": "d99abc7b8269b5a5147c43c8d3cbb236fe1590f9e62a3567e090dd2d02a48d4f"
+    },
+    "src/t021/worker.py": {
+      "path": "/home/yzx/doct/mpdoc-lab/src/t021/worker.py",
+      "sha256": "12a4b3d2abc001863212afebde2a93894b0bc8508dac438258cf0753b58d27fb"
+    },
+    "research/results/T021/run_freeze.json": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/run_freeze.json",
+      "sha256": "473f786543d06845ced459ef6556d50a7d90f21a7502de62776c667b83d2ee0f"
+    }
+  },
+  "script_sha256": "be7ea86960e83dc11ccab1dd761c23f424dc9c3d45d0b936a02f5c681d00258f",
+  "cases_sha256": "d344192f6e0650d09a95ad970ff75be35cfae66cb0bbe70958a3a0ae27e64b07"
+}
