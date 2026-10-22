@@ -1,4 +1,4 @@
-"""Render the complete T029 statistics as a reviewable report (no API calls).
+"""Render the complete T029 statistics as a reviewable draft (no API calls).
 
 This formatter does not select an arm, change a score, or compute inferential
 statistics. It refuses to format incomplete or unresolved experiment results.
@@ -67,7 +67,7 @@ def render(metrics):
     work_dm = effects['pair:work_minus_DocMemo']
     lines = [
         '# T029 Report — 全1091题双卡受控归因：SDP相对SD与DocMemo', '',
-        '- Status: DONE',
+        '- Status: PARTIAL（数值已齐；因果解释、固定事实病例和独立终审完成后才改DONE）',
         '- 生成源码发布点：083b8ce；完整生成冻结见freeze.json；评分修订与冻结见grading_freeze.json。',
         '- GPUs used / wall time: GPU1、GPU2；两卡会话精确占用见runtime_completion_gpu1.json及runtime_completion_gpu2.json。', '',
         '## SUMMARY', '',
@@ -80,7 +80,7 @@ def render(metrics):
         table(['端点', '实际臂', '正确数', '准确率', '执行失败'], key_rows), '',
         table(['对比（前者−后者）', '救/损', '净题数', '差pp', '95%文档聚类CI',
                '97.5%家族CI', '精确McNemar p', 'Holm p'], pair_rows), '',
-        '两项主比较使用97.5% Bonferroni区间与两项Holm校正；其他对比和全部模块项为探索性逐项95%区间。文档聚类bootstrap为20000次，seed=20261029；同一视图的所有臂使用相同抽样。', '',
+        '两项主比较使用97.5% Bonferroni区间与两项Holm校正；其他对比和全部模块项为探索性逐项95%区间。文档聚类bootstrap为20000次，seed=20261029；同一视图的所有臂使用相同抽样。McNemar是未做文档聚类校正的传统配对检验，文档相关由聚类bootstrap区间处理；区间条件于本次已实现输出，不包含新seed或裁判随机性的全部变化。', '',
         '数值来源：[metrics.json](../results/T029/metrics.json)、[逐题分数和展开项](../results/T029/per_case_contributions.csv)。复算命令：`python -m src.t029.analyze`；独立核验：`python -m src.t029.independent_statistics`。', '',
         '### 相对SD：摘要S、候选C、9页上限P', '',
         'S1替换为DocMemo预处理的既有页摘要；C1替换为旧本地候选缓存；P1增加9页硬帽。其余原SD选页和QA代码、生成预算保持共同配置。S是生产资源包，不等于摘要长度，也不能拆称PDF文字或关闭thinking的独立贡献。', '',
