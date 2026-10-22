@@ -1,0 +1,50 @@
+{
+  "live": false,
+  "session": {
+    "pid": 2703272,
+    "start_ticks": 267382231,
+    "pgid": 2703272,
+    "command": [
+      "/home/yzx/doct/artifacts/envs/mpdoc/bin/python3.10",
+      "/home/yzx/doct/artifacts/envs/mpdoc/bin/vllm",
+      "serve",
+      "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+      "--served-model-name",
+      "docmemo-model",
+      "--max-model-len",
+      "131072",
+      "--gpu-memory-utilization",
+      ".80",
+      "--max-num-seqs",
+      "8",
+      "--max-num-batched-tokens",
+      "8192",
+      "--limit-mm-per-prompt",
+      "{\"image\":512}",
+      "--trust-remote-code",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8046"
+    ],
+    "wrapper_pid": 2703237,
+    "wrapper_identity": {
+      "start_ticks": 267382142,
+      "pgid": 2703236,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-m",
+        "src.t021_revision.runtime",
+        "serve"
+      ]
+    },
+    "gpu": 2,
+    "port": 8046,
+    "launched_unix": 1792649467.7796752,
+    "gpu_before": "0, 18052, 100\n1, 17690, 100\n2, 17, 0\n",
+    "state": "released",
+    "stopped_unix": 1792651265.9834788,
+    "occupied_seconds": 1798.2038044929504,
+    "exit_code": 0
+  }
+}

@@ -1,6 +1,6 @@
 # T021：终答抽取修订与小规模执行验证
 
-日期：2026-10-22。同raw重抽与变化答案重评已完成；固定16次QA小试运行中。原T021全部生成、判分、成本与冻结源码保持原字节。
+日期：2026-10-22。同raw重抽、变化答案重评及固定16次QA小试均已完成，GPU2已释放。原T021全部生成、判分、成本与冻结源码保持原字节。小试未确认通用的轮次/截断修复，未扩大重生成范围。
 
 ## SUMMARY
 
@@ -28,6 +28,13 @@
 
 来源：`revision_v2/analysis/{metrics_old,metrics_new,old_new_comparison,paired_common200}.json`及逐题`formal/*/{results,changes,scores}.jsonl`。原全量和共同200分母分别固定；不得把DocLens子集和其他方法全量直接排名。
 
+| 方法及正式范围 | 修订可答题 | 修订不可答题 |
+|---|---:|---:|
+| SD，1091 | 495/847（58.44%） | 133/244（54.51%） |
+| SDP，1091 | 532/847（62.81%） | 132/244（54.10%） |
+| DocMemo，1091 | 538/847（63.52%） | 106/244（43.44%） |
+| DocLens，200 | 98/155（63.23%） | 35/45（77.78%） |
+
 ## COSTS
 
 重抽没有新生成或额外GPU服务。原生成字段、页数、调用和耗时逐条保留，不再次计费。重评新增112个实际gpt-6-luna请求，全部成功且usage已知：输入26088、输出5338 tokens；并发HTTP耗时和1742.993秒，裁判实际墙钟147.419秒，二者分开报告。旧9个裁判探针复用，无新增探针。小试的生成/GPU/裁判成本另外报告，不并入同raw修订。
@@ -36,7 +43,22 @@
 
 小试身份与16份载荷在生成前冻结；四个真实length case各新16k/32k同seed配对，两个正常stop对照仅32k，六个query边界case只在已算好的第二次选页上补一次原问题QA。最多16次新QA、360448输出tokens，未启动新全量生成。12题的旧QA载荷、图片和文本重建与原请求逐字一致；4对新请求仅max_tokens不同。
 
-**小试尚待最终16条完成与同提示裁判核验，本节不提前宣称修复。** 续读仅检验缺少的一次阅读，不能声称完整循环控制器已修好。实际请求核查表明六个query case中3个重复原检索载荷、2个真实传入改写查询、1个update与原问题逐字相同而不可区分；冻结plan的返回字段相等标志不能替代实际HTTP证据，附加核查不改plan或已发载荷。
+小试已完成，以下正确数均来自原gpt-6-luna/同提示词，不由执行agent自判：
+
+| 小试组 | 新QA | 显式终答 | 正确 | 实际输出tokens |
+|---|---:|---:|---:|---:|
+| 4个旧length，新16k | 4 | 4/4 | 1/4 | 12338 |
+| 同4题同seed，新32k | 4 | 2/4 | 0/4 | 68741 |
+| 正常stop对照，32k | 2 | 2/2 | 2/2 | 2025 |
+| query边界后补一次QA，16k | 6 | 4/6 | 2/6 | 6211 |
+
+16次生成全部HTTP成功；16次容量检查全通过，最大prompt+输出预算96655<131072。实际输入275309、输出89315 tokens，均已知。GPU2独立会话实际占用1798.204秒（含加载和实验准备等待），运行并发3；会话结束后GPU2为17 MiB/0%，释放记录`pilot/runtime_completion.json`。小试判分精确复用4个历史同文本raw判分、2个同case同答别名，仅新增10个实际裁判请求：输入2471、输出299 tokens，HTTP耗时和39.568秒，0新探针、0未决。旧生成与旧判分成本不重复收费。
+
+**未确认把输出上限统一提高到32k能修复截断。** 四个旧length在新16k下均已完整结束，而32k有两题反复分析至32768；不能只按旧length身份推断所需预算。即使新16k/32k配对使用同seed，动态批处理等因素仍可能造成输出不逐字相同，本次小样本不能证明预算的因果损害或准确率规律。
+
+**未确认单纯增加轮数能修复导航后的事实回答。** 续读只检验缺少的一次阅读，六题中四题形成终答、两题仍继续query，裁判仅两题正确；不能声称完整循环控制器已修好。实际请求核查表明六个query case中3个重复原检索载荷、2个真实传入改写查询、1个update与原问题仅在首尾空白外逐字相同而不可区分；冻结plan的模型返回字段相等标志不能替代实际HTTP证据，附加核查不改plan或已发载荷。需要先在小样本核验真实query传递、有效新页/事实及停止条件，而不是批量重跑202条query样本。
+
+逐题载荷、raw、finish及usage见`pilot/{plan,summary}.json`、`pilot/{requests,results}.jsonl`；真实检索输入见`pilot/query_propagation_audit.json`；小试判分与来源见`pilot/grading/{plan,summary}.json`及`scores.jsonl`。6个预留确认case未运行，未因开发小试结果自动扩样。
 
 执行修复范围清单保留在`reuse_inventory_summary.json`、`unresolved_execution_inventory.jsonl`：3147条已有明确终答可以继续复用（不代表事实全对）；326条仍有执行/格式问题，分为194条明确导航、68条最终length、47条歧义格式、17条缺QA返回。它们是待处理路径，**不是已决定重跑326题**。先复用候选、选页、图片和raw，等待相应策略通过小试，再确定最小生成范围；当前不统一扩大32k、不混合补错题成绩、不扩全量。
 
@@ -62,6 +84,9 @@ python3 -B -m unittest src.t021_revision.test_response -v
 "$TASK_PY" -m src.t021_revision.inventory
 "$TASK_PY" -m src.t021_revision.audit_query_propagation
 "$TASK_PY" -m src.t021_revision.pilot verify
+"$TASK_PY" -m src.t021_revision.grade_pilot prepare
+# 首次需运行pilot/grading/plan.json中绑定的frozen_judge_command；已完成则不会重复调用。
+"$TASK_PY" -m src.t021_revision.grade_pilot finish
 ```
 
 `score`仅首次为变化答案发新请求，已有有效或完整已落盘响应会精确复用；其他重抽/统计命令均为CPU核查。小试新raw与大载荷在`/home/yzx/doct/artifacts/T021_revision/pilot_v1/`，仓库保留固定载荷/物理请求hash与路径。
