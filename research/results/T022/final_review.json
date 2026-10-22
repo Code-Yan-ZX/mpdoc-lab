@@ -1,0 +1,137 @@
+{
+  "version": "T022_final_report_independent_review_v1",
+  "status": "PASS",
+  "reviewer": "diagnostic_b",
+  "reviewed_utc": "2026-10-22T08:04:11.093013+00:00",
+  "scope": "Read-only comparison of main report, saved judge scores, generation/judge ledgers, preregistered protocol, six-case mechanism review, analysis/decision and release records. No new answer judgments.",
+  "report_path": "research/reports/T022_report.md",
+  "report_sha256": "8e088fda65f59be1a7160e7219b0e7e704a50ddb738b22a2043b8b0435abd92e",
+  "checked_artifact_sha256": {
+    "research/results/T022/pilot/analysis.json": "c6e421d18d800c37b992a46b2a417d5000622e6d8c2cf7e88a25aa29dc3177df",
+    "research/results/T022/pilot/decision.json": "03672c9708d57671fc0979731c0fba6814c508bb54488c57f487927d0a60b91c",
+    "research/results/T022/pilot/development_fact_review.json": "8968ac2e32f2edacea16f9f81f7024c87ad9ca7351f74500ac26c56c45685dc1",
+    "research/results/T022/pilot/scores.jsonl": "ec4b125b9247b6ea6176fc8fcf0591d28d5680d99230266b3e0678c0aff3d3f1",
+    "research/results/T022/pilot/requests.jsonl": "6f2a7bcb66f5d314d81df3188ff76a74a151ead0dca29d24a424fe770deac63b",
+    "research/results/T022/pilot/judge_requests.jsonl": "8403604894edade3a6f152033f31eff811f6562ed6905b8f704b6f63577decd8",
+    "research/protocols/T022_fact_first_pilot.md": "2eb89667e21fd18b3dc13c0450fff571b7b0cc29cae0636feb24faeaf115b5fa"
+  },
+  "checks_passed": 30,
+  "checks": [
+    "all_scores_resolved_binary",
+    "dev_ordinary_count_matches_analysis",
+    "dev_fact_first_count_matches_analysis",
+    "dev_paired_p_matches_analysis",
+    "confirm_ordinary_count_matches_analysis",
+    "confirm_fact_first_count_matches_analysis",
+    "confirm_paired_p_matches_analysis",
+    "twenty_four_unique_confirm_document_clusters",
+    "independently_recomputed_CI",
+    "reported_primary_numbers",
+    "reported_regressions_and_descriptive_baseline",
+    "cost_ordinary_prompt_tokens",
+    "cost_ordinary_completion_tokens",
+    "cost_ordinary_http_seconds",
+    "cost_ordinary_image_exposures",
+    "cost_fact_first_prompt_tokens",
+    "cost_fact_first_completion_tokens",
+    "cost_fact_first_http_seconds",
+    "cost_fact_first_image_exposures",
+    "144_completed_generation_calls",
+    "one_first_stage_length",
+    "judge_reuse_alias_cost_accounting",
+    "only_preregistered_p_gate_fails",
+    "six_predesignated_fact_cases_and_no_B_exclusive_fact",
+    "frozen_sources_remain_unchanged",
+    "18_protected_baseline_files_unchanged",
+    "GPU_released_and_reported_duration",
+    "full_default_audit_passed",
+    "report_retains_negative_result_and_design_limits",
+    "report_corrected_historical_reuse_wording"
+  ],
+  "recount": {
+    "dev": {
+      "n": 12,
+      "ordinary_correct": 4,
+      "fact_first_correct": 5,
+      "wins": 1,
+      "losses": 0,
+      "p_two_sided": 1,
+      "baseline_correct": 4,
+      "regressions": {
+        "ordinary": 1,
+        "fact_first": 1
+      },
+      "subgroups": {
+        "answerable": {
+          "ordinary": 3,
+          "fact_first": 4
+        },
+        "NA": {
+          "ordinary": 1,
+          "fact_first": 1
+        }
+      }
+    },
+    "confirm": {
+      "n": 24,
+      "ordinary_correct": 7,
+      "fact_first_correct": 9,
+      "wins": 3,
+      "losses": 1,
+      "p_two_sided": 0.625,
+      "baseline_correct": 9,
+      "regressions": {
+        "ordinary": 5,
+        "fact_first": 3
+      },
+      "subgroups": {
+        "answerable": {
+          "ordinary": 2,
+          "fact_first": 3
+        },
+        "NA": {
+          "ordinary": 5,
+          "fact_first": 6
+        }
+      },
+      "cluster_bootstrap95_fraction": [
+        -0.08333333333333333,
+        0.25
+      ]
+    }
+  },
+  "generation_costs": {
+    "ordinary": {
+      "calls": 72,
+      "prompt_tokens": 368321,
+      "completion_tokens": 11814,
+      "http_seconds": 399.9402873516083,
+      "image_exposures": 108
+    },
+    "fact_first": {
+      "calls": 72,
+      "prompt_tokens": 380988,
+      "completion_tokens": 23586,
+      "http_seconds": 702.4955167770386,
+      "image_exposures": 108
+    }
+  },
+  "judge_accounting": {
+    "score_rows": 72,
+    "historical_reused_rows": 14,
+    "unique_historical_raws": 9,
+    "newly_judged_rows": 58,
+    "physical_new_judge_requests": 41,
+    "physical_new_judge_completions": 41,
+    "same_case_answer_alias_rows": 17,
+    "prompt_tokens": 6814,
+    "completion_tokens": 1172,
+    "http_seconds": 1126.517976374831
+  },
+  "blocking_findings": [],
+  "resolved_wording_note": "14 reused score rows correspond to 9 distinct historical raw judgments; the main report now states both quantities.",
+  "conclusion": "Reported numbers and limits agree with recorded data and preregistered gates. The bounded fact-first configuration did not pass statistical confirmation; no stable method gain or full-dataset expansion is claimed.",
+  "new_model_calls": 0,
+  "new_judge_calls": 0,
+  "existing_artifacts_modified": false
+}

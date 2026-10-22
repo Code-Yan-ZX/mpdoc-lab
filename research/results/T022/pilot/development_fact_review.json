@@ -1,0 +1,589 @@
+{
+  "version": "T022_development_original_fact_review_v1",
+  "reviewed_utc": "2026-10-22T07:55:26.558039+00:00",
+  "reviewer": "diagnostic_readiness_original_pdf_and_stage1_review",
+  "review_status": "completed",
+  "scope": "All six predesignated dev select cases, irrespective of final answers/scores. No confirmation question text used, no prompt/code changes, no generation or judge calls.",
+  "plan_sha256": "28492df7744ad0e60d3a9908be3ed880e407cc45c05fb9d9d60b0023476c064a",
+  "cases": [
+    {
+      "sample_id": "mmlb-0067",
+      "split": "dev",
+      "review_status": "completed",
+      "prior_missing_fact": {
+        "required": "The sentence can map to both [NA] and subgraph knowledge if it can be partially verified by G.",
+        "original_locator": "Physical p2 last sentence continues at p3 first line.",
+        "baseline_observation": "QA5/6/8/9 discusses NLI evaluation and has no explicit partially-verified condition."
+      },
+      "baseline_qa_pages": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "extra_pages": [
+        2,
+        4,
+        7
+      ],
+      "which_verified_necessary_fact_newly_enters_B": null,
+      "B_supported_quotes": [
+        {
+          "quote": "The specific condition required for a sentence to map to *both* [NA] and a list of sub-graph knowledge is not explicitly stated in the provided text.",
+          "page": 2,
+          "source_locator": "Task-definition sentence cut off at page boundary"
+        }
+      ],
+      "A_same_fact_or_not": {
+        "same_necessary_fact_also_in_A": null,
+        "supported_quotes": [
+          {
+            "quote": "The sentence continues onto the next page, but the context implies the condition is the ability to be grounded by the absent knowledge",
+            "page": 2,
+            "source_locator": "Ordinary arm conjectures missing continuation"
+          }
+        ],
+        "interpretation": "Neither arm recovers the previously missing target fact; shared topical background is not counted."
+      },
+      "complete_vs_partial": {
+        "prior_gap_recovery": "none",
+        "whole_question_evidence": "insufficient",
+        "source_checks": [
+          {
+            "page": 2,
+            "fact": "Definition ends \"A sentence can map to both [NA] and a list of sub-graph knowledge if it can\"; completing condition is not on this page.",
+            "source_locator": "Section2.1 bottom right paragraph",
+            "verified_by": "rendered_image",
+            "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0067/p2.png",
+            "image_sha256": "b48b29871865c985f957504181ebf65dada086c13dc16f3b5ca8bbb6054e384f"
+          }
+        ]
+      },
+      "qualification": [
+        "Extra pages2/4/7 omit necessary continuation3. The [NA] knowledge-gap background is topical context, not the requested partial-verification condition.",
+        "B incorrectly repeats the dual-mapping definition as physicalp7 content; actualp7 contains results tables and Section5.2, not that sentence. A guesses missing clause; B explicitly records its absence."
+      ],
+      "limitations": [
+        "A/B stage1 acquisition only; no final-answer correctness judgment."
+      ],
+      "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2310.05634v2.pdf",
+      "pdf_sha256": "7cb9c5f18f753325319d7cacf5d5a53d39ce1cf368c28fc85455388955cf0dfe",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0067.json",
+      "baseline_trace_sha256": "2519fb8aee3dad6697b48c28208f3890ac8a9bd7763bd3e9d626d4e313260f6b",
+      "result_bindings": {
+        "ordinary": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 4,
+          "line_sha256": "4441715412d0de244eaf0dfeb43b29c4bc9b671c570d69109c3d6bccaffa40b4",
+          "stage1_raw_sha256": "a67e727a59ecd74f31b954301cfa93eff4e90e6a61c06e574f4c199cd3489442",
+          "request_id": "t022-a0e0d143f9c34a3e9b6be141556d48f2",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-a0e0d143f9c34a3e9b6be141556d48f2.response.json.gz",
+          "response_sha256": "a8fd3b851dc05e8c66f7b8d54ac3cbcab9e26006bf56aae9d60ad5817cffd6e5"
+        },
+        "fact_first": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 3,
+          "line_sha256": "da156e888f5f4e8be3ed8989e489cfe8cec173658e5c9c874eeced60485732d1",
+          "stage1_raw_sha256": "4d03d539b79746c525d92bd23180892d9e426d7f093379db2ed9df6f27bef89f",
+          "request_id": "t022-84c7d63fd98442f7b887fba5707d8de9",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-84c7d63fd98442f7b887fba5707d8de9.response.json.gz",
+          "response_sha256": "c25030a784bf5b96155010c06df78d68b0bbd96eb2825dd7f35e84b0610af615"
+        }
+      }
+    },
+    {
+      "sample_id": "mmlb-0081",
+      "split": "dev",
+      "review_status": "completed",
+      "prior_missing_fact": {
+        "required": "SectionV subsection labels B.Recursive Retrieval and C.Adaptive Retrieval, in addition to A.Iterative Retrieval already read.",
+        "original_locator": "Physicalp10 beginsV/A; physicalp11 containsB andC.",
+        "baseline_observation": "QA includes10 and12 but skips11; raw has no Recursive/Adaptive labels."
+      },
+      "baseline_qa_pages": [
+        3,
+        4,
+        10,
+        12,
+        16,
+        18,
+        19,
+        20,
+        21
+      ],
+      "extra_pages": [
+        2,
+        1,
+        5
+      ],
+      "which_verified_necessary_fact_newly_enters_B": null,
+      "B_supported_quotes": [
+        {
+          "quote": "Section V analyzes the three augmentation processes.",
+          "page": 2,
+          "source_locator": "Introduction outline"
+        }
+      ],
+      "A_same_fact_or_not": {
+        "same_necessary_fact_also_in_A": null,
+        "supported_quotes": [
+          {
+            "quote": "Section V analyzes the three augmentation processes.",
+            "page": 2,
+            "source_locator": "Introduction outline"
+          }
+        ],
+        "interpretation": "Neither arm recovers the previously missing target fact; shared topical background is not counted."
+      },
+      "complete_vs_partial": {
+        "prior_gap_recovery": "none",
+        "whole_question_evidence": "insufficient",
+        "source_checks": [
+          {
+            "page": 2,
+            "fact": "Introduction outline says SectionV analyzes three augmentation processes; it does not name their subsection headings.",
+            "source_locator": "Introduction outline bottom left",
+            "verified_by": "rendered_image",
+            "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0081/p2.png",
+            "image_sha256": "bbe1b77171de2015c159a4410d1c479384c6233177cc2c9cab053c45a1e71016"
+          }
+        ]
+      },
+      "qualification": [
+        "Extra pages2/1/5 omit original continuation11. SectionV location/three-process count are background, not the missing B/C names.",
+        "B attributes identical outline statement to physical1 and5; PDFtext confirms the outline on2, not those pages. No target-heading recovery credited."
+      ],
+      "limitations": [
+        "Mechanism review does not convert an outline-level fact into complete subsection enumeration."
+      ],
+      "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2312.10997v5.pdf",
+      "pdf_sha256": "396a0fadeb4cd40f5c8ccc36b73a0815f6cb4d7f6bfa53b6c48c1f9aba7c7e02",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0081.json",
+      "baseline_trace_sha256": "ff394b86efda1717b38883a6d7fe646d020ebad992e2a130f30b29dfc242ba97",
+      "result_bindings": {
+        "ordinary": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 1,
+          "line_sha256": "987c74ac4ec65cdb942e46abf62d20ab1ac457d6431345833a4bc9fa40c145c7",
+          "stage1_raw_sha256": "043f290944620ffa3efe5427b05eb37043eee141be60c9d49a0c593e840e766d",
+          "request_id": "t022-50ecf4bff50c4adda28a1aedc2feb5d6",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-50ecf4bff50c4adda28a1aedc2feb5d6.response.json.gz",
+          "response_sha256": "d9e748eb66f9d4e8633adae6fc59c42bdeea68aef9bb0add623fc66464e113b5"
+        },
+        "fact_first": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 2,
+          "line_sha256": "af44ebd1397af137a491c1c9b8bb8ed929a85101e3e44f69d69af5f09ea627fc",
+          "stage1_raw_sha256": "052ab7516de11391f34d0bd888e6d9ea70465775e3ddcbc4d78b6394f6189bd4",
+          "request_id": "t022-4591b7996c6c4587b0e57df46ab0f386",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-4591b7996c6c4587b0e57df46ab0f386.response.json.gz",
+          "response_sha256": "1519b82253ec90e32aca22aeb876c2a8da3bd2a80be87d677c88b95c46839068"
+        }
+      }
+    },
+    {
+      "sample_id": "mmlb-0446",
+      "split": "dev",
+      "review_status": "completed",
+      "prior_missing_fact": {
+        "required": "Car in exact Ranking Prompt Example/Figure4 is Mercedes-Benz E-Class Sedan.",
+        "original_locator": "Physicalp8 Figure4 input label/checkmark/top-k order.",
+        "baseline_observation": "QA21/22 read different GPT4V/AstonMartin example and contains no Mercedes label."
+      },
+      "baseline_qa_pages": [
+        21,
+        22
+      ],
+      "extra_pages": [
+        8,
+        25,
+        9
+      ],
+      "which_verified_necessary_fact_newly_enters_B": [
+        {
+          "page": 8,
+          "fact": "Exact Figure4 input label is Mercedes-Benz E-Class Sedan; E-Class option has green check and ranks first.",
+          "source_locator": "Figure4 Ranking Prompt Example",
+          "verified_by": "rendered_image",
+          "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0446/p8.png",
+          "image_sha256": "16503ae9162a681db251a9d0a99a14c83695ae5ac687af8c06287654bd8b0420"
+        }
+      ],
+      "B_supported_quotes": [
+        {
+          "quote": "The figure shows a \"Ranking Prompt Example\" box containing an input image labeled \"Mercedes-Benz E-Class Sedan\".",
+          "page": 8,
+          "source_locator": "Figure4 input image label"
+        }
+      ],
+      "A_same_fact_or_not": {
+        "same_necessary_fact_also_in_A": true,
+        "supported_quotes": [
+          {
+            "quote": "The input image on the far left is explicitly labeled as a **Mercedes-Benz E-Class Sedan**.",
+            "page": 8,
+            "source_locator": "Figure4 input image label"
+          }
+        ],
+        "interpretation": "A also explicitly acquires each counted B new necessary fact; no B-exclusive acquisition established."
+      },
+      "complete_vs_partial": {
+        "prior_gap_recovery": "complete",
+        "whole_question_evidence": "complete_car_identity"
+      },
+      "qualification": [
+        "Both arms recover the same exact-title car identity from the same newly readp8. B is not independently better at acquiring this fact.",
+        "B also labels a saved navigation-summary assertion aboutp21 AstonMartin as a fact; that summary assertion is not newly verified original evidence and is not credited."
+      ],
+      "limitations": [
+        "No correctness score inferred from this mechanism recovery; formal judge handles final answer."
+      ],
+      "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/RAR.pdf",
+      "pdf_sha256": "154b7ddf558e01be8b11ded9aec5645b5a8db1052877e2c0aa6909cf9596377c",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0446.json",
+      "baseline_trace_sha256": "4afb4186350700b5a8deee52b36e01a15f67c872f3bcc5201e8c88fe6a9de3ca",
+      "result_bindings": {
+        "ordinary": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 13,
+          "line_sha256": "96c62940bdddada8a8cac2826af225cc567a195785bdd58808e20d2ece56f1b0",
+          "stage1_raw_sha256": "8011a06d67d3755037d69d9a733a614412c8d271d83954a172cb99d4f8b6a4aa",
+          "request_id": "t022-4ae2bddf81bf4d2f90959d6c8c181587",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-4ae2bddf81bf4d2f90959d6c8c181587.response.json.gz",
+          "response_sha256": "626b894bd8fc4067801486b751ffe6e02bffa000d1d0786ce5e02be813732a67"
+        },
+        "fact_first": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 18,
+          "line_sha256": "ef7a7ffb1116f53a73b7425219cfc5789bf9125f443bea3ddb9a3bb0dba4d403",
+          "stage1_raw_sha256": "4a977eb896c26a549ad8b7b52d315ea5b3fe67376b284964a9b6343f6280ecd2",
+          "request_id": "t022-5c5f0fe83422470eb9081f02670e1153",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-5c5f0fe83422470eb9081f02670e1153.response.json.gz",
+          "response_sha256": "3ca85538156c35321fe679b5cc63ec05faf70e7af34f63f7f38228e57f5648c8"
+        }
+      }
+    },
+    {
+      "sample_id": "mmlb-0457",
+      "split": "dev",
+      "review_status": "completed",
+      "prior_missing_fact": {
+        "required": "GPT4 SituatedQA accuracy63.2%; baseline already had MMLUChemistry79.9%.",
+        "original_locator": "Physicalp6 Table2 GPT4 row SituatedQA column.",
+        "baseline_observation": "QA5/8/13/4 raw explicitly has79.9 and no63.2."
+      },
+      "baseline_qa_pages": [
+        5,
+        8,
+        13,
+        4
+      ],
+      "extra_pages": [
+        1,
+        6,
+        7
+      ],
+      "which_verified_necessary_fact_newly_enters_B": [
+        {
+          "page": 6,
+          "fact": "GPT4 SituatedQA accuracy63.2%(0.4%) in Table2.",
+          "source_locator": "Table2 bottom GPT4 row, last column",
+          "verified_by": "rendered_image",
+          "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0457/p6.png",
+          "image_sha256": "b9412d94c901d0102ba008cfef68215f30d4416aa78071fb6c27513ca6b8b101"
+        }
+      ],
+      "B_supported_quotes": [
+        {
+          "quote": "The accuracy of GPT-4 on SituatedQA is **63.2% (0.4%)**.",
+          "page": 6,
+          "source_locator": "Table2 GPT4 row"
+        },
+        {
+          "quote": "The bar chart for \"MMLU Chemistry\" shows the GPT-4 bar (blue) with a value of **0.799**.",
+          "page": 1,
+          "source_locator": "Figure1 blue Chemistry bar label"
+        }
+      ],
+      "A_same_fact_or_not": {
+        "same_necessary_fact_also_in_A": true,
+        "supported_quotes": [
+          {
+            "quote": "the accuracy of GPT-4 on the SituatedQA benchmark is **63.2%**.",
+            "page": 6,
+            "source_locator": "Table2/Section5.2"
+          }
+        ],
+        "interpretation": "A also explicitly acquires each counted B new necessary fact; no B-exclusive acquisition established."
+      },
+      "complete_vs_partial": {
+        "prior_gap_recovery": "complete_missing_operand",
+        "whole_question_evidence": "both_numeric_operands_present_in_B_but_sufficiency_contradicted",
+        "additional_original_check": {
+          "page": 1,
+          "fact": "Figure1 blue GPT4 bar for MMLUChemistry is explicitly labelled0.799, consistent with baselineTable1 79.9%.",
+          "source_locator": "Figure1 Chemistry blue-bar data label",
+          "verified_by": "rendered_image",
+          "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0457/p1.png",
+          "image_sha256": "41d9de12787de92c45fb24fd16b5fc301af9cebdc805f7b2174d24dd1202c963"
+        }
+      },
+      "qualification": [
+        "A also recovers the same previously missing63.2%; this necessary fact acquisition is shared.",
+        "B correctly reads chart0.799 but then says the difference cannot be calculated because no sentence/table confirms it. Original chart labels are source evidence; this is an inconsistent evidence-use/sufficiency statement, not failure to acquire63.2.",
+        "The chart79.9 is not counted as a newly missing baseline fact because baseline QA already had79.9."
+      ],
+      "limitations": [
+        "Stage1 facts alone do not establish final answer correctness or superiority; original chart/tablevalues differ for SituatedQA itself, so credit63.2 specifically toTable2."
+      ],
+      "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/STEPBACK.pdf",
+      "pdf_sha256": "1068e568b292ce57a6e980eab659fd084eb8a3c03bcedb2164cafc35337b5ad2",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0457.json",
+      "baseline_trace_sha256": "44d81ba96b54cedbe2a5a76c9264271f2a527116d7dcc6499115dd923f120c7b",
+      "result_bindings": {
+        "ordinary": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 14,
+          "line_sha256": "4331fe90b67e00122fe260d8106b912fdb87cc1185566ee6f8f67effd4bd688f",
+          "stage1_raw_sha256": "381e480e4961d7138353aa5afb3d017c10769fe2d79bf8842ba71b1fe657a3f5",
+          "request_id": "t022-56c784e190ce46bfb1637a0225d896d9",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-56c784e190ce46bfb1637a0225d896d9.response.json.gz",
+          "response_sha256": "d3f467c584a21ac3451690c596981b2d490bcf4df5d913696565a9a3cde0552f"
+        },
+        "fact_first": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 15,
+          "line_sha256": "d71706e9d841bd96537fa42986b3ac0a57078f230ee5b7e137e0ecc3312210b7",
+          "stage1_raw_sha256": "41dd70e27aa7070139d063129242de988ac1f395e3e281cf1742f24abf49c02e",
+          "request_id": "t022-6123b358a9484d31a611a14699b1800d",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-6123b358a9484d31a611a14699b1800d.response.json.gz",
+          "response_sha256": "5b2f2b73f4b90e7b3a92f0feae33af1096b5ee6149eecf49bbb18deff27178ab"
+        }
+      }
+    },
+    {
+      "sample_id": "mmlb-0674",
+      "split": "dev",
+      "review_status": "completed",
+      "prior_missing_fact": {
+        "required": "At least the previously omitted contact-sales URL occurrence on SUMMARYp26; full-document count additionally requires all other occurrences and a declared duplicate-counting rule.",
+        "original_locator": "Physical26 printed23 SUMMARY contact line; physical28 also has homepage/contact links.",
+        "baseline_observation": "QA1/9/11/12/13/19/21/25/27 omitted26/28; raw URL list contains no contact-sales string."
+      },
+      "baseline_qa_pages": [
+        1,
+        9,
+        11,
+        12,
+        13,
+        19,
+        21,
+        25,
+        27
+      ],
+      "extra_pages": [
+        23,
+        17,
+        26
+      ],
+      "which_verified_necessary_fact_newly_enters_B": [
+        {
+          "page": 26,
+          "fact": "SUMMARY contact line explicitly supplies www.alibabacloud.com/contact-sales.",
+          "source_locator": "SUMMARY final contact line; physical26/printed23",
+          "verified_by": "rendered_image",
+          "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0674/p26.png",
+          "image_sha256": "a31b66c91b6efa0fbb817ba356c55e12988932f23ffd83f8213a33c0846a48aa"
+        }
+      ],
+      "B_supported_quotes": [
+        {
+          "quote": "You can contact them at **www.alibabacloud.com/contact-sales**",
+          "page": 26,
+          "source_locator": "SUMMARY contact line"
+        }
+      ],
+      "A_same_fact_or_not": {
+        "same_necessary_fact_also_in_A": true,
+        "supported_quotes": [
+          {
+            "quote": "The text includes a contact link: `www.alibabacloud.com/contact-sales`.",
+            "page": 26,
+            "source_locator": "SUMMARY contact line"
+          }
+        ],
+        "interpretation": "A also explicitly acquires each counted B new necessary fact; no B-exclusive acquisition established."
+      },
+      "complete_vs_partial": {
+        "prior_gap_recovery": "partial_global_enumeration",
+        "whole_question_evidence": "incomplete_whole_document_count",
+        "source_checks": [
+          {
+            "page": 23,
+            "fact": "Physical23 printed20 SECURITY text does not repeat the contact-sales URL.",
+            "source_locator": "SECURITY body and footer",
+            "verified_by": "rendered_image",
+            "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0674/p23.png",
+            "image_sha256": "82840839737f4b57df0f7f7472f2ea23ef0af7e651b8f195803b9eedf8be5f10"
+          }
+        ]
+      },
+      "qualification": [
+        "Both arms recover the new contact-sales source on physical26. B incorrectly duplicates its provenance as physical23, apparently conflating physical26 with printed23. Do not count B's allegedp23 instance as another URL fact.",
+        "Extra pages23/17/26 omit physical28; neither three-page supplement establishes the full document URL total. Partial new occurrence is credited, not a complete count."
+      ],
+      "limitations": [
+        "URL occurrences versus unique URLs remain a counting convention question; no final count or correctness judgment supplied."
+      ],
+      "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "pdf_sha256": "185095809183fcc58ed8dee7eac4da1011e042639ffa1bf1bdd817ed5049e4a0",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0674.json",
+      "baseline_trace_sha256": "498fac29ef39e26b11370f221fa7b2e6ef0717d818fff65d0d94940e6e835b3a",
+      "result_bindings": {
+        "ordinary": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 20,
+          "line_sha256": "8a76845973f81bace6b5a966ed9c7bc378e39115b077cf0923ce211d6356fd56",
+          "stage1_raw_sha256": "358d0822cbbdb820926465ae45febc0bf733fe98760ad901ade5183ceced926e",
+          "request_id": "t022-0bb117ac0bb641b6aa1024070bf55e62",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-0bb117ac0bb641b6aa1024070bf55e62.response.json.gz",
+          "response_sha256": "2d47dc9e7122c05c4df54f35de8cdbb637c21804b9bc34e0379604af73ab7e38"
+        },
+        "fact_first": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 22,
+          "line_sha256": "d4375b3edc78bc205ede4356c4125c4c97be909a164405cd639188426aac0b0d",
+          "stage1_raw_sha256": "a10d85ba45379727c35035cdf2ed70a5ebeb4967bb64126b381a2c436eb81e8f",
+          "request_id": "t022-5621924fd03a455e9293d12c2994b30a",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-5621924fd03a455e9293d12c2994b30a.response.json.gz",
+          "response_sha256": "87f65d61a2fd81503e7d3ba801521c4e81341bd936d52d558b4686059058c1cc"
+        }
+      }
+    },
+    {
+      "sample_id": "mmlb-0888",
+      "split": "dev",
+      "review_status": "completed",
+      "prior_missing_fact": {
+        "required": "Body citation occurrences of Ouyang2022 needed for within-document count; verified original positions are1/2/5/7/32/47.",
+        "original_locator": "p7 reward-model paragraph andp47 AppendixG.1 point2 among six original body citations.",
+        "baseline_observation": "QA19–27 contains bibliography only; raw interprets requested count as external citation history."
+      },
+      "baseline_qa_pages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "extra_pages": [
+        7,
+        47,
+        1
+      ],
+      "which_verified_necessary_fact_newly_enters_B": [
+        {
+          "page": 7,
+          "fact": "Body occurrence: \"For more details on reward models, see e.g. Ouyang et al.(2022)\".",
+          "source_locator": "Section4.1 reward-model paragraph",
+          "verified_by": "pdf_text",
+          "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0888/p7.png",
+          "image_sha256": "26649548e33bac9fbb7def8c0cc88479d3560fcf81902e843b46c1a75c0b4b33"
+        },
+        {
+          "page": 47,
+          "fact": "Body occurrence: planned alignment techniques include RLHF(Christiano etal.2017;Ouyang etal.2022).",
+          "source_locator": "AppendixG.1 numbered plan, point2",
+          "verified_by": "pdf_text",
+          "image_path": "/home/yzx/doct/artifacts/T022/pilot/images/mmlb-0888/p47.png",
+          "image_sha256": "193cbbdcb99b993e26bde3760a4a9efe63d820a4da46ee9bd43b5a2647dc2cb8"
+        }
+      ],
+      "B_supported_quotes": [
+        {
+          "quote": "The paper by Long Ouyang published in 2022 is cited in the text as \"Ouyang et al. (2022)\" (Page 7, Section 4.1; Page 47, Section G.1).",
+          "page": 7,
+          "source_locator": "Two original body-citation occurrences on7 and47"
+        }
+      ],
+      "A_same_fact_or_not": {
+        "same_necessary_fact_also_in_A": true,
+        "supported_quotes": [
+          {
+            "quote": "The document references the paper \"Ouyang et al. (2022)\" multiple times (e.g., on pages 1, 7, and 47)",
+            "page": 7,
+            "source_locator": "A names both B positions plus original page1"
+          }
+        ],
+        "interpretation": "A also explicitly acquires each counted B new necessary fact; no B-exclusive acquisition established."
+      },
+      "complete_vs_partial": {
+        "prior_gap_recovery": "partial_body_occurrence_enumeration",
+        "whole_question_evidence": "incomplete_six_occurrence_count"
+      },
+      "qualification": [
+        "B acquires genuine, previously unread target-paper body citation occurrences7/47; these are necessary enumeration items, not genericRLHF background alone.",
+        "A explicitly identifies the same occurrences7/47 and additionally1, so this is shared acquisition; B has no exclusive fact recovery.",
+        "Neither arm enumerates all six body positions in its supplement, and both retain the external-citation-count framing rather than complete within-document counting."
+      ],
+      "limitations": [
+        "Necessary occurrence acquisition is partial and does not itself establish target count6 or final correctness."
+      ],
+      "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2312.09390v1.pdf",
+      "pdf_sha256": "720656b49d4c00dac26d6ebe10dad0d8482d3bcc87640a66b73867730b89515f",
+      "baseline_trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sdp/mmlb-0888.json",
+      "baseline_trace_sha256": "d66d58bef55f566dbc04d1f78de8e3d74381cb60434d2ede5681a272602bf8d8",
+      "result_bindings": {
+        "ordinary": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 19,
+          "line_sha256": "2abf2c94e3054a620741745ff3be1965b0edde5008dd02ea6ece3fd097fb0a38",
+          "stage1_raw_sha256": "1be645ecd8c49ef3ec3d9a32b169dd5cd4e5823d46d2c5dae389c765f944983e",
+          "request_id": "t022-9544ca55f75e47cf8afa4cd63dc53131",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-9544ca55f75e47cf8afa4cd63dc53131.response.json.gz",
+          "response_sha256": "191ac5c53b3074c4a1516233aa8f6465cc67d6c16b6ca81b8b16b34d88f77cf1"
+        },
+        "fact_first": {
+          "path": "/home/yzx/doct/mpdoc-lab/research/results/T022/pilot/results.jsonl",
+          "line": 21,
+          "line_sha256": "6e623467c46cfc0e3361bcd320d8cf141a21c46214b889d3f0a34a98a25eb8ea",
+          "stage1_raw_sha256": "ae9a0e2730d2beef10a5daf7130947c9f37398e566bd610ef209e68cea8f14e6",
+          "request_id": "t022-eb15669bd4a44ebd8b7dba000507aa14",
+          "response_path": "/home/yzx/doct/artifacts/T022/pilot/wire/t022-eb15669bd4a44ebd8b7dba000507aa14.response.json.gz",
+          "response_sha256": "67d9c4f0bb9d595ab65e0f69719c8361cc38b09c8113df3fd6b062580917bbee"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "planned_case_count": 6,
+    "reviewed_case_count": 6,
+    "B_new_necessary_fact_case_ids": [
+      "mmlb-0446",
+      "mmlb-0457",
+      "mmlb-0674",
+      "mmlb-0888"
+    ],
+    "B_new_necessary_fact_case_count": 4,
+    "A_also_acquires_same_counted_fact_case_ids": [
+      "mmlb-0446",
+      "mmlb-0457",
+      "mmlb-0674",
+      "mmlb-0888"
+    ],
+    "B_exclusive_new_necessary_fact_case_ids": [],
+    "B_target_fact_not_recovered_case_ids": [
+      "mmlb-0067",
+      "mmlb-0081"
+    ],
+    "minimal_two_case_necessary_fact_entry_threshold_met": true,
+    "interpretation": "Four cases acquire at least one previously missing necessary original fact in B; A acquires each same fact. This supports a shared additional-reading mechanism, not independent benefit of the fact-first strategy. Complete target evidence and successful final use are separate checks."
+  },
+  "accuracy_judgment_performed": false,
+  "new_model_api_calls": 0,
+  "new_judge_calls": 0
+}

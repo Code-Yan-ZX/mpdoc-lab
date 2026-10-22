@@ -8,6 +8,8 @@
 
 执行：开展T022；固定T021-v2所有生成、评分和冻结资产，仅追加SDP来源证据、原72题原文/轨迹诊断，以及诊断后冻结的一个方向的开发与确认对照。遵守同证据/同预算、gpt-6-luna原裁判、保留NA及原正确题和实际成本；不重跑固定基线，不自动扩全量。协议见[ T022 ](protocols/T022_provenance_diagnostic_pilot.md)。
 
+结果：T022完成来源与资源审计（55冻结文件对应用户公开旧项目，官方基版本未知、另一plus入口未执行）；完成原72题事实复核，成员/顺序/旧分数保留。候选原页先取事实对同页普通补读，12开发A4/B5，24个未见文档确认A7/B9、3胜1负、p=.625，未过预注册确认门，不扩1091；原正确9题退化A5/B3，新事实4开发例均A/B共享，不称独立机制/新颖性已成立。144生成、41实际新裁判、72判分全决，GPU2/8047会话514.114秒已释放，独立核验通过。PDF异常涉及旧19题、72内1题，旧资源/成绩不动，小试预先排除。报告见[T022_report.md](reports/T022_report.md)。
+
 **Current judge policy (reaffirmed 2026-10-16): `gpt-6-luna`.** Older judge instructions
 below are historical. Current reconciled findings: [experiment review](reports/EXPERIMENT_REVIEW.md).
 
