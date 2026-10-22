@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-10-22T10:38:13.612337+00:00",
+  "task": "T024",
+  "estimand": "cached minus fresh official-online candidate-source effect in one fixed local-summary legacy selection-to-QA pipeline",
+  "cohort_source": "/home/yzx/doct/mpdoc-lab/research/results/T023/cohort.jsonl",
+  "cohort_sha256": "b0c0501364472fd9bb1665a730afd802dd72409592aee791a998ca4a89897287",
+  "cases": 80,
+  "documents": 80,
+  "strata": {
+    "single": 35,
+    "multi": 25,
+    "NA": 20
+  },
+  "selection": "exact membership/order of metadata-frozen T023 cohort, no new score/candidate-based selection",
+  "summary_dir": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+  "paired_seed_base": 20261022,
+  "bootstrap_seed": 20261024,
+  "candidate_source": "historical cached GPU/bfloat16 vs fresh official reply + fixed T021 CPU/float32 query encoder and scores",
+  "online_preparation": "invoke original official online code, capture before LLM, append per-case rank/scores/timing, freeze result before any downstream generation",
+  "freeze_stages": [
+    "input/code/resources before online retrieval",
+    "both candidate lists + full generation/grading sources before downstream LLM"
+  ],
+  "fresh_both_arms": true,
+  "same_candidate_cases_are_retained": true,
+  "budget": {
+    "case_pairs": 80,
+    "maximum_generation_requests": 960,
+    "maximum_new_judge_requests": 160,
+    "single_gpu_seconds": 10800,
+    "maximum_online_cpu_seconds": 7200
+  },
+  "smoke": "first2 frozen cases plus first differing-candidate-set case if not already included, maximum3 pairs; selected before generation/judgments",
+  "analysis": "all80 paired accuracy, failures zero and unresolved unknown; exact two-sided McNemar, document bootstrap20000 seed20261024; same/diff candidate subsets descriptive",
+  "mechanism_review": "first6 answerable correctness-discordant cases in frozen order; original PDFs/summaries/navigation/QA, no manual score changes",
+  "source_cost": "measure CPU candidate preparation/encoder startup/query/scoring and cached lookup separately from LLM input/output/images/time; not equal realized cost",
+  "stop": "no outcome-driven tuning/expansion/new methods; fixed baseline artifacts remain unchanged"
+}
