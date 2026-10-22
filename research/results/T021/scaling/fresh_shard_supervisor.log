@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/yzx/doct/mpdoc-lab/scripts/t021_supervise_fresh_shard.py", line 218, in <module>
+    main()
+  File "/home/yzx/doct/mpdoc-lab/scripts/t021_supervise_fresh_shard.py", line 187, in main
+    ops.replica.stop()
+  File "/home/yzx/doct/mpdoc-lab/scripts/t021_replica_runtime.py", line 119, in stop
+    terminate_owned(record)
+  File "/home/yzx/doct/mpdoc-lab/scripts/t021_replica_runtime.py", line 103, in terminate_owned
+    while time.monotonic() < deadline and live(record):
+  File "/home/yzx/doct/mpdoc-lab/scripts/t021_replica_runtime.py", line 83, in live
+    return bool(owned(record))
+  File "/home/yzx/doct/mpdoc-lab/src/t018/runtime.py", line 29, in owned
+    assert all(now[k]==record[k] for k in ('start_ticks','pgid','command')),'Process identity changed; do not touch'
+AssertionError: Process identity changed; do not touch
