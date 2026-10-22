@@ -50,6 +50,10 @@ def prepare():
     fixed_scores = {m:{r['sample_id']:r['score'] for r in rows(ROOT/f'research/results/T021/revision_v2/formal/{m}/scores.jsonl')}
                     for m in ['sd','sdp','docmemo']}
     resources = {str(CACHE):sha(CACHE)}
+    for relative in ['research/results/T021/judge_probes.json', 'research/results/T021/server.json',
+                     'research/results/T021/cohort.jsonl']:
+        path = ROOT/relative
+        resources[str(path)] = sha(path)
     for row in selected:
         row['candidate_pages'] = candidates[(row['input']['doc_id'],row['input']['question'])][:30]
         row['baseline_scores'] = {m:v[row['sample_id']] for m,v in fixed_scores.items()}
