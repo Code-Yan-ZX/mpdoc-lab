@@ -1,0 +1,443 @@
+{
+  "finding": "First pass used mpdoc environment, whereas the fixed T021 SD online worker used docmemo environment.",
+  "status": "First-pass candidates must be retained as an excluded preflight; no downstream generation has used them.",
+  "T021_formal_SD_command_evidence": [
+    {
+      "pid": 1461693,
+      "command": [
+        "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+        "-m",
+        "src.t021.worker",
+        "--method",
+        "sd",
+        "--samples",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/priority1091.jsonl",
+        "--output-dir",
+        "/home/yzx/doct/mpdoc-lab/research/results/T021/formal/sd"
+      ],
+      "unix": 1792576494.177378,
+      "log_path": "/home/yzx/doct/mpdoc-lab/research/results/T021/logs/formal_sd.log"
+    }
+  ],
+  "environments": {
+    "mpdoc": {
+      "executable": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+      "current_packages": {
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "peft": "0.20.0",
+        "colpali-engine": "0.3.18"
+      },
+      "T021_frozen_packages": {
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "peft": "0.20.0",
+        "colpali-engine": "0.3.18"
+      }
+    },
+    "docmemo": {
+      "executable": "/home/yzx/doct/artifacts/envs/docmemo/bin/python",
+      "current_packages": {
+        "torch": "2.6.0",
+        "transformers": "4.50.3",
+        "peft": "0.14.0",
+        "colpali-engine": "0.3.9"
+      },
+      "T021_frozen_packages": {
+        "torch": "2.6.0",
+        "transformers": "4.50.3",
+        "peft": "0.14.0",
+        "colpali-engine": "0.3.9"
+      }
+    }
+  },
+  "source_sha256": {
+    "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/colpali_engine/models/qwen2_5/colqwen2_5/modeling_colqwen2_5.py": {
+      "sha256": "57f54c0d7116e1fbe4abe7be253929cb56426b91ce156a3a5d7e5d69a2654d44",
+      "bytes": 3826
+    },
+    "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/colpali_engine/models/qwen2_5/colqwen2_5/processing_colqwen2_5.py": {
+      "sha256": "2d77f0a5de727bd33dc45b5f7346aed51b945150f84171373067fde1eb7983f2",
+      "bytes": 5303
+    },
+    "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py": {
+      "sha256": "507cb2c383ead0e0e22b16ec9c8af2eb82703843cd5849112715751d990ff15e",
+      "bytes": 73166
+    },
+    "/home/yzx/doct/artifacts/envs/docmemo/lib/python3.10/site-packages/colpali_engine/models/qwen2_5/colqwen2_5/modeling_colqwen2_5.py": {
+      "sha256": "d6f59dd4030df77547aaf65a111572e4cd781ba0cf422d4e9541aa4834c1ad7a",
+      "bytes": 5486
+    },
+    "/home/yzx/doct/artifacts/envs/docmemo/lib/python3.10/site-packages/colpali_engine/models/qwen2_5/colqwen2_5/processing_colqwen2_5.py": {
+      "sha256": "81ac940a5233a803e36ffa8c4a8caf5057f40f63f5a614d2468046d30793a887",
+      "bytes": 5739
+    },
+    "/home/yzx/doct/artifacts/envs/docmemo/lib/python3.10/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py": {
+      "sha256": "51629df7784a4ffcb60c083e20206dce782c4d232d50c1e4db1d4dee459df6ec",
+      "bytes": 101056
+    }
+  },
+  "models_vs_T021": {
+    "colqwen2.5-v0.2_adapter": {
+      "control_files": {
+        "compared": 16,
+        "changed": [],
+        "verification": "sha256_full_file"
+      },
+      "weights": {
+        "compared": 1,
+        "changed": [],
+        "verification": "stat_inventory_only_no_content_hash"
+      }
+    },
+    "colqwen2.5_base": {
+      "control_files": {
+        "compared": 12,
+        "changed": [],
+        "verification": "sha256_full_file"
+      },
+      "weights": {
+        "compared": 2,
+        "changed": [],
+        "verification": "stat_inventory_only_no_content_hash"
+      }
+    }
+  },
+  "page_embeddings_vs_T021": {
+    "compared": 135,
+    "changed_stats": [],
+    "limitation": "Historical snapshot records size/mtime only; no old tensor byte hashes."
+  },
+  "projection_checkpoint_keys": {
+    "/home/yzx/doct/artifacts/models/colqwen2.5-v0.2/adapter_model.safetensors": {
+      "base_model.model.custom_text_proj.lora_A.weight": {
+        "shape": [
+          32,
+          2048
+        ],
+        "dtype": "F32"
+      },
+      "base_model.model.custom_text_proj.lora_B.weight": {
+        "shape": [
+          128,
+          32
+        ],
+        "dtype": "F32"
+      }
+    },
+    "/home/yzx/doct/artifacts/models/colqwen2.5-base/model-00002-of-00002.safetensors": {
+      "custom_text_proj.bias": {
+        "shape": [
+          128
+        ],
+        "dtype": "BF16"
+      },
+      "custom_text_proj.weight": {
+        "shape": [
+          128,
+          2048
+        ],
+        "dtype": "BF16"
+      }
+    }
+  },
+  "source_behavior_difference": {
+    "docmemo_colpali_0_3_9": "inherits Qwen2_5_VLForConditionalGeneration; explicit get_rope_index and inner_forward",
+    "mpdoc_colpali_0_3_18": "inherits Qwen2_5_VLModel; native model forward plus checkpoint key conversion",
+    "precision": "Both current first-pass and original T021 helper request CPU float32; version/implementation differences are real.",
+    "random_initialization": "Both custom projection weight and bias exist in the base checkpoint; no missing/unexpected initialization warning was emitted in first-pass logs. No evidence establishes random missing projection weights.",
+    "loaded_model_identity_limit": "No per-process loaded model tensor fingerprint was recorded by T021 or the two first-pass processes; equality of runtime states cannot be proved from these records."
+  },
+  "three_original_set_discrepancies": [
+    {
+      "sample_id": "mmlb-0968",
+      "public_input": {
+        "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+        "question": "What stages does high level lifecycle have more than basic lifecycle?"
+      },
+      "trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sd/mmlb-0968.json",
+      "trace_sha256": "c40715ddb709cd608d73a2389713d8b199e7846bfe873cfc0454a9eb16ce739a",
+      "old_config": {
+        "source": "/home/yzx/doct/artifacts/SimpleDoc",
+        "source_commit": "d31a960afdbd74ed7e746a94614d1f4782134508",
+        "embedding_placement": "CPU float32; one lazy encoder per worker",
+        "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+        "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+        "max_page_retrieval": 30,
+        "seed": 20261989
+      },
+      "fresh_embedding_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings/disciplined-agile-business-analysis-160218012713_95.pt",
+      "fresh_embedding_sha256": "d69415ddcf60c29d275d0ef11427a377632210a24a1c0ff0074cabb8625ab6a9",
+      "old_candidates": [
+        10,
+        11,
+        12,
+        13,
+        24,
+        14,
+        9,
+        19,
+        39,
+        32,
+        22,
+        30,
+        31,
+        18,
+        16,
+        7,
+        25,
+        27,
+        26,
+        20,
+        8,
+        23,
+        36,
+        35,
+        17,
+        3,
+        28,
+        33,
+        4,
+        6
+      ],
+      "fresh_candidates": [
+        10,
+        11,
+        13,
+        12,
+        24,
+        14,
+        19,
+        9,
+        39,
+        32,
+        31,
+        25,
+        18,
+        30,
+        16,
+        7,
+        26,
+        22,
+        27,
+        8,
+        20,
+        36,
+        23,
+        17,
+        35,
+        33,
+        3,
+        28,
+        4,
+        2
+      ],
+      "old_only_pages": [
+        6
+      ],
+      "fresh_only_pages": [
+        2
+      ]
+    },
+    {
+      "sample_id": "mmlb-0278",
+      "public_input": {
+        "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+        "question": "What is the sum of the total number of paid search's conversions in the year of 2007, 2008 and the number of green bars in the heroes happen here launch?"
+      },
+      "trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sd/mmlb-0278.json",
+      "trace_sha256": "5bcb12c41978a2efb1b7f8265adb340fb45840c00cc93960276880b361a82483",
+      "old_config": {
+        "source": "/home/yzx/doct/artifacts/SimpleDoc",
+        "source_commit": "d31a960afdbd74ed7e746a94614d1f4782134508",
+        "embedding_placement": "CPU float32; one lazy encoder per worker",
+        "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+        "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+        "max_page_retrieval": 30,
+        "seed": 20261299
+      },
+      "fresh_embedding_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings/digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pt",
+      "fresh_embedding_sha256": "4f91fb2ac86eb56ff3b09d1aac0a91f083291d6535ba50f650ee437ff52f6dcc",
+      "old_candidates": [
+        108,
+        132,
+        160,
+        92,
+        107,
+        155,
+        89,
+        131,
+        47,
+        114,
+        88,
+        84,
+        112,
+        167,
+        50,
+        158,
+        48,
+        106,
+        163,
+        127,
+        161,
+        87,
+        128,
+        117,
+        111,
+        150,
+        166,
+        85,
+        52,
+        67
+      ],
+      "fresh_candidates": [
+        108,
+        132,
+        160,
+        92,
+        114,
+        107,
+        155,
+        89,
+        112,
+        88,
+        84,
+        131,
+        47,
+        167,
+        117,
+        48,
+        161,
+        127,
+        128,
+        119,
+        158,
+        87,
+        106,
+        104,
+        113,
+        118,
+        50,
+        150,
+        111,
+        120
+      ],
+      "old_only_pages": [
+        52,
+        67,
+        85,
+        163,
+        166
+      ],
+      "fresh_only_pages": [
+        104,
+        113,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "sample_id": "mmlb-0780",
+      "public_input": {
+        "doc_id": "Sinopolis-Chengdu.pdf",
+        "question": "What is the coldest month in Sichuan?"
+      },
+      "trace_path": "/home/yzx/doct/artifacts/T021/traces/formal/sd/mmlb-0780.json",
+      "trace_sha256": "f25eb32fbab0f1034394501678efc22db700646721c43d7faf60a34241d5678f",
+      "old_config": {
+        "source": "/home/yzx/doct/artifacts/SimpleDoc",
+        "source_commit": "d31a960afdbd74ed7e746a94614d1f4782134508",
+        "embedding_placement": "CPU float32; one lazy encoder per worker",
+        "data_base_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents",
+        "embeddings_dir": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings",
+        "max_page_retrieval": 30,
+        "seed": 20261801
+      },
+      "fresh_embedding_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/embeddings/Sinopolis-Chengdu.pt",
+      "fresh_embedding_sha256": "990eae4ff7a96f911afdac190ca215d523885486c097680adc434b09a8d517e9",
+      "old_candidates": [
+        12,
+        80,
+        69,
+        48,
+        14,
+        42,
+        35,
+        6,
+        18,
+        25,
+        3,
+        37,
+        60,
+        10,
+        17,
+        51,
+        13,
+        26,
+        92,
+        22,
+        40,
+        68,
+        1,
+        76,
+        23,
+        27,
+        16,
+        44,
+        19,
+        4
+      ],
+      "fresh_candidates": [
+        12,
+        69,
+        80,
+        42,
+        6,
+        48,
+        35,
+        14,
+        18,
+        25,
+        3,
+        37,
+        10,
+        60,
+        1,
+        23,
+        13,
+        51,
+        26,
+        4,
+        22,
+        40,
+        68,
+        92,
+        17,
+        76,
+        16,
+        27,
+        11,
+        75
+      ],
+      "old_only_pages": [
+        19,
+        44
+      ],
+      "fresh_only_pages": [
+        11,
+        75
+      ]
+    }
+  ],
+  "rank_warning": "Use set discrepancies as evidence of exposure changes; rank-only differences disappear when summaries are formatted in physical page order.",
+  "no_new_query_encodings": true,
+  "no_llm_requests": true,
+  "input_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/run_freeze.json": "473f786543d06845ced459ef6556d50a7d90f21a7502de62776c667b83d2ee0f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/revision_v2/formal/sd/results.jsonl": "656da7fe82c56e64ad246f767f1917ab468bf45ac0fa64a50816672f85b90cbf",
+    "/home/yzx/doct/mpdoc-lab/research/results/T021/executed_commands.jsonl": "09f5d8bab3fa5426b05b6002703cf79f7e6ef3dfe16f5b30a56713c08993f742",
+    "research/results/T024/preflight_mpdoc/candidate_provenance.jsonl": "9d9fa3ed718392afb85091ab126f0ef7bd6034ccc23e8b7b1d8605304433769d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T024/retrieval_environment_audit.py": "6861290116adeba5106c454128dd66881d6e238123fadf2b6dcfcd6e043d454c"
+  }
+}
