@@ -1,0 +1,35 @@
+# T029：明确登记、单次人工恢复的可复用评分阶段
+
+2026-10-23 06:01 UTC，judging_pending_resume在原普通请求5746遇APIConnectionError，无HTTP响应、无usage，按原批次结清后停。它影响0455同一精确答案的两个配置(s0c0p0/s0c0p1)，不是两次请求。5749次物理请求全部结算；working17649行含17647有效和两条null，canonical17661含原0095十二条null及新增两条。全部原始记录封存，生成继续。root逐项核查后登记stage01，仅恢复这一个原普通payload。没有读取总体正确率或模块效应。
+
+## 本阶段与后续显式阶段
+
+新工具judge_stage.py和独立judge_stage_audit.py作为一次冻结的阶段工具；每个阶段仍须由root先核查新故障，再建立单独incident、prepare、独立实际预检、提交推送冻结、明确recover。工具不得自动新建下一阶段、自动登记、自动重试或跳过原未决。后续仅可沿同一已冻结工具配新的明确数据合同，不复制或改写已运行的科学源码。
+
+stage01的root事件为`research/results/T029_r2/judge_stage_01_incident.json`；新目录judging_stage_01，父为停止的judging_pending_resume。父阶段全部非锁regular自有证据文件、原canonical/working/ledger/state、每个已登记原行及全部旧来源链原位封存。新working逐字复制父17649行，永久original_working保留原null。canonical固定按原v2的11890字节base加working中base不存在的key重建，保留原0095 null及本次两null；不能因canonical已有key而跳过工作流中的实际单行恢复。
+
+每阶段incident明确stage_id、parent_kind、父目录/来源、完整封存hash/bytes、原ordinary请求与全部受影响行/key/fingerprint、预计新ID、祖先已人工尝试的payload、实际失败/不可用成功列表、usage分类、并发及累计预算。stage02等必须在父阶段自然停止且所有请求结算后，由root单独登记。父链只能回溯到本次已封存resume及既有各层；所有原有效行逐字不变，新未决不能因筛valid而丢失。
+
+## 恢复请求的严格边界
+
+仅原四段普通标签(T029:plan:case:answerhash)、非0095、原评价规则下确实无有效评分的组可登记。必须核完整祖先账本：同一原label/payload若此前已有任何人工恢复尝试，不得通过新stage重新登记，且任何manual后缀标签不能作为新original普通请求。不得按预测正确性、标签值或模块排序决定恢复。
+
+stage01仅5746原payload一次，新ID5750，两个alias共享同一个真实响应。仍为原端点、gpt-6-luna、原提示/GT/预测/证据顺序、512输出token、temperature0、add_notanswerable、SDK重试0、600秒等待。有效0或1均接受。任何无响应、HTTP错误、截断或无效响应，立即停止本阶段恢复，不发其余登记请求或普通续判；所有原始响应和物理成本仍保留。HTTP错误正文仅私有ART0600/目录0700，不公开正文或密钥。
+
+有效恢复仅替换登记null，在working和派生canonical对应位置同步，其他17647有效行和0095全部原行保持。原父working/canonical/账本和永久original_working不改。独立post核查全部来源/原raw/字节与成本通过后，root才另行启动普通评分；不是recover命令自动继续。
+
+## 普通评分与仅传输并发调整
+
+仍原1090题、31798个非0095预定key；33个0095单元完整保留(17既有有效、12null、4r3待首评)。沿用冻结grade的selected、ready、分组/精确复用、执行、终答、raw判定和批次停止规则，以及冻结600秒传输与私有HTTP证据journal；仅改变输出目录、显式scope guard及CLI传输并发。0095请求仍必须在分配物理ID之前拒绝。有效标签不重评，被排除父段928标签不复用。
+
+新阶段ordinary judge workers明确设8。此前4是CLI默认及启动值，plan固定的workers_per_gpu=4属于生成；此次不改生成、任何API payload/模型/seed/上限/调用数或硬预算。调整原因是已观察服务请求60–212秒延迟及评分积压，独立于正确率。旧进程已因实际连接故障自然结清并退出，没有发送SIGINT/SIGTERM，也没有取消在途请求。后续阶段并发必须在各自incident中先声明，不能据成绩选择。
+
+普通评分从5751起；任何新增未决仍先结清原批次、保存完整working/canonical和未决sidecar，再停并等待root检查，不能自动调用recover或下一stage。正常结束仍为working31815有效、canonical31827(31815有效/0095十二null)，只标awaiting_manual_0095_recovery；不运行总体分析、不宣称原完整评分或DONE。
+
+## 来源、成本与末期接口
+
+原51份已激活Python源码(生成/grade/既有恢复/pending/resume)不变；本通用两源在stage01新增API前冻结，此后也不改。未激活的末期六源可公开修订一次，读取明确effective-view指针并用本通用审计递归验证当前完整阶段与所有祖先；指针只由root在新阶段完成实际预检后显式更新，最终prepare时封存其字节。旧静态回执保留，新source-only回执明确替代，实际最终prepared-view仍需独立PASS。不得把待改末期六源加入stage01祖先source冻结链。
+
+5746新增无usage失败，故当前失败usage未报告为3410/3411/3783/3784/3787/3789/5746七个；5226仍单列HTTP成功但不可用，已知573+512=1085必须计入。原5232恢复969 tokens及本次5750实际usage按原账本计入，各层复制前缀不重复计费。验证投影只排已登记不可用请求，真实账本全保留。
+
+本次人工恢复前实际额外调用为3415/3416/3789/5232四次，本次最多加5750一次；另预留最终0095三次，保守R2上界30770+5+3=30778，含父段280为31058。后续显式新阶段须按原30770+实际及已登记额外请求+最终预留重新核算，始终不超过R2硬31720/全段32000。生成40000及每卡累计48小时不变。若人工恢复失败，停止并另行核查，不能将非0095未决偷塞进仅适用0095三变量的备用附录。
