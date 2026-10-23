@@ -1,5 +1,10 @@
 # MMLongBench 实验结果与当前结论
 
+**2026-10-23约15:30 UTC当前快照（仅运行进度）：** T029有效判分视图为[stage03](../results/T029_r2/judging_stage_03/incident.json)，[effective指针](../results/T029_r2/judge_effective_view.json)为3。唯一登记恢复9242已取得有效响应（226 tokens），post独审及root空目录复原均PASS；`22f4981`先推送，root随后另启普通判分4并发PID1361013，运行状态提交`cd98a94`已推送。GPU1/2持续每卡4个生成worker；此快照生成约30633/31831、有效判分约30541条，0095保留17有效/12未决/4个r3待首评。普通续判暂无新增未决，尚无总体分数或模块效应结论。9次失败usage未知，5226已知1085 tokens与所有恢复实际用量计入；累计额外物理调用E=7，保守判分上界30780/31060（含父段），硬上限31720/32000不增。53份激活源码及末期六源冻结不变；旧固定SD628/SDP664/DocMemo644不动，新方法暂停。
+
+<details>
+<summary>T029历史操作记录（以下按当时快照原文保留，不代表当前状态）</summary>
+
 **2026-10-23 14:01 UTC最新：** stage02实际prepared独审、初始3大raw分片及root独立空目录恢复通过，先bc17999推送再仅8987一次原payload恢复1027两alias，实际stop/379+59=438。root/独立post核27683有效来源(270599 raw断言)、只改2null、27681旧有效/0095全部逐字保留；两changed大raw另存post快照并独立恢复，12d93c7推送后root另启PID1282886普通8并发。双卡生成继续4/card；所有方法/seed/提示/调用预算及59冻结源不变。8原失败usage未知、5226已知1085和所有恢复真实usage均计成本，保守30779/31059、硬31720/32000不增。无总体效果；0095仍17/12/4，不提前DONE。
 
 **2026-10-23 14:28 UTC最新：** stage02普通9033发生0.356秒APIConnectionError，无HTTP响应或usage，对应0168/r1/c0n0o1q1与c1n0o1q1两个同答案别名。原批次自然结清9241请求、PID退出，无信号；28551有效/2新null，旧27683有效前缀、348事实绑定和0095分区保持。root显式登记stage03(34dd1687)，sole9242原payload一次，普通worker4预声明为传输故障缓解，不能归因故障由8并发造成；模型/预算/代码及双卡4worker均不变。独立父/source原审计PASS；3份sealed大raw以原archive组件拆9parts并空目录实复原，global仅追加immutable父数据，初始/post mutable将独立索引。现仍0新API，待root0APIprepare、actual独审PASS、初始归档/root复原并冻结推送后才恢复；保守30780/31060、硬31720/32000，9失败usage未知及5226 known1085单独保留。生成29172/31831，无总体统计或DONE。
@@ -11,6 +16,17 @@
 **备用识别界尚未启用：** 在读取总体成绩前预登记[全题目识别界附录](../protocols/T029_held_case_identification_bounds.md)。仅在全量后原允许的0095同payload恢复仍遇服务失败时，另行计算共享未知标签的全部一致补全包络；不填真实null、不删除题目、不宣称原完整评分/终审通过。当前正常全量路径与全部方法保持不变。
 
 **2026-10-23 T029全量归因仍在运行，尚无全量模块效果结论。** GPU1/2执行同1091身份、29个既有组件组合及预定重复，共31831逻辑单元，分别检验相对SD和DocMemo的差异与交互。首段因外部SIGTERM整体封存不计方法效果，成本保留；R2重新真实smoke及独审通过。R2裁判又遇两次无响应超时，原10806有效标签与11条null封存；补充冻结/peer通过后恰两次同payload人工恢复成功，在独立有效视图补齐11null，根与独立检查均确认10806有效行及348事实评分行逐字保留。后续等待600秒、SDK重试0，原失败尝试计成本/usage未知、总预算不增。首次续接裁判在0095又遇三次HTTP400，11878有效行及12null原位封存，准备第二独立诊断视图，原因尚未知；两卡生成继续。见[三400诊断登记](../protocols/T029_judge_http400_recovery.md)。旧628/664/644不覆盖，不根据中途得分选方法；[全量协议](../protocols/T029_full_attribution.md)与[传输恢复](../protocols/T029_judge_transport_recovery.md)。
+
+
+2026-10-23 stage03实际0APIprepare PASS：derived cbf73363/supp8a9ba8b1，28553working/28565canonical/9241settled。独立actualprepared PASS28551sources/278766raw断言；初始3大raw另存9parts/index3ccfb514，builder与root各自空目录实复原核SHA/bytes/lines，24父与所有旧有效/0095不变。root独立proof362bfb95、peer842f3b41，指针显式更新3并冻结推送后才sole9242；暂无新API/总体成绩。
+
+2026-10-23 14:41 UTC stage03恢复：actualprepared peer842f3b41/初始3raw分片及root实复原362bfb95/pointer3先以ca8b468推送，root另启sole9242原payload，stop190+36=226；helper自然退出。root逐字核仅0168两null变更，28551旧有效/0095/24父/永久28553原工作副本保留，9242全settled0inflight，真实账本旧前缀逐字不变；proof3437730b。等待独立post和2changed大raw独立postindex/空目录复原冻结后才普通worker4；无总体准确率/效应，模型/seed/方法/硬预算均不变。
+
+Stage03 post gate PASS: independent28553sources/278787raw assertions, root-byte3437730b, separate post-index70cab11b and root empty-restoree776f715, peerfb762e1d; freeze/push precedes separate ordinary workers4. No aggregate analysis.
+
+2026-10-23 14:48 UTC root在stage03真实post独审fb762e1d/根逐字3437730b/独立post快照70cab11b及根实复原e776f715以22f4981推送后，另启PID1361013普通4并发，实态grade_selected_1090，从9243起。生成29677/31831继续4/card、无abort；所有方法/59源码/提示/seed/预算不改，不重判旧有效、不试新方法、不提前总体统计。
+
+</details>
 
 **2026-10-22 T028：相对SD改动的36病例完整因子实测已完成。** 固定18旧赢/12旧输/共同对错各3，31文档，摘要S×旧真实候选C×页帽P全8格，另4例同seed重复；320逻辑运行、320已决结果（含执行失败计零）、0未决。同期000=14/36、100（仅换摘要）=25/36、010（仅换候选）=15/36、110（摘要+候选无帽）=26/36、111（加帽）=26/36。摘要单换15救4损，净+11（+30.56pp，逐项文档bootstrap95%区间[9.38,50.00]）；在四C/P背景均净11–13，候选仅0–1且区间跨0，local资源下cap正确数不变。七项展开S11+C1+P(−1)+SC0+SP1+CP(−1)+SCP1=12；无帽工作组合S+C+SC=12。
 
@@ -122,11 +138,3 @@ T017 按预案结束该提示式变体。两臂确有跨页补漏，但 C 未超
 本次统一按 `score == 1` 计正确，`-1`／错误计错且保留分母。数据有同文档同问题、但 GT 分别为 `46%` 与 `Not answerable` 的两条记录，不能只按问题去重。T008 的 1090 行以及部分旧实验的 GT 合并问题均保留原状、单列范围。旧配对统计还存在独立抽样两臂的问题；本报告使用重新对齐样本的配对统计，原始预测与判分文件未改动。
 
 复算历史表格、精确分母和配对检验：`python3 scripts/summarize_experiments.py`。逐项输入路径及统计见 [metrics.json](../results/experiment_review/metrics.json)；T014／T015 的复算命令与范围见各自报告；历史空答案修正规则见 [原始审计](../results/judge_empty_probe/README.md)。历史任务报告保留过程记录，当前结论以本报告为准。
-
-2026-10-23 stage03实际0APIprepare PASS：derived cbf73363/supp8a9ba8b1，28553working/28565canonical/9241settled。独立actualprepared PASS28551sources/278766raw断言；初始3大raw另存9parts/index3ccfb514，builder与root各自空目录实复原核SHA/bytes/lines，24父与所有旧有效/0095不变。root独立proof362bfb95、peer842f3b41，指针显式更新3并冻结推送后才sole9242；暂无新API/总体成绩。
-
-2026-10-23 14:41 UTC stage03恢复：actualprepared peer842f3b41/初始3raw分片及root实复原362bfb95/pointer3先以ca8b468推送，root另启sole9242原payload，stop190+36=226；helper自然退出。root逐字核仅0168两null变更，28551旧有效/0095/24父/永久28553原工作副本保留，9242全settled0inflight，真实账本旧前缀逐字不变；proof3437730b。等待独立post和2changed大raw独立postindex/空目录复原冻结后才普通worker4；无总体准确率/效应，模型/seed/方法/硬预算均不变。
-
-Stage03 post gate PASS: independent28553sources/278787raw assertions, root-byte3437730b, separate post-index70cab11b and root empty-restoree776f715, peerfb762e1d; freeze/push precedes separate ordinary workers4. No aggregate analysis.
-
-2026-10-23 14:48 UTC root在stage03真实post独审fb762e1d/根逐字3437730b/独立post快照70cab11b及根实复原e776f715以22f4981推送后，另启PID1361013普通4并发，实态grade_selected_1090，从9243起。生成29677/31831继续4/card、无abort；所有方法/59源码/提示/seed/预算不改，不重判旧有效、不试新方法、不提前总体统计。
