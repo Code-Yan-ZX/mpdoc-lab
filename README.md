@@ -32,3 +32,5 @@ Stage02 later naturally stopped with9,241 settled requests and28,551 valid score
 Stage03 sole recovery9242 returned a valid stop reply (190+36=226tokens), resolving exactly the0168 aliases. Root byte checks preserve all28,551 earlier valid rows, all0095 rows and the24 sealed parent files. Independent post-checks and separate post-recovery lossless snapshots must pass and be frozen/pushed before root separately launches ordinary four-worker judging. No full accuracy or module effects have been computed.
 
 Stage03 post gate PASS: independent28553sources/278787raw assertions, root-byte3437730b, separate post-index70cab11b and root empty-restoree776f715, peerfb762e1d; freeze/push precedes separate ordinary workers4. No aggregate analysis.
+
+Ordinary stage03 judging is active after the22f4981 post-evidence push: root PID1361013, registered4 judge workers, first ordinary request9243. Generation is29,677/31,831; methods, frozen sources and hard budgets stay fixed.
