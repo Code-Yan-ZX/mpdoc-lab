@@ -1,6 +1,6 @@
 # MMLongBench 实验结果与当前结论
 
-**2026-10-23约15:30 UTC当前快照（仅运行进度）：** T029有效判分视图为[stage03](../results/T029_r2/judging_stage_03/incident.json)，[effective指针](../results/T029_r2/judge_effective_view.json)为3。唯一登记恢复9242已取得有效响应（226 tokens），post独审及root空目录复原均PASS；`22f4981`先推送，root随后另启普通判分4并发PID1361013，运行状态提交`cd98a94`已推送。GPU1/2持续每卡4个生成worker；此快照生成约30633/31831、有效判分约30541条，0095保留17有效/12未决/4个r3待首评。普通续判暂无新增未决，尚无总体分数或模块效应结论。9次失败usage未知，5226已知1085 tokens与所有恢复实际用量计入；累计额外物理调用E=7，保守判分上界30780/31060（含父段），硬上限31720/32000不增。53份激活源码及末期六源冻结不变；旧固定SD628/SDP664/DocMemo644不动，新方法暂停。
+**2026-10-23 16:17 UTC当前快照（仅运行进度）：** T029 effective [stage03](../results/T029_r2/judging_stage_03/incident.json)/[pointer3](../results/T029_r2/judge_effective_view.json)，生成31225/31831、有效31160条。GPU1已完成15918/15918，按frozen_generation_plan_completed自动释放（exit0、无残余进程）；GPU2续606尾部单元，固定分卡/逐臂顺序及4worker不改。尾部只读诊断确认服务持续产token/有响应完成，未见可确认异常；不迁移已冻结任务。sole9242有效226tokens，post独审/根空目录复原PASS先以22f4981推送，再root另启普通评分4并发PID1361013（runtimecd98a94）。0095保留17有效/12未决/4r3待首评，普通暂无新未决，无总体分数/模块效应。9失败usage未知、5226 known1085与全部实际恢复用量保留；E7保守30780/31060（含父段）、硬31720/32000不增。53激活源码+末期6冻结，旧628/664/644不动、新方法暂停。
 
 <details>
 <summary>T029历史操作记录（以下按当时快照原文保留，不代表当前状态）</summary>

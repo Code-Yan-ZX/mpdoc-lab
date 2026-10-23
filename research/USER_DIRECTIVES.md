@@ -300,3 +300,5 @@ Stage03 post gate PASS: independent28553sources/278787raw assertions, root-byte3
 2026-10-23 14:48 UTC root在stage03真实post独审fb762e1d/根逐字3437730b/独立post快照70cab11b及根实复原e776f715以22f4981推送后，另启PID1361013普通4并发，实态grade_selected_1090，从9243起。生成29677/31831继续4/card、无abort；所有方法/59源码/提示/seed/预算不改，不重判旧有效、不试新方法、不提前总体统计。
 
 2026-10-23 15:30 UTC持续执行快照：双卡30633/31831、有效30541，effective stage03/PID1361013普通4并发正常，无新增普通未决；0095的17/12/4分区仍保留。README与当前review整理为实际stage03状态，旧stage01/02和所有失败证据保留历史，不将旧PID当当前进程。继续既定全量归因、统计及报告，固定旧628/664/644与所有方法源码不改，不开新方法。
+
+2026-10-23 16:17 UTC运行里程碑：GPU1已完成全部15918逻辑单元并以frozen_generation_plan_completed自动释放(exit0/noresidual)，GPU2仍处理固定分配的尾部606单元；总31225/31831、有效31160。只读diagnostic确认GPU2持续token/响应、无unknown/abort，HTTP600是操作读取等待而非整个job墙钟，仍有大量既定48h/card预算；继续原分配，不迁移/取消/改参数/额外试验。普通stage03评分4并发持续，完整归因结果与末期0095仍待完成，不提前DONE。
