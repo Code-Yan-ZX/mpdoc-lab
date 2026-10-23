@@ -122,3 +122,5 @@ T017 按预案结束该提示式变体。两臂确有跨页补漏，但 C 未超
 本次统一按 `score == 1` 计正确，`-1`／错误计错且保留分母。数据有同文档同问题、但 GT 分别为 `46%` 与 `Not answerable` 的两条记录，不能只按问题去重。T008 的 1090 行以及部分旧实验的 GT 合并问题均保留原状、单列范围。旧配对统计还存在独立抽样两臂的问题；本报告使用重新对齐样本的配对统计，原始预测与判分文件未改动。
 
 复算历史表格、精确分母和配对检验：`python3 scripts/summarize_experiments.py`。逐项输入路径及统计见 [metrics.json](../results/experiment_review/metrics.json)；T014／T015 的复算命令与范围见各自报告；历史空答案修正规则见 [原始审计](../results/judge_empty_probe/README.md)。历史任务报告保留过程记录，当前结论以本报告为准。
+
+2026-10-23 stage03实际0APIprepare PASS：derived cbf73363/supp8a9ba8b1，28553working/28565canonical/9241settled。独立actualprepared PASS28551sources/278766raw断言；初始3大raw另存9parts/index3ccfb514，builder与root各自空目录实复原核SHA/bytes/lines，24父与所有旧有效/0095不变。root独立proof362bfb95、peer842f3b41，指针显式更新3并冻结推送后才sole9242；暂无新API/总体成绩。
