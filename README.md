@@ -26,3 +26,5 @@ Private research workspace for multi-page document VQA.
 - Executor protocol: [CLAUDE.md](CLAUDE.md)
 - Task queue: [research/STATUS.md](research/STATUS.md)
 - Legacy pipeline code (SimpleDoc-based) lives in `agent/ pipeline/ modules/ prompts/ preprocess/ server/ evaluation/ utils/ aamr/`.
+
+Stage02 later naturally stopped with9,241 settled requests and28,551 valid scores after one new no-response connection failure9033 (two aliases for0168). Prior valid scores and all0095 bytes are preserved. Stage03 is explicitly registered for sole unchanged-payload recovery9242; root and independent parent/source checks passed. Its next ordinary judging concurrency is predeclared as4 for transport mitigation (no evidence that8 caused the failure); generation stays4 per GPU. The strict projected judge bound is30,780 R2/31,060 including the excluded parent, below the unchanged hard caps. Stage03 remains pre-API pending actual prepared-view independent PASS and freeze. Fixed baselines remain untouched; no aggregate effects have been computed.

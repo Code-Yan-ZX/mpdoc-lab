@@ -2,6 +2,8 @@
 
 **2026-10-23 14:01 UTC最新：** stage02实际prepared独审、初始3大raw分片及root独立空目录恢复通过，先bc17999推送再仅8987一次原payload恢复1027两alias，实际stop/379+59=438。root/独立post核27683有效来源(270599 raw断言)、只改2null、27681旧有效/0095全部逐字保留；两changed大raw另存post快照并独立恢复，12d93c7推送后root另启PID1282886普通8并发。双卡生成继续4/card；所有方法/seed/提示/调用预算及59冻结源不变。8原失败usage未知、5226已知1085和所有恢复真实usage均计成本，保守30779/31059、硬31720/32000不增。无总体效果；0095仍17/12/4，不提前DONE。
 
+**2026-10-23 14:28 UTC最新：** stage02普通9033发生0.356秒APIConnectionError，无HTTP响应或usage，对应0168/r1/c0n0o1q1与c1n0o1q1两个同答案别名。原批次自然结清9241请求、PID退出，无信号；28551有效/2新null，旧27683有效前缀、348事实绑定和0095分区保持。root显式登记stage03(34dd1687)，sole9242原payload一次，普通worker4预声明为传输故障缓解，不能归因故障由8并发造成；模型/预算/代码及双卡4worker均不变。独立父/source原审计PASS；3份sealed大raw以原archive组件拆9parts并空目录实复原，global仅追加immutable父数据，初始/post mutable将独立索引。现仍0新API，待root0APIprepare、actual独审PASS、初始归档/root复原并冻结推送后才恢复；保守30780/31060、硬31720/32000，9失败usage未知及5226 known1085单独保留。生成29172/31831，无总体统计或DONE。
+
 **2026-10-23 04:35 UTC前一事件：** pending在1045遇裁判5226空白length截断(HTTP成功，512 reasoning、usage1085已报)，工作流16228=16227有效+1新null、原canonical11890及5231结算请求原位封存。已完成[一次原样人工恢复](../protocols/T029_pending_truncated_judge_recovery.md)：5232有效，根及独立核查确认原16227有效行与0095逐字不变；独立resume视图已继续其他1090题。5226已知1085与恢复969tokens都计入，0095原12null不动、双卡生成继续，不统计或DONE。
 
 **2026-10-23前一判分状态：** v2只发首诊断3789，再次400且新原始正文明确`content_filter`；其余两诊断未发，原三400原因仍未知。全部父层有效行/未决行/请求证据封存，已通过独立预检并启动[未决单题续接](../protocols/T029_pending_one_case_judging.md)：先判其余1090，0095的33单元仍保留全1091分母，禁止提前统计/DONE。双卡生成继续。
