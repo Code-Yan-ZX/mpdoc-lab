@@ -2,13 +2,15 @@
 
 2026-10-23预登记。当前仅准备收尾代码，不执行本协议的API或统计；实际启动须等下述完成门。方法、1091题、29臂、seed、生成配置和原628/664/644均保持，不尝试新方法。
 
-2026-10-23 05:03 UTC公开修订：原judging_pending在5226空白length裁判后封存；独立judging_pending_resume仅对1045原payload发5232一次并得到有效响应，根及独立post核查通过，正在继续原1090范围。最终父层改为resume，旧pending是不可改的祖先。原45科学source、pending20绑定及resume helper/audit两源均保持；尚未真正prepare/API的末期六源与本协议公开修订并重新source-only复核，旧回执保留为历史，由新版本明确替代。未读取总体收益/显著性或选择方法。
+2026-10-23 06:40 UTC公开修订：此前05:03版本把resume作为最新父层，该约定现由显式effective-view指针替代。resume在5746连接错误后自然结清停止；stage01按独立通用阶段协议仅登记原5746 payload的5750一次恢复，并在独立post通过后才继续原1090范围。旧pending、resume及以后各stage都原位保留。原已运行51份Python源码与一次冻结的judge_stage.py/judge_stage_audit.py不变；尚未真正prepare/API的末期六源和本协议重新source-only复核，旧静态回执保留历史并由effective_stage_v3版本明确替代。未读取总体收益、显著性或选择方法。
 
 ## 启动门与封存
 
-必须先完成全部31831个生成单元，实际wire缓存结束、两张自有GPU释放，且judging_pending_resume阶段到达`awaiting_manual_0095_recovery`、全部物理请求结算。该时点应有：resume canonical31827行（31815有效、12条0095 null），working31815条有效，另有0095 replica3四个预定key尚未判分。17条0095原有效评分继续保留，33个单元严格分成17/12/4三组。
+必须先完成全部31831个生成单元，实际wire缓存结束、两张自有GPU释放，且下述指针指定的实际有效stage到达`awaiting_manual_0095_recovery`、全部物理请求结算。该时点应有：effective stage canonical31827行（31815有效、12条0095 null），working31815条有效，另有0095 replica3四个预定key尚未判分。17条0095原有效评分继续保留，33个单元严格分成17/12/4三组。
 
-新同层`judging_final`先逐字复制resume canonical与完整账本，生成/输入链接直指真实R2，审计缓存为自有快照。在任何新增API前冻结：原plan/生成freeze/评分freeze；原R2、第一/第二恢复、旧pending及resume各层合同与原始字节；旧pending与resume两份working/canonical/ledger、original_working、merge/未决表、5232恢复marker与前缀；三份原payload及12条null行号/hash/key/终答/GT/生成指纹；四个r3生成记录；新恢复/终审/CPU收尾源码与所复用源码。绑定全部348条锁定事实评分和五份事实链文件，新增API必须为0。
+新同层`judging_final`先逐字复制effective stage canonical与完整账本，生成/输入链接直指真实R2，审计缓存为自有快照。在任何新增API前冻结：原plan/生成freeze/评分freeze；原R2、第一/第二恢复、旧pending、resume及每个stage各层合同与原始字节；全部working/canonical/ledger、original_working、merge/未决表、每次单独恢复marker与前缀；三份原payload及12条null行号/hash/key/终答/GT/生成指纹；四个r3生成记录；最新末期六源、两份末期协议、通用阶段两源及所复用的全部源码。绑定全部348条锁定事实评分和五份事实链文件，新增API必须为0。
+
+根任务仅在新stage实际prepared-view独立PASS后，显式写入真实R2下judge_effective_view.json：kind必须为stage，stage_id为整数，output为同层stage目录绝对路径，incident_sha256/supplement_sha256必须匹配该阶段实际合同。阶段工具不自动写或更新指针；指针不加入仍会推进的stage祖先source冻结。最终prepare必须封存指针完整字节/hash及取值、所指stage的全部regular证据文件、incident/supplement和完整祖先链，并调用冻结judge_stage_audit.verify_contract(output, mode='complete')核1090全部有效及递归覆盖。不能使用固定resume、只看旧进度文件，或按表现选择父层。以后同一冻结通用工具的新显式阶段只更换数据合同与根指针，末期六源不再逐事件复制或修改。
 
 ## 唯一允许的评分变化
 
@@ -24,14 +26,14 @@
 
 新增完整性门必须先核31831个生成key和评分key完全一致、唯一、全部评分有效；所有物理请求结算、预算满足、GPU释放、缓存结束、祖先及允许变化通过。原analyze可以接收部分输入，因此不能用它本身代替这个前置门。
 
-之后显式用最终视图运行原analyze、独立统计、新终审。生成、资源、wire、factor、GPU及旧资产继续继承原冻结审计；新的评分适配器须核每个实际来源文件的fingerprint/raw/题/GT/终答，尤其旧pending和resume两层的`resolved_working_scores.jsonl`。不能只在最终文件里找到同指纹就跳过实际来源路径。历史T021/T023/T024/T028复用规则保持。
+之后显式用最终视图运行原analyze、独立统计、新终审。生成、资源、wire、factor、GPU及旧资产继续继承原冻结审计；新的评分适配器须核每个实际来源文件的fingerprint/raw/题/GT/终答，尤其旧pending、resume和全部stage的`resolved_working_scores.jsonl`。不能只在最终文件里找到同指纹就跳过实际来源路径。历史T021/T023/T024/T028复用规则保持。
 
-成功响应验证的临时投影仅排除已登记六个失败请求3410、3411、3783、3784、3787、3789及5226这一个HTTP成功但无有效评分的请求，共十四个start/end事件；全部31831条评分保留，真实账本完整计成本。5226已报告prompt573/completion512/total1085，必须逐字段保留计入，不能随着投影丢失；usage未报告仍仅原六失败。原3789私有证据按实际字段及额外权限声明分别核查，不要求含额外声明的合同dict与响应证据dict全等。最终新增任何失败均不能通过完成门。旧v2的三诊断完成检查和pending的1090选择/禁止0095 Journal不适用于最终阶段，不能据其旧假设解释新编号或宣称完成。
+成功响应验证的临时投影仅排除通用独立阶段审计已逐项证明不可用的祖先请求；失败、不可用HTTP成功、未知usage和投影集合必须分别从effective stage及完整实际账本派生，不能写死数量。当前历史失败为3410、3411、3783、3784、3787、3789、5746七条，5226单列HTTP成功但无有效评分，因此当前为八个请求、十六个start/end事件。全部31831条评分保留，真实账本完整计成本。5226已报告prompt573/completion512/total1085，其他不可用请求若报告usage也须逐字段计入，不能随投影丢失；当前usage未报告为七条失败，后续新增记录以实际账本分类为准。原3789私有证据按实际字段及额外权限声明分别核查，不要求含额外声明的合同dict与响应证据dict全等。最终新增任何失败均不能通过完成门。旧v2的三诊断完成检查和pending的1090选择/禁止0095 Journal不适用于最终阶段，不能据其旧假设解释新编号或宣称完成。
 
 ## 成本、归档与论文结论
 
-设封存resume的最后物理ID为M，新调用从M+1开始；不硬编码旧3790/3791。已实际额外调用为3415、3416、3789、5232四次；本次三组最多再三次，保守R2上界30770+4+3=30777，含父段280为31057。四个r3首判已在原逻辑任务上界内，不额外加四。硬上限仍为R2裁判31720、含父段32000，生成及每卡48小时不变。六个原失败usage为未报告，不当作0；各层复制前缀只计一次。
+设封存effective stage的最后物理ID为M，新调用从M+1开始；不硬编码旧3790/3791或5750之后的编号。终审前保守上界按原30770＋祖先账本中实际人工额外请求数E＋最终0095预留3次计算，不重复计算已封存前缀或再次增加预留。stage01成功后E=5，对应3415、3416、3789、5232、5750，故R2上界30778、含被排除父段280为31058；以后新显式stage按其实际及登记额外请求重新冻结上界，始终不超过R2硬31720、含父段32000。四个r3首判已在原逻辑任务上界内，不额外加四。生成40000及每卡48小时不变；原生成4/card保持，stage01普通裁判传输8并发已在独立阶段协议先声明，不改API payload、模型或seed。所有有报告usage逐项累计，未报告者按账本命名空间保留为未知，各层复制前缀只计一次。
 
-完整终审通过后，执行实际输入/成本描述、旧36/20精确衔接和报告。归档枚举真实R2下所有普通JSONL，涵盖全部旧视图、旧pending与resume canonical/working、original_working及final，跳过symlink及分片目录；沿用20MiB分片/hash/原restore格式，以新最终终审为门，不改原R2未完成的评分进度。私有错误正文继续仅留ART。
+完整终审通过后，执行实际输入/成本描述、旧36/20精确衔接和报告。归档枚举真实R2下所有普通JSONL，涵盖全部旧视图、旧pending、resume及每个stage canonical/working、original_working及final，跳过symlink及分片目录；沿用20MiB分片/hash/原restore格式，以新最终终审为门，不改原R2未完成的评分进度。私有错误正文继续仅留ART。
 
 最后报告分别回答相对SD和DocMemo的实际净差、组件条件效应与交互及不确定性，保留新同期排序不复现的可能；不把既有摘要生产资源包叫作新阅读算法、不把旧36/20按新对照比例分账。完整结果、GPU释放、四份共享状态文档、逐题产物与报告推送后才完成任务。

@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import stat
 from types import SimpleNamespace
 
@@ -26,22 +27,20 @@ from src.t029 import judge_recovery_v2 as v2
 ROOT = grade.ROOT
 GENERATION_ROOT = ROOT / "research/results/T029_r2"
 OLD_PENDING = GENERATION_ROOT / "judging_pending"
-PARENT = GENERATION_ROOT / "judging_pending_resume"
+EFFECTIVE_POINTER = GENERATION_ROOT / "judge_effective_view.json"
 OUT = GENERATION_ROOT / "judging_final"
 PROTOCOL = ROOT / "research/protocols/T029_final_held_case_completion.md"
 HELD_CASE = "mmlb-0095"
 ORIGINAL_FAILURES = (3783, 3784, 3787)
-KNOWN_FAILURES = (3410, 3411, 3783, 3784, 3787, 3789)
-KNOWN_UNUSABLE_HTTP_SUCCESS = (5226,)
-SOURCE_REVISION = "unprepared_final_resume5232_parent_v2"
+SOURCE_REVISION = "unprepared_final_effective_stage_v3"
 REQUIRED_HELPERS = tuple(ROOT / "src/t029" / name for name in ("judge_finalize_audit.py", "judge_finalize_finish.py",
     "held_case_bounds.py", "held_case_bounds_audit.py", "held_case_bounds_finish.py"))
 BOUNDS_PROTOCOL = ROOT / "research/protocols/T029_held_case_identification_bounds.md"
 PARENT_FILES = ("incident.json", "supplement_freeze.json", "links_manifest.json", "pending_case.json", "selected_cases.json",
-                "pending_preflight.json", "merge_receipt.json", "grading_manifest.json", "grading_scope.json", "grading_progress.json",
+                "stage_preflight.json", "merge_receipt.json", "grading_progress.json",
                 "grading_driver_state.json", "unresolved_working_scores.jsonl", "unresolved_working_state.json",
                 "resolved_working_scores.jsonl", "original_working_scores.jsonl", "transport_recovery_complete.json", "judgments.jsonl", "judge_requests.jsonl")
-PARENT_LOCKS = {".pending_resume.lock", "resolved_working_scores.lock", "judgments.lock"}
+PARENT_LOCKS = {".judge_stage.lock", "resolved_working_scores.lock", "judgments.lock"}
 now, require, sha = v1.now, v1.require, v1.sha
 read_bytes, rows_from, write_bytes, json_bytes, journal = v1.read_bytes, v1.rows_from, v1.write_bytes, v1.json_bytes, v1.journal
 
@@ -53,22 +52,55 @@ def read_json(path):
         return {}
 
 
+def effective_parent(required=True):
+    """Validate explicit parent metadata only; never infer a latest directory."""
+    if not EFFECTIVE_POINTER.is_file():
+        require(not required, "Root must explicitly create the effective-view pointer after actual prepared approval")
+        return None
+    raw = EFFECTIVE_POINTER.read_bytes()
+    value = json.loads(raw)
+    require(isinstance(value, dict) and set(value) == {"kind", "stage_id", "output", "incident_sha256", "supplement_sha256"}
+            and isinstance(value["output"], str) and Path(value["output"]).is_absolute(),
+            "Effective pointer must have exactly the five registered fields and an absolute output path")
+    parent = Path(value["output"]).resolve()
+    require(value["kind"] == "stage" and type(value["stage_id"]) is int and value["stage_id"] > 0
+            and parent.parent == GENERATION_ROOT and re.fullmatch(r"judging_stage_[0-9]{2,}", parent.name)
+            and parent.name == "judging_stage_" + format(value["stage_id"], "02d"), "Explicit effective parent identity differs")
+    incident, supplement = (read_json(parent / name) for name in ("incident.json", "supplement_freeze.json"))
+    require(sha(parent / "incident.json") == value["incident_sha256"] and sha(parent / "supplement_freeze.json") == value["supplement_sha256"]
+            and incident["stage_id"] == supplement["stage_id"] == value["stage_id"]
+            and Path(incident["view_output"]).resolve() == parent, "Explicit parent pointer does not bind the actual stage contract")
+    return dict(output=parent, pointer=value, path=EFFECTIVE_POINTER, sha256=hashlib.sha256(raw).hexdigest())
+
+
 def arguments(mode="check", workers=4, api_key_file=None, base_url=None):
     return v1.arguments(OUT, mode, workers, False, api_key_file, base_url)
 
 
-def readiness():
+def readiness(context=None):
     """Counts and infrastructure gates only; no accuracy or score estimates."""
     ph = sha(GENERATION_ROOT / "plan.json")
+    try:
+        context = context or effective_parent(False)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return dict(ready=False, conditions=dict(explicit_effective_parent=False), plan_sha256=ph,
+                    pointer_error_type=type(exc).__name__, API_calls=0, accuracy_read=False)
+    if context is None:
+        return dict(ready=False, conditions=dict(explicit_effective_parent=False), plan_sha256=ph,
+                    parent_requires_inspection=False, API_calls=0, accuracy_read=False)
+    PARENT = context["output"]
     parent = read_json(PARENT / "grading_driver_state.json")
     recovery = read_json(PARENT / "transport_recovery_complete.json")
     merge = read_json(PARENT / "merge_receipt.json")
     generation = read_json(GENERATION_ROOT / "generation_complete.json")
     cache = read_json(GENERATION_ROOT / "cache_watch_state.json")
     decoded = read_json(GENERATION_ROOT / "wire_audit_cache_progress.json")
-    conditions = dict(pending_closed=parent.get("stage") == "awaiting_manual_0095_recovery" and parent.get("plan_sha256") == ph,
-        pending_single_recovery_closed=recovery.get("completed") is True and recovery.get("actual_recovery_requests") == 1
-            and recovery.get("original_unusable_request_ids") == [5226] and recovery.get("recovery_request_ids") == [5232]
+    parent_incident = read_json(PARENT / "incident.json")
+    conditions = dict(explicit_effective_parent=sha(EFFECTIVE_POINTER) == context["sha256"],
+        pending_closed=parent.get("stage") == "awaiting_manual_0095_recovery" and parent.get("plan_sha256") == ph,
+        pending_explicit_recoveries_closed=recovery.get("completed") is True
+            and recovery.get("actual_recovery_requests") == len(parent_incident.get("recovery_requests", []))
+            and recovery.get("stage_id") == context["pointer"]["stage_id"]
             and recovery.get("all0095_rows_untouched") is True,
         selected_counts_closed=merge.get("selected_resolved_jobs") == 31798 and merge.get("working_resolved_rows") == 31815
             and merge.get("canonical_rows") == 31827 and merge.get("canonical_pending_null_rows") == 12 and merge.get("canonical_ungraded_rows") == 4,
@@ -79,7 +111,7 @@ def readiness():
             and decoded.get("cached_requests") == decoded.get("completed_physical") and decoded.get("plan_sha256") == ph,
         both_GPUs_released=all(read_json(GENERATION_ROOT / f"runtime_completion_gpu{gpu}.json").get("live") is False for gpu in (1, 2))
             and read_json(GENERATION_ROOT / "runtime_completion.json").get("live") is False)
-    return dict(ready=all(conditions.values()), conditions=conditions, plan_sha256=ph,
+    return dict(ready=all(conditions.values()), conditions=conditions, plan_sha256=ph, effective_parent=context["pointer"],
                 parent_requires_inspection=parent.get("stage") == "stopped_requires_inspection", API_calls=0, accuracy_read=False)
 
 
@@ -126,10 +158,12 @@ def prepare(protocol, extra_sources=()):
     requested = {Path(path).resolve() for path in extra_sources}
     require((set(REQUIRED_HELPERS) | {BOUNDS_PROTOCOL}) <= requested and all(path.is_file() for path in requested),
             "Freeze the latest six final/bounds sources and registered bounds protocol before final judging")
-    ready = readiness()
+    context = effective_parent()
+    PARENT = context["output"]
+    ready = readiness(context)
     require(ready["ready"], "Final preparation gates closed: " + json.dumps(ready["conditions"]))
-    from src.t029 import judge_pending_resume_audit as resume_audit
-    resume_closed = resume_audit.verify_contract(output=PARENT, mode="complete")
+    from src.t029 import judge_stage_audit as stage_audit
+    stage_closed = stage_audit.verify_contract(output=PARENT, mode="complete")
     generation_ledger = closed_generation_ledger()
     plan, ph, cases = grade.load_plan(v1.arguments(GENERATION_ROOT))
     parent_supplement = read_json(PARENT / "supplement_freeze.json")
@@ -140,11 +174,17 @@ def prepare(protocol, extra_sources=()):
     parent_scores, parent_working = rows_from(canonical), rows_from(working)
     starts, ends = journal(ledger)
     require(starts.keys() == ends.keys() == set(range(1, max(starts) + 1)), "Parent physical judges must all be settled and contiguous")
-    require({rid for rid, end in ends.items() if not end.get("success")} == set(KNOWN_FAILURES), "Unexpected pending error: stop and report root without recovery")
-    require(resume_closed["canonical_bytes"] == canonical and resume_closed["work_bytes"] == working and resume_closed["ledger_bytes"] == ledger,
-            "Frozen independent resume proof must bind the actual final parent streams")
+    known_failures = sorted(rid for rid, end in ends.items() if end.get("success") is not True)
+    omitted = stage_closed["source_summary"]["omitted_unusable_request_ids"]
+    unusable_success = sorted(set(omitted) - set(known_failures))
+    manual_extra_ids = sorted(rid for rid, start in starts.items() if ":manual_" in start["label"])
+    bound = 30770 + len(manual_extra_ids) + 3
+    require(bound == stage_closed["incident"]["budget"]["conservative_full_segment_bound"] <= 31720
+            and bound + 280 <= 32000, "All explicit manual extras and the reserved original0095 attempts must fit the unchanged budget")
+    require(stage_closed["canonical_bytes"] == canonical and stage_closed["work_bytes"] == working and stage_closed["ledger_bytes"] == ledger,
+            "Frozen independent recursive stage proof must bind the actual final parent streams")
     count = len(starts)
-    require(count + 7 <= 31720, "Reserve at most3 manual plus4 first-time requests within unchanged hard budget")
+    require(count + 7 <= min(31720, bound), "Reserve at most3 manual plus4 first-time requests within the unchanged hard limit and proved full-segment bound")
     nulls = [(line, row, raw) for line, (row, raw) in enumerate(zip(parent_scores, lines), 1) if row.get("unresolved_judge")]
     valid = [(row, raw) for row, raw in zip(parent_scores, lines) if not row.get("unresolved_judge")]
     require(len(parent_scores) == 31827 and len(valid) == len(parent_working) == 31815 and len(nulls) == 12, "Closed parent resolution counts differ")
@@ -202,12 +242,14 @@ def prepare(protocol, extra_sources=()):
             and stat.S_IMODE(Path(evidence["raw_body_path"]).stat().st_mode) == 0o600, "Prior private HTTP evidence changed")
     incident = dict(version="T029_final_original_held_case_contract_v1", created_utc=now(), generation_root=str(GENERATION_ROOT), parent_output=str(PARENT), view_output=str(OUT),
         plan_sha256=ph, protocol=dict(path=str(protocol.resolve()), sha256=sha(protocol)), source_revision=SOURCE_REVISION,
-        stopped_pending_ancestor=str(OLD_PENDING), resume_supplement_sha256=sha(PARENT / "supplement_freeze.json"),
+        stopped_pending_ancestor=str(OLD_PENDING), parent_kind="stage", parent_stage_id=context["pointer"]["stage_id"],
+        effective_view_pointer=dict(path=str(EFFECTIVE_POINTER), sha256=context["sha256"], value=context["pointer"]),
         parent_scores=dict(path=str(PARENT / "judgments.jsonl"), sha256=hashlib.sha256(canonical).hexdigest(), bytes=len(canonical), rows=31827, valid=31815, unresolved=12),
         parent_working=dict(path=str(PARENT / "resolved_working_scores.jsonl"), sha256=hashlib.sha256(working).hexdigest(), bytes=len(working), rows=31815),
-        parent_journal=dict(path=str(PARENT / "judge_requests.jsonl"), sha256=hashlib.sha256(ledger).hexdigest(), bytes=len(ledger), starts=count, ends=count, failed_ids=list(KNOWN_FAILURES)),
+        parent_journal=dict(path=str(PARENT / "judge_requests.jsonl"), sha256=hashlib.sha256(ledger).hexdigest(), bytes=len(ledger), starts=count, ends=count, failed_ids=known_failures),
         recovery_requests=recoveries, r3_generations=r3, known_error_evidence=evidence, readiness_gates=ready,
-        known_unusable_HTTP_success_request_ids=list(KNOWN_UNUSABLE_HTTP_SUCCESS),
+        known_failed_request_ids=known_failures, known_unusable_HTTP_success_request_ids=unusable_success, projection_omit=sorted(omitted),
+        usage_unreported_request_ids=stage_closed["cost"]["usage_unreported_request_ids"], manual_extra_request_ids=manual_extra_ids,
         known_truncated_response_usage=read_json(PARENT / "incident.json")["known_truncated_response_usage"],
         policy=dict(all31815_valid_lines_byte_preserved=True, replace_only_12_registered_nulls=True, first_grade_only_4_registered_r3_keys=True,
             original_question_GT_prediction_payload_unchanged=True, manual_attempts_per_group=1, sequential_validate_before_next_request=True,
@@ -215,7 +257,7 @@ def prepare(protocol, extra_sources=()):
             timeout_seconds=600, sdk_max_retries=0, no_automatic_retry=True, no_generation_rerun=True,
             no_analysis_until_all31831_valid_and_settled=True, root_future_start_required=True),
         budget=dict(new_segment_physical_limit=31720, parent_segment_spent=280, total_physical_limit=32000,
-                    conservative_full_segment_bound=30777, whole_experiment_bound=31057, no_limit_increase=True),
+                    conservative_full_segment_bound=bound, whole_experiment_bound=bound + 280, no_limit_increase=True),
         error_artifact_directory=str(Path(plan["config"]["artifact_dir"]) / "judge_final_http_errors"), additional_API_calls_at_prepare=0)
     grade.atomic_save(OUT / "incident.json", incident)
     sources = dict(parent_supplement["sources"])
@@ -224,6 +266,8 @@ def prepare(protocol, extra_sources=()):
     sealed.update({str(PARENT / name): sha(PARENT / name) for name in PARENT_FILES})
     sealed.update({str(path.resolve()): sha(path) for path in PARENT.rglob("*")
                    if path.is_file() and not path.is_symlink() and path.name not in PARENT_LOCKS})
+    require(sha(EFFECTIVE_POINTER) == context["sha256"], "Effective parent changed during final preparation")
+    sealed[str(EFFECTIVE_POINTER)] = context["sha256"]
     supplement = dict(version="T029_final_original_held_case_supplement_freeze_v1", created_utc=now(), plan_sha256=ph,
         sources=sources, sealed_parent_artifacts=sealed, prior_supplement_sha256=sha(PARENT / "supplement_freeze.json"),
         original_bindings={name: sha(GENERATION_ROOT / name) for name in ("plan.json", "freeze.json", "cohort.jsonl", "grading_freeze.json")},
@@ -233,8 +277,9 @@ def prepare(protocol, extra_sources=()):
         sealed_mechanism_bindings={name: sha(GENERATION_ROOT / name) for name in v1.SEALED_MECHANISM}, known_error_evidence=evidence,
         evaluator_sha256=grade.EVALUATOR_SHA256, judge=grade.JUDGE, readiness_gates=ready,
         additional_API_calls_before_supplement_freeze=0, all_existing_scientific_sources_unchanged=True, source_revision=SOURCE_REVISION,
-        known_unusable_HTTP_success_request_ids=list(KNOWN_UNUSABLE_HTTP_SUCCESS),
-        known_truncated_response_usage=incident["known_truncated_response_usage"])
+        known_failed_request_ids=known_failures, known_unusable_HTTP_success_request_ids=unusable_success, known_truncated_response_usage=incident["known_truncated_response_usage"],
+        effective_view_pointer=incident["effective_view_pointer"], parent_kind="stage", parent_stage_id=context["pointer"]["stage_id"],
+        projection_omit=sorted(omitted), usage_unreported_request_ids=incident["usage_unreported_request_ids"], manual_extra_request_ids=manual_extra_ids)
     grade.atomic_save(OUT / "supplement_freeze.json", supplement)
     return check()
 
@@ -243,7 +288,11 @@ def check():
     if not OUT.exists():
         return dict(prepared=False, readiness=readiness(), API_client_constructed=False, additional_API_calls_by_check=0)
     incident, supplement = (read_json(OUT / name) for name in ("incident.json", "supplement_freeze.json"))
-    require(readiness()["ready"], "Closed generation/cache/GPU/parent gates must remain valid")
+    context = effective_parent()
+    PARENT = context["output"]
+    require(incident["effective_view_pointer"] == supplement["effective_view_pointer"]
+            == dict(path=str(EFFECTIVE_POINTER), sha256=context["sha256"], value=context["pointer"]), "Final sealed effective pointer changed")
+    require(readiness(context)["ready"], "Closed generation/cache/GPU/parent gates must remain valid")
     require(Path(incident["generation_root"]) == GENERATION_ROOT and Path(incident["parent_output"]) == PARENT and Path(incident["view_output"]) == OUT, "Final sibling view identity differs")
     for name, expected in {**supplement["sources"], **supplement["sealed_parent_artifacts"]}.items():
         require(sha(name) == expected, "Ancestor or final frozen source/artifact changed: " + name)
@@ -285,13 +334,23 @@ def check():
     require(ledger.startswith(parent_ledger), "All ancestor physical requests must remain the exact byte prefix")
     starts, ends = journal(ledger)
     require(starts.keys() == ends.keys() == set(range(1, max(starts) + 1)) and len(starts) <= 31720, "Unsettled final request/identity/budget: inspect without retry")
-    require({rid for rid, end in ends.items() if not end.get("success")} == set(KNOWN_FAILURES), "New final HTTP/transport failure: stop without retry")
+    require({rid for rid, end in ends.items() if not end.get("success")} == set(incident["parent_journal"]["failed_ids"]), "New final HTTP/transport failure: stop without retry")
     require(incident["source_revision"] == supplement["source_revision"] == SOURCE_REVISION
-            and incident["known_unusable_HTTP_success_request_ids"] == supplement["known_unusable_HTTP_success_request_ids"] == [5226]
+            and incident["known_failed_request_ids"] == supplement["known_failed_request_ids"] == incident["parent_journal"]["failed_ids"]
+            and incident["known_unusable_HTTP_success_request_ids"] == supplement["known_unusable_HTTP_success_request_ids"]
+            and 5226 in incident["known_unusable_HTTP_success_request_ids"]
             and incident["known_truncated_response_usage"] == supplement["known_truncated_response_usage"] == ends[5226]["response"]["usage"]
             and ends[5226].get("success") is True and ends[5226]["response"]["choices"][0]["finish_reason"] == "length",
-            "The old truncated HTTP success must remain separate from six failed calls and retain its known usage")
+            "The old truncated HTTP success must remain separate from failed calls and retain its known usage")
     m = incident["parent_journal"]["starts"]
+    parent_manual = sorted(rid for rid, start in starts.items() if rid <= m and ":manual_" in start["label"])
+    parent_unknown_usage = sorted(rid for rid, end in ends.items() if rid <= m and not isinstance((end.get("response") or {}).get("usage"), dict))
+    require(incident["manual_extra_request_ids"] == supplement["manual_extra_request_ids"] == parent_manual
+            and incident["usage_unreported_request_ids"] == supplement["usage_unreported_request_ids"] == parent_unknown_usage
+            and incident["projection_omit"] == supplement["projection_omit"] == sorted(set(incident["known_failed_request_ids"]) | set(incident["known_unusable_HTTP_success_request_ids"]))
+            and incident["budget"]["conservative_full_segment_bound"] == 30770 + len(parent_manual) + 3
+            and incident["budget"]["whole_experiment_bound"] == incident["budget"]["conservative_full_segment_bound"] + 280,
+            "Dynamic failed/unusable/usage/manual request accounting differs from the actual closed parent")
     group_by_label = {group["recovery_label"]: group for group in incident["recovery_requests"]}
     r3_labels = {row["ordinary_label"] for row in incident["r3_generations"]}
     for rid, start in starts.items():
@@ -386,6 +445,7 @@ def recover(enabled, api_key_file, base_url):
         return dict(**proof, run_enabled=enabled, additional_API_calls_this_invocation=0)
     require(base_url == v2.BASE_URL, "Retain original standing judge endpoint")
     incident = read_json(OUT / "incident.json")
+    PARENT = Path(incident["parent_output"])
     ledger = FinalJournal(OUT / "judge_requests.jsonl", 31720, incident["error_artifact_directory"], incident, "recovery")
     client, sent = None, 0
     try:

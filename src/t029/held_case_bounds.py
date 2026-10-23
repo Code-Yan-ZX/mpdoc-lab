@@ -27,16 +27,14 @@ ROOT = grade.ROOT
 GENERATION_ROOT = ROOT / "research/results/T029_r2"
 FINAL = GENERATION_ROOT / "judging_final"
 OLD_PENDING = GENERATION_ROOT / "judging_pending"
-PENDING = GENERATION_ROOT / "judging_pending_resume"
+EFFECTIVE_POINTER = GENERATION_ROOT / "judge_effective_view.json"
 OUT = GENERATION_ROOT / "held_case_bounds"
 PROTOCOL = ROOT / "research/protocols/T029_held_case_identification_bounds.md"
 REGISTRY = GENERATION_ROOT / "judge_incident_2.json"
 PDF_ANOMALIES = ROOT / "research/results/T022/provenance/pdf_resource_audit.json"
 SID = "mmlb-0095"
 ORIGINAL_IDS = (3783, 3784, 3787)
-OLD_FAILURES = {3410, 3411, 3783, 3784, 3787, 3789}
-OLD_UNUSABLE_HTTP_SUCCESS = {5226}
-SOURCE_REVISION = "unprepared_bounds_resume5232_parent_v2"
+SOURCE_REVISION = "unprepared_bounds_effective_stage_v3"
 REQUIRED_NEW_SOURCES = tuple(ROOT / "src/t029" / name for name in
     ("held_case_bounds.py", "held_case_bounds_audit.py", "held_case_bounds_finish.py"))
 VIEW_NAMES = ("full1091", "exclude_known_pdf_anomalies", "gpu_1", "gpu_2", "answerable", "NA")
@@ -129,8 +127,8 @@ def source_contract():
         group_coefficients=coefficients, zero_group_coefficient_terms=zero,
         primary_worst_point_width_pp={"pair:" + name: sum(abs(value) for value in coefficients["pair:" + name].values()) / 1091 * 100
                                       for name in plan["analysis"]["primary_pairs"]},
-        views=list(VIEW_NAMES), source_revision=SOURCE_REVISION, final_parent=str(PENDING), stopped_pending_ancestor=str(OLD_PENDING),
-        known_unusable_HTTP_success_request_ids=sorted(OLD_UNUSABLE_HTTP_SUCCESS),
+        views=list(VIEW_NAMES), source_revision=SOURCE_REVISION, final_parent_selection="Explicit root effective-view pointer, frozen at final preparation.",
+        effective_pointer_path=str(EFFECTIVE_POINTER), stopped_pending_ancestor=str(OLD_PENDING), ancestor_failure_classification="Derived from sealed recursive stage proof and actual full-prefix ledger.",
         subgroup_contrast_scope="Full/PDF views133; GPU/answerability views use the original accuracy/pair subset.",
         bootstrap_repetitions=20000, bootstrap_seed=20261029, actual_scores_opened=False, actual_results_opened=False,
         actual_ledger_opened=False, actual_statistics_run=False, new_API_calls=0, separate_committed_inputs_freeze_required=True)
@@ -277,6 +275,7 @@ def validate_freeze(path):
     required_inputs.add(Path(final_supplement["known_error_evidence"]["raw_body_path"]))
     required_inputs.add(PDF_ANOMALIES)
     required_inputs.add(REGISTRY)
+    required_inputs.add(EFFECTIVE_POINTER)
     required_inputs.update(FINAL / name for name in ("transport_recovery_complete.json", "grading_progress.json") if (FINAL / name).is_file())
     states = [FINAL / name for name in ("recovery_state.json", "grading_driver_state.json") if (FINAL / name).is_file()]
     need(states, "A stopped final judge state must be sealed")
@@ -357,6 +356,9 @@ def actual_inputs(freeze):
     need(finalizer.readiness()["ready"], "Full generation/cache/release and closed-pending gates are mandatory")
     contract = final_audit.metadata(FINAL)
     incident, supplement = contract["incident"], contract["supplement"]
+    ancestor = final_audit.closed_ancestors(contract)
+    need(incident["budget"]["conservative_full_segment_bound"] == ancestor["conservative_full_segment_bound"]
+         and incident["budget"]["whole_experiment_bound"] == ancestor["whole_experiment_bound"], "Dynamic frozen parent budget differs")
     preflight = json.loads((FINAL / "finalize_preflight.json").read_text())
     need(preflight["passed"] is True and preflight["prepared"] is True and preflight["plan_sha256"] == incident["plan_sha256"]
          and preflight["incident_sha256"] == sha(FINAL / "incident.json") and preflight["supplement_freeze_sha256"] == sha(FINAL / "supplement_freeze.json")
@@ -367,7 +369,7 @@ def actual_inputs(freeze):
          "Normal all-valid analysis/audit must remain unpassed; this is a separate partial supplement")
     ledger_data, ledger_lines, ledger_rows = snapshot(FINAL / "judge_requests.jsonl")
     starts, ends = journal(ledger_rows)
-    need(len(starts) <= min(31720, 30777, incident["parent_journal"]["starts"] + 7)
+    need(len(starts) <= min(31720, incident["budget"]["conservative_full_segment_bound"], incident["parent_journal"]["starts"] + 7)
          and ledger_data.startswith(Path(incident["parent_journal"]["path"]).read_bytes()), "All attempts and budget must be preserved")
     stopped = []
     for name in ("recovery_state.json", "grading_driver_state.json"):
@@ -401,8 +403,10 @@ def actual_inputs(freeze):
             need(ends[rid].get("success") is True, "Unexpected operational error is not the predeclared service trigger")
     need(failures and attempted, "No actual permitted final service/format failure: normal completion remains required")
     # An operational stop cannot be used to conceal any unrelated failed call.
-    need({rid for rid, end in ends.items() if end.get("success") is not True and rid <= m} == OLD_FAILURES, "Ancestor failure set changed")
-    need(incident["known_unusable_HTTP_success_request_ids"] == sorted(OLD_UNUSABLE_HTTP_SUCCESS)
+    known_failures = ancestor["failed_request_ids"]
+    unusable_success = ancestor["unusable_success_request_ids"]
+    need({rid for rid, end in ends.items() if end.get("success") is not True and rid <= m} == set(known_failures), "Ancestor failure set changed")
+    need(incident["known_failed_request_ids"] == known_failures and incident["known_unusable_HTTP_success_request_ids"] == unusable_success and 5226 in unusable_success
          and ends[5226].get("success") is True and ends[5226]["response"]["choices"][0]["finish_reason"] == "length"
          and incident["known_truncated_response_usage"] == ends[5226]["response"]["usage"],
          "Keep the earlier1045 truncated response and reported usage separate from held0095 unknowns")
@@ -419,7 +423,6 @@ def actual_inputs(freeze):
         need(all(group["recovery_request_id"] in starts and replay_raw(starts[group["recovery_request_id"]], ends[group["recovery_request_id"]], case,
             group["affected_scores"][0]["original_score"]["predicted_answer"]) is not None for group in requests), "r3 judging began before three valid actual recoveries")
         need(all(starts[rid]["unix"] >= ends[m + 3]["unix"] for rid in attempted if rid > m + 3), "r3 requests preceded the three original recoveries")
-    ancestor = final_audit.closed_ancestors(contract)
     data, lines, scores = snapshot(FINAL / "judgments.jsonl")
     need(31827 <= len(scores) <= 31831, "Unexpected final actual-score stream size")
     restored = (FINAL / "transport_recovery_complete.json").is_file()
@@ -489,9 +492,9 @@ def actual_inputs(freeze):
                 need(row["raw_result"] == raw, "Actual r3 raw differs from its physical response")
         elif kind == "T029_existing_same_case_answer":
             path = Path(source["path"]).resolve()
-            allowed_scores = {(root / "judgments.jsonl").resolve() for root in (GENERATION_ROOT,
-                GENERATION_ROOT / "judging_recovery", GENERATION_ROOT / "judging_recovery_v2", OLD_PENDING, PENDING, FINAL)}
-            allowed_scores |= {(root / "resolved_working_scores.jsonl").resolve() for root in (OLD_PENDING, PENDING)}
+            chain_views = [Path(root).resolve() for root in ancestor["chain_views"]] + [FINAL]
+            allowed_scores = {(root / "judgments.jsonl").resolve() for root in chain_views}
+            allowed_scores |= {(root / "resolved_working_scores.jsonl").resolve() for root in chain_views if (root / "resolved_working_scores.jsonl").is_file()}
             need(path in allowed_scores and str(path) in freeze["inputs"], "r3 exact-answer origin must be an explicitly sealed ancestor working/canonical stream")
             if path not in source_cache:
                 _, _, origins = snapshot(path)
@@ -543,7 +546,7 @@ def actual_inputs(freeze):
                 need(key not in values or values[key] == group["actual_known_score"], "Actual/shared label conflict")
                 values[key] = group["actual_known_score"]
     trigger = dict(service_failure_request_ids=failures, attempted_final_request_ids=attempted, stopped_states=stopped,
-        known_ancestor_failures=sorted(OLD_FAILURES), known_ancestor_unusable_HTTP_success_ids=sorted(OLD_UNUSABLE_HTTP_SUCCESS),
+        known_ancestor_failures=known_failures, known_ancestor_unusable_HTTP_success_ids=unusable_success,
         known_ancestor_truncated_response_usage=incident["known_truncated_response_usage"],
         actual_unresolved_keys=[list(key) for key in actual_unknown], actual_missing_keys=[list(key) for key in sorted(missing)],
         original_valid_rows_byte_preserved=31815, generated_jobs=31831, actual_judgment_rows=len(scores), full_case_denominator=1091,

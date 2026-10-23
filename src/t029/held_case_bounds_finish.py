@@ -3,7 +3,7 @@
 Requires the predeclared failure-triggered sealed inputs and completed separate
 bounds outputs. It never invokes generation, judging, or the original complete
 analyzer. Its only success state explicitly retains incomplete standing labels.
-This pre-activation resume-chain revision supersedes prior source-only receipts.
+This pre-activation effective-stage revision supersedes prior source-only receipts.
 """
 from __future__ import annotations
 
@@ -30,11 +30,12 @@ def partial_gate(output=OUT):
     output=Path(output).resolve()
     audit.need(output==OUT.resolve(),'only_separate_bounds_output')
     proof=read(output/'partial_identification_audit.json')
-    audit.need(proof.get('passed')is True and proof.get('version')=='T029_independent_partial_identification_audit_resume_v2'
+    audit.need(proof.get('passed')is True and proof.get('version')=='T029_independent_partial_identification_audit_effective_stage_v3'
         and proof.get('standing_complete')is False and proof.get('normal_final_audit_passed')is False
         and proof.get('source_sha256')==audit.sha(audit.__file__),'distinct_partial_audit_required_not_original_allvalid_PASS')
-    audit.need(proof['frozen_resume_auditor_sha256']==audit.sha(audit.final.resume_audit.__file__)
-        and proof['known_unusable_HTTP_success_request_ids']==[5226]
+    audit.need(proof['frozen_stage_auditor_sha256']==audit.sha(audit.final.stage_audit.__file__)
+        and 5226 in proof['known_unusable_HTTP_success_request_ids']
+        and proof['effective_view_pointer']['sha256']==audit.sha(audit.final.POINTER)
         and proof['known_truncated_response_usage']['total_tokens']==1085,
         'Partial gate binds actual1045 recovery while only0095 groups remain uncertain')
     bindings=proof['bindings']
