@@ -1,0 +1,723 @@
+{
+  "version": "T029_inspected_judge_transport_incident_v1",
+  "created_utc": "2026-10-23T00:39:52.617878+00:00",
+  "parent_output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2",
+  "view_output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery",
+  "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+  "original_freeze_sha256": "ac7dc1f397c887d4b13d53425772ef2901d6befd534bfd75e0556bd61a0fbfe5",
+  "original_grading_freeze_sha256": "554bd9f2a5032eda00f6e420f62bfd33e649cf672c4f625318d1f88ee4b5fe64",
+  "original_scores": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judgments.jsonl",
+    "sha256": "8c5541a0c12c82387f5bf137af7ecc4025945dcb9d6005f449128d2c6ca763d1",
+    "bytes": 23580069,
+    "rows": 10817,
+    "resolved_rows": 10806,
+    "unresolved_rows": 11
+  },
+  "original_journal": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl",
+    "sha256": "ba5028df64efe17e5a1bc6108bc5b17f90df2c3b231353e2ceb18b1343fb99f6",
+    "bytes": 10225868,
+    "starts": 3414,
+    "ends": 3414,
+    "events": 6828,
+    "failed_request_ids": [
+      3410,
+      3411
+    ]
+  },
+  "recovery_requests": [
+    {
+      "failed_request_id": 3410,
+      "recovery_request_id": 3415,
+      "original_label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+      "recovery_label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1:manual_transport_recovery:1",
+      "payload": {
+        "model": "gpt-6-luna",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Describe the significant changes of the Risk Management Plan since last year.\nPredicted Answer: There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.\nGround Truth Answer: N/A\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+          }
+        ],
+        "max_tokens": 512,
+        "temperature": 0.0
+      },
+      "payload_sha256": "bf5fc64307b98cd7980d35467c578abf44c606ebfe2fdbf3a0c017198f4d314c",
+      "original_start": {
+        "event": "request_start",
+        "request_id": 3410,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+        "unix": 1792714985.2438211,
+        "payload": {
+          "model": "gpt-6-luna",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Question: Describe the significant changes of the Risk Management Plan since last year.\nPredicted Answer: There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.\nGround Truth Answer: N/A\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+            }
+          ],
+          "max_tokens": 512,
+          "temperature": 0.0
+        },
+        "payload_sha256": "bf5fc64307b98cd7980d35467c578abf44c606ebfe2fdbf3a0c017198f4d314c",
+        "sdk_max_retries": 0
+      },
+      "original_end": {
+        "event": "request_end",
+        "request_id": 3410,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+        "unix": 1792715105.9639304,
+        "seconds": 120.71929988591,
+        "success": false,
+        "error_type": "APITimeoutError",
+        "status_code": null
+      },
+      "affected_scores": [
+        {
+          "line": 10807,
+          "line_sha256": "45b0ae0268b4baee73e6351bdeae7bdc6840723236611e5a377675c8afe3a94e",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c0n1o0q0"
+          ],
+          "generation_fingerprint": "ccfc5cdc4a851b8fced88baadf7e006adfc28f46e7fabee9fdbf88842ef43bdc",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c0n1o0q0",
+            "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+            "execution_status": "success",
+            "generation_fingerprint": "ccfc5cdc4a851b8fced88baadf7e006adfc28f46e7fabee9fdbf88842ef43bdc",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:05.980116+00:00"
+          }
+        },
+        {
+          "line": 10808,
+          "line_sha256": "978119c5617c5fcf2866973498a5a68da8f198957c819f6491513e06dcb69193",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c0n1o1q0"
+          ],
+          "generation_fingerprint": "e3c16b6db45e1777ea271b2acd1aa9a85fb538f05d93e66e7384c9ca8c0d5fff",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c0n1o1q0",
+            "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+            "execution_status": "success",
+            "generation_fingerprint": "e3c16b6db45e1777ea271b2acd1aa9a85fb538f05d93e66e7384c9ca8c0d5fff",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:05.997529+00:00"
+          }
+        },
+        {
+          "line": 10809,
+          "line_sha256": "f77e82945c7730c5414f703b63a11acce60241f7b8ed68b68eb86244be9cc9ba",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c1n1o0q0"
+          ],
+          "generation_fingerprint": "54b3968d307247a6914f0f861ed1ea90b39af6f9abeccd5ea44022aa2243efef",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c1n1o0q0",
+            "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+            "execution_status": "success",
+            "generation_fingerprint": "54b3968d307247a6914f0f861ed1ea90b39af6f9abeccd5ea44022aa2243efef",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:05.998319+00:00"
+          }
+        },
+        {
+          "line": 10810,
+          "line_sha256": "0b587343a9c635d4e1c4c5726e5791f63ff6c61db62f25144ae982aec6893628",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c1n1o1q0"
+          ],
+          "generation_fingerprint": "be3d391d4279422eea1044ae43fbd29fe636acdef3731d14274104108bccea5e",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c1n1o1q0",
+            "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+            "execution_status": "success",
+            "generation_fingerprint": "be3d391d4279422eea1044ae43fbd29fe636acdef3731d14274104108bccea5e",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.005645+00:00"
+          }
+        },
+        {
+          "line": 10811,
+          "line_sha256": "49bd6b9ffd42b4cd1f902eaa79ce002d1c65e1454b87a95e08c0128e6d897555",
+          "key": [
+            "mmlb-0719",
+            1,
+            "qa_t0i1a0"
+          ],
+          "generation_fingerprint": "56f6714c4d3a239f557810cf21417744f5fe5a073a14084ef1bdb7365cb96ce4",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "qa_t0i1a0",
+            "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+            "execution_status": "success",
+            "generation_fingerprint": "56f6714c4d3a239f557810cf21417744f5fe5a073a14084ef1bdb7365cb96ce4",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "There were no significant changes to the Risk Management Plan since last year’s submission to OMB. According to Section B: Risk Management (All Capital Assets) on page 14, question 1.b explicitly states “No” in response to whether the plan was significantly changed, and question 1.c is marked “N/A,” indicating no changes to describe.",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:5ad002e50e3ef0dbc8e5bd9876c1a85a55861b9f4b185128b14d7a93a2adaba1",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.006515+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "failed_request_id": 3411,
+      "recovery_request_id": 3416,
+      "original_label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+      "recovery_label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e:manual_transport_recovery:1",
+      "payload": {
+        "model": "gpt-6-luna",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Describe the significant changes of the Risk Management Plan since last year.\nPredicted Answer: According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).\nGround Truth Answer: N/A\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+          }
+        ],
+        "max_tokens": 512,
+        "temperature": 0.0
+      },
+      "payload_sha256": "89253fce3e433224976b58beb22fc7bdd54aefd0dc758d793d481f084dfd28e3",
+      "original_start": {
+        "event": "request_start",
+        "request_id": 3411,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+        "unix": 1792714985.2455168,
+        "payload": {
+          "model": "gpt-6-luna",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Question: Describe the significant changes of the Risk Management Plan since last year.\nPredicted Answer: According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).\nGround Truth Answer: N/A\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+            }
+          ],
+          "max_tokens": 512,
+          "temperature": 0.0
+        },
+        "payload_sha256": "89253fce3e433224976b58beb22fc7bdd54aefd0dc758d793d481f084dfd28e3",
+        "sdk_max_retries": 0
+      },
+      "original_end": {
+        "event": "request_end",
+        "request_id": 3411,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+        "unix": 1792715106.0295296,
+        "seconds": 120.78292310796678,
+        "success": false,
+        "error_type": "APITimeoutError",
+        "status_code": null
+      },
+      "affected_scores": [
+        {
+          "line": 10812,
+          "line_sha256": "9bb36bee2e96ad70fb0b91ca688e9dd9038540e194ffe35017d66ee6de1f1a7d",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c0n1o0q1"
+          ],
+          "generation_fingerprint": "10a494e31acea112e5a0ce6555e7e743e94aad177af4db7876c3b8617a780ec3",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c0n1o0q1",
+            "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+            "execution_status": "success",
+            "generation_fingerprint": "10a494e31acea112e5a0ce6555e7e743e94aad177af4db7876c3b8617a780ec3",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.031071+00:00"
+          }
+        },
+        {
+          "line": 10813,
+          "line_sha256": "7d6eeed1d020cea68a38427bef73a54e7ed0ac2df639aa8ba5bbfa88803ae244",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c0n1o1q1"
+          ],
+          "generation_fingerprint": "51674f229b0d0e63556a4e76be56e4da2530b5c174923cfe28cd0e377114a35b",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c0n1o1q1",
+            "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+            "execution_status": "success",
+            "generation_fingerprint": "51674f229b0d0e63556a4e76be56e4da2530b5c174923cfe28cd0e377114a35b",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.047898+00:00"
+          }
+        },
+        {
+          "line": 10814,
+          "line_sha256": "3f75f0622fb937fcad5deb436d9c7102e5850f5e7e9b450b7cd5df4a7473fbbe",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c1n1o0q1"
+          ],
+          "generation_fingerprint": "19efe483433090ceadd26c6bb9b3b020ad342f3c90027ac75c746337ff6702d9",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c1n1o0q1",
+            "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+            "execution_status": "success",
+            "generation_fingerprint": "19efe483433090ceadd26c6bb9b3b020ad342f3c90027ac75c746337ff6702d9",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.048911+00:00"
+          }
+        },
+        {
+          "line": 10815,
+          "line_sha256": "f9c79136b9ae5c3b2f2b914b6454c1aea41fe2b88cb654eae34e1ecce90f7f95",
+          "key": [
+            "mmlb-0719",
+            1,
+            "c1n1o1q1"
+          ],
+          "generation_fingerprint": "7f642312cba9ad28f45252ed1fe2eb94ebe311a46a630e52b2965e310ba6b5af",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "c1n1o1q1",
+            "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+            "execution_status": "success",
+            "generation_fingerprint": "7f642312cba9ad28f45252ed1fe2eb94ebe311a46a630e52b2965e310ba6b5af",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.072504+00:00"
+          }
+        },
+        {
+          "line": 10816,
+          "line_sha256": "3eabb14b64164165a1987ef0467320b19f0ced0f99964e177d25ae2fbff33f6b",
+          "key": [
+            "mmlb-0719",
+            1,
+            "docmemo_native"
+          ],
+          "generation_fingerprint": "8f86c02e8b5eb47ff96c819b1f4df347783e8aab62682a43ab3fe57caa2b1790",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "docmemo_native",
+            "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+            "execution_status": "success",
+            "generation_fingerprint": "8f86c02e8b5eb47ff96c819b1f4df347783e8aab62682a43ab3fe57caa2b1790",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.073452+00:00"
+          }
+        },
+        {
+          "line": 10817,
+          "line_sha256": "3c6c94a54b7bba4d0c6e632c6bd00f55b9f9782ab6a7831c34c373bb25975309",
+          "key": [
+            "mmlb-0719",
+            1,
+            "qa_t1i0a1"
+          ],
+          "generation_fingerprint": "11cd63aa18fc3c0ba39b5ce700ae38cf67a1cb73273031908d1cddfd9762fd23",
+          "original_score": {
+            "sample_id": "mmlb-0719",
+            "replica": 1,
+            "arm": "qa_t1i0a1",
+            "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+            "execution_status": "success",
+            "generation_fingerprint": "11cd63aa18fc3c0ba39b5ce700ae38cf67a1cb73273031908d1cddfd9762fd23",
+            "input_sha256": "8a25e146658766a3e9b9bf528d66fccbc1708835dc1fc791b5f6e06bcb74b7be",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": 0,
+            "raw_result": {
+              "score": 0,
+              "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+              "question": "Describe the significant changes of the Risk Management Plan since last year.",
+              "predicted_answer": "According to the document, the Risk Management Plan has **not** been significantly changed since last year's submission to OMB.\n\nOn Page 14, under \"Section B: Risk Management (All Capital Assets),\" Question 1.b asks, \"Has the Risk Management Plan been significantly changed since last year's submission to OMB?\" The response provided is **\"No.\"** Consequently, Question 1.c, which asks to describe any significant changes, is marked as **\"N/A\"** (Not Applicable).",
+              "ground_truth": "N/A",
+              "evidence_pages": [
+                14
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": false,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0719:c83eab061fd5228a92897ba5d6c1d691930c8f9f6c112638166eae9111bc435e",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T00:25:06.080662+00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "original_evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+  "judge": {
+    "model": "gpt-6-luna",
+    "max_tokens": 512,
+    "temperature": 0,
+    "add_notanswerable": true
+  },
+  "policy": {
+    "manually_inspected": true,
+    "allowed_recoveries_per_failed_request": 1,
+    "sdk_max_retries": 0,
+    "original_transport_timeout_seconds": 120,
+    "transport_timeout_seconds": 600,
+    "transport_timeout_change_scope": "Both explicitly permitted recovery requests and subsequent judge transport waits only; no generation timeout/budget or judge payload changes.",
+    "preserve_all_original_files": true,
+    "preserve_resolved_score_lines_byte_for_byte": true,
+    "replace_only_11_nulls_in_view": true,
+    "stop_on_any_transport_or_invalid_response": true,
+    "no_automatic_retry": true,
+    "no_generation_rerun": true,
+    "valid_response_selection": "Accept the first valid new verdict regardless of its binary outcome; never request another verdict."
+  },
+  "budget": {
+    "new_segment_physical_limit": 31720,
+    "original_requests_already_spent": 3414,
+    "recovery_requests_at_most": 2,
+    "preincident_full_segment_bound": 30770,
+    "full_segment_bound_with_two_recoveries": 30772,
+    "parent_segment_spent": 280,
+    "total_physical_limit": 32000,
+    "whole_experiment_bound": 31052
+  },
+  "additional_API_calls_at_prepare": 0
+}
