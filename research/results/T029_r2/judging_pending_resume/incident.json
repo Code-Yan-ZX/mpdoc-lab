@@ -1,0 +1,327 @@
+{
+  "version": "T029_pending_resume_single_truncation_contract_v1",
+  "created_utc": "2026-10-23T04:54:15.619444+00:00",
+  "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+  "generation_root": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2",
+  "parent_output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending",
+  "view_output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume",
+  "root_registration": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_pending_resume_incident.json",
+    "sha256": "f0edbf6251cb12e2630363d4d94e86cda4c9b2c304957fc35f485209bac6a190"
+  },
+  "protocol": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/protocols/T029_pending_truncated_judge_recovery.md",
+    "sha256": "6ada41785611563ff3cb026a80c4cde28d1ed176501c96d8fdbda6f6c73bbb7f"
+  },
+  "parent_canonical": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/judgments.jsonl",
+    "sha256": "e3d393c33e4b63e4900e44c7a807be2223f1ae7108062059f64b4cb40b152ce3",
+    "bytes": 25996633,
+    "rows": 11890,
+    "valid": 11878,
+    "unresolved": 12
+  },
+  "parent_working": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/resolved_working_scores.jsonl",
+    "sha256": "29f843ca8220b8c7b4b9e1461387cec4c93470c7f4f529c9ec142ad5471d2a1c",
+    "bytes": 35736490,
+    "rows": 16228,
+    "valid": 16227,
+    "unresolved": 1
+  },
+  "parent_journal": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/judge_requests.jsonl",
+    "sha256": "972b2ae8825a134ae4b9d79a0bebdd06807484fbae148498d3cfa2ac8dba0d47",
+    "bytes": 16253187,
+    "starts": 5231,
+    "ends": 5231
+  },
+  "initial_derived_canonical": {
+    "sha256": "0d5f9ff45e8ba79333a59adee6fadefc694e9f8f4fe0d4568dc21730f3f0f9db",
+    "bytes": 35761356,
+    "rows": 16240,
+    "valid": 16227,
+    "unresolved": 13
+  },
+  "recovery_requests": [
+    {
+      "failed_request_id": 5226,
+      "recovery_request_id": 5232,
+      "original_label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-1045:8e2111e8ead46de046a6d1a7b5f275d266fb62934b751428b0c053157e18b500",
+      "recovery_label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-1045:8e2111e8ead46de046a6d1a7b5f275d266fb62934b751428b0c053157e18b500:manual_pending_truncation_recovery:1",
+      "payload": {
+        "model": "gpt-6-luna",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.\nPredicted Answer: To calculate the Cash Conversion Cycle (CCC) for Nike in FY2021, we use the formula: CCC = Days Sales Outstanding (DSO) + Days Inventory Outstanding (DIO) - Days Payable Outstanding (DPO).\n\n**1. Retrieve Data (in millions):**\n*   **Revenues (FY2021):** $44,538 (Page 57)\n*   **Cost of Sales (FY2021):** $24,576 (Page 57)\n*   **Accounts Receivable (AR):**\n    *   Ending FY2021: $4,463 (Page 59)\n    *   Ending FY2020: $2,749 (Page 59)\n*   **Inventories:**\n    *   Ending FY2021: $6,854 (Page 59)\n    *   Ending FY2020: $7,367 (Page 59)\n*   **Accounts Payable (AP):**\n    *   Ending FY2021: $2,836 (Page 59)\n    *   Ending FY2020: $2,248 (Page 59)\n\n**2. Calculate Average Balances:**\n*   **Average AR:** ($4,463 + $2,749) / 2 = $3,606 million\n*   **Average Inventory:** ($6,854 + $7,367) / 2 = $7,110.5 million\n*   **Average AP:** ($2,836 + $2,248) / 2 = $2,542 million\n\n**3. Calculate Components (using 365 days):**\n*   **DSO:** ($3,606 / $44,538) * 365 ≈ 29.39 days\n*   **DIO:** ($7,110.5 / $24,576) * 365 ≈ 105.71 days\n*   **DPO:** ($2,542 / $24,576) * 365 ≈ 37.77 days\n\n**4. Calculate CCC:**\n*   CCC = 29.39 + 105.71 - 37.77 = 97.33 days\n\nThe cash conversion cycle for Nike in FY2021 is **97.33** days.\nGround Truth Answer: 97.40\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+          }
+        ],
+        "max_tokens": 512,
+        "temperature": 0.0
+      },
+      "payload_sha256": "76d9e46fdaf58147d34e211a22b20a2dea681ca3d9836c05b95ddc957cc27723",
+      "original_start": {
+        "event": "request_start",
+        "request_id": 5226,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-1045:8e2111e8ead46de046a6d1a7b5f275d266fb62934b751428b0c053157e18b500",
+        "unix": 1792730135.422469,
+        "payload": {
+          "model": "gpt-6-luna",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Question: What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.\nPredicted Answer: To calculate the Cash Conversion Cycle (CCC) for Nike in FY2021, we use the formula: CCC = Days Sales Outstanding (DSO) + Days Inventory Outstanding (DIO) - Days Payable Outstanding (DPO).\n\n**1. Retrieve Data (in millions):**\n*   **Revenues (FY2021):** $44,538 (Page 57)\n*   **Cost of Sales (FY2021):** $24,576 (Page 57)\n*   **Accounts Receivable (AR):**\n    *   Ending FY2021: $4,463 (Page 59)\n    *   Ending FY2020: $2,749 (Page 59)\n*   **Inventories:**\n    *   Ending FY2021: $6,854 (Page 59)\n    *   Ending FY2020: $7,367 (Page 59)\n*   **Accounts Payable (AP):**\n    *   Ending FY2021: $2,836 (Page 59)\n    *   Ending FY2020: $2,248 (Page 59)\n\n**2. Calculate Average Balances:**\n*   **Average AR:** ($4,463 + $2,749) / 2 = $3,606 million\n*   **Average Inventory:** ($6,854 + $7,367) / 2 = $7,110.5 million\n*   **Average AP:** ($2,836 + $2,248) / 2 = $2,542 million\n\n**3. Calculate Components (using 365 days):**\n*   **DSO:** ($3,606 / $44,538) * 365 ≈ 29.39 days\n*   **DIO:** ($7,110.5 / $24,576) * 365 ≈ 105.71 days\n*   **DPO:** ($2,542 / $24,576) * 365 ≈ 37.77 days\n\n**4. Calculate CCC:**\n*   CCC = 29.39 + 105.71 - 37.77 = 97.33 days\n\nThe cash conversion cycle for Nike in FY2021 is **97.33** days.\nGround Truth Answer: 97.40\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+            }
+          ],
+          "max_tokens": 512,
+          "temperature": 0.0
+        },
+        "payload_sha256": "76d9e46fdaf58147d34e211a22b20a2dea681ca3d9836c05b95ddc957cc27723",
+        "sdk_max_retries": 0
+      },
+      "original_end": {
+        "event": "request_end",
+        "request_id": 5226,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-1045:8e2111e8ead46de046a6d1a7b5f275d266fb62934b751428b0c053157e18b500",
+        "unix": 1792730141.8605118,
+        "seconds": 6.436265741009265,
+        "success": true,
+        "response": {
+          "id": "chatcmpl-Ec1I89eW6M3OXokpcKFuajDF6eJ5t",
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "",
+                "refusal": null,
+                "role": "assistant",
+                "annotations": [],
+                "audio": null,
+                "function_call": null,
+                "tool_calls": null
+              },
+              "content_filter_results": {}
+            }
+          ],
+          "created": 1792730136,
+          "model": "gpt-6-luna",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": "default",
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 512,
+            "prompt_tokens": 573,
+            "total_tokens": 1085,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 512,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 8,
+              "engine_ttft_ms": 73,
+              "engine_ttlt_ms": 4108,
+              "pre_inference_ms": 78,
+              "service_tbt_ms": 8,
+              "service_ttft_ms": 383,
+              "service_ttlt_ms": 4413,
+              "user_visible_ttft_ms": 306
+            }
+          },
+          "prompt_filter_results": [
+            {
+              "content_filter_results": {
+                "hate": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "jailbreak": {
+                  "detected": false,
+                  "filtered": false
+                },
+                "self_harm": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "sexual": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "violence": {
+                  "filtered": false,
+                  "severity": "safe"
+                }
+              },
+              "prompt_index": 0
+            }
+          ],
+          "quota": 235,
+          "routing": {
+            "serving_pipereplica": "d20260930054552-3d515d04-prefill-r6-dp0-prefill"
+          }
+        }
+      },
+      "affected_scores": [
+        {
+          "line": 16221,
+          "canonical_line": 16233,
+          "line_sha256": "27356242ee1c282aa8129028caa7ba7c577361111c4aa99c1fa1f91a579c9966",
+          "key": [
+            "mmlb-1045",
+            1,
+            "c1n0o0q1"
+          ],
+          "generation_fingerprint": "d1df9ee693f5a47c76bf08d059ea77a8903e4b496ad00448544d43ab62ae1397",
+          "original_score": {
+            "sample_id": "mmlb-1045",
+            "replica": 1,
+            "arm": "c1n0o0q1",
+            "predicted_answer": "To calculate the Cash Conversion Cycle (CCC) for Nike in FY2021, we use the formula: CCC = Days Sales Outstanding (DSO) + Days Inventory Outstanding (DIO) - Days Payable Outstanding (DPO).\n\n**1. Retrieve Data (in millions):**\n*   **Revenues (FY2021):** $44,538 (Page 57)\n*   **Cost of Sales (FY2021):** $24,576 (Page 57)\n*   **Accounts Receivable (AR):**\n    *   Ending FY2021: $4,463 (Page 59)\n    *   Ending FY2020: $2,749 (Page 59)\n*   **Inventories:**\n    *   Ending FY2021: $6,854 (Page 59)\n    *   Ending FY2020: $7,367 (Page 59)\n*   **Accounts Payable (AP):**\n    *   Ending FY2021: $2,836 (Page 59)\n    *   Ending FY2020: $2,248 (Page 59)\n\n**2. Calculate Average Balances:**\n*   **Average AR:** ($4,463 + $2,749) / 2 = $3,606 million\n*   **Average Inventory:** ($6,854 + $7,367) / 2 = $7,110.5 million\n*   **Average AP:** ($2,836 + $2,248) / 2 = $2,542 million\n\n**3. Calculate Components (using 365 days):**\n*   **DSO:** ($3,606 / $44,538) * 365 ≈ 29.39 days\n*   **DIO:** ($7,110.5 / $24,576) * 365 ≈ 105.71 days\n*   **DPO:** ($2,542 / $24,576) * 365 ≈ 37.77 days\n\n**4. Calculate CCC:**\n*   CCC = 29.39 + 105.71 - 37.77 = 97.33 days\n\nThe cash conversion cycle for Nike in FY2021 is **97.33** days.",
+            "execution_status": "success",
+            "generation_fingerprint": "d1df9ee693f5a47c76bf08d059ea77a8903e4b496ad00448544d43ab62ae1397",
+            "input_sha256": "8e6c8b89bc8ed7d6f3bbac9c76baddb65a879e3515f1dd26ab5f83d80db53957",
+            "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+            "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+            "score": null,
+            "raw_judge_score": -1,
+            "raw_result": {
+              "score": -1,
+              "doc_id": "NIKE_2021_10K.pdf",
+              "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+              "predicted_answer": "To calculate the Cash Conversion Cycle (CCC) for Nike in FY2021, we use the formula: CCC = Days Sales Outstanding (DSO) + Days Inventory Outstanding (DIO) - Days Payable Outstanding (DPO).\n\n**1. Retrieve Data (in millions):**\n*   **Revenues (FY2021):** $44,538 (Page 57)\n*   **Cost of Sales (FY2021):** $24,576 (Page 57)\n*   **Accounts Receivable (AR):**\n    *   Ending FY2021: $4,463 (Page 59)\n    *   Ending FY2020: $2,749 (Page 59)\n*   **Inventories:**\n    *   Ending FY2021: $6,854 (Page 59)\n    *   Ending FY2020: $7,367 (Page 59)\n*   **Accounts Payable (AP):**\n    *   Ending FY2021: $2,836 (Page 59)\n    *   Ending FY2020: $2,248 (Page 59)\n\n**2. Calculate Average Balances:**\n*   **Average AR:** ($4,463 + $2,749) / 2 = $3,606 million\n*   **Average Inventory:** ($6,854 + $7,367) / 2 = $7,110.5 million\n*   **Average AP:** ($2,836 + $2,248) / 2 = $2,542 million\n\n**3. Calculate Components (using 365 days):**\n*   **DSO:** ($3,606 / $44,538) * 365 ≈ 29.39 days\n*   **DIO:** ($7,110.5 / $24,576) * 365 ≈ 105.71 days\n*   **DPO:** ($2,542 / $24,576) * 365 ≈ 37.77 days\n\n**4. Calculate CCC:**\n*   CCC = 29.39 + 105.71 - 37.77 = 97.33 days\n\nThe cash conversion cycle for Nike in FY2021 is **97.33** days.",
+              "ground_truth": "97.40",
+              "evidence_pages": [
+                59,
+                61
+              ],
+              "evidence_sources": [],
+              "is_notanswerable_gt": false,
+              "explanation": "",
+              "error": null
+            },
+            "execution_failure": false,
+            "unresolved_judge": true,
+            "judge_truncated": true,
+            "judge_model": "gpt-6-luna",
+            "judge_max_tokens": 512,
+            "judge_temperature": 0,
+            "add_notanswerable": true,
+            "judgment_source": {
+              "kind": "new_judge",
+              "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-1045:8e2111e8ead46de046a6d1a7b5f275d266fb62934b751428b0c053157e18b500",
+              "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/judge_requests.jsonl"
+            },
+            "automatic_retry": false,
+            "utc": "2026-10-23T04:35:41.862628+00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "known_failed_request_ids": [
+    3410,
+    3411,
+    3783,
+    3784,
+    3787,
+    3789
+  ],
+  "known_unusable_HTTP_success_request_ids": [
+    5226
+  ],
+  "known_truncated_response_usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 573,
+    "total_tokens": 1085,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 512,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "latency_checkpoint": {
+      "engine_tbt_ms": 8,
+      "engine_ttft_ms": 73,
+      "engine_ttlt_ms": 4108,
+      "pre_inference_ms": 78,
+      "service_tbt_ms": 8,
+      "service_ttft_ms": 383,
+      "service_ttlt_ms": 4413,
+      "user_visible_ttft_ms": 306
+    }
+  },
+  "sealed_error_evidence": {
+    "HTTP_response_present": true,
+    "available": true,
+    "complete": true,
+    "raw_body_path": "/home/yzx/doct/artifacts/T029_r2/judge_recovery_v2_http_errors/request_3789.body.bin",
+    "sha256": "51ac7ae32849adfdb81e6db511f5099c1158cfe4b6cda70fcd63e90a31ec6b42",
+    "bytes": 339,
+    "representation": "httpx_response.content",
+    "file_mode": "0600",
+    "copy_or_print_raw_body": false
+  },
+  "policy": {
+    "one_explicit_original_payload_recovery": true,
+    "manually_inspected": true,
+    "timeout_seconds": 600,
+    "sdk_max_retries": 0,
+    "no_0095_API": true,
+    "no_automatic_retry": true,
+    "no_analyze_or_statistics": true,
+    "no_full_completion_claim": true,
+    "preserve_all16227_valid_working_lines_byte_for_byte": true,
+    "preserve_all12_0095_nulls_byte_for_byte": true,
+    "preserve_complete_original_working_snapshot": true,
+    "stop_on_recovery_failure_or_invalid": true,
+    "ordinary_batch_settles_then_stops_on_new_unresolved": true,
+    "original_question_GT_prediction_payload_unchanged": true
+  },
+  "selected_cases": 1090,
+  "selected_jobs": 31798,
+  "blocked_case": "mmlb-0095",
+  "blocked_jobs": 33,
+  "expected_selected_completion": {
+    "selected_resolved": 31798,
+    "working_resolved": 31815,
+    "canonical_rows": 31827,
+    "canonical_nulls": 12,
+    "canonical_ungraded": 4,
+    "stage": "awaiting_manual_0095_recovery",
+    "analysis_allowed": false,
+    "study_complete": false
+  },
+  "budget": {
+    "new_segment_physical_limit": 31720,
+    "parent_segment_spent": 280,
+    "total_physical_limit": 32000,
+    "conservative_full_segment_bound": 30777,
+    "whole_experiment_bound": 31057,
+    "recovery_requests_at_most": 1,
+    "no_limit_increase": true
+  },
+  "error_artifact_directory": "/home/yzx/doct/artifacts/T029_r2/judge_pending_resume_http_errors",
+  "additional_API_calls_at_prepare": 0
+}
