@@ -4,7 +4,7 @@
 
 ## 封存和原样一次恢复
 
-原judging_pending原位封存：canonical11890行(11878有效/12条0095 null)，working16228行(16227有效/1条1045 null)，完整5231次账本、停止状态、未决sidecar和所有regular自有文件。root事件见`research/results/T029_r2/judge_pending_resume_incident.json`。旧pending进程已退出，不能重启其run或覆盖其日志。45份原科学source及pending所继承20份绑定不变。
+原judging_pending原位封存：canonical11890行(11878有效/12条0095 null)，working16228行(16227有效/1条1045 null)，完整5231次账本、停止状态、未决sidecar和所有regular自有证据文件（排除仅作运行互斥的.pending.lock、judgments.lock、resolved_working_scores.lock）。root事件见`research/results/T029_r2/judge_pending_resume_incident.json`。旧pending进程已退出，不能重启其run或覆盖其日志。45份原科学source及pending所继承20份绑定不变。
 
 新同层judging_pending_resume仅派生已有记录，不重生成。初始canonical为旧11890字节前缀加旧working第11879行起，合计16240行(16227有效/13null)。永久保存完整原working字节副本，初始工作流也逐字复制全部16228行(包含唯一1045 null)，并保留显式未决sidecar。prepare/check仅容许这一登记null；run必须等恢复完成、工作流全有效。不能在筛valid时丢失未决证据。原0095的17有效/12null/4待首评分区及其原payload均不动。
 
