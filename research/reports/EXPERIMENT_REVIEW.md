@@ -1,6 +1,6 @@
 # MMLongBench 实验结果与当前结论
 
-**2026-10-23 06:01 UTC最新：** resume在5746遇APIConnectionError且无响应，0455同精确答案的两配置保持null；5749物理请求全结算、17647有效行原位封存、双卡生成继续。准备[显式单次评分阶段](../protocols/T029_explicit_judge_stages.md)，仅原payload5750一次，后续传输并发8且不改评分契约/预算；无新API、无总体统计，不能称两题答错。
+**2026-10-23 06:54 UTC最新：** [显式stage01](../protocols/T029_explicit_judge_stages.md)已完成source及实际预检、先855bde6推送再由root仅5750原payload一次恢复0455两个alias，实际stop/251tokens；17647原有效行与0095全逐字保留，root/独立post通过并以689c91e推送。root另启普通评分PID610526、传输并发8；双卡生成继续4/card，所有方法/payload/512/temp0/600秒SDK0/硬预算不变。七次失败usage未知与5226已知1085均保留，保守上界30778/31058。仍无全量模块效应/总体准确率；0095保留17/12/4，不能提前DONE。
 
 **2026-10-23 04:35 UTC前一事件：** pending在1045遇裁判5226空白length截断(HTTP成功，512 reasoning、usage1085已报)，工作流16228=16227有效+1新null、原canonical11890及5231结算请求原位封存。已完成[一次原样人工恢复](../protocols/T029_pending_truncated_judge_recovery.md)：5232有效，根及独立核查确认原16227有效行与0095逐字不变；独立resume视图已继续其他1090题。5226已知1085与恢复969tokens都计入，0095原12null不动、双卡生成继续，不统计或DONE。
 
