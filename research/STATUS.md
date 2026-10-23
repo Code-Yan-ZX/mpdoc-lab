@@ -11,7 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T029 | 双卡全1091题归因SDP相对SD及DocMemo的实际差异（user-directed） | T028 | RUNNING | 1,2 | 原段SIGTERM整体封存排除、成本累计；R2原1091题/29臂/31831单元双卡生成正常。两超时已2次原样恢复；随后0095三400留下12null，新首诊断3789明确content_filter后停、另外2诊断未发；全部既有有效行与各层账本封存。准备pending阶段先判其他1090题，0095共33单元仍在最终分母(17有效/12null/4待首评)，禁止提前统计或DONE；所有六失败成本保留。原628/664/644不改、不试新方法。见T029_pending_one_case_judging.md。 |
+| T029 | 双卡全1091题归因SDP相对SD及DocMemo的实际差异（user-directed） | T028 | RUNNING | 1,2 | 原段SIGTERM整体封存排除、成本累计；R2原1091题/29臂/31831单元双卡生成正常。两超时已2次原样恢复；随后0095三400留下12null，新首诊断3789明确content_filter后停、另外2诊断未发；全部既有有效行与各层账本封存。pending独立阶段已续判其他1090题，0095共33单元仍在最终分母(17有效/12null/4待首评)，禁止提前统计或DONE；所有六失败成本保留。原628/664/644不改、不试新方法。见T029_pending_one_case_judging.md。 |
 | T028 | SD实际改动完整因子归因，先跑36诊断病例（user-directed） | T027 | DONE | - | 完整8格与4例同seed重复共320全评、0未决；SD14→仅S25→SC26，S四背景净11–13、C0–1、local cap0。主要信号是既有摘要生产资源包替换，不能拆称短摘要/PDF文本独立贡献或分摊旧36。217生成/82新gpt-6-luna，GPU2占2212.580秒已释放；23538断言、6原文链、4996旧路径保护通过。不扩样/不试新方法/不重跑旧全量基线。见T028_report.md。 |
 | T027 | 固定SDP继承模块与后续增量研究接口（user-directed） | T026 | DONE | - | 已固定SimpleDoc-local底座6类真实组件/24源绑定；历史664与未评无cap/单次工作版分开，旧36不再阻塞研究。读后事实适用性筛选仅设计3臂主M-G，未选样/未实现/未运行；342断言独审、旧源码/资源/成绩保护通过，0推理。见methods/SDP.md与T027_report.md。 |
 | T026 | 核查既有对照设计、真实差异与组合效应，清理SDP工作配置（user-directed） | T025 | DONE | - | 原80题固定48/48净0，未入样1011题净36；候选实际改变25/80、原SD11题QA>9而小试全9、摘要×候选缺格、公共格5评分翻转。T010交互+2.383pp CI跨0；224分歧无额外重试。后续工作入口仅关闭cap/retry(0/1)，未跑未评；旧源/成绩保护、0生成/裁判/编码/GPU，不试新方法。见T026_report.md。 |
