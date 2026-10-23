@@ -1,0 +1,653 @@
+{
+  "version": "T029_r2_second_judge_incident_v1",
+  "created_utc": "2026-10-23T01:23:54.517625+00:00",
+  "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+  "original_generation_freeze_sha256": "ac7dc1f397c887d4b13d53425772ef2901d6befd534bfd75e0556bd61a0fbfe5",
+  "original_grading_freeze_sha256": "554bd9f2a5032eda00f6e420f62bfd33e649cf672c4f625318d1f88ee4b5fe64",
+  "sealed_predecessor_view": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery",
+  "predecessor_supplement_freeze_sha256": "d646884ff211bb56af071d3fdb0cf49806e50fc201fce0cc23c47691be19b96d",
+  "predecessor_original_judgments": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judgments.jsonl",
+    "sha256": "e3d393c33e4b63e4900e44c7a807be2223f1ae7108062059f64b4cb40b152ce3",
+    "bytes": 25996633,
+    "rows": 11890,
+    "valid_rows": 11878,
+    "null_rows": 12
+  },
+  "predecessor_original_journal": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl",
+    "sha256": "c6b08dec2e4670a15a16a7f765899a06641d798bcaedbc813523f347cc005f8f",
+    "bytes": 11507708,
+    "starts": 3788,
+    "ends": 3788,
+    "failed_ids": [
+      3410,
+      3411,
+      3783,
+      3784,
+      3787
+    ]
+  },
+  "new_failure_groups": [
+    {
+      "failed_request_id": 3783,
+      "planned_once_request_id": 3789,
+      "original_payload_sha256": "6b540ef1c349d13c7a45a09a1247d5f6dc33d113e59a637b39af0cec3210b6d2",
+      "original_start": {
+        "event": "request_start",
+        "request_id": 3783,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:b0d1fb62e5ce817f26afc141e352838e4776d595c453aea9005570c28d1b3b33",
+        "unix": 1792718434.3373244,
+        "payload": {
+          "model": "gpt-6-luna",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Question: At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?\nPredicted Answer: According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".\nGround Truth Answer: 2.5-3cm\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+            }
+          ],
+          "max_tokens": 512,
+          "temperature": 0.0
+        },
+        "payload_sha256": "6b540ef1c349d13c7a45a09a1247d5f6dc33d113e59a637b39af0cec3210b6d2",
+        "sdk_max_retries": 0
+      },
+      "original_end": {
+        "event": "request_end",
+        "request_id": 3783,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:b0d1fb62e5ce817f26afc141e352838e4776d595c453aea9005570c28d1b3b33",
+        "unix": 1792718439.3113067,
+        "seconds": 4.97166843386367,
+        "success": false,
+        "error_type": "BadRequestError",
+        "status_code": 400
+      },
+      "aliases": [
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "c0n0o0q1",
+          "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+          "execution_status": "success",
+          "generation_fingerprint": "ce15e2fb208866d89ec50510a0da14602911378bfff1c656caaf96cd37d28f23",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:b0d1fb62e5ce817f26afc141e352838e4776d595c453aea9005570c28d1b3b33",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:39.336982+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "c0n0o1q1",
+          "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+          "execution_status": "success",
+          "generation_fingerprint": "36f0c8e5a3d119eeebbb8c31628f1d0e51271fd789a6b27e88d2987b0a46055b",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:b0d1fb62e5ce817f26afc141e352838e4776d595c453aea9005570c28d1b3b33",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:39.338085+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "c1n0o0q1",
+          "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+          "execution_status": "success",
+          "generation_fingerprint": "10e566abb2b9eae0466b390b4f8bd601e836f18aed2099e59d048e81cf7e0ebd",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:b0d1fb62e5ce817f26afc141e352838e4776d595c453aea9005570c28d1b3b33",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:39.339067+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "c1n0o1q1",
+          "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+          "execution_status": "success",
+          "generation_fingerprint": "4d03513bd120b30514dda2786dcd25a6faeb628f029003d48e09416dd6794438",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4, the distance of \"two fingers\" from the bottom of the palm is **2.5-3 cm**. This is indicated by the red measurement lines in the diagram under the instruction \"At a position on your wrist that is about the width of two fingers away from the bottom of your palm\".",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:b0d1fb62e5ce817f26afc141e352838e4776d595c453aea9005570c28d1b3b33",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:39.339705+00:00"
+        }
+      ],
+      "alias_count": 4
+    },
+    {
+      "failed_request_id": 3784,
+      "planned_once_request_id": 3790,
+      "original_payload_sha256": "1933e51c2e06eeaa9ac93d87890b834c6f66905f2fde1edc43ec1743745d625b",
+      "original_start": {
+        "event": "request_start",
+        "request_id": 3784,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+        "unix": 1792718434.3417318,
+        "payload": {
+          "model": "gpt-6-luna",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Question: At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?\nPredicted Answer: According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.\nGround Truth Answer: 2.5-3cm\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+            }
+          ],
+          "max_tokens": 512,
+          "temperature": 0.0
+        },
+        "payload_sha256": "1933e51c2e06eeaa9ac93d87890b834c6f66905f2fde1edc43ec1743745d625b",
+        "sdk_max_retries": 0
+      },
+      "original_end": {
+        "event": "request_end",
+        "request_id": 3784,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+        "unix": 1792718440.3525527,
+        "seconds": 6.009664163924754,
+        "success": false,
+        "error_type": "BadRequestError",
+        "status_code": 400
+      },
+      "aliases": [
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "c0n0o1q0",
+          "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+          "execution_status": "success",
+          "generation_fingerprint": "450a7d1922686ae9d5b6c7fd03d8275bd7349a347a7fb4f8a7ea08a89a2cbec4",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:40.375669+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "c1n0o1q0",
+          "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+          "execution_status": "success",
+          "generation_fingerprint": "e009e9c3f994d7dd5ac3c1a6aed5ba2567b669773fc9edb824ec6f1dba48e9c4",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:40.377167+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "s1c0p0",
+          "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+          "execution_status": "success",
+          "generation_fingerprint": "2448197fee8b1762edaa7cf9158dc886e3f49303b5d60c04a4b60faf826ef4f3",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:40.378665+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "s1c0p1",
+          "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+          "execution_status": "success",
+          "generation_fingerprint": "cbaee4c2c9fb7e384f09c270c71aa7b0cf456bff00a4a77290c07baf6d3b2641",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:40.380460+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "s1c1p0",
+          "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+          "execution_status": "success",
+          "generation_fingerprint": "3d196c0bedae04bd7a4463bd697b9a2d6ef52cd01f6a7d25d084570ce04b00a7",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:40.382068+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "s1c1p1",
+          "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+          "execution_status": "success",
+          "generation_fingerprint": "1c692f38a7173d96970ec88cc156f3456f78037f2ab578bb385a10d7003cd290",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on Page 4 of the document, the distance of \"two fingers\" away from the bottom of the palm corresponds to a measurement of **2.5–3 cm**. This is explicitly labeled in the diagram illustrating how to measure the wrist circumference.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:04fd1a93b19532526be89bd40936b03fbc8e90f5b1d71f4a2226f677c9711db2",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:40.382889+00:00"
+        }
+      ],
+      "alias_count": 6
+    },
+    {
+      "failed_request_id": 3787,
+      "planned_once_request_id": 3791,
+      "original_payload_sha256": "ed068c5982674f73ce5655923776c64dcca731a46b8d9bf929739a9f0006b79a",
+      "original_start": {
+        "event": "request_start",
+        "request_id": 3787,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:a5827f1cbe1edce3d47898b4fdaa25a51bb8f1a926ce72465d2dfd5732ca6017",
+        "unix": 1792718439.3410683,
+        "payload": {
+          "model": "gpt-6-luna",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Question: At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?\nPredicted Answer: According to the figure on the first page of the provided document, the distance of two fingers' width away from the bottom of the palm corresponds to **2.5–3 cm**. This is explicitly labeled in the diagram illustrating the wrist circumference measurement.\nGround Truth Answer: 2.5-3cm\n\nPlease evaluate if the predicted answer is correct compared to the ground truth.\nScore the answer on:\nBinary correctness (0-1): 1 if the answer is correct, 0 if it is incorrect\n\nReturn only a string with these scores in a dictionary and can be parsed by json.loads, e.g. {\"binary_correctness\": 1}"
+            }
+          ],
+          "max_tokens": 512,
+          "temperature": 0.0
+        },
+        "payload_sha256": "ed068c5982674f73ce5655923776c64dcca731a46b8d9bf929739a9f0006b79a",
+        "sdk_max_retries": 0
+      },
+      "original_end": {
+        "event": "request_end",
+        "request_id": 3787,
+        "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:a5827f1cbe1edce3d47898b4fdaa25a51bb8f1a926ce72465d2dfd5732ca6017",
+        "unix": 1792718448.0248632,
+        "seconds": 8.678534918930382,
+        "success": false,
+        "error_type": "BadRequestError",
+        "status_code": 400
+      },
+      "aliases": [
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "qa_t1i0a0",
+          "predicted_answer": "According to the figure on the first page of the provided document, the distance of two fingers' width away from the bottom of the palm corresponds to **2.5–3 cm**. This is explicitly labeled in the diagram illustrating the wrist circumference measurement.",
+          "execution_status": "success",
+          "generation_fingerprint": "c56f3cde4849954b65c65dff3dd7b5a02d7e86e0cd39ca824f9cbc0e7da9314b",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on the first page of the provided document, the distance of two fingers' width away from the bottom of the palm corresponds to **2.5–3 cm**. This is explicitly labeled in the diagram illustrating the wrist circumference measurement.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:a5827f1cbe1edce3d47898b4fdaa25a51bb8f1a926ce72465d2dfd5732ca6017",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:48.048691+00:00"
+        },
+        {
+          "sample_id": "mmlb-0095",
+          "replica": 1,
+          "arm": "qa_t1i1a0",
+          "predicted_answer": "According to the figure on the first page of the provided document, the distance of two fingers' width away from the bottom of the palm corresponds to **2.5–3 cm**. This is explicitly labeled in the diagram illustrating the wrist circumference measurement.",
+          "execution_status": "success",
+          "generation_fingerprint": "22a1c4df071a11959fbce556bef000c13dd190a382d4f0eafc5e0f664fd9185a",
+          "input_sha256": "9a820a82ff8a82610c4939dea979ed4c752700bf93af407e817066432a28fce6",
+          "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+          "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+          "score": null,
+          "raw_judge_score": 0,
+          "raw_result": {
+            "score": 0,
+            "doc_id": "watch_d.pdf",
+            "question": "At a position on your wrist that is about the width of two fingers away from the bottom of your palm, put the end of the ruler that comes with the watch through the buckle on the head. How many cm is this two fingers' distance according to the fogure?",
+            "predicted_answer": "According to the figure on the first page of the provided document, the distance of two fingers' width away from the bottom of the palm corresponds to **2.5–3 cm**. This is explicitly labeled in the diagram illustrating the wrist circumference measurement.",
+            "ground_truth": "2.5-3cm",
+            "evidence_pages": [
+              6
+            ],
+            "evidence_sources": [],
+            "is_notanswerable_gt": false,
+            "explanation": "Evaluation error: Judge transport failed; no automatic retry",
+            "error": null
+          },
+          "execution_failure": false,
+          "unresolved_judge": true,
+          "judge_truncated": false,
+          "judge_model": "gpt-6-luna",
+          "judge_max_tokens": 512,
+          "judge_temperature": 0,
+          "add_notanswerable": true,
+          "judgment_source": {
+            "kind": "new_judge",
+            "label": "T029:e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644:mmlb-0095:a5827f1cbe1edce3d47898b4fdaa25a51bb8f1a926ce72465d2dfd5732ca6017",
+            "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl"
+          },
+          "automatic_retry": false,
+          "utc": "2026-10-23T01:20:48.049795+00:00"
+        }
+      ],
+      "alias_count": 2
+    }
+  ],
+  "current_error_body_available": false,
+  "known_cause": null,
+  "historical_provider_error_is_only_a_clue_not_a_current_diagnosis": true,
+  "generation_continues_unchanged": true,
+  "all_predecessor_files_remain_in_place": true,
+  "first_transport_recovery_rows_and_attempts_remain_unchanged": true,
+  "new_diagnostic_API_calls_at_registration": 0,
+  "requires_new_source_and_supplement_freeze_and_independent_preflight_before_API": true,
+  "budget": {
+    "pre_second_incident_strict_upper": 30772,
+    "inspected_diagnostic_calls_at_most": 3,
+    "strict_upper_after_three": 30775,
+    "parent_judge_calls": 280,
+    "whole_experiment_upper": 31055,
+    "segment_hard_limit": 31720,
+    "whole_hard_limit": 32000
+  }
+}
