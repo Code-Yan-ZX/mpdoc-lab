@@ -1,6 +1,6 @@
 # MMLongBench 实验结果与当前结论
 
-**2026-10-23 16:17 UTC当前快照（仅运行进度）：** T029 effective [stage03](../results/T029_r2/judging_stage_03/incident.json)/[pointer3](../results/T029_r2/judge_effective_view.json)，生成31225/31831、有效31160条。GPU1已完成15918/15918，按frozen_generation_plan_completed自动释放（exit0、无残余进程）；GPU2续606尾部单元，固定分卡/逐臂顺序及4worker不改。尾部只读诊断确认服务持续产token/有响应完成，未见可确认异常；不迁移已冻结任务。sole9242有效226tokens，post独审/根空目录复原PASS先以22f4981推送，再root另启普通评分4并发PID1361013（runtimecd98a94）。0095保留17有效/12未决/4r3待首评，普通暂无新未决，无总体分数/模块效应。9失败usage未知、5226 known1085与全部实际恢复用量保留；E7保守30780/31060（含父段）、硬31720/32000不增。53激活源码+末期6冻结，旧628/664/644不动、新方法暂停。
+**2026-10-23 17:26 UTC当前快照（仅闭合计数）：** T029全31831生成齐全，17474物理生成全部start=end且response_received，缓存complete、两GPU自动释放。effective [stage03/pointer3](../results/T029_r2/judge_effective_view.json)自然到awaiting_manual_0095_recovery，PID1361013退出；working31815有效、canonical31827含原0095十二null、4r3待首评，10341裁判全部结清、无新ordinary未决。0095已生成33/33，原17有效/12null及4首评分区完整，继续保留全1091分母。root/独立父complete审计与closed immutable raw无损归档进行中；封存推送后才另起0API finalprepare、实际独审/初始快照冻结，再原样3组最多各一次恢复，失败立即停。暂未创建finalview/新final API、未计算总体分数或模块效应。9失败usage未知、5226 known1085及全部7次额外实际用量保留；保守30780/31060（含父段），硬31720/32000不增。53激活源码+末期6冻结，旧628/664/644不动、新方法暂停。
 
 <details>
 <summary>T029历史操作记录（以下按当时快照原文保留，不代表当前状态）</summary>
@@ -138,3 +138,5 @@ T017 按预案结束该提示式变体。两臂确有跨页补漏，但 C 未超
 本次统一按 `score == 1` 计正确，`-1`／错误计错且保留分母。数据有同文档同问题、但 GT 分别为 `46%` 与 `Not answerable` 的两条记录，不能只按问题去重。T008 的 1090 行以及部分旧实验的 GT 合并问题均保留原状、单列范围。旧配对统计还存在独立抽样两臂的问题；本报告使用重新对齐样本的配对统计，原始预测与判分文件未改动。
 
 复算历史表格、精确分母和配对检验：`python3 scripts/summarize_experiments.py`。逐项输入路径及统计见 [metrics.json](../results/experiment_review/metrics.json)；T014／T015 的复算命令与范围见各自报告；历史空答案修正规则见 [原始审计](../results/judge_empty_probe/README.md)。历史任务报告保留过程记录，当前结论以本报告为准。
+
+2026-10-23 17:30 UTC末期前证据门：root与独立closed-parent终审均PASS31815真实来源/310783原raw断言，10341裁判全结算。26父regular及17474已结清生成账本由seal be5e1211绑定；4个新immutable raw以原archive组件分21parts、global仅追加至9项(index12a73b9f)，builder空目录实复原4文件，root另在空目录实复原全9项(638860de)，旧parts/原raw全字节保留。root physical205MB原位保留并通过分片索引复现，仅从git跟踪排除。源/模型/预算/有效判分不改；先冻结推送，之后才0API finalprepare及实际独审，当前final目录/新API/总体效果仍未启动。

@@ -11,7 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T029 | 双卡全1091题归因SDP相对SD及DocMemo的实际差异（user-directed） | T028 | RUNNING | 2（1已完成释放） | 2026-10-23 16:17 UTC快照：R2生成31225/31831、31160有效。GPU1完成15918/15918后按协议自动释放，GPU2续606尾部单元；固定分卡与全部方法/预算不改。effective stage03/PID1361013普通4并发正常，无新普通未决/abort；0095保留17有效/12null/4待首评。E7保守30780/31060、硬不增。旧628/664/644不改、新方法暂停；全量判分/统计/事实/终审/报告推送前不称DONE。 |
+| T029 | 双卡全1091题归因SDP相对SD及DocMemo的实际差异（user-directed） | T028 | RUNNING | - | 2026-10-23 17:26 UTC：全31831生成/17474物理生成结清，缓存完成、两GPU已释放。stage03自然await95/PID退出，31815有效/31827canonical含95十二null、4r3待首评，10341裁判全settled，无新ordinaryunknown。父全审/封存归档/root空复原进行中，之后root0API finalprepare+独审冻结，再原payload末期恢复。E7保守30780/31060、硬不增；旧628/664/644不改、新方法暂停。无总体成绩或DONE。 |
 | T028 | SD实际改动完整因子归因，先跑36诊断病例（user-directed） | T027 | DONE | - | 完整8格与4例同seed重复共320全评、0未决；SD14→仅S25→SC26，S四背景净11–13、C0–1、local cap0。主要信号是既有摘要生产资源包替换，不能拆称短摘要/PDF文本独立贡献或分摊旧36。217生成/82新gpt-6-luna，GPU2占2212.580秒已释放；23538断言、6原文链、4996旧路径保护通过。不扩样/不试新方法/不重跑旧全量基线。见T028_report.md。 |
 | T027 | 固定SDP继承模块与后续增量研究接口（user-directed） | T026 | DONE | - | 已固定SimpleDoc-local底座6类真实组件/24源绑定；历史664与未评无cap/单次工作版分开，旧36不再阻塞研究。读后事实适用性筛选仅设计3臂主M-G，未选样/未实现/未运行；342断言独审、旧源码/资源/成绩保护通过，0推理。见methods/SDP.md与T027_report.md。 |
 | T026 | 核查既有对照设计、真实差异与组合效应，清理SDP工作配置（user-directed） | T025 | DONE | - | 原80题固定48/48净0，未入样1011题净36；候选实际改变25/80、原SD11题QA>9而小试全9、摘要×候选缺格、公共格5评分翻转。T010交互+2.383pp CI跨0；224分歧无额外重试。后续工作入口仅关闭cap/retry(0/1)，未跑未评；旧源/成绩保护、0生成/裁判/编码/GPU，不试新方法。见T026_report.md。 |
@@ -43,3 +43,5 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 | T016 | Quick audit of complete iterations, incremental evidence and stopping (user-directed 2026-10-16) | T015 | DONE | - | R2 logs1091: 2 retrievals/1 QA, repeated pages and unused query feedback; local DocMemo also lacks a second QA at max_round3. Reused240 traces + fixed80 prefix rejudge, 96 novel judgments, no GPU. Extra reading signal but no stable operator advantage; explicit-cycle runner and optional full-summary pool added, stub integration only, real5/8-cycle quality untested. See T016_report.md |
 
 Stage03 post gate PASS: independent28553sources/278787raw assertions, root-byte3437730b, separate post-index70cab11b and root empty-restoree776f715, peerfb762e1d; freeze/push precedes separate ordinary workers4. No aggregate analysis.
+
+2026-10-23 17:30 UTC末期前证据门：root与独立closed-parent终审均PASS31815真实来源/310783原raw断言，10341裁判全结算。26父regular及17474已结清生成账本由seal be5e1211绑定；4个新immutable raw以原archive组件分21parts、global仅追加至9项(index12a73b9f)，builder空目录实复原4文件，root另在空目录实复原全9项(638860de)，旧parts/原raw全字节保留。root physical205MB原位保留并通过分片索引复现，仅从git跟踪排除。源/模型/预算/有效判分不改；先冻结推送，之后才0API finalprepare及实际独审，当前final目录/新API/总体效果仍未启动。
