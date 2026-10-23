@@ -1,6 +1,6 @@
 # MMLongBench 实验结果与当前结论
 
-**2026-10-23 17:26 UTC当前快照（仅闭合计数）：** T029全31831生成齐全，17474物理生成全部start=end且response_received，缓存complete、两GPU自动释放。effective [stage03/pointer3](../results/T029_r2/judge_effective_view.json)自然到awaiting_manual_0095_recovery，PID1361013退出；working31815有效、canonical31827含原0095十二null、4r3待首评，10341裁判全部结清、无新ordinary未决。0095已生成33/33，原17有效/12null及4首评分区完整，继续保留全1091分母。root/独立父complete审计与closed immutable raw无损归档进行中；封存推送后才另起0API finalprepare、实际独审/初始快照冻结，再原样3组最多各一次恢复，失败立即停。暂未创建finalview/新final API、未计算总体分数或模块效应。9失败usage未知、5226 known1085及全部7次额外实际用量保留；保守30780/31060（含父段），硬31720/32000不增。53激活源码+末期6冻结，旧628/664/644不动、新方法暂停。
+**当前闭合计数快照：** 2026-10-23 17:42 UTC：全31831生成与17474物理生成结清，缓存完成、双GPU释放；stage03闭合31815有效、31827canonical含原95十二null、4r3待首评，10341裁判结清。父终审/9项永久raw无损归档与root空目录实复原通过，316379c已推送。ROOT零API finalprepare已PASS，incident f8170720/supp093688ce；正在做actual prepared独审及独立initial快照，冻结推送前不发末期请求。无新final API/总体效应；旧628/664/644固定，新方法暂停。
 
 <details>
 <summary>T029历史操作记录（以下按当时快照原文保留，不代表当前状态）</summary>

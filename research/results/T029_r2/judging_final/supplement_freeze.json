@@ -1,0 +1,545 @@
+{
+  "version": "T029_final_original_held_case_supplement_freeze_v1",
+  "created_utc": "2026-10-23T17:35:50.459836+00:00",
+  "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+  "sources": {
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_transport_recovery.py": "db6af5e52ec23ae6f5642df4b57a48be82f4149c83315423b6a16e812f9ce00a",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_recovery_audit.py": "033d957c106dce97fd3b01fa55b238d9d4e0e6270c0d538ad165bed87e45b40e",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_recovery_finish.py": "80f75eb38add5c5faf69acfb262d325cd126dc1d6baa3abae0af6e85dd3432fc",
+    "/home/yzx/doct/mpdoc-lab/src/t029/independent_statistics.py": "147f62cd18f08e9f092bc429a26a161ca15e9511d67dbad6a1408ca5ff448eb9",
+    "/home/yzx/doct/mpdoc-lab/src/t029/recovery_final_audit.py": "abbbab9f2bf15e52f8d42e072be0ccb0dc0f485bcaa7717014b80a729c437271",
+    "/home/yzx/doct/mpdoc-lab/src/t029/arm_usage.py": "a5541ceea74ef6776ba33c227a6ddc3557551ace9388abe5b18c6f2cb7f03361",
+    "/home/yzx/doct/mpdoc-lab/src/t029/historical_reconciliation.py": "1ad8fb4ed63680b96c3878c525d4e7e6349abf8b5ac44ef4056a61dd6f273560",
+    "/home/yzx/doct/mpdoc-lab/src/t029/report.py": "8a53007c57b405da8fc775ca86d84d951917a5045a3f6dad870c2979469d3191",
+    "/home/yzx/doct/mpdoc-lab/src/t029/archive.py": "d7ff7743636dbd00c58ab8a2f1b93c94ac06618c65c7dce2ebda3c8cca450abc",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_judge_transport_recovery.md": "1e6835e8ad1d07d28f3d0b1f7ea44cc2a38fe69ec720bd842f1e6444b9da294d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_incident.json": "83abf4c65199e16e822f31f8bdfac0326e7036a7782e9b20071365f5b028dbdb",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_recovery_v2.py": "8e2eef2fad01fea8bc692a933d36ea30454a7b39d5fdfd4d9d746e975217a7f6",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_recovery_v2_audit.py": "c9ad48a279698e5b9b20c40da7771b10a5ccf1dba520938316dab0824ec0a845",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_recovery_v2_finish.py": "1717a63de4574786fa0e394e552d44548190d607cfe1202f576dc38cb09593e7",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_judge_http400_recovery.md": "d28a8e6379770878bfa271843907dfe1ec71ea2e33b822eebd5b9a5bb6c9ce8f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_incident_2.json": "807d7a406d0af28471dfbfed22f70ba490f56a333426003a5d7ff6a3ce13fa80",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_pending.py": "aea1204a6fa8fe916f3b6a03840c26a68f6525a888a098995eb6c1b60d8e663f",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_pending_one_case_judging.md": "8563e17e8c667eb05bb2a14a47797d3f5bcb0e99c390c688526c0fbe4cece378",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_pending_incident.json": "e8b00c00f2390cf35a5b2d8da35ffe5d2c48234604778c0dded40353e8cc787c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/pending_readonly_source_review.json": "ebbafe8e42f453d60bc9d6fdd64e66f23297668d741ae5db9f608fa76d756a2c",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_pending_resume.py": "e2cfde73f065d102946c272cdb25c9af9841f065ee95509acabf4bd7901e7f5e",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_pending_truncated_judge_recovery.md": "6ada41785611563ff3cb026a80c4cde28d1ed176501c96d8fdbda6f6c73bbb7f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_pending_resume_incident.json": "f0edbf6251cb12e2630363d4d94e86cda4c9b2c304957fc35f485209bac6a190",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_pending_resume_audit.py": "df64777e1be5a8e7ae36f26768cafecf02cfe5b6023af5e10f37fd67080c1527",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/pending_resume_source_only_peer_review.json": "586dd686430b81cc87b708655d1d0e583124db28e95df7f258f2f82e43c4b622",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_stage.py": "5af7314854226c19c5df0042f7ac7e03b52c63550f8d5a65cc95cefc70e141a3",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_explicit_judge_stages.md": "79c13352d2259f3b1486aa6cb6f79dbdd7f352258aa7e350c1455cf92c6cac46",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_stage_01_incident.json": "974d0d8ebec079a3c1d8c6fe0478769e73f2cefac908445bb7eeaea0d4bce21b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_stage_source_only_peer_review.json": "c9c889671761835a8d8e5d8551d8bab97086cf523d87d0987a705435996a4e1d",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_stage_audit.py": "ec64716b09a2645f79788fc6d06f96a502351d0d09ee75b4ad2452dac588b7dd",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_stage_02_incident.json": "787565621c609cfa1d8cbc5f9ecf792c459396739a70d2fbec0c3f9c87579127",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_stage02_source_parent_peer_review.json": "12c13fbdb9d2e94be452be40f46c9411a6e5193e9a2ffc0c327720e8bcc58153",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_stage_03_incident.json": "34dd1687f7ed30918112dcdc74c18be1c37f3a13e1dd9c8251856bb20d5c5a24",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_stage03_source_parent_peer_review.json": "f421c155d7b166b60d38df42bce90a2357e658e08f20d8a1e45f71bcb87995c8",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_finalize.py": "eab516b7e27af63ea9730bd9822654d18b5725ca5f5094dac2463a906f2029ab",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_final_held_case_completion.md": "557c0c739dcf677f128cfe4059a517aa98fecae22b5e97508c8424cbe5e85a83",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/final_bounds_effective_stage_source_only_joint_peer_review.json": "c0139941318b4666fa71447904905f551ce0cbdcf3d5d98999e1dacf40269c04",
+    "/home/yzx/doct/mpdoc-lab/src/t029/held_case_bounds_finish.py": "54682f9d0c1d69f646f5c2c281607307ebd6d8a5b50df75f6d6896e66785a720",
+    "/home/yzx/doct/mpdoc-lab/src/t029/held_case_bounds_audit.py": "1ea676b6ea4577851ce9038785b5e18d4ae666a34201796774eda26375a339b5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/bounds_source_contract_effective_stage_v3.json": "fcad66513723f6bfc25531db895752922d0832501346793912ad57c4d4cea728",
+    "/home/yzx/doct/mpdoc-lab/src/t029/held_case_bounds.py": "07a3508c7e2c5e090e7948f7e5e2d800c0ddd723914954843e30d94a64bece4c",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_finalize_finish.py": "246a79889635a77d5f2ef22d186d1ee1c2d30c58a126a26697955efe5005685e",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T029_held_case_identification_bounds.md": "ff04ea6bad67ce5a782175a78cbd4a0e2a7792affe398a430864d2ebaf133847",
+    "/home/yzx/doct/mpdoc-lab/src/t029/judge_finalize_audit.py": "05e02575121ad288198b3c15909c62ca60f6164bbead4eba26c06d48f0e1f917"
+  },
+  "sealed_parent_artifacts": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/incident.json": "93077fcf288002d29920e28de6718563583074a4805dd16bbf3b923c76ac2ab5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/supplement_freeze.json": "d646884ff211bb56af071d3fdb0cf49806e50fc201fce0cc23c47691be19b96d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/links_manifest.json": "76e411b7e3cad793902f43ac80b148cb39ddc2281fae5e7136cad2b56bb14786",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/transport_recovery_complete.json": "7e741c42e4bb276bd6192b4f53fd550ee3142c2d5fb5542af0869454a7acfa8b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/transport_recovery_preflight.json": "5df570f9abf892bbeedd290c2292d762770857be0721da09558b76efad40b9dc",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/grading_manifest.json": "e65adc16327c9b202c0fa4340c63ebbfa66583fc08151db2d29a6daa79dd6c35",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/grading_progress.json": "e2c469727d6091a16333a17c0198b12d02c146d2f73fe09d7f5678ca38b8fa1e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/grading_driver_state.json": "14b4969e1ece33018c3ef30d24bb70c44c1dfbf5f1213cbf304c9c3becd21393",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judgments.jsonl": "e3d393c33e4b63e4900e44c7a807be2223f1ae7108062059f64b4cb40b152ce3",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery/judge_requests.jsonl": "c6b08dec2e4670a15a16a7f765899a06641d798bcaedbc813523f347cc005f8f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/incident.json": "636a6a4b8fa16c5e47867baf71e4c29c86de6c37f6d9858979fb6fcb8f79a305",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/supplement_freeze.json": "aedfe826f1f62fc6f58d375c819d438465b1e69671f3e5b714dac39ababa91c1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/links_manifest.json": "0652780da75d3daaa99ce7a3639e8d256505f2ad7319bf40bfa4d417adaee03a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/transport_recovery_preflight.json": "8b1af0e4fc565f2451298fad7136a829ee3cfa83e41a6f027fb8b4242d6d717f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/diagnostic_state.json": "2346abab1ddfd932f65998f3e25f3e1e07d86a49bf7a94c9ed4b8e3d01457ad6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/judgments.jsonl": "e3d393c33e4b63e4900e44c7a807be2223f1ae7108062059f64b4cb40b152ce3",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_recovery_v2/judge_requests.jsonl": "183867a020a44e46b4e80ca24d73a04b354f0600636b244908f2dcaa8bffee8a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/grading_driver_state.json": "dc90787169bbcdc55c5c21c6f28f991918e912fbf656561587bbb5126308172b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/grading_manifest.json": "3e4a0dc3df98305af220deb5d1bbbf2b71819969634c417dca3b40c443215b6a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/grading_progress.json": "97fb547793a8435db760f128d5b687baa27f22a48ed846a30fd5df67c7147602",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/grading_scope.json": "508ac2e07a1ffa3ce4d4cd3ea7930ef982831d50c2307714217922c811e64705",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/incident.json": "0caf02160233a89a6bb24bf6738c52c2986007d8a188c92b19655ee53018eaf1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/independent_peer_review.json": "cab1c7cd8eb7fabaf748f6d0f91af8d69b96ec75eb308240f2a747780cdeeb0c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/judge_requests.jsonl": "972b2ae8825a134ae4b9d79a0bebdd06807484fbae148498d3cfa2ac8dba0d47",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/judgments.jsonl": "e3d393c33e4b63e4900e44c7a807be2223f1ae7108062059f64b4cb40b152ce3",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/links_manifest.json": "3f8ddd94e5f70d104ebb3a16dc644cb8e0aadc3b78ea1ddc1cf824ebd6cc168b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/logs/continuation.log": "c22b2e28c9c1c8cf0deaa056cf4cbcfbb3a74feea44d0a5a8510087c41e349ae",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/logs/continuation_launch.json": "1a25a6a46a4ca60919725e7ae0ef578292c5fed9752cd0b79efaf5fb10a9217d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/pending_case.json": "056a735a55a89dcd89a9636960224bcc524f3278186857a8710fdb20a387377c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/pending_preflight.json": "63dbe765b6347b9827cbd05bc48b81f99529e1bf84d2be85c4fd6cc3cef46e7d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/resolved_working_scores.jsonl": "29f843ca8220b8c7b4b9e1461387cec4c93470c7f4f529c9ec142ad5471d2a1c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/selected_cases.json": "6f29fb81021f0910aed807fc531962e7fa7af53ba10b1f8449cdd2af44c2632b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/supplement_freeze.json": "308d72e1c008cbf190f798e9f5bef14f27dc0c770136df9a2cd48e48279e67f5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/unresolved_working_scores.jsonl": "27356242ee1c282aa8129028caa7ba7c577361111c4aa99c1fa1f91a579c9966",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/unresolved_working_state.json": "b891117e6721364a7d1ba81a50da01b8b683053f5c79589ef7711342b6d101c4",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/wire_audit_cache_index.json": "65250b2782bac946a0b3f0c3a8d0054187d7d72c27b627578c0f0a4b080661a9",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending/wire_audit_cache_progress.json": "9f1ea22c9a6b25a8df14075173dcdea0a4f4a625d4c30ed50a59e429525ce375",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/grading_driver_state.json": "f3e139102a9a48f293368cae6a39edd0ed60f156a229cb07d7a8dd8df6f7b2fd",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/grading_manifest.json": "868cede73990646834b79487dc2cacfe9e36ebf711ddc2d649300d469b4d7c9f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/grading_progress.json": "224325894c3b6c4a653ddecb329aa5ac131a4610a8ff5ea85e59f5f1d45ed17d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/grading_scope.json": "8e0befa4dfda7c7e4f71cbfc8b1120052505119636d2b716fcb572330b4157b7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/incident.json": "09e05a74bb06ed821f30965f223ed631b16e44caea97a2ec8b4cb3686bdfafc3",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/judge_requests.jsonl": "fa68d8abbf02ae03800b6d14a52e919e4cc7f672709c9dd4b232c95e37f7d870",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/judgments.jsonl": "94a7d9fa9bf3fb3c912e5fb028ce4ad2723664cee81a8b74ff1ddc051d14d80a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/links_manifest.json": "53bc6169373ea850f5d9bbe7d54421d5b0da9481b3e39fd4fe4d5105aae1f366",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/logs/continuation.log": "565283499c708ba41531f772ce4d69601151fd8a7a6b39f03b56b3504e6c7625",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/logs/recovery.log": "4e441bd76c7e278cc25908e33b19dc69be509582912f8315a0fb83b2b4bd0989",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/original_working_scores.jsonl": "29f843ca8220b8c7b4b9e1461387cec4c93470c7f4f529c9ec142ad5471d2a1c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/pending_case.json": "056a735a55a89dcd89a9636960224bcc524f3278186857a8710fdb20a387377c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/pending_preflight.json": "aada9c250a215f1120a49a1b0570db4e8c9a4037b37f405122af9f26947e18de",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/post_recovery_peer_review.json": "a60d85b3a4b1d043b19d10eb01b002adac4f49a9bda1d3a09a2377c8ca86a008",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/post_recovery_root_audit.json": "5b86507c46b3833dfeedf3bb4b2bd102267eaee2e89a75547726f81a6a4e8515",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/preAPI_peer_review.json": "97523be761632fd012b491913885b0c5caef62f5af964db2b762d35dda22cdab",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/resolved_working_scores.jsonl": "8edbdbff31a900fc520389989a8a256512dab94948813d738ecede40aa2cb66c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/selected_cases.json": "6f29fb81021f0910aed807fc531962e7fa7af53ba10b1f8449cdd2af44c2632b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/supplement_freeze.json": "c51963b44e76cf41047beb39c3c265708ac26ac7bd35a9ea2b2a8099844379ff",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/transport_recovery_complete.json": "f35bc20d1050e6b50e8d6313bdd20afab8e7d631ccecac835786c2e9f76541b6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/unresolved_working_scores.jsonl": "5da79fd87aafb7d1408d81d49ea2699f0602870d58dd3771161f0b9d6a1234d1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/unresolved_working_state.json": "9a7e14e6d32bca9405a7c3bf4b018741243a6685b74be6a461a5af03cc2a9f14",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/wire_audit_cache_index.json": "dc3b9b6a803e8eeaed4f6f2cbf3956e5542e8b0a135e57ca6d15b0692a8856db",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_pending_resume/wire_audit_cache_progress.json": "6ee9c36f0aa0571d382c97e011527ac3d605ed282eed519d4224c2e59824506b",
+    "/home/yzx/doct/artifacts/T029_r2/judge_recovery_v2_http_errors/request_3789.body.bin": "51ac7ae32849adfdb81e6db511f5099c1158cfe4b6cda70fcd63e90a31ec6b42",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/grading_driver_state.json": "29c4b1134b2c72f8947b6b95925adc9d403bb05a12f2a1803981835d489457aa",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/grading_manifest.json": "c40d2d83fb2d71c1efdd2d84784baacc8df57c2d02b30d8b9d37a38a2ef62332",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/grading_progress.json": "87173cb6bf5466a78cdc433e5632145e2c967d67413060f5958b865fdad3773a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/grading_scope.json": "94ae43e5f258017627678510099e615851756198ebecf3a98354eec4dea907e7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/incident.json": "a28627a0c60233e24f1b6ec7fc820f615ca36b80a2c85b111c28cb4c256519c7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/judge_requests.jsonl": "e14436147edce465a97622693ecf3c1c4857b46fab5ab673220760d5cbfdccbb",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/judgments.jsonl": "3886a0c219ea8ed2e3474761b979a05b80741f09583c08eb9faaab505986a5bc",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/links_manifest.json": "69cd2e9622eff3dc50dc80825b35ab35d040b5d7b4fa3d7d5f97b591184df7b8",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/logs/root_ordinary_judging.log": "9ac2fafbd59e63020c0226b3ace213131482844bcb2b939a757058ea212f2329",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/logs/root_single_recovery.log": "95986cca72421b96c54e6daf28a15d366978edc541eff2a4ed88b6101ea1131c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/ordinary_launch_receipt.json": "6aa67ef4327bc7a986e2452005b279ab3a2624e1bb8c9cf240c85545f2851f45",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/original_working_scores.jsonl": "8edbdbff31a900fc520389989a8a256512dab94948813d738ecede40aa2cb66c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/pending_case.json": "056a735a55a89dcd89a9636960224bcc524f3278186857a8710fdb20a387377c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/prepared_peer_review.json": "fa4e188a17c45aff601fe6ac28e33b8baa4e29b25c4f9303a9f21917054b20c3",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/recovery_launch_receipt.json": "95a88f8b51ec2691b48258d8dd944439dfd3159650cc0f179434eb6444a173a6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/recovery_peer_review.json": "af934317f6dc611b74d4ec82d15a7ffaa77ead05976c08d50bb4fe9f0baef510",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/resolved_working_scores.jsonl": "1a3d1438f7314607590c12f3ca201266b828fde9eb5477d910ddc68ac1bab6b5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/root_prepared_audit.json": "b0583f40d1f482265c654abc978e147a5f495c53c65aa00f850922671cb69bf7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/root_recovery_audit.json": "194924e43b17c803644dc33e9aa92e2806b25f17834f0e48683ab59a6c707417",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/selected_cases.json": "6f29fb81021f0910aed807fc531962e7fa7af53ba10b1f8449cdd2af44c2632b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/stage_preflight.json": "701e8b2f5866f96abee206e68bd76c3641c48a8e66e7671137522c4926ba9be9",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/supplement_freeze.json": "7f3208cc068d34fa5c65bddceb62b3d04e3cfec7bf1fa7963d44e89369fd365f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/transport_recovery_complete.json": "fb02ffe4467dbb123663c51ced8cdcb9f560aff555a50d476415085b00f48e8a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/unresolved_working_scores.jsonl": "0d5255d38f5702a2072019c39d4af7cabe0ec1a513b79c6c13b13e58afdbef01",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/unresolved_working_state.json": "517e12d7fee4c83675951a76f858af8203ca958eccaaa30c061f9fa29679dfa0",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/wire_audit_cache_index.json": "209e912a936c12252db6523628e6e6df73af9799da72d3e776a5feebfc9163fd",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_01/wire_audit_cache_progress.json": "79bdfb0195a9533ed591cc20504841018d5ec06d30ee3a74a2d0ca17569e0c95",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/grading_driver_state.json": "f9948c4c364a2e0137a0f22bf4b11f54910e79c2aea687508ff597d548ce6e51",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/grading_manifest.json": "462b3a58933474913b518eb36768d3b1e905109ed7cbef7d47be958d1d80f478",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/grading_scope.json": "99d439058deb529e3b51517ba56829cd3343f8fec43dc77b2b8391b0531ab511",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/incident.json": "3aa48ecbee61e7bcd433637b1add98faa842f932b70a11a6187c5253973aab60",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/judge_requests.jsonl": "2df5f21ce3d353d60bf38ecd3480177f502629fd47106594979bd7503e435672",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/judgments.jsonl": "49c740bcd28b00886bcaedc77b035de95fdaf2301d50d4c106bc2f3d4eecf775",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/links_manifest.json": "a65596fd1a9443fa17703a9bbc6d74d905df7ecedaf710075bfa59df3cc6632e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/logs/root_ordinary_judging.log": "9c7fbe391c111240898d876be8edf24e2e73c6706b602e6d5a6cf3595e6f0bda",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/logs/root_single_recovery.log": "6690d98e23008f144bf6ba10ef565a9f905ba00e516fbf29d2ade7a9073a4daa",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/ordinary_launch_receipt.json": "afe3035806b14ce804784cf98cd23023dd3a5b8e39597042a0f8d141932870bf",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/original_working_scores.jsonl": "1a3d1438f7314607590c12f3ca201266b828fde9eb5477d910ddc68ac1bab6b5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/pending_case.json": "056a735a55a89dcd89a9636960224bcc524f3278186857a8710fdb20a387377c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/prepared_peer_review.json": "297f7b767088394b1a36067ff1be80b490c61991e3129a98be04863f9636b00a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/recovery_launch_receipt.json": "c0c056ced93fa05736281f89b86daf175c61e2d1aec6a45421e9bac07c2eb585",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/recovery_peer_review.json": "02327a247f411e1dddff385e17f4da29b85a47fd15b7951e7001607e97f85940",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/resolved_working_scores.jsonl": "b4f9149dc91706298261efc42357404540f6f92f19d12d73ba9247bf95d5eed8",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/selected_cases.json": "6f29fb81021f0910aed807fc531962e7fa7af53ba10b1f8449cdd2af44c2632b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/stage_preflight.json": "0438260c3a378e8e462afb795b3e5aed6abb98ff06c9bd3d6b51e215f7fddca6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/supplement_freeze.json": "1a1b86d1ee8a7788a6e72e031203ba592caf4b9964f733c6d14da064a182cbde",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/transport_recovery_complete.json": "37400b44cadad9e056f22ed127dc7cc272e629c0fdfc68672eb4becc1dd97f71",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/unresolved_working_scores.jsonl": "ac0888d4a6a74a41b8453f11defae62324bc94c5506594c15c91cbc680f5fa55",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/unresolved_working_state.json": "01bc385184a26ebaf62873070b018df79b196c672c6798739f1fbc12cce5c689",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/wire_audit_cache_index.json": "e023c4db638dfd480fdbf104d209491f7c3b6103575d88e109c91fa31a054333",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_02/wire_audit_cache_progress.json": "f056de466c30864388d1e87234a7fd8a597551fed26c84f1686e4bdec8509f55",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/incident.json": "cbf7336386651721ee1ddc2ea4689ea775104d717cdd00e29eac70202e236e91",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/supplement_freeze.json": "8a9ba8b1c2ae5d7c0397b49b6aaf6cb4d57b28f8330cd3133db8fc90b62005b7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/links_manifest.json": "16aa40aa5babece05facde8967264bd6100951b757c688c4f22eac0b409238bd",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/pending_case.json": "056a735a55a89dcd89a9636960224bcc524f3278186857a8710fdb20a387377c",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/selected_cases.json": "6f29fb81021f0910aed807fc531962e7fa7af53ba10b1f8449cdd2af44c2632b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/stage_preflight.json": "777da211e813157f245ee0f9adf289ea80c7f945d01a18c02a8812408ec2ddbd",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/merge_receipt.json": "7894e4e333d375d10315e1ad79edf93d071666cf39c602aead39f966fed296de",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/grading_progress.json": "ab1d4a90d620d20e3ba98645b36238a48f784c2f454ec01e0aed195f949a7219",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/grading_driver_state.json": "5dd2fa12f65f1e48248b4542eee213d6bc4bd3c4df1551af75d39459a2206dd1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/unresolved_working_scores.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/unresolved_working_state.json": "14aabc3633bf02ee8c2f8ea07cc75dd36542fd95d3633245d2732e6129fdac6a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/resolved_working_scores.jsonl": "4d4aca5f918625fe35765f875f571eff2002f005b482486c432f4a2eb3c82c7b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/original_working_scores.jsonl": "b4f9149dc91706298261efc42357404540f6f92f19d12d73ba9247bf95d5eed8",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/transport_recovery_complete.json": "0b5cf774b8796e9585573405759f1e4662244d5db717bb373c47a66ddf284ae1",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/judgments.jsonl": "39b4300246e521161168e2fe579bb1add705944fab57a5ec00eb8c0fcb0a8dc6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/judge_requests.jsonl": "bd4b20348c87547b78d63ed683f3c73eda1832d5385ddc2b5148ca8a19cb7493",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/wire_audit_cache_index.json": "5cb9ffee56f6e29db83c2e99dfbf37d78d58634b4acb8c321f7258f26f56f939",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/grading_manifest.json": "46c86e9d538aee1126ec7214256fb26952bba97ad11537b170690951291d053d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/wire_audit_cache_progress.json": "6597afd2155813f22244809878016973d25eef7c777cd6fdf02db73863a77653",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/prepared_peer_review.json": "842f3b412f744ab20f0fa33223a5b43c54c231990f98144906654cb29b542e3a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/root_recovery_launch.json": "0051f2e57c66fd72bc4cbd30c1a8ed4c5001f9a699c9b901a904e113ac7d41ca",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/recovery_peer_review.json": "fb762e1dcac8f832dbc1be95441348f82ac322d85752372498c7fd935d4b2568",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/ordinary_launch_receipt.json": "1c9f077ed77ff419de6c38a333e20dc1fade741a24d01da91a4909e358932678",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/grading_scope.json": "553b39816eb50c67df86a5587fdba849514d6c062082b3b071fb813843e26861",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/logs/root_single_recovery.log": "2d79903a1a04db99afd274032ae39b8483f504a6e5cbb0a4f6e0b724282c4100",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03/logs/root_ordinary_judging.log": "e81394926bdcab6d412cb9c8051c6d1fdcf49b21a5a5572624b65738e393f58a",
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_effective_view.json": "1d1388de6038d310cf5b69bd7db26c69c2c0a8abb179190419e84498fcf73659"
+  },
+  "prior_supplement_sha256": "8a9ba8b1c2ae5d7c0397b49b6aaf6cb4d57b28f8330cd3133db8fc90b62005b7",
+  "original_bindings": {
+    "plan.json": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+    "freeze.json": "ac7dc1f397c887d4b13d53425772ef2901d6befd534bfd75e0556bd61a0fbfe5",
+    "cohort.jsonl": "038475d46c48e21b1c4ee0d985f009a3915bc45b4268d578defaa3dd4f66970a",
+    "grading_freeze.json": "554bd9f2a5032eda00f6e420f62bfd33e649cf672c4f625318d1f88ee4b5fe64"
+  },
+  "generation_root": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2",
+  "parent_output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03",
+  "view_output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_final",
+  "incident_sha256": "f8170720971bc8947eb73ed51028272bb5caa907505b4e23392b684c88c714f6",
+  "links_manifest_sha256": "74fa7c0b67a543fba931c525c0490c3d86d31ee992e3b2a6042ba6b592ef1ac7",
+  "generation_results": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n0o0q1/results.jsonl": {
+      "sha256": "f9cc9bb6789e1e6613f21d0614b527e8b1a4ab61dfc8320f41fe0b16ef99cfa7",
+      "bytes": 3496832,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n0o1q0/results.jsonl": {
+      "sha256": "a3e67f30a4659a3795371e843319bcae3d506bcc8fa1fa210df766b1f707ef9a",
+      "bytes": 3523960,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n0o1q1/results.jsonl": {
+      "sha256": "babaa8288159fc5b6957fbb49647608e02963d261773de2baebad44c7db0af8e",
+      "bytes": 3473455,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n1o0q0/results.jsonl": {
+      "sha256": "62acbf0d47641edbb2c48b2a5482bdc1cc313a62c30080e3ef81247842a775b7",
+      "bytes": 3534202,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n1o0q1/results.jsonl": {
+      "sha256": "07f59b78daeafd681a671ac644396c2c97d6c7a9e49ada4fcb6e02cdee828517",
+      "bytes": 3450712,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n1o1q0/results.jsonl": {
+      "sha256": "99613d888a9802b21d51f8bd1f832e080a0b3a1e0ea2d395c8fb592a18d63bdf",
+      "bytes": 3501799,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c0n1o1q1/results.jsonl": {
+      "sha256": "385dcbb969b044dacf5983379372cc3865a6877cb0aaa6a28d4720bab035a699",
+      "bytes": 3446274,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n0o0q1/results.jsonl": {
+      "sha256": "bb31a4bd783f67cbb99324d91a315835275926e6e0751c8d2d30fb5c6c08a6a1",
+      "bytes": 3500515,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n0o1q0/results.jsonl": {
+      "sha256": "d1993abd3d215dc39cc74eda104236ef18e57464cf236dd229baa91d86349242",
+      "bytes": 3535821,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n0o1q1/results.jsonl": {
+      "sha256": "496aacb7fc2f9a1bc43713c678c486353e4df5dd891733fc438a814c7e4d00c6",
+      "bytes": 3480646,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n1o0q0/results.jsonl": {
+      "sha256": "b491a8b108083b8a89cf9b87f26b37c6a912e9e11e49e21c96a416678f2673b6",
+      "bytes": 3518899,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n1o0q1/results.jsonl": {
+      "sha256": "bd1bb05ca671afcd5964ab7a7779d147a6901e1dfa07529cb82e133bff2bdbf1",
+      "bytes": 3451515,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n1o1q0/results.jsonl": {
+      "sha256": "d6ec608afc277acf6d32727450cc61c9925126d3d65f7930d480c7857846f97d",
+      "bytes": 3503575,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/c1n1o1q1/results.jsonl": {
+      "sha256": "1c53b4c27c1c6a4571d5a6be39948b068ae9c8d71cf69023c7d79644fae4f48e",
+      "bytes": 3443361,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/docmemo_native/results.jsonl": {
+      "sha256": "50f0fc816eb9dfe425f0722cdc86dcc19b774db3fb9e74be31bfaa68b0e4b5ab",
+      "bytes": 3468135,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/qa_t0i0a1/results.jsonl": {
+      "sha256": "74c98008525fe2c6a9c94b6574b0c7d7cbdcc98d0e38e76ee8481a5d8c0b46d8",
+      "bytes": 3480180,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/qa_t0i1a0/results.jsonl": {
+      "sha256": "7053069d76b2cf8bdf93ef9845338c315b548a6274495f4415aba04e2fe953c3",
+      "bytes": 3512082,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/qa_t0i1a1/results.jsonl": {
+      "sha256": "c55b2b334c1498307f507ca1b31b291708c423e58ad2ade56fad99ab6cf2553b",
+      "bytes": 3444336,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/qa_t1i0a0/results.jsonl": {
+      "sha256": "58cdaeefe748d0afd4c77fb0f75853bcdbd3727078d8048f44a20b0767a32bd6",
+      "bytes": 3585664,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/qa_t1i0a1/results.jsonl": {
+      "sha256": "4a246dac7c079616e11a8ebd40145060f1923ce9876133bccb795b8d2707d84d",
+      "bytes": 3452970,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/qa_t1i1a0/results.jsonl": {
+      "sha256": "71a60e21baaf6c307263ebcb9de135e4fb7bf26334c1ade140d07a185c671c7e",
+      "bytes": 3548098,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s0c0p0/results.jsonl": {
+      "sha256": "68acf46dae3e2cb580d4e8b28678edb1456e7a8d95a3059aa172381504bd8f56",
+      "bytes": 3342625,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s0c0p1/results.jsonl": {
+      "sha256": "07242d941d8185b77e0e453257f38b855770003be326995ea5658d532f0e6ae5",
+      "bytes": 3229404,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s0c1p0/results.jsonl": {
+      "sha256": "55b67757b61ce47b4ebdbc1ddbff99350eb4bb1c82079cb59ef8f6947f692e54",
+      "bytes": 3306640,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s0c1p1/results.jsonl": {
+      "sha256": "5b1c5ad2299a2208ea850f67067d1f1bc695b8e5d379663805987ad7ad5f82c3",
+      "bytes": 3235157,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s1c0p0/results.jsonl": {
+      "sha256": "047e45ca8babd6636d92c398d04ba6877e4c94d39b3e87d8552233567e851e1d",
+      "bytes": 3359748,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s1c0p1/results.jsonl": {
+      "sha256": "c1fe3c3271d7044172a98615f16814ae832d4a94d4418eaf28a4b0d03e20e681",
+      "bytes": 3252400,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s1c1p0/results.jsonl": {
+      "sha256": "974e0781fd12bb7f6d9e2067a3dd4690311ca3236a3bbdc894192b48f88b88a7",
+      "bytes": 3302849,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s1c1p1/results.jsonl": {
+      "sha256": "ac43347c903a87ddf1bc7278ec0622126528cb181a0bd7b84db06b13c88dd4d9",
+      "bytes": 3250483,
+      "rows": 1091
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r2/docmemo_native/results.jsonl": {
+      "sha256": "7d3633d3428301c9ff341a10a52c49ba73dc3c6f040a8296d3b39ed6449223c5",
+      "bytes": 109043,
+      "rows": 32
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r2/s0c0p0/results.jsonl": {
+      "sha256": "2b854134220d2f516bed5989e9e5670dae9ae583b509eda45f75bb6971a24b3f",
+      "bytes": 102323,
+      "rows": 32
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r2/s1c1p0/results.jsonl": {
+      "sha256": "cbf43f2dd1c003f0b664951fda746761826146fe71dd987954b3b0f0f4f28ef7",
+      "bytes": 99068,
+      "rows": 32
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r2/s1c1p1/results.jsonl": {
+      "sha256": "1d026c8234c3acc0e54c34d1d0d6fa54f23a6ef17c89cba637ed1eb36c74d3db",
+      "bytes": 94894,
+      "rows": 32
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r3/docmemo_native/results.jsonl": {
+      "sha256": "b4e63e9d7cee6fa79baa1bd3fbf73eaa6e03bfeabd60e099c2da9985eb90d023",
+      "bytes": 51938,
+      "rows": 16
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r3/s0c0p0/results.jsonl": {
+      "sha256": "0e2a59d0a8ae44ed9105d574ec4ead33ff530220d1dfceedfd7a33491fbcb569",
+      "bytes": 48560,
+      "rows": 16
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r3/s1c1p0/results.jsonl": {
+      "sha256": "d207c1fadce8c7f274f5decf80fe0788270afc98affe7f1e2015a3f268926141",
+      "bytes": 49368,
+      "rows": 16
+    },
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r3/s1c1p1/results.jsonl": {
+      "sha256": "04fb91774256de1617ce306b71a716a339d9dd76b6c1aad112ee6e9c55355c41",
+      "bytes": 49815,
+      "rows": 16
+    }
+  },
+  "generation_ledger_binding": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/physical_requests.jsonl",
+    "sha256": "60ac1f8afbb9a12b780348be7e5933dcaeb72a15ef0ff956b80f7085ded7a413",
+    "bytes": 205553877,
+    "starts": 17474,
+    "ends": 17474
+  },
+  "r3_generation_fingerprints": {
+    "mmlb-0095: 3: docmemo_native": "81c8a8f830dc6a60f227ef04301c98123be36b7d8e46d271b06777c78d1225fd",
+    "mmlb-0095: 3: s0c0p0": "12c0879d31e3c90a97644b0de3112c7a3a8ff8651801ddfebb02e5481fa47604",
+    "mmlb-0095: 3: s1c1p0": "76eaa86cb493742ea27ca9bdf622f8e6197369636a808753664c5d19ef56baf2",
+    "mmlb-0095: 3: s1c1p1": "0be7d8a9e1a89af032d47914a926154998595821acd68b5b7b5612944c159c4b"
+  },
+  "sealed_mechanism_bindings": {
+    "mechanism_selection.json": "0679c84c728047b20cd43bbb9e94fa5daf9efc9dea008efa474295301211191e",
+    "mechanism_fact_audit.json": "e6f7f87ca335ba63c396ae124b3e6fa7ee37d76fbad943e2a5a69ea6fc626843",
+    "root_fact_replay_receipt.json": "fa20e40f26b823dc81a33daf66f92f5bbd03b9152fa5e8cc669367159c66c5f6",
+    "mechanism_review.json": "a32f6d6c7d927a4a4c7cf84e41fba83fb9dbb56c1c99d9ac9b8974b059f995ad",
+    "fact_reviews.jsonl": "e95de9d6939ca6b84398a6f5b737d803c38fbaf347ba3b53d424432a279142e6"
+  },
+  "known_error_evidence": {
+    "HTTP_response_present": true,
+    "available": true,
+    "complete": true,
+    "raw_body_path": "/home/yzx/doct/artifacts/T029_r2/judge_recovery_v2_http_errors/request_3789.body.bin",
+    "sha256": "51ac7ae32849adfdb81e6db511f5099c1158cfe4b6cda70fcd63e90a31ec6b42",
+    "bytes": 339,
+    "representation": "httpx_response.content",
+    "file_mode": "0600",
+    "copy_or_print_raw_body": false
+  },
+  "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+  "judge": {
+    "model": "gpt-6-luna",
+    "max_tokens": 512,
+    "temperature": 0,
+    "add_notanswerable": true
+  },
+  "readiness_gates": {
+    "ready": true,
+    "conditions": {
+      "explicit_effective_parent": true,
+      "pending_closed": true,
+      "pending_explicit_recoveries_closed": true,
+      "selected_counts_closed": true,
+      "all_generation_closed": true,
+      "no_generation_abort": true,
+      "cache_closed": true,
+      "both_GPUs_released": true
+    },
+    "plan_sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+    "effective_parent": {
+      "kind": "stage",
+      "stage_id": 3,
+      "output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03",
+      "incident_sha256": "cbf7336386651721ee1ddc2ea4689ea775104d717cdd00e29eac70202e236e91",
+      "supplement_sha256": "8a9ba8b1c2ae5d7c0397b49b6aaf6cb4d57b28f8330cd3133db8fc90b62005b7"
+    },
+    "parent_requires_inspection": false,
+    "API_calls": 0,
+    "accuracy_read": false
+  },
+  "additional_API_calls_before_supplement_freeze": 0,
+  "all_existing_scientific_sources_unchanged": true,
+  "source_revision": "unprepared_final_effective_stage_v3",
+  "known_failed_request_ids": [
+    3410,
+    3411,
+    3783,
+    3784,
+    3787,
+    3789,
+    5746,
+    8980,
+    9033
+  ],
+  "known_unusable_HTTP_success_request_ids": [
+    5226
+  ],
+  "known_truncated_response_usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 573,
+    "total_tokens": 1085,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 512,
+      "rejected_prediction_tokens": 0,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "latency_checkpoint": {
+      "engine_tbt_ms": 8,
+      "engine_ttft_ms": 73,
+      "engine_ttlt_ms": 4108,
+      "pre_inference_ms": 78,
+      "service_tbt_ms": 8,
+      "service_ttft_ms": 383,
+      "service_ttlt_ms": 4413,
+      "user_visible_ttft_ms": 306
+    }
+  },
+  "effective_view_pointer": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judge_effective_view.json",
+    "sha256": "1d1388de6038d310cf5b69bd7db26c69c2c0a8abb179190419e84498fcf73659",
+    "value": {
+      "kind": "stage",
+      "stage_id": 3,
+      "output": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_stage_03",
+      "incident_sha256": "cbf7336386651721ee1ddc2ea4689ea775104d717cdd00e29eac70202e236e91",
+      "supplement_sha256": "8a9ba8b1c2ae5d7c0397b49b6aaf6cb4d57b28f8330cd3133db8fc90b62005b7"
+    }
+  },
+  "parent_kind": "stage",
+  "parent_stage_id": 3,
+  "projection_omit": [
+    3410,
+    3411,
+    3783,
+    3784,
+    3787,
+    3789,
+    5226,
+    5746,
+    8980,
+    9033
+  ],
+  "usage_unreported_request_ids": [
+    3410,
+    3411,
+    3783,
+    3784,
+    3787,
+    3789,
+    5746,
+    8980,
+    9033
+  ],
+  "manual_extra_request_ids": [
+    3415,
+    3416,
+    3789,
+    5232,
+    5750,
+    8987,
+    9242
+  ]
+}
