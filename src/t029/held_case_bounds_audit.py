@@ -4,6 +4,9 @@ This is an explicit partial-identification supplement, not the original
 all-valid terminal audit. Unknowns remain unknown in every canonical file.
 Only synthetic fixtures may be evaluated before the final service-failure
 trigger and sealed-input contract exist. This module never calls a model.
+This pre-activation revision inherits the immutable1045 resume proof. Only
+the original three0095 groups may be unknown;5226/5232 are actual evidence.
+It supersedes prior source-only receipts without changing activated sources.
 """
 from __future__ import annotations
 
@@ -258,7 +261,7 @@ def evidence(output=OUT):
     starts,ends=original.settled(events,'request_start','request_end')
     n=len(ancestor['starts']);ph=fc['incident']['plan_sha256']
     need(b''.join(ledger_lines).startswith(ancestor['ledger_bytes'])
-         and set(starts)==set(ends)==set(range(1,len(starts)+1))and n<len(starts)<=min(n+7,30776,31720),
+         and set(starts)==set(ends)==set(range(1,len(starts)+1))and n<len(starts)<=min(n+7,30777,31720),
          'all_actual_attempts_settled_full_prefix_and_unchanged_budgets')
     need({rid for rid,end in ends.items()if rid<=n and end.get('success')is not True}==set(final.FAILED),
          'only_the_registered_six_ancestor_failures')
@@ -401,10 +404,10 @@ class EvidenceAudit(original.Audit):
 
     def valid_judgments(self):
         data=self.data;starts,ends=data['starts'],data['ends']
-        roots=(GENERATION_ROOT,final.VIEW1,final.VIEW2,final.PARENT,VIEW)
-        limits=(3414,3788,3789,len(data['ancestor']['starts']),None)
+        roots=(GENERATION_ROOT,final.VIEW1,final.VIEW2,final.OLD_PENDING,final.PARENT,VIEW)
+        limits=(3414,3788,3789,5231,len(data['ancestor']['starts']),None)
         journals={(root/'judge_requests.jsonl').resolve():limit for root,limit in zip(roots,limits)}
-        score_paths={(root/'judgments.jsonl').resolve()for root in roots}|{(final.PARENT/'resolved_working_scores.jsonl').resolve()}
+        score_paths={(root/'judgments.jsonl').resolve()for root in roots}|{(root/'resolved_working_scores.jsonl').resolve()for root in(final.OLD_PENDING,final.PARENT)}
         score_cache={};journal_cache={};used=set();valid=[];valid_lines=[]
         for row,raw_line in zip(data['rows'],data['lines']):
             if row.get('unresolved_judge')is not False:continue
@@ -437,11 +440,11 @@ class EvidenceAudit(original.Audit):
                     'reuse_from_actual_file_same_case_GT_final_raw_contract')
                 grade.validate_score(origin,data['cases'],data['results'],data['final_contract']['incident']['plan_sha256'])
         omitted=set(starts)-used
-        allowed=set(final.FAILED)|set(data['new_unusable_request_ids'])
+        allowed=set(final.PROJECTION_OMIT)|set(data['new_unusable_request_ids'])
         allowed|={rid for rid,raw in data['manual_raw'].items()if raw is not None}
         allowed|={rid for rid,raw in data['r3_response_values'].items()if raw is not None}
-        self.check(omitted<=allowed and set(final.FAILED)<=omitted,
-                   'all_projection_omissions_explicit_old_failures_or_actual_held_final_evidence')
+        self.check(omitted<=allowed and set(final.PROJECTION_OMIT)<=omitted,
+                   'projection_omissions_only_seven_old_unusable_or_actual_held_final_evidence')
         with tempfile.TemporaryDirectory(prefix='t029_bounds_actual_valid_checker_')as directory:
             projection=Path(directory)
             (projection/'judgments.jsonl').write_bytes(b''.join(valid_lines))
@@ -460,6 +463,7 @@ class EvidenceAudit(original.Audit):
         return dict(physical_calls=len(starts),settled_events=len(ends),reported_usage=dict(tokens),
             usage_known_requests=len(starts)-len(unreported),usage_unreported_request_ids=unreported,
             usage_unreported_namespace=str(VIEW/'judge_requests.jsonl'),
+            known_unusable_HTTP_success_request_ids=[5226],known_truncated_response_usage=ends[5226]['response']['usage'],
             interpretation='All actual attempts counted once from final full-prefix ledger; absent usage is unreported, never certified zero.',
             temporary_valid_checker_projection_omitted_request_ids=sorted(omitted),
             actual_valid_canonical_rows_checked=len(valid),canonical_and_null_files_modified=False)
@@ -498,6 +502,7 @@ def check_statistics(data,main,packet):
          'bounds_output_does_not_claim_standing_or_normal_terminal_completion')
     for document in(main,packet):
         need(document['plan_sha256']==data['final_contract']['incident']['plan_sha256']
+             and document['source_revision']=='unprepared_bounds_resume5232_parent_v2'
              and document['protocol_sha256']==sha(PROTOCOL)
              and document['bounds_inputs_freeze_sha256']==sha(data['output']/'bounds_inputs_freeze.json')
              and document['source_sha256']==sha(ROOT/'src/t029/held_case_bounds.py')
@@ -505,6 +510,9 @@ def check_statistics(data,main,packet):
              and document['normal_final_audit_passed']is False and document['new_API_calls']==0
              and document['new_score_rows_created']==0 and document['canonical_nulls_modified']is False
              and document['hypothetical_values_applied']is False,'partial_artifact_source_input_and_nonverdict_contract')
+    need(main['trigger']['known_ancestor_unusable_HTTP_success_ids']==[5226]
+         and main['trigger']['known_ancestor_truncated_response_usage']==data['ends'][5226]['response']['usage'],
+         'bounds_trigger_fixes_actual1045_history_and_retains_known_usage')
     need(main['scenario_artifact_sha256']==sha(data['output']/'hypothetical_scenarios.json')
          and main['sources']==data['freeze']['sources']and main['inputs']==data['freeze']['inputs'],
          'bounds_report_binds_full_joint_packet_sources_and_actual_data')
@@ -669,7 +677,7 @@ def run(output=OUT,workers=4):
     judge=auditor.valid_judgments();parent=generation['parent_summary']
     total_judge=parent['judge']['physical_calls']+judge['physical_calls']
     total_generation=parent['generation']['physical_calls']+len(generation['starts'])
-    need(total_judge<=31056<=32000 and total_generation<=40000,'all_actual_parent_and_final_costs_in_unchanged_budgets')
+    need(total_judge<=31057<=32000 and total_generation<=40000,'all_actual_parent_and_final_costs_in_unchanged_budgets')
     actual_valid=sum(row.get('unresolved_judge')is False for row in data['rows'])
     for field in('prompt_tokens','completion_tokens','total_tokens'):
         close(main['costs']['judge'][field],judge['reported_usage'][field],'bounds_report_actual_all_attempt_judge_reported_usage')
@@ -698,11 +706,13 @@ def run(output=OUT,workers=4):
     for path in(main_path,packet_path,output/'bounds_inputs_freeze.json',output/'partial_total_cost.json',Path(__file__),VIEW/'factor_audit.json',VIEW/'final_cache_snapshot.json'):
         bindings[str(path.resolve())]=sha(path)
     for path,wanted in data['freeze']['inputs'].items():need(sha(path)==wanted,'actual_input_bytes_unchanged_after_CPU_audit:'+path)
-    proof=dict(version='T029_independent_partial_identification_audit_v1',passed=True,
+    proof=dict(version='T029_independent_partial_identification_audit_resume_v2',passed=True,
         created_utc=datetime.now(timezone.utc).isoformat(),source_sha256=sha(__file__),plan_sha256=generation['ph'],
         standing_complete=False,normal_final_audit_passed=False,research_DONE_claim=False,
         passed_meaning='Sealed genuine evidence and complete hypothetical identification-bound coverage independently checked; original all-valid score/terminal gate remains unmet.',
         assertions=sum(auditor.counts.values()),statistics=statistics,bindings=bindings,actual_cost=cost,
+        frozen_resume_auditor_sha256=sha(final.resume_audit.__file__),
+        known_unusable_HTTP_success_request_ids=[5226],known_truncated_response_usage=judge['known_truncated_response_usage'],
         held_case=dict(service_unusable_new_request_ids=data['new_unusable_request_ids'],
             shared_groups=[{key:value for key,value in group.items()if key!='raw_result'}for group in data['groups']],
             r3=data['r3_status'],canonical_rows=len(data['rows']),canonical_valid_rows=actual_valid,

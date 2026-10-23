@@ -6,6 +6,8 @@ scans real R2 regular files, including real generation and private judging-view
 journals; it does not rely on rglob descending through a linked arms directory.
 The original root grading progress is neither changed nor declared complete.
 No model calls, automatic retries, research DONE claim, or git publication.
+This pre-activation resume-chain revision supersedes earlier source-only
+receipts; the independently frozen1045 recovery proof remains unchanged.
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ HELPERS = ('independent_statistics.py', 'recovery_final_audit.py', 'arm_usage.py
            'historical_reconciliation.py', 'report.py', 'archive.py',
            'judge_recovery_audit.py', 'judge_recovery_finish.py',
            'judge_recovery_v2_audit.py', 'judge_recovery_v2_finish.py',
+           'judge_pending_resume_audit.py',
            'judge_finalize_audit.py', 'judge_finalize_finish.py')
 
 
@@ -65,13 +68,18 @@ def final_gate(view):
     audit.need(status['ready'], 'Effective completion gate failed: ' + json.dumps(status))
     proof = read(view / 'final_audit.json')
     audit.need(proof.get('passed') is True
-        and proof.get('version') == 'T029_terminal_audit_with_explicit_final_held_case_completion_v1'
+        and proof.get('version') == 'T029_terminal_audit_with_explicit_final_held_case_completion_resume_v2'
         and proof.get('plan_sha256') == audit.sha(view / 'plan.json')
         and proof.get('supplemental_auditor_sha256') == audit.sha(audit.__file__)
         and proof['bindings']['judgments_sha256'] == audit.sha(view / 'judgments.jsonl')
         and proof['bindings']['judge_requests_sha256'] == audit.sha(view / 'judge_requests.jsonl')
         and proof['bindings']['metrics_sha256'] == audit.sha(view / 'metrics.json'),
         'Explicit supplemented final audit must bind effective scores and full ledger')
+    summary=proof['final_held_case_completion']
+    audit.need(summary['frozen_resume_auditor_sha256']==audit.sha(audit.resume_audit.__file__)
+        and summary['known_unusable_HTTP_success_request_ids']==[5226]
+        and summary['known_truncated_response_usage']['total_tokens']==1085,
+        'Final gate must bind independent1045 recovery and its reported cost')
     return proof
 
 

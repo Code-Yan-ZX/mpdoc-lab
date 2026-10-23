@@ -2,9 +2,12 @@
 
 Original generation/factor/runtime/statistical auditors remain unchanged. Every
 ancestor and the pending working stream remain evidence. A temporary successful
-judge projection omits only the twelve start/end lines of the six registered
-failed attempts; the real ledger, inputs and reported cost retain all attempts.
+judge projection omits fourteen start/end lines: six registered failed
+attempts and the HTTP-successful but unusable5226. The real ledger and cost
+retain every attempt, including the reported573/512/1085 tokens of5226.
 This auditor never calls a model, changes a label, or judges correctness itself.
+This pre-activation revision supersedes earlier source-only receipts. It binds
+the independently frozen pending-resume proof; no activated source is changed.
 """
 from __future__ import annotations
 
@@ -19,16 +22,21 @@ import tempfile
 
 from src.t029 import grade
 from src.t029 import judge_recovery_v2_audit as prior_audit
+from src.t029 import judge_pending_resume_audit as resume_audit
 
 original = prior_audit.original
 ROOT = prior_audit.ROOT
 GENERATION_ROOT = ROOT/'research/results/T029_r2'
 VIEW1 = GENERATION_ROOT/'judging_recovery'
 VIEW2 = GENERATION_ROOT/'judging_recovery_v2'
-PARENT = GENERATION_ROOT/'judging_pending'
+OLD_PENDING = GENERATION_ROOT/'judging_pending'
+PARENT = GENERATION_ROOT/'judging_pending_resume'
 OUT = GENERATION_ROOT/'judging_final'
+SOURCE_REVISION = 'unprepared_final_resume5232_parent_v2'
 SID = 'mmlb-0095'
 FAILED = (3410,3411,3783,3784,3787,3789)
+UNUSABLE_SUCCESS = (5226,)
+PROJECTION_OMIT = FAILED+UNUSABLE_SUCCESS
 ORIGINAL_NULL_REQUESTS = (3783,3784,3787)
 need,sha,raw_rows = prior_audit.need,prior_audit.sha,prior_audit.raw_rows
 
@@ -48,7 +56,9 @@ def metadata(view,check=need):
     check(sha(view/'incident.json')==supplement['incident_sha256']
           and sha(view/'links_manifest.json')==supplement['links_manifest_sha256']
           and supplement['additional_API_calls_before_supplement_freeze']==0,'final_contract_frozen_before_API')
-    for name in ('judge_finalize.py','judge_finalize_audit.py','judge_finalize_finish.py'):
+    for name in ('judge_finalize.py','judge_finalize_audit.py','judge_finalize_finish.py',
+                 'held_case_bounds.py','held_case_bounds_audit.py','held_case_bounds_finish.py',
+                 'judge_pending_resume_audit.py'):
         check(str((ROOT/'src/t029'/name).resolve())in supplement['sources'],'final_helper_bound:'+name)
     for path,expected in supplement['sources'].items():
         check(sha(path)==expected,'all_ancestor_and_final_sources_unchanged:'+path)
@@ -57,6 +67,12 @@ def metadata(view,check=need):
     for name,expected in supplement['original_bindings'].items():
         check(sha(GENERATION_ROOT/name)==sha(view/name)==expected,'original_generation_grading_identity:'+name)
     check(incident['plan_sha256']==supplement['plan_sha256']==sha(GENERATION_ROOT/'plan.json'),'same_final_plan')
+    check(incident['source_revision']==supplement['source_revision']==SOURCE_REVISION
+          and Path(incident['stopped_pending_ancestor']).resolve()==OLD_PENDING.resolve()
+          and incident['resume_supplement_sha256']==sha(PARENT/'supplement_freeze.json')
+          and incident['known_unusable_HTTP_success_request_ids']==supplement['known_unusable_HTTP_success_request_ids']==[5226]
+          and incident['known_truncated_response_usage']==supplement['known_truncated_response_usage'],
+          'explicit_pre_activation_resume_revision_and_known_unusable_success_bound')
     check(supplement['prior_supplement_sha256']==sha(PARENT/'supplement_freeze.json')
           and supplement['evaluator_sha256']==grade.EVALUATOR_SHA256==sha(grade.EVALUATOR)
           and supplement['judge']==grade.JUDGE and supplement['all_existing_scientific_sources_unchanged']is True,
@@ -119,7 +135,7 @@ def metadata(view,check=need):
           and policy['sdk_max_retries']==0 and incident['additional_API_calls_at_prepare']==0,
           'one_explicit_original_payload_attempt_after_zero_API_freeze')
     check(incident['budget']==dict(new_segment_physical_limit=31720,parent_segment_spent=280,
-          total_physical_limit=32000,conservative_full_segment_bound=30776,whole_experiment_bound=31056,
+          total_physical_limit=32000,conservative_full_segment_bound=30777,whole_experiment_bound=31057,
           no_limit_increase=True),'unchanged_actual_budget_and_disclosed_conservative_bound')
     check(json.loads((PARENT/'grading_driver_state.json').read_text())['stage']=='awaiting_manual_0095_recovery',
           'closed_pending_phase_not_pretended_full_complete')
@@ -132,72 +148,48 @@ def metadata(view,check=need):
 
 
 def closed_ancestors(contract,check=need):
-    """Re-establish old overlays and the complete 1090-case pending phase."""
-    pbytes,plines,prows=raw_rows(PARENT/'judgments.jsonl')
-    wbytes,wlines,wrows=raw_rows(PARENT/'resolved_working_scores.jsonl')
-    jbytes,jlines,events=raw_rows(PARENT/'judge_requests.jsonl')
-    starts,ends=original.settled(events,'request_start','request_end')
-    v1bytes,v1lines,v1rows=raw_rows(VIEW1/'judgments.jsonl')
-    v1ledger,v1ledgerlines,v1events=raw_rows(VIEW1/'judge_requests.jsonl')
-    v1starts,v1ends=original.settled(v1events,'request_start','request_end')
-    first_summary=prior_audit.first_round(contract['prior'],v1bytes,v1lines,v1rows,v1ledgerlines,v1starts,v1ends,check)
-    v2bytes,v2lines,v2rows=raw_rows(VIEW2/'judgments.jsonl')
-    v2ledger,_,v2events=raw_rows(VIEW2/'judge_requests.jsonl')
-    v2starts,v2ends=original.settled(v2events,'request_start','request_end')
-    check(v2bytes==v1bytes and len(v2rows)==11890 and v2ledger.startswith(v1ledger)
-          and set(v2starts)==set(v2ends)==set(range(1,3790)),'failed_second_diagnostic_preserved_no_overlay')
-    check(v2ends[3789].get('success')is False and v2ends[3789].get('error_type')=='BadRequestError' and v2ends[3789].get('status_code')==400
-          and not v2ends[3789].get('response'),'registered_first_diagnostic_failed_HTTP400')
-    pending_supp=json.loads((PARENT/'supplement_freeze.json').read_text())
-    pending_incident=json.loads((PARENT/'incident.json').read_text())
-    evidence=pending_incident['sealed_error_evidence'];path=Path(evidence['raw_body_path'])
-    check(evidence==v2ends[3789]['error_evidence']==contract['incident']['known_error_evidence']
-          ==contract['supplement']['known_error_evidence'] and path.stat().st_size==evidence['bytes']==339
-          and sha(path)==evidence['sha256']
+    """Reuse the immutable independent dual-pending proof, including5226/5232."""
+    proof=resume_audit.verify_contract(PARENT,mode='complete',check=check)
+    pbytes,plines,prows=proof['canonical_bytes'],proof['canonical_lines'],proof['canonical_rows']
+    wrows=proof['work_rows'];jbytes,jlines=proof['ledger_bytes'],proof['ledger_lines']
+    starts,ends=proof['starts'],proof['ends']
+    check(sha(resume_audit.__file__)==contract['supplement']['sources'][str(Path(resume_audit.__file__).resolve())],
+          'frozen_resume_independent_auditor_bound_to_final_contract')
+    evidence=proof['supplement']['sealed_error_evidence'];path=Path(evidence['raw_body_path'])
+    original_evidence=ends[3789]['error_evidence']
+    check(all(evidence.get(key)==value for key,value in original_evidence.items())
+          and evidence['file_mode']=='0600'and evidence['copy_or_print_raw_body']is False
+          and all(contract['incident']['known_error_evidence'].get(key)==value for key,value in evidence.items())
+          and all(contract['supplement']['known_error_evidence'].get(key)==value for key,value in evidence.items())
+          and path.stat().st_size==evidence['bytes']==339 and sha(path)==evidence['sha256']
           and stat.S_IMODE(path.stat().st_mode)==0o600 and stat.S_IMODE(path.parent.stat().st_mode)==0o700,
-          'actual_new_error_body_private_bytes_unchanged_without_printing')
-    check(len(prows)==31827 and len(wrows)==31815 and pbytes.startswith(v2bytes)
-          and jbytes.startswith(v2ledger),'closed_pending_canonical_working_and_ledger_counts')
-    check(set(starts)==set(ends)==set(range(1,len(starts)+1)),'closed_pending_all_requests_settled')
-    valid_v2=b''.join(raw for row,raw in zip(v2rows,v2lines)if row['unresolved_judge']is False)
-    check(wbytes.startswith(valid_v2) and len(valid_v2)==pending_supp['initial_working_prefix_bytes']
-          and hashlib.sha256(valid_v2).hexdigest()==pending_supp['initial_working_prefix_sha256'],
-          'all_11878_parent_valid_lines_preserved_in_working')
-    new_working=wlines[11878:]
-    check(len(new_working)==19937 and pbytes==v2bytes+b''.join(new_working),
-          'canonical_exactly_old11890_plus_new19937_working_bytes')
-    check(len({original.key(row)for row in wrows})==31815
-          and all(row['unresolved_judge']is False and row['score']in(0,1)for row in wrows)
-          and all(json.loads(raw)['sample_id']!=SID for raw in new_working),
-          'pending_did_not_add_held_case_labels_or_drop_new_unknowns')
-    held=[row for row in prows if row['sample_id']==SID]
+          'actual_error_evidence_original_fields_and_privacy_declarations_preserved')
+    check(len(prows)==31827 and len(wrows)==31815
+          and all(resume_audit.valid(row)for row in wrows),
+          'resumed_pending_31815_actual_valid_and_31827_canonical_rows')
     nulls=[(i,row,raw)for i,(row,raw)in enumerate(zip(prows,plines),1)if row.get('unresolved_judge')]
-    check(len(held)==29 and sum(row['unresolved_judge']is False for row in held)==17
+    held=[row for row in prows if row['sample_id']==SID]
+    check(len(held)==29 and sum(resume_audit.valid(row)for row in held)==17
           and len(nulls)==12 and all(row['sample_id']==SID and row['score']is None for _,row,_ in nulls),
-          'held_0095_17_valid_12_null_four_not_yet_judged_partition')
-    plan=json.loads((GENERATION_ROOT/'plan.json').read_text())
-    selected={(c['sample_id'],int(rep),a)for c in plan['cases']for rep,aa in c['replica_arms'].items()for a in aa if c['sample_id']!=SID}
-    check(len(selected)==31798 and selected<={original.key(row)for row in wrows},'all31798_other_keys_resolved')
-    for rid,start in starts.items():
-        if rid<=3789:continue
-        parts=start['label'].split(':')
-        check(len(parts)==4 and parts[:2]==['T029',contract['incident']['plan_sha256']]
-              and parts[2]!=SID and start['sdk_max_retries']==0,'ordinary_non0095_after_cancelled_diagnostic_slots:'+str(rid))
-    merge=json.loads((PARENT/'merge_receipt.json').read_text())
-    check(merge['stage']=='awaiting_manual_0095_recovery' and merge['study_complete']is False
-          and merge['analysis_allowed']is False and merge['canonical_sha256']==sha(PARENT/'judgments.jsonl')
-          and merge['working_sha256']==sha(PARENT/'resolved_working_scores.jsonl')
-          and merge['ledger_sha256']==sha(PARENT/'judge_requests.jsonl'),'closed_pending_receipt_exact_streams')
+          'only0095_17valid_12null_four_missing_after_actual1045_recovery')
+    usage=ends[5226]['response']['usage']
+    check(ends[5226]['success']is True and usage['prompt_tokens']==573
+          and usage['completion_tokens']==512 and usage['total_tokens']==1085
+          and ends[5232]['success']is True
+          and contract['incident']['known_unusable_HTTP_success_request_ids']==[5226]
+          and contract['incident']['known_truncated_response_usage']==usage,
+          '1045_fixed_actual_response_and_known_cost_not_a_bounds_unknown')
     check(contract['incident']['parent_scores']['rows']==31827
           and contract['incident']['parent_scores']['valid']==31815
           and contract['incident']['parent_scores']['unresolved']==12
           and contract['incident']['parent_working']['rows']==31815
           and contract['incident']['parent_journal']['starts']==contract['incident']['parent_journal']['ends']==len(starts)
           and contract['incident']['parent_journal']['failed_ids']==list(FAILED)
-          and len(starts)+7<=31720,'final_incident_exact_closed_parent_counts_and_failure_set')
+          and len(starts)+7<=min(31720,30777),'final_exact_resumed_parent_counts_and_failure_set')
     return dict(parent_bytes=pbytes,parent_lines=plines,parent_rows=prows,working_rows=wrows,
         ledger_bytes=jbytes,ledger_lines=jlines,starts=starts,ends=ends,nulls=nulls,
-        first_recovery=first_summary,known_error_evidence=evidence)
+        first_recovery=proof['parent']['first_recovery'],known_error_evidence=evidence,
+        resume_proof=proof,known_unusable_HTTP_success_request_ids=[5226],known_truncated_response_usage=usage)
 
 
 def verify_contract(view,require_restored=True,check=need):
@@ -208,7 +200,7 @@ def verify_contract(view,require_restored=True,check=need):
     starts,ends=original.settled(events,'request_start','request_end')
     n=len(ancestor['starts'])
     check(ledger.startswith(ancestor['ledger_bytes']) and set(starts)==set(ends)==set(range(1,len(starts)+1))
-          and len(starts)<=min(31720,30776,n+7),'full_final_ledger_preserves_all_ancestor_attempts_and_budget')
+          and len(starts)<=min(31720,30777,n+7),'full_final_ledger_preserves_all_ancestor_attempts_and_budget')
     check({rid for rid,end in ends.items()if end.get('success')is not True}==set(FAILED),'only_six_registered_failed_attempts')
     check({rid for rid,end in ends.items()if not isinstance((end.get('response')or{}).get('usage'),dict)}==set(FAILED),
           'exactly_six_preserved_failures_have_unreported_usage')
@@ -327,10 +319,10 @@ class Audit(original.Audit):
 
     def judge(self,plan,cases,results,expected,ph):
         data=verify_contract(self.output,True,self.check);starts,ends=data['starts'],data['ends']
-        roots=(GENERATION_ROOT,VIEW1,VIEW2,PARENT,self.output)
-        max_ids=(3414,3788,3789,len(data['ancestor']['starts']),None)
+        roots=(GENERATION_ROOT,VIEW1,VIEW2,OLD_PENDING,PARENT,self.output)
+        max_ids=(3414,3788,3789,5231,len(data['ancestor']['starts']),None)
         journals={(root/'judge_requests.jsonl').resolve():limit for root,limit in zip(roots,max_ids)}
-        score_paths={(root/'judgments.jsonl').resolve()for root in roots}|{(PARENT/'resolved_working_scores.jsonl').resolve()}
+        score_paths={(root/'judgments.jsonl').resolve()for root in roots}|{(root/'resolved_working_scores.jsonl').resolve()for root in(OLD_PENDING,PARENT)}
         score_cache={};journal_cache={}
         def source_scores(path):
             if path not in score_cache:
@@ -347,7 +339,7 @@ class Audit(original.Audit):
         for row in data['scores']:
             source=row['judgment_source'];kind=source['kind'];k=original.key(row)
             if kind in('new_judge','completed_journal_replay'):
-                path=Path(source['path']).resolve();self.check(path in journals,'only_five_explicit_current_journal_paths')
+                path=Path(source['path']).resolve();self.check(path in journals,'only_six_explicit_current_journal_paths')
                 actual_starts,actual_ends,labels=source_journal(path)
                 rid=source.get('request_id')or labels[source['label']]
                 self.check(rid in actual_starts and rid in actual_ends and(journals[path]is None or rid<=journals[path])
@@ -369,20 +361,28 @@ class Audit(original.Audit):
         real_output=self.output
         with tempfile.TemporaryDirectory(prefix='t029_final_success_checker_')as name:
             projection=Path(name);(projection/'judgments.jsonl').symlink_to(real_output/'judgments.jsonl')
-            (projection/'judge_requests.jsonl').write_bytes(b''.join(raw for raw in data['ledger_lines']if json.loads(raw)['request_id']not in FAILED))
+            (projection/'judge_requests.jsonl').write_bytes(b''.join(raw for raw in data['ledger_lines']if json.loads(raw)['request_id']not in PROJECTION_OMIT))
             try:
                 self.output=projection;scores,cost=super().judge(plan,cases,results,expected,ph)
             finally:self.output=real_output
-        self.check(cost['physical_calls']+6==len(starts),'all_six_failed_attempts_kept_in_actual_cost')
+        self.check(cost['physical_calls']+7==len(starts),'all_seven_unusable_attempts_kept_in_actual_cost')
+        known_usage=ends[5226]['response']['usage']
+        for field in('prompt_tokens','completion_tokens','total_tokens'):
+            cost[field]+=known_usage[field]
+            reported=sum(((end.get('response')or{}).get('usage')or{}).get(field,0)or 0 for end in ends.values())
+            self.check(cost[field]==reported,'all_reported_tokens_including_unusable_success_counted_once:'+field)
         cost.update(physical_calls=len(starts),settled_events=len(ends),usage_known_requests=len(starts)-6,
             usage_unreported_request_ids=list(FAILED),token_totals_scope='Reported usage only; six registered unsuccessful R2 attempts have unreported, not zero, usage.',
-            prior_manual_attempts=3,final_manual_recovery_calls=3)
+            prior_manual_attempts=4,final_manual_recovery_calls=3,
+            known_unusable_HTTP_success_request_ids=[5226],known_truncated_response_usage=known_usage)
         self.final_summary=dict(first_recovery=data['ancestor']['first_recovery'],
-            six_registered_failed_request_ids=list(FAILED),all31815_valid_parent_score_lines_preserved=True,
+            six_registered_failed_request_ids=list(FAILED),known_unusable_HTTP_success_request_ids=[5226],
+            known_truncated_response_usage=known_usage,frozen_resume_auditor_sha256=sha(resume_audit.__file__),
+            all31815_valid_parent_score_lines_preserved=True,
             replaced_exact_original_null_lines=12,appended_exact_replica3_keys=4,held_case_partition=[17,12,4],
             all348_locked_fact_rows_preserved=True,no_regrading_of_valid_labels=True,
-            explicit_projection='Only twelve start/end lines of six registered failed attempts omitted from temporary success validator; full real ledger used in every cost and metric.',
-            static_R2_request_upper_bound=30776,static_with_parent_request_upper_bound=31056,
+            explicit_projection='Only fourteen start/end lines of six registered failed attempts and unusable HTTP-success5226 omitted from temporary success validator; full real ledger and reported5226 usage retained in every cost.',
+            static_R2_request_upper_bound=30777,static_with_parent_request_upper_bound=31057,
             old_three_HTTP400_causes='Unknown: original error bodies were not recorded.',
             diagnostic_3789='Recorded content_filter error body; does not establish causes of earlier three HTTP400s.')
         return scores,cost
@@ -390,12 +390,16 @@ class Audit(original.Audit):
     def run(self,workers=4):
         prior_audit.first.refresh_completed_cache(self.output)
         proof=super().run(workers=workers);total=proof['total_cost']
-        total['judge'].update(usage_known_requests=total['judge']['physical_calls']-6,
+        parent=total['parent'];parent_root=Path(parent['parent_output'])
+        total['judge'].update(usage_known_requests=parent['judge']['usage_known_requests']+total['recovery_judge']['physical_calls']-6,
             usage_unreported_request_ids=list(FAILED),usage_unreported_namespace=str(self.output/'judge_requests.jsonl'),
-            token_totals_scope='Sum of reported usage; six preserved R2 failures have unreported usage.')
+            usage_unreported_by_namespace={str(parent_root/'judge_requests.jsonl'):parent['judge']['usage_unreported_request_ids'],
+                str(self.output/'judge_requests.jsonl'):list(FAILED)},
+            known_unusable_HTTP_success_request_ids=[5226],known_truncated_response_usage=self.final_summary['known_truncated_response_usage'],
+            token_totals_scope='Sum of reported usage including573/512/1085 from5226; unreported usage is retained by actual ledger namespace.')
         total['final_held_case_completion']=self.final_summary
         original.r.save(self.output/'total_cost.json',total)
-        proof.update(version='T029_terminal_audit_with_explicit_final_held_case_completion_v1',
+        proof.update(version='T029_terminal_audit_with_explicit_final_held_case_completion_resume_v2',
             supplemental_auditor_path=str(Path(__file__).resolve()),supplemental_auditor_sha256=sha(__file__),
             final_held_case_completion=self.final_summary,total_cost=total,no_API_calls_by_supplemental_auditor=True)
         proof['bindings'].update(total_cost_sha256=sha(self.output/'total_cost.json'),supplemental_auditor_sha256=sha(__file__),
