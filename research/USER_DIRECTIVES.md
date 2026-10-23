@@ -276,3 +276,5 @@ T020完成：固定60/43文档，fresh A32；可答A/R/O19/20/26，6个真实补
 2026-10-23续判已执行：judge_pending新源码/合同及小只读回执冻结后以d83d599推送，根prepare/check均0API通过；独立peer核45旧source、20补充绑定、17祖先文件、11878有效行/12null、0095恰17个有效key及全部生成指纹后PASS。根nohup PID124405仅选择1090题继续判分，已写新有效标签，0095无新API；双卡生成持续正常。尚未完成全量，不运行统计或DONE。
 
 2026-10-23执行方预登记备用分析：在未读取总体正确率/模块效果时登记`T029_held_case_identification_bounds.md`，仅在全部生成、其余1090有效评分、缓存/GPU/账本封存且原允许的最终0095同payload恢复再次服务失败后启用。保留全部题目与真实null，不换裁判、不写假标签、不再发恢复请求；三个共享未知量最多八种一致情景用于CPU保守包络，原allvalid门仍未通过，状态明确判分未完成。当前未触发、未分析；正常原题原裁判补齐路径仍优先。这是为完成已授权归因而公开登记的服务故障处理，不是用户新增方法要求。
+
+2026-10-23 04:35 UTC裁判截断事件：pending请求5226 HTTP成功但finish_reason=length、content为空，512输出token均为reasoning，573+512=1085 usage已报；唯一新增1045/r1/c1n0o0q1保持null。评分器已退出，working16228(16227有效/1null)、canonical11890及5231完整结算请求原位封存，双卡生成继续。为完成已授权归因，登记T029_pending_truncated_judge_recovery.md与root事件：新同层judging_pending_resume只对这一原payload做一次原gpt-6-luna512/temperature0/600秒SDK0人工恢复，先freeze+peer实际预检再由root发API；成功仅替1null并继续原1090范围，0095不发、有效标签不重判、基线不动。5226不可用成功响应单独计已知1085，六原失败usage仍未知；保守全段上界31057，硬预算不增。当前仅准备、未发恢复API。
