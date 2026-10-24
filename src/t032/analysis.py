@@ -18,6 +18,31 @@ def _mean_known(values):
     return float(np.mean(known)) if known else None
 
 
+def physical_pdf_identity(case):
+    """Prefer frozen content identity; disclose any compatibility fallback."""
+    value = case.get('visuals', {}).get('J', {}).get('pdf_sha256')
+    source = 'frozen_pdf_sha256'
+    if value is None:
+        path = Path(case['pdf_path']) if case.get('pdf_path') else None
+        if path is not None and path.exists():
+            value, source = sha(path), 'computed_pdf_sha256_fallback'
+        else:
+            return 'doc_id:' + case['input']['doc_id'], None, 'doc_id_fallback'
+    if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
+        raise ValueError('Invalid physical PDF hash')
+    return 'sha256:' + value, value, source
+
+
+def cluster_metadata(cases):
+    identities = {c['sample_id']: physical_pdf_identity(c) for c in cases}
+    return dict(doc_id_count=len({c['input']['doc_id'] for c in cases}),
+                physical_pdf_clusters=len({value[1] for value in identities.values() if value[1] is not None}),
+                cluster_key='physical_pdf_sha256',
+                cluster_source_counts=dict(Counter(value[2] for value in identities.values())),
+                doc_id_fallback_sample_ids=[sid for sid, value in identities.items() if value[2] == 'doc_id_fallback'],
+                computed_hash_fallback_sample_ids=[sid for sid, value in identities.items() if value[2] == 'computed_pdf_sha256_fallback'])
+
+
 def summarize(plan, cases, results, judgments, repetitions=10000, seed=20261024):
     scored = {}
     for r in judgments:
@@ -52,7 +77,7 @@ def summarize(plan, cases, results, judgments, repetitions=10000, seed=20261024)
                             preparation_status=dict(Counter(r['preparation_status'] for r in rs)))
     docs = defaultdict(list)
     for c in cases:
-        docs[c['input']['doc_id']].append(c['sample_id'])
+        docs[physical_pdf_identity(c)[0]].append(c['sample_id'])
     contrasts = {}
     for arm1, arm0 in [('J', 'I'), ('J', 'G'), ('J', 'A'), ('I', 'A'), ('G', 'A')]:
         differences = [scored[sid, arm1]['score'] - scored[sid, arm0]['score'] for sid in ids]
@@ -70,6 +95,8 @@ def summarize(plan, cases, results, judgments, repetitions=10000, seed=20261024)
                                                 document_cluster_bootstrap_ci95=[float(x) for x in np.quantile(draws, [.025, .975])],
                                                 document_clusters=len(clusters), bootstrap_repetitions=repetitions)
         contrasts[f'{arm1}-{arm0}']['mcnemar_exact_two_sided_p'] = pvalue
+        contrasts[f'{arm1}-{arm0}']['mcnemar_unit'] = 'question'
+        contrasts[f'{arm1}-{arm0}']['mcnemar_cluster_adjusted'] = False
         contrasts[f'{arm1}-{arm0}']['mean_visual_token_difference'] = float(np.mean([results[sid, arm1]['visual_tokens'] - results[sid, arm0]['visual_tokens'] for sid in ids]))
         contrasts[f'{arm1}-{arm0}']['mean_prompt_token_difference'] = _mean_known([(results[sid, arm1].get('usage') or {}).get('prompt_tokens', np.nan) - (results[sid, arm0].get('usage') or {}).get('prompt_tokens', np.nan) for sid in ids])
         identical = [sid for sid in ids if results[sid, arm1].get('request_sha256') == results[sid, arm0].get('request_sha256')]
@@ -79,7 +106,9 @@ def summarize(plan, cases, results, judgments, repetitions=10000, seed=20261024)
     for rank, name in enumerate(sorted(['J-I', 'J-G'], key=lambda k: contrasts[k]['mcnemar_exact_two_sided_p'])):
         running = max(running, min(1., (2 - rank) * contrasts[name]['mcnemar_exact_two_sided_p']))
         contrasts[name]['holm_two_primary_adjusted_p'] = running
-    return dict(n=len(ids), documents=len(docs), metadata_groups=dict(Counter(c['group'] for c in cases)),
+    return dict(n=len(ids), documents=len(docs), **cluster_metadata(cases),
+                metadata_groups=dict(Counter(c['group'] for c in cases)),
+                inference_note='Bootstrap resamples physical PDFs with all their questions and keeps question-weighted accuracy. McNemar/Holm are question-level reference tests requiring independent discordant questions; questions from the same PDF can be dependent.',
                 arms=metrics, contrasts=contrasts,
                 budget_residual={a: dict(min=min(c['budget_tokens'] - c['visuals'][a]['actual_visual_tokens'] for c in cases),
                                          max=max(c['budget_tokens'] - c['visuals'][a]['actual_visual_tokens'] for c in cases),
@@ -112,6 +141,14 @@ def main():
     cases = [c for c in plan['cases'] if a.split in ('all', c['split'])]
     report = dict(plan_sha256=ph, split=a.split, primary_contrasts=['J-I', 'J-G'],
                   aggregate=summarize(plan, cases, results, judgments, a.bootstrap), strata={})
+    dev = [c for c in plan['cases'] if c['split'] == 'dev']
+    confirm = [c for c in plan['cases'] if c['split'] == 'confirm']
+    dev_hashes = {physical_pdf_identity(c)[1] for c in dev} - {None}
+    confirm_hashes = {physical_pdf_identity(c)[1] for c in confirm} - {None}
+    if dev_hashes & confirm_hashes:
+        raise ValueError('Development and confirmation share physical PDF content')
+    report['physical_pdf_split_audit'] = dict(dev=cluster_metadata(dev), confirm=cluster_metadata(confirm),
+                                               overlapping_pdf_sha256=sorted(dev_hashes & confirm_hashes))
     for group in sorted({c['group'] for c in cases}):
         subset = [c for c in cases if c['group'] == group]
         report['strata'][group] = summarize(plan, subset, results, judgments, a.bootstrap)

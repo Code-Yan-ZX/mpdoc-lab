@@ -10,7 +10,7 @@
 
 已实现共享区域候选、同页依赖组、真实图像裁剪、固定预算下的独立/组统一DPI/联合清晰度三种分配，以及真实开发表格的局部可读性校准。冻结底座为SD + DocMemo页摘要，固定其真实选页与导航概述，仅修改QA视觉输入。
 
-本轮固定开发8题和确认80题，按PDF隔离。v2生成期间发现非等比渲染技术缺陷，在0次裁判时停止并归档；最小修复后以v3四臂全部重新生成，不复用旧返回。完整生成、standing judge及配对分析尚未完成。**当前没有正式准确率或算法收益结论。** 下表均为当前v3输入计划统计，不是答题结果。
+本轮固定开发8题/8份物理PDF和确认80题/80个doc IDs/79份物理PDF，开发与确认按PDF SHA隔离。v2生成期间发现非等比渲染技术缺陷，在0次裁判时停止并归档；最小修复后以v3四臂全部重新生成，不复用旧返回。完整生成、standing judge及配对分析尚未完成。**当前没有正式准确率或算法收益结论。** 下表均为当前v3输入计划统计，不是答题结果。
 
 ## METHOD AND SCOPE
 
@@ -33,14 +33,16 @@ I/G/J共享候选、位置描述、低清概览及同一有界校准模型。组
 
 无正确性信息的清点得到926个基础合格身份、808个可干预身份。排除19个既有PDF身份异常、123个原选页超过8页、8个无实际QA页、12个无metadata标注及3个旋转PDF身份，保留完整排除记录。固定hash种子`20261024`。
 
-| 划分 | 题数 / PDF数 | multi | single | NA |
+| 划分 | 题数 / doc IDs / 物理PDF数 | multi | single | NA |
 |---|---:|---:|---:|---:|
-| 开发 | 8 / 8 | 3 | 3 | 2 |
-| 确认 | 80 / 80 | 40 | 20 | 20 |
+| 开发 | 8 / 8 / 8 | 3 | 3 | 2 |
+| 确认 | 80 / 80 / 79 | 40 | 20 | 20 |
 
-确认PDF与开发PDF隔离；区域选择、校准和预算干预门不使用QA答案、GT页或旧正确性。数据源为[selection.json](/home/yzx/doct/mpdoc-lab/research/results/T032/selection.json)及[inventory_regions.json](/home/yzx/doct/mpdoc-lab/research/results/T032/inventory_regions.json)。
+静态SHA核对发现，确认题`mmlb-0989`（single，`SAO-StudentSupport_Guidebook-Content.pdf`）与`mmlb-0552`（NA，`StudentSupport_Guidebook.pdf`）是同一手册的相同PDF内容。开发8份SHA无重复，与确认SHA交集为0。题目和四臂分母仍为80，不合并或替换样本；bootstrap按79个物理PDF SHA簇聚类，而非80个文件名。登记见[物理PDF聚类协议](/home/yzx/doct/mpdoc-lab/research/protocols/T032_physical_pdf_clusters.md)。
 
-校准仅用ISEP、PI algorithms、STEPBACK三份开发文档中的三组真实表格，人工代理看源图核实行列关系，各取4/8/16px字高。初版9请求的坐标定位失败保留而不拟合；v2增加可见ID框且保持实际低清内容，9请求中1条输出截断排除，8条有效标签为3成功/5失败。标签是完整精确转录与行列ID匹配，二者分别保存，不是QA评分。
+区域选择、校准和预算干预门不使用QA答案、GT页或旧正确性。数据源为[selection.json](/home/yzx/doct/mpdoc-lab/research/results/T032/selection.json)及[inventory_regions.json](/home/yzx/doct/mpdoc-lab/research/results/T032/inventory_regions.json)。
+
+校准仅用ISEP、PI algorithms、STEPBACK三份开发文档中的三组真实表格，由代理核对源图与原生文字的行列对应，没有独立人类标注；各取4/8/16px字高。初版9请求的坐标定位失败保留而不拟合；v2增加可见ID框且保持实际低清内容，9请求中1条输出截断排除，8条有效标签为3成功/5失败。标签是完整精确转录与行列ID匹配，二者分别保存，不是QA评分。
 
 固定L2、单调logistic按文档等权拟合，未搜索超参数。留一文档Brier=0.34388、log loss=0.95703，局部校准较弱；覆盖率和成员数恒定，相关效应未被学到。正式模型对输入按训练范围截断，缺成员在截断前返回0；3份同页表格的标记转录探针不能外推为图形/跨页理解能力。
 
@@ -89,7 +91,7 @@ v3只修复已确认的渲染比例缺陷，候选bbox截字、角色粗糙及�
 | 执行失败 / 截断 | 待汇总 | 待汇总 | 待汇总 | 待汇总 |
 | 实际QA总token / 延时 | 待汇总 | 待汇总 | 待汇总 | 待汇总 |
 
-待填：J−I、J−G、J−A净收益及救回/损伤；文档配对bootstrap区间、McNemar及主两比较Holm校正；single/multi/NA；物理QA/裁判调用、相同请求共享、18次校准与服务占用成本。未决裁判不得转为0或从分母删除，执行失败按协议计0。
+待填：J−I、J−G、J−A净收益及救回/损伤；79个物理PDF SHA簇的配对bootstrap区间、题级McNemar及主两比较Holm校正参照；single/multi/NA；物理QA/裁判调用、相同请求共享、18次校准与服务占用成本。题级McNemar依赖题目独立假设，同一PDF的多个问题未必独立，Holm校正不消除这种簇内依赖；主要不确定性按物理PDF簇描述。未决裁判不得转为0或从分母删除，执行失败按协议计0。
 
 预定继续信号：J−I净至少3题、J−A净至少2题、J−G为正，且不由额外输入成本解释。当前尚未评估。
 
@@ -106,6 +108,8 @@ v3只修复已确认的渲染比例缺陷，候选bbox截字、角色粗糙及�
 正式QA运行期间、裁判调用仍为0时，将裁判HTTP等待从120秒设为600秒，以容纳该服务已知的长等待。模型、原提示、temperature0、512输出及重试0均不变。旧grading freeze保存在`pre_call_versions/grading_freeze_timeout120.json`，新旧值和绑定哈希保存在`judge_transport_configuration.json`；该变更不涉及生成源码或预测结果。
 
 随后按[宽高比修复协议](/home/yzx/doct/mpdoc-lab/research/protocols/T032_aspect_repair.md)停止v2，在未发裁判、未读取新正确性时实施最小比例修复并重新冻结v3。旧70次发起、原plan/freeze/source snapshot/raw及0次judge完整保留于`aborted_v2/`及原ART路径；没有使用旧返回替代新版任何一臂，也未重新选样、调校准或择优选预算。
+
+在仍为0次judge时，静态输入SHA审查将确认统计单位明确为79个物理PDF簇。该修正仅影响判分后的聚类分析，不改变80道题、QA请求、计划或预算，不新增效能指标。
 
 ## REPRODUCTION AND ARTIFACTS
 

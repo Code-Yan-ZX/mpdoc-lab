@@ -35,7 +35,7 @@ I/G/J使用同一候选、可读性模型、概览和描述模板，正式每题
 
 原1091身份清点后，926题满足基础资格，808题形成关系干预。排除项包括既有19个PDF身份异常、123题选页超过8页、8题无实际QA页、12题无metadata标注、3题PDF旋转。选择不读取旧/新正确性、答案或证据页。
 
-固定开发8题/8PDF（multi3、single3、NA2），确认80题/80PDF（multi40、single20、NA20），PDF互不重叠。总计352个四臂逻辑QA结果；同一题若完整请求字节与全部参数相同，共享一个本轮真实响应，仍保留各臂逻辑结果与分母。物理调用成本去重，历史响应不复用。
+固定开发8题/8个doc IDs/8份物理PDF（multi3、single3、NA2），确认80题/80个doc IDs/79份物理PDF（multi40、single20、NA20）。开发内部PDF SHA无重复，与确认SHA交集为0；确认有两个不同doc IDs对应同一PDF内容。题目分母保持80，统计bootstrap按79个物理PDF SHA簇，见[物理PDF聚类登记](/home/yzx/doct/mpdoc-lab/research/protocols/T032_physical_pdf_clusters.md)。总计352个四臂逻辑QA结果；同一题若完整请求字节与全部参数相同，共享一个本轮真实响应，仍保留各臂逻辑结果与分母。物理调用成本去重，历史响应不复用。
 
 首次正式QA前登记的修订：
 
@@ -134,4 +134,4 @@ driver依次执行开发接线门、确认生成、standing judge与确认分析
 | 首次QA前的8192输入版本 | `research/results/T032/pre_call_versions/`及ART的`prepared/` |
 | 确认分析及报告 | `research/results/T032/analysis_confirm.json`（完成后）、`research/reports/T032_report.md` |
 
-主比较为J−I、J−G，J−A为底座参考；报告配对救回/损伤、文档bootstrap及McNemar/Holm、真实token/图像/时延和18次校准成本。继续信号预先规定为J−I净至少3题、J−A净至少2题、J−G为正，并排除额外输入成本解释。当前尚未得到这一结论。
+主比较为J−I、J−G，J−A为底座参考；报告配对救回/损伤、79个物理PDF SHA簇的bootstrap、题级McNemar/Holm参照、真实token/图像/时延和18次校准成本。题级检验依赖题目独立假设，同一PDF的多个问题未必独立，不能用Holm校正替代簇内依赖处理；样本和QA保持不变。继续信号预先规定为J−I净至少3题、J−A净至少2题、J−G为正，并排除额外输入成本解释。当前尚未得到这一结论。

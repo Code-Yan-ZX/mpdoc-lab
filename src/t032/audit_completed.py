@@ -4,8 +4,8 @@ Run only after the frozen driver finishes:
   /home/yzx/doct/artifacts/envs/mpdoc/bin/python3.10 -m src.t032.audit_completed
 
 No API client is imported and no files are written. Statistics are recomputed
-with SciPy and an independent question bootstrap, valid here because every
-confirmation question belongs to a different PDF.
+with SciPy and a physical-PDF bootstrap that keeps every question from a shared
+PDF in the same resampled cluster.
 """
 from __future__ import annotations
 
@@ -86,6 +86,19 @@ def failure_type(result, trace):
     return f"terminal:{extraction.get('response_type')}:{extraction.get('reason')}"
 
 
+def physical_cluster_ci(differences, physical_hashes, repetitions=10000, seed=20261024):
+    groups = {}
+    for index, physical_hash in enumerate(physical_hashes):
+        groups.setdefault(physical_hash, []).append(index)
+    members = list(groups.values())
+    sums = np.array([sum(differences[i] for i in indexes) for indexes in members])
+    sizes = np.array([len(indexes) for indexes in members])
+    rng = np.random.default_rng(seed)
+    sampled = rng.choice(np.arange(len(members)), size=(repetitions, len(members)), replace=True)
+    draws = sums[sampled].sum(axis=1) / sizes[sampled].sum(axis=1)
+    return np.quantile(draws, [.025, .975]), len(members)
+
+
 def audit(directory):
     directory = Path(directory)
     plan = load(directory / 'plan.json')
@@ -139,7 +152,13 @@ def audit(directory):
         else:
             need(result['visual_tokens'] == case['visuals'][key[1]]['actual_visual_tokens'] <= case['budget_tokens'], 'Visual budget differs')
     confirm = [c for c in plan['cases'] if c['split'] == 'confirm']
-    need(len(confirm) == len({c['input']['doc_id'] for c in confirm}) == 80, 'Confirmation is not 80 independent PDFs')
+    dev = [c for c in plan['cases'] if c['split'] == 'dev']
+    physical_hashes = {c['sample_id']: sha(c['pdf_path']) for c in plan['cases']}
+    need(all(physical_hashes[c['sample_id']] == c['visuals']['J']['pdf_sha256'] for c in plan['cases']), 'Recorded PDF hash differs from physical content')
+    confirm_hashes = {physical_hashes[c['sample_id']] for c in confirm}
+    dev_hashes = {physical_hashes[c['sample_id']] for c in dev}
+    need(len(confirm) == len({c['input']['doc_id'] for c in confirm}) == 80 and len(confirm_hashes) == 79, 'Confirmation question/doc_id/physical PDF counts differ')
+    need(len(dev) == len(dev_hashes) == 8 and not dev_hashes & confirm_hashes, 'Development physical PDFs overlap confirmation or are duplicated')
     need(Counter(c['group'] for c in confirm) == Counter(multi=40, single=20, NA=20), 'Confirmation strata differ')
     blocks = [('aggregate', confirm)] + [(group, [c for c in confirm if c['group'] == group]) for group in ('multi', 'single', 'NA')]
     primary_recomputed = {}
@@ -147,6 +166,9 @@ def audit(directory):
         target = report['aggregate'] if name == 'aggregate' else report['strata'][name]
         ids = [c['sample_id'] for c in block]
         need(target['n'] == len(ids), 'Stratum denominator differs')
+        expected_clusters = len({physical_hashes[sid] for sid in ids})
+        need(target['doc_id_count'] == len({c['input']['doc_id'] for c in block}) and target['physical_pdf_clusters'] == expected_clusters and target['documents'] == expected_clusters, 'Physical PDF cluster summary differs')
+        need(not target['doc_id_fallback_sample_ids'] and not target['computed_hash_fallback_sample_ids'], 'Unexpected PDF identity fallback in this frozen cohort')
         for arm in ARMS:
             metric = target['arms'][arm]
             need(metric['n'] == len(ids) and metric['correct'] == sum(scores[s, arm]['score'] for s in ids), 'Arm score total differs')
@@ -161,9 +183,9 @@ def audit(directory):
             d = np.array([scores[s, a]['score'] - scores[s, b]['score'] for s in ids])
             wins, losses = int((d == 1).sum()), int((d == -1).sum())
             p = float(binomtest(wins, wins + losses, .5).pvalue) if wins + losses else 1.
-            rng = np.random.default_rng(20261024)
-            ci = np.quantile(rng.choice(d, size=(10000, len(ids)), replace=True).mean(axis=1), [.025, .975])
+            ci, n_clusters = physical_cluster_ci(d, [physical_hashes[sid] for sid in ids])
             saved = target['contrasts'][label]
+            need(saved['document_clusters'] == n_clusters and saved['mcnemar_unit'] == 'question' and saved['mcnemar_cluster_adjusted'] is False, 'Bootstrap/test unit metadata differs')
             need((saved['wins'], saved['losses'], saved['ties'], saved['net_correct']) == (wins, losses, len(ids)-wins-losses, wins-losses), 'Paired table differs')
             need(math.isclose(saved['mcnemar_exact_two_sided_p'], p, abs_tol=1e-12) and np.allclose(saved['document_cluster_bootstrap_ci95'], ci, rtol=0, atol=1e-12), 'Independent McNemar/bootstrap differs')
             pvalues[label] = p
@@ -270,7 +292,9 @@ def audit(directory):
                                     total_tokens_J=j['usage']['total_tokens'], total_tokens_other=b['usage']['total_tokens']))
         costs[f'J-{other}'] = entries
     failures = {arm: dict(Counter(failure_type(results[c['sample_id'], arm], traces[c['sample_id'], arm]) for c in confirm)) for arm in ARMS}
-    return dict(passed=True, read_only=True, auditor_sha256=sha(__file__), plan_sha256=ph, confirmation_cases=80, confirmation_PDFs=80,
+    return dict(passed=True, read_only=True, auditor_sha256=sha(__file__), plan_sha256=ph, confirmation_cases=80,
+                confirmation_doc_ids=80, confirmation_physical_PDFs=79, development_physical_PDFs=8,
+                development_confirmation_physical_overlap=0,
                 recomputed=primary_recomputed, failure_types_confirm=failures,
                 source_page_counts=dict(Counter(len(c['pages_for_qa']) for c in confirm)),
                 physical_QA_calls=len(starts), logical_QA_results=len(results), aliases=len(aliases), calibration_calls=len(cal_starts),
