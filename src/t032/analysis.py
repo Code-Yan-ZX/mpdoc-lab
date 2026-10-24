@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.t032.runner import OUT, ARMS, rows, save, load_plan, collect_results
+from src.t032.runner import OUT, ARMS, rows, save, sha, load_plan, collect_results
 
 
 def _mean_known(values):
@@ -18,7 +18,12 @@ def _mean_known(values):
 
 
 def summarize(plan, cases, results, judgments, repetitions=10000, seed=20261024):
-    scored = {(r['sample_id'], r['arm']): r for r in judgments}
+    scored = {}
+    for r in judgments:
+        key = r['sample_id'], r['arm']
+        if key in scored:
+            raise ValueError('Duplicate paired judgment')
+        scored[key] = r
     ids = [c['sample_id'] for c in cases]
     expected = {(sid, arm) for sid in ids for arm in ARMS}
     if expected - scored.keys():
@@ -86,12 +91,57 @@ def main():
     plan, ph = load_plan(a.plan, verify_images=False)
     results = collect_results(a.plan.parent, plan, ph)
     judgments = rows(a.plan.parent / 'judgments.jsonl')
+    from src.t032.grade import fingerprint
+    from src.t024.grade import EVALUATOR_SHA256, valid_raw
+    by_id = {c['sample_id']: c for c in plan['cases']}
+    for score in judgments:
+        key = score['sample_id'], score['arm']
+        if key not in results or score['plan_sha256'] != ph or score['generation_fingerprint'] != fingerprint(results[key], by_id[key[0]]):
+            raise ValueError('Analysis judgment generation binding differs')
+        if score['evaluator_sha256'] != EVALUATOR_SHA256:
+            raise ValueError('Analysis standing evaluator identity differs')
+        if score['execution_failure']:
+            if score['score'] != 0 or results[key]['execution_status'] != 'failed':
+                raise ValueError('Analysis failure overlay differs')
+        elif not score['unresolved_judge'] and not valid_raw(score, dict(sample_id=key[0], input=by_id[key[0]]['analysis_input']), results[key]['predicted_answer']):
+            raise ValueError('Analysis raw judgment evidence differs')
     cases = [c for c in plan['cases'] if a.split in ('all', c['split'])]
     report = dict(plan_sha256=ph, split=a.split, primary_contrasts=['J-I', 'J-G'],
                   aggregate=summarize(plan, cases, results, judgments, a.bootstrap), strata={})
     for group in sorted({c['group'] for c in cases}):
         subset = [c for c in cases if c['group'] == group]
         report['strata'][group] = summarize(plan, subset, results, judgments, a.bootstrap)
+    calibration_root = a.plan.parent / 'calibration'
+    calibration, cal_requests, calibration_sources = [], [], []
+    seen_cal = set()
+    for path in sorted(calibration_root.rglob('*.jsonl')):
+        entries = rows(path)
+        selected_rows = [r for r in entries if 'response_raw' in r and 'request_sha256' in r and 'elapsed_seconds' in r]
+        request_rows = [r for r in entries if r.get('event') in ('request_start', 'request_end')]
+        if selected_rows or request_rows:
+            calibration_sources.append(dict(path=str(path), sha256=sha(path)))
+        for r in selected_rows:
+            identity = r.get('id'), r['request_sha256']
+            if identity not in seen_cal:
+                calibration.append(r)
+                seen_cal.add(identity)
+        cal_requests.extend(request_rows)
+    qa_requests = rows(a.plan.parent / 'requests.jsonl')
+    judge_requests = rows(a.plan.parent / 'judge_requests.jsonl')
+    cal_starts = len({(r.get('id'), r.get('request_sha256')) for r in cal_requests if r.get('event') == 'request_start'})
+    qa_starts = sum(r.get('event') == 'start' for r in qa_requests)
+    report['physical_calls_all_splits'] = dict(qa_generation=qa_starts, calibration_generation=cal_starts,
+                                               total_generation=qa_starts+cal_starts,
+                                               judge=sum(r.get('event') == 'request_start' for r in judge_requests))
+    report['calibration_cost'] = dict(sources=calibration_sources,
+                                      rows=len(calibration), valid_labels=sum(r.get('label') in (0,1) for r in calibration),
+                                      positive_labels=sum(r.get('label') == 1 for r in calibration),
+                                      source_documents=len({r['doc_id'] for r in calibration}),
+                                      seconds=sum(r.get('elapsed_seconds', 0.) for r in calibration),
+                                      visual_tokens=sum(r.get('image_tokens', 0) for r in calibration),
+                                      unknown_usage_rows=sum(not isinstance(r.get('usage'),dict) for r in calibration),
+                                      usage_sums={k: sum((r.get('usage') or {}).get(k, 0) for r in calibration) for k in ('prompt_tokens','completion_tokens','total_tokens')})
+    report['qa_usage_sums_all_splits'] = {k: sum((r.get('usage') or {}).get(k,0) for r in results.values()) for k in ('prompt_tokens','completion_tokens','total_tokens')}
     save(a.plan.parent / f'analysis_{a.split}.json', report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
