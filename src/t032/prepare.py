@@ -177,7 +177,7 @@ def prepare_selected(output, selection_path, budget=8192, thumbnail_tokens=196, 
     from transformers import AutoImageProcessor
     from src.t032 import regions
     processor = AutoImageProcessor.from_pretrained(str(MODEL), local_files_only=True)
-    from src.t032.calibrate import get_readability_model
+    from src.t032.readability import get_readability_model
     learned = get_readability_model(readability_model) if readability_model else None
     selection = json.loads(Path(selection_path).read_text())
     private = {r['sample_id']: r['analysis_input'] for r in rows(COHORT)}
@@ -263,10 +263,18 @@ def prepare_selected(output, selection_path, budget=8192, thumbnail_tokens=196, 
 def freeze_plan(output):
     plan_path = output / 'plan.json'
     plan = json.loads(plan_path.read_text())
-    modules = ['runner.py', 'prepare.py', 'regions.py', 'calibrate.py']
+    modules = ['runner.py', 'prepare.py', 'regions.py', 'calibrate.py', 'readability.py', 'runtime.py', 'drive.py']
+    if (ROOT / 'src/t032/calibration_marked.py').exists():
+        modules.append('calibration_marked.py')
     sources = {str(ROOT / 'src/t032' / name): sha(ROOT / 'src/t032' / name) for name in modules}
     for name in ['src/t021_revision/response.py', 'prompts/doc_qa_prompt.txt', 'research/protocols/T032_relation_budget_pilot.md']:
         sources[str(ROOT / name)] = sha(ROOT / name)
+    repair_protocol = ROOT / 'research/protocols/T032_calibration_interface_repair.md'
+    if repair_protocol.exists():
+        sources[str(repair_protocol)] = sha(repair_protocol)
+    domain_protocol = ROOT / 'research/protocols/T032_readability_domain.md'
+    if domain_protocol.exists():
+        sources[str(domain_protocol)] = sha(domain_protocol)
     resources = {str(MODEL / 'preprocessor_config.json'): sha(MODEL / 'preprocessor_config.json'),
                  str(output / 'selection.json'): sha(output / 'selection.json'),
                  str(ROOT / 'research/baselines/sd_docmemo_summary_v1.json'): sha(ROOT / 'research/baselines/sd_docmemo_summary_v1.json'),

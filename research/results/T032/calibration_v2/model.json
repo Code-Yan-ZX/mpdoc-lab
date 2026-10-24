@@ -1,0 +1,139 @@
+{
+  "schema": "t032_joint_readability_v1",
+  "feature_names": [
+    "min_glyph_px",
+    "mean_glyph_px",
+    "coverage",
+    "n_members",
+    "mean_link_distance"
+  ],
+  "coef": [
+    0.08468108562854901,
+    0.08468108562854901,
+    0.0,
+    -0.0,
+    -58.880830750610805
+  ],
+  "intercept": 2.5549213081931694,
+  "kind": "calibrated_logistic",
+  "calibration_id": "real_dev_f5e81a26a2c4d3fd",
+  "requires_full_coverage": true,
+  "metadata": {
+    "calibration_kind": "small_real_document_transcription_probe",
+    "n": 8,
+    "documents": [
+      "ISEP_student_handbook_2020.pdf",
+      "PI_2018.11.19_algorithms_FINAL.pdf",
+      "STEPBACK.pdf"
+    ],
+    "training_data_sha256": "f5e81a26a2c4d3fd120616758e224fc681d397b5183027182b2dda489a8dfe43",
+    "l2": 1.0,
+    "optimization_iterations": 59,
+    "monotone_signs": [
+      1,
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "hyperparameter_search": false,
+    "document_equal_weight": true,
+    "feature_ranges": {
+      "min_glyph_px": [
+        4.001157788330433,
+        16.004056360559037
+      ],
+      "mean_glyph_px": [
+        4.001157788330433,
+        16.004056360559037
+      ],
+      "coverage": [
+        1.0,
+        1.0
+      ],
+      "n_members": [
+        3.0,
+        3.0
+      ],
+      "mean_link_distance": [
+        0.051893124871803975,
+        0.09131145838557135
+      ]
+    },
+    "constant_features": [
+      "coverage",
+      "n_members"
+    ],
+    "label_counts": {
+      "0": 5,
+      "1": 3
+    },
+    "training_metrics": {
+      "n": 8,
+      "joint_successes": 3,
+      "brier": 0.09262075404811573,
+      "log_loss": 0.3250946434870955
+    },
+    "leave_one_document_out": {
+      "n": 8,
+      "joint_successes": 3,
+      "brier": 0.34387768133579966,
+      "log_loss": 0.9570294315260425
+    },
+    "leave_one_document_out_predictions": [
+      {
+        "id": "af01f22097a9d98b:marked:4",
+        "doc_id": "ISEP_student_handbook_2020.pdf",
+        "label": 0,
+        "probability": 0.23907525990487016
+      },
+      {
+        "id": "af01f22097a9d98b:marked:8",
+        "doc_id": "ISEP_student_handbook_2020.pdf",
+        "label": 0,
+        "probability": 0.429905833599896
+      },
+      {
+        "id": "af01f22097a9d98b:marked:16",
+        "doc_id": "ISEP_student_handbook_2020.pdf",
+        "label": 0,
+        "probability": 0.8234908199013092
+      },
+      {
+        "id": "8c85bbf37773170d:marked:8",
+        "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+        "label": 1,
+        "probability": 0.09564961307203602
+      },
+      {
+        "id": "8c85bbf37773170d:marked:16",
+        "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+        "label": 1,
+        "probability": 0.36100916275068273
+      },
+      {
+        "id": "30c1b86d9c9aab0b:marked:4",
+        "doc_id": "STEPBACK.pdf",
+        "label": 0,
+        "probability": 0.1605527253974576
+      },
+      {
+        "id": "30c1b86d9c9aab0b:marked:8",
+        "doc_id": "STEPBACK.pdf",
+        "label": 0,
+        "probability": 0.19076645105168863
+      },
+      {
+        "id": "30c1b86d9c9aab0b:marked:16",
+        "doc_id": "STEPBACK.pdf",
+        "label": 1,
+        "probability": 0.26339943954805844
+      }
+    ],
+    "skipped_document_folds": [],
+    "limitations": [
+      "Small local calibration, not a generalization claim",
+      "Labels measure complete exact transcription plus specified header relations"
+    ]
+  }
+}

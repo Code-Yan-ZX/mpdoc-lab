@@ -1,0 +1,51 @@
+{
+  "model_path": "/home/yzx/doct/mpdoc-lab/research/results/T032/calibration_v2/model.json",
+  "model_sha256": "93d0de39cfd68fc31f5ced8b4c84e8ccf19f6292179408d2d0e20ea1001d70c5",
+  "calibration_api_calls": {
+    "v1_coordinate_only": 9,
+    "v2_marked": 9,
+    "total": 18,
+    "fixed_cap": 24
+  },
+  "usage_total": {
+    "prompt_tokens": 8061,
+    "total_tokens": 9641,
+    "completion_tokens": 1580
+  },
+  "v1": {
+    "n": 9,
+    "fit_eligible": 0,
+    "reason": "Coordinate-grounding confound; all labels zero, retained separately"
+  },
+  "v2": {
+    "n": 9,
+    "fit_eligible": 8,
+    "joint_successes": 3,
+    "joint_failures": 5,
+    "excluded_incomplete_generation": 1
+  },
+  "fit_documents": [
+    "ISEP_student_handbook_2020.pdf",
+    "PI_2018.11.19_algorithms_FINAL.pdf",
+    "STEPBACK.pdf"
+  ],
+  "fit_document_count": 3,
+  "fit_groups": 3,
+  "members_per_group": 3,
+  "methods": {
+    "model": "Fixed-L2 monotone logistic, document equal weight, no hyperparameter search",
+    "labels": "All source member strings match exactly after presentation-only normalization and row/column IDs match"
+  },
+  "task_qa_evaluation_performed_by_this_module": false,
+  "confirm_documents_used_for_fit": false,
+  "limitations": [
+    "Only three same-page tables; no cross-page, figure, unit/legend calibration",
+    "A marked transcription probe is a narrower task than final QA",
+    "Coverage and member count were constant, so those effects were not learned",
+    "Leave-one-document-out calibration is weak; see model metadata",
+    "Distance coefficient is -58.88 over training range 0.052–0.091 and may extrapolate poorly",
+    "ISEP multi-cell label is omitted even at high resolution; geometry alone misses structure-specific reading failures"
+  ],
+  "source_freeze": "/home/yzx/doct/mpdoc-lab/research/results/T032/calibration_v2/freeze.json",
+  "cpu_tests": "python -m unittest src.t032.test_calibrate -v"
+}
