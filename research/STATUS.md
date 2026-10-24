@@ -11,6 +11,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T030 | 数值绑定干预训练与真实纠错小试（user-directed） | T029 | RUNNING | 0（计划） | 已固定dev8/confirm48及同模型同预算四格；两条件真实LoRA训练，先smoke、后确认评分；只过预定净增/保护/机制门才考虑后续扩样。见protocols/T030_binding_repair_pilot.md。 |
 | T029 | 双卡全1091题归因SDP相对SD及DocMemo的实际差异（user-directed） | T028 | DONE | - | 2026-10-23 18:43 UTC：全1091题/29条件及预定重复共31831结果全评、0未决，双GPU释放。同期SD621、仅摘要S661、work659、历史形态657、DocMemo652；work−SD净38(+3.483pp)，97.5%CI[+0.552,+6.476]、Holm.02734通过；主要收益是既有摘要生产资源包S（四背景净35–51），非短摘要单项或新增阅读算法。候选/本地9页帽未确认独立正收益；work−DocMemo仅7、区间跨0、Holm.6866，未确认稳定优势。旧36=38−2+7−7；旧20=7−2+7−(−8)。旧628/664/644不改，新方法继续暂停。 66986独立统计/3020829终审断言、12事实病例、全10流空目录恢复及最终科学审查PASS；数据/报告全交付，无新方法。 |
 | T028 | SD实际改动完整因子归因，先跑36诊断病例（user-directed） | T027 | DONE | - | 完整8格与4例同seed重复共320全评、0未决；SD14→仅S25→SC26，S四背景净11–13、C0–1、local cap0。主要信号是既有摘要生产资源包替换，不能拆称短摘要/PDF文本独立贡献或分摊旧36。217生成/82新gpt-6-luna，GPU2占2212.580秒已释放；23538断言、6原文链、4996旧路径保护通过。不扩样/不试新方法/不重跑旧全量基线。见T028_report.md。 |
 | T027 | 固定SDP继承模块与后续增量研究接口（user-directed） | T026 | DONE | - | 已固定SimpleDoc-local底座6类真实组件/24源绑定；历史664与未评无cap/单次工作版分开，旧36不再阻塞研究。读后事实适用性筛选仅设计3臂主M-G，未选样/未实现/未运行；342断言独审、旧源码/资源/成绩保护通过，0推理。见methods/SDP.md与T027_report.md。 |
