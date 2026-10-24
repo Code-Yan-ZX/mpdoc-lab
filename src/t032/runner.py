@@ -194,6 +194,15 @@ def execute(args):
         raise ValueError('Formal QA physical request limit exceeded')
     if starts.keys() != ends.keys() or any(r['outcome'] == 'unknown' for r in ends.values()):
         raise RuntimeError('Unsettled physical QA request; inspect before resumption')
+    payload_responses = {(r['sample_id'], r['request_sha256']): r for r in ends.values()}
+    aliases = {}
+    for alias in rows(output / 'logical_aliases.jsonl'):
+        if alias['job_id'] in aliases or alias['plan_sha256'] != ph or alias['source_job_id'] not in ends:
+            raise ValueError('Invalid or duplicate logical response alias')
+        source = ends[alias['source_job_id']]
+        if alias['sample_id'] != source['sample_id'] or alias['request_sha256'] != source['request_sha256'] or alias['request_id'] != source['request_id']:
+            raise ValueError('Logical alias physical source differs')
+        aliases[alias['job_id']] = alias
     jobs = [(c, arm) for c in wanted for arm in arms if (c['sample_id'], arm) not in existing]
     if args.mode == 'check':
         return dict(plan_sha256=ph, cases=len(wanted), jobs_remaining=len(jobs), existing_results=len(existing), api_allowed=False)
@@ -208,20 +217,42 @@ def execute(args):
         art = ART / 'arms' / arm / 'traces'
         payload = build_request(case, arm, plan['config'])
         body = encoded(payload)
+        request_hash = hashlib.sha256(body).hexdigest()
+        cache_key = sid, request_hash
+        physical = True
+        source_job_id = jobid
         if jobid in ends:
             # Interrupted after durable HTTP completion: reconstruct the result
             # from its response, never send the completion request again.
             event = ends[jobid]
-            if event['request_sha256'] != hashlib.sha256(body).hexdigest():
+            if event['request_sha256'] != request_hash:
                 raise ValueError('Completed request identity changed')
             response_body = read_wire(event['response_wire'])
+        elif cache_key in payload_responses:
+            # Reuse only an exactly identical request from this fresh plan and
+            # same case, including pixels, order, seed and decoding settings.
+            source = payload_responses[cache_key]
+            if source['plan_sha256'] != ph or read_wire(source['request_wire']) != body:
+                raise ValueError('Identical-payload physical response binding differs')
+            source_job_id = source['job_id']
+            event = dict(source, job_id=jobid, arm=arm, physical_request=False,
+                         source_job_id=source_job_id, logical_images=case['visuals'][arm]['images'])
+            physical = False
+            response_body = read_wire(source['response_wire'])
+            if jobid not in aliases:
+                alias = dict(event, event='logical_alias', unix=time.time())
+                append(output / 'logical_aliases.jsonl', alias)
+                aliases[jobid] = alias
+            elif aliases[jobid]['request_sha256'] != request_hash:
+                raise ValueError('Resumed logical alias request differs')
         else:
             rid = 't032-' + uuid.uuid4().hex
             request_spec = wire(art / (sid + '.request.json.gz'), body)
             event = dict(job_id=jobid, sample_id=sid, arm=arm, split=case['split'], request_id=rid, plan_sha256=ph,
-                         endpoint=endpoint, request_sha256=hashlib.sha256(body).hexdigest(), request_wire=request_spec,
+                         endpoint=endpoint, request_sha256=request_hash, request_wire=request_spec,
                          image_count=len(case['visuals'][arm]['images']), images=case['visuals'][arm]['images'],
-                         visual_tokens=case['visuals'][arm]['actual_visual_tokens'], seed=case['seed'], automatic_retries=0)
+                         visual_tokens=case['visuals'][arm]['actual_visual_tokens'], seed=case['seed'], automatic_retries=0,
+                         physical_request=True, source_job_id=jobid)
             append(output / 'requests.jsonl', dict(event, event='start', unix=time.time()))
             began = time.monotonic()
             try:
@@ -234,6 +265,8 @@ def execute(args):
                 append(output / 'requests.jsonl', dict(event, event='end', unix=time.time(), outcome='unknown', error_type=type(exc).__name__, seconds=time.monotonic() - began))
                 raise RuntimeError('Unknown QA HTTP outcome; no automatic retry') from exc
             append(output / 'requests.jsonl', dict(event, event='end', unix=time.time()))
+            ends[jobid] = dict(event)
+            payload_responses[cache_key] = dict(event)
         try:
             raw = json.loads(response_body)
         except ValueError:
@@ -252,6 +285,8 @@ def execute(args):
                       predicted_answer=final['answer'] if okay else '', execution_status='success' if okay else 'failed',
                       final_extraction=final, final_finish_reason=finish, final_truncated=finish == 'length',
                       usage=raw.get('usage'), elapsed_seconds=event['seconds'], visual_tokens=case['visuals'][arm]['actual_visual_tokens'],
+                      physical_request=physical, source_job_id=source_job_id,
+                      physical_elapsed_seconds=event['seconds'] if physical else 0.,
                       request_id=event['request_id'], request_sha256=event['request_sha256'], request_wire=event['request_wire'],
                       trace_path=str(trace_path), trace_sha256=sha(trace_path), preparation_status=case['visuals'][arm].get('status', 'prepared'))
         append(output / 'arms' / arm / 'results.jsonl', result)

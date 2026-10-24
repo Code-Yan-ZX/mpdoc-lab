@@ -71,6 +71,9 @@ def summarize(plan, cases, results, judgments, repetitions=10000, seed=20261024)
         contrasts[f'{arm1}-{arm0}']['mcnemar_exact_two_sided_p'] = pvalue
         contrasts[f'{arm1}-{arm0}']['mean_visual_token_difference'] = float(np.mean([results[sid, arm1]['visual_tokens'] - results[sid, arm0]['visual_tokens'] for sid in ids]))
         contrasts[f'{arm1}-{arm0}']['mean_prompt_token_difference'] = _mean_known([(results[sid, arm1].get('usage') or {}).get('prompt_tokens', np.nan) - (results[sid, arm0].get('usage') or {}).get('prompt_tokens', np.nan) for sid in ids])
+        identical = [sid for sid in ids if results[sid, arm1].get('request_sha256') == results[sid, arm0].get('request_sha256')]
+        contrasts[f'{arm1}-{arm0}']['identical_payload_cases'] = len(identical)
+        contrasts[f'{arm1}-{arm0}']['score_differences_on_identical_payload'] = sum(scored[sid,arm1]['score'] != scored[sid,arm0]['score'] for sid in identical)
     running = 0.
     for rank, name in enumerate(sorted(['J-I', 'J-G'], key=lambda k: contrasts[k]['mcnemar_exact_two_sided_p'])):
         running = max(running, min(1., (2 - rank) * contrasts[name]['mcnemar_exact_two_sided_p']))
@@ -111,10 +114,10 @@ def main():
     for group in sorted({c['group'] for c in cases}):
         subset = [c for c in cases if c['group'] == group]
         report['strata'][group] = summarize(plan, subset, results, judgments, a.bootstrap)
-    calibration_root = a.plan.parent / 'calibration'
     calibration, cal_requests, calibration_sources = [], [], []
     seen_cal = set()
-    for path in sorted(calibration_root.rglob('*.jsonl')):
+    calibration_paths = sorted(path for root in a.plan.parent.glob('calibration*') if root.is_dir() for path in root.rglob('*.jsonl'))
+    for path in calibration_paths:
         entries = rows(path)
         selected_rows = [r for r in entries if 'response_raw' in r and 'request_sha256' in r and 'elapsed_seconds' in r]
         request_rows = [r for r in entries if r.get('event') in ('request_start', 'request_end')]
@@ -132,16 +135,32 @@ def main():
     qa_starts = sum(r.get('event') == 'start' for r in qa_requests)
     report['physical_calls_all_splits'] = dict(qa_generation=qa_starts, calibration_generation=cal_starts,
                                                total_generation=qa_starts+cal_starts,
-                                               judge=sum(r.get('event') == 'request_start' for r in judge_requests))
+                                               judge=sum(r.get('event') == 'request_start' for r in judge_requests),
+                                               qa_logical_results=len(results),
+                                               qa_logical_aliases=sum(r.get('physical_request') is False for r in results.values()))
     report['calibration_cost'] = dict(sources=calibration_sources,
-                                      rows=len(calibration), valid_labels=sum(r.get('label') in (0,1) for r in calibration),
+                                      rows=len(calibration), returned_binary_labels=sum(r.get('label') in (0,1) for r in calibration),
                                       positive_labels=sum(r.get('label') == 1 for r in calibration),
                                       source_documents=len({r['doc_id'] for r in calibration}),
                                       seconds=sum(r.get('elapsed_seconds', 0.) for r in calibration),
                                       visual_tokens=sum(r.get('image_tokens', 0) for r in calibration),
                                       unknown_usage_rows=sum(not isinstance(r.get('usage'),dict) for r in calibration),
                                       usage_sums={k: sum((r.get('usage') or {}).get(k, 0) for r in calibration) for k in ('prompt_tokens','completion_tokens','total_tokens')})
-    report['qa_usage_sums_all_splits'] = {k: sum((r.get('usage') or {}).get(k,0) for r in results.values()) for k in ('prompt_tokens','completion_tokens','total_tokens')}
+    model_path = plan['config'].get('readability_model_path')
+    if model_path:
+        descriptor = json.loads(Path(model_path).read_text())
+        fitted = descriptor.get('base_model', descriptor)
+        metadata = fitted.get('metadata', {})
+        report['calibration_cost']['fitted_model'] = dict(path=model_path, sha256=sha(model_path),
+                                                         kind=descriptor.get('kind'), training_rows=metadata.get('n'),
+                                                         training_documents=metadata.get('documents'),
+                                                         training_data_sha256=metadata.get('training_data_sha256'),
+                                                         training_label_counts=metadata.get('label_counts'),
+                                                         leave_one_document_out=metadata.get('leave_one_document_out'))
+    physical_results = {r['request_id']: r for r in results.values() if r.get('physical_request') is True}
+    report['qa_logical_usage_sums_all_splits'] = {k: sum((r.get('usage') or {}).get(k,0) for r in results.values()) for k in ('prompt_tokens','completion_tokens','total_tokens')}
+    report['qa_physical_usage_sums_all_splits'] = {k: sum((r.get('usage') or {}).get(k,0) for r in physical_results.values()) for k in ('prompt_tokens','completion_tokens','total_tokens')}
+    report['qa_physical_seconds_all_splits'] = sum(r['physical_elapsed_seconds'] for r in physical_results.values())
     save(a.plan.parent / f'analysis_{a.split}.json', report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

@@ -173,7 +173,7 @@ def image_cost(processor, path):
                 processor_config_sha256=sha(MODEL / 'preprocessor_config.json'))
 
 
-def prepare_selected(output, selection_path, budget=8192, thumbnail_tokens=196, endpoint='http://127.0.0.1:8032/v1', readability_model=None):
+def prepare_selected(output, selection_path, budget=8192, thumbnail_tokens=196, endpoint='http://127.0.0.1:8032/v1', readability_model=None, version=1):
     from transformers import AutoImageProcessor
     from src.t032 import regions
     processor = AutoImageProcessor.from_pretrained(str(MODEL), local_files_only=True)
@@ -198,7 +198,7 @@ def prepare_selected(output, selection_path, budget=8192, thumbnail_tokens=196, 
         images = [part for part in content if part['type'] == 'image_url']
         if len(images) != len(c['pages_for_qa']):
             raise ValueError('Source image/page alignment differs')
-        root = ART / 'prepared' / sid
+        root = ART / ('prepared' if version == 1 else f'prepared_v{version}') / sid
         aimages = []
         for i, (page, part) in enumerate(zip(c['pages_for_qa'], images)):
             image_path = root / 'A' / f'{i:02d}_page{page}.png'
@@ -246,7 +246,7 @@ def prepare_selected(output, selection_path, budget=8192, thumbnail_tokens=196, 
         prepared.append(c)
         print(json.dumps(dict(sample_id=sid, split=c['split'], pages=len(c['pages_for_qa']), budget=c['budget_tokens'],
                               tokens={a: c['visuals'][a]['actual_visual_tokens'] for a in ARMS})), flush=True)
-    plan = dict(experiment='T032', version=1, baseline_id='sd_docmemo_summary_v1', baseline_arm='s1c0p0', arms=list(ARMS), cases=prepared,
+    plan = dict(experiment='T032', version=version, baseline_id='sd_docmemo_summary_v1', baseline_arm='s1c0p0', arms=list(ARMS), cases=prepared,
                 config=dict(endpoint=endpoint, model='docmemo-model', model_path=str(MODEL), native_thinking=False,
                             temperature=0.1, top_p=0.001, max_tokens=16384, output_parser='t021_terminal_v2',
                             image_token_budget=budget, thumbnail_tokens=thumbnail_tokens,
@@ -275,6 +275,8 @@ def freeze_plan(output):
     domain_protocol = ROOT / 'research/protocols/T032_readability_domain.md'
     if domain_protocol.exists():
         sources[str(domain_protocol)] = sha(domain_protocol)
+    for protocol in (ROOT / 'research/protocols').glob('T032*.md'):
+        sources[str(protocol)] = sha(protocol)
     resources = {str(MODEL / 'preprocessor_config.json'): sha(MODEL / 'preprocessor_config.json'),
                  str(output / 'selection.json'): sha(output / 'selection.json'),
                  str(ROOT / 'research/baselines/sd_docmemo_summary_v1.json'): sha(ROOT / 'research/baselines/sd_docmemo_summary_v1.json'),
@@ -286,6 +288,19 @@ def freeze_plan(output):
     if plan['config'].get('readability_model_path'):
         name = plan['config']['readability_model_path']
         resources[name] = sha(name)
+        descriptor = json.loads(Path(name).read_text())
+        if descriptor.get('source_model_path'):
+            base = descriptor['source_model_path']
+            if sha(base) != descriptor['source_model_sha256']:
+                raise ValueError('Readability descriptor source model changed')
+            resources[base] = sha(base)
+    for stage in output.glob('calibration*'):
+        if stage.is_dir():
+            for path in list(stage.glob('*.jsonl')) + list(stage.glob('freeze.json')):
+                resources[str(path)] = sha(path)
+    probe = output / 'dev_budget_probe.json'
+    if probe.exists():
+        resources[str(probe)] = sha(probe)
     freeze = dict(plan_sha256=sha(plan_path), sources=sources, resources=resources,
                   image_binding='per-image SHA256 in frozen plan; validated before generation',
                   new_qa_requests_before_freeze=0, freeze_scope='formal QA plan; calibration has its own earlier stage journal')
@@ -308,6 +323,7 @@ def main():
     p.add_argument('--confirm', type=int, default=80)
     p.add_argument('--seed', type=int, default=20261024)
     p.add_argument('--budget', type=int, default=8192)
+    p.add_argument('--version', type=int, default=1)
     p.add_argument('--thumbnail-tokens', type=int, default=196)
     p.add_argument('--endpoint', default='http://127.0.0.1:8032/v1')
     p.add_argument('--readability-model', type=Path)
@@ -325,7 +341,9 @@ def main():
             (a.output / f'{split}_cohort.jsonl').write_bytes(b''.join(encoded(c) + b'\n' for c in cohort))
         result = {k: v for k, v in result.items() if k != 'cases'}
     elif a.mode == 'prepare':
-        result = prepare_selected(a.output, a.output / 'selection.json', a.budget, a.thumbnail_tokens, a.endpoint, a.readability_model)
+        if a.version < 1:
+            raise ValueError('Preparation version must be positive')
+        result = prepare_selected(a.output, a.output / 'selection.json', a.budget, a.thumbnail_tokens, a.endpoint, a.readability_model, a.version)
     else:
         result = freeze_plan(a.output)
     print(json.dumps(result, ensure_ascii=False, indent=2))
