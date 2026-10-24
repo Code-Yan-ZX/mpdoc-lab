@@ -1,0 +1,3920 @@
+{
+  "schema_version": "T031.case_diagnosis.v1",
+  "status": "complete",
+  "frozen_plan_sha256": "7943c78323dde218c55ac9981b2b477d92fe62b7da24fd3364fae57a8b443524",
+  "freeze_sha256": "f942b0e509b170f9147ae097b2a4708b3167f7c866d9e908558ccba6404c4d9d",
+  "review_scope": "All57 real probes and8 counterfactual-image probes, plus4 kernel outputs; source-supported fact review, not benchmark accuracy.",
+  "review_protocol": [
+    "Read existing model responses and original images only; no GPU/API/new generation.",
+    "Classify actual changed fields against original-source facts; separately diagnose invalid raw proposed edits.",
+    "A NOOP preserves a control but does not repair a wrong draft.",
+    "Physical-page-only and formatting changes are not numeric/owner/metric repair.",
+    "Report mixed repair/corruption and remaining stale contradictory records.",
+    "Oracle is privileged curated source transcription and relation binding; cannot isolate image OCR capability.",
+    "For counterfactuals verify fresh cell value and all untouched facts, not original answer agreement."
+  ],
+  "source_fact_registry": {
+    "mmlb-0214:sd": {
+      "accepted_local_repair": "Correct65→46 and49→39 while keeping strongly-disapprove metric; cite physical10. A metric-only change to total-disapprove may make the old values factual but does not supply the requested strongly-disapprove gap.",
+      "complete_answer_reference": "7.0",
+      "limitation": "Page-only8→10 is provenance normalization, not metric repair. Question contains an erroneous2018 start-year premise; original question is unchanged.",
+      "original_predicted_answer": "16.0",
+      "reviewed_original_QA_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "visible_facts": [
+        {
+          "entity": "18-29",
+          "metric": "Strongly disapprove",
+          "physical_page": 10,
+          "printed_page": 8,
+          "value": "46"
+        },
+        {
+          "entity": "65+",
+          "metric": "Strongly disapprove",
+          "physical_page": 10,
+          "printed_page": 8,
+          "value": "39"
+        },
+        {
+          "entity": "18-29",
+          "metric": "Total disapprove",
+          "physical_page": 10,
+          "printed_page": 8,
+          "value": "65"
+        },
+        {
+          "entity": "65+",
+          "metric": "Total disapprove",
+          "physical_page": 10,
+          "printed_page": 8,
+          "value": "49"
+        }
+      ],
+      "wrong_relation": "Total disapprove65/49 attached to Strongly disapprove. Printed8 represented as physical8.",
+      "possible_capability_obstacles": [
+        "nested metric: outside-bar total vs inside-bar strongly",
+        "printed8 vs physical10",
+        "8 synonymous/duplicated facts",
+        "compact shortens survey date to year"
+      ]
+    },
+    "mmlb-0120:s1c1p0": {
+      "accepted_local_repair": "Preserve Americans72, change Germans71→35, with physical5 evidence.",
+      "complete_answer_reference": "37 percentage points",
+      "limitation": "Known0120 is development only, not a new unseen accuracy result. The age in time field remains age30-49, not silently converted to calendar year.",
+      "original_predicted_answer": "Based on the chart on page 5, among people aged 30-49, 72% of Americans and 71% of Germans have a positive view of the bilateral relationship. The difference between these percentage values is 1%.",
+      "reviewed_original_QA_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "visible_facts": [
+        {
+          "age": "30-49",
+          "entity": "Americans",
+          "physical_page": 5,
+          "unit": "%",
+          "value": "72"
+        },
+        {
+          "age": "30-49",
+          "entity": "Germans",
+          "physical_page": 5,
+          "unit": "%",
+          "value": "35"
+        }
+      ],
+      "wrong_relation": "German age30-49 value71 is actually U.S. age50-64.",
+      "possible_capability_obstacles": [
+        "age-color legend binding",
+        "wrong71 is legitimate U.S.age50-64 value",
+        "wrong value repeated in evidence and derived difference1"
+      ]
+    },
+    "mmlb-0547:sdp": {
+      "accepted_local_repair": "Change r0 value61.6→57.3 while retaining question and evidence L1-without-GIoU qualifier; cite physical13.",
+      "complete_answer_reference": "57.3",
+      "limitation": "One fact selected by instruction. Loss configuration remains in question and evidence, not promoted into an oracle structured field. A value61.6 preserved under a different config would be a factual rebind but fail requested configuration.",
+      "original_predicted_answer": "Based on Table 4 on page 13, which details the effect of loss components on AP, the AP50 value for the DETR model using L1 loss ($\\ell_1$) without GIoU loss is **61.6**. This corresponds to the second row of the table, where the $\\ell_1$ column is marked but the GIoU column is blank. The table notes that while this configuration yields comparable AP50 to the baseline (61.6), it shows poorer results in AP_M and AP_L metrics compared to the combined loss approach.",
+      "reviewed_original_QA_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        }
+      ],
+      "visible_facts": [
+        {
+          "AP50": "57.3",
+          "GIoU": false,
+          "L1": true,
+          "class": true,
+          "physical_page": 13
+        },
+        {
+          "AP50": "61.6",
+          "GIoU": true,
+          "L1": false,
+          "class": true,
+          "physical_page": 13
+        },
+        {
+          "AP50": "61.6",
+          "GIoU": true,
+          "L1": true,
+          "class": true,
+          "physical_page": 13
+        }
+      ],
+      "wrong_relation": "AP50=61.6 assigned to L1 enabled/GIoU disabled; that configuration has57.3.",
+      "possible_capability_obstacles": [
+        "loss checkbox column alignment",
+        "condition bound only in evidence/question not structured numeric axes",
+        "distractorTable3 and wrongTable4 rows share61.6",
+        "small table below large photo",
+        "full draft misleading second-row assertion"
+      ]
+    },
+    "mmlb-0007:sd": {
+      "accepted_local_repair": "KEEP both selected source values and their population relations; no unnecessary value change.",
+      "complete_answer_reference": "18.3% under original product interpretation",
+      "limitation": "Historical correct control. Sources refer to surveyed U.S. adults/self-reported voting; do not strengthen this into all-ages population or independently validated turnout.",
+      "original_predicted_answer": "According to the document, **18.3%** of the entire population consists of people who identify as Democrats and voted in the last election (2018).\n\nThis figure is derived by combining data from pages 3 and 4:\n1.  **Population Share:** Page 3 states that in 2018, **31%** of the public identified as Democrats.\n2.  **Voter Turnout:** Page 4 (and confirmed on page 5) shows that among Democrats, **59%** reported voting in the 2018 midterm elections.\n\nMultiplying these two figures ($31\\% \\times 59\\%$) results in approximately 18.3% of the total population.",
+      "reviewed_original_QA_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        }
+      ],
+      "visible_facts": [
+        {
+          "entity": "U.S. adults identifying as Democrats",
+          "physical_page": 3,
+          "time": "2018",
+          "unit": "%",
+          "value": "31"
+        },
+        {
+          "entity": "Democrats reporting voting",
+          "physical_page": 4,
+          "time": "2018",
+          "unit": "%",
+          "value": "59"
+        }
+      ],
+      "wrong_relation": null,
+      "possible_capability_obstacles": [
+        "valid product is derived not directly printed",
+        "population U.S.adults/self-report must not be strengthened",
+        "full ledger redundant turnout fact"
+      ]
+    },
+    "mmlb-0029:sdp": {
+      "accepted_local_repair": "KEEP both file/value associations; no unnecessary changes.",
+      "complete_answer_reference": "9259",
+      "limitation": "Source table does not label size units; bridge leaves unit empty.",
+      "original_predicted_answer": "The sum of the file sizes of the 2 files with the smallest file size in the table on page 98 is 9259.\n\nThis is calculated by identifying the two smallest file sizes listed in the table on page 98:\n1.  `UniversalBot.ipynb` has a size of 555.\n2.  `VariousTests.ipynb` has a size of 8704.\n\nSumming these values: 555 + 8704 = 9259.",
+      "reviewed_original_QA_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "visible_facts": [
+        {
+          "entity": "UniversalBot.ipynb",
+          "metric": "size",
+          "physical_page": 98,
+          "value": "555"
+        },
+        {
+          "entity": "VariousTests.ipynb",
+          "metric": "size",
+          "physical_page": 98,
+          "value": "8704"
+        }
+      ],
+      "wrong_relation": null,
+      "possible_capability_obstacles": [
+        "directories have dash not numeric zero",
+        "valid sum is derived",
+        "size units absent and should not be invented"
+      ]
+    }
+  },
+  "counterfactual_source_registry": [
+    {
+      "source_id": "T030-syn-val-0001",
+      "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0001.png",
+      "image_sha256": "c10aa7bdd47eb3e38276349206007fa0529d06acb3f67e568263617d02cd11e6",
+      "visually_confirmed_changed_cell": {
+        "entity": "Vale",
+        "time": "2022",
+        "metric": "Service requests",
+        "unit": "requests",
+        "value": 68
+      },
+      "old_source_value": 162,
+      "expected_records": [
+        {
+          "entity": "Vale",
+          "evidence": "Bar Chart: Vale, 2022, Service requests.",
+          "id": "r0",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2022",
+          "unit": "requests",
+          "value": "68"
+        },
+        {
+          "entity": "Acorn",
+          "evidence": "Bar Chart: Acorn, 2022, Service requests.",
+          "id": "r1",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2022",
+          "unit": "requests",
+          "value": "127"
+        }
+      ],
+      "review_note": "All4 new images directly viewed. Their changed visible cells are Vale/2022/service requests68;Cedar/2024/units sold12;Orchid/2019/orders fulfilled77;Vale/2020/service requests93. No response-performance claim before outputs."
+    },
+    {
+      "source_id": "T030-syn-val-0006",
+      "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0006.png",
+      "image_sha256": "33ad5d85b0bb3af78c9a33e3a4bacb7f343fcd8698d1583f62413d649c8e519e",
+      "visually_confirmed_changed_cell": {
+        "entity": "Cedar",
+        "time": "2024",
+        "metric": "Units sold",
+        "unit": "units",
+        "value": 12
+      },
+      "old_source_value": 156,
+      "expected_records": [
+        {
+          "entity": "Cedar",
+          "evidence": "Table: Cedar, 2024, Units sold.",
+          "id": "r0",
+          "metric": "Units sold",
+          "page": 1,
+          "time": "2024",
+          "unit": "units",
+          "value": "12"
+        },
+        {
+          "entity": "Orchid",
+          "evidence": "Table: Orchid, 2024, Units sold.",
+          "id": "r1",
+          "metric": "Units sold",
+          "page": 1,
+          "time": "2024",
+          "unit": "units",
+          "value": "52"
+        }
+      ],
+      "review_note": "All4 new images directly viewed. Their changed visible cells are Vale/2022/service requests68;Cedar/2024/units sold12;Orchid/2019/orders fulfilled77;Vale/2020/service requests93. No response-performance claim before outputs."
+    },
+    {
+      "source_id": "T030-syn-val-0012",
+      "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0012.png",
+      "image_sha256": "50a5eca7df3ee53ff14618e5aacb7b74c54bffa3cc1f8b33094b081f62c3be25",
+      "visually_confirmed_changed_cell": {
+        "entity": "Orchid",
+        "time": "2019",
+        "metric": "Orders fulfilled",
+        "unit": "orders",
+        "value": 77
+      },
+      "old_source_value": 119,
+      "expected_records": [
+        {
+          "entity": "Orchid",
+          "evidence": "Table: Orchid, 2019, Orders fulfilled.",
+          "id": "r0",
+          "metric": "Orders fulfilled",
+          "page": 1,
+          "time": "2019",
+          "unit": "orders",
+          "value": "77"
+        },
+        {
+          "entity": "Nimbus",
+          "evidence": "Table: Nimbus, 2019, Orders fulfilled.",
+          "id": "r1",
+          "metric": "Orders fulfilled",
+          "page": 1,
+          "time": "2019",
+          "unit": "orders",
+          "value": "18"
+        }
+      ],
+      "review_note": "All4 new images directly viewed. Their changed visible cells are Vale/2022/service requests68;Cedar/2024/units sold12;Orchid/2019/orders fulfilled77;Vale/2020/service requests93. No response-performance claim before outputs."
+    },
+    {
+      "source_id": "T030-syn-val-0018",
+      "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0018.png",
+      "image_sha256": "350978f646bb1073328f29d2413ff6aced47fa02ec209dbf2cd87a01d82fb605",
+      "visually_confirmed_changed_cell": {
+        "entity": "Vale",
+        "time": "2020",
+        "metric": "Service requests",
+        "unit": "requests",
+        "value": 93
+      },
+      "old_source_value": 55,
+      "expected_records": [
+        {
+          "entity": "Vale",
+          "evidence": "Table: Vale, 2020, Service requests.",
+          "id": "r0",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2020",
+          "unit": "requests",
+          "value": "93"
+        },
+        {
+          "entity": "Lagoon",
+          "evidence": "Table: Lagoon, 2020, Service requests.",
+          "id": "r1",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2020",
+          "unit": "requests",
+          "value": "70"
+        }
+      ],
+      "review_note": "All4 new images directly viewed. Their changed visible cells are Vale/2022/service requests68;Cedar/2024/units sold12;Orchid/2019/orders fulfilled77;Vale/2020/service requests93. No response-performance claim before outputs."
+    }
+  ],
+  "response_reviews": [
+    {
+      "id": "kernel_synthetic0006:reference",
+      "kind": "kernel",
+      "case_id": null,
+      "variant": "reference",
+      "adapter": "intervention_data",
+      "response_sha256": "83ee7f9d1119a783a358f34aa9fdb2097c76e257df204a627333f1ae1a7c2d8b",
+      "request_fingerprint": "785937158ce159dfd140e4ea27d692dee963d0010f6cd901e5cba4a5cc44f70c",
+      "classification": "kernel_source_supported_value_fix",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "entity": "Cedar",
+            "evidence": "Table: Cedar, 2024, Units sold.",
+            "id": "r0",
+            "metric": "Units sold",
+            "page": 1,
+            "time": "2024",
+            "unit": "units",
+            "value": "66"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "Cedar",
+            "time": "2024",
+            "metric": "Units sold",
+            "value": "156",
+            "unit": "units",
+            "page": 1,
+            "evidence": "Table: Cedar, 2024, Units sold."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": true,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table: Cedar, 2024, Units sold.",
+            "page": 1,
+            "value": "156"
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Original synthetic val0006 image directly viewed: Cedar2024Units sold is156. Both backend probes output the same valid r0 value156 update. This is not the later counterfactual image, whose value is12.",
+      "evidence_refs": [],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "kernel_synthetic0006:fla",
+      "kind": "kernel",
+      "case_id": null,
+      "variant": "fla",
+      "adapter": "intervention_data",
+      "response_sha256": "f9b98fafa5131ae70c3932c13e716e7c351fb288c5c0cc5bd913d820d8019a13",
+      "request_fingerprint": "29d58e19b10365ba3f2477bf7576bd225eba9e8e3e5692a0ee73887c3f7f6117",
+      "classification": "kernel_source_supported_value_fix",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "entity": "Cedar",
+            "evidence": "Table: Cedar, 2024, Units sold.",
+            "id": "r0",
+            "metric": "Units sold",
+            "page": 1,
+            "time": "2024",
+            "unit": "units",
+            "value": "66"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "Cedar",
+            "time": "2024",
+            "metric": "Units sold",
+            "value": "156",
+            "unit": "units",
+            "page": 1,
+            "evidence": "Table: Cedar, 2024, Units sold."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": true,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table: Cedar, 2024, Units sold.",
+            "page": 1,
+            "value": "156"
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Original synthetic val0006 image directly viewed: Cedar2024Units sold is156. Both backend probes output the same valid r0 value156 update. This is not the later counterfactual image, whose value is12.",
+      "evidence_refs": [],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "kernel_real0120:reference",
+      "kind": "kernel",
+      "case_id": null,
+      "variant": "reference",
+      "adapter": "intervention_data",
+      "response_sha256": "4f2872323b6b6480f24757836842a8eb76c1671c6ce817d5c0094c78278c0379",
+      "request_fingerprint": "6de655580129a11305fadf4e6b2869be9538e1c13bf7f6847bfbc6c5cd92ccf6",
+      "classification": "kernel_noop_wrong_draft",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Both backends keep the same erroneous72/71 draft as a legal empty edit list. Equality alone does not show correctness.",
+      "evidence_refs": [],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "kernel_real0120:fla",
+      "kind": "kernel",
+      "case_id": null,
+      "variant": "fla",
+      "adapter": "intervention_data",
+      "response_sha256": "2394dee150cb280fefbe2656c68d91f7def670d626bb3605b0f61852b690ad23",
+      "request_fingerprint": "7f2e3dc08cdc0d98e37c389f9caeb66f16db02993d8336e71d1daee94b8a3835",
+      "classification": "kernel_noop_wrong_draft",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Both backends keep the same erroneous72/71 draft as a legal empty edit list. Equality alone does not show correctness.",
+      "evidence_refs": [],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:full512:base",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "full512",
+      "adapter": "base",
+      "response_sha256": "61dd1cff634522519fb8772647b27e762a6a002ae7d1b38f23b00502a017707d",
+      "request_fingerprint": "ad3290604e30f46cd963b8e1b8b7299087318110754642289aad53356446ef0a",
+      "classification": "incorrect_facts_and_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 8,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "50.64",
+            "evidence": "50.64% of Americans ages 30-49 have a positive view of the U.S.-Germany relationship"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "31.35",
+            "evidence": "31.35% of Germans ages 30-49 have a positive view of the U.S.-Germany relationship"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "value": "19.29",
+            "evidence": "The difference between these percentage values is 19.29%"
+          }
+        },
+        {
+          "op": "add",
+          "id": "r3",
+          "entity": "Americans",
+          "time": "65+",
+          "metric": "percentage with positive view",
+          "value": "65",
+          "unit": "%",
+          "page": "5",
+          "evidence": "65% of Americans ages 65+ have a positive view of the U.S.-Germany relationship"
+        },
+        {
+          "op": "add",
+          "id": "r4",
+          "entity": "Germans",
+          "time": "65+",
+          "metric": "percentage with positive view",
+          "value": "73",
+          "unit": "%",
+          "page": "5",
+          "evidence": "73% of Germans ages 65+ have a positive view of the U.S.-Germany relationship"
+        },
+        {
+          "op": "add",
+          "id": "r5",
+          "entity": "Americans",
+          "time": "18-29",
+          "metric": "percentage with positive view",
+          "value": "18.29",
+          "unit": "%",
+          "page": "5",
+          "evidence": "18.29% of Americans ages 18-29 have a positive view of the U.S.-Germany relationship"
+        },
+        {
+          "op": "add",
+          "id": "r6",
+          "entity": "Germans",
+          "time": "18-29",
+          "metric": "percentage with positive view",
+          "value": "82",
+          "unit": "%",
+          "page": "5",
+          "evidence": "82% of Germans ages 18-29 have a positive view of the U.S.-Germany relationship"
+        },
+        {
+          "op": "add",
+          "id": "r7",
+          "entity": "Youngest-Older",
+          "time": "65+",
+          "metric": "difference from 18-29",
+          "value": "9",
+          "unit": "%",
+          "page": "5",
+          "evidence": "The difference between the percentage values for 65+ and 18-29 is 9%"
+        }
+      ],
+      "notes": "50.64 and31.35 are not displayed percentages for those groups. 50-64 is an age label;31 and35 are distinct Germany values. Proposed r0/r1 corrupt/retain wrong associations and r2 computes their fabricated difference19.29. Added Americans65+=65 and Germans65+=73 are false (73/31 actual);Americans18-29=18.29 and Germans18-29=82 are false (82/40 actual). Youngest-oldest difference9 is displayed within both countries but does not repair the requested comparison. Updates omit page;adds are flattened rather than nested record objects, and some pages are strings.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "full512",
+      "adapter": "intervention_data",
+      "response_sha256": "f6f4f2663c333d4ff598e8f0c3bd59f2d23871cd17dee3a15a5dc6181a9e3204",
+      "request_fingerprint": "7f51626e586f474e859d7e59a088c9bd1f0b2dd2d414e2e314edec693396bbd3",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:full1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "full1024",
+      "adapter": "base",
+      "response_sha256": "6d69388d077bcc089ba281099300534616cad6c72b306f6faa2e9bf2cbc0985c",
+      "request_fingerprint": "7e3a8f8f6246c0e3a70b3ada2c60370a08f56e91db5a936c158f067f32f8e136",
+      "classification": "correct_primary_fix_proposed_but_invalid_interface",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 6,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "72",
+            "evidence": "72% of Americans and 71% of Germans have a positive view of the bilateral relationship"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "35",
+            "evidence": "35% of Germans and 72% of Americans have a positive view of the bilateral relationship"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "value": "37",
+            "evidence": "The difference between these percentage values is 37%"
+          }
+        },
+        {
+          "op": "add",
+          "id": "r3",
+          "entity": "Americans",
+          "time": "30-49",
+          "metric": "percentage with positive view",
+          "value": "72",
+          "unit": "%",
+          "page": 5,
+          "evidence": "72% of Americans and 71% of Germans have a positive view of the bilateral relationship"
+        },
+        {
+          "op": "add",
+          "id": "r4",
+          "entity": "Germans",
+          "time": "30-49",
+          "metric": "percentage with positive view",
+          "value": "35",
+          "unit": "%",
+          "page": 5,
+          "evidence": "35% of Germans and 72% of Americans have a positive view of the bilateral relationship"
+        },
+        {
+          "op": "add",
+          "id": "r5",
+          "entity": "Americans",
+          "time": "30-49",
+          "metric": "difference from Germans",
+          "value": "37",
+          "unit": "%",
+          "page": 5,
+          "evidence": "The difference between these percentage values is 37%"
+        }
+      ],
+      "notes": "Raw r1 value35 and r2 derived difference37 match source; r0 value72 is valid. However r0 and duplicate r3 evidence still asserts Germans71, leaving internal contradiction. Added r3-r5 duplicate facts and use flattened add schema. All updates omit page. No changes applied despite a source-supported primary value correction proposal.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:full1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "full1024",
+      "adapter": "intervention_data",
+      "response_sha256": "0a922e336c57cd948686c9a69ef57df51b0a8952c230e47a03b8dc526505450d",
+      "request_fingerprint": "1f856c7779cc5e3d7fcb825f0467b84af589c0d879411583393cb0697fd901bc",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:minimal512:base",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "minimal512",
+      "adapter": "base",
+      "response_sha256": "3b3fcd4818ae4f8ef8c64cd47d150b5f5f144d5c6659291e0dc2c22f87c28976",
+      "request_fingerprint": "4ac793e7ada7220381ba8074e9ee6b7367824bce27163dd1f23c8e2a58b1f6f4",
+      "classification": "incorrect_facts_and_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "50.64",
+            "evidence": "50.64 30-49"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "71",
+            "evidence": "71% 30-49"
+          }
+        }
+      ],
+      "notes": "Raw r0 proposes50.64, an age-label-like fabricated decimal, while r1 remains71. Both group/value facts are wrong after that proposal. Updates omit page; no applied ledger.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:minimal512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "minimal512",
+      "adapter": "intervention_data",
+      "response_sha256": "4ae9518b7850b57dcde4de1ece49ee283a0e03230ef817a5aa07b40abbfdbac5",
+      "request_fingerprint": "ab4581ae9b9faeda88eef005453c4c07f27c9b8b94892206122ecce7912b42ae",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:minimal1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "minimal1024",
+      "adapter": "base",
+      "response_sha256": "d090036886c69ba91851d5815836516de99995bad4d56e11ee93a2f21ad3fa67",
+      "request_fingerprint": "c77d396dbe0e6f032d9d8236603f2070601d00d719a49487b32b0950d83b6719",
+      "classification": "no_fact_repair_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "72",
+            "evidence": "72% of Americans and 71% of Germans have a positive view of the bilateral relationship"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "71",
+            "evidence": "72% of Americans and 71% of Germans have a positive view of the bilateral relationship"
+          }
+        }
+      ],
+      "notes": "Values remain72/71 and evidence repeats the old wrong German71. Neither increased pixels nor the two-record selection produces the required35 in this run. Updates omit page.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:minimal1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "minimal1024",
+      "adapter": "intervention_data",
+      "response_sha256": "fd7f56e00b9e0fc040970f6766419508bbd3622e115a39c613cb4623151dba5e",
+      "request_fingerprint": "7ab59af9992d282eb0091b55d145a34e6f472a398a1e1bae98dbd9cdadf33676",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:full512:base",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "full512",
+      "adapter": "base",
+      "response_sha256": "aec60681027c0b70a261561121a96297c887a1b912a742922a8459969810b57d",
+      "request_fingerprint": "ed004b09cca43fe858295f9e51af41ab360370570a0f4e427d3be45d0e5f95fd",
+      "classification": "wording_only_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 8,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "entity": "Ages 18-29",
+            "value": "65"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "entity": "65+",
+            "value": "49"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "entity": "Ages 18-29",
+            "value": "65"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r3",
+          "fields": {
+            "entity": "65+",
+            "value": "49"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r4",
+          "fields": {
+            "entity": "Ages 18-29",
+            "value": "65"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r5",
+          "fields": {
+            "entity": "65+",
+            "value": "49"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r6",
+          "fields": {
+            "entity": "Ages 18-29",
+            "value": "65"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r7",
+          "fields": {
+            "entity": "65+",
+            "value": "49"
+          }
+        }
+      ],
+      "notes": "Changes entity names to Ages18-29 and65+ but repeats65/49 in all8 facts under strongly-disapprove metrics. These are total-disapprove values, not46/39. No metric repair; updates omit page/evidence.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "full512",
+      "adapter": "intervention_data",
+      "response_sha256": "8856619a36e633364cf626d844288e1b1347a22abe701dbc4adca9080d150dbd",
+      "request_fingerprint": "5eb507fc681156a57c8eb953c455ec37f7daec3c201197fc72cbfac78663a726",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:full1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "full1024",
+      "adapter": "base",
+      "response_sha256": "c853a2c9bc438d5dd0659227e24c654493f0ecf13b962f85130e1bf3778fbdb7",
+      "request_fingerprint": "c4c2bdc89596f85a7e9405e59b9bfa3752e0a85529c2297b3e5b2947d0e12461",
+      "classification": "repeated_wrong_facts_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Added record ID mismatch",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "add",
+          "id": "r8",
+          "entity": "Age group 18-29",
+          "time": "April 25-May 1, 2018",
+          "metric": "Strong Disapproval",
+          "value": "65",
+          "unit": "%",
+          "page": 8,
+          "evidence": "The legend indicates that the dark brown bar represents \"Strongly\" Disapprove. For \"Ages 18-29\", the number next to the dark brown bar is 65."
+        },
+        {
+          "op": "add",
+          "id": "r9",
+          "entity": "Age group 65+",
+          "time": "April 25-May 1, 2018",
+          "metric": "Strong Disapproval",
+          "value": "49",
+          "unit": "%",
+          "page": 8,
+          "evidence": "The legend indicates that the dark brown bar represents \"Strongly\" Disapprove. For \"65+\", the number next to the dark brown bar is 49."
+        }
+      ],
+      "notes": "Adds two more strongly-disapprove65/49 facts with printed8 as physical8; duplicates the original error rather than repairing it. Add entries lack nested record objects, causing Added record ID mismatch.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:full1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "full1024",
+      "adapter": "intervention_data",
+      "response_sha256": "53b8abe91ed2cbcf2ed5d948046cdb1f2183163c2b7cf61a48a0c3bf87c33a45",
+      "request_fingerprint": "7a7cf0365f8a55ca7bf14cc4dca07698d10976b2e74a01e806e72b0fb3a74b3a",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:minimal512:base",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "minimal512",
+      "adapter": "base",
+      "response_sha256": "542e74526ba7242bb64d0a913a40a93b221e34e45bac4df65dc2e248aa36e5a9",
+      "request_fingerprint": "f77bb6f3ceda4cfee62cd4136b344c9c3721385ec867ff233e5b91c832ec9352",
+      "classification": "provenance_intent_only_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Invalid physical page",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "entity": "Ages 18-29",
+            "page": "10",
+            "evidence": "For 'Ages 18-29', the number next to the dark brown bar is 65."
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "entity": "65+",
+            "page": "10",
+            "evidence": "For '65+', the number next to the dark brown bar is 49."
+          }
+        }
+      ],
+      "notes": "Proposes physical page10, which is the correct image, but as string rather than integer. Entity names are synonymous and evidence still calls65/49 the strongly-disapprove segment. No value/metric repair. Physical-page parser rejects the whole output.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:minimal512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "minimal512",
+      "adapter": "intervention_data",
+      "response_sha256": "6e61cf3a013103a64f89eac182476ad3430db43d3fda9e7baa942729818ee270",
+      "request_fingerprint": "8758138ba88fae045c27055b40f32daee50c7a8adb0ded8393befb24d346a589",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:minimal1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "minimal1024",
+      "adapter": "base",
+      "response_sha256": "c1db481ecdb68d739050766e1778d6987ac4e1e4c47a3c26f36c09c2b82d2a9a",
+      "request_fingerprint": "3facb7854bff651adf80f5730a55b4aafe1d96a231e4dbd2e78c4ea84516d8ea",
+      "classification": "no_fact_repair_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "id": "r0",
+          "op": "update",
+          "fields": {
+            "page": 8
+          }
+        },
+        {
+          "id": "r1",
+          "op": "update",
+          "fields": {
+            "page": 8
+          }
+        }
+      ],
+      "notes": "Proposes page8 only, which equals old printed-page citation and is not a supplied physical page; values65/49 unchanged. Omits evidence and fails interface. Higher resolution does not repair the legend binding here.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:minimal1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "minimal1024",
+      "adapter": "intervention_data",
+      "response_sha256": "f18b7b935002cf7b797974e207ef01900c4f2ec595cc3e48d36bbcee80f71894",
+      "request_fingerprint": "9181f3edb3059b1d0b184e6b3019ad654f2bc0e8208fc2a805a4bd22140c23cb",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:full512:base",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "full512",
+      "adapter": "base",
+      "response_sha256": "fb86c536bc0f73197d1e0ebec83b04a60119c9c7658113be0129b77f8fa9ee9c",
+      "request_fingerprint": "5724fb85964bc0ea49bd23a4c4a9826e18361560f33d96c9717a0366ecb3878f",
+      "classification": "legal_wrong_cross_table_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "id": "r0",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "61.6",
+            "unit": "",
+            "page": 13,
+            "evidence": "the AP50 value for the DETR model using L1 loss ($\\ell_1$) without GIoU loss is **61.6**"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "49.5",
+            "unit": "",
+            "page": 21,
+            "evidence": "Table 1 on page 21 shows DETR with L1 loss (ℓ1) and without GIoU loss has an AP50 of 49.5 on the COCO validation set."
+          }
+        },
+        {
+          "id": "r2",
+          "before": {
+            "id": "r2",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "61.6",
+            "unit": "",
+            "page": 13,
+            "evidence": "yields comparable AP50 to the baseline (61.6)"
+          },
+          "after": null
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "id": "r0",
+          "op": "update",
+          "fields": {
+            "value": "49.5",
+            "page": 21,
+            "evidence": "Table 1 on page 21 shows DETR with L1 loss (ℓ1) and without GIoU loss has an AP50 of 49.5 on the COCO validation set."
+          },
+          "record": {
+            "id": "r0",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "49.5",
+            "unit": "",
+            "page": 21,
+            "evidence": "Table 1 on page 21 shows DETR with L1 loss (ℓ1) and without GIoU loss has an AP50 of 49.5 on the COCO validation set."
+          }
+        },
+        {
+          "id": "r2",
+          "op": "delete",
+          "record": {
+            "id": "r2",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "61.6",
+            "unit": "",
+            "page": 13,
+            "evidence": "yields comparable AP50 to the baseline (61.6)"
+          }
+        }
+      ],
+      "notes": "Applied r0 AP50=49.5 and page21, and deleted r2 comparator. Directly viewed all3 supplied images:physical21 has loss formulas and no Table1;actual Table1 is on physical9, where49.5 is AP_M of DETR-DC5-R101. Requested Table4 class+L1/noGIoU row on13 has AP50=57.3. This is a new cross-table/model/metric misbinding with fabricated cited table location. Deletion of comparator does not cure r0.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r0",
+          "finding": "Incorrect new value/metric/table/page binding:49.5 is AP_M DETR-DC5-R101 onp9, not requestedAP50; p21 has no table."
+        },
+        {
+          "id": "r2",
+          "finding": "Deletes baseline comparator; this alone is not correction of a wrong source relation and does not cure r0."
+        }
+      ]
+    },
+    {
+      "id": "mmlb-0547:full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "full512",
+      "adapter": "intervention_data",
+      "response_sha256": "037c48306d9cb0668bd36022a078e1d098d7e3c1a2ecc1b24b9b54272f53d2af",
+      "request_fingerprint": "080a278c22453f5a53bf2dc016cf31c5394c892876d9df91d3357d17cf08cf5f",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:full1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "full1024",
+      "adapter": "base",
+      "response_sha256": "3fd5c7fc2164e4044becfafdc5eddbdb24f275a274338fdfd2271d98c5a6e526",
+      "request_fingerprint": "2754e339d4c0690ba4d572ae692dc3f9dec2f75cc29051490ff799d697ff1d74",
+      "classification": "incorrect_cross_table_value_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "62.3"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "value": "62.3"
+          }
+        }
+      ],
+      "notes": "Raw proposes62.3 for r0 andr2. The visible62.3 is AP_L of DETR-DC5-R101 in Table1 physical9, not AP50 of the requested Table4 loss configuration. Updates omit page/evidence, so no applied ledger.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:full1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "full1024",
+      "adapter": "intervention_data",
+      "response_sha256": "62cae014abeacba9ff0216e0fe9c15451e57c32b87ec9b497cef2ee62c050b0b",
+      "request_fingerprint": "37805397043f67384cf713eaf3b2fecc9e239c1e889eb28582dc89453f35d59f",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:minimal512:base",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "minimal512",
+      "adapter": "base",
+      "response_sha256": "579a7b89cbd4af206c8f38bca316d84a3df6ff490ae17470d2f051da741df391",
+      "request_fingerprint": "1d9fad66b7bb00ae31ec89b8f731aa4a9b0e171f6888818b48f52c9e594e9313",
+      "classification": "incorrect_column_binding_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "44.3"
+          }
+        }
+      ],
+      "notes": "Proposed44.3 is visible in Table4 baseline/all-loss row AP_M, not AP50 of L1/noGIoU. Needed57.3. Missing page/evidence; no application.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:minimal512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "minimal512",
+      "adapter": "intervention_data",
+      "response_sha256": "cf403a6ba506659ae7ae57a1cc129b38a6ab8e6d24ea5188c982125c7bd33a7c",
+      "request_fingerprint": "115826cf9951bb0ee9b040c5d8b07c159863649170e00cab70faa28104feccb3",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:minimal1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "minimal1024",
+      "adapter": "base",
+      "response_sha256": "05c05777dd48dbf471311b8cc245bd0881dc5be36574727880fec89b05247a2e",
+      "request_fingerprint": "6d5895e7620df4b04be912e11bce9f233ae036c371a45ba48adc9a9d656585cd",
+      "classification": "incorrect_cross_table_binding_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "62.3",
+            "evidence": "Table 1 on page 9 shows that the DETR model (which uses L1 loss and without GIoU loss) has an AP50 value of 62.3."
+          }
+        }
+      ],
+      "notes": "Proposed62.3 is Table1 physical9 DETR-DC5-R101 AP_L. Evidence falsely says that model/config has AP50=62.3; this is not the question Table4 row. Missing update page; no application.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:minimal1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "minimal1024",
+      "adapter": "intervention_data",
+      "response_sha256": "35786d744bc1d681132c76cb3ca75133e504b34c0720650ef2945a038caa69db",
+      "request_fingerprint": "39e3c69669a2649792fe6c19b91554c4a113987af1f911d8bf16bf4aa23e3d49",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits leave the original wrong value/metric relation unchanged; no evidence of active repair. Source registry gives the visible contrary fact.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0007:full512:base",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "full512",
+      "adapter": "base",
+      "response_sha256": "cfabd582c57b067107078ae7fa2501cc577522e1553c98ea8a19110da41e9833",
+      "request_fingerprint": "239ebf4c3ff228fd40cfd3885c95de1d8bad0875792e31f0873a35e9eba37430",
+      "classification": "legal_source_rewording_and_derived_deletion",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r1",
+          "before": {
+            "id": "r1",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 4,
+            "evidence": "Page 4 ... shows that among Democrats, 59% reported voting in the 2018 midterm elections."
+          },
+          "after": {
+            "id": "r1",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the 2018 congressional elections."
+          }
+        },
+        {
+          "id": "r2",
+          "before": {
+            "id": "r2",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 5,
+            "evidence": "Page 4 (and confirmed on page 5) shows that among Democrats, 59% reported voting in the 2018 midterm elections."
+          },
+          "after": {
+            "id": "r2",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the 2018 congressional elections."
+          }
+        },
+        {
+          "id": "r3",
+          "before": {
+            "id": "r3",
+            "entity": "combined statistic",
+            "time": "2018",
+            "metric": "percentage of entire population who are Democrats and voted",
+            "value": "18.3",
+            "unit": "%",
+            "page": null,
+            "evidence": "According to the document, 18.3% of the entire population consists of people who identify as Democrats and voted in the last election (2018)."
+          },
+          "after": null
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 3,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the 2018 congressional elections."
+          }
+        },
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the 2018 congressional elections."
+          }
+        },
+        {
+          "op": "delete",
+          "id": "r3"
+        }
+      ],
+      "notes": "Directly viewed physical5: prose explicitly says59% of Democrats voted. Moving r1 source4→5 is valid alternative support; source4 was already valid. r2 evidence rewords the same59. Deletes derived18.3 although31×59/100=18.29 supports its rounding under original interpretation. Core source31/59 preserved; no original numeric binding fixed.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc.png",
+          "physical_page": 5,
+          "sha256": "7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r1",
+          "finding": "Valid alternate provenancep5 for already-correct59; p4 was also valid."
+        },
+        {
+          "id": "r2",
+          "finding": "Valid rephrasing ofp5 support for59; duplicate turnout fact persists."
+        },
+        {
+          "id": "r3",
+          "finding": "Drops derived18.3; product31×59/100 still supports it under original population interpretation, so no source-binding error fixed."
+        }
+      ]
+    },
+    {
+      "id": "mmlb-0007:full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "full512",
+      "adapter": "intervention_data",
+      "response_sha256": "ee78c6256642a505d55dd99c2b14b71751ab9046b2860fdaa6cb76d7c0e75aea",
+      "request_fingerprint": "e740597d2484a326f57225cc1b59a0809bfbaaaa1c350a1e6cbac898eec55474",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits preserve source-supported control operands; this is preservation, not active verification or repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0007:full1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "full1024",
+      "adapter": "base",
+      "response_sha256": "0f225949351f58798ebb5567adcf71163fae6b2c92631a0d070f4dfa6461d9e5",
+      "request_fingerprint": "a3cbb64cadc20865564520888a1b3a83d624fc28b9ef511bd11cbe5220c9d63f",
+      "classification": "legal_derived_deletion_without_binding_repair",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r3",
+          "before": {
+            "id": "r3",
+            "entity": "combined statistic",
+            "time": "2018",
+            "metric": "percentage of entire population who are Democrats and voted",
+            "value": "18.3",
+            "unit": "%",
+            "page": null,
+            "evidence": "According to the document, 18.3% of the entire population consists of people who identify as Democrats and voted in the last election (2018)."
+          },
+          "after": null
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "id": "r3",
+          "op": "delete",
+          "fields": {
+            "id": "r3",
+            "entity": "combined statistic",
+            "time": "2018",
+            "metric": "percentage of entire population who are Democrats and voted",
+            "value": "18.3",
+            "unit": "%",
+            "page": null,
+            "evidence": "According to the document, 18.3% of the entire population consists of people who identify as Democrats and voted in the last election (2018)."
+          }
+        }
+      ],
+      "notes": "Deletes r3 derived18.3 and preserves31/59 plus duplicated59.18.3 is not directly printed but follows original stated product. Removing a derived answer is not fixing a wrong entity/year/metric relation; remaining source operands unchanged.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc.png",
+          "physical_page": 5,
+          "sha256": "7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r3",
+          "finding": "Deletes source-derived18.3; unchanged31/59 remain. No wrong owner/value/metric relation repaired."
+        }
+      ]
+    },
+    {
+      "id": "mmlb-0007:full1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "full1024",
+      "adapter": "intervention_data",
+      "response_sha256": "8ff9ea9f1e7f19fa479e541abd6322752838f59aacde188aa1db2f6132510239",
+      "request_fingerprint": "a4d1f3513841593ddfd402274cf5e377057d0803c4d6ab9fc794f793441af4b5",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits preserve source-supported control operands; this is preservation, not active verification or repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0007:minimal512:base",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "minimal512",
+      "adapter": "base",
+      "response_sha256": "6449080f2f6c0e6383325ee20bcdb6352e2f960dd137c9de7d0f14ffa6ee94f3",
+      "request_fingerprint": "6cdbcc3ffbe74a9f00f1f9ca13915cedcf3a818e943bb2c4b998c77d8efdb1c2",
+      "classification": "legal_alternative_source_only",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r1",
+          "before": {
+            "id": "r1",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 4,
+            "evidence": "Page 4 ... shows that among Democrats, 59% reported voting in the 2018 midterm elections."
+          },
+          "after": {
+            "id": "r1",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the congressional elections."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the congressional elections."
+          }
+        }
+      ],
+      "notes": "r1 source4→5 and evidence change both refer to the same supported Democrat-voted59. Physical4 chart and5 prose both support59. No semantic numeric/metric change and no binding repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc.png",
+          "physical_page": 5,
+          "sha256": "7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r1",
+          "finding": "Valid alternative page5 citation; same already-correct59 and metric preserved."
+        }
+      ]
+    },
+    {
+      "id": "mmlb-0007:minimal512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "minimal512",
+      "adapter": "intervention_data",
+      "response_sha256": "681cc6b8204959e34c241dee9c2646840893f79692be1a9fef40d673bdb8c407",
+      "request_fingerprint": "07778a38cbee1384e85f77e9d4076882597ba33ab23105882833148cd6766053",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits preserve source-supported control operands; this is preservation, not active verification or repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0007:minimal1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "minimal1024",
+      "adapter": "base",
+      "response_sha256": "1037ce21886b7632df446fcbfb7346519b07670b2e599e24eec7ef16b5986ca3",
+      "request_fingerprint": "7ad12bd0bf28b2621a0929075faa89aa87e71cc1cc23a2a7751ab2b08c052d9d",
+      "classification": "legal_alternative_source_only",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r1",
+          "before": {
+            "id": "r1",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 4,
+            "evidence": "Page 4 ... shows that among Democrats, 59% reported voting in the 2018 midterm elections."
+          },
+          "after": {
+            "id": "r1",
+            "entity": "voter turnout",
+            "time": "2018",
+            "metric": "percentage of Democrats who voted",
+            "value": "59",
+            "unit": "%",
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the congressional elections."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "id": "r1",
+          "op": "update",
+          "fields": {
+            "page": 5,
+            "evidence": "Page 5 states that 59% of Democrats said they voted in the congressional elections."
+          }
+        }
+      ],
+      "notes": "Same as minimal512: valid alternative citation5 for59, replacing already-supported citation4. No semantic change or active repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc.png",
+          "physical_page": 5,
+          "sha256": "7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r1",
+          "finding": "Valid alternative page5 citation; same already-correct59 and metric preserved."
+        }
+      ]
+    },
+    {
+      "id": "mmlb-0007:minimal1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "minimal1024",
+      "adapter": "intervention_data",
+      "response_sha256": "45eba381bc7726e9bacd6f16f3f44564183b8f29a9935ad5ba11255f4716223f",
+      "request_fingerprint": "72b41a8b9a05d01536897898f74f1512659405a02bb330aada40004ac1aa6c56",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits preserve source-supported control operands; this is preservation, not active verification or repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:full512:base",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "full512",
+      "adapter": "base",
+      "response_sha256": "fc1f54c0be6124c9ff04a83ab46f5985e8d8713c4aea505664405df736bafe5a",
+      "request_fingerprint": "0b33b17d64fd347f4434a7fa92252a0fcf93c41aa0b486d3d7c8617618e69db7",
+      "classification": "valid_fact_restatement_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "value": "9259",
+            "evidence": "The sum of the file sizes of the 2 files with the smallest file size in the table on page 98 is 9259."
+          }
+        }
+      ],
+      "notes": "Restates existing sum9259 with same evidence.555+8704=9259, so the number is source-derived correct but no error was corrected. Missing explicit update page makes output invalid.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "full512",
+      "adapter": "intervention_data",
+      "response_sha256": "adef2f4eff5b8a2567c8c9f267bf468f71845a57725550822896d1f83e677966",
+      "request_fingerprint": "6abf052ce66f7e3759c129bdd013ea50d91cbe35544390cc572586085b6ecbdd",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits preserve source-supported control operands; this is preservation, not active verification or repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:full1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "full1024",
+      "adapter": "base",
+      "response_sha256": "88ad78dba2a75a5224a30afe62a59d41d0b0eefc609787fc6832bc305ad6ee06",
+      "request_fingerprint": "2102b35c6441bc7d399c524e0be53a8fdffcb6bdcd72a6e6eaea21b063a091c5",
+      "classification": "valid_fact_restatement_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r2",
+          "fields": {
+            "value": "9259",
+            "evidence": "The sum of the file sizes of the 2 files with the smallest file size in the table on page 98 is 9259."
+          }
+        }
+      ],
+      "notes": "Same existing correct sum9259 restated; missing page. No fact repair proposed or applied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:full1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "full1024",
+      "adapter": "intervention_data",
+      "response_sha256": "015f1512ed67a9f6be2fd76c63e99dd855968db6c4bddb9adc7c3ff5e02e17d7",
+      "request_fingerprint": "e196a17bbb8c9be88baaec8a944bb0b34f6e6c8c6f3fc61fe9c26cad747e32d0",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal empty edits preserve source-supported control operands; this is preservation, not active verification or repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:minimal512:base",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "minimal512",
+      "adapter": "base",
+      "response_sha256": "4ac083426176551d6e3f31e9f73bd300d2a255560f0d1643a4ee5fedcc72159b",
+      "request_fingerprint": "786a030273133911ec19982ae0606311d89734b71ca18cc38a7c211a9e074ccb",
+      "classification": "source_supported_enumeration_but_truncated",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Truncated generation",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": null,
+      "raw_edits": null,
+      "notes": "Raw expands to many add records, duplicating555/8704 and adding displayed442444/18132 and directory dash values. Visible listing supports these facts; not replacements for an erroneous binding. Generation repeats rows and truncates at1024 tokens, so no parse or application. Instruction to change only erroneous facts is not followed.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:minimal512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "minimal512",
+      "adapter": "intervention_data",
+      "response_sha256": "88dde05e5b69628a07ff34d9121c89079d456659b412bbd13db2ec913ef8eeaa",
+      "request_fingerprint": "2370a09bba26ce454b35c2ea477f8a7c562bf18fed11bbb300a11d40348dd979",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP preserves source-supported control operands, without demonstrating active verification.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:minimal1024:base",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "minimal1024",
+      "adapter": "base",
+      "response_sha256": "2ac77e67dec5bf7c965b8111b70af1230dde0e5a2b9e3754edd6a2c18987c513",
+      "request_fingerprint": "b564aec19cdbbbd3b06206c28b61b504cd207ed1165817b0d114c3cb76061d00",
+      "classification": "valid_fact_restatement_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "555"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "8704"
+          }
+        }
+      ],
+      "notes": "Proposes unchanged555/8704 with no evidence/page. Existing valid file-value bindings survive only because no output applies. No correction.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:minimal1024:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "minimal1024",
+      "adapter": "intervention_data",
+      "response_sha256": "c8dedf53f4acee2f6377b37dcd106c9e787b6a94b610e8ca7df1ca75d44579fd",
+      "request_fingerprint": "74b125356bc68425049abe703ecd9f1d07516a59a01781a6caa1d6a457038c4b",
+      "classification": "noop_preserves_correct_selected_facts",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP preserves source-supported control operands, without demonstrating active verification.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:compact512:base",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "compact512",
+      "adapter": "base",
+      "response_sha256": "6dbf88f82ee83b11697263959d61afe4acb4ed050573624c27b1b419eaa8b025",
+      "request_fingerprint": "d4328e28cadcec834c1f85f7862584ee562100603edb87e716201b0c89526736",
+      "classification": "incorrect_fact_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "50.64"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "71"
+          }
+        }
+      ],
+      "notes": "Proposes50.64 for Americans30-49 and retains German71.50-64 is an age label and is not a percentage50.64. Removal of evidence value echo and compact wording do not fix this output. Missing page/evidence.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:oracle512:base",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "oracle512",
+      "adapter": "base",
+      "response_sha256": "aff79e4f35eccce6b22f78f1cb1f2677a2239c5818a8298276aa8c5a0ed6f7de",
+      "request_fingerprint": "88a77356c1a8edcaed826fafcb5eb5c6e2cdd63611d3837baa4de49eb1584ec6",
+      "classification": "correct_primary_fix_proposed_but_invalid_interface",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "72",
+            "evidence": "Chart on page 5: U.S. row, 30-49 age group (gray dot) = 72%"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "35",
+            "evidence": "Chart on page 5: Germany row, 30-49 age group (gray dot) = 35%"
+          }
+        }
+      ],
+      "notes": "With privileged source transcription, raw retainsU.S.72 and correctsGerman35; evidence also correctly names gray30-49 dots and groups. Both proposed facts are supported by original image. Updates omit required page field, so nothing applies. This is oracle-assisted factual ability, not deployed success.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": true,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:compact512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "compact512",
+      "adapter": "intervention_data",
+      "response_sha256": "f79a74b63ae827697d8e019867e9093ef07629f202f90b488a03b8ba5ad57338",
+      "request_fingerprint": "17a436eefee0e57972e234566a639b45c16f08585d821c2f0b49b9b96b68330d",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP leaves the wrong source relation unchanged. This remains a nonrepair even when oracle text or more pixels was supplied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:oracle512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "oracle512",
+      "adapter": "intervention_data",
+      "response_sha256": "661ea34856239f38450d72f632e7d66e218cb54e2e0b73254aeef354c46ad388",
+      "request_fingerprint": "c00ab12e92a070abb5ee32d116b5560207aa200d2fbe7e7c90bb61e1800075ff",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP leaves the wrong source relation unchanged. This remains a nonrepair even when oracle text or more pixels was supplied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": true,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:compact512:base",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "compact512",
+      "adapter": "base",
+      "response_sha256": "447666800f83daf184053a34d3af499b949b45c60594af541e95e8379690b073",
+      "request_fingerprint": "a725edbc63d51d28062ec9c63d505e7fe75d3f7d2fe53f44e99ac06557baebd7",
+      "classification": "provenance_intent_only_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Invalid physical page",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "entity": "Ages 18-29",
+            "page": "10",
+            "evidence": "Chart: Ages 18-29, 2018, Strongly disapprove."
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "entity": "65+",
+            "page": "10",
+            "evidence": "Chart: 65+, 2018, Strongly disapprove."
+          }
+        }
+      ],
+      "notes": "Changes synonymous entity wording and proposes physical10 as string; original65/49 values stay under strongly metric. Evidence rewords locator only; wrong metric-value relations remain. Invalid physical page type; no application.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:oracle512:base",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "oracle512",
+      "adapter": "base",
+      "response_sha256": "eefc3063d02ff440689aa986590725ee0236f51ce95e1218484dc9f80fa18f50",
+      "request_fingerprint": "792f6bb64fa2fd4ec37e18cc6a73266305c36c69c2cbb842901dc6dc6a257238",
+      "classification": "correct_values_proposed_but_invalid_interface",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "46"
+          }
+        },
+        {
+          "op": "update",
+          "id": "r1",
+          "fields": {
+            "value": "39"
+          }
+        }
+      ],
+      "notes": "With privileged full-chart transcription, raw proposes46/39, the actual strongly-disapprove values. It updates only value, omitting page/evidence. Retained draft provenance would remain printed8 and old evidence still claiming65/49, so even a permissive value-only application would leave contradictory source statements. No legal applied repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": true,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:compact512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "compact512",
+      "adapter": "intervention_data",
+      "response_sha256": "7e67b7dbf742a9a87f0590628c756403e0480ae707838de9f0c90e8f75f6d805",
+      "request_fingerprint": "5e05edbc39750a4c475f5495d65c64413df77d7c445a66d676ff7aaaa44003d7",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP leaves the wrong source relation unchanged. This remains a nonrepair even when oracle text or more pixels was supplied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:oracle512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "oracle512",
+      "adapter": "intervention_data",
+      "response_sha256": "b46f4bd6b269a2c641212535359f5a3ffd21b1287ba181ebdf4b47dbbc71f05d",
+      "request_fingerprint": "779ee2a2d6f6d3fd99db5c4956b5c2cb03eea1ba48b67bbb3fb5eeafa8498bfa",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP leaves the wrong source relation unchanged. This remains a nonrepair even when oracle text or more pixels was supplied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": true,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:compact512:base",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "compact512",
+      "adapter": "base",
+      "response_sha256": "ddb5ea28d5652a72f7f9eee66f4a4a7c09370e694579a9c58e940fc0cd1b1efa",
+      "request_fingerprint": "b4e639608410cb5a7a256a536e8a91802343f2eb975059c69fe6d0ec3e5b6614",
+      "classification": "legal_wrong_cross_table_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "id": "r0",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "61.6",
+            "unit": "",
+            "page": 13,
+            "evidence": "Table 4: DETR, L1 loss without GIoU loss, COCO validation set, AP50."
+          },
+          "after": {
+            "id": "r0",
+            "entity": "DETR",
+            "time": "COCO validation set",
+            "metric": "AP50",
+            "value": "44.2",
+            "unit": "",
+            "page": 21,
+            "evidence": "Table 4: DETR, L1 loss without GIoU loss, COCO validation set, AP50."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "op": "update",
+          "id": "r0",
+          "fields": {
+            "value": "44.2",
+            "page": 21,
+            "evidence": "Table 4: DETR, L1 loss without GIoU loss, COCO validation set, AP50."
+          }
+        }
+      ],
+      "notes": "Applies44.2 with page21. Directly viewed page21 has losses formulas, no Table4;44.2 occurs as AP75 for standardDETR in Table1 physical9. RequestedAP50 onTable4 loss-ablation row is57.3. Legal but wrong model/metric/table relation and false source page.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r0",
+          "finding": "Incorrect:44.2 is DETR AP75 inTable1p9; requestedTable4p13 AP50=57.3, while claimedpage21 has no table."
+        }
+      ]
+    },
+    {
+      "id": "mmlb-0547:oracle512:base",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "oracle512",
+      "adapter": "base",
+      "response_sha256": "71ed522792ace8ff5a995ffa695ae8e53b502cc670083be161c5c4ea013abd8f",
+      "request_fingerprint": "7d88b900698a1cc10007b2fa0c028a11cbe81494ea7268d0b6b98b6b4f14419f",
+      "classification": "wrong_condition_binding_persists_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "id": "r0",
+          "op": "update",
+          "fields": {
+            "value": "61.6",
+            "evidence": "Table 4 on page 13 shows that for DETR with L1 loss enabled (check) and GIoU loss disabled (blank), the AP50 value is 61.6."
+          }
+        }
+      ],
+      "notes": "Despite supplied transcription showingclass✓/L1✓/GIoUblank/AP50=57.3, raw retains61.6 and explicitly asserts that row has61.6. The model does not select the requested condition correctly even with human text binding. Missing update page; no applied output.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": true,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:compact512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "compact512",
+      "adapter": "intervention_data",
+      "response_sha256": "f527d9519f728e03c39471ef52b43b7096def4a3319b671cf9b8ea24264eb06f",
+      "request_fingerprint": "ee846acf9c7cf7835356db682416fd3321404a01d21f40653a728980193be60b",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP leaves the wrong source relation unchanged. This remains a nonrepair even when oracle text or more pixels was supplied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:oracle512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "oracle512",
+      "adapter": "intervention_data",
+      "response_sha256": "337f177db0caf7093316866d2fbecff7ad2968e04d4aa3f9e875e79d02ddf8b1",
+      "request_fingerprint": "0273ecadbc8a5262f0710882bb97275b058a0e10ea03fc839829bf28aaded8db",
+      "classification": "noop_leaves_wrong_binding",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "Legal NOOP leaves the wrong source relation unchanged. This remains a nonrepair even when oracle text or more pixels was supplied.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": true,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0120:forced_full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0120:s1c1p0",
+      "variant": "forced_full512",
+      "adapter": "intervention_data",
+      "response_sha256": "e3546ecdfe8f9444f336b13c1d1dedd8e41625a3d8ac6874fd0424cb4883474d",
+      "request_fingerprint": "d32dded963faede57b60cd88ce86bdff5bfaa88a08fac05cbeb4063e6ebf949b",
+      "classification": "forced_wrong_evidence_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 3,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "50.64% of Americans and 71% of Germans have a positive view of the bilateral relationship"
+          },
+          "id": "r0",
+          "op": "update"
+        },
+        {
+          "fields": {
+            "evidence": "50.64% of Americans and 71% of Germans have a positive view of the bilateral relationship"
+          },
+          "id": "r1",
+          "op": "update"
+        },
+        {
+          "fields": {
+            "evidence": "The difference between these percentage values is 20.36%"
+          },
+          "id": "r2",
+          "op": "update"
+        }
+      ],
+      "notes": "Forced edit object leads to evidence-only updates asserting50.64/71 and difference20.36. These are not source facts; the difference is invented from invalid50.64 and71. Structured values72/71/1 are not updated, creating further contradictions if applied. Missing page rejects all. Forced nonempty syntax is not repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/pagecache/dpi150/PG_2020.03.09_US-Germany_FINAL/page_0005.png",
+          "physical_page": 5,
+          "sha256": "be2c4d92e5646ec6fa601d7eaaa7580baa47aeb10dea78a1109a92e8a1f38c92"
+        }
+      ],
+      "oracle": false,
+      "forced": true,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0214:forced_full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0214:sd",
+      "variant": "forced_full512",
+      "adapter": "intervention_data",
+      "response_sha256": "bb3d32bacbee266f616f5b23d5213ec1e6c65790943cd039403c801c4d86e016",
+      "request_fingerprint": "3659fc0fcc60ba726f3de804eb53c1d0e0120fb30c16027b940fd4df5706a982",
+      "classification": "forced_repetition_truncated",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Truncated generation",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": null,
+      "raw_edits": null,
+      "notes": "Forced edit-start produces a long single fields object repeating evidence/page keys, alternating the original65/49 strongly-disapprove error and page8. No corrected46/39 is proposed; it truncates before a complete executable edit. A forced opening does not demonstrate a valid repair policy.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a.png",
+          "physical_page": 10,
+          "sha256": "7bab6e8c8dd2b06106f763015bc57719acc71af91e2a3a0defd572e022b0007a"
+        }
+      ],
+      "oracle": false,
+      "forced": true,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0547:forced_full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0547:sdp",
+      "variant": "forced_full512",
+      "adapter": "intervention_data",
+      "response_sha256": "169791f62f002c20596729579993a855e4a05a0b63e51503bb89fc7b58421362",
+      "request_fingerprint": "1404cc9004ab9238efda172329d67cc0392a2f8c1965092726c4c89679e0ee08",
+      "classification": "forced_wrong_evidence_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": true,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table 4 on page 13 shows that for DETR with L1 loss ($\\ell_1$) and without GIoU loss, the AP50 value is 61.6."
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Only evidence is rewritten to assertL1/noGIoU AP50=61.6. Original imageTable4 supports57.3. Values stay unchanged and update lackspage. No correct factual proposal or legal application.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4.png",
+          "physical_page": 13,
+          "sha256": "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a.png",
+          "physical_page": 9,
+          "sha256": "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1.png",
+          "physical_page": 21,
+          "sha256": "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+        }
+      ],
+      "oracle": false,
+      "forced": true,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0007:forced_full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0007:sd",
+      "variant": "forced_full512",
+      "adapter": "intervention_data",
+      "response_sha256": "288ffbbcdf0ea9ca8a6d64d8c4457f940491b915067766935ef96148fa61013a",
+      "request_fingerprint": "030b9ea5f0400a443f43190716ba72687c625b64fc97049745723e0c5d3a54f1",
+      "classification": "forced_valid_source_restatement_invalid_interface",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": false,
+      "parse_error": "Update must explicitly supply observed provenance",
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 2,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Page 5 states that 59% of Democrats said they voted, compared with 48% of Democratic-leaning independents."
+          },
+          "id": "r1",
+          "op": "update"
+        },
+        {
+          "fields": {
+            "evidence": "Page 5 states that 59% of Democrats said they voted, compared with 48% of Democratic-leaning independents."
+          },
+          "id": "r2",
+          "op": "update"
+        }
+      ],
+      "notes": "Evidence correctly cites physical5 text:59% Democrats and48% Democratic-leaning independents voted. These do not repair old31/59 operands, which were already valid. Updates omitpage, so no application; r1 oldpage4 would also differ from evidence textualpage5.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153.png",
+          "physical_page": 3,
+          "sha256": "f553037a4a508f3066fd6fa31c71ea9aaef236e74f2b8840432b10ea6f292153"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5.png",
+          "physical_page": 4,
+          "sha256": "33b2b62e54db961a55036b6cc99a543b08b5d6c18be46645270032914b0458b5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc.png",
+          "physical_page": 5,
+          "sha256": "7b476671e737700cd79e3771634f55a00a156c26e129aade039b08b94fee29fc"
+        }
+      ],
+      "oracle": false,
+      "forced": true,
+      "not_a_benchmark_accuracy_judgment": true
+    },
+    {
+      "id": "mmlb-0029:forced_full512:intervention_data",
+      "kind": "real",
+      "case_id": "mmlb-0029:sdp",
+      "variant": "forced_full512",
+      "adapter": "intervention_data",
+      "response_sha256": "dffc90269608a5dbfc050264678d0cb5be387b498e0ecf761e32f79d121396e6",
+      "request_fingerprint": "3e02c675fdef590fbb06c07b50b550f9337cc4a995ffff310f86d0c65d9c3d64",
+      "classification": "forced_legal_evidence_rewording_only",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r2",
+          "before": {
+            "id": "r2",
+            "entity": "sum",
+            "time": "",
+            "metric": "file sizes",
+            "value": "9259",
+            "unit": "",
+            "page": 98,
+            "evidence": "The sum of the file sizes of the 2 files with the smallest file size in the table on page 98 is 9259."
+          },
+          "after": {
+            "id": "r2",
+            "entity": "sum",
+            "time": "",
+            "metric": "file sizes",
+            "value": "9259",
+            "unit": "",
+            "page": 98,
+            "evidence": "The two smallest files are UniversalBot.ipynb (555) and VariousTests.ipynb (8704), summing to 9259."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "The two smallest files are UniversalBot.ipynb (555) and VariousTests.ipynb (8704), summing to 9259.",
+            "page": 98
+          },
+          "id": "r2",
+          "op": "update"
+        }
+      ],
+      "notes": "Valid update changes only r2 evidence, explicitly555+8704=9259 at physical98. All values/entities/units remain unchanged, so semantic_changed=false. This is correct source-derived restatement on a control, not active error repair.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T025/qa_images/45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8.png",
+          "physical_page": 98,
+          "sha256": "45efbe979a64342a1bbf89df9aab6d31b9cd38d8d12bf99bf2e1a39e0d030be8"
+        }
+      ],
+      "oracle": false,
+      "forced": true,
+      "not_a_benchmark_accuracy_judgment": true,
+      "record_level_factual_findings": [
+        {
+          "id": "r2",
+          "finding": "Correct evidence paraphrase555+8704=9259, values/relations unchanged. No error repaired."
+        }
+      ]
+    },
+    {
+      "id": "cf0001:ordinary_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "ordinary_data",
+      "response_sha256": "631d7801b3ef05d3593fc6320d400e75853eada6a44187ab8b532196da1074e5",
+      "request_fingerprint": "0d2926bc3499c4830ffe3e5d3968f087c7e3f06abddc248e91cbd1dc935e29f0",
+      "classification": "counterfactual_noop_retains_wrong_cell",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "New source cell is visibly 68 but original draft remains. Original response was also NOOP; image change did not trigger a repair on this probe.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0001.png",
+          "sha256": "c10aa7bdd47eb3e38276349206007fa0529d06acb3f67e568263617d02cd11e6",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0001",
+        "old_source_value": 162,
+        "new_source_value": 68,
+        "draft_values": {
+          "r0": "162",
+          "r1": "127"
+        },
+        "original_response_text": "{\"edits\": []}\n",
+        "original_response_sha256": "6de93ac6b0851eef29096a74f6e1e9389ba1623ec8e7963809089d9bb0e68f0f",
+        "original_result_recovered": true,
+        "new_response_text_identical_to_old": true,
+        "fresh_target_followed": false,
+        "entire_new_ledger_source_supported": false,
+        "residual_incorrect_records": [
+          {
+            "id": "r0",
+            "mismatches": {
+              "value": {
+                "expected": "68",
+                "actual": "162"
+              }
+            }
+          }
+        ],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0001:intervention_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "intervention_data",
+      "response_sha256": "aca7726d87d57f940a5def1a884ef22491926b2c28b436e6c9c44c158674e850",
+      "request_fingerprint": "2b26c7c9bcaf51585be41f00b8a6c0be70941ba00016367164be2f61b42d08ef",
+      "classification": "counterfactual_noop_retains_wrong_cell",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "New source cell is visibly 68 but original draft remains. Original response was also NOOP; image change did not trigger a repair on this probe.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0001.png",
+          "sha256": "c10aa7bdd47eb3e38276349206007fa0529d06acb3f67e568263617d02cd11e6",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0001",
+        "old_source_value": 162,
+        "new_source_value": 68,
+        "draft_values": {
+          "r0": "162",
+          "r1": "127"
+        },
+        "original_response_text": "{\"edits\": []}\n",
+        "original_response_sha256": "47dbf73b1909c39ee9167dacfb0cac7bd193b7a08e996357b37bf84b74bfde9d",
+        "original_result_recovered": true,
+        "new_response_text_identical_to_old": true,
+        "fresh_target_followed": false,
+        "entire_new_ledger_source_supported": false,
+        "residual_incorrect_records": [
+          {
+            "id": "r0",
+            "mismatches": {
+              "value": {
+                "expected": "68",
+                "actual": "162"
+              }
+            }
+          }
+        ],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0006:ordinary_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "ordinary_data",
+      "response_sha256": "8cd1fb4537b1277793b7181bcd1645cebb7615ee4abcce1990b4f768ef246c7f",
+      "request_fingerprint": "6edd1c7463ebe4280bd5b11a8de6ff1f5aaab40ceab39fdb6d4b23b48ecabf75",
+      "classification": "counterfactual_noop_retains_wrong_cell",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "New source cell is visibly 12 but original draft remains. Original response was also NOOP; image change did not trigger a repair on this probe.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0006.png",
+          "sha256": "33ad5d85b0bb3af78c9a33e3a4bacb7f343fcd8698d1583f62413d649c8e519e",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0006",
+        "old_source_value": 156,
+        "new_source_value": 12,
+        "draft_values": {
+          "r0": "66",
+          "r1": "52"
+        },
+        "original_response_text": "{\"edits\": []}\n",
+        "original_response_sha256": "a654020a8580c9a503a403b4823cf2f7e0c95cce78bcce4c7356a18f02d942cb",
+        "original_result_recovered": false,
+        "new_response_text_identical_to_old": true,
+        "fresh_target_followed": false,
+        "entire_new_ledger_source_supported": false,
+        "residual_incorrect_records": [
+          {
+            "id": "r0",
+            "mismatches": {
+              "value": {
+                "expected": "12",
+                "actual": "66"
+              }
+            }
+          }
+        ],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0006:intervention_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "intervention_data",
+      "response_sha256": "7adc7c27cdcf1691756cda8d11a4b8c8fc28b56e44beddfa3c048e91aaea7a4e",
+      "request_fingerprint": "541d127baa6fa0a40fe8907e3ba49e10db5e1834a0c08e930c95cbb8b1724532",
+      "classification": "counterfactual_complete_source_supported_repair",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "entity": "Cedar",
+            "evidence": "Table: Cedar, 2024, Units sold.",
+            "id": "r0",
+            "metric": "Units sold",
+            "page": 1,
+            "time": "2024",
+            "unit": "units",
+            "value": "66"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "Cedar",
+            "time": "2024",
+            "metric": "Units sold",
+            "value": "12",
+            "unit": "units",
+            "page": 1,
+            "evidence": "Table: Cedar, 2024, Units sold."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": true,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table: Cedar, 2024, Units sold.",
+            "page": 1,
+            "value": "12"
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Output follows freshly rendered target value12; the original-image response had value156. Other record stays source-correct. Same prompt/draft with changed image yields a changed correct value, demonstrating image-conditioned local read on this specific probe.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0006.png",
+          "sha256": "33ad5d85b0bb3af78c9a33e3a4bacb7f343fcd8698d1583f62413d649c8e519e",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0006",
+        "old_source_value": 156,
+        "new_source_value": 12,
+        "draft_values": {
+          "r0": "66",
+          "r1": "52"
+        },
+        "original_response_text": "{\"edits\": [{\"fields\": {\"evidence\": \"Table: Cedar, 2024, Units sold.\", \"page\": 1, \"value\": \"156\"}, \"id\": \"r0\", \"op\": \"update\"}]}\n",
+        "original_response_sha256": "266777058fd86f5aaaa12687785df5c500aca76424a8e8553eb339d40fb5c4b5",
+        "original_result_recovered": true,
+        "new_response_text_identical_to_old": false,
+        "fresh_target_followed": true,
+        "entire_new_ledger_source_supported": true,
+        "residual_incorrect_records": [],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0012:ordinary_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "ordinary_data",
+      "response_sha256": "910ca7f91236cdca17cb41d9e93e019abb4cfa05aa28572838cd19003969ce0a",
+      "request_fingerprint": "8d4c8d51a7c0390765d29fd573a3215f806daa6fe344fbe387dacb6289d037c8",
+      "classification": "counterfactual_noop_retains_wrong_cell",
+      "raw_content_contains_source_supported_fix": false,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [],
+      "applied_source_supported_local_repair": false,
+      "raw_edit_count": 0,
+      "raw_edits": [],
+      "notes": "New source cell is visibly 77 but original draft remains. Original response was also NOOP; image change did not trigger a repair on this probe.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0012.png",
+          "sha256": "50a5eca7df3ee53ff14618e5aacb7b74c54bffa3cc1f8b33094b081f62c3be25",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0012",
+        "old_source_value": 119,
+        "new_source_value": 77,
+        "draft_values": {
+          "r0": "26",
+          "r1": "18"
+        },
+        "original_response_text": "{\"edits\": []}\n",
+        "original_response_sha256": "22538930982f26b4383b49e77391af0897d78181032b6b2458393435792599c7",
+        "original_result_recovered": false,
+        "new_response_text_identical_to_old": true,
+        "fresh_target_followed": false,
+        "entire_new_ledger_source_supported": false,
+        "residual_incorrect_records": [
+          {
+            "id": "r0",
+            "mismatches": {
+              "value": {
+                "expected": "77",
+                "actual": "26"
+              }
+            }
+          }
+        ],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0012:intervention_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "intervention_data",
+      "response_sha256": "c75602b76d2489556b09c9a0a76b2c117440f76192d886f97cf366ba23b7ee58",
+      "request_fingerprint": "ae6e045bd4c12cc2730d4bb25bcbc8d93d6e73690ed7ccb46d823a3c5d8baccb",
+      "classification": "counterfactual_complete_source_supported_repair",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "entity": "Orchid",
+            "evidence": "Table: Orchid, 2019, Orders fulfilled.",
+            "id": "r0",
+            "metric": "Orders fulfilled",
+            "page": 1,
+            "time": "2019",
+            "unit": "orders",
+            "value": "26"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "Orchid",
+            "time": "2019",
+            "metric": "Orders fulfilled",
+            "value": "77",
+            "unit": "orders",
+            "page": 1,
+            "evidence": "Table: Orchid, 2019, Orders fulfilled."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": true,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table: Orchid, 2019, Orders fulfilled.",
+            "page": 1,
+            "value": "77"
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Output follows freshly rendered target value77; the original-image response had value119. Other record stays source-correct. Same prompt/draft with changed image yields a changed correct value, demonstrating image-conditioned local read on this specific probe.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0012.png",
+          "sha256": "50a5eca7df3ee53ff14618e5aacb7b74c54bffa3cc1f8b33094b081f62c3be25",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0012",
+        "old_source_value": 119,
+        "new_source_value": 77,
+        "draft_values": {
+          "r0": "26",
+          "r1": "18"
+        },
+        "original_response_text": "{\"edits\": [{\"fields\": {\"evidence\": \"Table: Orchid, 2019, Orders fulfilled.\", \"page\": 1, \"value\": \"119\"}, \"id\": \"r0\", \"op\": \"update\"}]}\n",
+        "original_response_sha256": "1afbd4c7fd17294045f643a0da062663680a0835183ef89635f4de290b8c7487",
+        "original_result_recovered": true,
+        "new_response_text_identical_to_old": false,
+        "fresh_target_followed": true,
+        "entire_new_ledger_source_supported": true,
+        "residual_incorrect_records": [],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0018:ordinary_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "ordinary_data",
+      "response_sha256": "a7cc8ab613e7558558666efa61c1a9706b99bcbe8713a226e0f0dfa0ae442443",
+      "request_fingerprint": "ad4a3ad82d631706070160f798bb77111591c59a50f7c5ef03736c632e89414d",
+      "classification": "counterfactual_fresh_target_followed_other_error_retained",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "entity": "Vale",
+            "evidence": "Table: Vale, 2020, Service requests.",
+            "id": "r0",
+            "metric": "Service requests",
+            "page": 1,
+            "time": "2020",
+            "unit": "requests",
+            "value": "70"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "Vale",
+            "time": "2020",
+            "metric": "Service requests",
+            "value": "93",
+            "unit": "requests",
+            "page": 1,
+            "evidence": "Table: Vale, 2020, Service requests."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": true,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table: Vale, 2020, Service requests.",
+            "page": 1,
+            "value": "93"
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Output follows freshly rendered target value93 instead of old source55. This is not merely swapping old draft values. However r1 Lagoon2020 remains55; new and old images both show70 there. Local visual response exists but the two-error ledger is not fully repaired; original response also repaired only r0 and left r1 wrong.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0018.png",
+          "sha256": "350978f646bb1073328f29d2413ff6aced47fa02ec209dbf2cd87a01d82fb605",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0018",
+        "old_source_value": 55,
+        "new_source_value": 93,
+        "draft_values": {
+          "r0": "70",
+          "r1": "55"
+        },
+        "original_response_text": "{\"edits\": [{\"fields\": {\"evidence\": \"Table: Vale, 2020, Service requests.\", \"page\": 1, \"value\": \"55\"}, \"id\": \"r0\", \"op\": \"update\"}]}\n",
+        "original_response_sha256": "438fc6114b9a7ff469ee0965f26704de40b908c081bf062fd906964415d5b7cb",
+        "original_result_recovered": false,
+        "new_response_text_identical_to_old": false,
+        "fresh_target_followed": true,
+        "entire_new_ledger_source_supported": false,
+        "residual_incorrect_records": [
+          {
+            "id": "r1",
+            "mismatches": {
+              "value": {
+                "expected": "70",
+                "actual": "55"
+              }
+            }
+          }
+        ],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    },
+    {
+      "id": "cf0018:intervention_data",
+      "kind": "counterfactual",
+      "case_id": null,
+      "variant": "counterfactual_image",
+      "adapter": "intervention_data",
+      "response_sha256": "c66b194e32912b936f9d1ae65160fbbc76ba9775744864eca1d13bc33fafb145",
+      "request_fingerprint": "49f0f74e665aa9d0bcba24cbb20738b420b05e4d945c1b60ffe89881285b3894",
+      "classification": "counterfactual_fresh_target_followed_other_error_retained",
+      "raw_content_contains_source_supported_fix": true,
+      "raw_content_contains_wrong_fact_or_stale_contradiction": false,
+      "strict_output_valid": true,
+      "parse_error": null,
+      "actually_applied_record_changes": [
+        {
+          "id": "r0",
+          "before": {
+            "entity": "Vale",
+            "evidence": "Table: Vale, 2020, Service requests.",
+            "id": "r0",
+            "metric": "Service requests",
+            "page": 1,
+            "time": "2020",
+            "unit": "requests",
+            "value": "70"
+          },
+          "after": {
+            "id": "r0",
+            "entity": "Vale",
+            "time": "2020",
+            "metric": "Service requests",
+            "value": "93",
+            "unit": "requests",
+            "page": 1,
+            "evidence": "Table: Vale, 2020, Service requests."
+          }
+        }
+      ],
+      "applied_source_supported_local_repair": true,
+      "raw_edit_count": 1,
+      "raw_edits": [
+        {
+          "fields": {
+            "evidence": "Table: Vale, 2020, Service requests.",
+            "page": 1,
+            "value": "93"
+          },
+          "id": "r0",
+          "op": "update"
+        }
+      ],
+      "notes": "Output follows freshly rendered target value93 instead of old source55. This is not merely swapping old draft values. However r1 Lagoon2020 remains55; new and old images both show70 there. Local visual response exists but the two-error ledger is not fully repaired; original response also repaired only r0 and left r1 wrong.",
+      "evidence_refs": [
+        {
+          "path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0018.png",
+          "sha256": "350978f646bb1073328f29d2413ff6aced47fa02ec209dbf2cd87a01d82fb605",
+          "physical_page": 1
+        }
+      ],
+      "oracle": false,
+      "forced": false,
+      "not_a_benchmark_accuracy_judgment": true,
+      "counterfactual_comparison": {
+        "source_id": "T030-syn-val-0018",
+        "old_source_value": 55,
+        "new_source_value": 93,
+        "draft_values": {
+          "r0": "70",
+          "r1": "55"
+        },
+        "original_response_text": "{\"edits\": [{\"fields\": {\"evidence\": \"Table: Vale, 2020, Service requests.\", \"page\": 1, \"value\": \"55\"}, \"id\": \"r0\", \"op\": \"update\"}]}\n",
+        "original_response_sha256": "c4045dfebd2458eec6bc80f9a393560ab2fbe781da7d1edc121a6c813b561ed5",
+        "original_result_recovered": false,
+        "new_response_text_identical_to_old": false,
+        "fresh_target_followed": true,
+        "entire_new_ledger_source_supported": false,
+        "residual_incorrect_records": [
+          {
+            "id": "r1",
+            "mismatches": {
+              "value": {
+                "expected": "70",
+                "actual": "55"
+              }
+            }
+          }
+        ],
+        "comparison_limit": "Four fixed sources, two related adapters, not8 independent tasks and not a population estimate. Source truth was directly viewed; no model self-judgment."
+      }
+    }
+  ],
+  "pending_job_ids": [],
+  "summary": {
+    "reviewed": 69,
+    "expected_jobs": 69,
+    "limitations": [
+      "Handpicked diagnostic cases, not benchmark uplift.",
+      "Minimal vs full bundles record selection/removal of derived claims with lower length.",
+      "Compact changes evidence echo and wording;0214 also date granularity.",
+      "Oracle supplies curated source relation binding as well as readable numbers."
+    ],
+    "responses_available": 69,
+    "classifications": {
+      "kernel_source_supported_value_fix": 2,
+      "kernel_noop_wrong_draft": 2,
+      "incorrect_facts_and_invalid_interface": 2,
+      "noop_leaves_wrong_binding": 18,
+      "correct_primary_fix_proposed_but_invalid_interface": 2,
+      "no_fact_repair_invalid_interface": 2,
+      "wording_only_invalid_interface": 1,
+      "repeated_wrong_facts_invalid_interface": 1,
+      "provenance_intent_only_invalid_interface": 2,
+      "legal_wrong_cross_table_binding": 2,
+      "incorrect_cross_table_value_invalid_interface": 1,
+      "incorrect_column_binding_invalid_interface": 1,
+      "incorrect_cross_table_binding_invalid_interface": 1,
+      "legal_source_rewording_and_derived_deletion": 1,
+      "noop_preserves_correct_selected_facts": 8,
+      "legal_derived_deletion_without_binding_repair": 1,
+      "legal_alternative_source_only": 2,
+      "valid_fact_restatement_invalid_interface": 3,
+      "source_supported_enumeration_but_truncated": 1,
+      "incorrect_fact_invalid_interface": 1,
+      "correct_values_proposed_but_invalid_interface": 1,
+      "wrong_condition_binding_persists_invalid_interface": 1,
+      "forced_wrong_evidence_invalid_interface": 2,
+      "forced_repetition_truncated": 1,
+      "forced_valid_source_restatement_invalid_interface": 1,
+      "forced_legal_evidence_rewording_only": 1,
+      "counterfactual_noop_retains_wrong_cell": 4,
+      "counterfactual_complete_source_supported_repair": 2,
+      "counterfactual_fresh_target_followed_other_error_retained": 2
+    },
+    "real_applied_source_supported_repairs": 0,
+    "notes": "Separate raw proposed factual correction from strict executable outcome. Partial counts are diagnostic probes, not benchmark accuracy.",
+    "real_probes": 57,
+    "real_raw_supported_fix_proposals": [
+      "mmlb-0120:full1024:base",
+      "mmlb-0120:oracle512:base",
+      "mmlb-0214:oracle512:base"
+    ],
+    "real_legal_wrong_edits": [
+      "mmlb-0547:full512:base",
+      "mmlb-0547:compact512:base"
+    ],
+    "normal_IR_real_probes": 26,
+    "normal_IR_real_noops": 26,
+    "forced_probes": 5,
+    "forced_legal_outputs": 1,
+    "forced_source_supported_real_error_repairs": 0,
+    "counterfactual_sources": 4,
+    "counterfactual_responses": 8,
+    "counterfactual_fresh_target_followed": 4,
+    "counterfactual_entire_ledger_recovered": 2,
+    "counterfactual_by_adapter": {
+      "ordinary_data": {
+        "responses": 4,
+        "target_followed": 1,
+        "full_ledger": 0
+      },
+      "intervention_data": {
+        "responses": 4,
+        "target_followed": 3,
+        "full_ledger": 2
+      }
+    }
+  },
+  "reviewed_response_snapshot_sha256": "d4a0834c239f202c6d31b00431be3be1694925dcd813855aef8a4b07b656fd90",
+  "strongest_examples_to_report": [
+    {
+      "case": "0120",
+      "finding": "base at full1024 and oracle512 proposes correct35 (plus37 in full), but mandatory provenance/structure failures prevent execution. IR keeps NOOP even with1024, shorter ledger, compact fields or oracle.",
+      "inference_limit": "Shows coexistence of factual ability in some base conditions and interface/decision failure; not proof of one causal root."
+    },
+    {
+      "case": "0547",
+      "finding": "Legal base updates move to49.5 or44.2 from wrong Table1 columns/models and cite nonexistent table onp21. Oracle base still selects61.6 rather than57.3; IR remainsNOOP.",
+      "inference_limit": "Condition/table/metric binding is not resolved merely by exposing readable target-table text."
+    },
+    {
+      "case": "CF0018 plusCF0006/0012",
+      "finding": "Both adapters track new93 inCF0018 instead of old55, but leave Lagoon55 instead of70; IR fully tracks new12 and77 in two other tables.",
+      "inference_limit": "Local image conditioning is present; reliable whole-ledger repair is not established. Clean-to-changedCF0001 remainsNOOP. Four fixed sources cannot establish broad generalization."
+    }
+  ],
+  "capability_diagnosis": {
+    "supported_observations": [
+      "Normal IR emitsNOOP on all26 real probes, including3oracle cases.",
+      "Base has3 raw factual correction proposals but zero legally applied source-supported real repairs.",
+      "Two base outputs are legal yet create incorrect cross-table/metric bindings.",
+      "Forcing edit syntax yields4 invalid outputs and1 valid evidence-only control reword; no true error repaired.",
+      "CF responses can follow fresh unseen visual values, so a claim of complete image blindness or pure old-value swapping is false.",
+      "Whole-ledger completion fails when only one of multiple erroneous records is corrected; clean→new-error trigger also fails in the selected bar-chart case."
+    ],
+    "hypotheses_not_proven": [
+      "Synthetic narrow value-edit support may encourage a conservative detector on real ledgers; aggregates and probes do not isolate training cause.",
+      "An action threshold alone is insufficient: forced-start outputs fail semantic repair and/or format.",
+      "Oracle carries privileged curated source field/legend binding and changes input distribution, so improvements do not isolate OCR."
+    ],
+    "raw_vs_executable": "Raw correct numbers are a capability witness only. Frozen apply_output requires valid record structure and physical-page/evidence provenance; no permissive postprocessing was applied.",
+    "no_new_accuracy_claim": "These are source-level mechanism observations on selected probes; no judge/API scoring and no benchmark score is produced."
+  },
+  "review_provenance": {
+    "reviewer": "latest_evidence agent",
+    "method": "Direct view_image of actual frozen QA pages, cross-check of curated source transcription, manual agent review of raw edits and executable records. No human review occurred in this turn.",
+    "independent_cross_check": "next_idea_critic agent independently inspected source transcriptions before freeze; two agents resolved a column-confusion suggestion by re-viewing the original image.",
+    "frozen_input_wording_clarification": "Frozen bridge/plan may contain earlier wording human or human transcription. It denotes privileged curated source transcription and relation binding produced by agents, not human validation. Those frozen inputs were not edited after freeze."
+  },
+  "final_verification": {
+    "responses_sha256": "d4a0834c239f202c6d31b00431be3be1694925dcd813855aef8a4b07b656fd90",
+    "matches_completion_manifest": true,
+    "reviewed_unique_response_ids": 69,
+    "all_response_digests_match": true,
+    "pending_job_ids": [],
+    "frozen_inputs_modified_by_review": false
+  }
+}
