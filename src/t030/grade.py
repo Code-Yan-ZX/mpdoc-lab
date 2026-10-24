@@ -291,6 +291,7 @@ def run(args):
         raise RuntimeError("Existing unresolved judgment; manual inspection required, no retry")
     audit_binding = verify_execution_audit(args.results, len(results))
     manifest = {"generation_freeze_sha256": sha(OUT / "freeze.json"), "judge": contract(),
+                "transport": {"timeout_seconds": args.timeout, "max_retries": 0, "workers": args.workers},
                 "results_sha256": audit_binding["results_sha256"], "result_count": audit_binding["result_count"],
                 "sources": {str(p.relative_to(ROOT)): sha(p) for p in (
                     Path(__file__), ROOT / "src/t030/analyze.py", EVALUATOR, ROOT / "src/t021/judge.py")}}
@@ -311,7 +312,7 @@ def run(args):
         logging.getLogger("httpx").setLevel(logging.WARNING)
         # Credentials are read only here, after validation and only for run.
         with OpenAI(api_key=args.api_key_file.read_text().strip(), base_url=args.base_url,
-                    max_retries=0, timeout=120,
+                    max_retries=0, timeout=args.timeout,
                     http_client=httpx.Client(trust_env=False, follow_redirects=False)) as client:
             verify_probes(run_probes(client, journal, args.probes, 512, args.workers))
             from evaluation.evaluate_responses import normalize_pages, process_item
@@ -375,11 +376,15 @@ def main():
     parser.add_argument("--requests", type=Path, default=OUT / "judge_requests.jsonl")
     parser.add_argument("--probes", type=Path, default=OUT / "judge_probes.json")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--timeout", type=float, default=600,
+                        help="Transport timeout; no SDK retries, matching recent standing-judge runs")
     parser.add_argument("--api-key-file", type=Path, default=Path("/home/yzx/doct/artifacts/secrets/gpt6luna_key"))
     parser.add_argument("--base-url", default="https://llm-api.net/v1")
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("workers must be positive")
+    if args.timeout <= 0:
+        parser.error("timeout must be positive")
     print(json.dumps(run(args), indent=2))
 
 
