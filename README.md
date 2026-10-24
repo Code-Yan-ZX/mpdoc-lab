@@ -2,7 +2,7 @@
 
 Private research workspace for multi-page document VQA.
 
-- **当前冻结底座（2026-10-24）：SD + DocMemo页摘要。** 用户选定 T029 `s1c0p0`（S1既有摘要、C0旧SD实际候选、P0无页帽），固定观测为 **661/1091，60.59%**；SD导航/QA、Qwen3.5-9B、每阶段一次请求。后续在此共同底座上研究算法创新。[冻结合同与资产](research/baselines/README.md) · [机器可读索引](research/baselines/sd_docmemo_summary_v1.json)。本次仅冻结身份和既有资产，未新增推理/训练或端到端重跑；下文历史“work”及 `run_sdp_working.py` 仍指 S1C1=659，不能混用。后续方向讨论不再受旧归因阶段“新方法暂停”限制，具体新实验尚未启动。
+- **当前冻结底座（2026-10-24）：SD + DocMemo页摘要。** 用户选定 T029 `s1c0p0`（S1既有摘要、C0旧SD实际候选、P0无页帽），固定观测为 **661/1091，60.59%**；SD导航/QA、Qwen3.5-9B、每阶段一次请求。[冻结合同与资产](research/baselines/README.md) · [机器可读索引](research/baselines/sd_docmemo_summary_v1.json)。已依用户授权实现[T032关系保持视觉预算分配原型](research/reports/T032_report.md)，固定上游选页，运行开发8/确认80题的四臂QA实验；当前尚无完整收益结论。下文历史“work”及 `run_sdp_working.py` 仍指 S1C1=659，不能混用。旧归因阶段“新方法暂停”不再限制当前研究。
 
 - **Full attribution completed (T029):** [全1091题SD/DocMemo归因报告](research/reports/T029_report.md)。全1091题/29条件及预定重复共31831结果全评、0未决，双GPU释放。同期SD621、仅摘要S661、work659、历史形态657、DocMemo652；work−SD净38(+3.483pp)，97.5%CI[+0.552,+6.476]、Holm.02734通过；主要收益是既有摘要生产资源包S（四背景净35–51），非短摘要单项或新增阅读算法。候选/本地9页帽未确认独立正收益；work−DocMemo仅7、区间跨0、Holm.6866，未确认稳定优势。旧36=38−2+7−7；旧20=7−2+7−(−8)。旧628/664/644不改，新方法继续暂停。
 

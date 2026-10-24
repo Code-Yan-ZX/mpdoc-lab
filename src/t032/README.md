@@ -2,13 +2,13 @@
 
 状态：真实QA运行中，尚无完整确认集收益结论。本轮在冻结的 **SD + DocMemo页摘要** 底座上，仅改变QA阶段的视觉输入；检索、摘要、导航选页与问题相关概述均复用冻结记录。
 
-正式计划为 [plan.json](/home/yzx/doct/mpdoc-lab/research/results/T032/plan.json)，版本2，SHA256 `7c9222d38c7fe322a44305f07a869bcd77fe7f5070433a0f7bafb7ae457f3519`。源码、资源、图像和判分分别由 `freeze.json`、`grading_freeze.json` 及计划中的逐图SHA256绑定。运行中不要重新执行prepare/freeze或修改绑定文件。
+正式计划为 [plan.json](/home/yzx/doct/mpdoc-lab/research/results/T032/plan.json)，版本3，SHA256 `6612da606505745e3e3142b35ccfc3940e1b30be0da63221cf09dcbea1a3a96f`。v2因输入宽高比技术缺陷停止并完整归档，尚未判分；v3四臂重新生成，不复用v2返回。源码、资源、图像和判分分别由 `freeze.json`、`grading_freeze.json` 及计划中的逐图SHA256绑定。运行中不要重新执行prepare/freeze或修改绑定文件。
 
 ## 已实现的机制
 
 `regions.py` 从选中PDF页、既有布局解析与原生PDF文字建立候选区域和依赖组。表格组连接表体、表头、行标签及附近单位/标题；图形组连接图形、图注和单位。相关性、组权重及关系提取仍为显式规则。算法只把图像及源页/位置描述提供给QA，不将用于构造区域的原生文字作为额外答案输入。
 
-每个区域有一组离散尺寸选项及对应视觉token成本。小图用白画布满足Qwen的32像素网格和单图最小64视觉token，内容字高由实际内容尺寸计算，不把白边当作放大。低清全页概览也占预算。
+每个区域有一组离散尺寸选项及对应视觉token成本。v3中I/J将内容按源bbox比例缩放，居中补白装入原计费画布，共享概览也等比例；G保留既有统一内容DPI策略。画布满足Qwen的32像素网格和单图最小64视觉token，内容字高由实际内容尺寸计算，不把白边当作放大。低清全页概览也占预算。
 
 | 臂 | 实际决策 |
 |---|---|
@@ -18,6 +18,8 @@
 | J | 完整组束加入与单区域升级共同作为候选，按组效用增量/token贪心分配各成员清晰度 |
 
 组效用为 `weight(g) × Pθ(all members read correctly)`；任一成员缺少显式crop时为0，概览不算完整crop覆盖。共同可读性输入只有最小/平均字高、覆盖率、成员数及源页归一化距离。J是离散贪心近似，并无全局最优保证。
+
+G/J还采用不同的组搜索策略，不能把J−G解释为只改变组内分辨率；三臂共用校准模型，也不能单凭臂间结果证明学习模型优于规则先验。
 
 I/G/J使用同一候选、可读性模型、概览和描述模板，正式每题上限为 `min(2048, A原视觉token)`。A通常成本更高，不能将A与包装臂称作等预算对照。尺寸离散导致I/G/J实际消耗略有不同，余量单列。
 
@@ -35,11 +37,17 @@ I/G/J使用同一候选、可读性模型、概览和描述模板，正式每题
 
 固定开发8题/8PDF（multi3、single3、NA2），确认80题/80PDF（multi40、single20、NA20），PDF互不重叠。总计352个四臂逻辑QA结果；同一题若完整请求字节与全部参数相同，共享一个本轮真实响应，仍保留各臂逻辑结果与分母。物理调用成本去重，历史响应不复用。
 
-所有正式QA之前登记的修订：
+首次正式QA前登记的修订：
 
 - [校准接口修正](/home/yzx/doct/mpdoc-lab/research/protocols/T032_calibration_interface_repair.md)：保留v1，新增v2，校准总18≤24。
 - [可读性外推边界](/home/yzx/doct/mpdoc-lab/research/protocols/T032_readability_domain.md)：冻结逐项范围截断包装器。
 - [预算干预门](/home/yzx/doct/mpdoc-lab/research/protocols/T032_budget_activation.md)：只看开发输入计划，从8192/4096/2048中选出能使至少4/8题I/J不同的最高上限，得到2048；未以准确率选预算。8192产物单独归档。
+
+v2开始生成但裁判仍为0时，固定输入审查发现I/J存在非等比重采样，按[宽高比修复协议](/home/yzx/doct/mpdoc-lab/research/protocols/T032_aspect_repair.md)停止旧版，只修内容缩放/补白和对应字高计算。候选bbox、区域角色、权重、校准、预算及优化器不改；88个身份与全部四臂重新冻结为v3。
+
+v3确认输入中I/J不同69/80、G/J不同80/80；平均视觉token分别为I1949.925、G1933.7125、J1946.7125，A7597.8375。I/G/J完整非平凡组分别93/145/95，内容宽高比变化超过10%的crop三臂均为0。上述仅为输入机制统计，不是QA收益。
+
+旧v2保存70次物理QA发起、68次返回、2次中断/未知和70条逻辑结果，0次裁判；已知返回成本为528532总token，2次未知usage不按0处理。旧服务占用5328.908秒。生成上限448和累计GPU6小时均不重置；旧70QA+18校准+新352QA的最坏总量为440，物理请求共享只会减少调用。
 
 ## 复核与运行入口
 
@@ -59,23 +67,27 @@ T032_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 "$T032_PY" -m unittest src.t032.test_regions src.t032.test_calibrate -v
 ```
 
-预算probe与全计划的输入检查可只读重算，并核对已归档的关键字段：
+当前v3计划的输入统计、宽高比与校准域可只读重算：
 
 ```bash
-"$T032_PY" -m src.t032.inspect_inputs budget-probe \
-  --compare-reference research/results/T032/dev_budget_probe.json
 "$T032_PY" -m src.t032.inspect_inputs summary \
   --compare-reference research/results/T032/intervention_summary.json
+"$T032_PY" -m src.t032.audit_aspect \
+  --compare-reference research/results/T032/aspect_audit.json
+"$T032_PY" -m src.t032.audit_domain \
+  --compare-reference research/results/T032/readability_domain_audit.json
 ```
 
-两条命令默认只输出JSON，不发模型请求、不读预测/裁判；`--output`仅接受不存在的新路径，已有文件会被拒绝覆盖。`summary`检查源页、实际预算、统一内容DPI、完整组与I/G/J处理差异。
+这些命令默认只输出JSON，不发模型请求、不读预测/裁判；`--output`仅接受不存在的新路径，已有文件会被拒绝覆盖。`summary`检查源页、实际预算、统一内容DPI、完整组与I/G/J处理差异。
+
+`inspect_inputs budget-probe`是历史预算选择入口。`dev_budget_probe.json`对应v2的首次QA前选择，不能拿当前v3重算结果与该旧参考做`--compare-reference`；v3沿用2048而不重新择优。精确重现旧选择须使用归档绑定的旧源及隔离目录。
 
 准备阶段入口如下。这里记录本轮的调用方式，**不要对当前冻结目录重跑**。独立复现实验须先登记新的结果与图像根目录；runtime/drive以及图像路径含固定T032目录，不能只换一个`--output`就视为隔离运行。
 
 ```bash
 "$T032_PY" -m src.t032.prepare inventory --regions --workers 6
 "$T032_PY" -m src.t032.prepare select --dev 8 --confirm 80 --seed 20261024
-"$T032_PY" -m src.t032.prepare prepare --version 2 --budget 2048 \
+"$T032_PY" -m src.t032.prepare prepare --version 3 --budget 2048 \
   --readability-model research/results/T032/calibration_v2/bounded_model.json
 "$T032_PY" -m src.t032.prepare freeze
 ```
@@ -108,7 +120,7 @@ driver依次执行开发接线门、确认生成、standing judge与确认分析
 "$T032_PY" -m src.t032.analysis --split confirm --bootstrap 10000
 ```
 
-服务由 `runtime serve` 启动，`runtime stop` 只终止记录且身份匹配的自有服务。使用GPU0、端口8032、131072上下文、最多2并发，固定6小时占用上限；QA完成后自动释放。生成无自动重试。裁判沿用未修改的 `evaluation/evaluate_responses.py`，gpt-6-luna、temperature0、512输出，包含不可答题；裁判未决不得混成0分。
+服务由 `runtime serve` 启动，`runtime stop` 只终止记录且身份匹配的自有服务。使用GPU0、端口8032、131072上下文、最多2并发，累计6小时占用上限包含旧版5328.908秒，v3剩余最多16271.092秒；QA完成后自动释放。生成无自动重试。裁判沿用未修改的 `evaluation/evaluate_responses.py`，gpt-6-luna、temperature0、512输出，包含不可答题；裁判未决不得混成0分。
 
 ## 产物位置
 
@@ -117,8 +129,9 @@ driver依次执行开发接线门、确认生成、standing judge与确认分析
 | 样本、输入计划、冻结资源 | `research/results/T032/{selection,plan,freeze,grading_freeze}.json` |
 | 校准原始/修正stage | `research/results/T032/calibration/`、`calibration_v2/` |
 | QA/裁判逻辑结果与durable调用记录 | `research/results/T032/arms/`、`requests.jsonl`、`logical_aliases.jsonl`、`judgments.jsonl`、`judge_requests.jsonl` |
-| 图像、压缩HTTP请求/响应、完整trace、服务日志 | `/home/yzx/doct/artifacts/T032/` |
-| 首次QA前的8192输入版本 | `research/results/T032/pre_call_versions/`及ART的`prepared/`；正式图像为`prepared_v2/` |
+| 正式v3图像、压缩HTTP请求/响应、完整trace | ART的`prepared_v3/`和`run_v3/arms/`；服务日志为`server_v3.log` |
+| 已停止的v2 | `research/results/T032/aborted_v2/`及`prior_attempts.json`；大raw仍为旧ART的`arms/`，图像为`prepared_v2/` |
+| 首次QA前的8192输入版本 | `research/results/T032/pre_call_versions/`及ART的`prepared/` |
 | 确认分析及报告 | `research/results/T032/analysis_confirm.json`（完成后）、`research/reports/T032_report.md` |
 
 主比较为J−I、J−G，J−A为底座参考；报告配对救回/损伤、文档bootstrap及McNemar/Holm、真实token/图像/时延和18次校准成本。继续信号预先规定为J−I净至少3题、J−A净至少2题、J−G为正，并排除额外输入成本解释。当前尚未得到这一结论。
