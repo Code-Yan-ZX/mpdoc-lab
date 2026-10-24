@@ -1,0 +1,263 @@
+{
+  "schema_version": "T030_independent_audit_v1",
+  "status": "PASS",
+  "model_calls": 0,
+  "judge_calls": 0,
+  "checks_by_status": {
+    "PASS": 15
+  },
+  "checks": [
+    {
+      "name": "case_identity_and_document_split",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "case_public_input_allowlist",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "case_original_sources_and_actual_images",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_exact_target_application",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_source_mode_clean_matching_and_split",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_same_answer_independent_recalculation",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_prompt_allowlist_reconstruction",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_correct_records_bound_to_source_cells",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "frozen_source_hashes",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "sources": 16,
+        "relative_path_root": "/home/yzx/doct/mpdoc-lab"
+      }
+    },
+    {
+      "name": "freeze_execution_source_coverage",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "runtime_public_input_dynamic_sentinel",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "cases": 56
+      }
+    },
+    {
+      "name": "runtime_four_arm_mock_execution_boundaries",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "scenarios": [
+          "noop",
+          "source_only",
+          "changed",
+          "invalid_repair",
+          "truncated_repair",
+          "invalid_merge",
+          "draft_error"
+        ],
+        "real_model_calls": 0
+      }
+    },
+    {
+      "name": "runtime_common_extraction_limits",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "runtime_same_merge_reuses_exact_response",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "saved_generation_payload_provenance",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "drafts": 56,
+        "results": 224,
+        "synthetic": 96,
+        "referenced_physical_responses": 393,
+        "generation_environment_sha256": "2db8cac0bcbdc6e2267d64e4b860c48d1dbfa17e46cc7ac2c68657c682e113f0"
+      }
+    }
+  ],
+  "summary": {
+    "cases": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/case_candidates.jsonl",
+      "sha256": "ee229524cd014dfcf5a0b597b088fdd9e04b9d9d255aa8e514ca0d801e70fc12",
+      "count": 56,
+      "split_counts": {
+        "dev": 8,
+        "confirm": 48
+      },
+      "documents_by_split": {
+        "dev": 8,
+        "confirm": 39
+      },
+      "source_counts": {
+        "T029_r2/s1c1p0": 1,
+        "T021_revision_v2/sdp": 39,
+        "T021_revision_v2/sd": 16
+      },
+      "strata": {
+        "dev/known_binding_error": 1,
+        "dev/development_mixed": 7,
+        "confirm/natural_binding_error": 12,
+        "confirm/correct_numeric_control": 24,
+        "confirm/not_answerable_control": 12
+      },
+      "scope": "Documents are T030 split-disjoint; historical dataset use is not ruled out."
+    },
+    "synthetic": {
+      "ordinary/train": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "sha256": "4883dad79930e1db47b04f334abdd85b41f8a82c163c82063d882ec2fa7d8dda",
+        "rows": 256,
+        "sources": 128,
+        "clean": 64,
+        "modes": {
+          "patch": 128,
+          "rewrite": 128
+        },
+        "corruption_types": {
+          "clean": 64,
+          "random_answer_changing": 192
+        },
+        "answer_invariant_corrupt": 0
+      },
+      "ordinary/val": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_val.jsonl",
+        "sha256": "7fcc32bfe382a5bed963495556076c4718410c46e453da973315b3881b4e449a",
+        "rows": 48,
+        "sources": 24,
+        "clean": 12,
+        "modes": {
+          "patch": 24,
+          "rewrite": 24
+        },
+        "corruption_types": {
+          "clean": 12,
+          "random_answer_changing": 36
+        },
+        "answer_invariant_corrupt": 0
+      },
+      "intervention/train": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl",
+        "sha256": "7c6f537d072d986b484f7747dcce387ce769be5f26a59702c1730569286523f6",
+        "rows": 256,
+        "sources": 128,
+        "clean": 64,
+        "modes": {
+          "patch": 128,
+          "rewrite": 128
+        },
+        "corruption_types": {
+          "clean": 64,
+          "neighbor_entity": 64,
+          "year_mismatch": 64,
+          "equal_answer_swap": 64
+        },
+        "answer_invariant_corrupt": 64
+      },
+      "intervention/val": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_val.jsonl",
+        "sha256": "927d44c8730a4bd4506971c91802ce02bc213a9cab9a2537d5b506d96b7ff85c",
+        "rows": 48,
+        "sources": 24,
+        "clean": 12,
+        "modes": {
+          "patch": 24,
+          "rewrite": 24
+        },
+        "corruption_types": {
+          "clean": 12,
+          "neighbor_entity": 12,
+          "year_mismatch": 12,
+          "equal_answer_swap": 12
+        },
+        "answer_invariant_corrupt": 12
+      }
+    },
+    "freeze": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/freeze.json",
+      "sha256": "2019ad08dc8b90aa280e09d9842ca5dacac511405ce87a130d1c943339b831f3"
+    },
+    "runtime": {
+      "path": "/home/yzx/doct/mpdoc-lab/src/t030/runtime.py",
+      "sha256": "d2366d9e840935611c66f546bd07875cdd878694c1f233a58786bd4b97317003",
+      "scope": "Pure prompt replay and in-memory orchestration; no executed real-request certification."
+    },
+    "saved_generation": {
+      "results_sha256": "0fe7ecabff84ae0624f065d3ecbd70cc02c287ce0621f8cf5037ba9e2a0f6383",
+      "result_count": 224,
+      "expected_result_count": 224,
+      "draft_count": 56,
+      "synthetic_result_count": 96,
+      "generation_environment_sha256": "2db8cac0bcbdc6e2267d64e4b860c48d1dbfa17e46cc7ac2c68657c682e113f0",
+      "adapter_hashes": {
+        "ordinary_data": "880eb3272657491bd813702809e3a2728a389a929f98544663968561c638c8b4",
+        "intervention_data": "0fb5ac9c2134f9a30d9951675ec0367f5ddaa1c616e150bbc6089222539965d1"
+      },
+      "request_journal_sha256": "a031bb71e4ce468836d7b44f9dd2cbb23084865949407ec86e8ecfb4d89c08dc",
+      "response_journal_sha256": "a965a4eacb0b76bcaa1ba433014f9fdb16a9625779308ee0fe20b790864b42c8"
+    }
+  },
+  "limitations": [
+    "Does not judge visual factual correctness or scientific novelty.",
+    "Preflight cannot certify requests that have not executed."
+  ]
+}
