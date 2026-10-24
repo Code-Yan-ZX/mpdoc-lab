@@ -1,0 +1,85 @@
+{
+  "status": "prepared",
+  "commands": [
+    [
+      "-m",
+      "src.t030.train",
+      "--data",
+      "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+      "--output",
+      "/home/yzx/doct/artifacts/T030/smoke_adapter",
+      "--max-steps",
+      "2",
+      "--grad-accum",
+      "4",
+      "--seed",
+      "2026102403"
+    ],
+    [
+      "-m",
+      "src.t030.train",
+      "--data",
+      "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+      "--output",
+      "/home/yzx/doct/artifacts/T030/adapters/ordinary_data",
+      "--max-steps",
+      "64",
+      "--grad-accum",
+      "4",
+      "--seed",
+      "2026102403"
+    ],
+    [
+      "-m",
+      "src.t030.train",
+      "--data",
+      "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl",
+      "--output",
+      "/home/yzx/doct/artifacts/T030/adapters/intervention_data",
+      "--max-steps",
+      "64",
+      "--grad-accum",
+      "4",
+      "--seed",
+      "2026102403"
+    ],
+    [
+      "-m",
+      "src.t030.kernel_smoke"
+    ],
+    [
+      "-m",
+      "src.t030.runtime",
+      "extract",
+      "--split",
+      "all"
+    ],
+    [
+      "-m",
+      "src.t030.runtime",
+      "evaluate",
+      "--split",
+      "all"
+    ],
+    [
+      "-m",
+      "src.t030.runtime",
+      "synthetic-eval"
+    ]
+  ],
+  "gpu": 0,
+  "minimum_free_gib": 6,
+  "python": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+  "no_automatic_judge": true,
+  "stage_names": [
+    "training_smoke",
+    "train_ordinary",
+    "train_intervention",
+    "kernel_smoke",
+    "extract",
+    "evaluate",
+    "synthetic_eval"
+  ],
+  "inference_overlay": "/home/yzx/doct/artifacts/T030/fla_overlay",
+  "training_overlay": false
+}

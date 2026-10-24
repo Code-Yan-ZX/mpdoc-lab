@@ -1,0 +1,236 @@
+{
+  "schema_version": "T030_independent_audit_v1",
+  "status": "PASS",
+  "model_calls": 0,
+  "judge_calls": 0,
+  "checks_by_status": {
+    "PASS": 14
+  },
+  "checks": [
+    {
+      "name": "case_identity_and_document_split",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "case_public_input_allowlist",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "case_original_sources_and_actual_images",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_exact_target_application",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_source_mode_clean_matching_and_split",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_same_answer_independent_recalculation",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_prompt_allowlist_reconstruction",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "synthetic_correct_records_bound_to_source_cells",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "frozen_source_hashes",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "sources": 14,
+        "relative_path_root": "/home/yzx/doct/mpdoc-lab"
+      }
+    },
+    {
+      "name": "freeze_execution_source_coverage",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "runtime_public_input_dynamic_sentinel",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "cases": 56
+      }
+    },
+    {
+      "name": "runtime_four_arm_mock_execution_boundaries",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": {
+        "scenarios": [
+          "noop",
+          "source_only",
+          "changed",
+          "invalid_repair",
+          "truncated_repair",
+          "invalid_merge",
+          "draft_error"
+        ],
+        "real_model_calls": 0
+      }
+    },
+    {
+      "name": "runtime_common_extraction_limits",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    },
+    {
+      "name": "runtime_same_merge_reuses_exact_response",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": [],
+      "details": null
+    }
+  ],
+  "summary": {
+    "cases": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/case_candidates.jsonl",
+      "sha256": "ee229524cd014dfcf5a0b597b088fdd9e04b9d9d255aa8e514ca0d801e70fc12",
+      "count": 56,
+      "split_counts": {
+        "dev": 8,
+        "confirm": 48
+      },
+      "documents_by_split": {
+        "dev": 8,
+        "confirm": 39
+      },
+      "source_counts": {
+        "T029_r2/s1c1p0": 1,
+        "T021_revision_v2/sdp": 39,
+        "T021_revision_v2/sd": 16
+      },
+      "strata": {
+        "dev/known_binding_error": 1,
+        "dev/development_mixed": 7,
+        "confirm/natural_binding_error": 12,
+        "confirm/correct_numeric_control": 24,
+        "confirm/not_answerable_control": 12
+      },
+      "scope": "Documents are T030 split-disjoint; historical dataset use is not ruled out."
+    },
+    "synthetic": {
+      "ordinary/train": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "sha256": "4883dad79930e1db47b04f334abdd85b41f8a82c163c82063d882ec2fa7d8dda",
+        "rows": 256,
+        "sources": 128,
+        "clean": 64,
+        "modes": {
+          "patch": 128,
+          "rewrite": 128
+        },
+        "corruption_types": {
+          "clean": 64,
+          "random_answer_changing": 192
+        },
+        "answer_invariant_corrupt": 0
+      },
+      "ordinary/val": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_val.jsonl",
+        "sha256": "7fcc32bfe382a5bed963495556076c4718410c46e453da973315b3881b4e449a",
+        "rows": 48,
+        "sources": 24,
+        "clean": 12,
+        "modes": {
+          "patch": 24,
+          "rewrite": 24
+        },
+        "corruption_types": {
+          "clean": 12,
+          "random_answer_changing": 36
+        },
+        "answer_invariant_corrupt": 0
+      },
+      "intervention/train": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl",
+        "sha256": "7c6f537d072d986b484f7747dcce387ce769be5f26a59702c1730569286523f6",
+        "rows": 256,
+        "sources": 128,
+        "clean": 64,
+        "modes": {
+          "patch": 128,
+          "rewrite": 128
+        },
+        "corruption_types": {
+          "clean": 64,
+          "neighbor_entity": 64,
+          "year_mismatch": 64,
+          "equal_answer_swap": 64
+        },
+        "answer_invariant_corrupt": 64
+      },
+      "intervention/val": {
+        "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_val.jsonl",
+        "sha256": "927d44c8730a4bd4506971c91802ce02bc213a9cab9a2537d5b506d96b7ff85c",
+        "rows": 48,
+        "sources": 24,
+        "clean": 12,
+        "modes": {
+          "patch": 24,
+          "rewrite": 24
+        },
+        "corruption_types": {
+          "clean": 12,
+          "neighbor_entity": 12,
+          "year_mismatch": 12,
+          "equal_answer_swap": 12
+        },
+        "answer_invariant_corrupt": 12
+      }
+    },
+    "freeze": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/freeze.json",
+      "sha256": "f5927035a8900855f52fb5dcecd8cbb5b0543433221960a092db3de424398d42"
+    },
+    "runtime": {
+      "path": "/home/yzx/doct/mpdoc-lab/src/t030/runtime.py",
+      "sha256": "70a6c9e1398a7ac34e34ed6790c291fb9294c2b324dd59cae414cf52030dc34e",
+      "scope": "Pure prompt replay and in-memory orchestration; no executed real-request certification."
+    }
+  },
+  "limitations": [
+    "Does not judge visual factual correctness or scientific novelty.",
+    "Preflight cannot certify requests that have not executed."
+  ]
+}
