@@ -1,0 +1,410 @@
+[
+  {
+    "source_id": "T030-syn-val-0001",
+    "source": {
+      "clean": true,
+      "correct_records": [
+        {
+          "entity": "Vale",
+          "evidence": "Bar Chart: Vale, 2022, Service requests.",
+          "id": "r0",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2022",
+          "unit": "requests",
+          "value": "68"
+        },
+        {
+          "entity": "Acorn",
+          "evidence": "Bar Chart: Acorn, 2022, Service requests.",
+          "id": "r1",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2022",
+          "unit": "requests",
+          "value": "127"
+        }
+      ],
+      "hard_corruption_type": "clean",
+      "image_path": "/home/yzx/doct/artifacts/T030/synthetic/images/T030-syn-val-0001.png",
+      "image_sha256": "9fcdcc60dd4676756bbe4749daac814ba4ee12ee2f0e79433a8e539f3994263d",
+      "index": 1,
+      "pages": [
+        1
+      ],
+      "program": {
+        "op": "sum",
+        "record_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      "question": "What is the combined service requests for Vale and Acorn in 2022? Give their sum in requests.",
+      "render_kind": "bar chart",
+      "source_id": "T030-syn-val-0001",
+      "source_seed": 3026207139,
+      "split": "val",
+      "table": {
+        "entities": [
+          "Acorn",
+          "Dune",
+          "Orchid",
+          "Vale"
+        ],
+        "metric": "Service requests",
+        "unit": "requests",
+        "values": [
+          [
+            119,
+            127,
+            174
+          ],
+          [
+            158,
+            136,
+            39
+          ],
+          [
+            168,
+            163,
+            52
+          ],
+          [
+            79,
+            68,
+            44
+          ]
+        ],
+        "years": [
+          "2021",
+          "2022",
+          "2023"
+        ]
+      },
+      "target_cells": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "changed_cell": [
+      3,
+      1
+    ],
+    "old_value": 162,
+    "new_value": 68,
+    "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0001.png",
+    "image_sha256": "c10aa7bdd47eb3e38276349206007fa0529d06acb3f67e568263617d02cd11e6"
+  },
+  {
+    "source_id": "T030-syn-val-0006",
+    "source": {
+      "clean": false,
+      "correct_records": [
+        {
+          "entity": "Cedar",
+          "evidence": "Table: Cedar, 2024, Units sold.",
+          "id": "r0",
+          "metric": "Units sold",
+          "page": 1,
+          "time": "2024",
+          "unit": "units",
+          "value": "12"
+        },
+        {
+          "entity": "Orchid",
+          "evidence": "Table: Orchid, 2024, Units sold.",
+          "id": "r1",
+          "metric": "Units sold",
+          "page": 1,
+          "time": "2024",
+          "unit": "units",
+          "value": "52"
+        }
+      ],
+      "hard_corruption_type": "neighbor_entity",
+      "image_path": "/home/yzx/doct/artifacts/T030/synthetic/images/T030-syn-val-0006.png",
+      "image_sha256": "be5b70deb083938ea29f69cc15ce2032a15fb88ded776eae073e2a824284f172",
+      "index": 6,
+      "pages": [
+        1
+      ],
+      "program": {
+        "op": "difference",
+        "record_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      "question": "What is the difference in units sold between Cedar and Orchid in 2024? Subtract the second company's value from the first company's value and answer in units.",
+      "render_kind": "table",
+      "source_id": "T030-syn-val-0006",
+      "source_seed": 3026730784,
+      "split": "val",
+      "table": {
+        "entities": [
+          "Cedar",
+          "Quartz",
+          "Orchid",
+          "Acorn"
+        ],
+        "metric": "Units sold",
+        "unit": "units",
+        "values": [
+          [
+            62,
+            155,
+            12
+          ],
+          [
+            153,
+            30,
+            66
+          ],
+          [
+            146,
+            91,
+            52
+          ],
+          [
+            19,
+            90,
+            148
+          ]
+        ],
+        "years": [
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "target_cells": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "changed_cell": [
+      0,
+      2
+    ],
+    "old_value": 156,
+    "new_value": 12,
+    "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0006.png",
+    "image_sha256": "33ad5d85b0bb3af78c9a33e3a4bacb7f343fcd8698d1583f62413d649c8e519e"
+  },
+  {
+    "source_id": "T030-syn-val-0012",
+    "source": {
+      "clean": false,
+      "correct_records": [
+        {
+          "entity": "Orchid",
+          "evidence": "Table: Orchid, 2019, Orders fulfilled.",
+          "id": "r0",
+          "metric": "Orders fulfilled",
+          "page": 1,
+          "time": "2019",
+          "unit": "orders",
+          "value": "77"
+        },
+        {
+          "entity": "Nimbus",
+          "evidence": "Table: Nimbus, 2019, Orders fulfilled.",
+          "id": "r1",
+          "metric": "Orders fulfilled",
+          "page": 1,
+          "time": "2019",
+          "unit": "orders",
+          "value": "18"
+        }
+      ],
+      "hard_corruption_type": "year_mismatch",
+      "image_path": "/home/yzx/doct/artifacts/T030/synthetic/images/T030-syn-val-0012.png",
+      "image_sha256": "5afe824d35a98f5658fa2197090588cbf2922d0ddc5918ef87e4767644cc8b18",
+      "index": 12,
+      "pages": [
+        1
+      ],
+      "program": {
+        "op": "difference",
+        "record_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      "question": "What is the difference in orders fulfilled between Orchid and Nimbus in 2019? Subtract the second company's value from the first company's value and answer in orders.",
+      "render_kind": "table",
+      "source_id": "T030-syn-val-0012",
+      "source_seed": 3027359158,
+      "split": "val",
+      "table": {
+        "entities": [
+          "Nimbus",
+          "Glacier",
+          "Grove",
+          "Orchid"
+        ],
+        "metric": "Orders fulfilled",
+        "unit": "orders",
+        "values": [
+          [
+            18,
+            45,
+            60
+          ],
+          [
+            112,
+            92,
+            16
+          ],
+          [
+            50,
+            94,
+            47
+          ],
+          [
+            77,
+            26,
+            146
+          ]
+        ],
+        "years": [
+          "2019",
+          "2020",
+          "2021"
+        ]
+      },
+      "target_cells": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "changed_cell": [
+      3,
+      0
+    ],
+    "old_value": 119,
+    "new_value": 77,
+    "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0012.png",
+    "image_sha256": "50a5eca7df3ee53ff14618e5aacb7b74c54bffa3cc1f8b33094b081f62c3be25"
+  },
+  {
+    "source_id": "T030-syn-val-0018",
+    "source": {
+      "clean": false,
+      "correct_records": [
+        {
+          "entity": "Vale",
+          "evidence": "Table: Vale, 2020, Service requests.",
+          "id": "r0",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2020",
+          "unit": "requests",
+          "value": "93"
+        },
+        {
+          "entity": "Lagoon",
+          "evidence": "Table: Lagoon, 2020, Service requests.",
+          "id": "r1",
+          "metric": "Service requests",
+          "page": 1,
+          "time": "2020",
+          "unit": "requests",
+          "value": "70"
+        }
+      ],
+      "hard_corruption_type": "equal_answer_swap",
+      "image_path": "/home/yzx/doct/artifacts/T030/synthetic/images/T030-syn-val-0018.png",
+      "image_sha256": "3a7e69abe419cecb38be8e58f0ae505478ed132f23b2a059603464c7a1ad3f40",
+      "index": 18,
+      "pages": [
+        1
+      ],
+      "program": {
+        "op": "sum",
+        "record_ids": [
+          "r0",
+          "r1"
+        ]
+      },
+      "question": "What is the combined service requests for Vale and Lagoon in 2020? Give their sum in requests.",
+      "render_kind": "table",
+      "source_id": "T030-syn-val-0018",
+      "source_seed": 3027987532,
+      "split": "val",
+      "table": {
+        "entities": [
+          "Amber",
+          "Beacon",
+          "Lagoon",
+          "Vale"
+        ],
+        "metric": "Service requests",
+        "unit": "requests",
+        "values": [
+          [
+            66,
+            47,
+            53
+          ],
+          [
+            45,
+            122,
+            146
+          ],
+          [
+            104,
+            160,
+            70
+          ],
+          [
+            142,
+            69,
+            93
+          ]
+        ],
+        "years": [
+          "2018",
+          "2019",
+          "2020"
+        ]
+      },
+      "target_cells": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "changed_cell": [
+      3,
+      2
+    ],
+    "old_value": 55,
+    "new_value": 93,
+    "image_path": "/home/yzx/doct/artifacts/T031/counterfactual_images/val0018.png",
+    "image_sha256": "350978f646bb1073328f29d2413ff6aced47fa02ec209dbf2cd87a01d82fb605"
+  }
+]

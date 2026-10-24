@@ -1,0 +1,4249 @@
+{
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "peft": "0.20.0",
+    "accelerate": "1.15.0",
+    "safetensors": "0.8.0",
+    "flash-linear-attention": null,
+    "causal-conv1d": null
+  },
+  "source_hashes": {
+    "src/t030/train.py": "48b5f1931d3c5713f0a818e01f8228b96a1d490dfe7f9187facb8838ad2c21a9",
+    "src/t030/runtime.py": "d2366d9e840935611c66f546bd07875cdd878694c1f233a58786bd4b97317003",
+    "src/t030/synth.py": "e755bb078a44ac5f64573348134e45dfa74714aa9256fc54a702a434180d2d17",
+    "src/t030/core.py": "e956851c3b9f5ae5b5b0e03ed9a4a3d6ee8c30e103acbaf5aa6ec76e7cdf04ad"
+  },
+  "processor": {
+    "status": "PASS",
+    "checked_examples": 48,
+    "details": [
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0000:ordinary_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0000:ordinary_data:patch",
+          "sequence_tokens": 708,
+          "prompt_tokens": 700,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 699
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0000:ordinary_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0000:ordinary_data:rewrite",
+          "sequence_tokens": 813,
+          "prompt_tokens": 669,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Em",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 668
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0001:ordinary_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0001:ordinary_data:patch",
+          "sequence_tokens": 692,
+          "prompt_tokens": 684,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 683
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0001:ordinary_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0001:ordinary_data:rewrite",
+          "sequence_tokens": 795,
+          "prompt_tokens": 653,
+          "target_tokens": 141,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"F",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 652
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0032:ordinary_data:patch",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              695
+            ],
+            "runtime_shape": [
+              1,
+              695
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              695
+            ],
+            "runtime_shape": [
+              1,
+              695
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              695
+            ],
+            "runtime_shape": [
+              1,
+              695
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0032:ordinary_data:patch",
+          "sequence_tokens": 750,
+          "prompt_tokens": 695,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 694
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0032:ordinary_data:rewrite",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              664
+            ],
+            "runtime_shape": [
+              1,
+              664
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              664
+            ],
+            "runtime_shape": [
+              1,
+              664
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              664
+            ],
+            "runtime_shape": [
+              1,
+              664
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0032:ordinary_data:rewrite",
+          "sequence_tokens": 806,
+          "prompt_tokens": 664,
+          "target_tokens": 141,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"M",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 663
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0033:ordinary_data:patch",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0033:ordinary_data:patch",
+          "sequence_tokens": 753,
+          "prompt_tokens": 698,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 697
+      },
+      {
+        "dataset": "ordinary_data",
+        "id": "T030-syn-train-0033:ordinary_data:rewrite",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0033:ordinary_data:rewrite",
+          "sequence_tokens": 810,
+          "prompt_tokens": 667,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"L",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 666
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0000:intervention_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0000:intervention_data:patch",
+          "sequence_tokens": 708,
+          "prompt_tokens": 700,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 699
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0000:intervention_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0000:intervention_data:rewrite",
+          "sequence_tokens": 813,
+          "prompt_tokens": 669,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Em",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 668
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0001:intervention_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0001:intervention_data:patch",
+          "sequence_tokens": 692,
+          "prompt_tokens": 684,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 683
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0001:intervention_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0001:intervention_data:rewrite",
+          "sequence_tokens": 795,
+          "prompt_tokens": 653,
+          "target_tokens": 141,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"F",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 652
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0032:intervention_data:patch",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              696
+            ],
+            "runtime_shape": [
+              1,
+              696
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              696
+            ],
+            "runtime_shape": [
+              1,
+              696
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              696
+            ],
+            "runtime_shape": [
+              1,
+              696
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0032:intervention_data:patch",
+          "sequence_tokens": 751,
+          "prompt_tokens": 696,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 695
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0032:intervention_data:rewrite",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              665
+            ],
+            "runtime_shape": [
+              1,
+              665
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              665
+            ],
+            "runtime_shape": [
+              1,
+              665
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              665
+            ],
+            "runtime_shape": [
+              1,
+              665
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0032:intervention_data:rewrite",
+          "sequence_tokens": 807,
+          "prompt_tokens": 665,
+          "target_tokens": 141,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"M",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 664
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0033:intervention_data:patch",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              699
+            ],
+            "runtime_shape": [
+              1,
+              699
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              699
+            ],
+            "runtime_shape": [
+              1,
+              699
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              699
+            ],
+            "runtime_shape": [
+              1,
+              699
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0033:intervention_data:patch",
+          "sequence_tokens": 754,
+          "prompt_tokens": 699,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 698
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0033:intervention_data:rewrite",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              668
+            ],
+            "runtime_shape": [
+              1,
+              668
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              668
+            ],
+            "runtime_shape": [
+              1,
+              668
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              668
+            ],
+            "runtime_shape": [
+              1,
+              668
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0033:intervention_data:rewrite",
+          "sequence_tokens": 811,
+          "prompt_tokens": 668,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"L",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 667
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0064:intervention_data:patch",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              695
+            ],
+            "runtime_shape": [
+              1,
+              695
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              695
+            ],
+            "runtime_shape": [
+              1,
+              695
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              695
+            ],
+            "runtime_shape": [
+              1,
+              695
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0064:intervention_data:patch",
+          "sequence_tokens": 749,
+          "prompt_tokens": 695,
+          "target_tokens": 53,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 694
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0064:intervention_data:rewrite",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              664
+            ],
+            "runtime_shape": [
+              1,
+              664
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              664
+            ],
+            "runtime_shape": [
+              1,
+              664
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              664
+            ],
+            "runtime_shape": [
+              1,
+              664
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0064:intervention_data:rewrite",
+          "sequence_tokens": 804,
+          "prompt_tokens": 664,
+          "target_tokens": 139,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Em",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 663
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0065:intervention_data:patch",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0065:intervention_data:patch",
+          "sequence_tokens": 754,
+          "prompt_tokens": 698,
+          "target_tokens": 55,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 697
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0065:intervention_data:rewrite",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0065:intervention_data:rewrite",
+          "sequence_tokens": 811,
+          "prompt_tokens": 667,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Gl",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 666
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0096:intervention_data:patch",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              690
+            ],
+            "runtime_shape": [
+              1,
+              690
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              690
+            ],
+            "runtime_shape": [
+              1,
+              690
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              690
+            ],
+            "runtime_shape": [
+              1,
+              690
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0096:intervention_data:patch",
+          "sequence_tokens": 793,
+          "prompt_tokens": 690,
+          "target_tokens": 102,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 689
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0096:intervention_data:rewrite",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              659
+            ],
+            "runtime_shape": [
+              1,
+              659
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              659
+            ],
+            "runtime_shape": [
+              1,
+              659
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              659
+            ],
+            "runtime_shape": [
+              1,
+              659
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0096:intervention_data:rewrite",
+          "sequence_tokens": 804,
+          "prompt_tokens": 659,
+          "target_tokens": 144,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"D",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 658
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0097:intervention_data:patch",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              687
+            ],
+            "runtime_shape": [
+              1,
+              687
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              687
+            ],
+            "runtime_shape": [
+              1,
+              687
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              687
+            ],
+            "runtime_shape": [
+              1,
+              687
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0097:intervention_data:patch",
+          "sequence_tokens": 792,
+          "prompt_tokens": 687,
+          "target_tokens": 104,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 686
+      },
+      {
+        "dataset": "intervention_data",
+        "id": "T030-syn-train-0097:intervention_data:rewrite",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              656
+            ],
+            "runtime_shape": [
+              1,
+              656
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              656
+            ],
+            "runtime_shape": [
+              1,
+              656
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              656
+            ],
+            "runtime_shape": [
+              1,
+              656
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-train-0097:intervention_data:rewrite",
+          "sequence_tokens": 800,
+          "prompt_tokens": 656,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"J",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 655
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0000:ordinary_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0000:ordinary_data:patch",
+          "sequence_tokens": 706,
+          "prompt_tokens": 698,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 697
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0000:ordinary_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0000:ordinary_data:rewrite",
+          "sequence_tokens": 810,
+          "prompt_tokens": 667,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Jun",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 666
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0001:ordinary_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              688
+            ],
+            "runtime_shape": [
+              1,
+              688
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              688
+            ],
+            "runtime_shape": [
+              1,
+              688
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              688
+            ],
+            "runtime_shape": [
+              1,
+              688
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0001:ordinary_data:patch",
+          "sequence_tokens": 696,
+          "prompt_tokens": 688,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 687
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0001:ordinary_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              657
+            ],
+            "runtime_shape": [
+              1,
+              657
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              657
+            ],
+            "runtime_shape": [
+              1,
+              657
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              657
+            ],
+            "runtime_shape": [
+              1,
+              657
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0001:ordinary_data:rewrite",
+          "sequence_tokens": 802,
+          "prompt_tokens": 657,
+          "target_tokens": 144,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"V",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 656
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0006:ordinary_data:patch",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0006:ordinary_data:patch",
+          "sequence_tokens": 753,
+          "prompt_tokens": 698,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 697
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0006:ordinary_data:rewrite",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0006:ordinary_data:rewrite",
+          "sequence_tokens": 810,
+          "prompt_tokens": 667,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"C",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 666
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0007:ordinary_data:patch",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              700
+            ],
+            "runtime_shape": [
+              1,
+              700
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0007:ordinary_data:patch",
+          "sequence_tokens": 755,
+          "prompt_tokens": 700,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 699
+      },
+      {
+        "dataset": "ordinary_val",
+        "id": "T030-syn-val-0007:ordinary_data:rewrite",
+        "stratum": "random_answer_changing",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              669
+            ],
+            "runtime_shape": [
+              1,
+              669
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0007:ordinary_data:rewrite",
+          "sequence_tokens": 813,
+          "prompt_tokens": 669,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Har",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 668
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0000:intervention_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              698
+            ],
+            "runtime_shape": [
+              1,
+              698
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0000:intervention_data:patch",
+          "sequence_tokens": 706,
+          "prompt_tokens": 698,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 697
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0000:intervention_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              667
+            ],
+            "runtime_shape": [
+              1,
+              667
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0000:intervention_data:rewrite",
+          "sequence_tokens": 810,
+          "prompt_tokens": 667,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Jun",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 666
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0001:intervention_data:patch",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              688
+            ],
+            "runtime_shape": [
+              1,
+              688
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              688
+            ],
+            "runtime_shape": [
+              1,
+              688
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              688
+            ],
+            "runtime_shape": [
+              1,
+              688
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0001:intervention_data:patch",
+          "sequence_tokens": 696,
+          "prompt_tokens": 688,
+          "target_tokens": 7,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": []}<|im_end|>",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 687
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0001:intervention_data:rewrite",
+        "stratum": "clean",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              657
+            ],
+            "runtime_shape": [
+              1,
+              657
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              657
+            ],
+            "runtime_shape": [
+              1,
+              657
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              657
+            ],
+            "runtime_shape": [
+              1,
+              657
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0001:intervention_data:rewrite",
+          "sequence_tokens": 802,
+          "prompt_tokens": 657,
+          "target_tokens": 144,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"V",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 656
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0006:intervention_data:patch",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0006:intervention_data:patch",
+          "sequence_tokens": 752,
+          "prompt_tokens": 697,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 696
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0006:intervention_data:rewrite",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0006:intervention_data:rewrite",
+          "sequence_tokens": 809,
+          "prompt_tokens": 666,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"C",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 665
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0007:intervention_data:patch",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              699
+            ],
+            "runtime_shape": [
+              1,
+              699
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              699
+            ],
+            "runtime_shape": [
+              1,
+              699
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              699
+            ],
+            "runtime_shape": [
+              1,
+              699
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0007:intervention_data:patch",
+          "sequence_tokens": 754,
+          "prompt_tokens": 699,
+          "target_tokens": 54,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 698
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0007:intervention_data:rewrite",
+        "stratum": "neighbor_entity",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              668
+            ],
+            "runtime_shape": [
+              1,
+              668
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              668
+            ],
+            "runtime_shape": [
+              1,
+              668
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              668
+            ],
+            "runtime_shape": [
+              1,
+              668
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0007:intervention_data:rewrite",
+          "sequence_tokens": 812,
+          "prompt_tokens": 668,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Har",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 667
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0012:intervention_data:patch",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0012:intervention_data:patch",
+          "sequence_tokens": 753,
+          "prompt_tokens": 697,
+          "target_tokens": 55,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 696
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0012:intervention_data:rewrite",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0012:intervention_data:rewrite",
+          "sequence_tokens": 809,
+          "prompt_tokens": 666,
+          "target_tokens": 142,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Or",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 665
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0013:intervention_data:patch",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              697
+            ],
+            "runtime_shape": [
+              1,
+              697
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0013:intervention_data:patch",
+          "sequence_tokens": 753,
+          "prompt_tokens": 697,
+          "target_tokens": 55,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 696
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0013:intervention_data:rewrite",
+        "stratum": "year_mismatch",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              666
+            ],
+            "runtime_shape": [
+              1,
+              666
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0013:intervention_data:rewrite",
+          "sequence_tokens": 810,
+          "prompt_tokens": 666,
+          "target_tokens": 143,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"G",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 665
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0018:intervention_data:patch",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0018:intervention_data:patch",
+          "sequence_tokens": 786,
+          "prompt_tokens": 684,
+          "target_tokens": 101,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 683
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0018:intervention_data:rewrite",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0018:intervention_data:rewrite",
+          "sequence_tokens": 794,
+          "prompt_tokens": 653,
+          "target_tokens": 140,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"V",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 652
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0019:intervention_data:patch",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              684
+            ],
+            "runtime_shape": [
+              1,
+              684
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0019:intervention_data:patch",
+          "sequence_tokens": 787,
+          "prompt_tokens": 684,
+          "target_tokens": 102,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"edits\": [{\"fields\": {\"",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 683
+      },
+      {
+        "dataset": "intervention_val",
+        "id": "T030-syn-val-0019:intervention_data:rewrite",
+        "stratum": "equal_answer_swap",
+        "fields": {
+          "attention_mask": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "image_grid_thw": {
+            "equal": true,
+            "train_shape": [
+              1,
+              3
+            ],
+            "runtime_shape": [
+              1,
+              3
+            ],
+            "same_in_full_training_sequence": true
+          },
+          "input_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "mm_token_type_ids": {
+            "equal": true,
+            "train_shape": [
+              1,
+              653
+            ],
+            "runtime_shape": [
+              1,
+              653
+            ],
+            "same_prefix_in_full_training_sequence": true
+          },
+          "pixel_values": {
+            "equal": true,
+            "train_shape": [
+              988,
+              1536
+            ],
+            "runtime_shape": [
+              988,
+              1536
+            ],
+            "same_in_full_training_sequence": true
+          }
+        },
+        "stats": {
+          "id": "T030-syn-val-0019:intervention_data:rewrite",
+          "sequence_tokens": 795,
+          "prompt_tokens": 653,
+          "target_tokens": 141,
+          "image_grid_thw": [
+            [
+              1,
+              26,
+              38
+            ]
+          ]
+        },
+        "first_target": "{\"records\": [{\"entity\": \"Har",
+        "last_target_token_id": 248046,
+        "first_prediction_position": 652
+      }
+    ],
+    "scope": "One row per condition/split/corruption/mode/render-kind combination; exact tensor equality, not only template text."
+  },
+  "tiny_loss_gradient": {
+    "status": "PASS",
+    "sparse_ce": 5.481289386749268,
+    "hf_masked_full_ce": 5.481290340423584,
+    "max_gradient_absolute_difference": 0.0,
+    "nonzero_gradient_tensors": 15,
+    "frozen_parameters_with_gradients": [],
+    "target_module_count": 15,
+    "adapter_on_off_max_logit_difference": 0.06235376372933388,
+    "disable_context_restores_outputs_exactly": true,
+    "future_target_perturbation_checks": [
+      {
+        "changed_tokens_from_index": 5,
+        "unchanged_predecessor_prefix_max_logit_difference": 0.0
+      },
+      {
+        "changed_tokens_from_index": 6,
+        "unchanged_predecessor_prefix_max_logit_difference": 0.0
+      },
+      {
+        "changed_tokens_from_index": 7,
+        "unchanged_predecessor_prefix_max_logit_difference": 0.0
+      }
+    ],
+    "scope": "Tiny float32 CPU Qwen3.5 with frozen prefix and non-reentrant checkpointing; not an actual 9B GPU replay."
+  },
+  "checkpoint_loading": {
+    "status": "PASS",
+    "conditions": {
+      "ordinary_data": {
+        "saved_tensor_count": 124,
+        "loaded_tensor_count": 124,
+        "all_tensors_exact_after_dtype_conversion": true,
+        "all_saved_lora_tensors_nonzero": true,
+        "tensor_norm_min": 0.01960785873234272,
+        "tensor_norm_max": 1.6936085224151611,
+        "active_layers": 62,
+        "named_activation_and_disable_context_pass": true,
+        "saved_dtypes": [
+          "torch.float32"
+        ],
+        "loaded_dtypes": [
+          "torch.float32"
+        ]
+      },
+      "intervention_data": {
+        "saved_tensor_count": 124,
+        "loaded_tensor_count": 124,
+        "all_tensors_exact_after_dtype_conversion": true,
+        "all_saved_lora_tensors_nonzero": true,
+        "tensor_norm_min": 0.018240541219711304,
+        "tensor_norm_max": 1.6918058395385742,
+        "active_layers": 62,
+        "named_activation_and_disable_context_pass": true,
+        "saved_dtypes": [
+          "torch.float32"
+        ],
+        "loaded_dtypes": [
+          "torch.float32"
+        ]
+      }
+    },
+    "different_tensors_between_conditions": 124,
+    "target_module_count": 62,
+    "target_modules_per_layer": {
+      "24": 8,
+      "25": 8,
+      "26": 8,
+      "27": 7,
+      "28": 8,
+      "29": 8,
+      "30": 8,
+      "31": 7
+    },
+    "scope": "Actual T030 checkpoint tensors loaded via the runtime PeftModel.from_pretrained/load_adapter APIs into the exact architecture and target shapes; base weights are CPU expanded placeholders/meta, so this verifies serialization/name mapping, not 9B logits."
+  },
+  "training_data": {
+    "datasets": {
+      "ordinary_data": {
+        "rows": 256,
+        "unique_images": 128,
+        "record_count_distribution": {
+          "2": 256
+        },
+        "corruption_counts_rows": {
+          "clean": 64,
+          "random_answer_changing": 192
+        },
+        "actual_changed_fields_one_per_source": {
+          "value": 96
+        },
+        "actually_changed_record_ids_one_per_source": {
+          "r0": 96
+        },
+        "patch_operation_counts": {
+          "update": 96
+        },
+        "program_corruption_counts_one_per_source": {
+          "difference:clean": 16,
+          "sum:clean": 16,
+          "difference:random_answer_changing": 64,
+          "sum:random_answer_changing": 32
+        }
+      },
+      "intervention_data": {
+        "rows": 256,
+        "unique_images": 128,
+        "record_count_distribution": {
+          "2": 256
+        },
+        "corruption_counts_rows": {
+          "clean": 64,
+          "neighbor_entity": 64,
+          "year_mismatch": 64,
+          "equal_answer_swap": 64
+        },
+        "actual_changed_fields_one_per_source": {
+          "value": 128
+        },
+        "actually_changed_record_ids_one_per_source": {
+          "r0": 96,
+          "r1": 32
+        },
+        "patch_operation_counts": {
+          "update": 128
+        },
+        "program_corruption_counts_one_per_source": {
+          "difference:clean": 16,
+          "sum:clean": 16,
+          "difference:neighbor_entity": 32,
+          "difference:year_mismatch": 32,
+          "sum:equal_answer_swap": 32
+        }
+      },
+      "ordinary_val": {
+        "rows": 48,
+        "unique_images": 24,
+        "record_count_distribution": {
+          "2": 48
+        },
+        "corruption_counts_rows": {
+          "clean": 12,
+          "random_answer_changing": 36
+        },
+        "actual_changed_fields_one_per_source": {
+          "value": 18
+        },
+        "actually_changed_record_ids_one_per_source": {
+          "r0": 18
+        },
+        "patch_operation_counts": {
+          "update": 18
+        },
+        "program_corruption_counts_one_per_source": {
+          "difference:clean": 3,
+          "sum:clean": 3,
+          "difference:random_answer_changing": 12,
+          "sum:random_answer_changing": 6
+        }
+      },
+      "intervention_val": {
+        "rows": 48,
+        "unique_images": 24,
+        "record_count_distribution": {
+          "2": 48
+        },
+        "corruption_counts_rows": {
+          "clean": 12,
+          "neighbor_entity": 12,
+          "year_mismatch": 12,
+          "equal_answer_swap": 12
+        },
+        "actual_changed_fields_one_per_source": {
+          "value": 24
+        },
+        "actually_changed_record_ids_one_per_source": {
+          "r0": 18,
+          "r1": 6
+        },
+        "patch_operation_counts": {
+          "update": 24
+        },
+        "program_corruption_counts_one_per_source": {
+          "difference:clean": 3,
+          "sum:clean": 3,
+          "difference:neighbor_entity": 6,
+          "difference:year_mismatch": 6,
+          "sum:equal_answer_swap": 6
+        }
+      }
+    },
+    "train_validation_image_hash_overlap": [],
+    "real_page_count_distribution": {
+      "1": 8,
+      "3": 13,
+      "5": 7,
+      "2": 11,
+      "4": 15,
+      "6": 2
+    },
+    "real_draft_record_count_distribution": {
+      "3": 6,
+      "8": 20,
+      "0": 21,
+      "5": 2,
+      "4": 5,
+      "6": 1,
+      "1": 1
+    },
+    "training_logs": {
+      "ordinary_data": {
+        "updates": 64,
+        "samples": 256,
+        "distinct_samples": 256,
+        "first_8_mean_loss": 0.23725418938556686,
+        "last_8_mean_loss": 0.020029431287184707,
+        "all_steps_nonzero_gradient_norm": true,
+        "target_tokens": 23621
+      },
+      "intervention_data": {
+        "updates": 64,
+        "samples": 256,
+        "distinct_samples": 256,
+        "first_8_mean_loss": 0.18883247958729044,
+        "last_8_mean_loss": 0.023271828777978953,
+        "all_steps_nonzero_gradient_norm": true,
+        "target_tokens": 25166
+      }
+    },
+    "observed_coverage_limits": [
+      "All supervised source images are one synthetic page with exactly two records, IDs r0/r1, physical page 1.",
+      "Only value fields are corrupted; entity/time/metric/unit/evidence are already correct and copied to targets.",
+      "No add/delete operations, derived-result rows, missing evidence, wrong physical pages or inconsistent duplicate rows appear in training.",
+      "Ordinary nonclean examples always edit r0. Intervention equal-answer swaps always use sum, and neighbor/year errors use difference.",
+      "The two rows for each image (patch and rewrite) occur in training; 256 rows are 128 distinct source images and one epoch.",
+      "No benchmark facts or answers are supplied to synthetic generation; training/validation image hashes are disjoint."
+    ],
+    "interpretation": "Coverage and operation-label correlations are measured facts. Whether the model exploits a text-only shortcut or ignores images requires a blank/shuffled-image inference probe; low training CE alone cannot establish visual grounding or broad generalization."
+  },
+  "cuda_initialized": false,
+  "status": "PASS"
+}

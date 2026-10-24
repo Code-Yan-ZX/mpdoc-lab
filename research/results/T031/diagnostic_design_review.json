@@ -1,0 +1,372 @@
+{
+  "schema_version": "T031_independent_diagnostic_design_review_v1",
+  "status": "DESIGN_REVIEW_ONLY_NOT_EXECUTED",
+  "scope": "Read-only T030 evidence and CPU-only checks; no GPU, no judge/API, no training; T030 is immutable.",
+  "source_bindings": {
+    "research/results/T030/freeze.json": "2019ad08dc8b90aa280e09d9842ca5dacac511405ce87a130d1c943339b831f3",
+    "research/results/T030/results.jsonl": "0fe7ecabff84ae0624f065d3ecbd70cc02c287ce0621f8cf5037ba9e2a0f6383",
+    "research/results/T030/drafts.jsonl": "7af5822fd87724c530ae89133d5f7a6a0b5d232d26eea81f782de7dea9b4b4ba",
+    "research/results/T030/synthetic_results.jsonl": "23f19d87994579644910498060f011ffcc5ef5616fda8d5da2254a0c468a5f0d",
+    "research/results/T030/analysis.json": "1ab3081841d7a6226210d95f381797b1a3eff2217a6aa45672ccbd5c45dd5a59",
+    "src/t030/core.py": "e956851c3b9f5ae5b5b0e03ed9a4a3d6ee8c30e103acbaf5aa6ec76e7cdf04ad",
+    "src/t030/runtime.py": "d2366d9e840935611c66f546bd07875cdd878694c1f233a58786bd4b97317003",
+    "src/t030/train.py": "48b5f1931d3c5713f0a818e01f8228b96a1d490dfe7f9187facb8838ad2c21a9"
+  },
+  "established_observations": {
+    "confirm_patch_per_condition": {
+      "count": 48,
+      "valid_noop": 47,
+      "common_extraction_failure": 1,
+      "preserved_original_answer": 48,
+      "correct": 32
+    },
+    "synthetic_patch_recovery": {
+      "ordinary": "11/24",
+      "intervention": "19/24"
+    },
+    "synthetic_rewrite_recovery": {
+      "ordinary": "24/24",
+      "intervention": "24/24"
+    },
+    "training_target_structure": {
+      "records_per_target": 2,
+      "patch_targets_per_condition": 128,
+      "clean_noop_targets_per_condition": 32,
+      "ordinary_update_operations": 96,
+      "intervention_update_operations": 128,
+      "add_operations": 0,
+      "delete_operations": 0
+    },
+    "cpu_checkpoint_check": {
+      "ordinary_nonzero_lora_B": "62/62",
+      "intervention_nonzero_lora_B": "62/62",
+      "tensors_per_adapter": 124,
+      "implication": "Rules out an all-zero saved adapter; does not prove correct GPU activation or causal usefulness."
+    },
+    "scientific_limit": "The two training arms both have correct-record supervision. Their contrast is the corruption-mixture package, not answer-only versus edge-supervised learning."
+  },
+  "recommended_fixed_real_cases": [
+    {
+      "sample_id": "mmlb-0120",
+      "case_id": "mmlb-0120:s1c1p0",
+      "why": "Simple one-page country/age value mismatch; three records including a derived conclusion; UPDATE alone can repair the operands.",
+      "record_count": 3,
+      "physical_pages_in_order": [
+        5
+      ],
+      "method_input_sha256": "b9edafc2606be40c8ff32c096e29b1d92334261f81279e8cba539f74dafc1297",
+      "draft_records_sha256": "02ebc8789f0a7b3c3641bd4ecb16eacdf71a565ef0884600f8bb31261c38bed4"
+    },
+    {
+      "sample_id": "mmlb-0547",
+      "case_id": "mmlb-0547:sdp",
+      "why": "Eight-record table/configuration case; small printed loss-condition/AP50 labels; separates visual reading from a long mixed ledger.",
+      "record_count": 8,
+      "physical_pages_in_order": [
+        13,
+        9,
+        21
+      ],
+      "method_input_sha256": "9c700fb1a9c6e2ae4b4168b8c768f03583377985be410fefe5ff166c0053b798",
+      "draft_records_sha256": "4a27b8e0431c5c94cc643e1963015d4097d942751fd347f50c17f62901345193"
+    },
+    {
+      "sample_id": "mmlb-0214",
+      "case_id": "mmlb-0214:sd",
+      "why": "Eight repeated age-group facts, two images, and draft printed page 8 versus supplied physical pages 10/13; do not silently fix provenance in any input.",
+      "record_count": 8,
+      "physical_pages_in_order": [
+        10,
+        13
+      ],
+      "method_input_sha256": "aadbc405a619cce1cbb474e2add9e3d9c4f4f6bc0108aa6ae5b8810db5cc6c15",
+      "draft_records_sha256": "9dc91c8eacf7968db8f72f1dc83b48aa2f9d756c7970cbe93b85d94686234764"
+    },
+    {
+      "sample_id": "mmlb-0648",
+      "case_id": "mmlb-0648:sdp",
+      "why": "Natural equal-answer omission; original final answer is correct while intermediate set membership is incomplete. It is not a clean NOOP control or a uniquely ADD-required example.",
+      "record_count": 8,
+      "physical_pages_in_order": [
+        6,
+        8,
+        9,
+        10
+      ],
+      "method_input_sha256": "61e72134e97a3b35ea58a734572d6144e925f529924f34346497b8c6e922b5c9",
+      "draft_records_sha256": "313a086a34fe852d21f96b288c5809423c8fc8a6805a678575e9346e40b6b81a"
+    }
+  ],
+  "fixed_execution_contract": {
+    "models": [
+      "unadapted_base",
+      "ordinary_data",
+      "intervention_data"
+    ],
+    "matching": "Every tested input variant is identical across all three model conditions, including images/order, draft, question, tokenizer/template, greedy settings, and kernel environment.",
+    "generation": "Use T030 native thinking=False, temperature=0/greedy, seed, model/checkpoint SHA and patch parser. Keep baseline max_new_tokens=2048. No merger calls: evaluate intermediate repairs directly.",
+    "readout": "Keep natural unconstrained greedy text, parse validity, applied ledger, exact touched fields, evidence support, and all extra/wrong edits. Invalid IDs are separate from factual reading failure.",
+    "evaluation_only": "Freeze original-page fact annotations separately before new generation. Never send gold values, corrected draft, reference answer, mechanism-review text, or target patch to the repair model.",
+    "historical_reuse": "Eight baseline ordinary/intervention greedy outputs may be reused only after exact content/config/image/adapter/environment equivalence is checked and their original T030 fingerprints are retained. Call these historical references, not newly executed T031 requests. New probability probes always have their own journal.",
+    "diagnostic_not_accuracy": "This selected four-case study locates bottlenecks. It cannot estimate real accuracy or safety, and 0648 is not a clean-ledger control."
+  },
+  "stage_0_cpu_and_instrumentation": [
+    "Verify adapter hashes/config target_modules against the instantiated module names, rank, checkpoint keys, dtype, and nonzero weights; record no missing/unexpected loading keys.",
+    "CPU-encode each fixed image set at 512^2 and 1024^2 max_pixels; save actual image_grid_thw, input token count, resize dimensions, and effective crop/resize path. 512^2 is an area cap, not a guaranteed 512-by-512 square image.",
+    "Before any quality interpretation, instrument active adapter and enabled/disabled flags inside the actual forward. For one fixed prefix, compare bare-base logits before attaching adapters with disabled-adapter logits after attachment; separately verify that ordinary/intervention have active low-rank contributions. A nonzero checkpoint alone is insufficient.",
+    "Keep the same FLA overlay for the main diagnosis. Only if a loading/kernel inconsistency is observed, perform a single paired reference-kernel check in a separate process; do not change all conditions post hoc."
+  ],
+  "stage_1_same_input_model_contrast": {
+    "input": "Original T030 patch prompt, original incorrect ledger, complete original image order, 512^2 area cap.",
+    "new_greedy_generations": 4,
+    "historical_greedy_references": 8,
+    "forced_prefix_forward_probes": 12,
+    "extra_loading_equivalence_forward_at_most": 1,
+    "contrasts": [
+      "Base repairs a field that both adapters leave wrong under identical input: adapter-caused suppression on that case, subject to activation checks.",
+      "Base and both adapters all NOOP: not evidence that the base cannot read; use a separate source-reading probe before assigning a visual bottleneck.",
+      "Intervention and ordinary change branch probability but not greedy output: changed action propensity below the decoding threshold, not successful repair.",
+      "Bit-identical base/adapter outputs alone do not prove a loading bug; compare logits and active-layer contributions. A meaningful logit difference rules out that narrow explanation."
+    ]
+  },
+  "stage_2_one_factor_star_bridges": [
+    {
+      "name": "resolution_only",
+      "cases": [
+        "mmlb-0120",
+        "mmlb-0547"
+      ],
+      "change": "Increase max_pixels from 512^2 to 1024^2; keep page files/order, full draft and prompt byte-identical. No oracle crop or page removal.",
+      "models": "all three",
+      "new_greedy_at_most": 6,
+      "prefix_forward_at_most": 6,
+      "interpretation": "Recovery of exact visible labels/values supports a resolution bottleneck for this input; more visual tokens also change computation, so do not call it a budget-matched efficacy win."
+    },
+    {
+      "name": "ledger_redundancy_only",
+      "cases": [
+        "mmlb-0120",
+        "mmlb-0214"
+      ],
+      "change": "0120: preserve its three original records and append five exact content duplicates of r0/r1 with deterministic new IDs, reaching eight. 0214: retain original r0/r1 unchanged and omit six redundant aliases; do not correct values, evidence, or page 8. Freeze transformed JSON before GPU.",
+      "models": "all three",
+      "new_greedy_at_most": 6,
+      "prefix_forward_at_most": 6,
+      "interpretation": "Opposite-direction redundancy interventions test representation burden. They do not isolate an eight-record hard capacity or prove the entire semantic-complexity explanation; label aliases/content repetition are part of this treatment."
+    },
+    {
+      "name": "conservative_clause_only",
+      "cases": [
+        "mmlb-0120",
+        "mmlb-0547"
+      ],
+      "change": "Delete only the exact REPAIR_COMMON sentence: If a fact cannot be verified, leave it unchanged. Keep all other correction/evidence/preservation instructions, the full original draft, and 512^2 images unchanged.",
+      "models": "all three",
+      "new_greedy_at_most": 6,
+      "prefix_forward_at_most": 6,
+      "interpretation": "A factual repair with this sole text change supports prompt sensitivity. More edits alone is not improvement; count unsupported edits. No general preservation/safety claim is possible without a later separate clean real control."
+    }
+  ],
+  "stage_3_capability_bridge_if_patch_still_fails": {
+    "cases": [
+      "mmlb-0120",
+      "mmlb-0547"
+    ],
+    "models": "all three",
+    "new_greedy_at_most": 6,
+    "change": "Same original question and 512^2 images, no draft. Request the observed row/column labels and values needed by the question. Do not insert the correct values or a corrected ledger.",
+    "interpretation": "If source-only reading is correct while patch remains NOOP, the model has demonstrated relevant perceptual capability in this easier interface; repair conditioning/policy remains a candidate bottleneck. This changes the task and removes the ledger, so it is a capability diagnostic, not a single-factor causal estimate or a real repair success.",
+    "unresolved": "Failure on source-only reading is not proof of intrinsic base inability. Record whether 1024^2 reading has actually been tested before claiming a resolution-independent limitation."
+  },
+  "operation_coverage_boundary": {
+    "known": "Training contains no ADD or DELETE targets and only two records per example.",
+    "cannot_conclude": "This absence is not sufficient to explain pure UPDATE cases such as 0120. Current 0648 represents some paper membership inside evidence prose, so omission can also be addressed by UPDATE; it is not an operation-identifiable ADD/DELETE probe.",
+    "minimal_use_of_0648": "Inspect natural repair outputs and optional source-only enumeration of the visible relevant paper sets. At most three extra source-enumeration generations, one per model, with no supplied missing-paper names.",
+    "what_would_establish_training_causality": "A later separately authorized matched operation-coverage training ablation, holding difficulty/records/visuals fixed. Do not infer this causal effect from inference-only probes.",
+    "do_not_do": "Do not replace the original 0648 ledger with gold atoms/counts and report the resulting success as natural repair. Any synthetic missing-record probe must be separately labeled as synthetic capacity testing."
+  },
+  "probability_probe": {
+    "main_measure": "At a frozen teacher-forced assistant prefix ending immediately after the edits list opening, sum next-token probability over tokens whose context-decoded continuation, after leading whitespace, begins with ] (close/no edit) versus { (open an edit). Report both masses, other/whitespace-only mass, and log P(close)-log P(open).",
+    "prefix": "{\"edits\": [",
+    "tokenization_rule": "Construct and save exact prefix token IDs with the same assistant template. Classify all vocabulary continuations in context; do not compare only one hand-picked ] token with one { token. Exclude whitespace-only tokens from both events and report their mass.",
+    "greedy_rule": "Separately report whether unconstrained greedy decoding actually chooses a valid NOOP or a supported edit. Conditional prefix probability is not the spontaneous probability of producing a repair.",
+    "verified_cpu_tokenization": {
+      "compact_noop_ids": [
+        4754,
+        290,
+        1159,
+        763,
+        64040
+      ],
+      "compact_noop_vs_edit_common_prefix_ids": [
+        4754,
+        290,
+        1159
+      ],
+      "common_prefix_decodes_to": "{\"edits",
+      "first_noop_branch_token": "\":",
+      "first_edit_branch_token": "\":[{\""
+    },
+    "consequence": "The first token of natural output and even the first differing token can mix punctuation/serialization with action. Calling either one a NOOP semantic margin is invalid.",
+    "robustness_budget": "If needed, repeat compact-prefix versus spaced-prefix on only 0120 across three models: at most three extra forward passes. Mark serialization sensitivity rather than silently choosing the favorable prefix.",
+    "limitations": "Action-opening mass does not establish correct operand binding, correct ADD/DELETE choice, or calibrated uncertainty. Do not teacher-force a gold patch and call it unprompted recovery."
+  },
+  "budget_and_stopping": {
+    "minimum_stage_1": "4 new greedy generations + 12 prefix-scoring forwards + at most 1 bare/disabled loading-equivalence forward; eight baseline adapter greedy results reused as bound historical references.",
+    "maximum_main_plan": "28 new greedy generations (4 baseline +18 one-factor bridges +6 source-reading capability probes), 30 primary prefix forwards, and at most 1 loading-equivalence forward. Optional 0648 enumeration adds at most3 greedy; optional spacing robustness adds at most3 forwards. No merger or judge calls.",
+    "staged_policy": "Freeze case selection, transforms, evaluated fields, branch order and all caps before GPU. Run stage1 first. A loading/activation failure stops quality interpretation. Choose any subsequent subset by a prespecified hypothesis rule; mark every unrun factor untested rather than ruling it out. Always show failed as well as successful probes.",
+    "no_adaptive_training": "No retraining, new cases, combined resolution+prompt+ledger changes, or full-dataset run inside this diagnostic. Root must freeze T031 before model calls."
+  },
+  "decision_boundaries": [
+    "Base succeeds and adapter fails on identical inputs with loading verified: improve or reconsider the fine-tuning recipe before blaming pixel resolution or the foundation model.",
+    "Only resolution intervention recovers source facts: prioritize perceptual input quality; this does not validate intervention supervision.",
+    "Only redundancy or conservative-clause intervention restores supported edits: prioritize representation/action-policy mismatch, then validate on a new frozen repair/control set.",
+    "Synthetic learned repair plus correct source reading but persistent real NOOP: evidence of transfer/interface failure in this implementation, not lack of all binding capability.",
+    "All tested capability/bridge paths fail: stop this version; state the tested conditions and residual untested causes. Do not claim theoretical impossibility or a uniquely identified ADD/DELETE training cause."
+  ],
+  "executed_by_reviewer": {
+    "gpu_calls": 0,
+    "api_calls": 0,
+    "model_weight_loading": "CPU adapter tensors only; no base model weights loaded",
+    "cpu_checks": [
+      "T030 source and result inspection",
+      "adapter nonzero-LoRA-B inspection",
+      "training operation/record counts",
+      "local tokenizer branch boundaries",
+      "final T031 plan/reference equality",
+      "counterfactual source reconstruction and changed-pixel locality",
+      "isolated overlay wrapper switch/restore without CUDA"
+    ],
+    "t030_files_modified": false
+  },
+  "latest_root_proposal_review": {
+    "proposal": "64-new-greedy ceiling: five real cases with base/intervention full/subset by512^2/1024^2; compact/manual-source/forced-nonempty; eight synthetic image counterfactuals; four fixed original-input FLA/reference anchors.",
+    "status": "PREFLIGHT_PASS_PENDING_ROOT_FREEZE",
+    "fixed_real_errors": [
+      "mmlb-0120",
+      "mmlb-0214",
+      "mmlb-0547"
+    ],
+    "fixed_real_controls": [
+      "mmlb-0007",
+      "mmlb-0029"
+    ],
+    "control_comment": "0007 and0029 have previously visually checked correct operand bindings. Distinguish harmless provenance/redundancy edits from corrupting a correct operand; not every nonempty patch is a false factual repair.",
+    "budget": {
+      "main_factorial_logical": 40,
+      "historical_intervention_full_512_references": 5,
+      "main_new_greedy": 35,
+      "compact_new_greedy": 6,
+      "manual_source_new_greedy": 6,
+      "forced_nonempty_new_greedy": 5,
+      "synthetic_counterfactual_new_greedy": 8,
+      "total_new_greedy_cap": 64,
+      "max_new_tokens_per_new_generation": "1024 main;128 kernel anchors",
+      "additional_probability_forwards": {
+        "global_persistent_cap": 74,
+        "unique_request_keys_in_final_plan": 63,
+        "generated_calls_counted_separately": true
+      },
+      "kernel_anchor_new_greedy": 4
+    },
+    "accepted": [
+      "The full/subset by resolution factorial provides within-case resolution contrasts at both ledger variants, and exposes interactions.",
+      "Historical2048-cap stop9-token NOOP results may be displayed as original output references, with explicit caps and source fingerprints; do not label them executed1024-cap requests.",
+      "Two correct-operand controls help interpret induced editing; forced-nonempty remains a conditional capacity test, never autonomous repair or a proposed method improvement.",
+      "No final merge is needed for this diagnostic; inspect source-supported intermediate records and side effects, retaining parse failure and factual reading as separate outcomes."
+    ],
+    "causal_limits_and_required_readouts": [
+      "Exact subset preserves selected original records byte-for-byte, but removes manually selected irrelevant/derived/repeated records. It estimates a representation-selection package, not pure record count or an eight-record architectural cap.",
+      "Compact fields change evidence wording and, for0214, the date representation. They do not isolate prompt conservatism or only token length. The current proposal contains no one-sentence conservative-prompt intervention; leave that specific cause untested.",
+      "Manual source text supplies human relevance selection, text reading, and label/value interpretation. Success means recovery conditional on this evidence oracle; it does not uniquely identify OCR, visual resolution, or the model independently performing visual binding.",
+      "Without ordinary-adapter real compact/oracle generations, only original full512 inputs have all three model outcomes. Do not attribute a real-bridge difference uniquely to intervention versus ordinary training.",
+      "ADD/DELETE absence is established training coverage, not an identified cause of NOOP in UPDATE-only probes. The current real cases do not test unique ADD/DELETE necessity.",
+      "Log every finished/truncated generation, raw text, valid patch, actual source fact correction, and unsupported collateral edit. A larger nonempty rate or forced grammar validity alone is not success.",
+      "Probability of opening an edit must be evaluated before the forced opening brace. Log actual conditional prefix token IDs and ]/{/other mass. Post-brace generation cannot estimate the probability of choosing to edit.",
+      "Record effective grid/token counts and loading/active-adapter observations before judging model quality.1024^2 is an image area intervention and may raise resource use."
+    ],
+    "synthetic_counterfactual_review": {
+      "fixed_sources": [
+        "T030-syn-val-0001",
+        "T030-syn-val-0006",
+        "T030-syn-val-0012",
+        "T030-syn-val-0018"
+      ],
+      "conditions": [
+        "ordinary_data",
+        "intervention_data"
+      ],
+      "input_lock": "Original question, draft records, evidence wording, IDs, labels, prompt and all unmodified source cells must remain exact. Only the visual r0-source value changes; new image SHA must enter request/cache fingerprints.",
+      "fresh_value_rule": "Choose and freeze a new integer within the original range, absent from all12 original source values and all draft values. This makes copying or swapping old draft values insufficient.",
+      "bar_chart_rule": "val0001 is a bar chart: r0=162, unchanged maximum174. Preserve original axis limits, layout, every other bar/label, and legend; alter only the targeted bar height and its value label. Do not auto-rescale all bars after changing the source value.",
+      "expected_ledger": "Use new r0 source truth and unchanged r1 source truth. In the original swapped-draft case r1 is still wrong and must still be repaired; unchanged r1 source does not imply KEEP the original draft r1.",
+      "outcomes": "Report whether output follows the new r0 value, whether r1 remains/reaches its original source truth, whether the whole counterfactual ledger is valid, and all collateral edits. Score exact counterfactual bindings, not just changed output.",
+      "interpretation": "A source-value-following change demonstrates a causal image effect for that fixed input. Unchanged stale repair establishes image insensitivity in that probe, consistent with a shortcut but not uniquely proving sum-to-swap as the internal mechanism. Four sources cannot quantify general visual grounding.",
+      "T030_scope_correction": "The observed synthetic advantage by itself did not prove learned edge semantics. Operation/corruption correlations can permit a data-generation shortcut."
+    },
+    "read_only_checks": {
+      "all_exact_subset_rows_preserve_original_records": true,
+      "checked_candidate_ids": [
+        "mmlb-0017:sd:exact_subset",
+        "mmlb-0214:sd:exact_subset",
+        "mmlb-0379:sd:exact_subset",
+        "mmlb-0120:s1c1p0:exact_subset",
+        "mmlb-0547:sdp:exact_subset",
+        "mmlb-0007:sd:exact_subset",
+        "mmlb-0029:sdp:exact_subset"
+      ],
+      "0120_oracle_visual_check": "PASS: all eight values and colors match original image; requested30-49 values72 and35.",
+      "0214_oracle_visual_check": "PASS after eight distractor-cell corrections; target age values46/39 remain correct. Targeted imperative correction sentence removed.",
+      "0547_oracle_visual_check": "PASS after Table3 final-row deltaAP50 corrected to-1.4. Table3 learned/learned/learned deltaAP50=-0.9 was already correct; reviewer retracted earlier wrong-column suggestion of-1.0. Table4 target labels/values remain correct."
+    },
+    "required_oracle_corrections": {
+      "mmlb-0214": [
+        "Hispanic total disapprove69, not63",
+        "HS or less row49|36|30|43",
+        "Dem Cons/Mod strongly approve5, not6",
+        "White evangelical Protestant row20|13|56|72",
+        "White mainline Protestant strongly approve40, not27",
+        "Black Protestant total approve13, not8"
+      ],
+      "mmlb-0547": [
+        "Resolved: Table3 none/sine-at-attn/learned-at-attn row deltaAP50=-1.4, not-1.3.",
+        "Reviewer correction: Table3 learned/learned/learned deltaAP50 stays-0.9; the earlier proposed-1.0 was a mistaken read of the AP column."
+      ],
+      "status": "ALL_RESOLVED_BEFORE_FREEZE"
+    },
+    "transcription_instruction_note": "Resolved:0214 targeted imperative removed. Oracle still includes human binding interpretation and is not pure OCR.",
+    "protocol_review_pending": "Final protocol and final plan reviewed on CPU; no blocking execution issue found. Root must create immutable freeze before GPU, binding model, adapters, overlay, plan, source and images. No T031 GPU/API call was made by this reviewer.",
+    "final_execution_preflight": {
+      "status": "PASS",
+      "scope": "CPU source, fixed inputs, invocation boundaries, and local kernel switching; does not assert future GPU outcomes or a freeze that has not yet been created.",
+      "source_hashes": {
+        "src/t031/diagnose.py": "0193b795490eb5f92c078ddece3971bccad53be0364dc25e4c4c234a1bf97eda",
+        "research/protocols/T031_failure_diagnosis.md": "8b0d0112cba649e60e9cc9108182aba76f608b5862e7d06333edf03d6f9bce0f",
+        "research/results/T031/plan.json": "7943c78323dde218c55ac9981b2b477d92fe62b7da24fd3364fae57a8b443524",
+        "research/results/T031/bridge_candidates.jsonl": "ab7ab484bf8c17d515947870104ce18bf126a7a770951eab0cae1db7287fcbb5",
+        "research/results/T031/data_shift_audit.json": "98dba647c2e0cbd548402624abdf7f30f66cc6b8c2b6d5065923f19415ba9ac1",
+        "research/results/T031/training_audit.json": "539f3bc3be0cf5bf20b19d51d7548b9407e1f3df303c9e1c12632bc718d738e1",
+        "research/results/T031/counterfactual_sources.json": "02ec104d22721b78667bd0b8d9146eb455bc4b74791558cbe19d091534a32568",
+        "research/results/T031/runner_cpu_smoke.json": "43b6a526e432bafb966535bb993af546441ce0f60982c800cc82515484d092dc"
+      },
+      "checks": [
+        "69 unique jobs,64 new greedy generations,5 historical full512 intervention references;63 distinct prefix keys; zero existing generation invocations at review.",
+        "All five reference prompts, complete image objects/order, adapter names, and max_pixels exactly match T030 journal specs. Original2048-cap outputs finished stop below1024; original fingerprints retained.",
+        "All four counterfactual source images reconstruct exactly from manifests. Each changes precisely one source cell; r1, labels and metadata stay identical. All model prompts and drafts remain original.",
+        "Independent image differences stay inside target cell/bar-plus-value-label bounds. Bar val0001 maximum and axis are unchanged; changes162→68,156→12,119→77,55→93.",
+        "Overlay CPU imports bind chunk/recurrent wrappers to FLA implementations;inspect.unwrap selects original PyTorch functions; context exit restores both original wrappers; CUDA remains uninitialized.",
+        "Forced prefix tokens are appended to all sequence masks and decoded continuation is prefixed back before JSON parsing; fixed action score is taken before the forced opening brace. Token classes are disjoint and handle padded vocabulary IDs.",
+        "prefix_invocations and generation_invocations persist before GPU forwards; caps74/64 include resume. Failed or unsettled journal events refuse automatic rerun.",
+        "Base uses disable_adapter within same model; adapted calls select named adapter. All real images retain original page order; evaluation-only expected records/oracle text are excluded except explicit oracle treatment.",
+        "Current protocol correctly separates artificial source-text and forced-prefix capacity from autonomous repair; no merger or judge; original T030 source/data/results untouched."
+      ],
+      "nonblocking_limits": [
+        "Full versus subset includes manual relevance selection; compact changes fields/evidence; these do not isolate record count or a conservative prompt sentence.",
+        "Synthetic visual sensitivity in four sources can establish image dependence on those probes, not uniquely identify or exclude sum-to-swap shortcuts.",
+        "Kernel numerical agreement and actual active-adapter effect still require planned GPU anchor/probability outputs; CPU identity/loading checks alone are not numerical equivalence.",
+        "The64 cap counts new greedy calls, not prefix forwards. Logical reused responses still incur planned new prefix scoring."
+      ]
+    }
+  },
+  "current_executable_plan": "latest_root_proposal_review; preceding staged proposal is retained as an earlier review suggestion, not an additional execution budget."
+}

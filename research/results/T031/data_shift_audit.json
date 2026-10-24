@@ -1,0 +1,1190 @@
+{
+  "schema_version": "T031.data_shift_audit.v1",
+  "status": "CPU-only file/image review; no API, GPU, training, or T030 mutation.",
+  "sources": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/case_candidates.jsonl": "ee229524cd014dfcf5a0b597b088fdd9e04b9d9d255aa8e514ca0d801e70fc12",
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/drafts.jsonl": "7af5822fd87724c530ae89133d5f7a6a0b5d232d26eea81f782de7dea9b4b4ba",
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/results.jsonl": "0fe7ecabff84ae0624f065d3ecbd70cc02c287ce0621f8cf5037ba9e2a0f6383",
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/generation_responses.jsonl": "a965a4eacb0b76bcaa1ba433014f9fdb16a9625779308ee0fe20b790864b42c8",
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl": "4883dad79930e1db47b04f334abdd85b41f8a82c163c82063d882ec2fa7d8dda",
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl": "7c6f537d072d986b484f7747dcce387ce769be5f26a59702c1730569286523f6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T030/synthetic_results.jsonl": "23f19d87994579644910498060f011ffcc5ef5616fda8d5da2254a0c468a5f0d"
+  },
+  "real_common_input": {
+    "cases": 56,
+    "records": 215,
+    "records_per_case_histogram": {
+      "3": 6,
+      "8": 20,
+      "0": 21,
+      "5": 2,
+      "4": 5,
+      "6": 1,
+      "1": 1
+    },
+    "records_per_case": {
+      "n": 56,
+      "min": 0,
+      "median": 3.5,
+      "mean": 3.839286,
+      "max": 8
+    },
+    "nonempty_records_per_case": {
+      "n": 35,
+      "min": 1,
+      "median": 8,
+      "mean": 6.142857,
+      "max": 8
+    },
+    "empty_or_placeholder_fields": {
+      "entity": 0,
+      "time": 140,
+      "metric": 11,
+      "value": 2,
+      "unit": 128,
+      "page": 31,
+      "evidence": 0
+    },
+    "field_character_lengths": {
+      "entity": {
+        "n": 215,
+        "min": 2,
+        "median": 13,
+        "mean": 13.376744,
+        "max": 47
+      },
+      "time": {
+        "n": 215,
+        "min": 0,
+        "median": 0,
+        "mean": 3.855814,
+        "max": 26
+      },
+      "metric": {
+        "n": 215,
+        "min": 0,
+        "median": 10,
+        "mean": 14.72093,
+        "max": 71
+      },
+      "value": {
+        "n": 215,
+        "min": 0,
+        "median": 4,
+        "mean": 9.088372,
+        "max": 78
+      },
+      "unit": {
+        "n": 215,
+        "min": 0,
+        "median": 0,
+        "mean": 1.562791,
+        "max": 17
+      },
+      "page": {
+        "n": 215,
+        "min": 0,
+        "median": 1,
+        "mean": 1.27907,
+        "max": 3
+      },
+      "evidence": {
+        "n": 215,
+        "min": 4,
+        "median": 48,
+        "mean": 54.869767,
+        "max": 151
+      }
+    },
+    "scalar_numeric_values": 129,
+    "numeric_value_repeated_in_evidence": 94,
+    "year_in_evidence_absent_from_time": 13,
+    "duplicate_semantic_records": 8,
+    "empty_ledger_non_NA_cases": [
+      "mmlb-0281:sdp",
+      "mmlb-1078:sd",
+      "mmlb-0064:sd",
+      "mmlb-0104:sdp",
+      "mmlb-0179:sdp",
+      "mmlb-0210:sdp",
+      "mmlb-0240:sdp",
+      "mmlb-0303:sd",
+      "mmlb-0399:sdp",
+      "mmlb-0600:sdp"
+    ],
+    "parse_errors": [
+      {
+        "case_id": "mmlb-0104:sdp",
+        "error": "Invalid physical page"
+      }
+    ],
+    "strata": {
+      "known_binding_error": 1,
+      "development_mixed": 7,
+      "natural_binding_error": 12,
+      "correct_numeric_control": 24,
+      "not_answerable_control": 12
+    },
+    "images_per_case": {
+      "n": 56,
+      "min": 1,
+      "median": 3.0,
+      "mean": 3.142857,
+      "max": 6
+    },
+    "question_chars": {
+      "n": 56,
+      "min": 35,
+      "median": 98.0,
+      "mean": 111.660714,
+      "max": 333
+    },
+    "patch_prompt_chars": {
+      "n": 56,
+      "min": 1225,
+      "median": 2095.5,
+      "mean": 2094.714286,
+      "max": 3570
+    },
+    "page_not_in_supplied_physical_pages": [
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r0",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r1",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r2",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r3",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r4",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r5",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r6",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0214:sd",
+        "record_id": "r7",
+        "page": 8,
+        "actual_pages": [
+          10,
+          13
+        ]
+      },
+      {
+        "case_id": "mmlb-0363:sd",
+        "record_id": "r0",
+        "page": 15,
+        "actual_pages": [
+          16,
+          17,
+          18,
+          22
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r0",
+        "page": 22,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r1",
+        "page": 22,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r3",
+        "page": 22,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r4",
+        "page": 22,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r5",
+        "page": 23,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r6",
+        "page": 23,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0379:sd",
+        "record_id": "r7",
+        "page": 23,
+        "actual_pages": [
+          2,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "case_id": "mmlb-0096:sdp",
+        "record_id": "r1",
+        "page": 7,
+        "actual_pages": [
+          9,
+          10,
+          3
+        ]
+      },
+      {
+        "case_id": "mmlb-0096:sdp",
+        "record_id": "r2",
+        "page": 8,
+        "actual_pages": [
+          9,
+          10,
+          3
+        ]
+      },
+      {
+        "case_id": "mmlb-0221:sdp",
+        "record_id": "r0",
+        "page": 15,
+        "actual_pages": [
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r0",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r1",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r2",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r3",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r4",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r5",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r6",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0461:sdp",
+        "record_id": "r7",
+        "page": 1,
+        "actual_pages": [
+          22,
+          23,
+          21,
+          24
+        ]
+      },
+      {
+        "case_id": "mmlb-0501:sd",
+        "record_id": "r0",
+        "page": 20,
+        "actual_pages": [
+          5,
+          9,
+          14,
+          21
+        ]
+      },
+      {
+        "case_id": "mmlb-0501:sd",
+        "record_id": "r1",
+        "page": 20,
+        "actual_pages": [
+          5,
+          9,
+          14,
+          21
+        ]
+      },
+      {
+        "case_id": "mmlb-0501:sd",
+        "record_id": "r2",
+        "page": 20,
+        "actual_pages": [
+          5,
+          9,
+          14,
+          21
+        ]
+      },
+      {
+        "case_id": "mmlb-0501:sd",
+        "record_id": "r3",
+        "page": 20,
+        "actual_pages": [
+          5,
+          9,
+          14,
+          21
+        ]
+      },
+      {
+        "case_id": "mmlb-0501:sd",
+        "record_id": "r4",
+        "page": 20,
+        "actual_pages": [
+          5,
+          9,
+          14,
+          21
+        ]
+      },
+      {
+        "case_id": "mmlb-0576:sdp",
+        "record_id": "r0",
+        "page": 4,
+        "actual_pages": [
+          8,
+          9
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r1",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r2",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r3",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r4",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r5",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r6",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0637:sdp",
+        "record_id": "r7",
+        "page": 1,
+        "actual_pages": [
+          5,
+          15,
+          16,
+          20
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r0",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r1",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r2",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r3",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r4",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r5",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r6",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "case_id": "mmlb-0624:sdp",
+        "record_id": "r7",
+        "page": 1,
+        "actual_pages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "page_incompatibility_records": 48,
+    "page_incompatibility_cases": 10,
+    "repair_prompt_tokens": {
+      "n": 220,
+      "min": 509,
+      "median": 1319.5,
+      "mean": 1366.081818,
+      "max": 2345
+    },
+    "repair_prompt_tokens_note": "220 actual repair logical calls; 4 result rows for failed extraction0104 have no repair request. Tokens include image tokens."
+  },
+  "synthetic_unique_training_sources": {
+    "ordinary_data": {
+      "cases": 128,
+      "records": 256,
+      "records_per_case_histogram": {
+        "2": 128
+      },
+      "records_per_case": {
+        "n": 128,
+        "min": 2,
+        "median": 2.0,
+        "mean": 2,
+        "max": 2
+      },
+      "nonempty_records_per_case": {
+        "n": 128,
+        "min": 2,
+        "median": 2.0,
+        "mean": 2,
+        "max": 2
+      },
+      "empty_or_placeholder_fields": {
+        "entity": 0,
+        "time": 0,
+        "metric": 0,
+        "value": 0,
+        "unit": 0,
+        "page": 0,
+        "evidence": 0
+      },
+      "field_character_lengths": {
+        "entity": {
+          "n": 256,
+          "min": 3,
+          "median": 6.0,
+          "mean": 5.414062,
+          "max": 7
+        },
+        "time": {
+          "n": 256,
+          "min": 4,
+          "median": 4.0,
+          "mean": 4,
+          "max": 4
+        },
+        "metric": {
+          "n": 256,
+          "min": 10,
+          "median": 16.0,
+          "mean": 14.34375,
+          "max": 16
+        },
+        "value": {
+          "n": 256,
+          "min": 2,
+          "median": 2.0,
+          "mean": 2.417969,
+          "max": 3
+        },
+        "unit": {
+          "n": 256,
+          "min": 3,
+          "median": 6.0,
+          "mean": 5.710938,
+          "max": 8
+        },
+        "page": {
+          "n": 256,
+          "min": 1,
+          "median": 1.0,
+          "mean": 1,
+          "max": 1
+        },
+        "evidence": {
+          "n": 256,
+          "min": 29,
+          "median": 38.0,
+          "mean": 37.757812,
+          "max": 43
+        }
+      },
+      "scalar_numeric_values": 256,
+      "numeric_value_repeated_in_evidence": 0,
+      "year_in_evidence_absent_from_time": 0,
+      "duplicate_semantic_records": 0,
+      "source_deduplication": "patch row only; each source also has paired rewrite row",
+      "question_chars": {
+        "n": 128,
+        "min": 84,
+        "median": 160.0,
+        "mean": 135.882812,
+        "max": 169
+      },
+      "patch_prompt_chars": {
+        "n": 128,
+        "min": 1598,
+        "median": 1691.5,
+        "mean": 1675.171875,
+        "max": 1728
+      },
+      "target_operations": {
+        "update": 96
+      },
+      "actually_changed_target_fields": {
+        "value": 96
+      },
+      "syntactically_supplied_target_fields": {
+        "evidence": 96,
+        "page": 96,
+        "value": 96
+      },
+      "corruption_counts": {
+        "clean": 32,
+        "random_answer_changing": 96
+      },
+      "program_counts": {
+        "difference": 80,
+        "sum": 48
+      },
+      "render_counts": {
+        "table": 64,
+        "bar chart": 64
+      },
+      "all_pages": [
+        1
+      ]
+    },
+    "intervention_data": {
+      "cases": 128,
+      "records": 256,
+      "records_per_case_histogram": {
+        "2": 128
+      },
+      "records_per_case": {
+        "n": 128,
+        "min": 2,
+        "median": 2.0,
+        "mean": 2,
+        "max": 2
+      },
+      "nonempty_records_per_case": {
+        "n": 128,
+        "min": 2,
+        "median": 2.0,
+        "mean": 2,
+        "max": 2
+      },
+      "empty_or_placeholder_fields": {
+        "entity": 0,
+        "time": 0,
+        "metric": 0,
+        "value": 0,
+        "unit": 0,
+        "page": 0,
+        "evidence": 0
+      },
+      "field_character_lengths": {
+        "entity": {
+          "n": 256,
+          "min": 3,
+          "median": 6.0,
+          "mean": 5.414062,
+          "max": 7
+        },
+        "time": {
+          "n": 256,
+          "min": 4,
+          "median": 4.0,
+          "mean": 4,
+          "max": 4
+        },
+        "metric": {
+          "n": 256,
+          "min": 10,
+          "median": 16.0,
+          "mean": 14.34375,
+          "max": 16
+        },
+        "value": {
+          "n": 256,
+          "min": 2,
+          "median": 2.0,
+          "mean": 2.472656,
+          "max": 3
+        },
+        "unit": {
+          "n": 256,
+          "min": 3,
+          "median": 6.0,
+          "mean": 5.710938,
+          "max": 8
+        },
+        "page": {
+          "n": 256,
+          "min": 1,
+          "median": 1.0,
+          "mean": 1,
+          "max": 1
+        },
+        "evidence": {
+          "n": 256,
+          "min": 29,
+          "median": 38.0,
+          "mean": 37.757812,
+          "max": 43
+        }
+      },
+      "scalar_numeric_values": 256,
+      "numeric_value_repeated_in_evidence": 0,
+      "year_in_evidence_absent_from_time": 0,
+      "duplicate_semantic_records": 0,
+      "source_deduplication": "patch row only; each source also has paired rewrite row",
+      "question_chars": {
+        "n": 128,
+        "min": 84,
+        "median": 160.0,
+        "mean": 135.882812,
+        "max": 169
+      },
+      "patch_prompt_chars": {
+        "n": 128,
+        "min": 1597,
+        "median": 1691.5,
+        "mean": 1675.28125,
+        "max": 1728
+      },
+      "target_operations": {
+        "update": 128
+      },
+      "actually_changed_target_fields": {
+        "value": 128
+      },
+      "syntactically_supplied_target_fields": {
+        "evidence": 128,
+        "page": 128,
+        "value": 128
+      },
+      "corruption_counts": {
+        "clean": 32,
+        "neighbor_entity": 32,
+        "year_mismatch": 32,
+        "equal_answer_swap": 32
+      },
+      "program_counts": {
+        "difference": 80,
+        "sum": 48
+      },
+      "render_counts": {
+        "table": 64,
+        "bar chart": 64
+      },
+      "all_pages": [
+        1
+      ]
+    }
+  },
+  "synthetic_val_generation_prompt_tokens": {
+    "n": 96,
+    "min": 652,
+    "median": 676.5,
+    "mean": 677.666667,
+    "max": 701
+  },
+  "definitions": {
+    "empty_or_placeholder": "Exactly empty string, null or literal ...; an empty time can be legitimate.",
+    "scalar_numeric": "Full signed integer/decimal with optional commas; lexical number words and ranges excluded.",
+    "numeric_echo": "Numeric token boundary match, not substring e.g.20 inside2020.",
+    "page_incompatibility": "Nonnull draft page absent from actual physical page list. This is a lower bound on wrong citations, not proof every mismatch is printed-page confusion.",
+    "hidden_axes": "Manual examples are a verified lower bound, not a prevalence estimate.",
+    "image_scale_proxy": "sqrt(262144/(width*height)), capped at1; this is an area-budget proxy, not actual processor rounded dimensions or measured OCR readability."
+  },
+  "image_distribution": {
+    "real_occurrences": 176,
+    "real_unique_images": 165,
+    "real_sizes": {
+      "1275x1650": 84,
+      "1600x1200": 10,
+      "1241x1754": 28,
+      "1600x900": 4,
+      "1500x844": 1,
+      "1235x1749": 1,
+      "1240x1755": 8,
+      "863x1282": 3,
+      "1755x1240": 3,
+      "709x975": 6,
+      "1500x1125": 1,
+      "2481x1754": 2,
+      "1276x1650": 4,
+      "1600x1133": 5,
+      "738x738": 4,
+      "2084x2694": 1
+    },
+    "real_scale_proxy": {
+      "n": 165,
+      "min": 0.21608384941640535,
+      "median": 0.3529985297032664,
+      "mean": 0.374156,
+      "max": 0.6937669376693767
+    },
+    "synthetic_size": [
+      768,
+      512
+    ],
+    "synthetic_scale_proxy": 0.816496580927726,
+    "shared_max_pixels": 262144,
+    "shared_min_pixels": 65536,
+    "synthetic_font_source_pixels": {
+      "table_values": 21,
+      "table_entities": 20,
+      "bar_values": 14,
+      "bar_entities": 16
+    },
+    "font_source": "src/t030/synth.py render_source",
+    "directly_viewed": "Synthetic source0000 table and0001 bar chart; core0017 p14,0214 p10,0379 p10/p11,0120 p5,0547 p13.",
+    "reading_findings": [
+      "Synthetic has4 entities×3 years, explicit cell/bar numeric labels, regular fonts, no page ambiguity.",
+      "0017 needs icon correspondence between pie charts; chart uses a small portion of a mostly blank slide.",
+      "0214 needs nested total/strongly legend and row binding in a dense half-page chart.",
+      "0379 needs cross-page row-owner continuity in a dense annual-report table.",
+      "0547 needs checkbox column alignment in a small table below a large figure and another table."
+    ],
+    "limitation": "Dimensions and budget establish a distribution shift; they do not identify its causal effect on NOOP."
+  },
+  "manual_hidden_or_unlinked_axes": [
+    {
+      "case_id": "mmlb-0457:sd",
+      "records": [
+        "r0",
+        "r1"
+      ],
+      "axis": "dataset",
+      "finding": "GPT-4 / accuracy / empty time occurs twice. MMLU Chemistry versus SituatedQA appears only in evidence; page differs but semantic_records discards page/evidence.",
+      "evidence": {
+        "r0": "the accuracy of GPT-4 on MMLU Chemistry is **79.9%** (found in Table 1 on page 5)",
+        "r1": "its accuracy on SituatedQA is **63.2%** (found in Table 2 on page 6)"
+      }
+    },
+    {
+      "case_id": "mmlb-0547:sdp",
+      "records": [
+        "r0",
+        "r2",
+        "r6",
+        "r7"
+      ],
+      "axis": "loss configuration",
+      "finding": "r0/r2 share same structured AP50 axes/value. L1-without-GIoU appears in r0 evidence and separate r6/r7 facts without an explicit relation to the AP50 fact; not globally absent, but not bound in that fact.",
+      "evidence": {
+        "r0": "the AP50 value for the DETR model using L1 loss ($\\ell_1$) without GIoU loss is **61.6**",
+        "r2": "yields comparable AP50 to the baseline (61.6)",
+        "r6": "using L1 loss ($\\ell_1$) without GIoU loss",
+        "r7": "without GIoU loss"
+      }
+    }
+  ],
+  "manual_printed_page_mappings_evaluation_only": [
+    {
+      "case_id": "mmlb-0214:sd",
+      "printed": 8,
+      "physical": 10
+    },
+    {
+      "case_id": "mmlb-0379:sd",
+      "printed": 22,
+      "physical": 10
+    },
+    {
+      "case_id": "mmlb-0379:sd",
+      "printed": 23,
+      "physical": 11
+    }
+  ],
+  "error_type_and_action_coverage": {
+    "synthetic": "Only value differs between draft and target. Named neighbor-entity/year corruption changes value origin, not entity/time fields. Page/evidence appear in updates because provenance is required but are unchanged.",
+    "real_natural_error_labels_evaluation_only": {
+      "owner": 1,
+      "metric": 2,
+      "owner_and_table_continuation": 1,
+      "configuration_row": 1,
+      "section_scope": 1,
+      "category_scope": 1,
+      "printed_page_and_section_scope": 1,
+      "metric_definition": 2,
+      "gross_versus_net_metric": 1,
+      "portfolio_versus_liability_scope": 1
+    },
+    "zero_supervised_examples_for": [
+      "add",
+      "delete",
+      "update entity",
+      "update time",
+      "update metric",
+      "update unit",
+      "change page/evidence content",
+      "empty-ledger recovery",
+      "cross-page continuation",
+      "derived conclusion repair"
+    ],
+    "limitation": "The12 historical natural-error candidates include scope/definition ambiguity, not12 equally certain local cell mistakes."
+  },
+  "minimal_diagnostic": {
+    "fixed_gpu_cases": [
+      "mmlb-0120:s1c1p0",
+      "mmlb-0214:sd",
+      "mmlb-0547:sdp",
+      "mmlb-0007:sd",
+      "mmlb-0029:sdp"
+    ],
+    "cpu_only_additional_examples": [
+      "mmlb-0017:sd",
+      "mmlb-0379:sd"
+    ],
+    "candidate_variants": [
+      "exact_subset",
+      "compact_fields"
+    ],
+    "comparisons": [
+      "Full versus exact_subset at fixed original question/images/adapter/resolution/decoding tests a package of record reduction plus removal of derived/redundant statements.",
+      "exact_subset versus compact_fields further changes wording, evidence echo, and in0214 date granularity. It does not isolate shortening.",
+      "Root may cross record version, resolution and adapter. Cropping or image selection would be an additional intervention and must not be silently bundled.",
+      "Manual oracle_source_text is diagnostic privileged transcription; it must not enter default model input and is not a deployable method or benchmark score."
+    ],
+    "readouts": [
+      "schema validity",
+      "semantic edit versus NOOP",
+      "original-image-supported local relation repair",
+      "preservation of valid selected facts",
+      "provenance-only/format/recalculation changes separately",
+      "complete QA answer separately from local factual repair"
+    ],
+    "forbidden_inferences": [
+      "NOOP cause established from covariate shifts alone",
+      "shortening alone causes a gain",
+      "oracle text performance is deployable accuracy",
+      "three handpicked errors measure overall lift",
+      "data-package contrast isolates invariance"
+    ]
+  },
+  "ranked_hypotheses": [
+    {
+      "priority": 1,
+      "hypothesis": "Action support and error representation differ: training only replaces values with known-correct axes, while real corrections include owner/metric/scope and page interpretation.",
+      "status": "Action coverage is measured; causal role untested."
+    },
+    {
+      "priority": 2,
+      "hypothesis": "Real erroneous values and conclusions are restated in evidence and multiple derived facts, unlike synthetic locator-only evidence.",
+      "status": "Echo/redundancy counted; anchoring is a hypothesis."
+    },
+    {
+      "priority": 3,
+      "hypothesis": "Visual evidence is harder after the same area budget and contains unseen layouts.",
+      "status": "Budget/dimensions observed; recognition contribution untested."
+    },
+    {
+      "priority": 4,
+      "hypothesis": "Eight-record/empty-record cases and hidden axes are out of training support.",
+      "status": "Distribution observed; record count alone not causal proof."
+    }
+  ],
+  "bridge_artifact": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T031/bridge_candidates.jsonl",
+    "sha256": "ab7ab484bf8c17d515947870104ce18bf126a7a770951eab0cae1db7287fcbb5",
+    "rows": 14,
+    "unique_cases": 7,
+    "root_fixed_GPU_cases": 5,
+    "cpu_only_extra_cases": 2,
+    "variants": [
+      "exact_subset",
+      "compact_fields"
+    ],
+    "oracle_transcripts_unique": 3,
+    "default_input_contains_oracle_or_evaluation": false,
+    "candidate_prompt_builder": "src.t030.core.repair_prompt(question,draft_records,mode,actual_qa_pages)",
+    "structural_checks": "Exact subsets match old full records byte-for-value. Both variants retain selected IDs/value/unit/page. All questions, actual pages, image identities/order unchanged. All reviewed image hashes verified."
+  },
+  "oracle_transcription_revision": {
+    "revision": "v2_after_independent_visual_audit",
+    "previous_bridge_sha256": "852fa512c153a471faa36d5072676723a24f2f89c30cc9c537fc11bc8e1a7980",
+    "current_bridge_sha256": "ab7ab484bf8c17d515947870104ce18bf126a7a770951eab0cae1db7287fcbb5",
+    "changed_case_ids": [
+      "mmlb-0214:sd",
+      "mmlb-0547:sdp"
+    ],
+    "method_inputs_unchanged": true,
+    "both_variants_synchronized": true,
+    "changes": {
+      "mmlb-0214:sd": [
+        [
+          "Hispanic | 63 | 49 | 9 | 23",
+          "Hispanic | 69 | 49 | 9 | 23"
+        ],
+        [
+          "HS or less | 49 | 36 | 43 | 48",
+          "HS or less | 49 | 36 | 30 | 43"
+        ],
+        [
+          "  Cons/Mod | 84 | 63 | 6 | 12",
+          "  Cons/Mod | 84 | 63 | 5 | 12"
+        ],
+        [
+          "White evang Prot | 20 | 13 | 52 | 68",
+          "White evang Prot | 20 | 13 | 56 | 72"
+        ],
+        [
+          "White mainline Prot | 41 | 34 | 27 | 55",
+          "White mainline Prot | 41 | 34 | 40 | 55"
+        ],
+        [
+          "Black Prot | 83 | 69 | 8 | 8",
+          "Black Prot | 83 | 69 | 8 | 13"
+        ],
+        [
+          "Not-strongly segment values are not printed individually; do not substitute totals for strongly.",
+          "Not-strongly segment values are not printed individually."
+        ]
+      ],
+      "mmlb-0547:sdp": [
+        [
+          "none | sine at attn. | learned at attn. | 39.3 | -1.3 | 60.3 | -1.3",
+          "none | sine at attn. | learned at attn. | 39.3 | -1.3 | 60.3 | -1.4"
+        ]
+      ]
+    },
+    "numeric_cells_corrected": {
+      "mmlb-0214:sd": 8,
+      "mmlb-0547:sdp": 1
+    },
+    "targets_reverified": {
+      "mmlb-0120:s1c1p0": "72/35 confirmed by independent reviewer; unchanged",
+      "mmlb-0214:sd": "Strongly disapprove ages18-29=46,65+=39; unchanged",
+      "mmlb-0547:sdp": "Table4 class+L1,noGIoU AP50=57.3; unchanged"
+    },
+    "not_applied_reviewer_suggestion": "Original-size image Table3 row3 APdelta=-1.0 and AP50delta=-0.9; original AP50delta-0.9 retained.",
+    "oracle_confound": "Human transcription supplies row/header/legend binding as well as readable numbers; cannot isolate OCR effect."
+  }
+}
