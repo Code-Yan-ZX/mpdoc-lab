@@ -13,6 +13,8 @@ def main():
     import fla
     from fla.ops.gated_delta_rule import chunk_gated_delta_rule, fused_recurrent_gated_delta_rule
     environment = dict(overlay=str(ART/'fla_overlay'), module_path=fla.__file__,
+        overlay_manifest_sha256=sha(ART/'fla_overlay_manifest.json'),
+        function_modules=[chunk_gated_delta_rule.__module__, fused_recurrent_gated_delta_rule.__module__],
         versions={n: importlib.metadata.version(n) for n in
                   ('torch', 'transformers', 'peft', 'triton', 'fla-core', 'flash-linear-attention')},
         script_sha256=sha(__file__), training_used_overlay=False,

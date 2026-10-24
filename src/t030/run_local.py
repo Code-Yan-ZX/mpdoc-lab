@@ -19,7 +19,7 @@ def gpu_status():
 
 
 def main():
-    verify_freeze()
+    frozen = verify_freeze()
     if json.loads((OUT/'preflight_audit.json').read_text())['status'] != 'PASS':
         raise RuntimeError('Independent preflight must pass')
     if not json.loads((OUT/'smoke.json').read_text())['passed']:
@@ -50,7 +50,11 @@ def main():
                     cfg['seed'] != 2026102403 or cfg['grad_accum'] != 4 or
                     cfg['rank'] != 8 or cfg['last_n_layers'] != 8 or cfg['lr'] != 1e-4 or
                     manifest['data_sha256'] != sha(cfg['data']) or
-                    any(sha(r['path']) != r['sha256'] for r in manifest['frozen_manifests'])):
+                    any(not (sha(r['path']) == r['sha256'] or
+                        (Path(r['path']) == OUT/'freeze.json' and
+                         frozen.get('training_freeze_archive', {}).get('sha256') == r['sha256'] and
+                         sha(ROOT/frozen['training_freeze_archive']['path']) == r['sha256']))
+                        for r in manifest['frozen_manifests'])):
                     raise RuntimeError('Existing training artifact failed resume validation: '+name)
                 state['stages'].append(dict(name=name, status='reused_complete',
                     manifest_sha256=sha(manifest_path), command=arguments))

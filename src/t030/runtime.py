@@ -83,6 +83,8 @@ class Engine:
         image_info = [{k: r[k] for k in ('path', 'sha256', 'physical_page') if k in r} for r in images]
         spec = dict(model=str(MODEL), adapter=adapter,
                     freeze_sha256=self.freeze_sha256,
+                    generation_environment_sha256=(sha(OUT / 'generation_environment.json')
+                        if (OUT / 'generation_environment.json').exists() else None),
                     adapter_sha256=self.adapter_hashes.get(adapter), prompt=prompt,
                     images=image_info, max_tokens=max_tokens, temperature=0, seed=seed,
                     max_pixels=512*512, min_pixels=256*256, native_thinking=False)
