@@ -1,5 +1,7 @@
 # STATUS
 
+**当前决策（2026-10-24）：冻结 SD + DocMemo页摘要为后续算法研究底座。** 精确对应 T029 `s1c0p0`（S1/C0/P0），661/1091（60.59%），不是旧 S1C1 工作版659。[合同与资产索引](baselines/README.md)已落盘；本轮仅确定底座并讨论面向CVPR的具体算法方向，未启动新实验、训练或判分。下面各任务中的“工作版”“新方法暂停”为其原阶段记录，保留历史含义。
+
 **Current interpretation (2026-10-24): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
 Standing judge: **gpt-6-luna**. Historical scores below retain their labelled judges.
 DONE records execution completion, not validation of a method claim; T012 needs a mapping fix
@@ -11,6 +13,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T032 | 冻结SD+DocMemo摘要上的关系保持视觉预算分配小试（user-directed） | T029 | RUNNING | 0（共用限额） | 协议T032_relation_budget_pilot.md；开发/确认PDF隔离，四臂A/I/G/J，同页同预算验证。尚无新结果。 |
 | T031 | T030合成有效/真实NOOP根因诊断（user-directed） | T030 | DONE | - | 69逻辑/64新生成/63prefix全结清、独立审计PASS、T030未变，GPU0释放。未发现训练/加载接线bug；干预26真实自然格全部NOOP，减记录/升像素/源转录未唤起；base26有20接口失败且存在跨指标误修。换图干预跟随3/4、完整2/4，说明窄读图能力而非全面核验。短NOOP分支CE系数偏重3.06倍是待测机制；停止两记录value-only配方，保留绑定问题，不重训/扩量。见T031_report.md。 |
 | T030 | 数值绑定干预训练与真实纠错小试（user-directed） | T029 | DONE | - | 两组同Qwen3.5-9B/64步训练与四格224真实+96合成全完成、0未决。confirm普通/干预patch均32/48，0胜0负、p1、PDF CI[0,0]；核心0/5、广义0/12修复，原正确24/24保留但均不改（各47合法NOOP+1共同回退）。两rewrite均31/48，救1损2；合成35/48→43/48未迁移。执行15/15 PASS、39必查原页复核全齐；不扩1091，GPU0释放。见T030_report.md。 |
 | T029 | 双卡全1091题归因SDP相对SD及DocMemo的实际差异（user-directed） | T028 | DONE | - | 2026-10-23 18:43 UTC：全1091题/29条件及预定重复共31831结果全评、0未决，双GPU释放。同期SD621、仅摘要S661、work659、历史形态657、DocMemo652；work−SD净38(+3.483pp)，97.5%CI[+0.552,+6.476]、Holm.02734通过；主要收益是既有摘要生产资源包S（四背景净35–51），非短摘要单项或新增阅读算法。候选/本地9页帽未确认独立正收益；work−DocMemo仅7、区间跨0、Holm.6866，未确认稳定优势。旧36=38−2+7−7；旧20=7−2+7−(−8)。旧628/664/644不改，新方法继续暂停。 66986独立统计/3020829终审断言、12事实病例、全10流空目录恢复及最终科学审查PASS；数据/报告全交付，无新方法。 |

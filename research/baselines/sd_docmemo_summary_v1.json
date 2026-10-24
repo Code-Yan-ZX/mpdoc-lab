@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "baseline_id": "sd_docmemo_summary_v1",
+  "display_name": "SD + DocMemo页摘要",
+  "decision_date": "2026-10-24",
+  "decision_timezone": "Asia/Shanghai",
+  "status": "identity_and_existing_artifacts_frozen",
+  "selection_basis": "User-selected T029 SCP arm s1c0p0; highest in the eight SCP cells, not claimed highest across all T029 arms.",
+  "reference": {
+    "experiment": "T029",
+    "effective_generation_directory": "research/results/T029_r2",
+    "effective_scoring_directory": "research/results/T029_r2/judging_final",
+    "arm": "s1c0p0",
+    "replica": 1,
+    "dataset": "MMLongBench-Doc",
+    "questions": 1091,
+    "documents": 135,
+    "correct": 661,
+    "accuracy": 0.6058661778185152,
+    "accuracy_percent": 60.586617781851515,
+    "judge": "gpt-6-luna"
+  },
+  "contract": {
+    "S": {
+      "level": 1,
+      "resource": "Existing DocMemo-produced static page summaries",
+      "directory": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries",
+      "file_pattern": "{doc_id}.json",
+      "hash_index": "research/results/T029/resource_manifest.json",
+      "regenerate": false
+    },
+    "C": {
+      "level": 0,
+      "resource": "Historical SD actual ordered candidate lists",
+      "path": "research/results/T029/official_actual_candidates.json",
+      "max_candidates": 30,
+      "online_encoder_executed_in_reference": false
+    },
+    "P": {
+      "level": 0,
+      "max_pages": 0,
+      "meaning": "No QA page cap; preserve SD valid unique selected-page handling."
+    },
+    "navigation": "SimpleDoc summary navigation; pass query-specific navigation overview to QA.",
+    "qa": "SimpleDoc original-page multimodal QA; historical text_doc input was absent/empty.",
+    "generator": {
+      "model": "Qwen3.5-9B",
+      "local_model_path": "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+      "served_alias": "docmemo-model",
+      "context_tokens": 131072,
+      "native_thinking": false
+    },
+    "effective_execution": {
+      "path": [
+        "retrieval",
+        "qa"
+      ],
+      "max_iter": 2,
+      "max_rounds": 2,
+      "max_call_retries": 1,
+      "sdk_automatic_retries": 0,
+      "max_requests_per_stage": 1,
+      "max_tokens_per_request": 16384,
+      "seed": "20261029 + dataset_index",
+      "navigation_sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95
+      },
+      "qa_sampling": {
+        "temperature": 0.1,
+        "top_p": 0.001
+      },
+      "image_dpi": 150,
+      "image_encoding": "Lossless canonical RGB PNG preserving decoded geometry and pixels",
+      "terminal_parser": "t021_terminal_v2",
+      "failure_policy": "Execution failure counts as zero under the standing scoring contract."
+    },
+    "excluded": "DocMemo dynamic memory/feedback; local C1 candidates; historical 9-page cap; later verifier or repair adapters."
+  },
+  "assets": [
+    {
+      "path": "research/results/T029_r2/plan.json",
+      "sha256": "e9b142ffb2c89238b942d4f3aafb55e4ada36ab560c4959f5a0a3b99a8ac7644",
+      "bytes": 2701064,
+      "role": "Effective T029 generation plan; select arm=s1c0p0 and replica=1."
+    },
+    {
+      "path": "research/results/T029_r2/freeze.json",
+      "sha256": "ac7dc1f397c887d4b13d53425772ef2901d6befd534bfd75e0556bd61a0fbfe5",
+      "bytes": 384045,
+      "role": "Original source/resource hashes for the effective generation plan."
+    },
+    {
+      "path": "research/results/T029_r2/grading_freeze.json",
+      "sha256": "554bd9f2a5032eda00f6e420f62bfd33e649cf672c4f625318d1f88ee4b5fe64",
+      "bytes": 2646,
+      "role": "Standing judge and statistics contract."
+    },
+    {
+      "path": "research/results/T029/cohort.jsonl",
+      "sha256": "038475d46c48e21b1c4ee0d985f009a3915bc45b4268d578defaa3dd4f66970a",
+      "bytes": 2918343,
+      "role": "1091 benchmark identities and analysis-only labels."
+    },
+    {
+      "path": "research/results/T029/official_actual_candidates.json",
+      "sha256": "c933bf965ae34b926047e27d5f1b4247780c07382484938554fc88fc24cebefb",
+      "bytes": 609698,
+      "role": "C0 frozen SD actual candidate lists, preserving order."
+    },
+    {
+      "path": "research/results/T029/candidate_provenance.json",
+      "sha256": "5cf57096f9a11a8b202f6f22fa1dc2e2e9631d8164e3a71b34773472329eee6d",
+      "bytes": 1276614,
+      "role": "Provenance of the historical actual candidates."
+    },
+    {
+      "path": "research/results/T029/resource_manifest.json",
+      "sha256": "ebe7be53f005d0ebcc67b77df6fec961e81cc94c59f4791daa924087fa7da40e",
+      "bytes": 389853,
+      "role": "Per-file PDF and summary resource hashes, including S1."
+    },
+    {
+      "path": "research/results/T029_r2/arms/r1/s1c0p0/results.jsonl",
+      "sha256": "047e45ca8babd6636d92c398d04ba6877e4c94d39b3e87d8552233567e851e1d",
+      "bytes": 3359748,
+      "role": "1091 fixed answers, selected pages and trace paths/hashes."
+    },
+    {
+      "path": "research/results/T029_r2/judging_final/per_case_contributions.csv",
+      "sha256": "cd9915285c627a906a0a56e9340ffacd63472b9f49f2a97b1755a548f693c6c8",
+      "bytes": 305824,
+      "role": "Effective per-case score column score:s1c0p0."
+    },
+    {
+      "path": "research/results/T029_r2/judging_final/metrics.json",
+      "sha256": "2be70091e69bccc2911412fb591b7b675be6354d1a5e27bbd67c46cb0cbc98c1",
+      "bytes": 863071,
+      "role": "Effective aggregate metric views.full1091.effects.accuracy:s1c0p0."
+    },
+    {
+      "path": "research/results/T029_r2/artifact_manifest.json",
+      "sha256": "0da3277fe505221a174d0e5d503b76634fb6628541efb31aa2c05b4485bd834f",
+      "bytes": 14888,
+      "role": "Final delivery manifest and generation-result bindings."
+    },
+    {
+      "path": "research/results/T029_r2/large_jsonl/index.json",
+      "sha256": "c6723e1df59062580a1f702d61a1901188121f0d1d277647f49b0830f98b03ab",
+      "bytes": 16194,
+      "role": "Lossless archive index, including effective judgments.jsonl."
+    },
+    {
+      "path": "research/results/T029_r2/server_gpu1.json",
+      "sha256": "75f7731c96942a3d14653bc1aa7b87c330d36395732860baf056ae29bc51cb07",
+      "bytes": 2306,
+      "role": "Recorded Qwen3.5-9B service command; service is released."
+    },
+    {
+      "path": "src/t029/runner.py",
+      "sha256": "344a2d1590e35a4d75ee330c52765da736ba46eead4cb0eb22bde3f27bc84d9d",
+      "bytes": 47563,
+      "role": "Historical controlled executor and request normalization."
+    },
+    {
+      "path": "src/t021/baselines.py",
+      "sha256": "d99abc7b8269b5a5147c43c8d3cbb236fe1590f9e62a3567e090dd2d02a48d4f",
+      "bytes": 15859,
+      "role": "Inherited SimpleDoc-local execution adapter."
+    },
+    {
+      "path": "src/t021_revision/response.py",
+      "sha256": "b89e1749ff7e37bc72ac90c81f89242d99ad08fbf8aec11544bd31348c30c3dc",
+      "bytes": 14596,
+      "role": "t021_terminal_v2 final-answer extraction."
+    },
+    {
+      "path": "modules/step02_page_retrieval.py",
+      "sha256": "0354e5ccd3f79df9a93aa8ca109b389ee0f0272c51223cbaa364b68f90566428",
+      "bytes": 22904,
+      "role": "SD navigation implementation."
+    },
+    {
+      "path": "modules/step03_target_page_qa.py",
+      "sha256": "d3ebd324562b950f68df6ae55b84eddc696e1d4e9006f01b4f68d37b71a96633",
+      "bytes": 26441,
+      "role": "SD multimodal QA implementation."
+    },
+    {
+      "path": "prompts/page_retrieval_prompt.txt",
+      "sha256": "c877d866e77dbd00dee1192be96aec4be25470cd86c6b35b2a47e5b07abbdb1e",
+      "bytes": 2867,
+      "role": "SD navigation prompt."
+    },
+    {
+      "path": "prompts/doc_qa_prompt.txt",
+      "sha256": "b65d455fb603f7d1b9b1ebc2c3bffae28c74bd93b8975ace26a764e8716f732d",
+      "bytes": 5296,
+      "role": "SD QA prompt."
+    },
+    {
+      "path": "evaluation/evaluate_responses.py",
+      "sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+      "bytes": 15115,
+      "role": "Unchanged standing evaluator."
+    },
+    {
+      "path": "research/reports/T029_report.md",
+      "sha256": "9f359b65ed7f3c2a6ac2ef175020951c4442086e69f59af5a219a9ff7b49b6ac",
+      "bytes": 27744,
+      "role": "Completed attribution and limitations."
+    }
+  ],
+  "effective_raw_judgments": {
+    "path": "research/results/T029_r2/judging_final/judgments.jsonl",
+    "sha256": "67c8bbca907eb9d6248f7a6763a91d8b31c99cd9dfbf330a81f3a9fad6138701",
+    "bytes": 69729814,
+    "lines": 31831,
+    "filter": {
+      "arm": "s1c0p0",
+      "replica": 1
+    },
+    "hash_source": "research/results/T029_r2/large_jsonl/index.json",
+    "raw_file_rehashed_this_turn": false
+  },
+  "verification": {
+    "asset_files_exist_and_hashed": true,
+    "referenced_original_source_hashes_match": true,
+    "result_hash_matches_T029_manifest": true,
+    "per_case_score_rows": 1091,
+    "per_case_correct": 661,
+    "metric_and_judgment_index_consistent": true,
+    "fresh_generation_run": false,
+    "model_weights_rehashed": false,
+    "all_external_resources_rehashed": false,
+    "all_trace_files_replayed": false,
+    "new_inference_training_or_judge_calls": 0
+  },
+  "limits": [
+    "This is an identity/configuration/artifact freeze; no standalone rerun entrypoint was created or end-to-end rerun certified.",
+    "pipeline/run_sdp_working.py remains the older S1C1 working configuration and is not an entrypoint for this S1C0 baseline.",
+    "Existing summary and PDF hashes are bound through the T029 resource index; large assets are not copied.",
+    "The 661 score is the fixed observed result under the recorded judge; fixed seeds do not guarantee identical regenerated answers.",
+    "T029/T027 contracts and historical scores retain their original meanings."
+  ]
+}
