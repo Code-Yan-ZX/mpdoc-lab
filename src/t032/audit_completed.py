@@ -207,6 +207,55 @@ def audit(directory):
         cal_starts.extend(ss.values()); cal_ends.extend(ee.values())
     need(sum_usage([r['usage'] for r in cal_ends]) == report['calibration_cost']['usage_sums'], 'Physical calibration token sum differs')
     need(report['physical_calls_all_splits']['qa_generation'] == len(starts) and report['physical_calls_all_splits']['calibration_generation'] == len(cal_starts), 'Physical call total differs')
+    # Independently recompute aborted-attempt costs from archived physical
+    # ledgers and response wires. Their QA results never enter ``scores``.
+    prior_path = directory / 'prior_attempts.json'
+    need(prior_path.exists() or int(plan.get('version', 1)) < 3, 'Repaired attempt is missing prior costs')
+    prior_manifest = load(prior_path) if prior_path.exists() else dict(experiment='T032', total_generation_cap=448, attempts=[])
+    need(prior_manifest['experiment'] == 'T032' and prior_manifest['total_generation_cap'] == 448, 'Cumulative generation contract differs')
+    prior_starts, prior_returns, prior_unknown, prior_service_seconds = 0, 0, 0, 0.
+    prior_usages, prior_ids = [], set()
+    for item in prior_manifest['attempts']:
+        archive = Path(item['archive_path'])
+        need(sha(archive / 'plan.json') == item['plan_sha256'], 'Prior plan identity differs')
+        events = rows(archive / 'requests.jsonl')
+        ss = indexed([r for r in events if r['event'] == 'start'], lambda r: r['request_id'])
+        ee = indexed([r for r in events if r['event'] == 'end'], lambda r: r['request_id'])
+        need(ee.keys() <= ss.keys() and all(r['plan_sha256'] == item['plan_sha256'] for r in events), 'Prior physical ledger differs')
+        returned = {rid: r for rid, r in ee.items() if r['outcome'] == 'response_received'}
+        unknown = len(ss) - len(returned)
+        need(len(ss) == item['physical_qa_starts'] and len(returned) == item['physical_qa_returns'] and unknown == item['interrupted_or_unknown_requests'], 'Prior physical counters differ')
+        need(not prior_ids.intersection(ss) and not starts.keys() & ss.keys(), 'Physical request reused across attempts')
+        prior_ids.update(ss)
+        returned_usage = []
+        for event in returned.values():
+            need(hashlib.sha256(wire(event['request_wire'])).hexdigest() == event['request_sha256'], 'Prior request wire differs')
+            returned_usage.append(json.loads(wire(event['response_wire']))['usage'])
+        need(sum_usage(returned_usage) == item['qa_usage_known_sums'], 'Prior returned usage differs')
+        logical = sum(len(rows(archive / 'arms' / a / 'results.jsonl')) for a in ARMS)
+        need(logical == item['logical_results'], 'Prior logical record count differs')
+        need(not (archive / 'judgments.jsonl').exists() or not rows(archive / 'judgments.jsonl'), 'Aborted attempt unexpectedly contains judgments')
+        service = item['service']
+        need(service == load(archive / 'server.json') and service['state'] == 'released', 'Prior service record differs')
+        need(math.isclose(service['occupied_seconds'], service['stopped_unix'] - service['launched_unix'], abs_tol=1e-6), 'Prior service interval differs')
+        for entry in load(item['source_snapshot_path']).values():
+            need(sha(entry['archive_path']) == entry['sha256'], 'Prior source snapshot differs')
+        prior_starts += len(ss); prior_returns += len(returned); prior_unknown += unknown
+        prior_service_seconds += service['occupied_seconds']; prior_usages.extend(returned_usage)
+    prior_usage_sums = sum_usage(prior_usages)
+    need(all(r['plan_sha256'] == ph for r in ledger), 'Current ledger contains an older attempt')
+    total_generation = prior_starts + len(cal_starts) + len(starts)
+    need(total_generation <= prior_manifest['total_generation_cap'], 'Cumulative generation hard cap exceeded')
+    need(report['physical_calls_all_splits']['total_generation'] == total_generation, 'Study physical request total excludes an attempt')
+    if int(plan.get('version', 1)) >= 3:
+        prior_report, cost = report['prior_attempt_costs'], report['study_generation_cost']
+        need(prior_report['sha256'] == sha(prior_path) and prior_report['physical_qa_starts'] == prior_starts and prior_report['physical_qa_returns'] == prior_returns and prior_report['unknown_usage_requests'] == prior_unknown, 'Prior cost summary differs')
+        need(prior_report['qa_usage_known_sums'] == prior_usage_sums, 'Prior known usage summary differs')
+        combined_usage = {k: prior_usage_sums[k] + sum_usage(physical_usage)[k] + sum_usage([r['usage'] for r in cal_ends])[k] for k in TOKEN_KEYS}
+        need(cost['physical_generation_requests'] == total_generation and cost['unknown_usage_requests'] == prior_unknown and cost['generation_usage_complete'] == (prior_unknown == 0), 'Study generation coverage differs')
+        need(cost['known_usage_lower_bound'] == combined_usage, 'Study usage lower bound omits a physical attempt')
+        need(cost['projected_worst_case_generation_requests'] == prior_starts + len(cal_starts) + len(expected) <= prior_manifest['total_generation_cap'], 'Study worst-case generation cap differs')
+        need(math.isclose(cost['prior_service_occupied_seconds'], prior_service_seconds, abs_tol=1e-6), 'Study prior service occupancy differs')
     costs = {}
     for other in ('I', 'G', 'A'):
         entries = []
@@ -225,6 +274,9 @@ def audit(directory):
                 recomputed=primary_recomputed, failure_types_confirm=failures,
                 source_page_counts=dict(Counter(len(c['pages_for_qa']) for c in confirm)),
                 physical_QA_calls=len(starts), logical_QA_results=len(results), aliases=len(aliases), calibration_calls=len(cal_starts),
+                prior_QA_starts=prior_starts, prior_QA_returns=prior_returns, prior_unknown_usage_requests=prior_unknown,
+                prior_known_usage_lower_bound=prior_usage_sums, cumulative_generation_calls=total_generation,
+                prior_service_occupied_seconds=prior_service_seconds,
                 physical_QA_usage=sum_usage(physical_usage), J_disagreement_costs=costs,
                 numerical_continue_thresholds=dict(J_I_net_at_least_3=primary_recomputed['J-I']['net'] >= 3,
                                                    J_A_net_at_least_2=primary_recomputed['J-A']['net'] >= 2,

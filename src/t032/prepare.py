@@ -277,6 +277,9 @@ def freeze_plan(output):
         sources[str(domain_protocol)] = sha(domain_protocol)
     for protocol in (ROOT / 'research/protocols').glob('T032*.md'):
         sources[str(protocol)] = sha(protocol)
+    prior_helper = ROOT / 'src/t032/prior_costs.py'
+    if prior_helper.exists():
+        sources[str(prior_helper)] = sha(prior_helper)
     resources = {str(MODEL / 'preprocessor_config.json'): sha(MODEL / 'preprocessor_config.json'),
                  str(output / 'selection.json'): sha(output / 'selection.json'),
                  str(ROOT / 'research/baselines/sd_docmemo_summary_v1.json'): sha(ROOT / 'research/baselines/sd_docmemo_summary_v1.json'),
@@ -301,12 +304,17 @@ def freeze_plan(output):
     probe = output / 'dev_budget_probe.json'
     if probe.exists():
         resources[str(probe)] = sha(probe)
+    prior = output / 'prior_attempts.json'
+    if prior.exists():
+        resources[str(prior)] = sha(prior)
     freeze = dict(plan_sha256=sha(plan_path), sources=sources, resources=resources,
                   image_binding='per-image SHA256 in frozen plan; validated before generation',
                   new_qa_requests_before_freeze=0, freeze_scope='formal QA plan; calibration has its own earlier stage journal')
+    if prior.exists():
+        freeze['prior_physical_qa_requests'] = sum(item['physical_qa_starts'] for item in json.loads(prior.read_text())['attempts'])
     save(output / 'freeze.json', freeze)
     gsources = dict(sources)
-    for name in ['src/t032/grade.py', 'src/t032/analysis.py', 'src/t021/judge.py', 'src/t024/grade.py', 'src/t029/grade.py', 'evaluation/evaluate_responses.py']:
+    for name in ['src/t032/grade.py', 'src/t032/analysis.py', 'src/t032/audit_completed.py', 'src/t021/judge.py', 'src/t024/grade.py', 'src/t029/grade.py', 'evaluation/evaluate_responses.py']:
         gsources[str(ROOT / name)] = sha(ROOT / name)
     save(output / 'grading_freeze.json', dict(plan_sha256=sha(plan_path), sources=gsources))
     return dict(plan_sha256=sha(plan_path), freeze_sha256=sha(output / 'freeze.json'), sources=len(sources), resources=len(resources))

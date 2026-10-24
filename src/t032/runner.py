@@ -190,6 +190,15 @@ def execute(args):
     existing = collect_results(output, plan, ph)
     starts = {r['job_id']: r for r in rows(output / 'requests.jsonl') if r['event'] == 'start'}
     ends = {r['job_id']: r for r in rows(output / 'requests.jsonl') if r['event'] == 'end'}
+    prior_path = output / 'prior_attempts.json'
+    prior = json.loads(prior_path.read_text()) if prior_path.exists() else {'attempts': []}
+    prior_calls = sum(item['physical_qa_starts'] for item in prior['attempts'])
+    calibration_calls = len({(r.get('id'), r.get('request_sha256'))
+                             for stage in output.glob('calibration*') if stage.is_dir()
+                             for path in stage.glob('*.requests.jsonl') for r in rows(path)
+                             if r.get('event') == 'request_start'})
+    if prior_calls + calibration_calls + len(plan['cases']) * len(ARMS) > 448:
+        raise ValueError('Cumulative generation budget cannot cover the frozen plan')
     if len(starts) > len(plan['cases']) * len(ARMS):
         raise ValueError('Formal QA physical request limit exceeded')
     if starts.keys() != ends.keys() or any(r['outcome'] == 'unknown' for r in ends.values()):
@@ -205,7 +214,9 @@ def execute(args):
         aliases[alias['job_id']] = alias
     jobs = [(c, arm) for c in wanted for arm in arms if (c['sample_id'], arm) not in existing]
     if args.mode == 'check':
-        return dict(plan_sha256=ph, cases=len(wanted), jobs_remaining=len(jobs), existing_results=len(existing), api_allowed=False)
+        return dict(plan_sha256=ph, cases=len(wanted), jobs_remaining=len(jobs), existing_results=len(existing), api_allowed=False,
+                    prior_physical_qa_requests=prior_calls, calibration_requests=calibration_calls,
+                    worst_case_total_generation=prior_calls + calibration_calls + len(plan['cases']) * len(ARMS))
     endpoint = plan['config']['endpoint'].rstrip('/')
     if args.endpoint and args.endpoint.rstrip('/') != endpoint:
         raise ValueError('Endpoint differs from frozen plan')
@@ -214,7 +225,8 @@ def execute(args):
         case, arm = job
         sid = case['sample_id']
         jobid = f'{arm}:{sid}'
-        art = ART / 'arms' / arm / 'traces'
+        attempt_art = ART / f"run_v{plan['version']}" if plan.get('version', 1) >= 3 else ART
+        art = attempt_art / 'arms' / arm / 'traces'
         payload = build_request(case, arm, plan['config'])
         body = encoded(payload)
         request_hash = hashlib.sha256(body).hexdigest()

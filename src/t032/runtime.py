@@ -41,6 +41,12 @@ def serve():
     old = json.loads((OUT / 'server.json').read_text()) if (OUT / 'server.json').exists() else {}
     if identity(old.get('pid', -1)) or identity(old.get('wrapper_pid', -1)):
         raise RuntimeError('Recorded service is still live')
+    prior_file = OUT / 'prior_attempts.json'
+    prior = json.loads(prior_file.read_text()) if prior_file.exists() else {'attempts': []}
+    prior_seconds = sum(item['service']['occupied_seconds'] for item in prior['attempts'])
+    remaining_seconds = 21600 - prior_seconds
+    if remaining_seconds <= 0:
+        raise RuntimeError('Cumulative six-hour service limit is exhausted')
     before = subprocess.check_output(['nvidia-smi', '--query-gpu=index,memory.used,memory.free,utilization.gpu',
                                      '--format=csv,noheader,nounits'], text=True)
     gpu0 = [line.split(',') for line in before.splitlines() if line.split(',')[0].strip() == '0'][0]
@@ -57,14 +63,17 @@ def serve():
                HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', OMP_NUM_THREADS='4')
     for k in ('http_proxy', 'https_proxy', 'all_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY'):
         env.pop(k, None)
-    log = (ART / 'server.log').open('ab')
+    plan = json.loads((OUT / 'plan.json').read_text()) if (OUT / 'plan.json').exists() else {}
+    log_path = ART / (f"server_v{plan['version']}.log" if plan.get('version', 1) >= 3 else 'server.log')
+    log = log_path.open('ab')
     child = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
                              start_new_session=True)
     record = {'pid': child.pid, 'child_identity': identity(child.pid),
               'wrapper_pid': os.getpid(), 'wrapper_identity': identity(os.getpid()),
               'gpu': 0, 'endpoint': 'http://127.0.0.1:8032/v1', 'command': command,
               'gpu_before': before, 'state': 'running', 'launched_unix': time.time(),
-              'maximum_seconds': 21600, 'log': str(ART / 'server.log')}
+              'maximum_seconds': remaining_seconds, 'cumulative_maximum_seconds': 21600,
+              'prior_occupied_seconds': prior_seconds, 'log': str(log_path)}
     save(record)
     stopped = False
     def request_stop(*_):

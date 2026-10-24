@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,9 +10,9 @@ from pathlib import Path
 import fitz
 from PIL import Image
 
-from .regions import (allocate_visuals, extract_regions, fit_size_for_tokens,
+from .regions import (_option, allocate_visuals, extract_regions, fit_size_for_tokens,
                       geometry_features, image_tokens, predict_readability,
-                      render_plan)
+                      render_crop, render_plan)
 
 
 class RegionInterventionTest(unittest.TestCase):
@@ -61,6 +62,50 @@ class RegionInterventionTest(unittest.TestCase):
                 self.assertLessEqual(image_tokens(w,h),allowance)
         with self.assertRaises(ValueError):
             fit_size_for_tokens(600,800,32)
+
+    def test_minimum_grid_content_preserves_wide_and_near_square_geometry(self):
+        # Same 64-token canvas as the original allocator. Real PDF clips fit
+        # inside it; the grid must not stretch a wide header or near-square view.
+        near_pdf=self.root/'near_square_source.pdf'
+        doc=fitz.open()
+        page=doc.new_page(width=705.08,height=540.)
+        page.insert_text((40,70),'Original 705.08 by 540 source geometry',fontsize=14)
+        doc.save(near_pdf);doc.close()
+        fixtures=[('wide',[40.,100.,550.,125.],1024,64,self.pdf),
+                  ('near_square',[0.,0.,705.08,540.],256,256,near_pdf)]
+        for name,bbox,width,height,pdf in fixtures:
+            with self.subTest(name=name):
+                region={'id':name,'page':1,'bbox':bbox,'role':'text','font_pt':12.}
+                option=_option(region,width,height)
+                self.assertEqual(option['tokens'],64)
+                self.assertEqual((option['width'],option['height']),(width,height))
+                self.assertEqual(option['padding'],'centered_white_aspect_preserving')
+                cw,ch=option['content_width'],option['content_height']
+                source_ratio=(bbox[2]-bbox[0])/(bbox[3]-bbox[1])
+                self.assertLess(abs(math.log((cw/ch)/source_ratio)),math.log(1.01))
+                actual_scale=min(cw/(bbox[2]-bbox[0]),ch/(bbox[3]-bbox[1]))
+                self.assertAlmostEqual(option['glyph_px'],12.*actual_scale,places=5)
+                self.assertAlmostEqual(option['dpi'],72.*actual_scale,places=2)
+                rendered=render_crop(pdf,1,bbox,width,height,self.root/(name+'.png'),
+                                     content_width=cw,content_height=ch)
+                box=rendered['content_box_pixels']
+                self.assertEqual([box[2]-box[0],box[3]-box[1]],[cw,ch])
+                self.assertEqual(box[:2],[(width-cw)//2,(height-ch)//2])
+                self.assertEqual(rendered['visual_tokens'],64)
+                with Image.open(rendered['path']) as image:
+                    self.assertEqual(image.size,(width,height))
+                    self.assertEqual(image.getpixel((0,0)),(255,255,255))
+
+    def test_allocation_overviews_preserve_original_page_geometry(self):
+        for arm in ('I','G','J'):
+            plan=allocate_visuals(self.candidates,arm,2400)
+            for overview in [i for i in plan['images'] if i['kind']=='overview']:
+                bbox=overview['bbox']
+                source_ratio=(bbox[2]-bbox[0])/(bbox[3]-bbox[1])
+                content_ratio=overview['content_width']/overview['content_height']
+                self.assertLess(abs(math.log(content_ratio/source_ratio)),math.log(1.01))
+                self.assertEqual(overview['padding'],'centered_white_aspect_preserving')
+                self.assertEqual(overview['tokens'],image_tokens(overview['width'],overview['height']))
 
     def test_all_arms_real_intervention_same_candidates_and_budget(self):
         model={'kind':'calibrated_logistic_test_fixture',

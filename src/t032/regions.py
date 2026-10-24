@@ -400,11 +400,29 @@ def image_tokens(width: int, height: int) -> int:
     return cost
 
 
+def _aspect_preserving_content(source_width: float, source_height: float,
+                               width: int, height: int) -> tuple[int, int, float]:
+    """Fit real content inside an already charged canvas, without stretching.
+
+    The canvas/grid and its cost stay fixed. Only whole-pixel rounding affects
+    the content aspect ratio; spare canvas pixels become centered white padding.
+    """
+    if min(source_width,source_height,width,height)<=0:
+        raise ValueError('Source and canvas dimensions must be positive')
+    scale=min(width/source_width,height/source_height)
+    content_width=min(width,max(1,round(source_width*scale)))
+    content_height=min(height,max(1,round(source_height*scale)))
+    actual_scale=min(content_width/source_width,content_height/source_height)
+    return content_width,content_height,actual_scale
+
+
 def _option(region: Mapping[str, Any], width: int, height: int) -> dict:
     bb = region['bbox']
-    scale = min(width/max(bb[2]-bb[0], 1e-6), height/max(bb[3]-bb[1], 1e-6))
+    cw,ch,scale=_aspect_preserving_content(bb[2]-bb[0],bb[3]-bb[1],width,height)
     return {'region_id': region['id'], 'page': region['page'], 'bbox': bb,
             'role': region['role'], 'width': width, 'height': height,
+            'content_width':cw,'content_height':ch,
+            'padding':'centered_white_aspect_preserving',
             'tokens': image_tokens(width, height), 'dpi': round(scale*72, 3),
             'glyph_px': round(float(region['font_pt'])*scale, 6)}
 
@@ -496,7 +514,11 @@ def _region_options(region: dict) -> list[dict]:
         if (w,h) in seen:
             continue
         option = _option(region,w,h)
-        if option['dpi'] > 650 and out:
+        # Keep the pre-repair charged-grid option set unchanged. The content's
+        # actual glyph/DPI uses rounded aspect-preserving dimensions above.
+        nominal_dpi=round(min(w/max(bb[2]-bb[0],1e-6),
+                              h/max(bb[3]-bb[1],1e-6))*72.,3)
+        if nominal_dpi > 650 and out:
             break
         seen.add((w,h)); out.append(option)
     return sorted(out, key=lambda o: o['tokens'])
@@ -525,10 +547,12 @@ def allocate_visuals(candidates: Mapping[str, Any], arm: str, budget_tokens: int
     groups = candidates['groups']
     for pg in candidates['pages']:
         w,h = fit_size_for_tokens(pg['width'],pg['height'],thumb_allowance)
+        cw,ch,scale=_aspect_preserving_content(pg['width'],pg['height'],w,h)
         thumb = {'kind':'overview','page':pg['page'], 'bbox':[0.,0.,pg['width'],pg['height']],
-                 'width':w, 'height':h, 'tokens':image_tokens(w,h)}
+                 'width':w, 'height':h, 'tokens':image_tokens(w,h),
+                 'content_width':cw,'content_height':ch,
+                 'padding':'centered_white_aspect_preserving'}
         thumbnails.append(thumb)
-        scale = min(w/pg['width'],h/pg['height'])
         for r in regions.values():
             if r['page'] == pg['page']:
                 base_options[r['id']] = {'glyph_px':r['font_pt']*scale,

@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from src.t032.runner import OUT, ARMS, rows, save, sha, load_plan, collect_results
+from src.t032.prior_costs import verify_prior_attempts
 
 
 def _mean_known(values):
@@ -133,8 +134,12 @@ def main():
     judge_requests = rows(a.plan.parent / 'judge_requests.jsonl')
     cal_starts = len({(r.get('id'), r.get('request_sha256')) for r in cal_requests if r.get('event') == 'request_start'})
     qa_starts = sum(r.get('event') == 'start' for r in qa_requests)
+    prior = verify_prior_attempts(a.plan.parent, required=int(plan.get('version', 1)) >= 3)
+    total_starts = prior['physical_qa_starts'] + qa_starts + cal_starts
+    if total_starts > prior['total_generation_cap']:
+        raise ValueError('Cumulative study generation cap exceeded')
     report['physical_calls_all_splits'] = dict(qa_generation=qa_starts, calibration_generation=cal_starts,
-                                               total_generation=qa_starts+cal_starts,
+                                               prior_attempt_qa_generation=prior['physical_qa_starts'], total_generation=total_starts,
                                                judge=sum(r.get('event') == 'request_start' for r in judge_requests),
                                                qa_logical_results=len(results),
                                                qa_logical_aliases=sum(r.get('physical_request') is False for r in results.values()))
@@ -161,6 +166,18 @@ def main():
     report['qa_logical_usage_sums_all_splits'] = {k: sum((r.get('usage') or {}).get(k,0) for r in results.values()) for k in ('prompt_tokens','completion_tokens','total_tokens')}
     report['qa_physical_usage_sums_all_splits'] = {k: sum((r.get('usage') or {}).get(k,0) for r in physical_results.values()) for k in ('prompt_tokens','completion_tokens','total_tokens')}
     report['qa_physical_seconds_all_splits'] = sum(r['physical_elapsed_seconds'] for r in physical_results.values())
+    report['prior_attempt_costs'] = prior
+    unknown = prior['unknown_usage_requests'] + sum(not isinstance(r.get('usage'), dict) for r in physical_results.values()) + report['calibration_cost']['unknown_usage_rows']
+    report['study_generation_cost'] = dict(
+        generation_hard_cap=prior['total_generation_cap'], physical_generation_requests=total_starts,
+        remaining_generation_requests=prior['total_generation_cap'] - total_starts,
+        projected_worst_case_generation_requests=prior['physical_qa_starts'] + cal_starts + len(plan['cases']) * len(ARMS),
+        unknown_usage_requests=unknown, generation_usage_complete=unknown == 0,
+        known_usage_lower_bound={k: prior['qa_usage_known_sums'][k] + report['calibration_cost']['usage_sums'][k] + report['qa_physical_usage_sums_all_splits'][k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')},
+        prior_service_occupied_seconds=prior['service_occupied_seconds'],
+        accuracy_scope='Current repaired attempt only; archived logical results never enter scores or denominators.')
+    if report['study_generation_cost']['projected_worst_case_generation_requests'] > prior['total_generation_cap']:
+        raise ValueError('Current plan can exceed the cumulative generation cap')
     save(a.plan.parent / f'analysis_{a.split}.json', report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

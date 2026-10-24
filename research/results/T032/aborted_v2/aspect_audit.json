@@ -1,0 +1,3820 @@
+{
+  "experiment": "T032",
+  "plan_path": "/home/yzx/doct/mpdoc-lab/research/results/T032/plan.json",
+  "plan_sha256": "7c9222d38c7fe322a44305f07a869bcd77fe7f5070433a0f7bafb7ae457f3519",
+  "confirm_cases": 80,
+  "scope": "Frozen confirm input geometry only; no QA predictions, responses or judge scores read; no parameters changed.",
+  "definition": {
+    "ratio": "(content_width/content_height)/(source_bbox_width/source_bbox_height)",
+    "symmetric_distortion_factor": "max(ratio, 1/ratio)",
+    "above_10_percent": "abs(log(ratio)) > log(1.1)",
+    "above_25_percent": "abs(log(ratio)) > log(1.25)",
+    "content_size": "content_box_pixels dimensions; excludes white canvas padding",
+    "source_size": "source_bbox dimensions in original PDF points",
+    "crop_denominator": "All kind=crop images; page overviews and original-page A are excluded."
+  },
+  "arms": {
+    "I": {
+      "n_crops": 1310,
+      "above_10_percent_count": 864,
+      "above_10_percent_fraction": 0.6595419847328244,
+      "above_25_percent_count": 657,
+      "above_25_percent_fraction": 0.5015267175572519,
+      "cases_above_10_percent": 77,
+      "cases_above_25_percent": 76,
+      "median_symmetric_distortion_factor": 1.252362126361262,
+      "max_symmetric_distortion_factor": 1.9995019920318724,
+      "by_role": {
+        "caption": {
+          "n_crops": 131,
+          "above_10_percent_count": 99,
+          "above_10_percent_fraction": 0.7557251908396947,
+          "above_25_percent_count": 75,
+          "above_25_percent_fraction": 0.5725190839694656,
+          "cases_above_10_percent": 46,
+          "cases_above_25_percent": 41,
+          "median_symmetric_distortion_factor": 1.3010380622837396,
+          "max_symmetric_distortion_factor": 1.9676267806356162
+        },
+        "figure": {
+          "n_crops": 193,
+          "above_10_percent_count": 86,
+          "above_10_percent_fraction": 0.44559585492227977,
+          "above_25_percent_count": 64,
+          "above_25_percent_fraction": 0.3316062176165803,
+          "cases_above_10_percent": 36,
+          "cases_above_25_percent": 29,
+          "median_symmetric_distortion_factor": 1.0501075540933822,
+          "max_symmetric_distortion_factor": 1.9995019920318724
+        },
+        "row_labels": {
+          "n_crops": 44,
+          "above_10_percent_count": 27,
+          "above_10_percent_fraction": 0.6136363636363636,
+          "above_25_percent_count": 22,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 20,
+          "cases_above_25_percent": 18,
+          "median_symmetric_distortion_factor": 1.2358578658718995,
+          "max_symmetric_distortion_factor": 1.9736960028678974
+        },
+        "table_body": {
+          "n_crops": 113,
+          "above_10_percent_count": 63,
+          "above_10_percent_fraction": 0.5575221238938053,
+          "above_25_percent_count": 47,
+          "above_25_percent_fraction": 0.415929203539823,
+          "cases_above_10_percent": 25,
+          "cases_above_25_percent": 23,
+          "median_symmetric_distortion_factor": 1.1545186640471514,
+          "max_symmetric_distortion_factor": 1.9543532823236993
+        },
+        "table_header": {
+          "n_crops": 65,
+          "above_10_percent_count": 40,
+          "above_10_percent_fraction": 0.6153846153846154,
+          "above_25_percent_count": 33,
+          "above_25_percent_fraction": 0.5076923076923077,
+          "cases_above_10_percent": 24,
+          "cases_above_25_percent": 21,
+          "median_symmetric_distortion_factor": 1.2635534636438974,
+          "max_symmetric_distortion_factor": 1.943806727175655
+        },
+        "text": {
+          "n_crops": 411,
+          "above_10_percent_count": 274,
+          "above_10_percent_fraction": 0.6666666666666666,
+          "above_25_percent_count": 213,
+          "above_25_percent_fraction": 0.5182481751824818,
+          "cases_above_10_percent": 64,
+          "cases_above_25_percent": 59,
+          "median_symmetric_distortion_factor": 1.2550161326096523,
+          "max_symmetric_distortion_factor": 1.9934098516689716
+        },
+        "title": {
+          "n_crops": 252,
+          "above_10_percent_count": 203,
+          "above_10_percent_fraction": 0.8055555555555556,
+          "above_25_percent_count": 158,
+          "above_25_percent_fraction": 0.626984126984127,
+          "cases_above_10_percent": 57,
+          "cases_above_25_percent": 51,
+          "median_symmetric_distortion_factor": 1.373985369874327,
+          "max_symmetric_distortion_factor": 1.9916526989837053
+        },
+        "unit": {
+          "n_crops": 101,
+          "above_10_percent_count": 72,
+          "above_10_percent_fraction": 0.7128712871287128,
+          "above_25_percent_count": 45,
+          "above_25_percent_fraction": 0.44554455445544555,
+          "cases_above_10_percent": 27,
+          "cases_above_25_percent": 21,
+          "median_symmetric_distortion_factor": 1.1933108315434182,
+          "max_symmetric_distortion_factor": 1.9572722611519398
+        }
+      },
+      "by_case": {
+        "mmlb-0645": {
+          "n_crops": 23,
+          "above_10_percent_count": 16,
+          "above_10_percent_fraction": 0.6956521739130435,
+          "above_25_percent_count": 15,
+          "above_25_percent_fraction": 0.6521739130434783,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3103542196686953,
+          "max_symmetric_distortion_factor": 1.8429181544031001
+        },
+        "mmlb-0096": {
+          "n_crops": 23,
+          "above_10_percent_count": 18,
+          "above_10_percent_fraction": 0.782608695652174,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.4782608695652174,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2347861619514853,
+          "max_symmetric_distortion_factor": 1.5266868941025484
+        },
+        "mmlb-0625": {
+          "n_crops": 8,
+          "above_10_percent_count": 2,
+          "above_10_percent_fraction": 0.25,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.125,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0154793881827726,
+          "max_symmetric_distortion_factor": 1.4636885220477074
+        },
+        "mmlb-0198": {
+          "n_crops": 21,
+          "above_10_percent_count": 16,
+          "above_10_percent_fraction": 0.7619047619047619,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.6190476190476191,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.308326587338543,
+          "max_symmetric_distortion_factor": 1.869438997543427
+        },
+        "mmlb-0409": {
+          "n_crops": 16,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.3125,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.25,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0373689575839884,
+          "max_symmetric_distortion_factor": 1.883914399987809
+        },
+        "mmlb-0811": {
+          "n_crops": 19,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.7894736842105263,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.5789473684210527,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4740513161172468,
+          "max_symmetric_distortion_factor": 1.9524388127061276
+        },
+        "mmlb-0663": {
+          "n_crops": 18,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.6111111111111112,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.271640676760886,
+          "max_symmetric_distortion_factor": 1.9008760387811632
+        },
+        "mmlb-0774": {
+          "n_crops": 20,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.55,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.4,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1502325088998056,
+          "max_symmetric_distortion_factor": 1.7669464170432536
+        },
+        "mmlb-0735": {
+          "n_crops": 17,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.7647058823529411,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.7058823529411765,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.535390510636203,
+          "max_symmetric_distortion_factor": 1.950756608878705
+        },
+        "mmlb-0472": {
+          "n_crops": 26,
+          "above_10_percent_count": 24,
+          "above_10_percent_fraction": 0.9230769230769231,
+          "above_25_percent_count": 19,
+          "above_25_percent_fraction": 0.7307692307692307,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3684482252952415,
+          "max_symmetric_distortion_factor": 1.986078495704651
+        },
+        "mmlb-0303": {
+          "n_crops": 24,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.5416666666666666,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.4583333333333333,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1631154230267053,
+          "max_symmetric_distortion_factor": 1.8607433758100642
+        },
+        "mmlb-0955": {
+          "n_crops": 12,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.75,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.5833333333333334,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2964293062196743,
+          "max_symmetric_distortion_factor": 1.963181220794393
+        },
+        "mmlb-0442": {
+          "n_crops": 22,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.4090909090909091,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.083315515485957,
+          "max_symmetric_distortion_factor": 1.9788318044449165
+        },
+        "mmlb-0765": {
+          "n_crops": 8,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.875,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3325639388491703,
+          "max_symmetric_distortion_factor": 1.6872909698996672
+        },
+        "mmlb-0223": {
+          "n_crops": 11,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.9090909090909091,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.5454545454545454,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2698952584750536,
+          "max_symmetric_distortion_factor": 1.7089960238568587
+        },
+        "mmlb-0240": {
+          "n_crops": 16,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.116741190003816,
+          "max_symmetric_distortion_factor": 1.6511096605744122
+        },
+        "mmlb-0516": {
+          "n_crops": 24,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.2916666666666667,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0976271653957013,
+          "max_symmetric_distortion_factor": 1.9481132075471654
+        },
+        "mmlb-0826": {
+          "n_crops": 11,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.7272727272727273,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.5454545454545454,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3944751381215472,
+          "max_symmetric_distortion_factor": 1.873445908331787
+        },
+        "mmlb-0981": {
+          "n_crops": 18,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.7777777777777778,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.7222222222222222,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.320618465215403,
+          "max_symmetric_distortion_factor": 1.9079969515850024
+        },
+        "mmlb-0152": {
+          "n_crops": 13,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.6153846153846154,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.5384615384615384,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3314001356462826,
+          "max_symmetric_distortion_factor": 1.6042720485300979
+        },
+        "mmlb-1042": {
+          "n_crops": 16,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.6875,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1610714707544867,
+          "max_symmetric_distortion_factor": 1.7179588607594956
+        },
+        "mmlb-1036": {
+          "n_crops": 16,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0740563548963795,
+          "max_symmetric_distortion_factor": 1.7968750000000004
+        },
+        "mmlb-0188": {
+          "n_crops": 26,
+          "above_10_percent_count": 21,
+          "above_10_percent_fraction": 0.8076923076923077,
+          "above_25_percent_count": 19,
+          "above_25_percent_fraction": 0.7307692307692307,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3998295139865538,
+          "max_symmetric_distortion_factor": 1.9676267806356162
+        },
+        "mmlb-0431": {
+          "n_crops": 11,
+          "above_10_percent_count": 1,
+          "above_10_percent_fraction": 0.09090909090909091,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.09090909090909091,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0107641383778487,
+          "max_symmetric_distortion_factor": 1.4984310554871012
+        },
+        "mmlb-0380": {
+          "n_crops": 20,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.6,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.25,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1598389875673218,
+          "max_symmetric_distortion_factor": 1.739171634025724
+        },
+        "mmlb-0296": {
+          "n_crops": 22,
+          "above_10_percent_count": 16,
+          "above_10_percent_fraction": 0.7272727272727273,
+          "above_25_percent_count": 14,
+          "above_25_percent_fraction": 0.6363636363636364,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2994897007509318,
+          "max_symmetric_distortion_factor": 1.9283387622149852
+        },
+        "mmlb-0064": {
+          "n_crops": 23,
+          "above_10_percent_count": 18,
+          "above_10_percent_fraction": 0.782608695652174,
+          "above_25_percent_count": 15,
+          "above_25_percent_fraction": 0.6521739130434783,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4615896586215835,
+          "max_symmetric_distortion_factor": 1.9001759422168707
+        },
+        "mmlb-0088": {
+          "n_crops": 18,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.9444444444444444,
+          "above_25_percent_count": 14,
+          "above_25_percent_fraction": 0.7777777777777778,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4680366528699518,
+          "max_symmetric_distortion_factor": 1.877652858849961
+        },
+        "mmlb-0901": {
+          "n_crops": 23,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.7391304347826086,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.43478260869565216,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.177810564401272,
+          "max_symmetric_distortion_factor": 1.9934098516689716
+        },
+        "mmlb-0746": {
+          "n_crops": 11,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 1.0,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.9090909090909091,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4871543607532212,
+          "max_symmetric_distortion_factor": 1.7868586387434557
+        },
+        "mmlb-0332": {
+          "n_crops": 18,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.3888888888888889,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1151199824776161,
+          "max_symmetric_distortion_factor": 1.946390577070632
+        },
+        "mmlb-0711": {
+          "n_crops": 8,
+          "above_10_percent_count": 6,
+          "above_10_percent_fraction": 0.75,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.75,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4987891415751702,
+          "max_symmetric_distortion_factor": 1.688491356264481
+        },
+        "mmlb-0463": {
+          "n_crops": 20,
+          "above_10_percent_count": 19,
+          "above_10_percent_fraction": 0.95,
+          "above_25_percent_count": 14,
+          "above_25_percent_fraction": 0.7,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.356375231400548,
+          "max_symmetric_distortion_factor": 1.9735221674876904
+        },
+        "mmlb-0970": {
+          "n_crops": 16,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.5625,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.138382674034163,
+          "max_symmetric_distortion_factor": 1.8990376498396084
+        },
+        "mmlb-1015": {
+          "n_crops": 16,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.5625,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1533595835749857,
+          "max_symmetric_distortion_factor": 1.7001363467338761
+        },
+        "mmlb-0143": {
+          "n_crops": 14,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.9285714285714286,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.7142857142857143,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3712343139084475,
+          "max_symmetric_distortion_factor": 1.9675802139037435
+        },
+        "mmlb-0653": {
+          "n_crops": 25,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.6,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.44,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1606836853076992,
+          "max_symmetric_distortion_factor": 1.97651560552114
+        },
+        "mmlb-1067": {
+          "n_crops": 19,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.8947368421052632,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.47368421052631576,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2475369458128085,
+          "max_symmetric_distortion_factor": 1.9121011438892228
+        },
+        "mmlb-0632": {
+          "n_crops": 18,
+          "above_10_percent_count": 16,
+          "above_10_percent_fraction": 0.8888888888888888,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.7222222222222222,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3866098425502846,
+          "max_symmetric_distortion_factor": 1.792078336204081
+        },
+        "mmlb-0074": {
+          "n_crops": 17,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.8823529411764706,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.6470588235294118,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.35421686746988,
+          "max_symmetric_distortion_factor": 1.7806903564770349
+        },
+        "mmlb-1076": {
+          "n_crops": 22,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.7727272727272727,
+          "above_25_percent_count": 14,
+          "above_25_percent_fraction": 0.6363636363636364,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3330891267248237,
+          "max_symmetric_distortion_factor": 1.7521865889212793
+        },
+        "mmlb-0326": {
+          "n_crops": 10,
+          "above_10_percent_count": 6,
+          "above_10_percent_fraction": 0.6,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.215739475905734,
+          "max_symmetric_distortion_factor": 1.809904939938796
+        },
+        "mmlb-0795": {
+          "n_crops": 8,
+          "above_10_percent_count": 3,
+          "above_10_percent_fraction": 0.375,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.25,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0282629974675777,
+          "max_symmetric_distortion_factor": 1.7024167729358421
+        },
+        "mmlb-0257": {
+          "n_crops": 11,
+          "above_10_percent_count": 1,
+          "above_10_percent_fraction": 0.09090909090909091,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0132477753912241,
+          "max_symmetric_distortion_factor": 1.1201098134566327
+        },
+        "mmlb-0123": {
+          "n_crops": 6,
+          "above_10_percent_count": 4,
+          "above_10_percent_fraction": 0.6666666666666666,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.3333333333333333,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1695623385232587,
+          "max_symmetric_distortion_factor": 1.6370738636363653
+        },
+        "mmlb-0989": {
+          "n_crops": 23,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.6086956521739131,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.5217391304347826,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2547495298395324,
+          "max_symmetric_distortion_factor": 1.885027417987082
+        },
+        "mmlb-0539": {
+          "n_crops": 26,
+          "above_10_percent_count": 21,
+          "above_10_percent_fraction": 0.8076923076923077,
+          "above_25_percent_count": 21,
+          "above_25_percent_fraction": 0.8076923076923077,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3300938509667188,
+          "max_symmetric_distortion_factor": 1.9995019920318724
+        },
+        "mmlb-0496": {
+          "n_crops": 23,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.5217391304347826,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.30434782608695654,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1219471810580346,
+          "max_symmetric_distortion_factor": 1.9234819234819238
+        },
+        "mmlb-0922": {
+          "n_crops": 22,
+          "above_10_percent_count": 18,
+          "above_10_percent_fraction": 0.8181818181818182,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.5909090909090909,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2628785149389974,
+          "max_symmetric_distortion_factor": 1.9205087440381534
+        },
+        "mmlb-0483": {
+          "n_crops": 23,
+          "above_10_percent_count": 21,
+          "above_10_percent_fraction": 0.9130434782608695,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.5652173913043478,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3041561712846352,
+          "max_symmetric_distortion_factor": 1.8795103092783527
+        },
+        "mmlb-1063": {
+          "n_crops": 17,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.7647058823529411,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.6470588235294118,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2633922359816345,
+          "max_symmetric_distortion_factor": 1.9736960028678974
+        },
+        "mmlb-0027": {
+          "n_crops": 8,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.875,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2186061678958362,
+          "max_symmetric_distortion_factor": 1.9225972909051818
+        },
+        "mmlb-0318": {
+          "n_crops": 16,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.204578970218349,
+          "max_symmetric_distortion_factor": 1.8139658848614082
+        },
+        "mmlb-0127": {
+          "n_crops": 17,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.5294117647058824,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.35294117647058826,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1290958317473005,
+          "max_symmetric_distortion_factor": 1.9245118691858427
+        },
+        "mmlb-0976": {
+          "n_crops": 16,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.3125,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.25,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0740335521517146,
+          "max_symmetric_distortion_factor": 1.9407574766632962
+        },
+        "mmlb-0759": {
+          "n_crops": 17,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.8235294117647058,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.5882352941176471,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3491006658054259,
+          "max_symmetric_distortion_factor": 1.9390581717451525
+        },
+        "mmlb-0002": {
+          "n_crops": 14,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.9285714285714286,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.7857142857142857,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.5530520041666183,
+          "max_symmetric_distortion_factor": 1.9572722611519398
+        },
+        "mmlb-0416": {
+          "n_crops": 17,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.6470588235294118,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4117647058823529,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1700902629831074,
+          "max_symmetric_distortion_factor": 1.7069447956244421
+        },
+        "mmlb-0858": {
+          "n_crops": 2,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0034022295392853,
+          "max_symmetric_distortion_factor": 1.0047558735660826
+        },
+        "mmlb-0634": {
+          "n_crops": 20,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.75,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.6,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2675444074582922,
+          "max_symmetric_distortion_factor": 1.8938958701286384
+        },
+        "mmlb-0008": {
+          "n_crops": 18,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.5555555555555556,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.3888888888888889,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1975786257320682,
+          "max_symmetric_distortion_factor": 1.7193341121495325
+        },
+        "mmlb-0162": {
+          "n_crops": 18,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.9444444444444444,
+          "above_25_percent_count": 15,
+          "above_25_percent_fraction": 0.8333333333333334,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.5143410895628033,
+          "max_symmetric_distortion_factor": 1.898573412156575
+        },
+        "mmlb-0670": {
+          "n_crops": 22,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.6363636363636364,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.233652022290999,
+          "max_symmetric_distortion_factor": 1.9916526989837053
+        },
+        "mmlb-0521": {
+          "n_crops": 10,
+          "above_10_percent_count": 3,
+          "above_10_percent_fraction": 0.3,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.1,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0181962925154382,
+          "max_symmetric_distortion_factor": 1.3788088143036374
+        },
+        "mmlb-0565": {
+          "n_crops": 22,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.6818181818181818,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.45454545454545453,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1714551420899018,
+          "max_symmetric_distortion_factor": 1.7176911288949428
+        },
+        "mmlb-0040": {
+          "n_crops": 9,
+          "above_10_percent_count": 2,
+          "above_10_percent_fraction": 0.2222222222222222,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.2222222222222222,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0085020885873273,
+          "max_symmetric_distortion_factor": 1.5633548026691568
+        },
+        "mmlb-0056": {
+          "n_crops": 7,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0149881035437602,
+          "max_symmetric_distortion_factor": 1.0443425944533764
+        },
+        "mmlb-0339": {
+          "n_crops": 23,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.7391304347826086,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.43478260869565216,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2017711303725374,
+          "max_symmetric_distortion_factor": 1.8133713742877928
+        },
+        "mmlb-0552": {
+          "n_crops": 16,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.082493335537213,
+          "max_symmetric_distortion_factor": 1.9711624029322345
+        },
+        "mmlb-0868": {
+          "n_crops": 13,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.5384615384615384,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.46153846153846156,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1082164328657318,
+          "max_symmetric_distortion_factor": 1.94491017964072
+        },
+        "mmlb-0279": {
+          "n_crops": 8,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.625,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.625,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.317487631404704,
+          "max_symmetric_distortion_factor": 1.5693754993069449
+        },
+        "mmlb-0928": {
+          "n_crops": 19,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.5789473684210527,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.42105263157894735,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1966422575459903,
+          "max_symmetric_distortion_factor": 1.7508761682242988
+        },
+        "mmlb-0489": {
+          "n_crops": 9,
+          "above_10_percent_count": 4,
+          "above_10_percent_fraction": 0.4444444444444444,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.4444444444444444,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0990165245202568,
+          "max_symmetric_distortion_factor": 1.9643576642335774
+        },
+        "mmlb-0940": {
+          "n_crops": 19,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.47368421052631576,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.21052631578947367,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0995023994407616,
+          "max_symmetric_distortion_factor": 1.8196577805487812
+        },
+        "mmlb-0589": {
+          "n_crops": 11,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.9090909090909091,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.7272727272727273,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.645849908393901,
+          "max_symmetric_distortion_factor": 1.703309419115943
+        },
+        "mmlb-0842": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0115219372252602,
+          "max_symmetric_distortion_factor": 1.0477243707894581
+        },
+        "mmlb-0608": {
+          "n_crops": 13,
+          "above_10_percent_count": 6,
+          "above_10_percent_fraction": 0.46153846153846156,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.38461538461538464,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.031936493738818,
+          "max_symmetric_distortion_factor": 1.8340496595915097
+        },
+        "mmlb-0117": {
+          "n_crops": 19,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.6842105263157895,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.47368421052631576,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2457954545454546,
+          "max_symmetric_distortion_factor": 1.7562649164677815
+        },
+        "mmlb-0698": {
+          "n_crops": 19,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.47368421052631576,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.3157894736842105,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.066060519960221,
+          "max_symmetric_distortion_factor": 1.985453315290934
+        },
+        "mmlb-0615": {
+          "n_crops": 2,
+          "above_10_percent_count": 1,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2474589613137717,
+          "max_symmetric_distortion_factor": 1.4929605263157892
+        }
+      },
+      "largest_distortions": [
+        {
+          "sample_id": "mmlb-0539",
+          "page": 153,
+          "region_id": "p153_r003",
+          "role": "figure",
+          "source_bbox": [
+            322.36,
+            136.96,
+            482.96,
+            217.28
+          ],
+          "source_size": [
+            160.59999999999997,
+            80.32
+          ],
+          "content_size": [
+            256,
+            256
+          ],
+          "canvas_size": [
+            256,
+            256
+          ],
+          "aspect_ratio_ratio": 0.5001245330012454,
+          "abs_log_aspect_ratio": 0.6928981455692421,
+          "symmetric_distortion_factor": 1.9995019920318724
+        },
+        {
+          "sample_id": "mmlb-0901",
+          "page": 12,
+          "region_id": "p12_r002",
+          "role": "text",
+          "source_bbox": [
+            30.3935,
+            308.6357,
+            267.6264,
+            338.1921
+          ],
+          "source_size": [
+            237.2329,
+            29.556399999999996
+          ],
+          "content_size": [
+            1024,
+            64
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.9934098516689716,
+          "abs_log_aspect_ratio": 0.6898466656825659,
+          "symmetric_distortion_factor": 1.9934098516689716
+        },
+        {
+          "sample_id": "mmlb-0539",
+          "page": 154,
+          "region_id": "p154_r012",
+          "role": "text",
+          "source_bbox": [
+            114.64,
+            269.44,
+            287.12,
+            291.08
+          ],
+          "source_size": [
+            172.48000000000002,
+            21.639999999999986
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5018552875695729,
+          "abs_log_aspect_ratio": 0.6894434726224618,
+          "symmetric_distortion_factor": 1.9926062846580423
+        },
+        {
+          "sample_id": "mmlb-0670",
+          "page": 14,
+          "region_id": "p14_r000",
+          "role": "title",
+          "source_bbox": [
+            176.8707,
+            129.3766,
+            335.988,
+            208.6032
+          ],
+          "source_size": [
+            159.1173,
+            79.22659999999999
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.9916526989837053,
+          "abs_log_aspect_ratio": 0.6889647960622983,
+          "symmetric_distortion_factor": 1.9916526989837053
+        },
+        {
+          "sample_id": "mmlb-0472",
+          "page": 30,
+          "region_id": "p30_r011",
+          "role": "text",
+          "source_bbox": [
+            28.2233,
+            199.9044,
+            237.3099,
+            225.8583
+          ],
+          "source_size": [
+            209.0866,
+            25.953900000000004
+          ],
+          "content_size": [
+            1024,
+            64
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.986078495704651,
+          "abs_log_aspect_ratio": 0.6861620893659008,
+          "symmetric_distortion_factor": 1.986078495704651
+        },
+        {
+          "sample_id": "mmlb-0698",
+          "page": 22,
+          "region_id": "p22_r004",
+          "role": "text",
+          "source_bbox": [
+            308.68,
+            489.04,
+            543.44,
+            518.6
+          ],
+          "source_size": [
+            234.76000000000005,
+            29.560000000000002
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5036633157266995,
+          "abs_log_aspect_ratio": 0.6858472584902423,
+          "symmetric_distortion_factor": 1.985453315290934
+        },
+        {
+          "sample_id": "mmlb-0442",
+          "page": 20,
+          "region_id": "p20_r010",
+          "role": "title",
+          "source_bbox": [
+            106.6901,
+            490.7522,
+            136.6029,
+            505.5503
+          ],
+          "source_size": [
+            29.912800000000004,
+            14.798099999999977
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.9788318044449165,
+          "abs_log_aspect_ratio": 0.6825066728341864,
+          "symmetric_distortion_factor": 1.9788318044449165
+        },
+        {
+          "sample_id": "mmlb-0653",
+          "page": 20,
+          "region_id": "p20_r004",
+          "role": "text",
+          "source_bbox": [
+            18.878,
+            236.5504,
+            206.1002,
+            329.0623
+          ],
+          "source_size": [
+            187.2222,
+            92.5119
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.97651560552114,
+          "abs_log_aspect_ratio": 0.6813354992565173,
+          "symmetric_distortion_factor": 1.97651560552114
+        },
+        {
+          "sample_id": "mmlb-1063",
+          "page": 52,
+          "region_id": "p52_r002",
+          "role": "row_labels",
+          "source_bbox": [
+            13.84,
+            178.15,
+            192.368,
+            266.24
+          ],
+          "source_size": [
+            178.528,
+            88.09
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.9736960028678974,
+          "abs_log_aspect_ratio": 0.679907928578477,
+          "symmetric_distortion_factor": 1.9736960028678974
+        },
+        {
+          "sample_id": "mmlb-0653",
+          "page": 17,
+          "region_id": "p17_r004",
+          "role": "title",
+          "source_bbox": [
+            287.7719,
+            139.763,
+            387.5227,
+            152.3983
+          ],
+          "source_size": [
+            99.75079999999997,
+            12.6353
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5066746331858994,
+          "abs_log_aspect_ratio": 0.6798862305403133,
+          "symmetric_distortion_factor": 1.9736531780013131
+        }
+      ],
+      "reported_mmlb_0027_figure_example": []
+    },
+    "G": {
+      "n_crops": 1057,
+      "above_10_percent_count": 0,
+      "above_10_percent_fraction": 0.0,
+      "above_25_percent_count": 0,
+      "above_25_percent_fraction": 0.0,
+      "cases_above_10_percent": 0,
+      "cases_above_25_percent": 0,
+      "median_symmetric_distortion_factor": 1.0025977392180865,
+      "max_symmetric_distortion_factor": 1.030996267623837,
+      "by_role": {
+        "caption": {
+          "n_crops": 87,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.007610050713499,
+          "max_symmetric_distortion_factor": 1.030996267623837
+        },
+        "figure": {
+          "n_crops": 118,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0009877949982369,
+          "max_symmetric_distortion_factor": 1.007586316122901
+        },
+        "row_labels": {
+          "n_crops": 49,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0018938749588904,
+          "max_symmetric_distortion_factor": 1.0050251256281408
+        },
+        "table_body": {
+          "n_crops": 49,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0012068483806391,
+          "max_symmetric_distortion_factor": 1.0033788035413511
+        },
+        "table_header": {
+          "n_crops": 49,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.003713309066501,
+          "max_symmetric_distortion_factor": 1.0123402351738269
+        },
+        "text": {
+          "n_crops": 381,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0022188938814007,
+          "max_symmetric_distortion_factor": 1.019759458352774
+        },
+        "title": {
+          "n_crops": 252,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0049627093230806,
+          "max_symmetric_distortion_factor": 1.029040404040405
+        },
+        "unit": {
+          "n_crops": 72,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.00374288055639,
+          "max_symmetric_distortion_factor": 1.0186637283684143
+        }
+      },
+      "by_case": {
+        "mmlb-0645": {
+          "n_crops": 23,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0028904742456644,
+          "max_symmetric_distortion_factor": 1.030996267623837
+        },
+        "mmlb-0096": {
+          "n_crops": 22,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0044439642382699,
+          "max_symmetric_distortion_factor": 1.015415853723545
+        },
+        "mmlb-0625": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0014541360091551,
+          "max_symmetric_distortion_factor": 1.0026900376504695
+        },
+        "mmlb-0198": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0016678163551496,
+          "max_symmetric_distortion_factor": 1.003022819676487
+        },
+        "mmlb-0409": {
+          "n_crops": 16,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.004329059419456,
+          "max_symmetric_distortion_factor": 1.0116254183670743
+        },
+        "mmlb-0811": {
+          "n_crops": 19,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0038316316271587,
+          "max_symmetric_distortion_factor": 1.0186637283684143
+        },
+        "mmlb-0663": {
+          "n_crops": 14,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0024356451295224,
+          "max_symmetric_distortion_factor": 1.0082607678323943
+        },
+        "mmlb-0774": {
+          "n_crops": 17,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0015200241884488,
+          "max_symmetric_distortion_factor": 1.0107604627424358
+        },
+        "mmlb-0735": {
+          "n_crops": 6,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0016356460505753,
+          "max_symmetric_distortion_factor": 1.007610050713499
+        },
+        "mmlb-0472": {
+          "n_crops": 26,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0053195710008067,
+          "max_symmetric_distortion_factor": 1.0283515114243147
+        },
+        "mmlb-0303": {
+          "n_crops": 21,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0017681663557938,
+          "max_symmetric_distortion_factor": 1.0176330372263986
+        },
+        "mmlb-0955": {
+          "n_crops": 11,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002834308135879,
+          "max_symmetric_distortion_factor": 1.016647417911382
+        },
+        "mmlb-0442": {
+          "n_crops": 22,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0040218583250713,
+          "max_symmetric_distortion_factor": 1.0220063764892957
+        },
+        "mmlb-0765": {
+          "n_crops": 5,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0070780258111611,
+          "max_symmetric_distortion_factor": 1.012475198077935
+        },
+        "mmlb-0223": {
+          "n_crops": 6,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0024880358947144,
+          "max_symmetric_distortion_factor": 1.0082474885067256
+        },
+        "mmlb-0240": {
+          "n_crops": 15,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.000842383072664,
+          "max_symmetric_distortion_factor": 1.0230988292374212
+        },
+        "mmlb-0516": {
+          "n_crops": 24,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0071935536996515,
+          "max_symmetric_distortion_factor": 1.029040404040405
+        },
+        "mmlb-0826": {
+          "n_crops": 4,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0018498449740878,
+          "max_symmetric_distortion_factor": 1.0030237722048063
+        },
+        "mmlb-0981": {
+          "n_crops": 11,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002138189489899,
+          "max_symmetric_distortion_factor": 1.004124072248828
+        },
+        "mmlb-0152": {
+          "n_crops": 7,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0012068483806391,
+          "max_symmetric_distortion_factor": 1.0081625485283656
+        },
+        "mmlb-1042": {
+          "n_crops": 9,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0028131538167104,
+          "max_symmetric_distortion_factor": 1.006711409395972
+        },
+        "mmlb-1036": {
+          "n_crops": 11,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.001798653579321,
+          "max_symmetric_distortion_factor": 1.0073351551127183
+        },
+        "mmlb-0188": {
+          "n_crops": 25,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0022504529604714,
+          "max_symmetric_distortion_factor": 1.0168849709118124
+        },
+        "mmlb-0431": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0014228966686214,
+          "max_symmetric_distortion_factor": 1.0093913621815906
+        },
+        "mmlb-0380": {
+          "n_crops": 12,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002391736089316,
+          "max_symmetric_distortion_factor": 1.0171579634662997
+        },
+        "mmlb-0296": {
+          "n_crops": 22,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0029007248233794,
+          "max_symmetric_distortion_factor": 1.0090879612006372
+        },
+        "mmlb-0064": {
+          "n_crops": 20,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0033368149161612,
+          "max_symmetric_distortion_factor": 1.0122910390900948
+        },
+        "mmlb-0088": {
+          "n_crops": 17,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.004244408155599,
+          "max_symmetric_distortion_factor": 1.0213331841320852
+        },
+        "mmlb-0901": {
+          "n_crops": 21,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.003828141428395,
+          "max_symmetric_distortion_factor": 1.026506003708905
+        },
+        "mmlb-0746": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0036196327843792,
+          "max_symmetric_distortion_factor": 1.005245256152299
+        },
+        "mmlb-0332": {
+          "n_crops": 17,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0025603117758355,
+          "max_symmetric_distortion_factor": 1.0209775395515581
+        },
+        "mmlb-0711": {
+          "n_crops": 5,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.000731034760872,
+          "max_symmetric_distortion_factor": 1.0036595399622779
+        },
+        "mmlb-0463": {
+          "n_crops": 18,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.004047800247584,
+          "max_symmetric_distortion_factor": 1.0188251266598227
+        },
+        "mmlb-0970": {
+          "n_crops": 12,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002629793868243,
+          "max_symmetric_distortion_factor": 1.0074799182333802
+        },
+        "mmlb-1015": {
+          "n_crops": 11,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0004290779341047,
+          "max_symmetric_distortion_factor": 1.0082600305080427
+        },
+        "mmlb-0143": {
+          "n_crops": 6,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0019220801933066,
+          "max_symmetric_distortion_factor": 1.0022862715353773
+        },
+        "mmlb-0653": {
+          "n_crops": 24,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0030008761251845,
+          "max_symmetric_distortion_factor": 1.0166583687160997
+        },
+        "mmlb-1067": {
+          "n_crops": 12,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0031626907092535,
+          "max_symmetric_distortion_factor": 1.007324519147059
+        },
+        "mmlb-0632": {
+          "n_crops": 17,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0023675908309777,
+          "max_symmetric_distortion_factor": 1.0099071458948528
+        },
+        "mmlb-0074": {
+          "n_crops": 14,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0018051750488564,
+          "max_symmetric_distortion_factor": 1.0128366554699604
+        },
+        "mmlb-1076": {
+          "n_crops": 18,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.005421938981418,
+          "max_symmetric_distortion_factor": 1.015625
+        },
+        "mmlb-0326": {
+          "n_crops": 10,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0047724073589177,
+          "max_symmetric_distortion_factor": 1.015509287538112
+        },
+        "mmlb-0795": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.001218032688436,
+          "max_symmetric_distortion_factor": 1.007226051795283
+        },
+        "mmlb-0257": {
+          "n_crops": 6,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0021598126651199,
+          "max_symmetric_distortion_factor": 1.0058902811974484
+        },
+        "mmlb-0123": {
+          "n_crops": 6,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002408412488406,
+          "max_symmetric_distortion_factor": 1.0110554267334868
+        },
+        "mmlb-0989": {
+          "n_crops": 16,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0019982229905162,
+          "max_symmetric_distortion_factor": 1.0108964810429575
+        },
+        "mmlb-0539": {
+          "n_crops": 25,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0059378624949074,
+          "max_symmetric_distortion_factor": 1.0251716247139584
+        },
+        "mmlb-0496": {
+          "n_crops": 25,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.004939153264423,
+          "max_symmetric_distortion_factor": 1.019759458352774
+        },
+        "mmlb-0922": {
+          "n_crops": 9,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0007454151279445,
+          "max_symmetric_distortion_factor": 1.0059183139465728
+        },
+        "mmlb-0483": {
+          "n_crops": 19,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.004197349042711,
+          "max_symmetric_distortion_factor": 1.0175449302779727
+        },
+        "mmlb-1063": {
+          "n_crops": 7,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0035684608946323,
+          "max_symmetric_distortion_factor": 1.004872593657645
+        },
+        "mmlb-0027": {
+          "n_crops": 7,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0049400758083087,
+          "max_symmetric_distortion_factor": 1.0141277641277642
+        },
+        "mmlb-0318": {
+          "n_crops": 16,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0017777183433916,
+          "max_symmetric_distortion_factor": 1.0082452103762276
+        },
+        "mmlb-0127": {
+          "n_crops": 16,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0018611816309515,
+          "max_symmetric_distortion_factor": 1.0213241536457571
+        },
+        "mmlb-0976": {
+          "n_crops": 13,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0033457982714564,
+          "max_symmetric_distortion_factor": 1.0195826645264845
+        },
+        "mmlb-0759": {
+          "n_crops": 5,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.001367402147265,
+          "max_symmetric_distortion_factor": 1.0021738314717763
+        },
+        "mmlb-0002": {
+          "n_crops": 5,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0008911035655594,
+          "max_symmetric_distortion_factor": 1.002898317660002
+        },
+        "mmlb-0416": {
+          "n_crops": 14,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0059473898437108,
+          "max_symmetric_distortion_factor": 1.01874563030313
+        },
+        "mmlb-0858": {
+          "n_crops": 2,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0020972498452263,
+          "max_symmetric_distortion_factor": 1.0041431686761848
+        },
+        "mmlb-0634": {
+          "n_crops": 20,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0027439561998095,
+          "max_symmetric_distortion_factor": 1.0127814674701603
+        },
+        "mmlb-0008": {
+          "n_crops": 18,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0023651794040958,
+          "max_symmetric_distortion_factor": 1.014493515403683
+        },
+        "mmlb-0162": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0022520663818444,
+          "max_symmetric_distortion_factor": 1.0084642108015212
+        },
+        "mmlb-0670": {
+          "n_crops": 19,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0018809159981859,
+          "max_symmetric_distortion_factor": 1.0092198257220157
+        },
+        "mmlb-0521": {
+          "n_crops": 10,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0021532560152528,
+          "max_symmetric_distortion_factor": 1.0180721816958092
+        },
+        "mmlb-0565": {
+          "n_crops": 22,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0019867826386386,
+          "max_symmetric_distortion_factor": 1.0197302148737821
+        },
+        "mmlb-0040": {
+          "n_crops": 9,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002491459202492,
+          "max_symmetric_distortion_factor": 1.0156035967753043
+        },
+        "mmlb-0056": {
+          "n_crops": 7,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0031447174447174,
+          "max_symmetric_distortion_factor": 1.007383900663346
+        },
+        "mmlb-0339": {
+          "n_crops": 14,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.001683761681159,
+          "max_symmetric_distortion_factor": 1.0125173404815888
+        },
+        "mmlb-0552": {
+          "n_crops": 16,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0021115077546021,
+          "max_symmetric_distortion_factor": 1.024610765751411
+        },
+        "mmlb-0868": {
+          "n_crops": 9,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.002332361516035,
+          "max_symmetric_distortion_factor": 1.004265103589597
+        },
+        "mmlb-0279": {
+          "n_crops": 4,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0024143810952264,
+          "max_symmetric_distortion_factor": 1.0069751672406302
+        },
+        "mmlb-0928": {
+          "n_crops": 12,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0014886301846313,
+          "max_symmetric_distortion_factor": 1.0097320677640265
+        },
+        "mmlb-0489": {
+          "n_crops": 9,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.005236541215693,
+          "max_symmetric_distortion_factor": 1.015706673860991
+        },
+        "mmlb-0940": {
+          "n_crops": 19,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0033521661457436,
+          "max_symmetric_distortion_factor": 1.0127486597109634
+        },
+        "mmlb-0589": {
+          "n_crops": 10,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0021102264817705,
+          "max_symmetric_distortion_factor": 1.0095739032322286
+        },
+        "mmlb-0842": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.001557344483675,
+          "max_symmetric_distortion_factor": 1.0030114871136704
+        },
+        "mmlb-0608": {
+          "n_crops": 6,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0031646341947376,
+          "max_symmetric_distortion_factor": 1.0118041695336037
+        },
+        "mmlb-0117": {
+          "n_crops": 15,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0035799522673037,
+          "max_symmetric_distortion_factor": 1.0089068523815445
+        },
+        "mmlb-0698": {
+          "n_crops": 19,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0036160223753872,
+          "max_symmetric_distortion_factor": 1.012615008625646
+        },
+        "mmlb-0615": {
+          "n_crops": 2,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0004543387979647,
+          "max_symmetric_distortion_factor": 1.000580480302568
+        }
+      },
+      "largest_distortions": [
+        {
+          "sample_id": "mmlb-0645",
+          "page": 5,
+          "region_id": "p5_r003",
+          "role": "caption",
+          "source_bbox": [
+            80.0574,
+            492.192,
+            515.5785,
+            509.5096
+          ],
+          "source_size": [
+            435.52109999999993,
+            17.31759999999997
+          ],
+          "content_size": [
+            363,
+            14
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.030996267623837,
+          "abs_log_aspect_ratio": 0.030525584876802497,
+          "symmetric_distortion_factor": 1.030996267623837
+        },
+        {
+          "sample_id": "mmlb-0516",
+          "page": 9,
+          "region_id": "p9_r010",
+          "role": "title",
+          "source_bbox": [
+            369.16,
+            178.36,
+            434.36,
+            192.44
+          ],
+          "source_size": [
+            65.19999999999999,
+            14.079999999999984
+          ],
+          "content_size": [
+            81,
+            18
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.9717791411042935,
+          "abs_log_aspect_ratio": 0.028626721426437827,
+          "symmetric_distortion_factor": 1.029040404040405
+        },
+        {
+          "sample_id": "mmlb-0516",
+          "page": 9,
+          "region_id": "p9_r012",
+          "role": "title",
+          "source_bbox": [
+            324.16,
+            329.56,
+            386.12,
+            343.64
+          ],
+          "source_size": [
+            61.95999999999998,
+            14.079999999999984
+          ],
+          "content_size": [
+            77,
+            18
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.9720966932070862,
+          "abs_log_aspect_ratio": 0.028300000861253165,
+          "symmetric_distortion_factor": 1.0287042502951602
+        },
+        {
+          "sample_id": "mmlb-0472",
+          "page": 25,
+          "region_id": "p25_r001",
+          "role": "caption",
+          "source_bbox": [
+            285.8408,
+            214.6603,
+            329.4189,
+            226.938
+          ],
+          "source_size": [
+            43.578100000000006,
+            12.277699999999982
+          ],
+          "content_size": [
+            73,
+            20
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.0283515114243147,
+          "abs_log_aspect_ratio": 0.027957045768963372,
+          "symmetric_distortion_factor": 1.0283515114243147
+        },
+        {
+          "sample_id": "mmlb-0901",
+          "page": 12,
+          "region_id": "p12_r003",
+          "role": "title",
+          "source_bbox": [
+            33.9927,
+            374.8663,
+            102.4197,
+            390.3846
+          ],
+          "source_size": [
+            68.427,
+            15.518299999999954
+          ],
+          "content_size": [
+            86,
+            19
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.026506003708905,
+          "abs_log_aspect_ratio": 0.026160806177628775,
+          "symmetric_distortion_factor": 1.026506003708905
+        },
+        {
+          "sample_id": "mmlb-0539",
+          "page": 153,
+          "region_id": "p153_r011",
+          "role": "title",
+          "source_bbox": [
+            316.24,
+            112.84,
+            358.04,
+            126.92
+          ],
+          "source_size": [
+            41.80000000000001,
+            14.079999999999998
+          ],
+          "content_size": [
+            70,
+            23
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.0251716247139584,
+          "abs_log_aspect_ratio": 0.024860037319394606,
+          "symmetric_distortion_factor": 1.0251716247139584
+        },
+        {
+          "sample_id": "mmlb-0539",
+          "page": 153,
+          "region_id": "p153_r010",
+          "role": "title",
+          "source_bbox": [
+            115.0,
+            422.8,
+            156.8,
+            436.88
+          ],
+          "source_size": [
+            41.80000000000001,
+            14.079999999999984
+          ],
+          "content_size": [
+            70,
+            23
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.0251716247139575,
+          "abs_log_aspect_ratio": 0.024860037319393742,
+          "symmetric_distortion_factor": 1.0251716247139575
+        },
+        {
+          "sample_id": "mmlb-0552",
+          "page": 43,
+          "region_id": "p43_r007",
+          "role": "title",
+          "source_bbox": [
+            271.0691,
+            352.9157,
+            295.9361,
+            367.7143
+          ],
+          "source_size": [
+            24.86700000000002,
+            14.798599999999965
+          ],
+          "content_size": [
+            41,
+            25
+          ],
+          "canvas_size": [
+            256,
+            256
+          ],
+          "aspect_ratio_ratio": 0.9759803755981792,
+          "abs_log_aspect_ratio": 0.024312799740271084,
+          "symmetric_distortion_factor": 1.024610765751411
+        },
+        {
+          "sample_id": "mmlb-0240",
+          "page": 12,
+          "region_id": "p12_r001",
+          "role": "caption",
+          "source_bbox": [
+            69.28,
+            446.92,
+            209.0,
+            462.44
+          ],
+          "source_size": [
+            139.72,
+            15.519999999999982
+          ],
+          "content_size": [
+            175,
+            19
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.0230988292374212,
+          "abs_log_aspect_ratio": 0.02283608957351411,
+          "symmetric_distortion_factor": 1.0230988292374212
+        },
+        {
+          "sample_id": "mmlb-0516",
+          "page": 9,
+          "region_id": "p9_r008",
+          "role": "title",
+          "source_bbox": [
+            72.16,
+            359.8,
+            126.2,
+            372.8
+          ],
+          "source_size": [
+            54.040000000000006,
+            13.0
+          ],
+          "content_size": [
+            68,
+            16
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.0223908216136193,
+          "abs_log_aspect_ratio": 0.022143827305863825,
+          "symmetric_distortion_factor": 1.0223908216136193
+        }
+      ],
+      "reported_mmlb_0027_figure_example": []
+    },
+    "J": {
+      "n_crops": 1269,
+      "above_10_percent_count": 796,
+      "above_10_percent_fraction": 0.6272655634357762,
+      "above_25_percent_count": 609,
+      "above_25_percent_fraction": 0.4799054373522459,
+      "cases_above_10_percent": 75,
+      "cases_above_25_percent": 73,
+      "median_symmetric_distortion_factor": 1.2337042925278203,
+      "max_symmetric_distortion_factor": 1.9995019920318724,
+      "by_role": {
+        "caption": {
+          "n_crops": 48,
+          "above_10_percent_count": 34,
+          "above_10_percent_fraction": 0.7083333333333334,
+          "above_25_percent_count": 25,
+          "above_25_percent_fraction": 0.5208333333333334,
+          "cases_above_10_percent": 19,
+          "cases_above_25_percent": 14,
+          "median_symmetric_distortion_factor": 1.2601364585470192,
+          "max_symmetric_distortion_factor": 1.9676267806356162
+        },
+        "figure": {
+          "n_crops": 113,
+          "above_10_percent_count": 37,
+          "above_10_percent_fraction": 0.3274336283185841,
+          "above_25_percent_count": 28,
+          "above_25_percent_fraction": 0.24778761061946902,
+          "cases_above_10_percent": 20,
+          "cases_above_25_percent": 16,
+          "median_symmetric_distortion_factor": 1.0285663904073359,
+          "max_symmetric_distortion_factor": 1.9995019920318724
+        },
+        "row_labels": {
+          "n_crops": 25,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.44,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.36,
+          "cases_above_10_percent": 8,
+          "cases_above_25_percent": 7,
+          "median_symmetric_distortion_factor": 1.0477243707894581,
+          "max_symmetric_distortion_factor": 1.811282191148198
+        },
+        "table_body": {
+          "n_crops": 25,
+          "above_10_percent_count": 1,
+          "above_10_percent_fraction": 0.04,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.04,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0138165629104574,
+          "max_symmetric_distortion_factor": 1.3751740355155917
+        },
+        "table_header": {
+          "n_crops": 25,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.44,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.4,
+          "cases_above_10_percent": 10,
+          "cases_above_25_percent": 9,
+          "median_symmetric_distortion_factor": 1.0190979849839328,
+          "max_symmetric_distortion_factor": 1.6852295463722837
+        },
+        "text": {
+          "n_crops": 575,
+          "above_10_percent_count": 342,
+          "above_10_percent_fraction": 0.5947826086956521,
+          "above_25_percent_count": 264,
+          "above_25_percent_fraction": 0.4591304347826087,
+          "cases_above_10_percent": 69,
+          "cases_above_25_percent": 65,
+          "median_symmetric_distortion_factor": 1.2095734346021378,
+          "max_symmetric_distortion_factor": 1.9934098516689716
+        },
+        "title": {
+          "n_crops": 372,
+          "above_10_percent_count": 304,
+          "above_10_percent_fraction": 0.8172043010752689,
+          "above_25_percent_count": 240,
+          "above_25_percent_fraction": 0.6451612903225806,
+          "cases_above_10_percent": 67,
+          "cases_above_25_percent": 63,
+          "median_symmetric_distortion_factor": 1.407918472230159,
+          "max_symmetric_distortion_factor": 1.9956896551724121
+        },
+        "unit": {
+          "n_crops": 86,
+          "above_10_percent_count": 56,
+          "above_10_percent_fraction": 0.6511627906976745,
+          "above_25_percent_count": 32,
+          "above_25_percent_fraction": 0.37209302325581395,
+          "cases_above_10_percent": 25,
+          "cases_above_25_percent": 20,
+          "median_symmetric_distortion_factor": 1.1611196583677,
+          "max_symmetric_distortion_factor": 1.9234819234819238
+        }
+      },
+      "by_case": {
+        "mmlb-0645": {
+          "n_crops": 22,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.6363636363636364,
+          "above_25_percent_count": 14,
+          "above_25_percent_fraction": 0.6363636363636364,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2780991809034115,
+          "max_symmetric_distortion_factor": 1.7650619182559366
+        },
+        "mmlb-0096": {
+          "n_crops": 23,
+          "above_10_percent_count": 18,
+          "above_10_percent_fraction": 0.782608695652174,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.5652173913043478,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.272869858896935,
+          "max_symmetric_distortion_factor": 1.9916797733551055
+        },
+        "mmlb-0625": {
+          "n_crops": 8,
+          "above_10_percent_count": 2,
+          "above_10_percent_fraction": 0.25,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.125,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.015112942328762,
+          "max_symmetric_distortion_factor": 1.4636885220477074
+        },
+        "mmlb-0198": {
+          "n_crops": 21,
+          "above_10_percent_count": 19,
+          "above_10_percent_fraction": 0.9047619047619048,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.6190476190476191,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.5492159736555577,
+          "max_symmetric_distortion_factor": 1.941184282577414
+        },
+        "mmlb-0409": {
+          "n_crops": 16,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.3125,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.25,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0373689575839884,
+          "max_symmetric_distortion_factor": 1.883914399987809
+        },
+        "mmlb-0811": {
+          "n_crops": 19,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.7894736842105263,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.5263157894736842,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4740513161172468,
+          "max_symmetric_distortion_factor": 1.8550083010514653
+        },
+        "mmlb-0663": {
+          "n_crops": 17,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.5882352941176471,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.5294117647058824,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.464358310377574,
+          "max_symmetric_distortion_factor": 1.9086554621848733
+        },
+        "mmlb-0774": {
+          "n_crops": 20,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.7,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.6,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3053579207201984,
+          "max_symmetric_distortion_factor": 1.696945337620579
+        },
+        "mmlb-0735": {
+          "n_crops": 17,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.7058823529411765,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.6470588235294118,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4725472189160782,
+          "max_symmetric_distortion_factor": 1.950756608878705
+        },
+        "mmlb-0472": {
+          "n_crops": 24,
+          "above_10_percent_count": 20,
+          "above_10_percent_fraction": 0.8333333333333334,
+          "above_25_percent_count": 15,
+          "above_25_percent_fraction": 0.625,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.321297723058668,
+          "max_symmetric_distortion_factor": 1.986078495704651
+        },
+        "mmlb-0303": {
+          "n_crops": 24,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.5416666666666666,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.210637648489949,
+          "max_symmetric_distortion_factor": 1.8607433758100642
+        },
+        "mmlb-0955": {
+          "n_crops": 12,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.5833333333333334,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.4166666666666667,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1316853770952926,
+          "max_symmetric_distortion_factor": 1.857164945796897
+        },
+        "mmlb-0442": {
+          "n_crops": 22,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.5909090909090909,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.182611629214839,
+          "max_symmetric_distortion_factor": 1.9788318044449165
+        },
+        "mmlb-0765": {
+          "n_crops": 7,
+          "above_10_percent_count": 3,
+          "above_10_percent_fraction": 0.42857142857142855,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.2857142857142857,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0885542168674702,
+          "max_symmetric_distortion_factor": 1.4757125652348453
+        },
+        "mmlb-0223": {
+          "n_crops": 10,
+          "above_10_percent_count": 6,
+          "above_10_percent_fraction": 0.6,
+          "above_25_percent_count": 3,
+          "above_25_percent_fraction": 0.3,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1441913674222255,
+          "max_symmetric_distortion_factor": 1.6534874122988044
+        },
+        "mmlb-0240": {
+          "n_crops": 17,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.8235294117647058,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.7058823529411765,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.458377239199157,
+          "max_symmetric_distortion_factor": 1.903952843273237
+        },
+        "mmlb-0516": {
+          "n_crops": 22,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.45454545454545453,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.22727272727272727,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0891677675033036,
+          "max_symmetric_distortion_factor": 1.9180138568129306
+        },
+        "mmlb-0826": {
+          "n_crops": 11,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.8181818181818182,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.7272727272727273,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4299212598425197,
+          "max_symmetric_distortion_factor": 1.9756798585009951
+        },
+        "mmlb-0981": {
+          "n_crops": 18,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.7777777777777778,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.6666666666666666,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2661827372144288,
+          "max_symmetric_distortion_factor": 1.9079969515850024
+        },
+        "mmlb-0152": {
+          "n_crops": 11,
+          "above_10_percent_count": 4,
+          "above_10_percent_fraction": 0.36363636363636365,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.36363636363636365,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0164547792297571,
+          "max_symmetric_distortion_factor": 1.6122640331602076
+        },
+        "mmlb-1042": {
+          "n_crops": 14,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.35714285714285715,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.35714285714285715,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0387840742061223,
+          "max_symmetric_distortion_factor": 1.854253611556982
+        },
+        "mmlb-1036": {
+          "n_crops": 13,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.7692307692307693,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.7692307692307693,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.418467583497053,
+          "max_symmetric_distortion_factor": 1.965204485488126
+        },
+        "mmlb-0188": {
+          "n_crops": 22,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.4090909090909091,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1224034641787566,
+          "max_symmetric_distortion_factor": 1.9676267806356162
+        },
+        "mmlb-0431": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.018858589213011,
+          "max_symmetric_distortion_factor": 1.0491093503920863
+        },
+        "mmlb-0380": {
+          "n_crops": 17,
+          "above_10_percent_count": 4,
+          "above_10_percent_fraction": 0.23529411764705882,
+          "above_25_percent_count": 3,
+          "above_25_percent_fraction": 0.17647058823529413,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0157378638855334,
+          "max_symmetric_distortion_factor": 1.9871000512032773
+        },
+        "mmlb-0296": {
+          "n_crops": 22,
+          "above_10_percent_count": 18,
+          "above_10_percent_fraction": 0.8181818181818182,
+          "above_25_percent_count": 16,
+          "above_25_percent_fraction": 0.7272727272727273,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3821969776701208,
+          "max_symmetric_distortion_factor": 1.9819694868238573
+        },
+        "mmlb-0064": {
+          "n_crops": 23,
+          "above_10_percent_count": 19,
+          "above_10_percent_fraction": 0.8260869565217391,
+          "above_25_percent_count": 16,
+          "above_25_percent_fraction": 0.6956521739130435,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4080623110131263,
+          "max_symmetric_distortion_factor": 1.874797973760605
+        },
+        "mmlb-0088": {
+          "n_crops": 18,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.9444444444444444,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.7222222222222222,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.442029779923585,
+          "max_symmetric_distortion_factor": 1.877652858849961
+        },
+        "mmlb-0901": {
+          "n_crops": 23,
+          "above_10_percent_count": 18,
+          "above_10_percent_fraction": 0.782608695652174,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.43478260869565216,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.177810564401272,
+          "max_symmetric_distortion_factor": 1.9934098516689716
+        },
+        "mmlb-0746": {
+          "n_crops": 10,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.7,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.6,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.35963735889214,
+          "max_symmetric_distortion_factor": 1.520592789890981
+        },
+        "mmlb-0332": {
+          "n_crops": 18,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.3888888888888889,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1151199824776161,
+          "max_symmetric_distortion_factor": 1.946390577070632
+        },
+        "mmlb-0711": {
+          "n_crops": 8,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.625,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.625,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2935351952238516,
+          "max_symmetric_distortion_factor": 1.6751914343283572
+        },
+        "mmlb-0463": {
+          "n_crops": 20,
+          "above_10_percent_count": 16,
+          "above_10_percent_fraction": 0.8,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.6,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3318321889477172,
+          "max_symmetric_distortion_factor": 1.9735221674876904
+        },
+        "mmlb-0970": {
+          "n_crops": 16,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.6875,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.625,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4577717500495044,
+          "max_symmetric_distortion_factor": 1.9956896551724121
+        },
+        "mmlb-1015": {
+          "n_crops": 15,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5333333333333333,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.3333333333333333,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1077781653296124,
+          "max_symmetric_distortion_factor": 1.9344594594594655
+        },
+        "mmlb-0143": {
+          "n_crops": 13,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.6153846153846154,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.46153846153846156,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2184278350515478,
+          "max_symmetric_distortion_factor": 1.6107726835524208
+        },
+        "mmlb-0653": {
+          "n_crops": 25,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.48,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.36,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0991480899084265,
+          "max_symmetric_distortion_factor": 1.97651560552114
+        },
+        "mmlb-1067": {
+          "n_crops": 20,
+          "above_10_percent_count": 19,
+          "above_10_percent_fraction": 0.95,
+          "above_25_percent_count": 10,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3489617718754747,
+          "max_symmetric_distortion_factor": 1.9121011438892228
+        },
+        "mmlb-0632": {
+          "n_crops": 18,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.8333333333333334,
+          "above_25_percent_count": 13,
+          "above_25_percent_fraction": 0.7222222222222222,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.378090148504132,
+          "max_symmetric_distortion_factor": 1.792078336204081
+        },
+        "mmlb-0074": {
+          "n_crops": 17,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.8823529411764706,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.7058823529411765,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.5081705858907943,
+          "max_symmetric_distortion_factor": 1.9403610252318733
+        },
+        "mmlb-1076": {
+          "n_crops": 21,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.6666666666666666,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.5714285714285714,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.339517625231911,
+          "max_symmetric_distortion_factor": 1.8174952800503463
+        },
+        "mmlb-0326": {
+          "n_crops": 10,
+          "above_10_percent_count": 6,
+          "above_10_percent_fraction": 0.6,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.215739475905734,
+          "max_symmetric_distortion_factor": 1.809904939938796
+        },
+        "mmlb-0795": {
+          "n_crops": 8,
+          "above_10_percent_count": 3,
+          "above_10_percent_fraction": 0.375,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.25,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0282629974675777,
+          "max_symmetric_distortion_factor": 1.7024167729358421
+        },
+        "mmlb-0257": {
+          "n_crops": 11,
+          "above_10_percent_count": 1,
+          "above_10_percent_fraction": 0.09090909090909091,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0161903751164458,
+          "max_symmetric_distortion_factor": 1.1401315648560655
+        },
+        "mmlb-0123": {
+          "n_crops": 6,
+          "above_10_percent_count": 4,
+          "above_10_percent_fraction": 0.6666666666666666,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.3333333333333333,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1695623385232587,
+          "max_symmetric_distortion_factor": 1.6370738636363653
+        },
+        "mmlb-0989": {
+          "n_crops": 22,
+          "above_10_percent_count": 17,
+          "above_10_percent_fraction": 0.7727272727272727,
+          "above_25_percent_count": 14,
+          "above_25_percent_fraction": 0.6363636363636364,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.287780575447076,
+          "max_symmetric_distortion_factor": 1.9427573472598096
+        },
+        "mmlb-0539": {
+          "n_crops": 26,
+          "above_10_percent_count": 22,
+          "above_10_percent_fraction": 0.8461538461538461,
+          "above_25_percent_count": 22,
+          "above_25_percent_fraction": 0.8461538461538461,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3586936981923499,
+          "max_symmetric_distortion_factor": 1.9995019920318724
+        },
+        "mmlb-0496": {
+          "n_crops": 22,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.5454545454545454,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.2727272727272727,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1225802487522842,
+          "max_symmetric_distortion_factor": 1.9234819234819238
+        },
+        "mmlb-0922": {
+          "n_crops": 20,
+          "above_10_percent_count": 11,
+          "above_10_percent_fraction": 0.55,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.35,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1506245180428958,
+          "max_symmetric_distortion_factor": 1.8982306953778647
+        },
+        "mmlb-0483": {
+          "n_crops": 23,
+          "above_10_percent_count": 21,
+          "above_10_percent_fraction": 0.9130434782608695,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.5217391304347826,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2797998180163774,
+          "max_symmetric_distortion_factor": 1.840366039654297
+        },
+        "mmlb-1063": {
+          "n_crops": 16,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.875,
+          "above_25_percent_count": 12,
+          "above_25_percent_fraction": 0.75,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.3222559381472756,
+          "max_symmetric_distortion_factor": 1.8797297297297209
+        },
+        "mmlb-0027": {
+          "n_crops": 8,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.875,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.875,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.5722584722211672,
+          "max_symmetric_distortion_factor": 1.9790018696965344
+        },
+        "mmlb-0318": {
+          "n_crops": 16,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.204578970218349,
+          "max_symmetric_distortion_factor": 1.8139658848614082
+        },
+        "mmlb-0127": {
+          "n_crops": 17,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.5294117647058824,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.35294117647058826,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1290958317473005,
+          "max_symmetric_distortion_factor": 1.9245118691858427
+        },
+        "mmlb-0976": {
+          "n_crops": 16,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.4375,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.3125,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.088548862677348,
+          "max_symmetric_distortion_factor": 1.9615869017632246
+        },
+        "mmlb-0759": {
+          "n_crops": 15,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.3333333333333333,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.26666666666666666,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0376427463696654,
+          "max_symmetric_distortion_factor": 1.5130237825594546
+        },
+        "mmlb-0002": {
+          "n_crops": 13,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.6153846153846154,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.46153846153846156,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1793877551020409,
+          "max_symmetric_distortion_factor": 1.710204081632652
+        },
+        "mmlb-0416": {
+          "n_crops": 17,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.7058823529411765,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.47058823529411764,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1850057518239971,
+          "max_symmetric_distortion_factor": 1.7069447956244421
+        },
+        "mmlb-0858": {
+          "n_crops": 2,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0082197708157876,
+          "max_symmetric_distortion_factor": 1.0116836680654928
+        },
+        "mmlb-0634": {
+          "n_crops": 21,
+          "above_10_percent_count": 19,
+          "above_10_percent_fraction": 0.9047619047619048,
+          "above_25_percent_count": 15,
+          "above_25_percent_fraction": 0.7142857142857143,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2796630703845946,
+          "max_symmetric_distortion_factor": 1.9266943945254804
+        },
+        "mmlb-0008": {
+          "n_crops": 18,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.5555555555555556,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.3888888888888889,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1975786257320682,
+          "max_symmetric_distortion_factor": 1.7193341121495325
+        },
+        "mmlb-0162": {
+          "n_crops": 15,
+          "above_10_percent_count": 5,
+          "above_10_percent_fraction": 0.3333333333333333,
+          "above_25_percent_count": 3,
+          "above_25_percent_fraction": 0.2,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0119694204533658,
+          "max_symmetric_distortion_factor": 1.6200859543777602
+        },
+        "mmlb-0670": {
+          "n_crops": 22,
+          "above_10_percent_count": 14,
+          "above_10_percent_fraction": 0.6363636363636364,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.5,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.233652022290999,
+          "max_symmetric_distortion_factor": 1.9916526989837053
+        },
+        "mmlb-0521": {
+          "n_crops": 10,
+          "above_10_percent_count": 2,
+          "above_10_percent_fraction": 0.2,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.011865415368642,
+          "max_symmetric_distortion_factor": 1.2411565498400854
+        },
+        "mmlb-0565": {
+          "n_crops": 22,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.5909090909090909,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.36363636363636365,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1198199341086532,
+          "max_symmetric_distortion_factor": 1.5962603878116282
+        },
+        "mmlb-0040": {
+          "n_crops": 9,
+          "above_10_percent_count": 2,
+          "above_10_percent_fraction": 0.2222222222222222,
+          "above_25_percent_count": 2,
+          "above_25_percent_fraction": 0.2222222222222222,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0051951150484415,
+          "max_symmetric_distortion_factor": 1.5633548026691568
+        },
+        "mmlb-0056": {
+          "n_crops": 7,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0149881035437602,
+          "max_symmetric_distortion_factor": 1.0443425944533764
+        },
+        "mmlb-0339": {
+          "n_crops": 21,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.5714285714285714,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.42857142857142855,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1841609455886601,
+          "max_symmetric_distortion_factor": 1.8133713742877928
+        },
+        "mmlb-0552": {
+          "n_crops": 16,
+          "above_10_percent_count": 8,
+          "above_10_percent_fraction": 0.5,
+          "above_25_percent_count": 7,
+          "above_25_percent_fraction": 0.4375,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.082493335537213,
+          "max_symmetric_distortion_factor": 1.9711624029322345
+        },
+        "mmlb-0868": {
+          "n_crops": 13,
+          "above_10_percent_count": 12,
+          "above_10_percent_fraction": 0.9230769230769231,
+          "above_25_percent_count": 11,
+          "above_25_percent_fraction": 0.8461538461538461,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.496402877697847,
+          "max_symmetric_distortion_factor": 1.9445606694560664
+        },
+        "mmlb-0279": {
+          "n_crops": 8,
+          "above_10_percent_count": 7,
+          "above_10_percent_fraction": 0.875,
+          "above_25_percent_count": 5,
+          "above_25_percent_fraction": 0.625,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.4802071609428666,
+          "max_symmetric_distortion_factor": 1.9241237986683362
+        },
+        "mmlb-0928": {
+          "n_crops": 19,
+          "above_10_percent_count": 13,
+          "above_10_percent_fraction": 0.6842105263157895,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.42105263157894735,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.1966422575459903,
+          "max_symmetric_distortion_factor": 1.9584575260804773
+        },
+        "mmlb-0489": {
+          "n_crops": 9,
+          "above_10_percent_count": 4,
+          "above_10_percent_fraction": 0.4444444444444444,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.4444444444444444,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0990165245202568,
+          "max_symmetric_distortion_factor": 1.9643576642335774
+        },
+        "mmlb-0940": {
+          "n_crops": 19,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.47368421052631576,
+          "above_25_percent_count": 4,
+          "above_25_percent_fraction": 0.21052631578947367,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0995023994407616,
+          "max_symmetric_distortion_factor": 1.8196577805487812
+        },
+        "mmlb-0589": {
+          "n_crops": 11,
+          "above_10_percent_count": 10,
+          "above_10_percent_fraction": 0.9090909090909091,
+          "above_25_percent_count": 8,
+          "above_25_percent_fraction": 0.7272727272727273,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.5392135081093137,
+          "max_symmetric_distortion_factor": 1.703309419115943
+        },
+        "mmlb-0842": {
+          "n_crops": 8,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0115219372252602,
+          "max_symmetric_distortion_factor": 1.0477243707894581
+        },
+        "mmlb-0608": {
+          "n_crops": 11,
+          "above_10_percent_count": 2,
+          "above_10_percent_fraction": 0.18181818181818182,
+          "above_25_percent_count": 1,
+          "above_25_percent_fraction": 0.09090909090909091,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.0158081369163792,
+          "max_symmetric_distortion_factor": 1.5432956295814155
+        },
+        "mmlb-0117": {
+          "n_crops": 19,
+          "above_10_percent_count": 15,
+          "above_10_percent_fraction": 0.7894736842105263,
+          "above_25_percent_count": 9,
+          "above_25_percent_fraction": 0.47368421052631576,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.2457954545454546,
+          "max_symmetric_distortion_factor": 1.8524561708036809
+        },
+        "mmlb-0698": {
+          "n_crops": 19,
+          "above_10_percent_count": 9,
+          "above_10_percent_fraction": 0.47368421052631576,
+          "above_25_percent_count": 6,
+          "above_25_percent_fraction": 0.3157894736842105,
+          "cases_above_10_percent": 1,
+          "cases_above_25_percent": 1,
+          "median_symmetric_distortion_factor": 1.066060519960221,
+          "max_symmetric_distortion_factor": 1.985453315290934
+        },
+        "mmlb-0615": {
+          "n_crops": 2,
+          "above_10_percent_count": 0,
+          "above_10_percent_fraction": 0.0,
+          "above_25_percent_count": 0,
+          "above_25_percent_fraction": 0.0,
+          "cases_above_10_percent": 0,
+          "cases_above_25_percent": 0,
+          "median_symmetric_distortion_factor": 1.0033362533491086,
+          "max_symmetric_distortion_factor": 1.0047151103864629
+        }
+      },
+      "largest_distortions": [
+        {
+          "sample_id": "mmlb-0539",
+          "page": 153,
+          "region_id": "p153_r003",
+          "role": "figure",
+          "source_bbox": [
+            322.36,
+            136.96,
+            482.96,
+            217.28
+          ],
+          "source_size": [
+            160.59999999999997,
+            80.32
+          ],
+          "content_size": [
+            256,
+            256
+          ],
+          "canvas_size": [
+            256,
+            256
+          ],
+          "aspect_ratio_ratio": 0.5001245330012454,
+          "abs_log_aspect_ratio": 0.6928981455692421,
+          "symmetric_distortion_factor": 1.9995019920318724
+        },
+        {
+          "sample_id": "mmlb-0970",
+          "page": 11,
+          "region_id": "p11_r011",
+          "role": "title",
+          "source_bbox": [
+            315.16,
+            433.24,
+            444.8,
+            449.48
+          ],
+          "source_size": [
+            129.64,
+            16.24000000000001
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5010799136069118,
+          "abs_log_aspect_ratio": 0.6909896824199233,
+          "symmetric_distortion_factor": 1.9956896551724121
+        },
+        {
+          "sample_id": "mmlb-0901",
+          "page": 12,
+          "region_id": "p12_r002",
+          "role": "text",
+          "source_bbox": [
+            30.3935,
+            308.6357,
+            267.6264,
+            338.1921
+          ],
+          "source_size": [
+            237.2329,
+            29.556399999999996
+          ],
+          "content_size": [
+            1024,
+            64
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.9934098516689716,
+          "abs_log_aspect_ratio": 0.6898466656825659,
+          "symmetric_distortion_factor": 1.9934098516689716
+        },
+        {
+          "sample_id": "mmlb-0096",
+          "page": 10,
+          "region_id": "p10_r005",
+          "role": "title",
+          "source_bbox": [
+            42.6277,
+            659.202,
+            200.6651,
+            679.0392
+          ],
+          "source_size": [
+            158.0374,
+            19.837200000000053
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.502088746081625,
+          "abs_log_aspect_ratio": 0.6889783898918812,
+          "symmetric_distortion_factor": 1.9916797733551055
+        },
+        {
+          "sample_id": "mmlb-0670",
+          "page": 14,
+          "region_id": "p14_r000",
+          "role": "title",
+          "source_bbox": [
+            176.8707,
+            129.3766,
+            335.988,
+            208.6032
+          ],
+          "source_size": [
+            159.1173,
+            79.22659999999999
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 1.9916526989837053,
+          "abs_log_aspect_ratio": 0.6889647960622983,
+          "symmetric_distortion_factor": 1.9916526989837053
+        },
+        {
+          "sample_id": "mmlb-0380",
+          "page": 4,
+          "region_id": "p4_r009",
+          "role": "title",
+          "source_bbox": [
+            79.348,
+            131.1924,
+            201.4105,
+            146.3518
+          ],
+          "source_size": [
+            122.06250000000001,
+            15.159400000000005
+          ],
+          "content_size": [
+            1024,
+            64
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.9871000512032773,
+          "abs_log_aspect_ratio": 0.6866763151974744,
+          "symmetric_distortion_factor": 1.9871000512032773
+        },
+        {
+          "sample_id": "mmlb-0472",
+          "page": 30,
+          "region_id": "p30_r011",
+          "role": "text",
+          "source_bbox": [
+            28.2233,
+            199.9044,
+            237.3099,
+            225.8583
+          ],
+          "source_size": [
+            209.0866,
+            25.953900000000004
+          ],
+          "content_size": [
+            1024,
+            64
+          ],
+          "canvas_size": [
+            1024,
+            64
+          ],
+          "aspect_ratio_ratio": 1.986078495704651,
+          "abs_log_aspect_ratio": 0.6861620893659008,
+          "symmetric_distortion_factor": 1.986078495704651
+        },
+        {
+          "sample_id": "mmlb-0698",
+          "page": 22,
+          "region_id": "p22_r004",
+          "role": "text",
+          "source_bbox": [
+            308.68,
+            489.04,
+            543.44,
+            518.6
+          ],
+          "source_size": [
+            234.76000000000005,
+            29.560000000000002
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5036633157266995,
+          "abs_log_aspect_ratio": 0.6858472584902423,
+          "symmetric_distortion_factor": 1.985453315290934
+        },
+        {
+          "sample_id": "mmlb-0296",
+          "page": 7,
+          "region_id": "p7_r007",
+          "role": "title",
+          "source_bbox": [
+            50.56,
+            340.72,
+            279.2,
+            369.56
+          ],
+          "source_size": [
+            228.64,
+            28.839999999999975
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5045486354093768,
+          "abs_log_aspect_ratio": 0.6840910406449191,
+          "symmetric_distortion_factor": 1.9819694868238573
+        },
+        {
+          "sample_id": "mmlb-0539",
+          "page": 153,
+          "region_id": "p153_r013",
+          "role": "title",
+          "source_bbox": [
+            143.44,
+            75.04,
+            280.64,
+            92.36
+          ],
+          "source_size": [
+            137.2,
+            17.319999999999993
+          ],
+          "content_size": [
+            512,
+            128
+          ],
+          "canvas_size": [
+            512,
+            128
+          ],
+          "aspect_ratio_ratio": 0.5049562682215742,
+          "abs_log_aspect_ratio": 0.6832834510376053,
+          "symmetric_distortion_factor": 1.9803695150115477
+        }
+      ],
+      "reported_mmlb_0027_figure_example": [
+        {
+          "sample_id": "mmlb-0027",
+          "page": 7,
+          "region_id": "p7_r000",
+          "role": "figure",
+          "source_bbox": [
+            0.0,
+            0.0,
+            705.08,
+            540.0
+          ],
+          "source_size": [
+            705.08,
+            540.0
+          ],
+          "content_size": [
+            256,
+            256
+          ],
+          "canvas_size": [
+            256,
+            256
+          ],
+          "aspect_ratio_ratio": 0.7658705395132467,
+          "abs_log_aspect_ratio": 0.26674213199343266,
+          "symmetric_distortion_factor": 1.3057037037037038
+        }
+      ]
+    }
+  },
+  "attribution_limits": [
+    "G preserves content aspect ratio apart from integer-pixel rounding; I/J directly resize source crops into quantized image grids.",
+    "G-J therefore changes both allocation and aspect preservation; its performance difference cannot isolate joint-readability optimization.",
+    "I/J share the direct-resize implementation, but their choices can yield different amounts of geometric distortion.",
+    "This descriptive audit does not establish that distortion caused any particular QA success or failure and was not used for tuning or rerunning."
+  ]
+}
