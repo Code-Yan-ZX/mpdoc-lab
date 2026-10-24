@@ -23,6 +23,8 @@
 
 I/G/J共享候选、位置描述、低清概览及同一有界校准模型。组成员缺少显式crop时组效用为0；概览不算完整组crop覆盖。区域、组权重及关系抽取仍为布局/PDF规则，J为离散贪心近似。QA不接收额外原生转录。
 
+三臂共用校准模型，因此臂间差异检验分配策略，不能单凭J胜出证明学习模型本身优于规则先验。G按组权重装入并枚举全题统一DPI，J搜索组束与成员升级，J−G同时包含搜索策略差异，不能只归因于组内分辨率。
+
 正式视觉预算为每题`min(2048,A原视觉token)`；A为原始全页参考，成本通常更高。I/G/J实际消耗因网格、单图最小面积和离散选项略有不同。G的小区域以白画布补齐最小面积，实际内容字高与DPI独立记录，不能按画布尺寸冒充放大。
 
 88题实际可用跨页依赖组为 **0**；开发24个、确认355个非平凡组均属本原型的同页关系。multi是问题metadata分层，并不代表抽取器建立了跨页依赖。本轮不检验已学会的跨页关系能力。
@@ -74,13 +76,15 @@ I/G/J共享候选、位置描述、低清概览及同一有界校准模型。组
 
 ## DEVIATIONS / PRE-QA AMENDMENTS
 
-全部修订发生于正式QA和新QA评分均为0时，未按确认正确率选择：
+以下1–5项在首次正式QA前固定，未按确认正确率选择：
 
 1. [校准接口修正](/home/yzx/doct/mpdoc-lab/research/protocols/T032_calibration_interface_repair.md)：v1/v2分stage，18次计费，最终8标签/3文档；没有凑齐8组。
 2. [外推边界](/home/yzx/doct/mpdoc-lab/research/protocols/T032_readability_domain.md)：原始拟合和超参数不改，I/G/J统一使用训练范围截断包装器。
 3. [预算干预门](/home/yzx/doct/mpdoc-lab/research/protocols/T032_budget_activation.md)：开发CPU计划在8192/4096/2048下I/J不同为1/8、3/8、7/8，按预定输入差异门选2048；8192计划和图像归档，不替换旧产物。
 4. 相同完整请求在同题内共享本轮真实响应，各臂逻辑分母不变，物理费用去重；未复用历史生成。
 5. 本轮共享GPU的eager、批处理及显存设置与T029不同，四臂一致；本轮A同期重答，不使用历史661作当期对照。
+
+正式QA运行期间、裁判调用仍为0时，将裁判HTTP等待从120秒设为600秒，以容纳该服务已知的长等待。模型、原提示、temperature0、512输出及重试0均不变。旧grading freeze保存在`pre_call_versions/grading_freeze_timeout120.json`，新旧值和绑定哈希保存在`judge_transport_configuration.json`；该变更不涉及生成源码或预测结果。
 
 ## REPRODUCTION AND ARTIFACTS
 
