@@ -1,0 +1,109 @@
+{
+  "schema_version": "T030_synthetic_v1",
+  "seed": 2026102403,
+  "generator": "/home/yzx/doct/mpdoc-lab/src/t030/synth.py",
+  "generator_sha256": "e755bb078a44ac5f64573348134e45dfa74714aa9256fc54a702a434180d2d17",
+  "source_manifest": {
+    "path": "/home/yzx/doct/artifacts/T030/synthetic/sources.jsonl",
+    "sha256": "71111114ebde11cc9bbd35576fc970b3cc6c924cfc228e81bbb7591c83ecd11e",
+    "sources": 152
+  },
+  "renderer": {
+    "image_size": [
+      768,
+      512
+    ],
+    "mode": "RGB",
+    "pillow_version": "9.0.1",
+    "fonts": [
+      {
+        "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "sha256": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648"
+      },
+      {
+        "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "sha256": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+      "sha256": "4883dad79930e1db47b04f334abdd85b41f8a82c163c82063d882ec2fa7d8dda",
+      "bytes": 1020750,
+      "rows": 256,
+      "split": "train",
+      "condition": "ordinary_data"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl",
+      "sha256": "7c6f537d072d986b484f7747dcce387ce769be5f26a59702c1730569286523f6",
+      "bytes": 1025315,
+      "rows": 256,
+      "split": "train",
+      "condition": "intervention_data"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_val.jsonl",
+      "sha256": "7fcc32bfe382a5bed963495556076c4718410c46e453da973315b3881b4e449a",
+      "bytes": 191346,
+      "rows": 48,
+      "split": "val",
+      "condition": "ordinary_data"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_val.jsonl",
+      "sha256": "927d44c8730a4bd4506971c91802ce02bc213a9cab9a2537d5b506d96b7ff85c",
+      "bytes": 192174,
+      "rows": 48,
+      "split": "val",
+      "condition": "intervention_data"
+    }
+  ],
+  "verified": {
+    "train:ordinary_data": {
+      "rows": 256,
+      "sources": 128,
+      "source_corruption_counts": {
+        "clean": 32,
+        "random_answer_changing": 96
+      }
+    },
+    "train:intervention_data": {
+      "rows": 256,
+      "sources": 128,
+      "source_corruption_counts": {
+        "clean": 32,
+        "neighbor_entity": 32,
+        "year_mismatch": 32,
+        "equal_answer_swap": 32
+      }
+    },
+    "val:ordinary_data": {
+      "rows": 48,
+      "sources": 24,
+      "source_corruption_counts": {
+        "clean": 6,
+        "random_answer_changing": 18
+      }
+    },
+    "val:intervention_data": {
+      "rows": 48,
+      "sources": 24,
+      "source_corruption_counts": {
+        "clean": 6,
+        "neighbor_entity": 6,
+        "year_mismatch": 6,
+        "equal_answer_swap": 6
+      }
+    }
+  },
+  "benchmark_documents_read": 0,
+  "new_model_calls": 0,
+  "new_judge_calls": 0,
+  "train_val_source_overlap": 0,
+  "train_val_image_overlap": 0,
+  "condition_interpretation": "Paired corruption data-package comparison. Neighbor/year corruption and equal-answer swaps change together; no isolated invariance-effect claim.",
+  "trainstats_path": "/home/yzx/doct/artifacts/T030/synthetic/trainstats.json",
+  "trainstats_sha256": "bbdf72d34591f49a2b37870c73754723f17e2d0f8e7d8e667c7e1751ffb9b24c"
+}

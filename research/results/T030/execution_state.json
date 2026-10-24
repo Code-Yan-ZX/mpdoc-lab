@@ -1,0 +1,136 @@
+{
+  "status": "complete",
+  "plan_sha256": "586b1979085ee97792679e0ed2601e3a49e0e9bfed961484cea3dbcae08d7c0a",
+  "launcher_sha256": "258262352e381e259ac7642fc7ea7bf5a0ae895a142aee40eaa39b0a9637954e",
+  "pid": 2578084,
+  "stages": [
+    {
+      "name": "training_smoke",
+      "status": "reused_complete",
+      "manifest_sha256": "28afa1fa34e56df7dc75151422300fc396d3fde655203a103243fd016857e896",
+      "command": [
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/smoke_adapter",
+        "--max-steps",
+        "2",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ]
+    },
+    {
+      "name": "train_ordinary",
+      "status": "reused_complete",
+      "manifest_sha256": "c00ad4f846ce23f058cda57828f0f71a38646f8370ecfd94f8e0c49028e94aff",
+      "command": [
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/adapters/ordinary_data",
+        "--max-steps",
+        "64",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ]
+    },
+    {
+      "name": "train_intervention",
+      "status": "reused_complete",
+      "manifest_sha256": "f683bda785238b3d5f77f8c39422611e70df93f7d4b06cc16993cfa569b795cb",
+      "command": [
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/adapters/intervention_data",
+        "--max-steps",
+        "64",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ]
+    },
+    {
+      "name": "kernel_smoke",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.kernel_smoke"
+      ],
+      "pid": 2578101,
+      "started": 1792829050.52474,
+      "status": "complete",
+      "pythonpath": "/home/yzx/doct/artifacts/T030/fla_overlay",
+      "returncode": 0,
+      "finished": 1792829130.2384057
+    },
+    {
+      "name": "extract",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.runtime",
+        "extract",
+        "--split",
+        "all"
+      ],
+      "pid": 2580165,
+      "started": 1792829130.5661058,
+      "status": "complete",
+      "pythonpath": "/home/yzx/doct/artifacts/T030/fla_overlay",
+      "returncode": 0,
+      "finished": 1792829703.7181041
+    },
+    {
+      "name": "evaluate",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.runtime",
+        "evaluate",
+        "--split",
+        "all"
+      ],
+      "pid": 2592499,
+      "started": 1792829704.100471,
+      "status": "complete",
+      "pythonpath": "/home/yzx/doct/artifacts/T030/fla_overlay",
+      "returncode": 0,
+      "finished": 1792831199.4770527
+    },
+    {
+      "name": "synthetic_eval",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.runtime",
+        "synthetic-eval"
+      ],
+      "pid": 2623360,
+      "started": 1792831199.5433657,
+      "status": "complete",
+      "pythonpath": "/home/yzx/doct/artifacts/T030/fla_overlay",
+      "returncode": 0,
+      "finished": 1792831676.2438307
+    }
+  ]
+}

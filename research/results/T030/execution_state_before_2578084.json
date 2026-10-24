@@ -1,0 +1,86 @@
+{
+  "status": "running",
+  "plan_sha256": "586b1979085ee97792679e0ed2601e3a49e0e9bfed961484cea3dbcae08d7c0a",
+  "launcher_sha256": "6dad241df664c377ec8ed94a0a1b6d4a01425bedec9c9a31153b30f50b62cc24",
+  "pid": 2572229,
+  "stages": [
+    {
+      "name": "training_smoke",
+      "status": "reused_complete",
+      "manifest_sha256": "28afa1fa34e56df7dc75151422300fc396d3fde655203a103243fd016857e896",
+      "command": [
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/smoke_adapter",
+        "--max-steps",
+        "2",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ]
+    },
+    {
+      "name": "train_ordinary",
+      "status": "reused_complete",
+      "manifest_sha256": "c00ad4f846ce23f058cda57828f0f71a38646f8370ecfd94f8e0c49028e94aff",
+      "command": [
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/adapters/ordinary_data",
+        "--max-steps",
+        "64",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ]
+    },
+    {
+      "name": "train_intervention",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/intervention_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/adapters/intervention_data",
+        "--max-steps",
+        "64",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ],
+      "pid": 2572244,
+      "started": 1792828769.6672962,
+      "status": "complete",
+      "pythonpath": null,
+      "returncode": 0,
+      "finished": 1792828919.5370042
+    },
+    {
+      "name": "kernel_smoke",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.kernel_smoke"
+      ],
+      "pid": 2575498,
+      "started": 1792828919.604368,
+      "status": "running",
+      "pythonpath": "/home/yzx/doct/artifacts/T030/fla_overlay"
+    }
+  ]
+}

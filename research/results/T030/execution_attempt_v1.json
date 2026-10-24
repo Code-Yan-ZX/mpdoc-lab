@@ -1,0 +1,58 @@
+{
+  "status": "superseded_after_completed_ordinary",
+  "plan_sha256": "1a367c926a8ecee07c949cea052c5187dfe3c9037eb57a57cc62cc36ca6b7eac",
+  "launcher_sha256": "fd01ba8ecba86dcb7fa36ba4b2b38cad990790032c767b167c8e471be2826ded",
+  "pid": 2563735,
+  "stages": [
+    {
+      "name": "training_smoke",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/smoke_adapter",
+        "--max-steps",
+        "2",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ],
+      "pid": 2563743,
+      "started": 1792828356.1807961,
+      "status": "complete",
+      "returncode": 0,
+      "finished": 1792828549.6604314
+    },
+    {
+      "name": "train_ordinary",
+      "command": [
+        "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+        "-u",
+        "-B",
+        "-m",
+        "src.t030.train",
+        "--data",
+        "/home/yzx/doct/mpdoc-lab/research/results/T030/training/ordinary_data.jsonl",
+        "--output",
+        "/home/yzx/doct/artifacts/T030/adapters/ordinary_data",
+        "--max-steps",
+        "64",
+        "--grad-accum",
+        "4",
+        "--seed",
+        "2026102403"
+      ],
+      "pid": 2567917,
+      "started": 1792828549.863268,
+      "status": "running"
+    }
+  ],
+  "launcher_paused_for_inference_acceleration": true,
+  "stopped": 1792828756.6528184
+}
