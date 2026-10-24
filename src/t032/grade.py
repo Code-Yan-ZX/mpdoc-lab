@@ -80,7 +80,7 @@ def execute(args):
     lock = threading.RLock()
     import httpx
     from openai import OpenAI
-    client = OpenAI(api_key=args.api_key_file.read_text().strip(), base_url=args.base_url, max_retries=0, timeout=120,
+    client = OpenAI(api_key=args.api_key_file.read_text().strip(), base_url=args.base_url, max_retries=0, timeout=600,
                     http_client=httpx.Client(trust_env=False, follow_redirects=False))
     def work(group):
         sid, prediction, status = group
