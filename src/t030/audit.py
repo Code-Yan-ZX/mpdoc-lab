@@ -590,6 +590,8 @@ def audit_runtime_boundary(audit, path, cases):
         prompt = core.merge_prompt(fixture["method_input"]["question"], draft)
         request = dict(model=str(core.MODEL), adapter="base", adapter_sha256=None,
                        freeze_sha256=engine.freeze_sha256,
+                       generation_environment_sha256=(audit.sha(OUT / "generation_environment.json")
+                           if (OUT / "generation_environment.json").is_file() else None),
                        prompt=prompt, images=[], max_tokens=2048, temperature=0,
                        seed=core.SEED, max_pixels=512 * 512, min_pixels=256 * 256,
                        native_thinking=False)
@@ -611,21 +613,254 @@ def audit_runtime_boundary(audit, path, cases):
                                 "scope": "Pure prompt replay and in-memory orchestration; no executed real-request certification."}
 
 
+def audit_saved_generation(audit, cases):
+    """Replay saved model outputs and bind every accepted result to its payload."""
+    from src.t030 import runtime
+
+    required = [OUT / name for name in ("drafts.jsonl", "results.jsonl", "generation_requests.jsonl",
+                "generation_responses.jsonl", "generation_logical_calls.jsonl", "generation_environment.json",
+                "synthetic_results.jsonl", "kernel_smoke.json")]
+    required += [core.ART / "adapters" / condition / "adapter_model.safetensors"
+                 for condition in runtime.CONDITIONS]
+    missing = [str(p) for p in required if not p.is_file()]
+    result_path = OUT / "results.jsonl"
+    result_rows = audit.rows(result_path) if result_path.is_file() else []
+    audit.summary["saved_generation"] = {
+        "results_sha256": audit.sha(result_path) if result_path.is_file() else None,
+        "result_count": len(result_rows), "expected_result_count": len(cases or []) * 4,
+    }
+    if missing or not cases:
+        audit.pending("saved_generation_payload_provenance", missing or "Case inputs unavailable")
+        return
+
+    def indexed(rows, key):
+        result = {}
+        for row in rows:
+            value = key(row)
+            if value in result:
+                raise ValueError("Duplicate saved identity: " + str(value))
+            result[value] = row
+        return result
+
+    def need(condition, message):
+        if not condition:
+            raise ValueError(message)
+
+    cases_by_id = {c["case_id"]: c for c in cases}
+    drafts = indexed(audit.rows(OUT / "drafts.jsonl"), lambda r: r["case_id"])
+    results = indexed(result_rows, lambda r: (r["case_id"], r["arm"]))
+    journal = audit.rows(OUT / "generation_requests.jsonl")
+    starts = indexed([r for r in journal if r["event"] == "start"], lambda r: r["request_id"])
+    ends = indexed([r for r in journal if r["event"] == "end"], lambda r: r["request_id"])
+    responses = indexed(audit.rows(OUT / "generation_responses.jsonl"), lambda r: r["request_fingerprint"])
+    logical_rows = audit.rows(OUT / "generation_logical_calls.jsonl")
+    logical = {(r["label"], r["request_fingerprint"], r["physical_request_id"])
+               for r in logical_rows}
+    expected_results = {(cid, condition + ":" + mode) for cid in cases_by_id
+                        for condition in runtime.CONDITIONS for mode in runtime.MODES}
+    unknown = (set(drafts) - set(cases_by_id)) | {cid for cid, arm in set(results) - expected_results}
+    need(not unknown, "Unknown saved case/arm identities")
+    if set(drafts) != set(cases_by_id) or set(results) != expected_results:
+        audit.pending("saved_generation_payload_provenance", {
+            "drafts": len(drafts), "expected_drafts": len(cases),
+            "results": len(results), "expected_results": len(expected_results)})
+        return
+    environment_path = OUT / "generation_environment.json"
+    environment = json.loads(environment_path.read_text())
+    environment_sha = audit.sha(environment_path)
+    freeze_sha = audit.sha(OUT / "freeze.json")
+    overlay_manifest = core.ART / "fla_overlay_manifest.json"
+    need(environment.get("overlay_manifest_sha256") == audit.sha(overlay_manifest), "Overlay manifest identity differs")
+    overlay = json.loads(overlay_manifest.read_text())
+    need(environment.get("overlay") == overlay["overlay_path"]
+         and environment.get("module_path") == str(Path(overlay["overlay_path"]) / "fla/__init__.py"),
+         "Inference imported FLA outside the isolated overlay")
+    need(environment.get("script_sha256") == audit.sha(ROOT / "src/t030/kernel_smoke.py"),
+         "Inference environment inspection source differs")
+    need(environment.get("function_modules") == ["fla.ops.gated_delta_rule.chunk", "fla.ops.gated_delta_rule.fused_recurrent"],
+         "Inference kernel function modules differ")
+    need(all(environment.get("versions", {}).get(name) == "0.6.0"
+             for name in ("fla-core", "flash-linear-attention")), "Inference overlay version differs")
+    for file in overlay["files"]:
+        need(audit.sha(Path(overlay["overlay_path"]) / file["path"]) == file["sha256"],
+             "Installed overlay file differs: " + file["path"])
+    need(environment.get("training_used_overlay") is False, "Training/inference kernel boundary differs")
+    adapter_hashes = {condition: digest({p.name: audit.sha(p) for p in (core.ART / "adapters" / condition).glob("*") if p.is_file()})
+                      for condition in runtime.CONDITIONS}
+    errors = []
+    formal_fps = set()
+    physical_fps = set()
+    for request_id, start in starts.items():
+        if start["request_fingerprint"] in physical_fps:
+            errors.append(f"Duplicate physical request fingerprint: {request_id}")
+        physical_fps.add(start["request_fingerprint"])
+        if request_id not in ends:
+            errors.append(f"Unsettled physical generation request: {request_id}")
+        elif ends[request_id].get("request_fingerprint") != start.get("request_fingerprint"):
+            errors.append(f"Physical completion fingerprint differs: {request_id}")
+        if digest(start["spec"]) != start["request_fingerprint"]:
+            errors.append(f"Physical payload hash differs: {request_id}")
+        response = responses.get(start["request_fingerprint"])
+        if response is None or response.get("request_id") != request_id:
+            errors.append(f"Physical request has no unique saved response: {request_id}")
+    if set(ends) - set(starts):
+        errors.append("Orphan physical generation completions")
+    if set(responses) != physical_fps:
+        errors.append("Orphan physical generation responses")
+    for logical_row in logical_rows:
+        response = responses.get(logical_row["request_fingerprint"])
+        if response is None or response["request_id"] != logical_row["physical_request_id"]:
+            errors.append("Logical generation call has no matching physical response")
+
+    def request(fp, prompt, images, adapter, label, max_tokens=2048):
+        response = responses[fp]
+        start = starts[response["request_id"]]
+        spec = start["spec"]
+        end = ends[response["request_id"]]
+        expected = dict(model=str(core.MODEL), adapter=adapter,
+                        freeze_sha256=freeze_sha, generation_environment_sha256=environment_sha,
+                        adapter_sha256=adapter_hashes.get(adapter), prompt=prompt,
+                        images=[{k: im[k] for k in ("path", "sha256", "physical_page")} for im in images],
+                        max_tokens=max_tokens, temperature=0, seed=core.SEED,
+                        max_pixels=512 * 512, min_pixels=256 * 256, native_thinking=False)
+        need(spec == expected and start["request_fingerprint"] == fp, "Model payload differs from exact public reconstruction")
+        need(end.get("success") is True and end["request_fingerprint"] == fp, "Referenced physical request did not succeed")
+        need((label, fp, response["request_id"]) in logical, "Missing logical-to-physical call binding")
+        need(response["adapter"] == adapter and response["num_images"] == len(images), "Response adapter/image count differs")
+        need(0 <= response["completion_tokens"] <= max_tokens, "Output token budget differs")
+        need(0 < response["prompt_tokens"] <= 24576, "Input token budget differs")
+        for image in images:
+            need(audit.sha(image["path"]) == image["sha256"], "Actual model image bytes changed")
+        formal_fps.add(fp)
+        return response
+
+    try:
+        smoke = json.loads((OUT / "kernel_smoke.json").read_text())
+        sample = audit.rows(OUT / "training/ordinary_val.jsonl")[0]
+        image = dict(path=sample["image_path"], sha256=sample["metadata"]["image_sha256"], physical_page=1)
+        response = request(smoke["response"]["request_fingerprint"], sample["prompt"] + "\n",
+                           [image], "base", "smoke:fla_inference", max_tokens=256)
+        need(smoke.get("passed") is True and smoke.get("environment_sha256") == environment_sha
+             and response["text"].strip(), "Inference kernel smoke did not pass in the bound environment")
+        need(smoke["response"] == response, "Kernel smoke raw response differs")
+    except Exception as exc:
+        errors.append(f"kernel_smoke: {exc}")
+
+    for cid, case in cases_by_id.items():
+        try:
+            draft = drafts[cid]
+            need(draft["method_input_sha256"] == case["method_input_sha256"], "Draft input identity differs")
+            response = request(draft["request_fingerprint"], runtime.build_extract_prompt(case), [], "base", "extract:" + cid)
+            error = None
+            try:
+                need(response["finish_reason"] != "length", "Draft output truncated")
+                records = core.canonical(core.parse_json(response["text"])["records"])
+                need(len(records) <= 8, "Draft exceeds eight-record capacity")
+            except (ValueError, KeyError, TypeError) as exc:
+                records, error = [], str(exc)
+            need(draft["records"] == records and bool(draft["parse_error"]) == bool(error), "Draft does not replay from saved raw")
+        except Exception as exc:
+            errors.append(f"extract/{cid}: {exc}")
+
+    for (cid, arm), result in results.items():
+        try:
+            case, draft = cases_by_id[cid], drafts[cid]
+            public = runtime.public_case(case)
+            condition, mode = arm.split(":")
+            need(result["condition"] == condition and result["mode"] == mode, "Arm condition/mode differs")
+            need(result["sample_id"] == case["sample_id"] and result["split"] == case["split"], "Result sample identity differs")
+            need(result["method_input_sha256"] == digest(public) and result["draft_sha256"] == digest(draft["records"]), "Result public/draft binding differs")
+            need(result["freeze_sha256"] == freeze_sha and result["adapter_sha256"] == adapter_hashes[condition], "Result freeze/adapter binding differs")
+            fps = result["request_fingerprints"]
+            after, repair_error, merge_error = core.canonical(draft["records"]), draft["parse_error"], None
+            prediction = public["predicted_answer"]
+            consumed = 0
+            if not repair_error:
+                response = request(fps[0], runtime.build_repair_prompt(case, draft["records"], mode),
+                                   public["actual_qa_images"], condition, f"repair:{cid}:{arm}")
+                consumed += 1
+                try:
+                    need(response["finish_reason"] != "length", "Repair output truncated")
+                    after = core.apply_output(draft["records"], core.parse_json(response["text"]), mode, public["actual_qa_pages"])
+                except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                    repair_error = str(exc)
+            semantic_changed = core.semantic_records(after) != core.semantic_records(draft["records"])
+            if not repair_error and semantic_changed:
+                response = request(fps[1], core.merge_prompt(public["question"], after), [], "base", f"merge:{cid}:{arm}")
+                consumed += 1
+                try:
+                    need(response["finish_reason"] != "length", "Merge output truncated")
+                    prediction = runtime.answer_text(response["text"])
+                except ValueError as exc:
+                    merge_error = str(exc)
+            need(len(fps) == consumed, "Result has extra/missing repair or merge calls")
+            need(result["records"] == after, "Applied records do not match saved repair raw")
+            need(result["ledger_changed"] == (after != core.canonical(draft["records"])) and result["semantic_changed"] == semantic_changed,
+                 "Changed/no-op decisions differ")
+            need(bool(result["repair_parse_error"]) == bool(repair_error) and bool(result["merge_error"]) == bool(merge_error), "Format failure accounting differs")
+            need(result["predicted_answer"] == prediction and result["original_preserved"] == (prediction == public["predicted_answer"]), "Final answer/fallback does not replay")
+            need(result["execution_status"] == "success", "Unresolved result execution")
+        except Exception as exc:
+            errors.append(f"result/{cid}/{arm}: {exc}")
+
+    validation = {r["id"]: r for r in audit.rows(OUT / "training/intervention_val.jsonl")}
+    synthetic = indexed(audit.rows(OUT / "synthetic_results.jsonl"), lambda r: (r["condition"], r["id"]))
+    expected_synthetic = {(c, sid) for c in runtime.CONDITIONS for sid in validation}
+    if set(synthetic) != expected_synthetic:
+        audit.pending("saved_generation_synthetic_completeness", {"available": len(synthetic), "expected": 96})
+    for (condition, sid), result in synthetic.items():
+        try:
+            sample = validation[sid]
+            need(result["source_id"] == sample["source_id"], "Synthetic source identity differs")
+            image = dict(path=sample["image_path"], sha256=sample["metadata"]["image_sha256"], physical_page=1)
+            response = request(result["request_fingerprint"], sample["prompt"], [image], condition, f"synthetic:{condition}:{sid}")
+            recovered, error = False, None
+            try:
+                need(response["finish_reason"] != "length", "Synthetic output truncated")
+                actual = core.apply_output(sample["metadata"]["draft"], core.parse_json(response["text"]), sample["metadata"]["output_mode"], [1])
+                expected = core.canonical(sample["metadata"]["correct_records"])
+                project = lambda records: [{k: v for k, v in r.items() if k != "evidence"} for r in records]
+                recovered = project(actual) == project(expected)
+            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                error = str(exc)
+            need(result["recovered"] == recovered and bool(result["parse_error"]) == bool(error), "Synthetic result does not replay")
+        except Exception as exc:
+            errors.append(f"synthetic/{condition}/{sid}: {exc}")
+    if set(synthetic) == expected_synthetic:
+        # No hidden or abandoned formal calls may be omitted from the budget.
+        # The single earlier transport smoke is explicitly outside formal inference.
+        for start in starts.values():
+            if start["request_fingerprint"] not in formal_fps:
+                if start["label"] != "smoke:synthetic_base":
+                    errors.append("Unaccounted physical generation: " + start["label"])
+        if sum(r["label"] == "smoke:synthetic_base" for r in starts.values()) > 1:
+            errors.append("Multiple historical transport smoke requests")
+    audit.check("saved_generation_payload_provenance", errors, {
+        "drafts": len(drafts), "results": len(results), "synthetic": len(synthetic),
+        "referenced_physical_responses": len(formal_fps), "generation_environment_sha256": environment_sha})
+    audit.summary["saved_generation"].update(draft_count=len(drafts), synthetic_result_count=len(synthetic),
+        generation_environment_sha256=environment_sha, adapter_hashes=adapter_hashes,
+        request_journal_sha256=audit.sha(OUT / "generation_requests.jsonl"),
+        response_journal_sha256=audit.sha(OUT / "generation_responses.jsonl"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--preflight", action="store_true", help="audit prepared artifacts without models or APIs")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--preflight", action="store_true", help="audit prepared artifacts without models or APIs")
+    mode.add_argument("--execution", action="store_true", help="also replay complete saved generation artifacts")
     parser.add_argument("--cases", type=Path, default=OUT / "case_candidates.jsonl")
     parser.add_argument("--training", type=Path, default=OUT / "training")
     parser.add_argument("--freeze", type=Path, default=OUT / "freeze.json")
     parser.add_argument("--runtime", type=Path, default=ROOT / "src/t030/runtime.py")
     args = parser.parse_args()
-    if not args.preflight:
-        parser.error("select --preflight; completed execution audits are not yet available")
     audit = Audit()
     cases = audit.section("cases_readable", lambda: audit_cases(audit, args.cases))
     audit.section("synthetic_readable", lambda: audit_synthetic(audit, args.training))
     audit.section("freeze_readable", lambda: audit_freeze(audit, args.freeze))
     audit.section("runtime_readable", lambda: audit_runtime_boundary(audit, args.runtime, cases))
+    if args.execution:
+        audit.section("saved_generation_readable", lambda: audit_saved_generation(audit, cases))
     result = audit.result()
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return {"PASS": 0, "FAIL": 1, "PENDING": 2}[result["status"]]

@@ -331,9 +331,20 @@ def budget_check(results, directory=OUT, artifacts=ART, results_path=None):
 
 def synthetic_summary(path, validation_path=OUT / "training/intervention_val.jsonl"):
     records = read_jsonl(path)
-    expected = {r["id"] for r in read_jsonl(validation_path)}
-    if len(expected) != 48:
+    validation = read_jsonl(validation_path)
+    expected = {r["id"] for r in validation}
+    if len(validation) != 48 or len(expected) != 48:
         raise ValueError("Common synthetic validation must contain the fixed 48 examples")
+    groups = {}
+    expected_counts = {
+        "corruption_type": {"clean": 12, "neighbor_entity": 12, "year_mismatch": 12, "equal_answer_swap": 12},
+        "output_mode": {"patch": 24, "rewrite": 24},
+    }
+    for field, counts in expected_counts.items():
+        if Counter(r["metadata"][field] for r in validation) != Counter(counts):
+            raise ValueError("Common synthetic validation stratum counts differ: " + field)
+        groups[field] = {name: {r["id"] for r in validation if r["metadata"][field] == name}
+                         for name in counts}
     seen = set()
     for row in records:
         key = row["condition"], row["id"]
@@ -342,11 +353,19 @@ def synthetic_summary(path, validation_path=OUT / "training/intervention_val.jso
         if row["condition"] not in ("ordinary_data", "intervention_data") or row["id"] not in expected:
             raise ValueError("Synthetic result does not belong to the common fixed validation")
         seen.add(key)
-    return {condition: {"recovered": sum(r.get("recovered") is True for r in records if r["condition"] == condition),
-        "denominator": 48, "available": sum(r["condition"] == condition for r in records),
-        "missing_ids": sorted(expected - {r["id"] for r in records if r["condition"] == condition}),
-        "interpretation": "Both adapters use the identical fixed intervention-validation examples."}
-        for condition in ("ordinary_data", "intervention_data")}
+    result = {}
+    for condition in ("ordinary_data", "intervention_data"):
+        observed = {r["id"]: r for r in records if r["condition"] == condition}
+
+        def subgroup(ids):
+            return {"recovered": sum(observed[sid].get("recovered") is True for sid in ids & observed.keys()),
+                    "denominator": len(ids), "available": len(ids & observed.keys())}
+
+        result[condition] = {**subgroup(expected), "missing_ids": sorted(expected - observed.keys()),
+            "by_corruption_type": {name: subgroup(ids) for name, ids in groups["corruption_type"].items()},
+            "by_output_mode": {name: subgroup(ids) for name, ids in groups["output_mode"].items()},
+            "interpretation": "Both adapters use the identical fixed intervention-validation examples; recovered measures semantic ledger bindings, not only the computed answer."}
+    return result
 
 
 def expansion_gate(confirm, mechanism, budget):
