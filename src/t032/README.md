@@ -1,8 +1,19 @@
 # T032：关系保持的视觉预算分配原型
 
-状态：真实QA运行中，尚无完整确认集收益结论。本轮在冻结的 **SD + DocMemo页摘要** 底座上，仅改变QA阶段的视觉输入；检索、摘要、导航选页与问题相关概述均复用冻结记录。
+状态：**DONE，2026-10-25（Asia/Shanghai）。当前联合分配没有正收益。** 确认80题A46、I41、G46、J40题正确；J−I净−1、J−G净−6、J−A净−6，预定继续门全部未过。本轮结束，不扩1091，不在确认集调参。
 
-正式计划为 [plan.json](/home/yzx/doct/mpdoc-lab/research/results/T032/plan.json)，版本3，SHA256 `6612da606505745e3e3142b35ccfc3940e1b30be0da63221cf09dcbea1a3a96f`。v2因输入宽高比技术缺陷停止并完整归档，尚未判分；v3四臂重新生成，不复用v2返回。源码、资源、图像和判分分别由 `freeze.json`、`grading_freeze.json` 及计划中的逐图SHA256绑定。运行中不要重新执行prepare/freeze或修改绑定文件。
+冻结底座为`sd_docmemo_summary_v1`（**SD + DocMemo页摘要**），对应T029 `s1c0p0`、replica1，见[底座合同](/home/yzx/doct/mpdoc-lab/research/baselines/sd_docmemo_summary_v1.json)。本轮仅改变QA视觉输入；检索、摘要、导航选页与问题相关概述复用冻结记录，A同期重新生成。
+
+正式计划为 [plan.json](/home/yzx/doct/mpdoc-lab/research/results/T032/plan.json)，版本3，SHA256 `6612da606505745e3e3142b35ccfc3940e1b30be0da63221cf09dcbea1a3a96f`。全部352个逻辑结果及判分已完成，[完成审计](/home/yzx/doct/mpdoc-lab/research/results/T032/audit_completed.json)通过，自有GPU服务已释放。v2因输入宽高比技术缺陷在0次裁判时停止并归档；v3四臂全部重跑，不复用v2返回。源码、资源、图像和判分由 `freeze.json`、`grading_freeze.json` 及逐图SHA256绑定，完成后不重新prepare/freeze或修改绑定文件。
+
+| 确认80题 | A | I | G | J |
+|---|---:|---:|---:|---:|
+| 正确数 | 46 | 41 | 46 | 40 |
+| 准确率 | 57.50% | 51.25% | 57.50% | 50.00% |
+| 平均QA总token | 10325.85 | 6616.94 | 6158.79 | 6431.58 |
+| 平均QA延时，秒 | 54.21 | 71.46 | 63.53 | 66.63 |
+
+G与A点估计相同，但配对7胜7负，79物理PDF簇的95%差值区间为[−8.86,+8.86]百分点，不能称为已证明无损或非劣。G视觉token减少74.55%、QA总token减少40.36%，平均QA延时却增加17.20%。额外MinerU/PDF预处理、历史离线解析和上游摘要/检索未完整重新计时，不能声称端到端提速或总成本下降。完整结果见[正式分析](/home/yzx/doct/mpdoc-lab/research/results/T032/analysis_confirm.json)、[逐题配对表](/home/yzx/doct/mpdoc-lab/research/results/T032/paired_confirm.csv)及[报告](/home/yzx/doct/mpdoc-lab/research/reports/T032_report.md)。
 
 ## 已实现的机制
 
@@ -47,7 +58,9 @@ v2开始生成但裁判仍为0时，固定输入审查发现I/J存在非等比�
 
 v3确认输入中I/J不同69/80、G/J不同80/80；平均视觉token分别为I1949.925、G1933.7125、J1946.7125，A7597.8375。I/G/J完整非平凡组分别93/145/95，内容宽高比变化超过10%的crop三臂均为0。上述仅为输入机制统计，不是QA收益。
 
-旧v2保存70次物理QA发起、68次返回、2次中断/未知和70条逻辑结果，0次裁判；已知返回成本为528532总token，2次未知usage不按0处理。旧服务占用5328.908秒。生成上限448和累计GPU6小时均不重置；旧70QA+18校准+新352QA的最坏总量为440，物理请求共享只会减少调用。
+旧v2保存70次物理QA发起、68次返回、2次中断/未知和70条逻辑结果，0次裁判；已知返回成本为528532总token，2次未知usage不按0处理。v3有340次物理QA、352逻辑结果（12次同请求共享）；连同旧70次QA和18次校准，累计428次生成、已知3078630总token下界，未重置448上限。
+
+standing judge实际300次请求、352逻辑判分：28条执行失败计0，324条非失败判分中24次同题同预测共享，裁判共83915 token、0未知/0截断。GPU累计旧5328.908秒+v3 12439.241秒=17768.149秒（4.9356小时），低于累计6小时且已释放。来源见[generation_cost_audit.json](/home/yzx/doct/mpdoc-lab/research/results/T032/generation_cost_audit.json)、[judge_cost.json](/home/yzx/doct/mpdoc-lab/research/results/T032/judge_cost.json)。
 
 ## 复核与运行入口
 
@@ -64,6 +77,8 @@ T032_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 "$T032_PY" -m src.t032.runtime status
 "$T032_PY" -m src.t032.runner check --split all
 "$T032_PY" -m src.t032.grade check --split all
+"$T032_PY" -m src.t032.audit_completed
+"$T032_PY" -m src.t032.case_analysis
 "$T032_PY" -m unittest src.t032.test_regions src.t032.test_calibrate -v
 ```
 
@@ -105,13 +120,13 @@ T032_PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
   --out "$T032_NEW_STAGE/model.json"
 ```
 
-本轮统一driver已启动，禁止并发再起一个driver。只有在原进程退出、journal无未决请求且绑定检查通过后，才能恢复该入口：
+以下是本轮已经执行的driver入口，现已完成，**不应再次启动服务、生成或裁判**。历史流程为：
 
 ```bash
 "$T032_PY" -u -m src.t032.drive
 ```
 
-driver依次执行开发接线门、确认生成、standing judge与确认分析。分阶段入口为：
+driver依次执行开发接线门、确认生成、standing judge与确认分析。以下分阶段命令用于说明既有结果来源；只读复核优先使用上面的audit入口，不覆盖完成产物：
 
 ```bash
 "$T032_PY" -m src.t032.runner run --split dev --workers 2
@@ -120,7 +135,7 @@ driver依次执行开发接线门、确认生成、standing judge与确认分析
 "$T032_PY" -m src.t032.analysis --split confirm --bootstrap 10000
 ```
 
-服务由 `runtime serve` 启动，`runtime stop` 只终止记录且身份匹配的自有服务。使用GPU0、端口8032、131072上下文、最多2并发，累计6小时占用上限包含旧版5328.908秒，v3剩余最多16271.092秒；QA完成后自动释放。生成无自动重试。裁判沿用未修改的 `evaluation/evaluate_responses.py`，gpt-6-luna、temperature0、512输出，包含不可答题；裁判未决不得混成0分。
+服务通过 `runtime serve` 启动，`runtime stop` 只管理身份匹配的自有进程。本轮使用GPU0、端口8032、131072上下文、最多2并发；累计6小时上限包括旧版，现已自动释放且无残留自有进程。生成无自动重试。裁判沿用未修改的 `evaluation/evaluate_responses.py`，gpt-6-luna、temperature0、512输出，包含不可答题；最终没有未决裁判。
 
 ## 产物位置
 
@@ -132,6 +147,9 @@ driver依次执行开发接线门、确认生成、standing judge与确认分析
 | 正式v3图像、压缩HTTP请求/响应、完整trace | ART的`prepared_v3/`和`run_v3/arms/`；服务日志为`server_v3.log` |
 | 已停止的v2 | `research/results/T032/aborted_v2/`及`prior_attempts.json`；大raw仍为旧ART的`arms/`，图像为`prepared_v2/` |
 | 首次QA前的8192输入版本 | `research/results/T032/pre_call_versions/`及ART的`prepared/` |
-| 确认分析及报告 | `research/results/T032/analysis_confirm.json`（完成后）、`research/reports/T032_report.md` |
+| 确认分析、配对表及报告 | `research/results/T032/analysis_confirm.json`、`paired_confirm.csv`、`research/reports/T032_report.md` |
+| 完成审计、病例分解和实际成本 | `audit_completed.json`、`case_analysis.json`、`generation_cost_audit.json`、`judge_cost.json`（均在结果目录） |
 
-主比较为J−I、J−G，J−A为底座参考；报告配对救回/损伤、79个物理PDF SHA簇的bootstrap、题级McNemar/Holm参照、真实token/图像/时延和18次校准成本。题级检验依赖题目独立假设，同一PDF的多个问题未必独立，不能用Holm校正替代簇内依赖处理；样本和QA保持不变。继续信号预先规定为J−I净至少3题、J−A净至少2题、J−G为正，并排除额外输入成本解释。当前尚未得到这一结论。
+主比较J−I为2胜3负、J−G为3胜9负，参考J−A为4胜10负。79个物理PDF簇bootstrap区间见报告；题级McNemar/Holm依赖独立性假设，不能代替簇内依赖处理。预定继续门J−I净至少3题、J−A净至少2题、J−G为正均未过，结束当前配方。
+
+该负结果约束当前规则区域、3表8标签校准与贪心组合，不否定整个研究方向；也不能把G的效率点估计包装成联合分配已成立。本轮只有单一模型和已反复开发数据集，0跨页依赖组，未证明独立泛化、非劣或端到端速度收益。
