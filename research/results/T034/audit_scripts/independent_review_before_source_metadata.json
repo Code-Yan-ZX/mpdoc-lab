@@ -1,0 +1,218 @@
+{
+  "analysis_sha256_at_review": "3b44f991e313eed3574a0f17862f39b9f51d0c107f7cceb4f619688e124c2636",
+  "blocking_findings": [],
+  "confirm": {
+    "contrasts": {
+      "J-I": {
+        "accuracy_difference": 0.0,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 20261025,
+        "loss_ids": [
+          "mmlb-0351"
+        ],
+        "losses": 1,
+        "net_correct": 0,
+        "physical_pdf_cluster_ci95": [
+          -0.06,
+          0.061224489795918366
+        ],
+        "question_level_exact_mcnemar_reference_p": 1.0,
+        "ties": 46,
+        "win_ids": [
+          "mmlb-0440"
+        ],
+        "wins": 1
+      },
+      "J-U": {
+        "accuracy_difference": 0.0,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 20261025,
+        "loss_ids": [],
+        "losses": 0,
+        "net_correct": 0,
+        "physical_pdf_cluster_ci95": [
+          0.0,
+          0.0
+        ],
+        "question_level_exact_mcnemar_reference_p": 1.0,
+        "ties": 48,
+        "win_ids": [],
+        "wins": 0
+      }
+    },
+    "correct": {
+      "I": 22,
+      "J": 22,
+      "U": 22
+    },
+    "n": 48,
+    "physical_pdf_clusters": 35
+  },
+  "confirm_execution_failure_ids": {
+    "I": [],
+    "J": [],
+    "U": []
+  },
+  "cost": {
+    "active_successful_judge_physical_requests": 61,
+    "copied_successful_20_not_double_counted": true,
+    "extra_failed_judge_requests": 1,
+    "failed_judge_usage_remains_unknown": true,
+    "formal_physical_by_stage": {
+      "I": 35,
+      "J": 37,
+      "U": 45,
+      "reader": 56
+    },
+    "formal_physical_requests": 173,
+    "formal_token_usage": {
+      "completion_tokens": 121837,
+      "prompt_tokens": 1336024,
+      "total_tokens": 1457861
+    },
+    "gpu_prior_session_counted_once": true,
+    "gpu_seconds": 3595.3865486253053,
+    "prior_physical_requests": 21,
+    "prior_requests_counted_once": true,
+    "prior_token_usage": {
+      "completion_tokens": 17656,
+      "prompt_tokens": 153720,
+      "total_tokens": 171376
+    },
+    "settled_gpu_sessions": 2,
+    "study_judge_physical_requests": 62,
+    "study_physical_requests": 194,
+    "study_token_usage": {
+      "completion_tokens": 139493,
+      "prompt_tokens": 1489744,
+      "total_tokens": 1629237
+    }
+  },
+  "experiment": "T034",
+  "formal_cases": 56,
+  "formal_logical_scores": 168,
+  "historical_correct_protection": {
+    "I": {
+      "lost": 2,
+      "lost_ids": [
+        "mmlb-0998",
+        "mmlb-0696"
+      ],
+      "n": 24,
+      "retained": 22
+    },
+    "J": {
+      "lost": 3,
+      "lost_ids": [
+        "mmlb-0351",
+        "mmlb-0998",
+        "mmlb-0696"
+      ],
+      "n": 24,
+      "retained": 21
+    },
+    "U": {
+      "lost": 3,
+      "lost_ids": [
+        "mmlb-0351",
+        "mmlb-0998",
+        "mmlb-0696"
+      ],
+      "n": 24,
+      "retained": 21
+    }
+  },
+  "independent_recomputation": true,
+  "limitations": [
+    "Historical-score-enriched internal mechanism sample; not population generalization.",
+    "35 PDF clusters for 48 confirmation questions; exact McNemar is question-level reference only.",
+    "Shared reader and final source override remain part of the tested method.",
+    "No separate model/API/GPU requests were made by this reviewer."
+  ],
+  "numerical_continue_checks": {
+    "J_I_cluster_ci95_lower_above_0": false,
+    "J_I_net_at_least_3": false,
+    "J_U_net_at_least_2": false,
+    "historical_correct_J_losses_at_most_1": false,
+    "historical_correct_J_losses_not_above_I": false,
+    "historical_correct_J_losses_not_above_U": true
+  },
+  "numerical_continue_gate_passed": false,
+  "official_analysis_comparison": "All requested independent counts, protection counts, and cluster confidence intervals match.",
+  "plan_sha256": "05d095394e3a7205f72b4d2306225bbea85892ff30f375e941ebeb0203eae082",
+  "protected_baseline_scientific_files_unchanged": {
+    "/home/yzx/doct/mpdoc-lab/evaluation/evaluate_responses.py": true,
+    "/home/yzx/doct/mpdoc-lab/research/baselines/sd_docmemo_summary_v1.json": true,
+    "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/arms/r1/s1c0p0/results.jsonl": true
+  },
+  "score_access_gate": "Opened judgments.jsonl only after analysis_confirm.json existed; no interim accuracy inspected.",
+  "score_difference_execution_decomposition": {
+    "J-I": {
+      "loss": {
+        "J:success,I:success": 1
+      },
+      "win": {
+        "J:success,I:success": 1
+      }
+    },
+    "J-U": {
+      "loss": {},
+      "win": {}
+    }
+  },
+  "scores_sha256": "4ee27594b252cbc3eac1029140b28fc2a6cb10a571d0ac086ad06c439ce2b226",
+  "script_path": "/home/yzx/doct/mpdoc-lab/research/results/T034/audit_scripts/independent_review.py",
+  "script_sha256": "0091f504dcb31f603ee0b711fd7817f90c88d71fab10083e7689cd340b589baa",
+  "source_mechanism_decision": "Requires separately reviewed original images; this audit does not certify binding repair.",
+  "status": "PASS_EXECUTION_AND_STATISTICS_AUDIT",
+  "wire_audit": {
+    "actual_payloads_match_allowlisted_builders": true,
+    "candidate_pool_same_across_arms": true,
+    "every_physical_request_max_output_tokens": 8192,
+    "identical_I_J_payload_ids": [
+      "mmlb-0214",
+      "mmlb-0547",
+      "mmlb-0451",
+      "mmlb-0305",
+      "mmlb-0506",
+      "mmlb-1009",
+      "mmlb-0683",
+      "mmlb-0568",
+      "mmlb-0350",
+      "mmlb-0306",
+      "mmlb-0569",
+      "mmlb-1010",
+      "mmlb-0041",
+      "mmlb-0998",
+      "mmlb-0439",
+      "mmlb-0685",
+      "mmlb-0819",
+      "mmlb-1016",
+      "mmlb-0943",
+      "mmlb-0727",
+      "mmlb-1032",
+      "mmlb-0810",
+      "mmlb-0005",
+      "mmlb-0192",
+      "mmlb-0335",
+      "mmlb-0088",
+      "mmlb-0490",
+      "mmlb-0151",
+      "mmlb-0696",
+      "mmlb-0661",
+      "mmlb-0562",
+      "mmlb-0987",
+      "mmlb-1023",
+      "mmlb-0681",
+      "mmlb-0608",
+      "mmlb-0924"
+    ],
+    "identical_I_J_payloads": 36,
+    "identical_payloads_share_one_physical_response": true,
+    "logical_finals_checked": 168,
+    "logical_per_arm_reader_plus_final_output_ceiling": 16384,
+    "original_images_per_reader_stage": 185,
+    "same_original_images_order_and_seed": true,
+    "shared_reader_cases": 56
+  }
+}

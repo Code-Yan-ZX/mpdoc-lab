@@ -1,0 +1,103 @@
+{
+  "plan_sha256": "05d095394e3a7205f72b4d2306225bbea85892ff30f375e941ebeb0203eae082",
+  "scope": "Remaining development answer-disagreement case outside the three predefined natural-binding examples",
+  "formal_scores_unchanged": true,
+  "reviews": [
+    {
+      "sample_id": "mmlb-0642",
+      "source_images_reviewed": true,
+      "verified_natural_binding_repair": false,
+      "solely_format_change": true,
+      "reviewed_pages": [
+        6,
+        7,
+        5
+      ],
+      "classification": "same_incorrect_model_size_and_series_binding_with_rounding_only_answer_difference",
+      "evidence_note": "All three original QA images were opened with view_image. Figure 4 on physical PDF page 7 (printed 6987) explicitly maps FLAN-T5-small to 80M and ProgramFC to the green line. At 80M its visible ProgramFC labels are HOVER 2-hop 64.35, HOVER 3-hop 62.23, and HOVER 4-hop 62.46, in descending order 64.35, 62.46, 62.23 before one-decimal formatting. All three final arms instead use the same erroneous underlying list 77.07, 69.56, 68.18. These are read from the 11B end of Figure 4, and the first value 77.07 is additionally the blue FLAN-T5 series rather than the green ProgramFC value 77.62 at 11B. The common reader omits the required small/80M condition from its requirements and extracts these wrong-end candidates c9–c11 without extracting the requested 80M ProgramFC facts. I and J both select table c1 for o1; their mask difference is whether c1 is selected or only unknown for o2, which the shared parser describes as FEVEROUS-S. The final texts all assert the same mistaken model-size binding. I returns that same wrong list rounded to one decimal [77.1,69.6,68.2]; J and U retain two decimals [77.07,69.56,68.18]. Thus the observed J−I answer difference is solely precision/formatting on the same wrong facts, not a change or repair in visual binding. All standing scores remain 0.",
+      "source_values": [
+        {
+          "page": 7,
+          "printed_page": 6987,
+          "object": "Figure 4 left panel",
+          "entity": "ProgramFC",
+          "series": "green",
+          "dataset": "HOVER (2-hop)",
+          "configuration": "FLAN-T5-small / 80M",
+          "setting": "gold evidence",
+          "metric": "F1",
+          "value": 64.35
+        },
+        {
+          "page": 7,
+          "printed_page": 6987,
+          "object": "Figure 4 middle panel",
+          "entity": "ProgramFC",
+          "series": "green",
+          "dataset": "HOVER (3-hop)",
+          "configuration": "FLAN-T5-small / 80M",
+          "setting": "gold evidence",
+          "metric": "F1",
+          "value": 62.23
+        },
+        {
+          "page": 7,
+          "printed_page": 6987,
+          "object": "Figure 4 right panel",
+          "entity": "ProgramFC",
+          "series": "green",
+          "dataset": "HOVER (4-hop)",
+          "configuration": "FLAN-T5-small / 80M",
+          "setting": "gold evidence",
+          "metric": "F1",
+          "value": 62.46
+        }
+      ],
+      "shared_reader_preserves_required_small_configuration": false,
+      "required_small_values_in_shared_pool": false,
+      "joint_selection_fact_repair": false,
+      "same_wrong_underlying_values_across_arms": [
+        77.07,
+        69.56,
+        68.18
+      ],
+      "unresolved_gt_or_question_ambiguity": true,
+      "ambiguity_scope": "The fixed GT one-decimal strings [64.3,62.4,62.2] correspond to truncation of the displayed two-decimal labels, while the question only requests one decimal and does not specify a rounding convention. This local formatting convention is left unresolved; it cannot explain the much larger wrong model-size/series values used by every arm and no formal score is changed.",
+      "source_images": [
+        {
+          "page": 6,
+          "path": "/home/yzx/doct/artifacts/T034/prepared/mmlb-0642/00_page6.png",
+          "sha256": "38fc1bd697dd004b304a707d7ba64219ee18b2571e806846022d869cf201e7f9"
+        },
+        {
+          "page": 7,
+          "path": "/home/yzx/doct/artifacts/T034/prepared/mmlb-0642/01_page7.png",
+          "sha256": "3c424a0c81f29e61df08a4bcf732345280b1a5afe3d603e1a5298c04972192d6"
+        },
+        {
+          "page": 5,
+          "path": "/home/yzx/doct/artifacts/T034/prepared/mmlb-0642/02_page5.png",
+          "sha256": "8bd99301a8e60fb59a154a8618d89528133d7c06031bc7839aec7c049466ccb8"
+        }
+      ],
+      "trace_sha256": {
+        "U": "42e68c7f5f4fff7344cbbee135e98ace9535062d7e5a78f010d224da098721a3",
+        "I": "ab958b43b81bb4ae6d69a99ff54ddba7367387115fafc1a9481562a06d48dba0",
+        "J": "53fd0c0d7243c7d0ebc851def9eadb48f5745656cb26cf60c1bb10bc5dceef09"
+      },
+      "predicted_answers": {
+        "U": "[\"77.07\", \"69.56\", \"68.18\"]",
+        "I": "[\"77.1\", \"69.6\", \"68.2\"]",
+        "J": "[\"77.07\", \"69.56\", \"68.18\"]"
+      },
+      "scores_preserved": {
+        "U": 0,
+        "I": 0,
+        "J": 0
+      },
+      "review_method": "Manual visual inspection of all three frozen original QA PNGs via view_image, followed by common-reader and full U/I/J final-text/selection inspection."
+    }
+  ],
+  "verified_natural_binding_repairs": 0,
+  "solely_format_changes": 1
+}

@@ -1,6 +1,6 @@
 # STATUS
 
-**当前决策（2026-10-25）：冻结 SD + DocMemo页摘要为后续算法研究底座。** 精确对应 T029 `s1c0p0`（S1/C0/P0），661/1091（60.59%），不是旧 S1C1 工作版659。[合同与资产索引](baselines/README.md)已落盘。T032四臂小试已完成，联合分配未见正收益，停止本版扩量；完整组G的压缩效率只保留为线索。用户随后授权的T033跨页对齐实现/可行性验证也已完成：CPU复核未达到真实病例门，按协议停止于QA之前，0新模型/裁判/训练/GPU服务，不产生效能结论。下面各任务中的“工作版”“新方法暂停”为其原阶段记录，保留历史含义。
+**当前决策（2026-10-25）：冻结 SD + DocMemo页摘要为后续算法研究底座。** 精确对应 T029 `s1c0p0`（S1/C0/P0），661/1091（60.59%），不是旧 S1C1 工作版659。[合同与资产索引](baselines/README.md)已落盘。T034组合条件绑定小试已完成，确认U/I/J均22/48，J−I净0，原正确保住21/24，真实绑定修复0，停止本版扩量。T032联合预算无正收益，T033跨页对齐未过可行性门，相关历史结果保留。下面各任务中的“工作版”“新方法暂停”为其原阶段记录，保留历史含义。
 
 **Current interpretation (2026-10-25): [实验结果与当前结论](reports/EXPERIMENT_REVIEW.md).**
 Standing judge: **gpt-6-luna**. Historical scores below retain their labelled judges.
@@ -13,7 +13,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T034 | 组合条件视觉证据绑定同预算小试（user-directed） | T033 | RUNNING | 0 planned | 已实现共享原图reader与U/I/J可执行匹配，冻结56题dev8/confirm48；确认旧错24/对24、35物理PDF，与dev/T030/T031隔离。32题曾见T032，内部机制小试。正式请求前准备与独审中，见T034协议。 |
+| T034 | 组合条件视觉证据绑定同预算小试（user-directed） | T033 | DONE | - | 无训练约束原型，dev8/confirm48共168全评0未决；U/I/J均22/48，J−I1胜1负净0、35PDF CI[−6.00,+6.12]pp，J−U全平。旧正确保留U/J21、I22；6题源图复核认证绑定修复0，效果/保护/机制门失败，不扩1091。正式173+旧21=194生成、裁判61成功+连接失败1=62（失败usage未知）；GPU累计3595.387秒已释放。独立统计/输入/旧基线保护终审PASS。见T034_report.md。 |
 | T033 | 跨页视觉对应与对齐可行性验证（user-directed） | T032 | DONE | - | CPU清点173题/32PDF，12例/10PDF源图复核仅1明确路由观察+1条件线索，0认证QA布局，未过真实性门，STOP_BEFORE_QA。已实现同tile位置对照及独立接口，4tile/3atlas仅示意、非评测输入；12项合成/静态检查及独审通过。0新QA/裁判/训练/服务，无准确率结论，不做自动matcher/确认。见T033_report.md。 |
 | T032 | 冻结SD+DocMemo摘要上的关系保持视觉预算分配小试（user-directed） | T029 | DONE | - | v3开发8/确认80题（79物理PDF），352逻辑全评、0未决；A/I/G/J=46/41/46/40，J−I−1、J−G/A−6，未过继续门、不扩1091。G点估计同A但非劣未证。340新QA+18校准+旧70=428生成，300新裁判；旧2usage未知保留。独立审计PASS，GPU累计4.9356h已释放。见T032_report.md。 |
 | T031 | T030合成有效/真实NOOP根因诊断（user-directed） | T030 | DONE | - | 69逻辑/64新生成/63prefix全结清、独立审计PASS、T030未变，GPU0释放。未发现训练/加载接线bug；干预26真实自然格全部NOOP，减记录/升像素/源转录未唤起；base26有20接口失败且存在跨指标误修。换图干预跟随3/4、完整2/4，说明窄读图能力而非全面核验。短NOOP分支CE系数偏重3.06倍是待测机制；停止两记录value-only配方，保留绑定问题，不重训/扩量。见T031_report.md。 |

@@ -1,0 +1,158 @@
+{
+  "blocking_findings": [],
+  "checks_passed": [
+    "56 unique identities; dev8/confirm48 and old-score quotas match frozen selection",
+    "Confirm has zero physical-PDF intersection with this dev, all T030 cases, and all T031 cases",
+    "All 56 cases match frozen T033 identity, original QA page order and known-anomaly exclusions",
+    "Every prepared image matches original QA image bytes and manifest SHA256",
+    "Reader and each final reuse the same original image bytes and order",
+    "Reader/final payloads remain byte-equivalent when analysis_input, historical_score and prior_exposure are removed",
+    "Every arm has shared-reader 8192 + final8192 output cap, identical model/seed/temperature/top_p/thinking settings",
+    "GT exists in private plan metadata for grading but is absent from public_context and generated request payloads",
+    "v2 cases are exactly JSON-value identical to v1 for all 56 cases, including pixels/pages/order/question/seed.",
+    "v1 21 request starts and 21 HTTP200 completions form a fully settled journal; zero confirm/judge requests.",
+    "v1 24 logical finals and 11 aliases are archived without entering v2 formal denominator.",
+    "Only semantic-type validator, versioned artifact paths, cumulative request accounting, freeze prior resource and new validator tests changed.",
+    "Reader/final builders, instructions, selector, values and source rules unchanged.",
+    "GPU runtime source and cumulative service journal retain 665.214 seconds within original 14400-second total cap."
+  ],
+  "counts": {
+    "confirm": {
+      "cases": 48,
+      "groups": {
+        "NA": 10,
+        "multi": 14,
+        "single": 24
+      },
+      "historical_score_by_group": {
+        "0:NA": 5,
+        "0:multi": 7,
+        "0:single": 12,
+        "1:NA": 5,
+        "1:multi": 7,
+        "1:single": 12
+      },
+      "historical_scores": {
+        "0": 24,
+        "1": 24
+      },
+      "physical_pdfs": 35
+    },
+    "dev": {
+      "cases": 8,
+      "groups": {
+        "NA": 1,
+        "multi": 3,
+        "single": 4
+      },
+      "historical_score_by_group": {
+        "0:multi": 1,
+        "0:single": 3,
+        "1:NA": 1,
+        "1:multi": 2,
+        "1:single": 1
+      },
+      "historical_scores": {
+        "0": 4,
+        "1": 4
+      },
+      "physical_pdfs": 8
+    }
+  },
+  "experiment": "T034",
+  "freeze_required_for_this_review": false,
+  "judge_physical_hard_cap": 200,
+  "judge_requests": 0,
+  "limitations": [
+    "This reviewer also authored data.py; this is independent of root prepare/runner, not an independently designed cohort.",
+    "Historical-score enrichment is not a natural population-accuracy estimate; score0 is not source-certified misbinding.",
+    "32/48 confirmation cases on 26 PDFs were exposed in T032; this is an internal mechanism pilot.",
+    "35 confirmation PDFs for 48 questions require clustered inference.",
+    "Shared reader determines operands/matches; selector quality depends on its extraction and final can override priorities.",
+    "Actual final prompt token counts can differ by selection size despite identical image/model/output ceilings.",
+    "Binding-specific and runner unit tests are reviewed separately; this review sends no generation or API requests."
+  ],
+  "logical_generation_cap": 224,
+  "logical_judge_limit": 168,
+  "model_requests": 0,
+  "new_gpu_use": false,
+  "original_qa_images": 185,
+  "physical_pdf_intersections": {
+    "confirm_T030": 0,
+    "confirm_T031": 0,
+    "dev_confirm": 0
+  },
+  "plan_sha256": "05d095394e3a7205f72b4d2306225bbea85892ff30f375e941ebeb0203eae082",
+  "private_payload_canary_cases": 56,
+  "private_payload_canary_stages": {
+    "final": 168,
+    "reader": 56
+  },
+  "protocol_consistency": "PASS: same three arms, shared reader, original pages, quotas, split isolation, matched output caps and bounded generation/judging limits.",
+  "protocol_sha256": "cdcfecae5f5ef6dd445b19c93e72c2a603c0863639efd421a660b9958173a553",
+  "review_kind": "independent_v2_interface_amendment_preflight",
+  "reviewer_sources": {
+    "/home/yzx/doct/mpdoc-lab/src/t034/binding.py": "3cd61c42c0da8329f98fc853000a8cb548140d36ee3ac52214a20085523fcb88",
+    "/home/yzx/doct/mpdoc-lab/src/t034/prepare.py": "f220d3e92613f615e4b7d738687ca512b222a3d9ce0b51d60235963825aaa5db",
+    "/home/yzx/doct/mpdoc-lab/src/t034/runner.py": "80de09eb79daff21a9817553aa966c1ba51e1f56996d7ad15798ca8cd6207bb3",
+    "/home/yzx/doct/mpdoc-lab/src/t034/runtime.py": "60b4dd58ca181ac8e2e26c878fff30abcf56413c5383e52cc9a7183a0669da32"
+  },
+  "selection_sha256": "5f5034fd8f9c883cc9e8d5be0339001ae6d8bb44be29ba43214962b84a000084",
+  "status": "PASS_WITH_DISCLOSED_LIMITATIONS",
+  "sum_visual_tokens_per_stage": 367007,
+  "v2_amendment": {
+    "archived_accuracy_or_gt_inspected": false,
+    "archived_confirm_requests": 0,
+    "archived_judge_requests": 0,
+    "archived_logical_aliases": 11,
+    "archived_logical_finals": 24,
+    "archived_physical_requests": 21,
+    "archived_physical_usage": {
+      "completion_tokens": 17656,
+      "prompt_tokens": 153720,
+      "total_tokens": 171376
+    },
+    "archived_reader_requests": 8,
+    "archived_requests_settled": 21,
+    "archived_requests_sha256": "b162617acac8d02cabd2a70756c5131f30159ae32db23cc74e350edcb5dcfb91",
+    "artifact_policy": "v2 writes run_v2/wire and run_v2/traces, preserving v1 originals; all old source snapshots retained.",
+    "binding_delta": "Only requirement.type validator: enum replaced by nonempty string <=64 characters; complete remaining binding.py byte-identical.",
+    "case_content_sha256": "b6e2c36abd4ca8deeb2806a31f13dc1255fe3086f92040f206d6e89f55a1f1b1",
+    "cases_exactly_equal": true,
+    "changed_source_files": [
+      "src/t034/binding.py",
+      "src/t034/prepare.py",
+      "src/t034/runner.py",
+      "src/t034/test_binding.py"
+    ],
+    "current_v2_service_activity_excluded_from_v1_settlement": true,
+    "formal_generation_cap": 224,
+    "maximum_prior_plus_formal_requests": 245,
+    "only_plan_deltas": [
+      "version:1->2",
+      "config.study_generation_hard_cap:256"
+    ],
+    "prior_attempts_sha256": "c79a8abd888c485ab32e300105cf21aeeb17a06cf81f1ad763172205af98c710",
+    "prior_gpu_occupied_seconds": 665.2140356511809,
+    "remaining_gpu_seconds_within_same_4h_cap_after_v1": 13734.78596434882,
+    "request_builders_and_prompts_ast_or_literal_identical": true,
+    "selector_and_source_value_rules_ast_identical": true,
+    "service_sessions_sha256_at_review": "07c47b58b685248dc20ec6243d3527c6bb91b32a46f6779263b9bb005f779d22",
+    "study_generation_cap": 256,
+    "unchanged_source_files": [
+      "src/t021_revision/response.py",
+      "src/t032/runner.py",
+      "src/t032/runtime.py",
+      "src/t034/__init__.py",
+      "src/t034/data.py",
+      "src/t034/grade.py",
+      "src/t034/runtime.py",
+      "src/t034/test_runner.py"
+    ],
+    "v1_freeze_sha256": "b2a9b2a2abce422f6ceb023aae3c3c309595299772bba3cd8060f4991629f0b2",
+    "v1_gpu_sessions_fully_settled": true,
+    "v1_plan_sha256": "a24e560268a4ae9e773e23b809a9f4074f943848604bd0623813aaa47090cb3c",
+    "v1_source_snapshots_match_v1_freeze": true,
+    "v2_plan_sha256": "05d095394e3a7205f72b4d2306225bbea85892ff30f375e941ebeb0203eae082"
+  }
+}
