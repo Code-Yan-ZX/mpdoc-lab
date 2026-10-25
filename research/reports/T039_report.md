@@ -2,7 +2,7 @@
 
 - Status: **PARTIAL / RUNNING**：数据门通过；固定48题的下一阶段正在执行，尚无QA效果结果。
 - 数据门核心冻结：`3bf2d70c`；数据结清：`d71653ed`。
-- 下一阶段协议：`89fc8e63`；48题身份/时间窗口：`5899fd77`。
+- 下一阶段协议：`89fc8e63`；48题身份/时间窗口：`5899fd77`；源映射与编码计划：`4d79f281`。
 - 数据阶段GPU、实验生成、裁判、编码、训练均0。代理原页审阅有实际成本，不能称0模型成本。
 
 ## SUMMARY
@@ -66,6 +66,18 @@ results/T039/headroom/selection_receipt.json。它们全部是开发诊断。使
 的严格中性控制，先测C（完整支持认证数）和P（相对强检索确有换页的认证题数）；任一
 少于4则按必要条件上界提前停止。只有P至少4才运行三组回答。完整预算、原生GT适配、
 裁判和一次门见T039_reader_headroom.md。当前不填写未发生的准确率或净增。
+
+固定48题正支持源审已封存：34题获得双方一致的完整支持集，14题保持未知，其中13题
+未满足充分支持条件、1题支持页集合不一致。ROOT从原PDF重渲染37张采用支持页并验证
+图像SHA。结果与逐题匿名身份见headroom/oracle_mapping_receipt.json，可由
+`python -m src.t039.headroom_oracle`的相同输入复核；输出不可覆盖，重放应使用隔离路径。
+这些是来源认证数量，不能解释为可救回题数。源映射锁定之后才启动全文源检索。
+
+已冻结50份PDF的4263个物理页（正式4063、接口200），完整原生BM25与ColQwen2.5
+图像检索，尚无完成排名或QA结果。编码启动前独立审计通过，见
+headroom/encoder_plan_independent_review.json；启动命令为
+`python -m src.t039.headroom_runtime encoder --plan research/results/T039/headroom/encoder_plan.json`。
+实际运行由headroom/gpu_sessions.jsonl结算，启动请求本身不等于已完成模型调用。
 
 ## DEVIATIONS
 
