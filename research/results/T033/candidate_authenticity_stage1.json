@@ -1,0 +1,129 @@
+{
+  "experiment": "T033",
+  "stage": "bounded_development_authenticity_review_stage1",
+  "baseline_arm": "T029/r1/s1c0p0",
+  "baseline_results_sha256": "047e45ca8babd6636d92c398d04ba6877e4c94d39b3e87d8552233567e851e1d",
+  "selection": "Historical-error enrichment and prior known controls supplied by parent; not blinded confirmation or prevalence estimate.",
+  "protocol_gate": "At least 6 valid multi-pair permutation cases / 4 physical PDFs / 3 clear natural cross-page correspondence errors before GPU.",
+  "certified_natural_alignment_errors": 0,
+  "cases": [
+    {
+      "sample_id": "mmlb-0379",
+      "input": {
+        "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+        "question": "As the Chairman of the Board who serves as the President of the Society of Indian Law Firms (Western Region), how many membership of Board of other companies does he have?"
+      },
+      "frozen_baseline_pages": [
+        9,
+        10,
+        11
+      ],
+      "execution_status": "success",
+      "category": "known_correct_correspondence_control",
+      "source_review_note": "Across p9/10 the director identity and membership table correspond; p11 continues another director rather than Shah. Frozen S1C0 already identifies Shah and answers from the matching row.",
+      "tile_gate_note": "Potential >1 director pair; exact tile permutation not yet certified.",
+      "certified_natural_alignment_error": false,
+      "manual_review_only": true
+    },
+    {
+      "sample_id": "mmlb-0363",
+      "input": {
+        "doc_id": "PG_2020.05.21_International-Cooperation-COVID_FINAL.pdf",
+        "question": "How many more people over 65 years old do not trust information from the World Health Organization compared to postgraduates who do not trust information from the European Union in regard to the coronavirus outbreak?"
+      },
+      "frozen_baseline_pages": [
+        17,
+        18,
+        5,
+        6,
+        9,
+        13,
+        16
+      ],
+      "execution_status": "success",
+      "category": "known_correct_correspondence_control",
+      "source_review_note": "WHO/EU trust response categories must remain tied to their metric/population; p16 job-performance chart is a distinct metric. Frozen S1C0 already uses the trust charts.",
+      "tile_gate_note": "Whole-chart two-tile layout is insufficient; multiple response-category tiles require review.",
+      "certified_natural_alignment_error": false,
+      "manual_review_only": true
+    },
+    {
+      "sample_id": "mmlb-0322",
+      "input": {
+        "doc_id": "obs-productdesc-en.pdf",
+        "question": "What are the compared item with blue color in Table1-1? Write the answer in list format with alphabetical order."
+      },
+      "frozen_baseline_pages": [
+        7,
+        8
+      ],
+      "execution_status": "success",
+      "category": "table_continuation_and_label_boundary",
+      "source_review_note": "True Table1-1 continuation p7/8; frozen answer already lists blue labels visible in both source parts. No observed correspondence omission is certified.",
+      "tile_gate_note": "Repeated shared table header is not by itself two cross-page object matches.",
+      "certified_natural_alignment_error": false,
+      "manual_review_only": true
+    },
+    {
+      "sample_id": "mmlb-0380",
+      "input": {
+        "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+        "question": "For the year ended March 31,2003, how much less were the shareholders' funds compared to the income in rupees?"
+      },
+      "frozen_baseline_pages": [
+        19,
+        18,
+        4,
+        20
+      ],
+      "execution_status": "success",
+      "category": "arithmetic_unit_or_score_scope_not_certified_match_error",
+      "source_review_note": "p18/p19 share 2003/2002 headers and rupees-in-lacs units; frozen answer already quotes source-aligned target operands. Do not certify a cross-page matching error from old zero alone.",
+      "tile_gate_note": "Two year-column pairs could form a control; no natural mismatch certified.",
+      "certified_natural_alignment_error": false,
+      "manual_review_only": true
+    },
+    {
+      "sample_id": "mmlb-0192",
+      "input": {
+        "doc_id": "2303.08559v2.pdf",
+        "question": "If I drop the green module shown in Figure 6,  what is the absolute percentage drop on 100-shot TACREV setting?"
+      },
+      "frozen_baseline_pages": [
+        8,
+        9,
+        14,
+        15,
+        1,
+        5
+      ],
+      "execution_status": "success",
+      "category": "conditional_cross_page_visual_identity_error",
+      "source_review_note": "Source p8 green box is Demonstration, while frozen answer calls it Small LM and compares Table3; Table5 on p9 has Demo. Old cumulative-ablation baseline ambiguity remains.",
+      "tile_gate_note": "Only green-box to Demo is a direct verified anchor so far; second meaningful pair not yet certified.",
+      "certified_natural_alignment_error": false,
+      "manual_review_only": true
+    },
+    {
+      "sample_id": "mmlb-0957",
+      "input": {
+        "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+        "question": "what are the overlapped apps between page 21 and 62?"
+      },
+      "frozen_baseline_pages": [
+        21,
+        62
+      ],
+      "execution_status": "success",
+      "category": "semantic_alias_scope_boundary_not_certified_match_error",
+      "source_review_note": "p21 literal text list and p62 names/logos have direct common names; VIDEO/YouTube and WEBSITE/Responsive Web depend on semantic category scope. Frozen answer already returns visible literal matches.",
+      "tile_gate_note": "Multiple named-label pairs can be defined, but old zero is not a certified visual correspondence error.",
+      "certified_natural_alignment_error": false,
+      "manual_review_only": true
+    }
+  ],
+  "new_model_calls": 0,
+  "new_judge_calls": 0,
+  "automatic_matcher_inputs": "Only original public question, frozen selected pages and source PDF/layout may be used later. These notes/labels and any future manual anchors are diagnostic-only and cannot be automatic matcher input.",
+  "status": "Gate not established; additional explicitly bounded source reviews pending."
+}

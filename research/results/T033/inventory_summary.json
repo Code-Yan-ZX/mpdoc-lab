@@ -1,0 +1,299 @@
+{
+  "activity": {
+    "answer_fields_accessed": 0,
+    "evidence_page_fields_accessed": 0,
+    "judge_requests": 0,
+    "model_requests": 0,
+    "new_ocr": 0,
+    "original_mineru_contents_parsed": 0,
+    "pdf_parses": 0,
+    "prediction_or_correctness_fields_accessed": 0
+  },
+  "artifacts": {
+    "all_identity_selected_pages": {
+      "bytes": 879628,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/identity_selected_pages.jsonl",
+      "sha256": "5edeb000e6417049d464ee19f85fd9a76264786fdb0dea57443f1e1ffeb9f30d"
+    },
+    "cached_layout_inventory": {
+      "bytes": 85742,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/cached_layout_inventory.jsonl",
+      "sha256": "583f063ca91437ba0a1bb2940a32fe1736f8361140d08f9ee628d69148a18cbb"
+    },
+    "cached_source_sha_list": {
+      "bytes": 45018,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/cached_source_sha_list.json",
+      "sha256": "7f9b78660436f8b1421bf33794d948818ec6b1ad5f3761e19b5de0d55034a8a2"
+    },
+    "clean_173_whitelist": {
+      "bytes": 140877,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/clean_whitelist.jsonl",
+      "sha256": "075525ab0541ae7a1f0fff23dca3fa8329b06bec03889bddcbf9a4d770c054e6"
+    },
+    "fixed_blind_pair_probe": {
+      "bytes": 49330,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/fixed_blind_pair_probe.jsonl",
+      "sha256": "5aa53d8998f3b337fd8cdc7c236114e52a3b29255ba60b50a620e07ad5868880"
+    },
+    "original_layout_availability": {
+      "bytes": 432593,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/original_layout_availability.json",
+      "sha256": "8e7463b958e4f09565e5754948fd39ee7edc19913bcd304ac2383c6057073d5e"
+    },
+    "pdf_source_index": {
+      "bytes": 32345,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/pdf_source_index.json",
+      "sha256": "0481e09f47b3264f2b8b64bf875510b90afe3a79a12b1c032bb141d35fadc5b6"
+    },
+    "prior_and_anomaly_source_indices": {
+      "bytes": 38049,
+      "path": "/home/yzx/doct/artifacts/T033/inventory_v1/prior_and_anomaly_source_indices.json",
+      "sha256": "9a8ad0c93c6d4099e1155ab1825c001a23c109fbae39cacb1cb7789ae0c9305b"
+    }
+  },
+  "authenticity_gate": {
+    "required_cases": 6,
+    "required_clear_natural_crosspage_errors": 3,
+    "required_physical_pdfs": 4,
+    "static_hint_counts_are_not_verified_cases": true,
+    "status": "NOT_PASSED_NOT_ASSESSED_BY_THIS_BLIND_INVENTORY",
+    "verified_cases": null,
+    "verified_clear_natural_crosspage_errors": null,
+    "verified_physical_pdfs": null
+  },
+  "baseline": {
+    "arm": "s1c0p0",
+    "baseline_id": "sd_docmemo_summary_v1",
+    "experiment": "T029",
+    "replica": 1,
+    "selected_pages": "Ordered unique pages_for_qa from frozen effective baseline results"
+  },
+  "cache_summary": {
+    "at_least_one_native_word": 106,
+    "at_least_two_figure_pages": 82,
+    "at_least_two_table_pages": 22,
+    "cases": 138,
+    "physical_pdfs": 30,
+    "reported_existing_crosspage_groups": 1,
+    "rotations": 3
+  },
+  "exclusion": {
+    "T030_cases": 56,
+    "T030_physical_pdfs": 47,
+    "T032_cases": 88,
+    "T032_physical_pdfs": 87,
+    "anomaly_pdf_rule": "All samples sharing an affected physical PDF, not only listed anomaly sample IDs",
+    "known_anomaly_doc_ids": [
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "mi_phone.pdf"
+    ],
+    "prior_physical_pdf_intersection": 35,
+    "prior_physical_pdf_union": 99,
+    "rule": "Exclude entire physical PDF SHA of both dev AND confirm in T030/T032; require at least two selected pages; exclude known anomaly PDF SHA and unannotated tasks"
+  },
+  "experiment": "T033",
+  "fixed_blind_probe": {
+    "assessed_cases": 135,
+    "assessed_physical_pdfs": 29,
+    "candidate_doc_ids": [
+      "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf"
+    ],
+    "continuation_marked_cases": 0,
+    "nonqualifying_cases_are_verified_negatives": false,
+    "rule": {
+      "continuation_pattern": "\\bcontinued\\b|\\bcont\\.?d\\b|续表|续页",
+      "header_jaccard_ge": 0.4,
+      "header_shared_tokens_ge": 2,
+      "min_token_length": 3,
+      "normalization": "Unicode NFKC then casefold",
+      "qualify": "header_hint OR row_hint",
+      "questions_used_by_matcher": false,
+      "requires_table_body_on_both_pages": true,
+      "row_jaccard_ge": 0.4,
+      "row_requires_shared_header_ge": 1,
+      "row_shared_tokens_ge": 4,
+      "stopwords": [
+        "all",
+        "amount",
+        "and",
+        "assets",
+        "change",
+        "changes",
+        "continued",
+        "figure",
+        "for",
+        "from",
+        "liabilities",
+        "note",
+        "notes",
+        "number",
+        "other",
+        "others",
+        "percent",
+        "percentage",
+        "source",
+        "table",
+        "that",
+        "the",
+        "these",
+        "this",
+        "those",
+        "total",
+        "unaudited",
+        "with",
+        "year",
+        "years"
+      ],
+      "thresholds_tuned_for_target_case_count": false,
+      "token_regex": "[a-z][a-z0-9]+",
+      "unit_patterns": {
+        "eur": "\\beur\\b|\\beuros?\\b",
+        "millions": "\\bmillion",
+        "percent": "%|\\bpercent(?:age)?\\b",
+        "thousands": "\\bthousand",
+        "usd": "\\busd\\b|\\bu\\.s\\. dollars\\b"
+      },
+      "units_alone_qualify": false,
+      "units_and_continuation": "Reported only; no extra qualifying path"
+    },
+    "table_overlap_cases": 5,
+    "table_overlap_page_pairs": 19,
+    "table_overlap_physical_pdfs": 2,
+    "table_overlap_strata": {
+      "NA": 1,
+      "multi": 1,
+      "single": 3
+    },
+    "unassessed_missing_cache_cases": 35,
+    "unassessed_rotated_cache_cases": 3
+  },
+  "interpretation": [
+    "173 cases/32 PDFs is input availability, not cross-page demand or a frozen confirmation cohort.",
+    "Five cases/two PDFs are fixed coarse-cache hints, not the actual demand upper bound.",
+    "Missing caches and rotated cases are unknown; unmatched coarse text is not verified absence.",
+    "Multi is the frozen task category, not proof of a necessary cross-page relation.",
+    "Old table/header/row/figure roles are coarse and have not been structurally verified here.",
+    "The rule tests cached table-family text overlap; it does not cover general figure/legend alignment.",
+    "Original MinerU geometry is available, but table blocks may lack structured HTML/cell text.",
+    "Physical PDF hashes come from the frozen T029 resource index, without a fresh PDF rehash.",
+    "Remaining PDFs are unexposed relative to T030/T032, not all historical MMLongBench development.",
+    "First perform reviewed oracle feasibility diagnostics; expand original MinerU only if there is signal."
+  ],
+  "inventory_code": {
+    "bytes": 24104,
+    "path": "/home/yzx/doct/mpdoc-lab/src/t033/inventory.py",
+    "sha256": "0314b9c1896fb6ce4aa5b7a2c19cb96c8b5c15c3b9a178661642225c0192f3e9"
+  },
+  "nonrotated_cache_summary": {
+    "at_least_one_native_word": 103,
+    "at_least_two_figure_pages": 79,
+    "at_least_two_table_pages": 22,
+    "cases": 135,
+    "physical_pdfs": 29,
+    "reported_existing_crosspage_groups": 1,
+    "rotations": 0
+  },
+  "original_layout_availability": {
+    "cases": 173,
+    "cases_all_selected_pages_cached": 173,
+    "inspected": "Filesystem existence only; no content extraction or source-content hashing",
+    "selected_page_count_distribution": {
+      "2": 35,
+      "3": 35,
+      "4": 23,
+      "5": 22,
+      "6": 10,
+      "7": 9,
+      "8": 4,
+      "9": 5,
+      "10": 7,
+      "11": 1,
+      "13": 2,
+      "14": 4,
+      "15": 3,
+      "16": 4,
+      "17": 2,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "30": 3
+    },
+    "unique_middle_json_available": 683,
+    "unique_selected_physical_pdf_pages": 683
+  },
+  "reproduce": {
+    "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t033.inventory",
+    "dependencies": "Python standard library, frozen source JSON/JSONL, existing region/layout caches",
+    "output_policy": "Byte-identical reruns accepted; differing outputs refused. Use fresh --output-dir and --artifact-dir after intentional source changes."
+  },
+  "schema_version": 1,
+  "source_indices": {
+    "bytes": 24719,
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T033/selection_source_indices.json",
+    "sha256": "0f6192ba028ee5d6d5f864aa34cb231a85b2ded4cc841eecf37886dd2da5e2e5"
+  },
+  "stages": {
+    "all": {
+      "cached_regions": 929,
+      "cases": 1091,
+      "doc_ids": 135,
+      "physical_pdf_sha256": 132,
+      "strata": {
+        "NA": 244,
+        "multi": 358,
+        "single": 477,
+        "unannotated": 12
+      }
+    },
+    "excluding_T030_T032": {
+      "cached_regions": 181,
+      "cases": 229,
+      "doc_ids": 34,
+      "physical_pdf_sha256": 33,
+      "strata": {
+        "NA": 47,
+        "multi": 76,
+        "single": 105,
+        "unannotated": 1
+      }
+    },
+    "excluding_T030_T032_selected_at_least_2": {
+      "cached_regions": 144,
+      "cases": 183,
+      "doc_ids": 34,
+      "physical_pdf_sha256": 33,
+      "strata": {
+        "NA": 34,
+        "multi": 73,
+        "single": 75,
+        "unannotated": 1
+      }
+    },
+    "excluding_prior_pdfs_anomaly_pdfs_unannotated_selected_at_least_2": {
+      "cached_regions": 138,
+      "cases": 173,
+      "doc_ids": 32,
+      "physical_pdf_sha256": 32,
+      "strata": {
+        "NA": 31,
+        "multi": 70,
+        "single": 72
+      }
+    },
+    "selected_at_least_2": {
+      "cached_regions": 766,
+      "cases": 904,
+      "doc_ids": 135,
+      "physical_pdf_sha256": 132,
+      "strata": {
+        "NA": 189,
+        "multi": 347,
+        "single": 359,
+        "unannotated": 9
+      }
+    }
+  },
+  "status": "CPU_INVENTORY_COMPLETE_NOT_AUTHENTICITY_VERIFIED"
+}

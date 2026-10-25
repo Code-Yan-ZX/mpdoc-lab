@@ -1,0 +1,91 @@
+{
+  "experiment": "T033",
+  "purpose": "CPU-only visual correspondence illustration; not a QA experiment or registered development case.",
+  "sample_id": "mmlb-0296",
+  "pdf_path": "/home/yzx/doct/mpdoc-lab/data/MMLongBench/documents/2303.05039v2.pdf",
+  "pdf_sha256": "d12d658bde0b32460f392b15b75a5b3fa18b0d2528884909de1de34760cd84bc",
+  "actual_frozen_qa_pages": [
+    5,
+    7,
+    8
+  ],
+  "verified_natural_alignment_error": false,
+  "historical_standing_score": 0.0,
+  "historical_score_source": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_final/per_case_contributions.csv",
+    "sha256": "cd9915285c627a906a0a56e9340ffacd63472b9f49f2a97b1755a548f693c6c8",
+    "column": "score:s1c0p0",
+    "sample_id": "mmlb-0296"
+  },
+  "manual_review_only": true,
+  "automatic_matcher_input": false,
+  "evaluation_ready": false,
+  "limitations": "The p8 strips intentionally show original method row labels only; they omit data and table headers and cannot answer the evaluation question. This is solely a four-tile demonstration that two named methods really recur across selected p5/p8, not a certified oracle QA layout or natural-error evidence.",
+  "anchors": [
+    {
+      "tile_id": "t00",
+      "page": 5,
+      "bbox": [
+        100.5,
+        278.0,
+        235.0,
+        314.0
+      ],
+      "correspondence_key": "a",
+      "review_description": "Method1 Most salient personality branch"
+    },
+    {
+      "tile_id": "t01",
+      "page": 5,
+      "bbox": [
+        100.5,
+        388.0,
+        235.0,
+        421.0
+      ],
+      "correspondence_key": "b",
+      "review_description": "Method3 Hard-coded personality branch"
+    },
+    {
+      "tile_id": "t02",
+      "page": 8,
+      "bbox": [
+        53.0,
+        119.0,
+        112.0,
+        129.0
+      ],
+      "correspondence_key": "a",
+      "review_description": "Original Table5 NCF+Most-Salient row label only"
+    },
+    {
+      "tile_id": "t03",
+      "page": 8,
+      "bbox": [
+        53.0,
+        137.0,
+        112.0,
+        147.0
+      ],
+      "correspondence_key": "b",
+      "review_description": "Original Table5 NCF+Hard-Coded row label only"
+    }
+  ],
+  "pairing_scope": "Human source review; do not write correspondence keys or review descriptions onto image tiles or QA text.",
+  "expected_orders": {
+    "P": [
+      "t00",
+      "t01",
+      "t02",
+      "t03"
+    ],
+    "X": [
+      "t00",
+      "t02",
+      "t01",
+      "t03"
+    ]
+  },
+  "new_qa_calls": 0,
+  "new_judge_calls": 0
+}

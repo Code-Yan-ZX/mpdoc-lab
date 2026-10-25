@@ -2,6 +2,8 @@
 
 Private research workspace for multi-page document VQA.
 
+- **T033可行性验证完成（2026-10-25）：** 已实现跨页同源tile重排与独立执行接口，CPU清点及12例原图复核完成；仅1个明确对象路由观察、1个条件线索，未达预登记真实性门，停止于QA之前。0新增QA/裁判/训练/GPU服务，不能作算法无效或收益结论。[报告](research/reports/T033_report.md) · [代码说明](src/t033/README.md)。
+
 - **当前冻结底座（2026-10-25）：SD + DocMemo页摘要。** 用户选定 T029 `s1c0p0`（S1既有摘要、C0旧SD实际候选、P0无页帽），固定观测为 **661/1091，60.59%**；SD导航/QA、Qwen3.5-9B、每阶段一次请求。[冻结合同与资产](research/baselines/README.md) · [机器可读索引](research/baselines/sd_docmemo_summary_v1.json)。[T032关系保持视觉预算分配小试](research/reports/T032_report.md)已完成：开发8/确认80题、四臂352条全评。确认原始整页A46/80、独立分配I41、完整组统一DPI G46、联合分配J40；J对I净−1、对G/A均净−6，未过继续门，停止本版扩量。G的视觉token约降74.5%且正确数点估计持平，尚未证明非劣或端到端提速。GPU累计4.94小时已释放。下文历史“work”及 `run_sdp_working.py` 仍指 S1C1=659，不能混用；本轮不产生新的全1091成绩。
 
 - **Full attribution completed (T029):** [全1091题SD/DocMemo归因报告](research/reports/T029_report.md)。全1091题/29条件及预定重复共31831结果全评、0未决，双GPU释放。同期SD621、仅摘要S661、work659、历史形态657、DocMemo652；work−SD净38(+3.483pp)，97.5%CI[+0.552,+6.476]、Holm.02734通过；主要收益是既有摘要生产资源包S（四背景净35–51），非短摘要单项或新增阅读算法。候选/本地9页帽未确认独立正收益；work−DocMemo仅7、区间跨0、Holm.6866，未确认稳定优势。旧36=38−2+7−7；旧20=7−2+7−(−8)。旧628/664/644不改，新方法继续暂停。
