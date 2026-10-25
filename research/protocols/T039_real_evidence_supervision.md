@@ -79,6 +79,15 @@ multiple = \b(?:list|all|each|compare|comparison|difference|differences|sum|aver
 绑定同一候选SHA、PDF SHA、实际查看的页及渲染SHA；第二名在提交前不能看第一名结论。
 不能只读挖掘snippet；检查整张候选页及完整正支持集/共享上下文。
 
+两名预定源审阅者为/root/external_data与/root/runtime_runner，各自完成原页审查记录，
+不互看语义结论；ROOT只组织材料和总审，/root/selector核查执行与计数。
+审阅顺序在候选产生前固定：每PDF内按四槽优先级再candidate_id排序，PDF按
+SHA256('3901|pdf_sha256')排序，每轮每PDF取一候选，逐轮直到全候选。
+共同question-only焦点字段只是目标标识，不含源支持结论。完整页150dpi机械渲染；
+所有计入门槛的页需由ROOT从冻结PDF重新渲染核对SHA，防止缓存图/物理页错位。
+若已达到全部数据门，可停止继续审阅，未审仍unknown并完整报告；这仅是种子数据
+可行性审计，不能把有序早停样本推成总体来源错误率或QA收益。
+
 计入24对的语义对象为**完整支持集中的页交换**：确定positive_support_pages、
 replacement_anchor_page和shared_context_pages。正集支持目标单值事实；以候选页替换
 anchor而保持共享上下文后，负集不支持该目标主体/时间/指标/范围，且负集中没有
