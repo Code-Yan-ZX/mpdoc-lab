@@ -1,0 +1,63 @@
+{
+  "actual_child_launches": 0,
+  "actual_gpu_queries": 0,
+  "actual_model_calls": 0,
+  "actual_model_inventory": {
+    "complete_metadata_index_closure": true,
+    "members": 52,
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T039/headroom/model_inventory.json",
+    "sha256": "7bd340364b1e6f490146760e243863ed82fd31ab3580e67c0013efeed5193b40",
+    "weight_bytes_not_read": true
+  },
+  "actual_network_calls": 0,
+  "controls_rechecked": [
+    "one fixed14400s encoder+reader ledger,60s cleanup reserve,one86400s absolute interval",
+    "unsettled sessions block;sharedflock;settled ledger digest and immutable study interval/provenance",
+    "only exact owned PID/start_ticks/PGID/SID/command/private groups signaled,unproven release stays unsettled",
+    "port8039 bind,ceil(.55total)+4096MiB prelaunch minimum,4096MiB running guard",
+    "one full resource-hash check before fresh GPU snapshot,small frozen-source/plan/freeze check afterward",
+    "worker receipt now carries exact freeze_sha256"
+  ],
+  "cpu_tests": {
+    "all_GPU_process_socket_signal_operations_mocked": true,
+    "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t039.test_headroom_runtime -v",
+    "failures": 0,
+    "passed": 26,
+    "tests": 26,
+    "wall_seconds": 0.328
+  },
+  "findings": [
+    {
+      "evidence": "load_plan now mandates exact MODEL_INVENTORY plan+freeze binding, immutable prior inventory binding, recursive required model/config/tokenizer/template/export coverage, reader/base weight-index shard closure, adapter base path, per-file size and frozen SHA membership; actual52-file inventory closure independently verified with metadata/index reads only.",
+      "id": "HR-R1",
+      "status": "RESOLVED"
+    },
+    {
+      "evidence": "session_totals rejects backward UNIX event times and nonfinite accumulated occupancy; independently replayed prior counterexample and finite-components overflow.",
+      "id": "HR-R2",
+      "status": "RESOLVED"
+    }
+  ],
+  "independent_regression_checks": [
+    "HR-R2 backward settlement rejected",
+    "HR-R2 finite components overflowing cumulative occupancy rejected",
+    "HR-R1 missing mandatory inventory rejected"
+  ],
+  "limitations": [
+    "CPU audit and synthetic tests only; no actual GPU query,child launch,HTTP,model load or signaling performed.",
+    "Actual execution plan/freeze full resource hashing is the authorized executor preflight responsibility; this audit independently checked52file metadata/index closure without rehashing27GBweights."
+  ],
+  "prior_report_preserved": true,
+  "prior_review_path": "/home/yzx/doct/mpdoc-lab/research/results/T039/headroom_runtime_independent_review.json",
+  "prior_review_sha256": "e887877ebdd052be23df2a6842358294ca8c716ffe872c894dc59d06d748dfd6",
+  "remaining_material_findings": [],
+  "reviewed_at_utc": "2026-10-25T17:52:26.827257+00:00",
+  "reviewer": "external_data",
+  "schema_version": 1,
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T039_reader_headroom.md": "c49c94ca5f477c262808d9801bc5a884f18b1bba8c054f06444e4c0cd6371dda",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_runtime.py": "06954ee3dcb197e1f9b4987228b9b4e4357de7d96665ab82a338f7030e5eb05f",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_headroom_runtime.py": "86a68ea759846047e426ea0c9578b7f4888b8228b0abfa8fb8bcd1efb357d561"
+  },
+  "status": "PASS_CPU_CODE_REVIEW_NO_LAUNCH_PERFORMED"
+}

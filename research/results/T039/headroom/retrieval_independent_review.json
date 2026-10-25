@@ -1,0 +1,84 @@
+{
+  "actual_API_calls": 0,
+  "actual_child_launches": 0,
+  "actual_gpu_queries": 0,
+  "actual_model_calls": 0,
+  "checks": {
+    "all_physical_pages_BM25_and_ColQwen_before_topK": true,
+    "attempts_and_invocations_preserved": true,
+    "complete_native_text_no_prefix_truncation": true,
+    "completed_rankings_recomputed_and_PNG_hashes_checked_for_reuse": true,
+    "contiguous_full_page_fsynced_journal_no_silent_missing_score_fill": true,
+    "exact_equal_weight_RRF60": true,
+    "no_GT_or_oracle_or_QA_input_read": true,
+    "one_lazy_model_load_per_owned_invocation": true,
+    "only_running_owned_encoder_child": true,
+    "original_150dpi_RGB_complete_pages": true,
+    "parent_shared_GPU_ledger_and_deadline_guard": true,
+    "question_only_50cases_48formal_2interface_distinct_PDFs": true,
+    "recursive_label_key_rejection": true,
+    "strict_native_PDF_question_plan_rules_model_cache_identity": true,
+    "tie_break_physical_page_ascending": true,
+    "topK_min8_same_reader_physical_order": true,
+    "unknown_native_text_zero_BM25": true,
+    "weights_not_rehashed_inside_GPU_child": true
+  },
+  "cpu_tests": {
+    "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t039.test_headroom_retrieve -v",
+    "failures": 0,
+    "only_synthetic_PDFs_fake_backend": true,
+    "passed": 14,
+    "tests": 14,
+    "wall_seconds": 0.404
+  },
+  "independent_math_replay": {
+    "exact_expected_order": [
+      1,
+      9,
+      2,
+      8,
+      3,
+      7,
+      4,
+      6,
+      5
+    ],
+    "first_rank": 1,
+    "full_rank_domain": 9,
+    "passed": true,
+    "rrf_constant": 60
+  },
+  "installed_processor": {
+    "colpali_engine_version": "0.3.18",
+    "construction_or_model_forward": false,
+    "deprecated_max_length_argument_unused": true,
+    "entire_query_preserved": true,
+    "full_RGB_page_enters_processor": true,
+    "read_only_source_inspection": true,
+    "standard_processor_resize": "frozen model preprocessor max_pixels602112; entire image retained,no crop",
+    "standard_query_suffix": "query_augmentation_token repeated10"
+  },
+  "limitations": [
+    "No actual encoder execution,model loading,CUDA query,HTTP/API,QA,prediction inspection or service launch performed.",
+    "Actual frozen encoder plan must bind the completed independent source-mapping C count,passing gate,full50 question-only cases,all PDFs/native indexes,52file model inventory,source dependencies and this fixed rule SHA before launch; actual plan did not yet exist in this code review.",
+    "Strong-retrieval performance and actual GPU feasibility are unmeasured by CPU tests; no efficacy claim.",
+    "Runtime parent charges all load/idle/failed/partial work; explicit resumed invocation can reuse only exact known page prefix and retains earlier occupancy."
+  ],
+  "peer_source_judgments_read": false,
+  "rankings_or_QA_predictions_read": false,
+  "remaining_material_findings": [],
+  "reviewed_at_utc": "2026-10-25T17:54:42.359769+00:00",
+  "reviewer_id": "external_data",
+  "rules_sha256": "79f4dd6350eb161a8ebe72b7541203894a3ccb3be8c1ce7e2b231faf0248560e",
+  "schema_version": 1,
+  "source_sha256": {
+    "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/colpali_engine/models/qwen2_5/colqwen2_5/processing_colqwen2_5.py": "2d77f0a5de727bd33dc45b5f7346aed51b945150f84171373067fde1eb7983f2",
+    "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/colpali_engine/utils/processing_utils.py": "4b44cecb9a33b2adc07434785fe37718e5ea50500e3f379ca752d8e47279d67c",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T039_reader_headroom.md": "c49c94ca5f477c262808d9801bc5a884f18b1bba8c054f06444e4c0cd6371dda",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_retrieve.py": "e9f4a855cbf5bb4efd596afc8abc71568f1be6cdbcbc50b6cd0a81f89da0a2c1",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_runtime.py": "06954ee3dcb197e1f9b4987228b9b4e4357de7d96665ab82a338f7030e5eb05f",
+    "/home/yzx/doct/mpdoc-lab/src/t039/mine.py": "da7e28d8cfd83b3709056c3e3da3a36000fed2f05326943fc40594610490fb91",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_headroom_retrieve.py": "cbb49dce5492ab02221d7ecc1c040284435433fc417c92318fed1f4a51973007"
+  },
+  "status": "PASS_CPU_CODE_REVIEW_NO_ENCODER_LAUNCH"
+}
