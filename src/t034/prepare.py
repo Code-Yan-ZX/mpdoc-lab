@@ -50,11 +50,13 @@ def prepare(output=OUT):
                     source_request_sha256=source_request['request_sha256'],
                     source_request_wire=source_request['request_wire'])
         cases.append(case)
-    plan = dict(experiment='T034', version=1, baseline_id='sd_docmemo_summary_v1', baseline_arm='s1c0p0', arms=list(ARMS), cases=cases,
+    prior_exists = (output/'prior_attempts.json').exists()
+    plan = dict(experiment='T034', version=2 if prior_exists else 1, baseline_id='sd_docmemo_summary_v1', baseline_arm='s1c0p0', arms=list(ARMS), cases=cases,
                 config=dict(endpoint='http://127.0.0.1:8034/v1', gpu_id=0, gpu_memory_utilization=.55, max_num_seqs=2,
                             gpu_limit_seconds=14400, model_path=str(MODEL), model='docmemo-model', reader_max_tokens=8192,
                             final_max_tokens=8192, native_thinking=False, temperature=.1, top_p=.001,
                             generation_hard_cap=len(cases)*4, authorized_qa_limit=len(cases)*4,
+                            study_generation_hard_cap=256 if prior_exists else len(cases)*4,
                             authorized_judge_limit=len(cases)*3, judge_hard_cap=200,
                             judge=dict(model='gpt-6-luna', max_tokens=512, temperature=0, add_notanswerable=True)),
                 primary_contrast='J-I', secondary_contrast='J-U', selector_kind='deterministic_constraint_matching_no_training',
@@ -75,6 +77,8 @@ def freeze(output=OUT):
                str(ROOT/'research/baselines/sd_docmemo_summary_v1.json'):sha(ROOT/'research/baselines/sd_docmemo_summary_v1.json'),
                str(SOURCE/'results.jsonl'):sha(SOURCE/'results.jsonl'),
                str(MODEL/'preprocessor_config.json'):sha(MODEL/'preprocessor_config.json')}
+    if (output/'prior_attempts.json').exists():
+        resources[str(output/'prior_attempts.json')]=sha(output/'prior_attempts.json')
     for c in plan['cases']:
         resources[c['source_trace_path']]=c['source_trace_sha256']
         resources[c['pdf_path']]=c['pdf_sha256']

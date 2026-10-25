@@ -93,8 +93,9 @@ def validate_extraction(obj: Any, allowed_pages: Iterable[int] | None = None) ->
             if rid in rids:
                 raise ValueError(f"duplicate requirement id: {oid}/{rid}")
             rids.add(rid)
-            if req.get("type") not in TYPES:
-                raise ValueError(f"invalid requirement type: {req.get('type')}")
+            _string(req.get("type"), "requirement.type", empty=False)
+            if len(req["type"]) > 64:
+                raise ValueError("requirement.type must contain at most 64 characters")
             _string(req.get("value"), "requirement.value", empty=False)
         requirements[oid] = rids
     for i, candidate in enumerate(candidates):

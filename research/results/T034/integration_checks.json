@@ -1,15 +1,61 @@
 {
   "experiment": "T034",
-  "checked_at": "2026-10-25T16:22:11.667218+08:00",
+  "version": 2,
+  "checked_at": "2026-10-25T16:36:21.907286+08:00",
   "kind": "CPU-only mechanism and integration tests; no API or GPU calls",
-  "integration_command": "python3 -m unittest src.t034.test_runner -v",
+  "command": "python3 -m unittest src.t034.test_binding src.t034.test_runner -v",
+  "tests": 27,
+  "binding_tests": 19,
   "integration_tests": 8,
-  "integration_failures": 0,
-  "integration_errors": 0,
-  "binding_command": "python3 -m unittest src.t034.test_binding -v",
-  "binding_tests": 17,
-  "binding_failures": 0,
-  "binding_errors": 0,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "reader_instruction_matches_v1": true,
+  "reader_instruction_sha256": "a824b2b65f1b9b22186dce9fc205c042540b541485295fca47409230a869de14",
+  "only_changed_binding_function_since_v1": "validate_extraction",
+  "all_other_binding_function_ASTs_match_v1": true,
+  "dev_v1_raw_revalidation": [
+    {
+      "sample_id": "mmlb-0116",
+      "valid": true,
+      "candidates": 6
+    },
+    {
+      "sample_id": "mmlb-0120",
+      "valid": true,
+      "candidates": 6
+    },
+    {
+      "sample_id": "mmlb-0214",
+      "valid": false,
+      "error": "candidate[0].source.page 8 was not supplied"
+    },
+    {
+      "sample_id": "mmlb-0413",
+      "valid": true,
+      "candidates": 6
+    },
+    {
+      "sample_id": "mmlb-0451",
+      "valid": false,
+      "error": "candidate[0].source.bbox must be null or a finite nonempty [x0,y0,x1,y1]"
+    },
+    {
+      "sample_id": "mmlb-0458",
+      "valid": true,
+      "candidates": 4
+    },
+    {
+      "sample_id": "mmlb-0547",
+      "valid": true,
+      "candidates": 4
+    },
+    {
+      "sample_id": "mmlb-0642",
+      "valid": true,
+      "candidates": 12
+    }
+  ],
   "checks": [
     "I/J same selection yields identical serialized final request",
     "only selection changes when I/J decisions differ",
@@ -18,17 +64,23 @@
     "invalid reader common fallback produces identical U/I/J final request",
     "reader and all final arms use identical original image bytes/order and frozen model/decoding parameters",
     "two-stage output limit and physical generation hard cap checked by load_plan",
-    "development/confirmation physical PDF leakage rejected"
+    "development/confirmation physical PDF leakage rejected",
+    "opaque field names accepted only as nonempty strings of at most 64 characters",
+    "reader instruction bytes and all selector function ASTs match archived v1"
   ],
   "sources": {
     "src/t034/test_runner.py": "6eb51362b5edee66a856ef917491bfaae650fe851840fe0f84e8cd785c025ff4",
-    "src/t034/test_binding.py": "79ae23d0cda22ec91028dfa1de96438396d0ef8abe12cc6ea3b50a3b15a88ef7",
-    "src/t034/binding.py": "46d8a85fc527386db4802e8d8c27b24536c3c9e7874a87a36172602a5934ec6c",
-    "src/t034/runner.py": "b6ff08a3f66111854176bfcb418f6faeb2c022b9b69dffccc14560873e478a20",
-    "src/t034/prepare.py": "3c4db83646516a790809827f46ff9b5c8572f76d6c42777c5b3bf0cbfc03c76a"
+    "src/t034/test_binding.py": "46a96a8c88ab6c9f66a71ae33b59418b7cc3b50efc7c1a01b5332dc648027657",
+    "src/t034/binding.py": "3cd61c42c0da8329f98fc853000a8cb548140d36ee3ac52214a20085523fcb88",
+    "src/t034/runner.py": "80de09eb79daff21a9817553aa966c1ba51e1f56996d7ad15798ca8cd6207bb3",
+    "src/t034/prepare.py": "f220d3e92613f615e4b7d738687ca512b222a3d9ce0b51d60235963825aaa5db",
+    "src/t034/runtime.py": "60b4dd58ca181ac8e2e26c878fff30abcf56413c5383e52cc9a7183a0669da32",
+    "src/t034/grade.py": "aa3e0d00a05a48ff9e815f05775228340941c995cbb34c87b3570d94aa82fd22",
+    "research/protocols/T034_compositional_binding.md": "cdcfecae5f5ef6dd445b19c93e72c2a603c0863639efd421a660b9958173a553"
   },
   "limitations": [
     "Synthetic CPU fixtures establish wiring and safety contracts, not accuracy or natural binding repair.",
-    "No transport failure injection was performed."
+    "No transport failure injection was performed.",
+    "Cumulative cap is validated in runner but not separately injected by these 27 tests."
   ]
 }

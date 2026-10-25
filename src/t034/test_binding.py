@@ -181,6 +181,23 @@ class BindingMechanismTest(unittest.TestCase):
 
 
 class ExtractionContractTest(unittest.TestCase):
+    def test_noncanonical_requirement_type_names_are_preserved(self):
+        for name in ("age_group", "condition", "dataset", "x" * 64):
+            with self.subTest(name=name):
+                obj = fixture()
+                obj["operands"][0]["requirements"][0]["type"] = name
+                self.assertIs(validate_extraction(obj), obj)
+                self.assertEqual(parse_extraction(json.dumps(obj)), obj)
+                self.assertEqual(select_evidence(obj)["selected_ids"], ["correct"])
+
+    def test_requirement_type_must_be_short_nonempty_string(self):
+        for value in (None, 1, True, [], {}, "", "  ", "x" * 65):
+            with self.subTest(value=value):
+                obj = fixture()
+                obj["operands"][0]["requirements"][0]["type"] = value
+                with self.assertRaises(ValueError):
+                    validate_extraction(obj)
+
     def test_json_fence_and_first_object_are_accepted(self):
         obj = fixture()
         raw = json.dumps(obj)

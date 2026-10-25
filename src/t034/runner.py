@@ -46,6 +46,10 @@ def load_plan(path, verify_images=True):
     cfg = plan['config']
     if cfg['reader_max_tokens'] + cfg['final_max_tokens'] != 16384 or cfg['generation_hard_cap'] != len(cases) * 4:
         raise ValueError('Two-stage output/call budget changed')
+    prior_path = path.parent / 'prior_attempts.json'
+    prior_calls = sum(a['physical_generation_requests'] for a in json.loads(prior_path.read_text())['attempts']) if prior_path.exists() else 0
+    if prior_calls + cfg['generation_hard_cap'] > cfg.get('study_generation_hard_cap', cfg['generation_hard_cap']):
+        raise ValueError('Cumulative generation budget cannot cover this frozen stage')
     for c in cases:
         if not c['images'] or [im['page'] for im in c['images']] != c['pages_for_qa']:
             raise ValueError('Image/page order mismatch')
@@ -123,9 +127,11 @@ def execute(args):
         raise RuntimeError('Unsettled/unknown generation outcome; no automatic retry')
     if len(starts) > plan['config']['generation_hard_cap']:
         raise ValueError('Generation hard cap exceeded')
+    prior_path = output / 'prior_attempts.json'
+    prior_calls = sum(a['physical_generation_requests'] for a in json.loads(prior_path.read_text())['attempts']) if prior_path.exists() else 0
     if args.mode == 'check':
         return dict(cases=len(selected), remaining_finals=sum((c['sample_id'], a) not in existing for c in selected for a in ARMS),
-                    completed_finals=len(existing), physical_requests=len(starts), api_allowed=False)
+                    completed_finals=len(existing), physical_requests=len(starts), prior_physical_requests=prior_calls, api_allowed=False)
     endpoint = plan['config']['endpoint'].rstrip('/')
     lock = threading.RLock()
     abort = threading.Event()
@@ -156,9 +162,10 @@ def execute(args):
                     abort.set()
                     raise RuntimeError('Prior response is not valid JSON; inspect before recovery')
                 return raw, event, reused
-            if len(starts) >= plan['config']['generation_hard_cap']:
+            if (len(starts) >= plan['config']['generation_hard_cap'] or
+                    prior_calls + len(starts) >= plan['config'].get('study_generation_hard_cap', plan['config']['generation_hard_cap'])):
                 raise RuntimeError('Frozen generation hard cap exhausted')
-            art = ART / 'wire' / sid
+            art = ART / f"run_v{plan['version']}" / 'wire' / sid
             event = dict(job_id=job, sample_id=sid, stage=stage, split=case['split'], request_id='t034-' + uuid.uuid4().hex,
                          plan_sha256=ph, request_sha256=request_sha, request_wire=wire(art / f'{stage}.request.json.gz', body),
                          endpoint=endpoint, seed=case['seed'], automatic_retries=0, image_count=len(case['images']))
@@ -223,7 +230,7 @@ def execute(args):
             trace = dict(sample_id=sid, arm=arm, input=case['input'], plan_sha256=ph, reader=reader_record,
                          selection=selection, raw_response=raw, final_extraction=final, request=event,
                          images=case['images'], pages_for_qa=case['pages_for_qa'])
-            trace_path = ART / 'traces' / arm / (sid + '.json')
+            trace_path = ART / f"run_v{plan['version']}" / 'traces' / arm / (sid + '.json')
             save(trace_path, trace)
             result = dict(sample_id=sid, arm=arm, split=case['split'], input=case['input'], dataset_index=case['dataset_index'],
                           plan_sha256=ph, pages_for_qa=case['pages_for_qa'], predicted_answer=final['answer'] if okay else '',
