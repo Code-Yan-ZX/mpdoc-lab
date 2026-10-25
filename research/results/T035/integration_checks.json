@@ -1,0 +1,25 @@
+{
+  "experiment": "T035",
+  "kind": "CPU-only synthetic mechanism/invariance and integration checks; zero model/judge/GPU calls",
+  "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t035.test_runner src.t035.test_prepare src.t035.test_analysis -q",
+  "tests": 38,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "test_files_sha256": {
+    "src/t035/test_runner.py": "5aec3a2acb832f82591efe6ac23e5139ab8cac854337e37f0119b78e8f68f2f6",
+    "src/t035/test_prepare.py": "63abda7b152fe0b7bdcd8916d31825c93d054e915911f9988be5e96039762e5f",
+    "src/t035/test_analysis.py": "69a126641ffde110e6d7a204c77c2c4c36965e02eac25dbfd5bc0dfae6602cdc"
+  },
+  "checks": [
+    "private/evaluation fields excluded from model requests",
+    "same source pixels/order and same output/visual budget",
+    "zero-model D invariant to private GT and oracle changes",
+    "single-attempt durable generation and alias resume",
+    "absolute deadline prevents new generation and judge calls",
+    "fixed standing judge transport does not change payload",
+    "historical error already correct in concurrent A is not a rescue",
+    "independent numerical and source mechanism gates; no post-hoc best oracle claim",
+    "unknown usage and unknown scores never filled with zero"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "annotation_scope": "Question plus supplied source pixels; ground-truth answer and historical predictions were not read.",
+  "coverage_notes": "Figures 5 and 6 plus the Case Study discussion are retained as complete source structures. The paper’s own answers/revisions are document content; no count, solved logic problem, or synthesized final answer was authored.",
+  "no_answer_derivation": true,
+  "regions": [
+    {
+      "bbox_normalized": [
+        0.117,
+        0.08,
+        0.885,
+        0.32
+      ],
+      "completeness_note": "Complete Figure 5 example, symbolic formulation, visible predicted-answer row and caption. No correctness count added.",
+      "kind": "figure",
+      "page": 9,
+      "source_image_path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+      "source_image_sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec",
+      "transcription": "Problem: \"Stranger Things\" is a popular Netflix show. If a Netflix show is popular, Karen will binge-watch it. \nIf and only if Karen binge-watches a Netflix show, she will download it. Karen does not download \"Black Mirror\". \n\"Black Mirror\" is a Netflix show. If Karen binge-watches a Netflix show, she will share it to Lisa.\nQuestion: Is the following statement true, false, or uncertain? \"Black Mirror\" is popular.\n(A) True                (B) False            (C) Uncertain\nGenerated symbolic Formulations:\nPredicates:\nNetflixShow(x) # x is a Netflix show.\nPopular(x) # x is popular.\nBingeWatch(x, y) # x binge-watches y.\nDownload(x, y) # x downloads y.\nShare(x, y, z) # x shares y to z.\nPremises:\nNetflixShow(strangerThings) ∧Popular(strangerThings) # \"Stranger Things\" is a popular Netflix show. \n∀x (NetflixShow(x) ∧Popular(x) → BingeWatch(karen, x)) # If a Netflix show is popular, Karen will binge-watch it. \n∀x (NetflixShow(x) ∧BingeWatch(karen, x) ↔Download(karen, x)) # If and only if Karen … , she will download it. \nNetflixShow(blackMirror) ∧¬Download(karen, blackMirror) # Karen does not … \"Black Mirror\" is a Netflix show.\n∀x (NetflixShow(x) ∧BingeWatch(karen, x) → Share(karen, x, lisa)) # If Karen … , she will share it to Lisa.\nConclusion:\nPopular(blackMirror) # \"Black Mirror\" is popular.\nPredicted answer: B\nFigure 5: An example of the generated symbolic representation and the predicted answer by LOGIC-LM.",
+      "transcription_basis": "PDF text-layer extraction cross-checked against the actually viewed original QA figure."
+    },
+    {
+      "bbox_normalized": [
+        0.117,
+        0.06,
+        0.885,
+        0.831
+      ],
+      "completeness_note": "Complete Figure 6, serialized in actual visible panel order: Example 1, Example 2, Example 3 and Example 4. Each problem, original/revised program, predicted-answer row and caption stays inside its own panel; the golf Variables and Constraints stay under Example 3. Bracketed red/green attributes preserve visible source edits, with no aggregate count.",
+      "kind": "figure",
+      "page": 19,
+      "source_image_path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/01_page19.png",
+      "source_image_sha256": "055723f3692ba95bfb0570985126565f301bf6fca55ad273fa9b7d90973e8897",
+      "transcription": "Example 1\nProblem: There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould's wild turkey, Merriam's wild turkey, Rio Grande \nwild turkey, and Ocellated wild turkey. Tom is not an Eastern wild turkey. Tom is not an Osceola wild turkey. Tom is also not a Gould's wild \nturkey, or a Merriam's wild turkey, or a Rio Grande wild turkey. Tom is a wild turkey.\nQuestion: Based on the above information, is the following statement true, false, or uncertain? Tom is an Ocellated wild turkey.\n(A) True                (B) False            (C) Uncertain\nPredicted logic programs:\nPremises:\nWildTurkey(eastern) ∧WildTurkey(osceola) ∧WildTurkey(gould) ∧WildTurkey(merriams) ∧WildTurkey(rio_grande) ∧WildTurkey(ocellated) \n→∀x (WildTurkey(x) → (OcellatedWildTurkey(x) ∨EasternWildTurkey(x) ∨OsceolaWildTurkey(x) ∨GouldsWildTurkey(x) ∨MerriamsWildTurkey(x) \n∨RioGrandeWildTurkey(x)))\nWildTurkey(tom) ∧¬EasternWildTurkey(tom) ∧¬OsceolaWildTurkey(tom) ∧¬GouldsWildTurkey(tom) ∧¬MerriamsWildTurkey(tom) ∧\n¬RioGrandeWildTurkey(tom)\nConclusion:\nOcellatedWildTurkey(tom)\nPredicted answer: [red, struck] C [green] → A\n\nExample 2\nProblem: A Japanese game company created the game the Legend of Zelda. All games in the Top 10 list are made by Japanese game companies. If a \ngame sells more than one million copies, then it will be selected into the Top 10 list. The Legend of Zelda sold more than one million copies.\nQuestion: Based on the above information, is the following statement true, false, or uncertain? The Legend of Zelda is in the Top 10 list.\n(A) True                (B) False            (C) Uncertain\nPredicted logic programs:\nPremises:\nJapaneseGameCompany(legend_of_zelda)\n∀x (Top10List(x) → JapaneseGameCompany(x))\n∀x (SellMoreThanOneMillionCopies(x) → Top10List(x))\nSellMoreThanOneMillionCopies(legend_of_zelda)\nConclusion:\nTop10List(legend_of_zelda)\nPredicted answer: [green] A\n\nExample 3\nProblem: The following paragraphs each describe a set of five objects arranged in a fixed order. The statements are logically consistent within \neach paragraph. In a golf tournament, there were five golfers: Rob, Eve, Eli, Amy, and Dan. Dan finished second. Amy finished below Eve. Dan \nfinished above Eve. Amy finished above Eli.\nQuestion: Which of the following is true?\n(A) Rob finished third\n(B) Eve finished third\n(C) Eli finished third   (D) Amy finished third    (E) Dan finished third\nPredicted logic programs:\nDomain:\n1: first\n5: last\nVariables:\nRob [IN] [1, 2, 3, 4, 5]\nEve [IN] [1, 2, 3, 4, 5]\nEli [IN] [1, 2, 3, 4, 5]\nAmy [IN] [1, 2, 3, 4, 5]\nDan [IN] [1, 2, 3, 4, 5]\nConstraints:\nDan == 2\nAmy > Eve\n[red, struck] Dan > Eve [green] → Dan < Eve\nAmy < Eli\nAllDifferentConstraint([Rob, Eve, Eli, Amy, Dan])\nQuery:\n(A) Rob == 3    (B) Eve == 3    (C) Eli == 3    (D) Amy == 3    (E) Dan == 3\nPredicted answer: [red, struck] E [green] → B\n\nExample 4\nProblem: If the restaurant is listed in Yelp’s recommendations, then the restaurant does not receive many negative reviews. All restaurants with \na rating greater than 9 are listed in Yelp’s recommendations. Some restaurants that do not provide take-out service receive many negative \nreviews. All restaurants that are popular among local residents have ratings greater than 9. Subway has a rating greater than 9 or is popular \namong local residents.\nQuestion: Based on the above information, is the following statement true, false, or uncertain? Subway provides take-out service and does not \nreceive many negative reviews.\n(A) True                (B) False            (C) Uncertain\nPredicted logic programs:\nPremises:\n∀x (Listed(x) → ¬NegativeReviews(x)) \n∀x (Rating(x, y) ∧y > 9 → Listed(x)) →∀x (GreaterThanNine(x) → Listed(x))\n∃x (¬TakeOut(x) ∧NegativeReviews(x)) \n∀x (Popular(x) → (Rating(x, y) ∧y > 9)) →∀x (Popular(x) → GreaterThanNine(x))\nRating(subway, y) ∧y > 9 ∨Popular(subway) →GreaterThanNine(subway) ∨Popular(subway)\nConclusion:\nTakeOut(subway) ∧¬NegativeReviews(subway)\nPredicted answer: [red, struck] C [green] → A\n\nFigure 6: Examples of generated symbolic representations and predicted answers. The incorrect segment(s) and\ntheir correspondence in the problem are marked in red, and the correct revisions are marked in green.",
+      "transcription_basis": "Native PDF words cross-checked against original QA pixels and arranged by visible panel/column structure; direct source color/strike attributes preserved on predicted-answer rows and golf constraint edit."
+    },
+    {
+      "bbox_normalized": [
+        0.117,
+        0.525,
+        0.491,
+        0.925
+      ],
+      "completeness_note": "Case Study subsection and its Figure 5/6 discussion; text continues in the adjacent right column.",
+      "kind": "text",
+      "page": 9,
+      "source_image_path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+      "source_image_sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec",
+      "transcription": "4.5\nCase Study\nIn Figure 5, we show an example of the symbolic\nrepresentations generated by GPT-4, together with\nthe predicted answer. In general, LOGIC-LM has\ndemonstrated a potent capacity to interpret com-\nplex problems into symbolic forms. Nonetheless,\nthere remain certain difficulties in accurately un-\nderstanding the semantics of the problem.\nWe further analyze some error cases in Fig-\nure 6 of Appendix E. Example 1 shows a case\nwhere GPT-4 generates an incorrect FOL represen-\ntation, stemming from its inability to define ap-\npropriate predicates. Here, instead of creating the\npredicate EasternWildTurkey, the model gener-\nates a constant, WildTurkey(eastern), in which\nWildTurkey is the predicate and eastern is the\nconstant. While this representation is valid in iso-\nlation, it does not interact well with subsequent\nconstants. This inconsistency is a recurring issue\nin GPT-4’s symbolic form generation, illustrating\nthat the model sometimes struggles to maintain an\noverarching understanding of the problem when\nforming logical symbols. Example 3 highlights a\ncase where GPT-4 struggles to interpret specific",
+      "transcription_basis": "PDF text-layer extraction cross-checked against original QA pixels."
+    },
+    {
+      "bbox_normalized": [
+        0.511,
+        0.34,
+        0.887,
+        0.531
+      ],
+      "completeness_note": "Continuation of the Case Study paragraph explaining the source-paper error cases.",
+      "kind": "text",
+      "page": 9,
+      "source_image_path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+      "source_image_sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec",
+      "transcription": "expressions accurately. In this case, the model fails\nto distinguish between the meanings of “below”\nand “above”, resulting in an incorrect constraint\nDan > Eve. Example 4 exemplifies GPT-4’s chal-\nlenge with fully grasping the rules of FOL gram-\nmar, evidenced by the invalid generated formula:\nRating(subway, y) ∧y > 9. These error cases\nunderscore that transforming problems into logi-\ncal forms remains a challenging task for modern\nLLMs, due to the intricacies of FOL formulation,\nthe innate flexibility of natural language, and the\ncomplexity of global problem comprehension.",
+      "transcription_basis": "PDF text-layer extraction cross-checked against original QA pixels."
+    }
+  ],
+  "reviewed_pages": [
+    9,
+    19
+  ],
+  "reviewer": "/root/t035_runner",
+  "sample_id": "mmlb-0628",
+  "source_images_reviewed": true,
+  "unknowns": [
+    "The complete original Figure 6 image preserves color and strike attributes beyond the explicitly transcribed answer rows and golf-constraint edit; these program attributes remain partially visual."
+  ]
+}
