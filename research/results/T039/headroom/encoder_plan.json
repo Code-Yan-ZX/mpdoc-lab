@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "experiment": "T039_HEADROOM",
+  "config": {
+    "gpu_id": 1,
+    "endpoint": "http://127.0.0.1:8039/v1",
+    "python_path": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+    "model_path": "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+    "model": "docmemo-model",
+    "context_tokens": 131072,
+    "gpu_memory_utilization": 0.55,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 2048,
+    "max_images": 8,
+    "mm_processor_cache_gb": 0.25,
+    "enforce_eager": true,
+    "gpu_limit_seconds": 14400,
+    "release_reserve_seconds": 60,
+    "gpu_reserve_mib": 4096,
+    "runtime_dir": "/home/yzx/doct/mpdoc-lab/research/results/T039/headroom",
+    "artifact_dir": "/home/yzx/doct/artifacts/T039/headroom",
+    "started_unix": 1792949811.1220279,
+    "deadline_unix": 1793036211.1220279,
+    "completion_marker": "generation_complete.json"
+  },
+  "protocol": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/protocols/T039_reader_headroom.md",
+    "sha256": "c49c94ca5f477c262808d9801bc5a884f18b1bba8c054f06444e4c0cd6371dda"
+  },
+  "data_gate": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T039/data_gate_closeout.json",
+    "sha256": "d085ba05268a01e527362152b26ab3a6021253b8112659731d66da6fe081c9bc"
+  },
+  "model_inventory": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T039/headroom/model_inventory.json",
+    "sha256": "7bd340364b1e6f490146760e243863ed82fd31ab3580e67c0013efeed5193b40"
+  },
+  "source_mapping_receipt": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T039/headroom/oracle_mapping_receipt.json",
+    "sha256": "59c6e2f8b876fe9bcc77d86d3533daeb85a603e3a9b6ac3b24659e3654d2caa3"
+  },
+  "retrieval": {
+    "cases_path": "/home/yzx/doct/artifacts/T039/headroom/retrieval_cases.jsonl",
+    "cases_sha256": "dde64d0ae516674a1fc5cfa4aea2f0cc9d682c994798c76e97dfac1f159d63bf",
+    "output_dir": "/home/yzx/doct/artifacts/T039/headroom/retrieval",
+    "encoder_path": "/home/yzx/doct/artifacts/models/colqwen2.5-v0.2",
+    "encoder_base_path": "/home/yzx/doct/artifacts/models/colqwen2.5-base",
+    "rules_sha256": "79f4dd6350eb161a8ebe72b7541203894a3ccb3be8c1ce7e2b231faf0248560e",
+    "source_certified_cases": 34
+  },
+  "encoder": {
+    "argv": [
+      "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+      "-m",
+      "src.t039.headroom_retrieve",
+      "--plan",
+      "/home/yzx/doct/mpdoc-lab/research/results/T039/headroom/encoder_plan.json"
+    ]
+  }
+}
