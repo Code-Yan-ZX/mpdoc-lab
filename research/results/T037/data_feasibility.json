@@ -1,0 +1,70 @@
+{
+  "checked_external_docs": 50,
+  "confirmation_physical_pdfs": 48,
+  "confirmation_questions": 48,
+  "counts": {
+    "confirm": {
+      "multi": 24,
+      "single": 24
+    },
+    "interface": {
+      "multi": 1,
+      "single": 1
+    }
+  },
+  "dedup_limitations": "Content and page-image checks are deterministic heuristics, not proof that every possible derivative is absent.",
+  "dedup_rules": {
+    "body_word5_bottom512_jaccard": 0.65,
+    "exact_sha": true,
+    "minimum_matched_pages": 2,
+    "minimum_page_words": 50,
+    "normalized_body_sha": true,
+    "page_document_match_fraction": 0.25,
+    "page_word5_bottom64_jaccard": 0.8,
+    "title_jaccard": 0.8,
+    "title_plus_body_jaccard": 0.2,
+    "visual_dhash_max_hamming": 2,
+    "visual_gray32_max_mae": 8,
+    "visual_minimum_contrast": 10,
+    "visual_minimum_matched_pages": 3
+  },
+  "disclaimer": "Fresh to project development after identity checks; not evidence of absence from foundation-model training.",
+  "exclusions": [],
+  "identity_manifest_sha256": "d08d5be6a355f1e8cab222f5115b7fd6e28aae63e1155740db60defcf6769f0c",
+  "labels": {
+    "path": "/home/yzx/doct/artifacts/T037/labels.jsonl",
+    "sha256": "c3dea2c34c01d7d6040690d2ffa678e0a4210b2ed0c2a503fa1d810072c73df0"
+  },
+  "manifest": {
+    "path": "/home/yzx/doct/artifacts/T037/data_manifest.jsonl",
+    "sha256": "ed8b016afc276e1193e69d14de7f4eabec85dc943fdafe8aa3af3d5c57b315bd"
+  },
+  "native_text": {
+    "text_pages": 3999,
+    "total_pages": 4378,
+    "unknown_pages": 379
+  },
+  "page_indexing": "1-based; no legacy +1 conversion",
+  "page_visual_identity": {
+    "prior": {
+      "low_contrast": 855,
+      "valid": 5397
+    },
+    "selected": {
+      "low_contrast": 895,
+      "valid": 3483
+    }
+  },
+  "prior_pdf_paths": 135,
+  "prior_physical_pdfs": 132,
+  "prohibited_selection_fields": [
+    "answer",
+    "detailed_evidences",
+    "predictions",
+    "correctness"
+  ],
+  "seed": 3701,
+  "selection": "SHA256(str(seed) + | + official_question_id), interleaved strata; interface first",
+  "status": "DATA_READY",
+  "strata_definition": "one vs multiple distinct official evidence_pages (not official SP/MP subTask)"
+}

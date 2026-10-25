@@ -1,0 +1,104 @@
+{
+  "commands": [
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t037.test_analysis -v",
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t037.test_runner.RunnerContracts.test_single_shared_score_and_alias_final_resume -v",
+    "PYTHONPATH=/home/yzx/doct/mpdoc-lab /home/yzx/doct/artifacts/envs/mpdoc/bin/python /home/yzx/doct/artifacts/T037/grading_analysis_postfix_checks.py"
+  ],
+  "confirmed_contracts": {
+    "denominator": "48 exact confirm cases, 4 arms. Grading blocks until all192 logical generation outcomes exist; analysis blocks until all192 valid binary labels. Known execution failures remain zero with distinct provenance; unresolved judges never silently become zero.",
+    "gate": "D-C net>=4, C-correct losses<=1, D-B>0, D-A>=0, all integrity/budget checks, plus >=4 certified repairs from >=3 physical PDFs; all simultaneous.",
+    "identity": "Labels join on sample_id, exact doc_id/question, pdf_sha256 and split; duplicate label IDs rejected. Evaluator exact tuple includes official one-based pages; raw judge evidence must match native official answer, physical input and unchanged standing evaluator hash.",
+    "interpretation": "Paired PDF bootstrap requires one question per physical PDF; intervals and McNemar are descriptive references. Passing gate authorizes only larger independent confirmation, not training/SOTA/natural-NA claims.",
+    "logical_physical_accounting": "B/C/D each pay complete common navigation logically. Aliased final payloads pay full logical per-arm usage; physical journal counts/usage only distinct physical requests. Unknown usage stays unknown.",
+    "native_answers": "Integer, float and list answers reach unchanged evaluator without string coercion; independent mocked process_item checks preserve result ground_truth native type/value.",
+    "offline_cost": "After fix, prep GPU, service GPU, summaries and source/candidate/summary receipts are read from frozen config.study_output_dir, independent of analysis destination. Missing required ledgers block gate and expose unknown costs.",
+    "source_review": "Queue includes every D/C predicted-answer, binary-score or execution-status divergence, including same-score answer changes and C wins. Certification additionally requires actual D-only read pages, bound original-page image hashes, normal successful C/D finals and explicit necessary-fact/correct-use checks; evidence-page coverage alone cannot certify."
+  },
+  "findings": [
+    {
+      "file": "src/t037/analysis.py",
+      "function": "costs",
+      "id": "R1",
+      "initial_source_sha256": "839196a3b5106bd6fe18612e7419bd59036c3272194143568169a614fff50dca",
+      "initial_synthetic_proof": {
+        "actual_frozen_encoder_seconds": 40000,
+        "actual_frozen_service_seconds": 100,
+        "all_checks_passed": true,
+        "gpu_cap_check": true,
+        "missing_alternate_prep_ledger": true,
+        "reported_encoder_seconds": 0,
+        "reported_total_gpu_seconds": 100,
+        "synthetic": true
+      },
+      "problem": "Prep and summary inputs followed --output rather than frozen producer root; missing prep ledger silently counted0 and could let an over-budget synthetic study pass.",
+      "resolution": "Author switched producer reads to frozen study_directory, validated sessions through runtime.session_totals, required producer ledgers/receipts and returned None for missing costs. Nine independent postfix checks and new regression pass.",
+      "severity": "critical_for_cost_gate",
+      "status": "RESOLVED_AND_RECHECKED"
+    },
+    {
+      "detail": "Unchanged evaluator treats falsy GT as unavailable; loader correspondingly rejects numeric0/empty lists rather than altering official GT or silently scoring. Frozen50 labels contain no falsy answers. This pilot does not establish compatibility for future zero-answer cohorts.",
+      "file": "src/t037/grade.py",
+      "function": "load_evaluation_cases",
+      "id": "R2",
+      "severity": "documented_compatibility_limit",
+      "status": "NON_BLOCKING_FOR_FROZEN_COHORT"
+    }
+  ],
+  "independent_boundary_checks": {
+    "d_below_a_fails": true,
+    "d_equals_A": true,
+    "d_equals_B": true,
+    "native_answer_type_float": true,
+    "native_answer_type_int": true,
+    "native_answer_type_list": true,
+    "net_3_losses_0": true,
+    "net_4_losses_0": true,
+    "net_4_losses_1": true,
+    "net_4_losses_2": true
+  },
+  "independent_postfix_cost_checks": {
+    "all_passed": true,
+    "checks": {
+      "alias_finals_each_arm_full_logical_cost": true,
+      "destination_decoy_ignored": true,
+      "frozen_root_reads_encoder": true,
+      "known_under_budget_passes": true,
+      "missing_prep_fails": true,
+      "missing_prep_is_unknown": true,
+      "over_budget_fails": true,
+      "physical_distinct_wire_cost": true,
+      "shared_navigation_each_arm_full_logical_cost": true
+    },
+    "no_network_calls": true,
+    "synthetic": true
+  },
+  "judge_calls": 0,
+  "limits": "Source certification still requires actual original-image review; these CPU checks do not supply correctness labels or certify evidence repairs. Review is bound to source hashes above.",
+  "model_calls": 0,
+  "proof_artifacts": {
+    "/home/yzx/doct/artifacts/T037/grading_analysis_postfix_checks.json": "079cdfd2d4838a15f29b423d737278404767853223ae9d6ee1db90bcf19f8a1d",
+    "/home/yzx/doct/artifacts/T037/grading_analysis_postfix_checks.py": "ec54cdc02f2a5d1fa6a954415b036ef39c674348cb40f15f626a8bc221a868fb",
+    "/home/yzx/doct/artifacts/T037/grading_analysis_review_proof.json": "c610d424e8000f7f5f554f2a80d70007c76ff349611c92dac57c00ad63791ee6"
+  },
+  "reviewer": "independent external_data subagent; did not author grade.py/analysis.py",
+  "scope": "Scientific grading/paired-analysis/stop-go and cost contracts. CPU synthetic tests and source review only; no model or standing-judge requests.",
+  "source_sha256": {
+    "evaluation/evaluate_responses.py": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+    "research/protocols/T037_omission_navigation.md": "b5d24794e9cbaf20e4f9ee8858d65671ed212a1252164bf00dd5d5a6673f5ca1",
+    "src/t021/judge.py": "98372753c1ddc50792684af075d857df6f986757dc0400c3cf5354d1d9fe361d",
+    "src/t024/grade.py": "da8753db9fa151a4a92f299be9eeaad685555a974b04b58596239d8ebd3bf6ee",
+    "src/t037/analysis.py": "b7bbd3c62213e3189649a1e7526115c7a1cae139fdf4baeac020a466cf2dd1bb",
+    "src/t037/grade.py": "842b7ab52e9095a8de9f13293594c102c69ae6098e81d2da8ac52540286e2be1",
+    "src/t037/prepare.py": "da636bbf986042b2b9961bf8253f6d94560ecb417466db180faeeec840fc462d",
+    "src/t037/runner.py": "7377f8c88686109050c7afedd9fa6000adbc0da7ec49ff66e081fb25c3841b18",
+    "src/t037/runtime.py": "b55fef5211b024249aca53a0a4b8d2fcc1b64cd4480945e942ade6047352d7ff",
+    "src/t037/test_analysis.py": "04b4739cc25a467d6e6fd75e369441540ed704cdbbd65f59dd786cdae1beff42",
+    "src/t037/test_runner.py": "fc843bd9c594636e040cd49eda0d584615a59ba081d2e80c647fc8f2ec8ec794"
+  },
+  "status": "PASS_AFTER_COST_ROOT_FIX",
+  "unit_test_results": {
+    "analysis_tests_passed": 18,
+    "targeted_runner_alias_resume_tests_passed": 1
+  },
+  "unresolved_critical_findings": []
+}
