@@ -4,6 +4,8 @@
 精确规则见[T037协议](/home/yzx/doct/mpdoc-lab/research/protocols/T037_omission_navigation.md)。
 目标是外部新48题/48PDF的一次性投资筛选；不训练，不把小试当成SOTA证据。
 
+本次已结案：v1与唯一v2实际合成语义门均失败，当前评分配方停止。正式48题、摘要、实际题导航/QA和裁判均未调用；不是选页效能结果。累计5次合成调用、3168token，GPU29.064分钟，服务已释放。
+
 `data`锁定官方LongDocURL发布版本，校验压缩包SHA、1基页码和物理页数，按
 seed3701选single24/multi24及独立接口2份。SHA、标题、正文、文字页面及微缩
 原图指纹排除旧文档和新集合内近重复。答案只在独立artifact标签中。
@@ -39,18 +41,17 @@ C的单元权重为r，D为r*(1-c)，其余计算相同。相近单元以0.9词�
 ```bash
 PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 $PY -m unittest discover -s src/t037 -t . -p 'test_*.py' -q
-$PY -m src.t037.driver check
-$PY -m src.t037.driver run
+PYTHONPATH=/home/yzx/doct/mpdoc-lab $PY research/results/T037/audit_scripts/final_stop_audit.py
 ```
 
-`check`只检查本地收据、身份和源码绑定，不接触模型/API。`run`按阶段执行当前
-登记的版本：CPU与容量门、复用1500个已校验摘要作业、v2合成门、摘要、接口、
+`driver check`是只读执行预检；当前会因已记录失败拒绝继续，这是预期保护。
+`driver run`为原登记的分阶段入口，本次不得重跑：CPU与容量门、复用1500个已校验摘要作业、v2合成门、摘要、接口、
 正式48题、完整性门、统一判分和分析。独立源图机制认证仍需在全部判分后完成。
 任何失败或未知物理调用都阻止自动重试；不得删除日志后重跑。v1阶段日志已随
 明确登记的v2修复封存，GPU全局账本继续累计。
 
 原始 `preparation_plan.json` / `preparation_freeze.json` 保持v1字节，v2使用单独的
 `preparation_v2_plan.json` / `preparation_v2_freeze.json`，并绑定历史失败清单和修复协议。
-当前实际状态以[报告](/home/yzx/doct/mpdoc-lab/research/reports/T037_report.md)及
+已结案的实际状态以[报告](/home/yzx/doct/mpdoc-lab/research/reports/T037_report.md)及
 `research/results/T037`收据为准。上述命令不表示所有阶段已运行；尚未运行的48题
 不能给出效能结论，通过继续门也只取得更大独立确认的资格。
