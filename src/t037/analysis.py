@@ -308,6 +308,7 @@ def integrity_checks(plan, results):
 def costs(plan, plan_hash, output, public_output, results, study_root=ART):
     """Report physical calls and per-arm logical costs, keeping absent usage unknown."""
     from src.t037.runtime import session_totals
+    from src.t037.scorer_probe import completed_probe
     starts, ends = checked_journal(output, plan_hash, plan)
     study_calls = study_request_count(output, plan['config'], verify_outcomes=True)
     prior = prior_request_count(output)
@@ -318,6 +319,8 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
     prep_path = root / 'prep_gpu_sessions.jsonl'
     service_path = root / 'service_sessions.jsonl'
     summary_path = root / 'summary_requests.jsonl'
+    probe_paths=[root/name for name in ('scorer_probe_requests.jsonl','scorer_probe_freeze.json','scorer_probe.json')]
+    probe=completed_probe(root) if all(path.exists() for path in probe_paths) else None
     prep_events = rows(prep_path)
     prep_seconds, prep_unsettled = session_totals(prep_path)
     summaries = rows(summary_path)
@@ -332,7 +335,7 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
     expected_summaries = receipts.get('summary_job_index.json', {}).get('jobs')
     deadline = plan['config']['deadline_unix']
     deadline_events = [*starts.values(), *ends.values(), *judge_starts.values(), *judge_ends.values(),
-                       *prep_events, *summaries]
+                       *prep_events, *summaries, *(probe['journal_events'] if probe else [])]
     checks = dict(generation_cap=len(starts) <= 288,
                   study_generation_cap=study_calls+prior <= 300,
                   formal_judge_cap=len(judge_starts) <= 192, study_judge_cap=all_judges <= 200,
@@ -343,12 +346,21 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
                   summary_transport=all(row.get('outcome') == 'response_received' and row.get('status_code') == 200
                        for row in summary_ends.values()),
                   summary_cap=len(summary_starts) <= 1500,
+                  synthetic_scorer_probe_passed=probe is not None and probe['passed']
+                       and probe['physical_requests']==3,
                   offline_receipts_complete=receipt_paths_complete and type(expected_summaries) is int
                        and expected_summaries >= 50 and len(summary_starts) == expected_summaries,
                   absolute_deadline=all(type(event.get('unix')) in (int, float)
                        and event['unix'] <= deadline for event in deadline_events))
     checks.update(integrity_checks(plan, results))
     raw_responses = [json.loads(read_wire(event['response_wire'])) for event in ends.values()]
+    study_dirs=plan['config'].get('study_run_dirs',[str(output)])
+    study_generation_usages=[]
+    for directory in sorted(set(study_dirs+[str(output)])):
+        for event in rows(Path(directory)/'requests.jsonl'):
+            if event.get('event')=='end':
+                study_generation_usages.append(json.loads(read_wire(event['response_wire'])).get('usage'))
+    study_generation_usages.extend([None]*prior)
     logical = {arm: dict(navigation=usage_summary(results[case['sample_id'], arm].get('navigation_usage')
                                 for case in plan['cases']),
                         final=usage_summary(results[case['sample_id'], arm].get('usage')
@@ -358,12 +370,22 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
     return dict(checks=checks, all_checks_passed=all(checks.values()),
                 physical_generation_requests=len(starts), study_physical_generation_requests=study_calls+prior,
                 physical_generation_usage=usage_summary(raw.get('usage') for raw in raw_responses),
+                study_physical_generation_usage=usage_summary(study_generation_usages),
                 logical_per_arm_usage=logical, physical_judge_requests=len(judge_starts),
                 study_physical_judge_requests=all_judges,
                 physical_judge_usage=usage_summary(row.get('response', {}).get('usage') for row in judge_ends.values()),
                 offline_summary_requests=len(summary_starts) if summary_path.exists() else None,
                 offline_summary_usage=(usage_summary(row.get('usage') for row in summary_ends.values())
                                        if summary_path.exists() else None),
+                offline_scorer_probe_requests=probe['physical_requests'] if probe else None,
+                offline_scorer_probe_usage=usage_summary(probe['usage']) if probe else None,
+                offline_scorer_probe_seconds=probe['request_seconds'] if probe else None,
+                offline_scorer_probe_receipt_sha256=probe['receipt_sha256'] if probe else None,
+                study_physical_qwen_requests=(study_calls+prior+len(summary_starts)+probe['physical_requests']
+                     if summary_path.exists() and probe else None),
+                study_physical_qwen_usage=(usage_summary(study_generation_usages+
+                     [row.get('usage') for row in summary_ends.values()]+probe['usage'])
+                     if summary_path.exists() and probe else None),
                 offline_encoder_gpu_seconds=prep_seconds if prep_path.exists() else None,
                 owned_service_gpu_seconds=occupied if service_path.exists() else None,
                 total_owned_gpu_seconds=prep_seconds+occupied if prep_path.exists() and service_path.exists() else None,
@@ -372,7 +394,7 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
                 offline_receipt_sha256={str(path): sha(path) for path in receipt_paths.values() if path.exists()},
                 producer_ledger_root=str(root),
                 missing_producer_ledgers=[str(path) for path in (prep_path,service_path,summary_path)
-                                         if not path.exists()],
+                                         if not path.exists()]+[str(path) for path in probe_paths if not path.exists()],
                 cost_note='B/C/D each pay one full shared navigation logically. Actual physical tokens/time differ. '
                           'Unknown usage remains unknown. Source parsing, encoder and summaries are included separately.')
 

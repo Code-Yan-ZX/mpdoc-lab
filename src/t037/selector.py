@@ -10,8 +10,11 @@ base, greedy solver, coverage denominator and source-unit clusters. Only
 the cluster weights differ: max(r) in C versus max(r * (1-c)) in D. Both
 require a valid source anchor and numeric r/c; null means unknown, never
 "omitted" or "retained". A clue covered on any selected page earns no
-further coverage reward. No answers, evidence labels or model calls occur
-in this module.
+further coverage reward. Near duplicates also require the same ordered
+normalized numeric-literal sequence: changed years/values and swapped
+numeric order cannot be erased by a high word-set overlap. This remains
+a lexical heuristic, not a semantic equivalence proof. No answers,
+evidence labels or model calls occur in this module.
 """
 from __future__ import annotations
 
@@ -137,6 +140,20 @@ def _tokens(text: str) -> frozenset[str]:
     return frozenset(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
 
 
+def _numeric_signature(text: str) -> tuple[str, ...]:
+    """Ordered exact numeric literals after NFKC and Unicode-minus folding.
+
+    Preserve signs, decimal/group separators, exponents, percent markers
+    and multiplicity without inferring numeric values or locale. Ignore
+    only whitespace within a signed/percent literal. Order is essential:
+    ``revenue 10 profit 20`` and ``revenue 20 profit 10`` must differ.
+    Numeric characters embedded in labels are conservatively retained.
+    """
+    normalized = unicodedata.normalize("NFKC", text).replace("\N{MINUS SIGN}", "-")
+    pattern = r"[+-]?\s*(?:\d+(?:[.,]\d+)*|[.,]\d+)(?:[eE][+-]?\d+)?(?:\s*[%‰])?"
+    return tuple(re.sub(r"\s+", "", match.group()) for match in re.finditer(pattern, normalized))
+
+
 def _jaccard(left: frozenset[str], right: frozenset[str]) -> float:
     union = left | right
     return len(left & right) / len(union) if union else 0.0
@@ -246,7 +263,7 @@ def parse_shared_scores(
 
 
 def _clusters(scores: SharedScores, threshold: float) -> list[dict[str, Any]]:
-    """Connected components of fixed token Jaccard, sorted before all arithmetic."""
+    """Jaccard components with identical ordered numeric literals, all sorted."""
     units = [unit for unit in scores.units if unit.coverage_eligible]
     parent = list(range(len(units)))
 
@@ -257,9 +274,10 @@ def _clusters(scores: SharedScores, threshold: float) -> list[dict[str, Any]]:
         return index
 
     tokens = [_tokens(unit.text) for unit in units]
+    numeric = [_numeric_signature(unit.text) for unit in units]
     for left in range(len(units)):
         for right in range(left + 1, len(units)):
-            if _jaccard(tokens[left], tokens[right]) >= threshold:
+            if numeric[left] == numeric[right] and _jaccard(tokens[left], tokens[right]) >= threshold:
                 a, b = root(left), root(right)
                 parent[max(a, b)] = min(a, b)
     groups: dict[int, list[SourceUnit]] = {}
@@ -268,6 +286,7 @@ def _clusters(scores: SharedScores, threshold: float) -> list[dict[str, Any]]:
     return [{"cluster_id": members[0].unit_id,
              "unit_ids": [unit.unit_id for unit in members],
              "page_ids": sorted({unit.page_id for unit in members}),
+             "numeric_literal_signature": list(_numeric_signature(members[0].text)),
              "ordinary_weight": max(unit.r for unit in members),
              "omission_weight": max(unit.r * (1.0 - unit.c) for unit in members)}
             for members in groups.values()]
@@ -339,7 +358,10 @@ def select_pages(scores: SharedScores, arm: str,
              "config": asdict(config), "scoring_sha256": scores.scoring_sha256,
              "source_index_sha256": scores.source_index_sha256,
              "similarity": "source_unicode_word_set_jaccard_v1",
-             "deduplication": "connected_components_token_jaccard_v1",
+             "deduplication": "connected_components_token_jaccard_numeric_order_v2",
+             "deduplication_numeric_guard": "identical_ordered_nfkc_numeric_literals_v1",
+             "numeric_guard_note": "Signs, separators, exponents, percent and source order are preserved; "
+                                   "Unicode minus and internal whitespace normalize; no locale/value conversion.",
              "tie_break": "ascending_page_id", "coverage_denominator": denominator,
              "coverage_denominator_rule": "max(1,max_candidate_page_cluster_count)",
              "coverage_weight_field": weight_key if arm in {"C", "D"} else None,

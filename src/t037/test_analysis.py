@@ -248,6 +248,9 @@ class PairedAndCostTest(unittest.TestCase):
             self.assertIsNone(summary['offline_summary_requests'])
             self.assertIsNone(summary['offline_source_parsing_seconds'])
             self.assertFalse(summary['checks']['required_producer_ledgers_present'])
+            self.assertFalse(summary['checks']['synthetic_scorer_probe_passed'])
+            self.assertIsNone(summary['offline_scorer_probe_requests'])
+            self.assertIsNone(summary['study_physical_qwen_requests'])
             self.assertFalse(summary['all_checks_passed'])
 
     def test_paired_bootstrap_and_wins_losses_are_reproducible(self):

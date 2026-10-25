@@ -15,7 +15,7 @@ seed3701选single24/multi24及独立接口2份。SHA、标题、正文、文字�
 `selector`严格解析一次共同评分。B按相关性，C/D共用MMR与去重覆盖：
 `0.7*page_relevance - 0.3*max_redundancy + 0.3*marginal_coverage`；
 C的单元权重为r，D为r*(1-c)，其余计算相同。相近单元以0.9词集合Jaccard
-聚成线索簇，一簇只覆盖一次；簇权重为成员单元权重的最大值，任一含该线索的
+且有序数字字面量一致才聚成线索簇，一簇只覆盖一次；簇权重为成员单元权重的最大值，任一含该线索的
 有效原页均可覆盖，因此这是线索簇级遗漏权重，不是每个被选页的局部压缩损失。
 覆盖分母为候选页内最大有效簇数，至少1。
 
@@ -23,6 +23,8 @@ C的单元权重为r，D为r*(1-c)，其余计算相同。相近单元以0.9词�
 8192输出、文本导航20k、上下文131072。B/C/D阅读提示与overview逐字相同，
 唯一区别是原页集合。官方题号、证据页及题型不进入提示。相同完整payload可
 物理复用，每臂仍计完整逻辑成本。未知请求和已失败传输不自动重发。
+
+`scorer_probe`在批量摘要前，用3次真实共享评分检查合成保留/遗漏线索和重复/未知源；不产生QA准确率或调参。
 
 `runtime`只管理自己拥有的8037服务，跨准备/接口/正式共享8小时GPU账；
 全部工作还受48小时绝对截止限制。其他进程不受管理。
@@ -45,7 +47,9 @@ $PY -m src.t037.prepare capacity
 $PY -m src.t037.prepare summary-jobs
 $PY -m src.t037.runtime serve --plan research/results/T037/preparation_plan.json
 # 在另一个终端执行summarize；服务在准备完成后自动释放。
-$PY -m src.t037.prepare summarize
+$PY -m src.t037.scorer_probe check --plan research/results/T037/preparation_plan.json
+$PY -m src.t037.scorer_probe run --plan research/results/T037/preparation_plan.json
+$PY -m src.t037.summary_runner run --workers 2
 $PY -m src.t037.prepare build-plan
 $PY -m src.t037.prepare freeze
 $PY -m src.t037.runtime serve --plan /home/yzx/doct/artifacts/T037/confirm/plan.json

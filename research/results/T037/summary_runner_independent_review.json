@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "actual_HTTP_bytes_equal_durable_canonical_request": true,
+    "cancellation_bounds_new_reservations": true,
+    "completion_marker_only_all_settled": true,
+    "durable_global_two_worker_reservations": true,
+    "frozen_jobs_sources_images": true,
+    "local_replay_requires_original_output_hash": true,
+    "per_reservation_owned_service": true,
+    "raw_received_before_parse": true,
+    "real_local_tokenizer_two_thread_prefix_stress_cases": 600,
+    "reference_payload_equivalent": true,
+    "transport_retries_zero": true,
+    "unknown_and_failed_attempts_block_resend": true
+  },
+  "full_suite_exit_code": 0,
+  "full_suite_tests": 103,
+  "judge_calls": 0,
+  "limits": [
+    "This validates dispatch plumbing only; output format/truncation and actual page summaries remain untested until the frozen run.",
+    "At most two already reserved requests can finish after cancellation; unsuccessful/unknown calls are retained and never automatically retried."
+  ],
+  "model_calls": 0,
+  "resolved_findings": [
+    "Before calls, replaced HTTPX json= serialization by content=encoded(payload) and explicit JSON Content-Type; exact transmitted bytes now match the durable request SHA and wire. Dedicated regression passes."
+  ],
+  "reviewer": "runtime_runner; independent of summary_runner author",
+  "source_sha256": {
+    "src/t037/common.py": "95342702628f4ab8ad56a76b4ad243ff8985ad50332112a72c535b60b0d50706",
+    "src/t037/prepare.py": "da636bbf986042b2b9961bf8253f6d94560ecb417466db180faeeec840fc462d",
+    "src/t037/summary_runner.py": "81b40951a9bf2800d95a701eb58d9926256f1fbcbbe224932a1bec68913d7615"
+  },
+  "status": "PASS",
+  "tests_command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest discover -s src/t037 -t . -q",
+  "unix": 1792932742.3687584
+}

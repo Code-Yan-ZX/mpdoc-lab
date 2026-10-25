@@ -6,6 +6,7 @@ import copy
 import json
 from pathlib import Path
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -149,6 +150,23 @@ class RunnerContracts(unittest.TestCase):
         save(self.root / 'arms/A/results.jsonl', original)
         with self.assertRaisesRegex(ValueError, 'binding mismatch'):
             runner.collect_results(self.root, self.plan, sha(self.path))
+
+    def test_cancellation_settles_reserved_request_and_issues_no_next_call(self):
+        self.freeze()
+        abort=threading.Event()
+        def response(url, *, content, headers):
+            result=self.mock_response(url,content=content,headers=headers)
+            abort.set()
+            return result
+        with patch.object(runner,'ART',self.root/'artifacts'),patch('httpx.Client') as client:
+            client.return_value.__enter__.return_value.post.side_effect=response
+            with self.assertRaisesRegex(RuntimeError,'Generation stop requested'):
+                runner.execute(self.args(),abort=abort)
+            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,1)
+        starts,ends=runner.checked_journal(self.root,sha(self.path),self.plan)
+        self.assertEqual(len(starts),1)
+        self.assertEqual(set(starts),set(ends))
+        self.assertTrue(all(event['outcome']=='response_received' for event in ends.values()))
 
     def test_navigation_failure_is_recorded_without_retry_or_dependent_qa(self):
         self.freeze()

@@ -1,1 +1,146 @@
-{"caveats":["Coverage weights pool max values within near-duplicate clue clusters. A page whose own summary retained a clue can receive a cluster omission bonus inherited from another duplicate page. This is an explicit cluster-level omission prototype, not validated page-local compression loss estimation; protocol documents this.","C uses the same jointly-known r/c support mask as D, so null-retention units are excluded from both; this protects the single-factor comparison but does not establish useful coverage for unknown sources.","The source extractor uses at most two96token native text blocks per candidate page, selected by lexical query overlap. Graphical semantics and unselected source text remain outside the omission estimator.","Output skeleton plus escaping reservation establishes prospective schema capacity, not a guarantee that arbitrary model verbosity or escaped text will fit. Hard output truncation remains a recorded failure without retry.","No experimental answer, score or mechanism repair has been inspected or certified in this review; this is not evidence of efficacy or SOTA."],"checks":[{"evidence":"Same parsed SharedScores, MMR formula, alpha=.7, lambda=.3, denominator max(1,max page eligible-cluster count), duplicate threshold=.9, greedy solver, tie break and source support. Only chosen cluster weight is max(r) versus max(r*(1-c)).","name":"C/D single-factor comparison","passed":true},{"evidence":"Exactly one shared_navigation physical job per sample; B/C/D select only on CPU. build_final_request has no arm or score argument; same legacy SD prompt and common overview, empty raw page text, ascending original whole-page images; supplied physical page IDs track the page set.","name":"Shared scoring and final reader","passed":true},{"evidence":"Question only in shared navigation public input; no sample_id, official question_id, doc_id, split, stratum, evidence pages, answers or historical scores. Source unit IDs are only physical page/block IDs. Summary jobs contain no question or document/sample ID in model text. Each model-facing source unit contains only unit_id/text/source_valid inside its enclosing page; full page_id/bbox remain authoritative locally and are never model asserted.","name":"Private-input projection","passed":true},{"evidence":"Native missing or punctuation-only source remains invalid/unknown with bbox=None. Invalid anchors and null r/c cannot contribute coverage in either C or D; null page relevance is excluded jointly rather than zero-filled. All expected output IDs must be returned exactly once.","name":"Unknown preservation","passed":true},{"evidence":"Per frozen run6*N cap; interface and confirm journals enumerated via study_run_dirs and counted atomically under common study lock; total cap300. Summaries separately journaled. Runtime sums prep_gpu_sessions plus service_sessions under28800seconds and absolute48h deadline. Original pages150dpi, max8, nav/final outputs8192 each, nav text<=20000, common overview<=512.","name":"Budgets and common ledger","passed":true},{"evidence":"Durable start is fsynced before HTTP, exact request/response gzip wire hashes saved, usage/finish_reason retained. Successful payload aliases reuse response within one case. Unknown, unsuccessful HTTP or malformed durable JSON blocks automatic replay. Navigation parse failure produces failed dependent arms without new navigation or QA; completed failed finals are skipped on restart.","name":"Single-attempt and resumption","passed":true},{"evidence":"Runtime verifies Linux PID start ticks, process group and command; runner checks live owned child and wrapper from shared server.json before a new request. Runtime reserves4GiB, uses one selected GPU and only signals its recorded process group. Preparation and final service share common service/prep ledger paths.","name":"Lifecycle ownership","passed":true},{"evidence":"Real local Qwen tokenizer chat template uses len(input_ids) from BatchEncoding, plus measured image tokens replacing image pad placeholders. Draft preflight checks page320token/unit96token prefixes, worst8image set and512 overview reservation. Shared-output skeleton includes all actual page/unit IDs, requested3-decimal scores,512 overview and512 JSON-escaping margin against8192 output cap. Exact actual final input is measured again before HTTP.","name":"Input/output capacity plumbing","passed":true},{"command":"/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest discover -s src/t037 -t . -q","exit_code":0,"inference_calls":0,"name":"CPU regression suite","passed":true,"tests":57}],"minor_cost_accounting_followup":"Resolved before encoder launch: query_encoder_forwards now recorded in preparation session completion and return alongside page_encoder_forwards.","pending_before_navigation":["Root must complete ColQwen candidates and run prospective capacity against actual candidate source units using the real local tokenizer before paying for page summaries.","Freeze actual summaries, candidate pages, source excerpts, images, prompts, code and all caps before interface navigation; run interface smoke and preserve once-only attempts.","Review snapshot hashes above precede final input freeze and must not be mistaken for the later immutable execution freeze."],"resolved_findings":["Removed official question/sample IDs from scoring prompt; IDs can encode construction evidence ranges.","Corrected Qwen tokenizer BatchEncoding length bug to count input_ids rather than dictionary keys.","Fixed literal Unicode-prefix token overflow caused by several byte-level tokens sharing one character offset; actual local-tokenizer regression now passes.","Invalid native anchors now use bbox=None; punctuation-only text no longer claims valid support.","Preparation saves received raw HTTP response before status/JSON parsing, verifies owned wrapper/endpoint/plan hash, and checks prep plus service occupancy.","Source gate registered before generation: each confirmation document needs at least one valid source anchor; common confirmation candidate pages must be at least50percent supported by valid source units.","ColQwen preparation now separately records query_encoder_forwards and page_encoder_forwards, including resumed skipped-case behavior.","Before any navigation/QA calls, compacted the shared model-facing source serialization to unit_id/text/source_valid; duplicate page_id and unused floating-point bbox coordinates remain local in plan/source_index/selector. Same source content and compact input for B/C/D; no coverage or scoring concept changed."],"review":"T037 independent implementation integration review","reviewed_sources":{"research/protocols/T037_omission_navigation.md":"b5d24794e9cbaf20e4f9ee8858d65671ed212a1252164bf00dd5d5a6673f5ca1","src/t037/prepare.py":"da636bbf986042b2b9961bf8253f6d94560ecb417466db180faeeec840fc462d","src/t037/runner.py":"a80e20c94b64580a2949b65118a844f4df74ff02d430f0ee530783213f2e8de0","src/t037/runtime.py":"b55fef5211b024249aca53a0a4b8d2fcc1b64cd4480945e942ade6047352d7ff","src/t037/selector.py":"983ddd271a9204575d805360af56e8fc0f79a45b1e0777f5b487c26ae92bc97d","src/t037/test_prepare.py":"180e7a8713c368c44f9bf0c1d3699cb85ea8afc24ebe0978367ceb021663fe22","src/t037/test_runner.py":"cad643ff2e3723b7fc96a7299b4e3b97378b877830103ff4f8a0a5de9aee856a"},"reviewer_gpu_launches":0,"reviewer_judge_calls":0,"reviewer_model_calls":0,"reviewer_role":"runtime_runner subagent; CPU review only; no accuracy judging","schema_version":1,"scope":["selector C/D isolation","shared B/C/D final reader inputs","GT and official-ID isolation","physical/logical accounting","frozen single-attempt recovery","GPU process ownership and common occupancy cap","source extraction and prospective token capacity"],"status":"PASS_FOR_ENCODER_PREPARATION_PENDING_ACTUAL_CANDIDATE_CAPACITY","synthetic_local_tokenizer_capacity":{"actual_candidate_capacity":false,"inference_calls":0,"nav_A_tokens":10414,"nav_shared_tokens":17042,"path":"research/results/T037/token_capacity_synthetic.json","planned_score_output_tokens":2956,"sha256":"8ca2bd0abaffd6644ee3b9aefbb46005c40d99d2dbad9f85ebd9a352272824e2"},"unix":1792931189.2193222}
+{
+  "actual_candidate_capacity": {
+    "cases": 50,
+    "exact_receipt_recomputed": true,
+    "inference_calls": 0,
+    "max_a_navigation_tokens": 10546,
+    "max_shared_navigation_tokens": 17116,
+    "path": "research/results/T037/capacity_independent_review.json",
+    "sha256": "135e67c945523c74a09ea55cfb8d907713d5f09fcb8e72274a109b7e0ffa2de1"
+  },
+  "caveats": [
+    "Coverage weights pool max values within near-duplicate clue clusters. A page whose own summary retained a clue can receive a cluster omission bonus inherited from another duplicate page. This is an explicit cluster-level omission prototype, not validated page-local compression loss estimation; protocol documents this.",
+    "C uses the same jointly-known r/c support mask as D, so null-retention units are excluded from both; this protects the single-factor comparison but does not establish useful coverage for unknown sources.",
+    "The source extractor uses at most two96token native text blocks per candidate page, selected by lexical query overlap. Graphical semantics and unselected source text remain outside the omission estimator.",
+    "Output skeleton plus escaping reservation establishes prospective schema capacity, not a guarantee that arbitrary model verbosity or escaped text will fit. Hard output truncation remains a recorded failure without retry.",
+    "No experimental answer, score or mechanism repair has been inspected or certified in this review; this is not evidence of efficacy or SOTA."
+  ],
+  "checks": [
+    {
+      "evidence": "Same parsed SharedScores, MMR formula, alpha=.7, lambda=.3, denominator max(1,max page eligible-cluster count), duplicate threshold=.9, greedy solver, tie break and source support. Only chosen cluster weight is max(r) versus max(r*(1-c)). Numeric-literal order/sign/decimal/exponent/percent guard now prevents high-overlap clues with different numbers from merging; guard is identical in C and D.",
+      "name": "C/D single-factor comparison",
+      "passed": true
+    },
+    {
+      "evidence": "Exactly one shared_navigation physical job per sample; B/C/D select only on CPU. build_final_request has no arm or score argument; same legacy SD prompt and common overview, empty raw page text, ascending original whole-page images; supplied physical page IDs track the page set.",
+      "name": "Shared scoring and final reader",
+      "passed": true
+    },
+    {
+      "evidence": "Question only in shared navigation public input; no sample_id, official question_id, doc_id, split, stratum, evidence pages, answers or historical scores. Source unit IDs are only physical page/block IDs. Summary jobs contain no question or document/sample ID in model text. Each model-facing source unit contains only unit_id/text/source_valid inside its enclosing page; full page_id/bbox remain authoritative locally and are never model asserted.",
+      "name": "Private-input projection",
+      "passed": true
+    },
+    {
+      "evidence": "Native missing or punctuation-only source remains invalid/unknown with bbox=None. Invalid anchors and null r/c cannot contribute coverage in either C or D; null page relevance is excluded jointly rather than zero-filled. All expected output IDs must be returned exactly once.",
+      "name": "Unknown preservation",
+      "passed": true
+    },
+    {
+      "evidence": "Per frozen run6*N cap; interface and confirm journals enumerated via study_run_dirs and counted atomically under common study lock; total cap300. Summaries separately journaled. Runtime sums prep_gpu_sessions plus service_sessions under28800seconds and absolute48h deadline. Original pages150dpi, max8, nav/final outputs8192 each, nav text<=20000, common overview<=512. Root separately registered exactly3 upfront synthetic scorer calls under the same preparation GPU/wall budget; complete generator cap1500 summaries+3 probes+300 real-question navigation/QA=1803. Probe cost is common preparation and cannot furnish D-specific evidence.",
+      "name": "Budgets and common ledger",
+      "passed": true
+    },
+    {
+      "evidence": "Durable start is fsynced before HTTP, exact request/response gzip wire hashes saved, usage/finish_reason retained. Successful payload aliases reuse response within one case. Unknown, unsuccessful HTTP or malformed durable JSON blocks automatic replay. Navigation parse failure produces failed dependent arms without new navigation or QA; completed failed finals are skipped on restart. SIGTERM stops new final-runner reservations and lets at most two active HTTP requests settle; cancellation regression confirms one completed reservation and no next call.",
+      "name": "Single-attempt and resumption",
+      "passed": true
+    },
+    {
+      "evidence": "Runtime verifies Linux PID start ticks, process group and command; runner checks live owned child and wrapper from shared server.json before a new request. Runtime reserves4GiB, uses one selected GPU and only signals its recorded process group. Preparation and final service share common service/prep ledger paths.",
+      "name": "Lifecycle ownership",
+      "passed": true
+    },
+    {
+      "evidence": "Real local Qwen tokenizer chat template uses len(input_ids) from BatchEncoding, plus measured image tokens replacing image pad placeholders. Draft preflight checks page320token/unit96token prefixes, worst8image set and512 overview reservation. Shared-output skeleton includes all actual page/unit IDs, requested3-decimal scores,512 overview and512 JSON-escaping margin against8192 output cap. Exact actual final input is measured again before HTTP.",
+      "name": "Input/output capacity plumbing",
+      "passed": true
+    },
+    {
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest discover -s src/t037 -t . -q",
+      "exit_code": 0,
+      "inference_calls": 0,
+      "name": "CPU regression suite",
+      "passed": true,
+      "tests": 103
+    }
+  ],
+  "driver_independent_review": {
+    "path": "research/results/T037/driver_independent_review.json",
+    "reviewer": "external_data; independent of driver author",
+    "sha256": "27494ca5e927ae0c5e5f16f9df4f284419a449ded4eb9e776985ca6fcdc1dea8"
+  },
+  "minor_cost_accounting_followup": "Resolved before encoder launch: query_encoder_forwards now recorded in preparation session completion and return alongside page_encoder_forwards.",
+  "pending_before_navigation": [
+    "Run frozen, one-shot actual scorer probe before page summaries; failure stops feasibility without retuning.",
+    "Freeze actual summaries, candidate pages, source excerpts, images, prompts, code and all caps before interface navigation; run interface technical smoke and preserve once-only attempts.",
+    "No efficacy score or source repair has been certified by this implementation review."
+  ],
+  "prelaunch_cpu_tests": {
+    "model_calls": 0,
+    "path": "research/results/T037/prelaunch_cpu_tests.json",
+    "sha256": "91efe55541bdb086e1acfd9ab2b4460ff0ac72ecb4bc1c02cee3c0940034417c",
+    "source_stable_during_tests": true,
+    "tests": 103
+  },
+  "resolved_findings": [
+    "Removed official question/sample IDs from scoring prompt; IDs can encode construction evidence ranges.",
+    "Corrected Qwen tokenizer BatchEncoding length bug to count input_ids rather than dictionary keys.",
+    "Fixed literal Unicode-prefix token overflow caused by several byte-level tokens sharing one character offset; actual local-tokenizer regression now passes.",
+    "Invalid native anchors now use bbox=None; punctuation-only text no longer claims valid support.",
+    "Preparation saves received raw HTTP response before status/JSON parsing, verifies owned wrapper/endpoint/plan hash, and checks prep plus service occupancy.",
+    "Source gate registered before generation: each confirmation document needs at least one valid source anchor; common confirmation candidate pages must be at least50percent supported by valid source units.",
+    "ColQwen preparation now separately records query_encoder_forwards and page_encoder_forwards, including resumed skipped-case behavior.",
+    "Before any navigation/QA calls, compacted the shared model-facing source serialization to unit_id/text/source_valid; duplicate page_id and unused floating-point bbox coordinates remain local in plan/source_index/selector. Same source content and compact input for B/C/D; no coverage or scoring concept changed.",
+    "Pre-navigation duplicate-cluster guard now additionally requires identical ordered NFKC numeric-literal signatures, preserving changed years, values and swapped metric operands. C/D share this guard and all selection settings."
+  ],
+  "review": "T037 independent implementation integration review",
+  "reviewed_sources": {
+    "research/protocols/T037_omission_navigation.md": "db0ee2ae4445fc1146267c99ec31731895a7494701ceb17043c8824fc78e7a16",
+    "src/t037/prepare.py": "da636bbf986042b2b9961bf8253f6d94560ecb417466db180faeeec840fc462d",
+    "src/t037/runner.py": "c3b29cf17a9c23937de4940e6b304b8fc5a13840e1b88701d05cbf3118600a51",
+    "src/t037/runtime.py": "b55fef5211b024249aca53a0a4b8d2fcc1b64cd4480945e942ade6047352d7ff",
+    "src/t037/scorer_probe.py": "6e61e4ba1acbebc92714dc564b70d6985f6ac56d1fec010013d498439e328ede",
+    "src/t037/selector.py": "504b7097236ccd74f16f49bcd454ac4a2c14ca21f44ba72cecd14c0033755006",
+    "src/t037/summary_runner.py": "81b40951a9bf2800d95a701eb58d9926256f1fbcbbe224932a1bec68913d7615",
+    "src/t037/test_prepare.py": "180e7a8713c368c44f9bf0c1d3699cb85ea8afc24ebe0978367ceb021663fe22",
+    "src/t037/test_runner.py": "6f23f9c9e0e50ea3b6a204e1aa9657a1880d9ec6b4fa7a53561bc46ec1109b3a"
+  },
+  "reviewer_gpu_launches": 0,
+  "reviewer_judge_calls": 0,
+  "reviewer_model_calls": 0,
+  "reviewer_role": "runtime_runner subagent; CPU review only; no accuracy judging",
+  "schema_version": 1,
+  "scope": [
+    "selector C/D isolation",
+    "shared B/C/D final reader inputs",
+    "GT and official-ID isolation",
+    "physical/logical accounting",
+    "frozen single-attempt recovery",
+    "GPU process ownership and common occupancy cap",
+    "source extraction and prospective token capacity"
+  ],
+  "scorer_probe_independent_review": {
+    "inference_calls": 0,
+    "path": "research/results/T037/scorer_probe_independent_review.json",
+    "sha256": "fb14adfe67d4d558a3d4685cefb6d344a6dd6fd1ae5ae1413db71dd303bd89c2",
+    "status": "PASS"
+  },
+  "status": "PASS_FOR_FROZEN_PREPARATION_PENDING_ONE_SHOT_SCORER_PROBE_AND_GENERATION",
+  "summary_runner_independent_review": {
+    "inference_calls": 0,
+    "path": "research/results/T037/summary_runner_independent_review.json",
+    "real_local_tokenizer_two_thread_prefix_stress_cases": 600,
+    "sha256": "6a3d6f3a724eef8bee1e0f1bc3bc7fdcd4bd35f7f4e2a9e678a412106c9511ef"
+  },
+  "synthetic_local_tokenizer_capacity": {
+    "actual_candidate_capacity": false,
+    "inference_calls": 0,
+    "nav_A_tokens": 10414,
+    "nav_shared_tokens": 17042,
+    "path": "research/results/T037/token_capacity_synthetic.json",
+    "planned_score_output_tokens": 2956,
+    "sha256": "8ca2bd0abaffd6644ee3b9aefbb46005c40d99d2dbad9f85ebd9a352272824e2"
+  },
+  "unix": 1792932742.3691306
+}

@@ -17,6 +17,7 @@ import json
 import math
 from pathlib import Path
 import re
+import signal
 import threading
 import time
 import uuid
@@ -495,7 +496,7 @@ def preflight(plan):
     return counts
 
 
-def execute(args):
+def execute(args, *, abort=None):
     from src.t021_revision.response import extract_final
     plan, ph = load_plan(args.plan, require_frozen=args.mode == 'run')
     output, cfg = Path(args.plan).parent, plan['config']
@@ -516,7 +517,8 @@ def execute(args):
                     frozen=freeze_path(args.plan).exists(), capacity=capacity, api_allowed=False)
     import httpx
     endpoint = cfg['endpoint'].rstrip('/')
-    mutex, abort = threading.RLock(), threading.Event()
+    mutex = threading.RLock()
+    abort = abort if abort is not None else threading.Event()
     cache = {(e['sample_id'], e['request_sha256']): e for e in ends.values()}
     alias_rows = rows(output / 'logical_aliases.jsonl')
     aliases = {r['job_id']: r for r in alias_rows}
@@ -528,7 +530,7 @@ def execute(args):
         body, request_hash = encoded(payload), digest(payload)
         with mutex:
             if abort.is_set():
-                raise RuntimeError('Another request failed; no new request issued')
+                raise RuntimeError('Generation stop requested; no new request issued')
             event = ends.get(job) or cache.get((sid, request_hash))
             if event:
                 if event['request_sha256'] != request_hash or read_wire(event['request_wire']) != body:
@@ -691,9 +693,15 @@ def main():
         print(json.dumps(execute(args), ensure_ascii=False))
         return
     args.plan.parent.mkdir(parents=True, exist_ok=True)
-    with (args.plan.parent / '.generation.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        print(json.dumps(execute(args), ensure_ascii=False))
+    abort = threading.Event()
+    previous = {sig: signal.signal(sig, lambda *_: abort.set()) for sig in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        with (args.plan.parent / '.generation.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            print(json.dumps(execute(args, abort=abort), ensure_ascii=False))
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
 
 
 if __name__ == '__main__':

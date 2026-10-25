@@ -5,7 +5,7 @@ import copy
 import json
 import unittest
 
-from .selector import (ScoreValidationError, SelectorConfig, parse_shared_scores,
+from .selector import (ScoreValidationError, SelectorConfig, _numeric_signature, parse_shared_scores,
                        select_pages)
 
 
@@ -29,6 +29,63 @@ def parsed(source, payload, pages=(1, 2)):
 
 
 class OmissionMechanismTest(unittest.TestCase):
+    def test_near_identical_long_numeric_facts_both_earn_coverage(self):
+        common = ' '.join('context'+chr(97+i//26)+chr(97+i%26) for i in range(94))
+        for left, right in (('year 2024 value 80%', 'year 2025 value 80%'),
+                            ('year 2024 value 80%', 'year 2024 value 81%'),
+                            ('revenue 10 profit 20', 'revenue 20 profit 10'),
+                            ('change +10.5%', 'change -10.5%'),
+                            ('ratio 10.5%', 'ratio 10.5')):
+            source, payload = fixture()
+            source['a']['text'] = common+' '+left
+            source['b']['text'] = common+' '+right
+            for row in payload['units']:
+                row.update(r=0.9, c=0.0)
+            scores = parsed(source, payload)
+            self.assertGreaterEqual(scores.page_similarities[0][2], 0.9)
+            for arm in ('C', 'D'):
+                with self.subTest(left=left, right=right, arm=arm):
+                    result = select_pages(scores, arm, SelectorConfig(page_budget=2))
+                    self.assertEqual(len(result.audit['clusters']), 2)
+                    self.assertEqual(result.audit['steps'][1]['candidates'][0]['marginal_coverage'], 0.9)
+                    self.assertEqual(result.audit['final_covered_cluster_ids'], ['a', 'b'])
+                    self.assertEqual(result.audit['deduplication_numeric_guard'],
+                                     'identical_ordered_nfkc_numeric_literals_v1')
+
+    def test_exact_numeric_duplicate_does_not_inflate_coverage(self):
+        source, payload = fixture()
+        source['a']['text'] = 'Revenue in 2024 was +10.5% and profit was 20.25 million.'
+        payload['units'][0]['c'] = 0.0
+        baseline = parsed(source, payload)
+        source['a_copy'] = dict(source['a'], unit_id='a_copy')
+        payload['units'].append(dict(unit_id='a_copy', r=0.9, c=0.0))
+        duplicate = parsed(source, payload)
+        for arm in ('C', 'D'):
+            before = select_pages(baseline, arm).audit
+            after = select_pages(duplicate, arm).audit
+            self.assertEqual(before['coverage_denominator'], after['coverage_denominator'])
+            self.assertEqual(before['steps'], after['steps'])
+            self.assertEqual(after['clusters'][0]['unit_ids'], ['a', 'a_copy'])
+            self.assertEqual(after['clusters'][0]['numeric_literal_signature'], ['2024', '+10.5%', '20.25'])
+
+    def test_numeric_signature_preserves_order_multiplicity_and_literal_forms(self):
+        self.assertEqual(_numeric_signature('２０１９ − １０．５ ％ +2e-3'),
+                         ('2019', '-10.5%', '+2e-3'))
+        self.assertNotEqual(_numeric_signature('Revenue 10 profit 20'),
+                            _numeric_signature('Revenue 20 profit 10'))
+        self.assertNotEqual(_numeric_signature('10 appears once'),
+                            _numeric_signature('10 appears twice 10'))
+        self.assertNotEqual(_numeric_signature('value 1,234'), _numeric_signature('value 1.234'))
+
+    def test_reordered_nonnumeric_duplicate_remains_one_clue(self):
+        source, payload = fixture()
+        source['b']['text'] = ' '.join(reversed(source['a']['text'].split()))
+        payload['units'][0]['c'] = 0.0
+        for arm in ('C', 'D'):
+            result = select_pages(parsed(source, payload), arm)
+            self.assertEqual(len(result.audit['clusters']), 1)
+            self.assertEqual(result.audit['steps'][1]['candidates'][0]['marginal_coverage'], 0.0)
+
     def test_removing_summary_clue_increases_only_its_omission_weight(self):
         source, payload = fixture()
         before = parsed(source, payload)
