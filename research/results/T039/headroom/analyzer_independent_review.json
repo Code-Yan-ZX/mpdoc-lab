@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "experiment": "T039_HEADROOM",
+  "review_kind": "independent_static_and_synthetic_CPU_analyzer_review",
+  "status": "PASS",
+  "passed": true,
+  "completed_utc": "2026-10-25T18:24:39.233593+00:00",
+  "reviewer": "/root/selector",
+  "implementation_owner": "/root/external_data",
+  "reviewed_sources": {
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_analyze.py": "9437a7bbea67a331e0510201061bb55e8bebfb228d98f21859b13c7a9718b90c",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_headroom_analyze.py": "f42b90554382087e79ffa32650d609457e8b9c2e00160926267ace6a815d13e8",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_grade.py": "a990472189719c89e3eb558314b4298deb90bd26e49e1e9f5ce5a5e005687cfe",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_reader.py": "5b9197821da6c07bc821e08a190cee8819315ab34e826b2f27f53eb4b108b94b",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_headroom_grade.py": "766e6379643458fe05deb554d6b0c4574269ab8af7d82c11a221e439d0ca1a42",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T039_reader_headroom.md": "c49c94ca5f477c262808d9801bc5a884f18b1bba8c054f06444e4c0cd6371dda"
+  },
+  "scope": {
+    "owner_source_edits": 0,
+    "actual_API_calls": 0,
+    "GPU_operations": 0,
+    "model_weight_loads": 0,
+    "real_formal_rankings_read": 0,
+    "real_QA_or_GT_read": 0,
+    "real_source_semantic_conclusions_read": 0
+  },
+  "verification": {
+    "owner_synthetic_suite": {
+      "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -B -m unittest src.t039.test_headroom_analyze -v",
+      "tests": 17,
+      "passed": 17,
+      "elapsed_seconds": 3.186,
+      "contains_durable_144_logical_judgment_integration": true
+    },
+    "independent_synthetic_probes": {
+      "count": 11,
+      "passed": 11,
+      "checks": {
+        "same_sample_wrong_pdf_sha256_rejected": true,
+        "same_sample_wrong_question_sha256_rejected": true,
+        "missing_judge_not_zero": true,
+        "invalid_judge_not_zero": true,
+        "P3_does_not_report_QA_effects": true,
+        "numeric_success_is_only_pending": true,
+        "must_beat_both_B_and_R": true,
+        "net4_with_loss2_stops": true,
+        "known_failure_zero_keeps48_excludes_repair": true,
+        "external_repair_binding_mismatch_rejected": true,
+        "numeric_failure_does_not_open_unused_repair_receipt": true
+      }
+    }
+  },
+  "resolved_findings": [
+    {
+      "issue": "Formal projection discarded physical PDF/question hashes, allowing same-sample identity mismatch in the summary join.",
+      "previous_source_sha256": "40a22e7b9fff6bf391fe4e10cc07344eee8ac49427d87073e2c0612647b79f72",
+      "resolution": "Projection retains both hashes and every logical judgment is checked against the fixed48 case.",
+      "independently_retested": true
+    },
+    {
+      "issue": "Numerical failure still opened an unused repair receipt, allowing missing review files to mask a definite stop as incomplete.",
+      "previous_source_sha256": "40a22e7b9fff6bf391fe4e10cc07344eee8ac49427d87073e2c0612647b79f72",
+      "resolution": "Compute the numerical gate first; read repair receipts only after numerical pass.",
+      "independently_retested": true
+    }
+  ],
+  "protocol_checks": {
+    "fixed48_distinct_physical_PDF_denominator": true,
+    "all144_validated_logical_outcomes_required": true,
+    "C_or_P_below4_has_no_QA_efficacy_estimate": true,
+    "missing_or_invalid_standing_judge_never_filled_with_zero": true,
+    "known_reader_execution_failures_separately_retained_as_zero": true,
+    "both_O_minus_B_and_O_minus_R_require_net_at_least4_and_losses_at_most1": true,
+    "repair_candidates_require_all_normal_B_and_R_incorrect_O_correct_and_certified_actual_swap": true,
+    "candidates_do_not_count_as_certified_repairs": true,
+    "unassessed_repair_count_is_null": true,
+    "numerical_failure_stops_without_source_repair_audit": true,
+    "numerical_pass_defaults_to_pending_source_repair_audit": true,
+    "final_pass_requires_complete_externally_bound_dual_source_receipt_for_at_least4_distinct_cases": true,
+    "output_excludes_question_answer_prediction_content": true
+  },
+  "trust_boundary": "The analyzer verifies receipt shape and exact outcome/review-file bindings. ROOT remains responsible for independently source-certifying repair semantics and protocol limits; this CPU review makes no source or QA correctness judgment.",
+  "material_findings": []
+}
