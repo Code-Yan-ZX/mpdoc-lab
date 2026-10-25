@@ -1,0 +1,34 @@
+{
+  "experiment": "T034",
+  "checked_at": "2026-10-25T16:22:11.667218+08:00",
+  "kind": "CPU-only mechanism and integration tests; no API or GPU calls",
+  "integration_command": "python3 -m unittest src.t034.test_runner -v",
+  "integration_tests": 8,
+  "integration_failures": 0,
+  "integration_errors": 0,
+  "binding_command": "python3 -m unittest src.t034.test_binding -v",
+  "binding_tests": 17,
+  "binding_failures": 0,
+  "binding_errors": 0,
+  "checks": [
+    "I/J same selection yields identical serialized final request",
+    "only selection changes when I/J decisions differ",
+    "GT, old scores, private annotations and group metadata excluded from requests",
+    "arm names, algorithm certificates and method descriptions excluded from final requests",
+    "invalid reader common fallback produces identical U/I/J final request",
+    "reader and all final arms use identical original image bytes/order and frozen model/decoding parameters",
+    "two-stage output limit and physical generation hard cap checked by load_plan",
+    "development/confirmation physical PDF leakage rejected"
+  ],
+  "sources": {
+    "src/t034/test_runner.py": "6eb51362b5edee66a856ef917491bfaae650fe851840fe0f84e8cd785c025ff4",
+    "src/t034/test_binding.py": "79ae23d0cda22ec91028dfa1de96438396d0ef8abe12cc6ea3b50a3b15a88ef7",
+    "src/t034/binding.py": "46d8a85fc527386db4802e8d8c27b24536c3c9e7874a87a36172602a5934ec6c",
+    "src/t034/runner.py": "b6ff08a3f66111854176bfcb418f6faeb2c022b9b69dffccc14560873e478a20",
+    "src/t034/prepare.py": "3c4db83646516a790809827f46ff9b5c8572f76d6c42777c5b3bf0cbfc03c76a"
+  },
+  "limitations": [
+    "Synthetic CPU fixtures establish wiring and safety contracts, not accuracy or natural binding repair.",
+    "No transport failure injection was performed."
+  ]
+}

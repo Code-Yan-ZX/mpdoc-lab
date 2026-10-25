@@ -1,0 +1,96 @@
+{
+  "blocking_findings": [],
+  "checks_passed": [
+    "56 unique identities; dev8/confirm48 and old-score quotas match frozen selection",
+    "Confirm has zero physical-PDF intersection with this dev, all T030 cases, and all T031 cases",
+    "All 56 cases match frozen T033 identity, original QA page order and known-anomaly exclusions",
+    "Every prepared image matches original QA image bytes and manifest SHA256",
+    "Reader and each final reuse the same original image bytes and order",
+    "Reader/final payloads remain byte-equivalent when analysis_input, historical_score and prior_exposure are removed",
+    "Every arm has shared-reader 8192 + final8192 output cap, identical model/seed/temperature/top_p/thinking settings",
+    "GT exists in private plan metadata for grading but is absent from public_context and generated request payloads"
+  ],
+  "counts": {
+    "confirm": {
+      "cases": 48,
+      "groups": {
+        "NA": 10,
+        "multi": 14,
+        "single": 24
+      },
+      "historical_score_by_group": {
+        "0:NA": 5,
+        "0:multi": 7,
+        "0:single": 12,
+        "1:NA": 5,
+        "1:multi": 7,
+        "1:single": 12
+      },
+      "historical_scores": {
+        "0": 24,
+        "1": 24
+      },
+      "physical_pdfs": 35
+    },
+    "dev": {
+      "cases": 8,
+      "groups": {
+        "NA": 1,
+        "multi": 3,
+        "single": 4
+      },
+      "historical_score_by_group": {
+        "0:multi": 1,
+        "0:single": 3,
+        "1:NA": 1,
+        "1:multi": 2,
+        "1:single": 1
+      },
+      "historical_scores": {
+        "0": 4,
+        "1": 4
+      },
+      "physical_pdfs": 8
+    }
+  },
+  "experiment": "T034",
+  "freeze_required_for_this_review": false,
+  "judge_physical_hard_cap": 200,
+  "judge_requests": 0,
+  "limitations": [
+    "This reviewer also authored data.py; this is independent of root prepare/runner, not an independently designed cohort.",
+    "Historical-score enrichment is not a natural population-accuracy estimate; score0 is not source-certified misbinding.",
+    "32/48 confirmation cases on 26 PDFs were exposed in T032; this is an internal mechanism pilot.",
+    "35 confirmation PDFs for 48 questions require clustered inference.",
+    "Shared reader determines operands/matches; selector quality depends on its extraction and final can override priorities.",
+    "Actual final prompt token counts can differ by selection size despite identical image/model/output ceilings.",
+    "Binding-specific and runner unit tests are reviewed separately; this review sends no generation or API requests."
+  ],
+  "logical_generation_cap": 224,
+  "logical_judge_limit": 168,
+  "model_requests": 0,
+  "new_gpu_use": false,
+  "original_qa_images": 185,
+  "physical_pdf_intersections": {
+    "confirm_T030": 0,
+    "confirm_T031": 0,
+    "dev_confirm": 0
+  },
+  "plan_sha256": "a24e560268a4ae9e773e23b809a9f4074f943848604bd0623813aaa47090cb3c",
+  "private_payload_canary_cases": 56,
+  "private_payload_canary_stages": {
+    "final": 168,
+    "reader": 56
+  },
+  "protocol_consistency": "PASS: same three arms, shared reader, original pages, quotas, split isolation, matched output caps and bounded generation/judging limits.",
+  "protocol_sha256": "0de6161e51b8bda990a7f74dd86e0942e68530c7c480aee0082b07afbf9de06e",
+  "review_kind": "independent_pre_generation_plan_protocol_review",
+  "reviewer_sources": {
+    "/home/yzx/doct/mpdoc-lab/src/t034/binding.py": "46d8a85fc527386db4802e8d8c27b24536c3c9e7874a87a36172602a5934ec6c",
+    "/home/yzx/doct/mpdoc-lab/src/t034/prepare.py": "3c4db83646516a790809827f46ff9b5c8572f76d6c42777c5b3bf0cbfc03c76a",
+    "/home/yzx/doct/mpdoc-lab/src/t034/runner.py": "b6ff08a3f66111854176bfcb418f6faeb2c022b9b69dffccc14560873e478a20"
+  },
+  "selection_sha256": "5f5034fd8f9c883cc9e8d5be0339001ae6d8bb44be29ba43214962b84a000084",
+  "status": "PASS_WITH_DISCLOSED_LIMITATIONS",
+  "sum_visual_tokens_per_stage": 367007
+}

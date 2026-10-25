@@ -2,6 +2,8 @@
 
 Private research workspace for multi-page document VQA.
 
+- **T034进行中（2026-10-25）：** 用户授权组合条件视觉证据绑定56题小试；共用取证后比较不筛选U、逐字段I和整束条件/来源约束J，同Qwen3.5-9B和逻辑预算。开发8/确认48（旧错24/对24）已选定，待正式执行；当前没有新效果结论。[协议](research/protocols/T034_compositional_binding.md)。
+
 - **T033可行性验证完成（2026-10-25）：** 已实现跨页同源tile重排与独立执行接口，CPU清点及12例原图复核完成；仅1个明确对象路由观察、1个条件线索，未达预登记真实性门，停止于QA之前。0新增QA/裁判/训练/GPU服务，不能作算法无效或收益结论。[报告](research/reports/T033_report.md) · [代码说明](src/t033/README.md)。
 
 - **当前冻结底座（2026-10-25）：SD + DocMemo页摘要。** 用户选定 T029 `s1c0p0`（S1既有摘要、C0旧SD实际候选、P0无页帽），固定观测为 **661/1091，60.59%**；SD导航/QA、Qwen3.5-9B、每阶段一次请求。[冻结合同与资产](research/baselines/README.md) · [机器可读索引](research/baselines/sd_docmemo_summary_v1.json)。[T032关系保持视觉预算分配小试](research/reports/T032_report.md)已完成：开发8/确认80题、四臂352条全评。确认原始整页A46/80、独立分配I41、完整组统一DPI G46、联合分配J40；J对I净−1、对G/A均净−6，未过继续门，停止本版扩量。G的视觉token约降74.5%且正确数点估计持平，尚未证明非劣或端到端提速。GPU累计4.94小时已释放。下文历史“work”及 `run_sdp_working.py` 仍指 S1C1=659，不能混用；本轮不产生新的全1091成绩。
