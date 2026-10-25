@@ -1,9 +1,11 @@
 # T039 Report — 真实证据交换监督的数据门与选页必要条件诊断
 
-- Status: **PARTIAL / RUNNING**：数据门通过；固定48题的下一阶段正在执行，尚无QA效果结果。
+- Status: **DONE / SOURCE_SWAP_OPPORTUNITY_INSUFFICIENT**：数据门通过；固定48题的强源检索必要条件门失败，按协议停止。
 - 数据门核心冻结：`3bf2d70c`；数据结清：`d71653ed`。
 - 下一阶段协议：`89fc8e63`；48题身份/时间窗口：`5899fd77`；源映射与编码计划：`4d79f281`。
-- 数据阶段GPU、实验生成、裁判、编码、训练均0。代理原页审阅有实际成本，不能称0模型成本。
+- 检索代码：`cf9cdbd0`；分析代码：`93691880`。实际文件级SHA见编码freeze与结果收据。
+- GPU 1：**1177.925447秒（19.632091分钟）**，已结清并释放。实际QA、裁判、训练均0。
+- 数据阶段GPU与实验模型调用均0；后续实际编码4263页、50查询。代理审阅与开发成本另计，不能称0模型成本。
 
 ## SUMMARY
 
@@ -11,9 +13,12 @@
 前128项。得到66个完整支持集交换对，来自45题/42PDF；同答案异适用性8对/7PDF，
 非简单主体年份字面可分16对/14PDF，达到预登记数据门。
 
-53/66对已被BM25或实体年份presence分开，剩余13对也未经过强视觉检索考验。
-这只证明少量源认证种子可取得，不能推成QA收益、可救题数、可扩展训练或算法创新。
-已按原授权冻结48题/48PDF的强全文检索、同页重读及源认证换页诊断；结果待执行结清。
+53/66对已被BM25或实体年份presence分开。随后在固定48题/48PDF上锁定正支持映射：
+34题双审认证、14题未知。全PDF BM25＋ColQwen检索已完整包含其中31题的认证支持集，
+只有3题产生认证换页机会，低于预登记的4题必要门，停止本配方。
+
+未执行QA、裁判或训练，不能报告准确率、可救回题数或实际证据修复数量。上述66对
+数据审计与34题支持覆盖是不同统计单位；本结果不否定14题未知样本或整个选页方向。
 
 ## RESULTS
 
@@ -61,23 +66,60 @@ T039_real_evidence_supervision.md与cohort_selection_freeze.json，不能称完�
 验证，不自动证明语义正确；两位源审均有原页依据，互不看对方结论。成本可由同一
 source_progress_prefix128.json的costs与reviewer_page_unions复算。
 
-下一阶段已固定48题/48PDF及另外2题/2PDF接口样本：
-results/T039/headroom/selection_receipt.json。它们全部是开发诊断。使用未认证题O=R
-的严格中性控制，先测C（完整支持认证数）和P（相对强检索确有换页的认证题数）；任一
-少于4则按必要条件上界提前停止。只有P至少4才运行三组回答。完整预算、原生GT适配、
-裁判和一次门见T039_reader_headroom.md。当前不填写未发生的准确率或净增。
+必要条件诊断固定48题/48PDF，另2题/2PDF仅为接口预留；全部是开发文档。按原冻结80题
+的question-only顺序取不同PDF，不按来源认证、检索排名或错误替题。源映射先于任何
+排名锁定；两个源审均允许使用官方答案线索，不称答案盲审。详细规则见
+T039_reader_headroom.md，身份见headroom/selection_receipt.json。
 
-固定48题正支持源审已封存：34题获得双方一致的完整支持集，14题保持未知，其中13题
-未满足充分支持条件、1题支持页集合不一致。ROOT从原PDF重渲染37张采用支持页并验证
-图像SHA。结果与逐题匿名身份见headroom/oracle_mapping_receipt.json，可由
-`python -m src.t039.headroom_oracle`的相同输入复核；输出不可覆盖，重放应使用隔离路径。
-这些是来源认证数量，不能解释为可救回题数。源映射锁定之后才启动全文源检索。
+| 必要条件诊断量 | 实际结果 | 来源与复算 |
+|---|---|---|
+| 正式分母 / 接口预留 | 48题/48PDF；另2题/2PDF | headroom/selection_receipt.json |
+| C：双审完整正支持认证 | 34题；未知14题 | headroom/oracle_mapping_receipt.json |
+| 未知原因 | 13题未满足充分支持；1题支持页集合不一致 | 同上逐题元数据 |
+| ROOT原PDF支持页重渲染 | 37物理页，全通过 | 同上 original_render_replay |
+| 全文检索覆盖 | 50PDF，4263物理页；正式4063、接口200 | headroom/retrieval_index.json |
+| 基线完整包含认证支持集 | 31/34题 | headroom/opportunity.json逐题页集合 |
+| P：实际发生认证换页 | **3/48题**，必要门要求至少4 | 同上；下方analyze命令 |
+| QA效果 / 真实新增证据修复 | **未测 / 未审（null）** | headroom/result_summary.json |
+| 实际实验调用 | 1次编码模型加载、4263页编码、50查询编码；0 QA/裁判/训练 | headroom/execution_closeout.json |
+| GPU实际占用 | 1177.925447秒，单次会话，全部释放 | headroom/gpu_sessions.jsonl；下方closeout命令 |
+| 保护资产 | 22项SHA与长度未变 | headroom/execution_closeout.json；独立终审 |
 
-已冻结50份PDF的4263个物理页（正式4063、接口200），完整原生BM25与ColQwen2.5
-图像检索，尚无完成排名或QA结果。编码启动前独立审计通过，见
-headroom/encoder_plan_independent_review.json；启动命令为
-`python -m src.t039.headroom_runtime encoder --plan research/results/T039/headroom/encoder_plan.json`。
-实际运行由headroom/gpu_sessions.jsonl结算，启动请求本身不等于已完成模型调用。
+基线使用全原生文字BM25与全物理页150dpi RGB ColQwen2.5图像检索，固定RRF60，最多
+8页；不是限候选池检索。O将已认证支持集纳入，再按同一基线排名补满页预算；R使用
+原基线页，O/R seed相同且完全相同请求复用物理响应。14题未知严格O=R。P=3意味着
+本固定方案最多只有3题能够因O/R输入变化而产生不同结果，无法达到O−R净增至少4的
+继续门。因此在QA前停止，而不是测得QA无收益。3题换页机会也不等于3项真实缺事实
+或可救回：基线页仍可能存在等价支持，本轮没有做事后修复源审。
+
+编码实际命令（已完成，**无需重跑GPU**）：
+
+```bash
+/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t039.headroom_runtime encoder \
+  --plan research/results/T039/headroom/encoder_plan.json
+```
+
+纯CPU复算最终门与成本，输出到新路径：
+
+```bash
+/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t039.headroom_analyze \
+  --opportunity /home/yzx/doct/artifacts/T039/headroom/reader/opportunity.json \
+  --output /tmp/T039_headroom_result_replay.json
+/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m src.t039.headroom_closeout \
+  --as-of 1792953026.5662515 --output /tmp/T039_headroom_cost_replay.json
+```
+
+原始全页分数、排名、渲染、源映射与各自SHA在artifacts/T039/headroom；仓库的
+opportunity.json和retrieval_index.json是仅身份/页号/哈希的元数据副本。完整排名与P
+的独立重放、成本与22保护资产复核见headroom/final_independent_review.json。
+阅读与判分实现已经通过CPU测试和独立审计，但实际请求清单、QA服务、裁判及训练
+均未启动，不把未用代码的测试算作正式效能证据。
+
+阶段从01:36:51（+08）启动到编码GPU释放经过3089.097216秒；截至上述成本收据为
+3215.444224秒，包含准备而非仅推理，均在24小时上限内。正支持审阅的新确认区间
+合计956.287565 reviewer-seconds；两人分别使用75/76张原页，其中各6张新查看、
+69/70张复用。区间之和不是阶段墙钟；旧查看成本保留在数据阶段，代理tokens、价格
+和完整开发成本未知，不能用GPU账本代替总投入。
 
 ## DEVIATIONS
 
@@ -103,13 +145,17 @@ data_gate_independent_review.json。数据门在规定时间内按原条件通�
 
 数据门通过的含义有限：同答案8对实际只有7份文档，其中7对被廉价相关性或presence
 分开；同答案与非字面子集仅交1对，而且该对BM25仍能分开。当前不足以声称找到了普通
-hard-negative监督不能吸收的新信号。下一阶段优先检验强全文检索后是否还存在值得投资
-的真实回答修复，避免直接用少量种子启动训练。
+hard-negative监督不能吸收的新信号。
 
-若必要条件通过，后续仍需同原页、同源认证标签、同骨干预算的普通pairwise/setwise
-训练强对照，以及物理PDF和内容隔离的独立确认。本阶段没有SOTA证据。
+本轮补充证据是：在固定48题中的34题可靠支持映射上，普通全文源检索已包含31题的
+认证支持集。剩余3题换页机会不足以满足本配方的一次性继续门，因此**关闭当前小试
+配方，不进入训练或扩大确认**。这支持降低当前投资优先级，不能推成所有证据交换
+监督无效，更不能把14题未知抹掉后声称测完了完整oracle潜力。
+
+未得到自动选页算法增益或SOTA证据。若将来另立配方，仍需同原页、同源认证标签、
+同骨干预算的普通pairwise/setwise强对照，以及物理PDF和内容隔离的独立确认；本轮
+不通过调低门槛、补挑题或改页预算继续。
 
 ## QUESTIONS
 
-无须用户补充的信息；沿已授权的阶段门继续执行。当前报告为运行中快照，待下一阶段
-实际停止或完成后更新结论、调用与资源账本。
+无。已按预登记必要条件门结束本轮，全部实验进程释放。
