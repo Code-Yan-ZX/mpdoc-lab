@@ -55,6 +55,9 @@ multiple = \b(?:list|all|each|compare|comparison|difference|differences|sum|aver
 保存完整原生PDF文字span、bbox和物理页号；图表内容不足时保留unknown，
 不伪造转录。全文BM25固定k1=1.5,b=.75及源码冻结的停词表，不能只取页首片段。
 主体/年份字面出现强控制只使用预冻结question spans，不从答案或原页补问题约束。
+主体span可能是长名词短语，因此主体presence定义为同BM25分词下全部非停用词token
+在全页出现，允许词序变化和跨表头位置；年份仍要求完整年份字面。另保留整短语命中
+字段供复核，不以整句substring缺失冒充关系难例。空token集合不可满足条件。
 所有非标注页仅是待审候选，不能自动标负；完整标注页集合也不能自动视为充分正例。
 
 每题从非标注页选至多4个不同物理页；按下列槽位顺序，每槽BM25降序、同分页码升序：
