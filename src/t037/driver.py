@@ -20,7 +20,7 @@ import time
 
 from src.t037.common import ART, OUT, ROOT, append, save, sha, study
 from src.t037.runner import rows
-from src.t037.runtime import identity, owned, session_totals
+from src.t037.runtime import identity, owned, session_totals, verify_prior_ledgers
 
 PYTHON = '/home/yzx/doct/artifacts/envs/mpdoc/bin/python'
 STAGES = ('cpu_tests', 'capacity', 'summary_jobs', 'scorer_probe_check', 'prep_service', 'scorer_probe', 'summaries', 'prep_release',
@@ -38,8 +38,71 @@ def read(path):
 def source_hashes():
     paths = sorted((ROOT / 'src/t037').glob('*.py'))
     paths += [ROOT / 'prompts/page_retrieval_prompt.txt', ROOT / 'prompts/doc_qa_prompt.txt',
-              ROOT / 'research/protocols/T037_omission_navigation.md']
+              ROOT / 'research/protocols/T037_omission_navigation.md',
+              ROOT / 'research/protocols/T037_scorer_repair_v2.md']
     return {str(path): sha(path) for path in paths}
+
+
+def v2_settings():
+    manifest = OUT / 'attempts/scorer_v1/attempt_manifest.json'
+    prior = OUT / 'scorer_probe_prior_attempts.json'
+    amendment = ROOT / 'research/protocols/T037_scorer_repair_v2.md'
+    return dict(scorer_phase='v2_summary_only', scorer_probe_expected_calls=2,
+                study_scorer_probe_hard_cap=5, prior_scorer_attempt_manifest=str(manifest),
+                prior_scorer_attempt_manifest_sha256=sha(manifest),
+                prior_scorer_attempts_path=str(prior), prior_scorer_attempts_sha256=sha(prior),
+                scorer_amendment_path=str(amendment), scorer_amendment_sha256=sha(amendment))
+
+
+def prior_phase_gate():
+    from src.t037.scorer_probe import prior_probe_attempts
+    config = v2_settings()
+    prior = prior_probe_attempts(OUT)
+    if prior['physical_requests'] != 3 or prior.get('controls_passed') is not True:
+        raise ValueError('V2 requires the complete immutable three-call v1 history')
+    verify_prior_ledgers(OUT, config)
+    return prior
+
+
+def adopt_summary_jobs():
+    """Reuse byte-identical v1 jobs/images, with a separate v2 source freeze."""
+    config = v2_settings()
+    prior_phase_gate()
+    archive = read(config['prior_scorer_attempt_manifest'])
+    original_plan = OUT / 'preparation_plan.json'
+    original_freeze = OUT / 'preparation_freeze.json'
+    for path in (original_plan, original_freeze, OUT / 'summary_job_index.json'):
+        snapshot = archive['receipts'][str(path)]
+        if sha(path) != snapshot['sha256'] or sha(snapshot['path']) != snapshot['sha256']:
+            raise ValueError('Original preparation plan/freeze/jobs receipt differs from immutable v1 archive')
+    plan, frozen = read(original_plan), read(original_freeze)
+    if frozen['plan_sha256'] != sha(original_plan):
+        raise ValueError('Original preparation freeze no longer binds its plan')
+    for name, expected in frozen['resources'].items():
+        expected = expected['sha256'] if isinstance(expected, dict) else expected
+        if sha(name) != expected:
+            raise ValueError('Original summary job/image/resource changed; do not rerender or replace it')
+    jobs = rows(plan['jobs_path'])
+    if len(jobs) != 1500 or len(jobs) != plan['summary_job_count'] or sha(plan['jobs_path']) != plan['jobs_sha256']:
+        raise ValueError('V2 must adopt all1500 original frozen summary jobs')
+    plan['config'] = dict(plan['config'], **config, completion_marker='preparation_v2_complete.json')
+    plan['adopted_v1_plan_sha256'] = sha(original_plan)
+    target = OUT / 'preparation_v2_plan.json'
+    if target.exists() and read(target) != plan:
+        raise ValueError('V2 preparation plan already exists with different inputs')
+    save(target, plan)
+    sources = {name:sha(name) for name in frozen['sources']}
+    sources.update(source_hashes())
+    resources = dict(frozen['resources'])
+    for path in (original_plan, original_freeze, Path(config['prior_scorer_attempt_manifest']),
+                 Path(config['prior_scorer_attempts_path'])):
+        resources[str(path)] = sha(path)
+    save(OUT / 'preparation_v2_freeze.json', dict(plan_sha256=sha(target), sources=sources,
+         resources=resources, adopted_v1_plan_sha256=sha(original_plan)))
+    save(OUT / 'summary_jobs_v2_adoption.json', dict(status='PASS', jobs=len(jobs),
+         original_jobs_path=plan['jobs_path'], original_jobs_sha256=plan['jobs_sha256'],
+         preparation_plan_sha256=sha(target), images_verified=len(jobs),
+         source_recipe_unchanged=True, rerendered_pages=0, model_requests=0))
 
 
 def review_hashes(review, field, required):
@@ -53,7 +116,7 @@ def review_hashes(review, field, required):
 
 
 def prerequisites():
-    """Inspect artifacts only; no secret reads, HTTP, tokenizers or processes."""
+    """Inspect frozen artifacts only; no secret reads, HTTP, model weights or processes."""
     pending = []
     audit_path = OUT / 'data_audit.json'
     manifest_ids = None
@@ -120,6 +183,10 @@ def prerequisites():
         pending.append('summary_runner_not_ready')
     if not (ROOT / 'src/t037/scorer_probe.py').exists():
         pending.append('scorer_probe_not_ready')
+    if not (OUT / 'scorer_probe_prior_attempts.json').exists():
+        pending.append('immutable_v1_probe_history')
+    else:
+        prior_phase_gate()
     return dict(ready=not pending, pending=pending, encoder_seconds=encoder_seconds,
                 service_seconds=service_seconds, api_allowed=False, model_launch_allowed=False)
 
@@ -191,7 +258,7 @@ class Driver:
 
     def state(self, status, **extra):
         save(OUT / 'driver_state.json', dict(experiment='T037', status=status, stage=self.stage,
-             completed_stages=list(self.completed), unix=time.time(), pid=os.getpid(), **extra))
+             completed_stages=list(self.completed), unix=time.time(), pid=os.getpid(), scorer_phase='v2_summary_only', **extra))
 
     def guard(self):
         if self.abort.is_set() or time.time() >= self.deadline:
@@ -202,7 +269,7 @@ class Driver:
     def command(self, name, arguments):
         """One owned subprocess, exclusive artifact log, no shell expansion."""
         self.guard()
-        log_path = ART / 'logs' / ('driver_' + name + '.log')
+        log_path = ART / 'logs/scorer_v2' / ('driver_' + name + '.log')
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with log_path.open('xb') as log:
             process = subprocess.Popen([PYTHON, *arguments], cwd=ROOT, stdout=log,
@@ -247,7 +314,7 @@ class Driver:
 
     def service(self, name, plan_path):
         self.guard()
-        log_path = ART / 'logs' / ('driver_' + name + '.log')
+        log_path = ART / 'logs/scorer_v2' / ('driver_' + name + '.log')
         log_path.parent.mkdir(parents=True, exist_ok=True)
         log = log_path.open('xb')
         process = subprocess.Popen([PYTHON, '-m', 'src.t037.runtime', 'serve', '--plan', str(plan_path)],
@@ -353,9 +420,45 @@ class Driver:
     def scorer_probe(self, plan_path):
         self.command('scorer_probe', ['-m','src.t037.scorer_probe','run','--plan',str(plan_path)])
         result = read(OUT / 'scorer_probe.json')
+        config = read(plan_path).get('config', {}) if Path(plan_path).exists() else {}
+        expected = config.get('scorer_probe_expected_calls', 3)
         if (result.get('status') != 'PASS' or result.get('passed') is not True or
-                result.get('physical_requests') != 3 or result.get('completed_calls') != 3):
+                result.get('physical_requests') != expected or result.get('completed_calls') != expected):
             raise RuntimeError('One-shot synthetic scorer check failed; stop feasibility before page summaries')
+        if config.get('scorer_phase') == 'v2_summary_only':
+            from src.t037.scorer_probe import completed_probe
+            verified = completed_probe(OUT)
+            if (verified.get('passed') is not True or verified.get('physical_requests') != 2 or
+                    verified.get('prior_physical_requests') != 3 or verified.get('study_physical_requests') != 5):
+                raise RuntimeError('V2 probe gate requires exactly2 active and3 archived calls; no v3 retry')
+
+    def build_plans(self):
+        self.command('build_plans', ['-m','src.t037.prepare','build-plan'])
+        config = v2_settings()
+        for split in ('interface','confirm'):
+            path = ART / split / 'plan.json'
+            plan = read(path)
+            plan['config'].update(config)
+            save(path, plan)
+
+    def freeze_plans(self):
+        self.command('freeze_plans', ['-m','src.t037.prepare','freeze'])
+        config = v2_settings()
+        # prepare.py is kept byte-identical to the encoder/preparation recipe;
+        # add explicit v2 history/amendment provenance before the reader runs.
+        resources = {name:sha(name) for name in (config['prior_scorer_attempt_manifest'],
+            config['prior_scorer_attempts_path'], str(OUT/'preparation_v2_plan.json'),
+            str(OUT/'preparation_v2_freeze.json'), str(OUT/'scorer_probe.json'),
+            str(OUT/'scorer_probe_freeze.json'), str(OUT/'scorer_probe_requests.jsonl'))}
+        for split in ('interface','confirm'):
+            path = ART / split / 'plan.json'
+            for name in ('freeze.json','grading_freeze.json'):
+                target = path.with_name(name)
+                frozen = read(target)
+                frozen['sources'][config['scorer_amendment_path']] = config['scorer_amendment_sha256']
+                if name == 'freeze.json':
+                    frozen['resources'].update(resources)
+                save(target, frozen)
 
     def interface_gate(self):
         from src.t037.runner import load_plan, checked_journal, collect_results, parse_navigation, read_wire
@@ -402,22 +505,22 @@ class Driver:
         prior = prerequisites()
         if not prior['ready']:
             raise RuntimeError('Driver prerequisites pending: ' + ','.join(prior['pending']))
-        prep = OUT / 'preparation_plan.json'
+        prep = OUT / 'preparation_v2_plan.json'
         interface, confirm = ART / 'interface/plan.json', ART / 'confirm/plan.json'
         try:
             self.step('cpu_tests', lambda: self.command('cpu_tests', ['-m','unittest','discover','-s','src/t037','-t','.','-q']))
             self.step('capacity', lambda: self.command('capacity', ['-m','src.t037.prepare','capacity']), [OUT/'capacity_pre_summary.json'])
-            self.step('summary_jobs', lambda: self.command('summary_jobs', ['-m','src.t037.prepare','summary-jobs']),
-                      [prep, OUT/'preparation_freeze.json', OUT/'summary_job_index.json'])
+            self.step('summary_jobs', adopt_summary_jobs,
+                      [prep, OUT/'preparation_v2_freeze.json', OUT/'summary_jobs_v2_adoption.json'])
             self.step('scorer_probe_check', lambda: self.command('scorer_probe_check', ['-m','src.t037.scorer_probe','check','--plan',str(prep)]),
                       [OUT/'scorer_probe_freeze.json'])
             self.step('prep_service', lambda: self.service('prep_service', prep))
             self.step('scorer_probe', lambda: self.scorer_probe(prep), [OUT/'scorer_probe.json'])
             self.step('summaries', lambda: self.command('summaries', ['-m','src.t037.summary_runner','run','--plan',str(prep),'--workers','2']),
-                      [OUT/'preparation_complete.json'])
+                      [OUT/'preparation_v2_complete.json'])
             self.step('prep_release', self.release_latest)
-            self.step('build_plans', lambda: self.command('build_plans', ['-m','src.t037.prepare','build-plan']), [interface, confirm])
-            self.step('freeze_plans', lambda: self.command('freeze_plans', ['-m','src.t037.prepare','freeze']),
+            self.step('build_plans', self.build_plans, [interface, confirm])
+            self.step('freeze_plans', self.freeze_plans,
                       [interface.with_name('freeze.json'), confirm.with_name('freeze.json'), OUT/'input_freeze_index.json'])
             self.step('final_service', lambda: self.service('final_service', confirm))
             self.step('interface', lambda: self.command('interface', ['-m','src.t037.runner','run','--plan',str(interface),'--workers','2']),

@@ -24,7 +24,7 @@ C的单元权重为r，D为r*(1-c)，其余计算相同。相近单元以0.9词�
 唯一区别是原页集合。官方题号、证据页及题型不进入提示。相同完整payload可
 物理复用，每臂仍计完整逻辑成本。未知请求和已失败传输不自动重发。
 
-`scorer_probe`在批量摘要前，用3次真实共享评分检查合成保留/遗漏线索和重复/未知源；不产生QA准确率或调参。
+`scorer_probe`在批量摘要前检验真实共享评分器的保留/遗漏信号。v1 的3次实测语义门失败，原始线材、代码和成本已完整[封存](/home/yzx/doct/mpdoc-lab/research/results/T037/attempts/scorer_v1/attempt_manifest.json)。按原T036允许的正式试验前接口校准，只做[一次 v2 提示澄清](/home/yzx/doct/mpdoc-lab/research/protocols/T037_scorer_repair_v2.md)，用独立固定新事实做2次检查。v1 不改写为通过；当前2次与历史3次累计5次，不产生QA成绩。v2失败则停止当前评分配方，不做v3。
 
 `runtime`只管理自己拥有的8037服务，跨准备/接口/正式共享8小时GPU账；
 全部工作还受48小时绝对截止限制。其他进程不受管理。
@@ -34,33 +34,23 @@ C的单元权重为r，D为r*(1-c)，其余计算相同。相近单元以0.9词�
 原始数据、完整提示、wire及逐题预测在`/home/yzx/doct/artifacts/T037`；仓库中
 只交付源码、可复算索引、身份、汇总与脱敏逐题表。
 
-执行入口（工作目录为仓库根，使用研究Python环境）：
+执行入口（仓库根目录，研究Python环境）：
 
 ```bash
 PY=/home/yzx/doct/artifacts/envs/mpdoc/bin/python
 $PY -m unittest discover -s src/t037 -t . -p 'test_*.py' -q
-$PY -m src.t037.data all
-$PY -m src.t037.data audit
-$PY -m src.t037.prepare extract
-$PY -m src.t037.prepare candidates --gpu 0
-$PY -m src.t037.prepare capacity
-$PY -m src.t037.prepare summary-jobs
-$PY -m src.t037.runtime serve --plan research/results/T037/preparation_plan.json
-# 在另一个终端执行summarize；服务在准备完成后自动释放。
-$PY -m src.t037.scorer_probe check --plan research/results/T037/preparation_plan.json
-$PY -m src.t037.scorer_probe run --plan research/results/T037/preparation_plan.json
-$PY -m src.t037.summary_runner run --workers 2
-$PY -m src.t037.prepare build-plan
-$PY -m src.t037.prepare freeze
-$PY -m src.t037.runtime serve --plan /home/yzx/doct/artifacts/T037/confirm/plan.json
-# 在另一个终端先完成独立接口，再运行正式48题。
-$PY -m src.t037.runner run --plan /home/yzx/doct/artifacts/T037/interface/plan.json
-$PY -m src.t037.runner run --plan /home/yzx/doct/artifacts/T037/confirm/plan.json
-$PY -m src.t037.grade check --plan /home/yzx/doct/artifacts/T037/confirm/plan.json
-$PY -m src.t037.grade grade --plan /home/yzx/doct/artifacts/T037/confirm/plan.json
-$PY -m src.t037.analysis --plan /home/yzx/doct/artifacts/T037/confirm/plan.json
+$PY -m src.t037.driver check
+$PY -m src.t037.driver run
 ```
 
-运行前应查看数据/容量/独立审核结果。上述命令不是所有阶段均已运行的声明；
-实际状态与成本以`research/results/T037`收据和报告为准。失败不通过改题或
-增加调用绕过；通过继续门也只取得更大独立确认的资格。
+`check`只检查本地收据、身份和源码绑定，不接触模型/API。`run`按阶段执行当前
+登记的版本：CPU与容量门、复用1500个已校验摘要作业、v2合成门、摘要、接口、
+正式48题、完整性门、统一判分和分析。独立源图机制认证仍需在全部判分后完成。
+任何失败或未知物理调用都阻止自动重试；不得删除日志后重跑。v1阶段日志已随
+明确登记的v2修复封存，GPU全局账本继续累计。
+
+原始 `preparation_plan.json` / `preparation_freeze.json` 保持v1字节，v2使用单独的
+`preparation_v2_plan.json` / `preparation_v2_freeze.json`，并绑定历史失败清单和修复协议。
+当前实际状态以[报告](/home/yzx/doct/mpdoc-lab/research/reports/T037_report.md)及
+`research/results/T037`收据为准。上述命令不表示所有阶段已运行；尚未运行的48题
+不能给出效能结论，通过继续门也只取得更大独立确认的资格。

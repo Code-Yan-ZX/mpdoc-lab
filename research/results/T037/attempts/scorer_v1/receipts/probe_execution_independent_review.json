@@ -1,0 +1,126 @@
+{
+  "all_finish_reason_stop": true,
+  "all_http_200": true,
+  "checks": {
+    "deletion_lowers_actual_scorer_c": false,
+    "deletion_raises_actual_omission": false,
+    "duplicate_is_one_clue": true,
+    "duplicate_uses_max_not_sum": true,
+    "invalid_and_unknown_anchors_contribute_no_coverage": true,
+    "valid_related_r_and_known_retention": true
+  },
+  "completed_calls": 3,
+  "criteria": {
+    "c_change": "c_omit < c_keep",
+    "min_related_r": 0.5,
+    "omission_change": "m_omit > m_keep",
+    "physical_call_cap": 3
+  },
+  "downstream_readiness": {
+    "formal_navigation_authorized_to_proceed": false,
+    "reason": "Registered one-shot actual-scorer monotonicity gate failed; stop feasibility without tuning or retry.",
+    "summaries_authorized_to_proceed": false,
+    "summary_job_count": 1500,
+    "summary_requests_journal_exists": false
+  },
+  "driver": {
+    "completed_stages": [
+      "cpu_tests",
+      "capacity",
+      "summary_jobs",
+      "scorer_probe_check",
+      "prep_service"
+    ],
+    "stage": "scorer_probe",
+    "status": "stopped_for_inspection"
+  },
+  "exact_frozen_raw_recomputation": true,
+  "gpu_cost": {
+    "cap_seconds": 28800,
+    "encoder_occupied_seconds": 1308.433227300644,
+    "live_owned_child": false,
+    "live_owned_wrapper": false,
+    "service_settled_occupied_seconds": 241.8534554434009,
+    "service_state": "released",
+    "total_settled_owned_seconds": 1550.2866827440448,
+    "unsettled_encoder_sessions": [],
+    "unsettled_service_sessions": []
+  },
+  "input_sha256": {
+    "/home/yzx/doct/artifacts/T037/scorer_probe/cases.json": "6d22a9e0f019e46cd29ab5daa8f74a257466dae537c8b4937be42207777e1167",
+    "/home/yzx/doct/artifacts/T037/scorer_probe/synthetic.pdf": "6eec121e26b42083d888a283c9b96464d625c3c4b5526a6b8c75b8881da2eccf",
+    "/home/yzx/doct/mpdoc-lab/research/results/T037/scorer_probe.json": "0a0c1489dccf9cec08e28f90d3f4fdd0ce9afa62e8ce5cd8d648bf85b26f776f",
+    "/home/yzx/doct/mpdoc-lab/research/results/T037/scorer_probe_freeze.json": "69f5cb87592b3cf74e6ea4e39b93c6d544c716e9fa7427ac6b42f1a1c2b27988",
+    "/home/yzx/doct/mpdoc-lab/research/results/T037/scorer_probe_requests.jsonl": "a5284e1b48575a52ba714d0fda4a7b9e5fb1d1543cd745b8267230fcf8d11a44"
+  },
+  "interpretation": [
+    "The omitted-summary case still received c=1, so m remained0 instead of increasing. This fails the frozen scorer behavior check.",
+    "Duplicate max aggregation and invalid/unknown anchor exclusion checks passed; transport, JSON structure and stop finishes succeeded.",
+    "This result establishes a failed implementation feasibility gate for the frozen scorer recipe, not a QA accuracy comparison or proof that all omission-aware navigation is ineffective."
+  ],
+  "logical_QA_accuracy_computed": false,
+  "observed": {
+    "duplicate_valid_scores": {
+      "probe_copy": {
+        "c": 1.0,
+        "r": 1.0,
+        "unit_id": "probe_copy"
+      },
+      "probe_main": {
+        "c": 1.0,
+        "r": 1.0,
+        "unit_id": "probe_main"
+      }
+    },
+    "omitted": {
+      "c": 1.0,
+      "r": 0.9,
+      "unit_id": "probe_main"
+    },
+    "omitted_omission": 0.0,
+    "retained": {
+      "c": 1.0,
+      "r": 1.0,
+      "unit_id": "probe_main"
+    },
+    "retained_omission": 0.0
+  },
+  "passed": false,
+  "per_call_usage": [
+    {
+      "completion_tokens": 189,
+      "completion_tokens_details": null,
+      "prompt_tokens": 372,
+      "prompt_tokens_details": null,
+      "total_tokens": 561
+    },
+    {
+      "completion_tokens": 189,
+      "completion_tokens_details": null,
+      "prompt_tokens": 368,
+      "prompt_tokens_details": null,
+      "total_tokens": 557
+    },
+    {
+      "completion_tokens": 262,
+      "completion_tokens_details": null,
+      "prompt_tokens": 427,
+      "prompt_tokens_details": null,
+      "total_tokens": 689
+    }
+  ],
+  "physical_probe_request_seconds": 31.18962284689769,
+  "physical_requests": 3,
+  "reviewer": "runtime_runner; independent frozen-wire/source-anchor recomputation; no requests or correctness judging",
+  "reviewer_model_requests": 0,
+  "reviewer_model_service_launches": 0,
+  "reviewer_stop_signals": 0,
+  "status": "VERIFIED_FEASIBILITY_FAILURE",
+  "total_usage": {
+    "completion_tokens": 640,
+    "prompt_tokens": 1167,
+    "total_tokens": 1807
+  },
+  "unix": 1792933360.1723042,
+  "valid_physical_anchor_occurrences_rechecked": 4
+}

@@ -1,0 +1,85 @@
+{
+  "actual_network_calls": 0,
+  "actual_subprocess_launches": 0,
+  "commands": [
+    "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t037.test_driver -v",
+    "PYTHONPATH=/home/yzx/doct/mpdoc-lab /home/yzx/doct/artifacts/envs/mpdoc/bin/python /home/yzx/doct/artifacts/T037/driver_independent_checks.py"
+  ],
+  "confirmed_contracts": {
+    "check_read_only": "check reads identities/files/session ledgers and prints pending state; no process, model, HTTP client or secret reads.",
+    "cost_prerequisite": "Missing/empty or unsettled encoder GPU ledger is pending rather than zero-cost ready. Combined settled encoder/service occupancy must remain below8hours.",
+    "freeze_and_identity": "Current public manifest and isolated-label hashes must match audited hashes. Candidate IDs match all50 manifest IDs and per-file hashes. Driver source snapshot and successful-stage artifact hashes bind every re-entry; source mutation or unsettled/failed stage blocks automatic continuation.",
+    "interface_only_technical": "No interface judge or answer correctness gate. Every reader must have a settled HTTP200 response, finish_reason stop, and exactly one valid original answer/not_answerable/query_update terminal. Malformed/missing/multiple/truncated syntax stops. Valid query_update is recorded as logic/budget failure and allowed per explicit root steer; scratchpad/notes are optional, and any provided notes must be well-formed.",
+    "no_early_judging": "Only complete48x4 confirmation results reach grading. No interface judging, partial correctness calculation, selective sample grading or score-based retry/replacement exists in the driver.",
+    "ordering": "CPU tests -> capacity -> frozen summary jobs -> scorer check/freeze -> owned prep service -> exactly3 PASS scorer calls -> summaries -> prep release -> build/freeze both plans -> owned final service -> two interface PDFs/technical gate -> all48 confirmation -> final release -> exact192 completion gate -> standing grading -> analysis.",
+    "owned_cleanup": "Only exact recorded child/wrapper identities are signaled. Health requires running state, exact preparation/final plan SHA and endpoint plus owned child/wrapper. Summary cancellation grace allows existing HTTP calls to settle, bounded by the original study deadline; forced termination rechecks ownership.",
+    "probe_gate": "Explicit status PASS, passed=True, physical_requests=3 and completed_calls=3 required before any page summaries; failed/unknown stage stops rather than retrying/tuning."
+  },
+  "independent_checks": {
+    "all_passed": true,
+    "checks": {
+      "complete191_blocks_grading_gate": true,
+      "failed_probe_never_falls_through": true,
+      "full_sequence_matches_registered_stages": true,
+      "grace_respects_absolute_deadline": true,
+      "missing_encoder_ledger_not_zero_ready": true,
+      "probe_and_complete_generation_precede_costly_stages": true,
+      "summary_can_settle_beyond_45s": true,
+      "wrong_plan_health_never_contacts_endpoint": true
+    },
+    "no_actual_processes_or_network": true,
+    "synthetic": true
+  },
+  "judge_calls": 0,
+  "limits": "Independent static/mocked CPU review only. No real probe/summary/interface/formal outputs were observed. A future source-hash mismatch invalidates this binding; source-mechanism repair certification remains separate.",
+  "model_calls": 0,
+  "proof_artifacts": {
+    "/home/yzx/doct/artifacts/T037/driver_independent_checks.json": "6ab2e7ba969bb2da7bdca71e12ebd1409b00147ee5447c210c9c70f255721edf",
+    "/home/yzx/doct/artifacts/T037/driver_independent_checks.py": "4070fc4fad6b52f030f1d6d2eed2dbc2dc68d3e3898ce5525a8bcb58935c2513"
+  },
+  "resolved_findings": [
+    {
+      "id": "D1",
+      "problem": "Original fixed45second child grace could kill a cancelling summary worker before its600second bounded request settles.",
+      "resolution": "Stage-aware grace now615seconds for summaries, bounded by absolute study deadline. Independent synthetic90second settlement and10second deadline-force tests pass."
+    },
+    {
+      "id": "D2",
+      "problem": "Missing encoder cost ledger previously became zero and ready.",
+      "resolution": "Requires actual nonempty ledger with completed encoder event and no unsettled session; independent missing-ledger check now blocks readiness."
+    },
+    {
+      "id": "D3",
+      "problem": "Health readiness originally relied only on PID identities and model alias.",
+      "resolution": "Requires exact running state, frozen plan SHA and endpoint before contacting the owned health endpoint; independent wrong-plan check sends no GET."
+    },
+    {
+      "id": "D4",
+      "problem": "Current public/label cohort hashes and candidate identities were not rebound to the data audit.",
+      "resolution": "Manifest/labels hashes and exact50 candidate IDs now checked before processes launch."
+    },
+    {
+      "id": "D5",
+      "problem": "Blanket interface execution-failure acceptance could pass malformed reader output.",
+      "resolution": "Every raw reader is now technically parsed; only valid original query_update logic failures remain allowed, explicitly authorized by root without changing reader prompts or judging quality."
+    }
+  ],
+  "reviewer": "independent external_data subagent; did not author driver.py/test_driver.py",
+  "source_sha256": {
+    "prompts/doc_qa_prompt.txt": "b65d455fb603f7d1b9b1ebc2c3bffae28c74bd93b8975ace26a764e8716f732d",
+    "research/protocols/T037_omission_navigation.md": "db0ee2ae4445fc1146267c99ec31731895a7494701ceb17043c8824fc78e7a16",
+    "src/t037/analysis.py": "35b1b57afa45f00a949d54d26e94e7be2f46e0b909d2596c4b7adb0ed0f4bef8",
+    "src/t037/driver.py": "1d4976826574f08394a2695fc366b0c97941ab5f2fcc53d59cb2a3463635234f",
+    "src/t037/grade.py": "842b7ab52e9095a8de9f13293594c102c69ae6098e81d2da8ac52540286e2be1",
+    "src/t037/prepare.py": "da636bbf986042b2b9961bf8253f6d94560ecb417466db180faeeec840fc462d",
+    "src/t037/runner.py": "c3b29cf17a9c23937de4940e6b304b8fc5a13840e1b88701d05cbf3118600a51",
+    "src/t037/runtime.py": "b55fef5211b024249aca53a0a4b8d2fcc1b64cd4480945e942ade6047352d7ff",
+    "src/t037/scorer_probe.py": "6e61e4ba1acbebc92714dc564b70d6985f6ac56d1fec010013d498439e328ede",
+    "src/t037/summary_runner.py": "81b40951a9bf2800d95a701eb58d9926256f1fbcbbe224932a1bec68913d7615",
+    "src/t037/test_driver.py": "5ff72eea345591c84834bf248c651126b1a875d1d72b6a4dd4b61b2666020197",
+    "src/t037/test_summary_runner.py": "1c4d47a0b20ca8dad43ce6d24dd46b30cccdf72ac17c4abe6986420f1a77dfd5"
+  },
+  "status": "PASS_AFTER_BOUNDED_CLEANUP_AND_SMOKE_FIXES",
+  "unit_tests_passed": 14,
+  "unresolved_critical_findings": []
+}

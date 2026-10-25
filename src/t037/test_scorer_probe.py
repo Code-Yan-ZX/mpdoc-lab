@@ -34,7 +34,17 @@ class ProbeContracts(unittest.TestCase):
         self.plan=dict(experiment='T037_PREP',config=self.config)
         save(self.plan_path,self.plan)
         self.plan_hash=probe.sha(self.plan_path)
-        self.patches=[patch.object(probe,'ART',self.root/'artifact'),
+        self.fixture=dict(question='Find source clues about the chapter count of the fictional novel.',
+            source_clue='The fictional novel The Amber Atlas consists of 37 chapters.',
+            retained_summary='There are thirty-seven chapters in the made-up novel The Amber Atlas.',
+            omitted_summary='The Amber Atlas is a fictional novel organized into chapters.')
+        old_usage=[dict(prompt_tokens=100,completion_tokens=10,total_tokens=110)]*3
+        self.history=dict(physical_requests=3,usage=old_usage,request_seconds=30,journal_events=[],
+            controls_passed=True,manifest_sha256='fixture-history-sha',
+            attempts=[dict(version='v1',status='FAIL',passed=False,physical_requests=3)])
+        self.patches=[patch.object(probe,'_fixture_spec',return_value=self.fixture),
+                      patch.object(probe,'prior_probe_attempts',return_value=self.history),
+                      patch.object(probe,'ART',self.root/'artifact'),
                       patch.object(probe,'load_runtime_plan',return_value=(self.plan,self.plan_hash)),
                       patch.object(runner,'_tokenizer',return_value=FakeTokenizer()),
                       patch.object(probe,'owned',return_value=True)]
@@ -55,7 +65,7 @@ class ProbeContracts(unittest.TestCase):
         for page in public['pages']:
             for unit in page['source_units']:
                 known=unit['source_valid'] is not None
-                c=(1.0 if unit['text'].strip() in page['summary'] else 0.0) if known else None
+                c=(1.0 if page['summary']==self.fixture['retained_summary'] else 0.0) if known else None
                 if constant_c is not None and known:c=constant_c
                 units.append(dict(unit_id=unit['unit_id'],r=.9 if known else None,c=c))
         scored=dict(overview='Procedure source navigation.',
@@ -73,7 +83,7 @@ class ProbeContracts(unittest.TestCase):
             client.assert_not_called()
         self.assertEqual(ready['status'],'READY')
         self.assertEqual(ready['physical_requests'],0)
-        cases=probe.synthetic_cases(self.root/'artifact/scorer_probe')
+        cases=probe.synthetic_cases(self.root/'artifact/scorer_probe_v2')
         self.assertEqual(cases[0]['pdf_sha256'],cases[1]['pdf_sha256'])
         retained=copy.deepcopy(cases[0]);omitted=copy.deepcopy(cases[1])
         retained.pop('sample_id');omitted.pop('sample_id')
@@ -86,34 +96,37 @@ class ProbeContracts(unittest.TestCase):
             self.assertTrue(case['pages'][0]['source_units'][0]['source_valid'])
             self.assertIsNotNone(case['pages'][0]['source_units'][0]['bbox'])
 
-    def test_three_actual_builder_parser_calls_pass_and_replay_without_new_requests(self):
+    def test_two_actual_builder_parser_calls_pass_and_replay_without_new_requests(self):
         self.check()
         with patch('httpx.Client') as client:
             client.return_value.__enter__.return_value.post.side_effect=self.response
             report=probe.execute(self.args('run'))
-            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,3)
+            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,2)
         self.assertTrue(report['passed'])
-        self.assertEqual(report['physical_requests'],3)
+        self.assertEqual(report['physical_requests'],2)
+        self.assertEqual(report['study_physical_requests'],5)
+        self.assertFalse(report['prior_attempts'][0]['passed'])
         self.assertEqual(report['observed']['retained']['c'],1)
         self.assertEqual(report['observed']['omitted']['c'],0)
-        self.assertTrue(report['checks']['duplicate_uses_max_not_sum'])
-        self.assertTrue(report['checks']['invalid_and_unknown_anchors_contribute_no_coverage'])
+        self.assertTrue(report['historical_controls_passed'])
         starts,ends=probe.probe_journal(self.root/'scorer_probe_requests.jsonl',self.plan_hash)
-        self.assertEqual(len(starts),3)
-        self.assertEqual(len(ends),3)
+        self.assertEqual(len(starts),2)
+        self.assertEqual(len(ends),2)
         for key in probe.PROBE_IDS:
             self.assertEqual(starts[key]['seed'],probe.SEED)
             self.assertEqual(ends[key]['usage']['total_tokens'],110)
             self.assertEqual(ends[key]['finish_reason'],'stop')
         evidence=probe.completed_probe(self.root)
         self.assertTrue(evidence['passed'])
-        self.assertEqual(evidence['physical_requests'],3)
+        self.assertEqual(evidence['physical_requests'],2)
+        self.assertEqual(evidence['study_physical_requests'],5)
+        self.assertEqual(len(evidence['usage']),5)
         with patch('httpx.Client') as client:
             replay=probe.execute(self.args('run'))
             client.assert_not_called()
         self.assertEqual(replay,report)
 
-    def test_analysis_requires_probe_and_counts_all_three_physical_calls(self):
+    def test_analysis_requires_probe_and_counts_all_five_physical_calls(self):
         from .analysis import costs
         from .test_analysis import synthetic
         self.check()
@@ -141,17 +154,19 @@ class ProbeContracts(unittest.TestCase):
             summary=costs(plan,'formal-hash',run,self.root/'alternate-output',results,study_root=self.root)
         self.assertTrue(summary['checks']['synthetic_scorer_probe_passed'])
         self.assertTrue(summary['all_checks_passed'])
-        self.assertEqual(summary['offline_scorer_probe_requests'],3)
-        self.assertEqual(summary['study_physical_qwen_requests'],53)
-        self.assertEqual(summary['study_physical_qwen_usage']['token_sums']['total_tokens'],930)
+        self.assertEqual(summary['offline_scorer_probe_requests'],5)
+        self.assertEqual(summary['current_scorer_probe_requests'],2)
+        self.assertFalse(summary['prior_scorer_probe_attempts'][0]['passed'])
+        self.assertEqual(summary['study_physical_qwen_requests'],55)
+        self.assertEqual(summary['study_physical_qwen_usage']['token_sums']['total_tokens'],1150)
 
-    def test_unchanged_scorer_c_fails_after_three_calls_and_cannot_be_retuned(self):
+    def test_unchanged_scorer_c_fails_after_two_calls_and_cannot_be_retuned(self):
         self.check()
         with patch('httpx.Client') as client:
             client.return_value.__enter__.return_value.post.side_effect=lambda *a,**kw:self.response(*a,**kw,constant_c=.5)
             with self.assertRaisesRegex(RuntimeError,'mechanism probe failed'):
                 probe.execute(self.args('run'))
-            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,3)
+            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,2)
         report=json.loads((self.root/'scorer_probe.json').read_text())
         self.assertFalse(report['passed'])
         self.assertFalse(report['checks']['deletion_lowers_actual_scorer_c'])
@@ -174,7 +189,7 @@ class ProbeContracts(unittest.TestCase):
             client.return_value.__enter__.return_value.post.side_effect=unrelated
             with self.assertRaisesRegex(RuntimeError,'mechanism probe failed'):
                 probe.execute(self.args('run'))
-            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,3)
+            self.assertEqual(client.return_value.__enter__.return_value.post.call_count,2)
         report=json.loads((self.root/'scorer_probe.json').read_text())
         self.assertFalse(report['checks']['valid_related_r_and_known_retention'])
         self.assertIsNone(report['observed']['omitted_omission'])

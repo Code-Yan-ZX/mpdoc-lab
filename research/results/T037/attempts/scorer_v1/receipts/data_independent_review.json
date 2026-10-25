@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "all_repackaged_near_duplicate_pairs_rechecked": true,
+    "author_audit_ready": true,
+    "exact_official_labels_and_one_based_evidence": true,
+    "full_disjoint_cohort": true,
+    "independent_all_normalized_bodies": true,
+    "independent_all_pdf_hashes_and_pagecounts": true,
+    "independent_score_blind_seed_replay": true,
+    "label_hash": true,
+    "manifest_hash": true,
+    "missing_text_and_images_do_not_imply_duplicate": true,
+    "native_text_unknown_preserved": true,
+    "official_license_declaration": true,
+    "official_one_based_documented": true,
+    "pinned_release_metadata_git_blobs": true,
+    "project_physical_pdfs": true,
+    "public_payload_no_evaluation_fields": true,
+    "reencoded_scan_synthetic": true,
+    "repackaged_text_synthetic": true,
+    "selection_code_does_not_read_answers_or_scores": true,
+    "sha_disjoint_prior": true,
+    "single_multi_strata": true,
+    "source_ids_not_in_navigation_prompt": true,
+    "standing_evaluator_answer_inputs_nonfalsey": true,
+    "visual_fingerprints_complete": true
+  },
+  "counts": {
+    "all_pair_identity_comparisons": 7825,
+    "confirmation_questions": 48,
+    "independently_reparsed_pdfs": 182,
+    "interface_questions": 2,
+    "prior_physical_pdfs": 132,
+    "selected_questions": 50
+  },
+  "duplicate_matches": [],
+  "inputs_sha256": {
+    "/home/yzx/doct/artifacts/T037/data_manifest.jsonl": "ed8b016afc276e1193e69d14de7f4eabec85dc943fdafe8aa3af3d5c57b315bd",
+    "/home/yzx/doct/artifacts/T037/labels.jsonl": "c3dea2c34c01d7d6040690d2ffa678e0a4210b2ed0c2a503fa1d810072c73df0",
+    "/home/yzx/doct/artifacts/T037/official/LongDocURL_public_with_subtask_category.jsonl": "cf4497a6067f80cb915b1d6fe5d1a4ecd43fc99b35e9536a3f6594dcd224725f",
+    "/home/yzx/doct/artifacts/T037/official/hf_tree.json": "d03dcdd9429c13e30b04d0545e23181c633ce0786257afc612601c432b7ba18b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T037/data_audit.json": "af56febba3e77e01adf562335936e8b30baecf54319e9c8ea457c7dd56592b56",
+    "/home/yzx/doct/mpdoc-lab/research/results/T037/data_feasibility.json": "df6e4eb19f77458069c7f65c1493110908b02064a51813a4027b845dfaaf03dd",
+    "/home/yzx/doct/mpdoc-lab/src/t037/data.py": "3e9bd5218b6745f517cb9f143725c846afbbc0017d604bbe843667fea5687d5a"
+  },
+  "limitations": [
+    "Frozen title/body/page/image thresholds are conservative identity heuristics, not proof that every possible derivative is absent.",
+    "Low-contrast and failed renders are excluded from visual matches, never interpreted as duplicate or as evidence absence.",
+    "Official question IDs encode construction ranges; navigation prompt excludes those IDs.",
+    "Content/visual derivative checks were re-run from frozen fingerprints; every physical SHA/page count/normalized body was independently recomputed."
+  ],
+  "model_calls": 0,
+  "native_text": {
+    "unknown_pages": 379,
+    "zero_native_word_document_ids": []
+  },
+  "official_answer_types": {
+    "float": 1,
+    "int": 4,
+    "list": 22,
+    "str": 23
+  },
+  "passed": true,
+  "reviewer": "independent_selector_agent_not_data_author",
+  "seconds": 211.55051271803677,
+  "status": "PASS",
+  "visual_status": {
+    "low_contrast": 895,
+    "valid": 3483
+  }
+}

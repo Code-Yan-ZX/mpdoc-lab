@@ -88,6 +88,17 @@ class SummaryContracts(unittest.TestCase):
             report = runner.execute(self.plan_path,mode='run',workers=workers,abort=abort)
             return report,mock.post.call_count
 
+    def test_v2_plan_filename_uses_separate_matching_freeze(self):
+        target=self.root/'preparation_v2_plan.json'
+        target.write_bytes(self.plan_path.read_bytes())
+        (self.root/'preparation_v2_freeze.json').write_bytes((self.root/'preparation_freeze.json').read_bytes())
+        (self.root/'preparation_freeze.json').unlink()
+        with patch('httpx.Client') as client:
+            result=runner.execute(target,mode='check',workers=2)
+            self.assertFalse(result['api_allowed'])
+            self.assertEqual(result['pending'],1)
+            client.assert_not_called()
+
     def test_exact_reference_payload_and_literal_summary_prefix(self):
         job = self.jobs[0]
         expected = dict(model='docmemo-model',max_tokens=2048,temperature=.1,top_p=.001,seed=job['seed'],

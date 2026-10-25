@@ -23,6 +23,7 @@ import time
 
 from src.t037.common import ART, OUT, ROOT, append, digest, encoded, rows, sha
 from src.t037.prepare import prefix, tokenizer
+from src.t037.runner import freeze_path
 from src.t037 import runtime
 
 
@@ -108,7 +109,7 @@ def load_inputs(plan_path, workers):
     if type(cfg.get('max_num_seqs')) is not int or not workers <= cfg['max_num_seqs'] <= 2:
         raise ValueError('Summary workers exceed the frozen service sequence capacity')
     root = runtime.output_directory(plan_path, cfg)
-    frozen = json.loads(plan_path.with_name('preparation_freeze.json').read_text())
+    frozen = json.loads(freeze_path(plan_path).read_text())
     bound = {Path(name).resolve() for name in frozen.get('sources', {})}
     required = {Path(__file__).resolve(), ROOT/'src/t037/prepare.py', ROOT/'src/t037/common.py',
                 ROOT/'src/t037/runtime.py', ROOT/'src/t037/runner.py'}

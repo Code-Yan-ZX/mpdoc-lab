@@ -170,6 +170,69 @@ class DriverContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'hashes differ from the data audit'):
             driver.prerequisites()
 
+    def test_v2_final_plan_keeps_phase_history_and_original_budgets(self):
+        for split in ('interface','confirm'):
+            save(self.art/split/'plan.json',dict(config=dict(page_budget=8,nav_max_tokens=8192,final_max_tokens=8192)))
+        options=dict(scorer_phase='v2_summary_only',scorer_probe_expected_calls=2,study_scorer_probe_hard_cap=5,
+                     prior_scorer_attempt_manifest='/fixed/archive.json')
+        instance=driver.Driver.__new__(driver.Driver)
+        with patch.object(instance,'command'),patch.object(driver,'v2_settings',return_value=options):
+            instance.build_plans()
+        for split in ('interface','confirm'):
+            config=json.loads((self.art/split/'plan.json').read_text())['config']
+            self.assertEqual(config['scorer_probe_expected_calls'],2)
+            self.assertEqual(config['study_scorer_probe_hard_cap'],5)
+            self.assertEqual(config['page_budget'],8)
+            self.assertEqual(config['nav_max_tokens']+config['final_max_tokens'],16384)
+
+    def test_v2_gpu_ledger_guard_requires_unchanged_v1_prefix(self):
+        from .runtime import verify_prior_ledgers
+        receipts={}
+        for filename in ('prep_gpu_sessions.jsonl','service_sessions.jsonl'):
+            original=self.out/filename;original.write_bytes(b'original-record\n')
+            snapshot=self.art/('archived_'+filename);snapshot.write_bytes(original.read_bytes())
+            receipts[str(original)]=dict(path=str(snapshot),sha256=sha(snapshot))
+        manifest=self.art/'archive.json';save(manifest,dict(receipts=receipts))
+        config=dict(scorer_phase='v2_summary_only',prior_scorer_attempt_manifest=str(manifest),
+                    prior_scorer_attempt_manifest_sha256=sha(manifest))
+        verify_prior_ledgers(self.out,config)
+        with (self.out/'service_sessions.jsonl').open('ab') as handle:handle.write(b'new-v2-record\n')
+        verify_prior_ledgers(self.out,config)
+        (self.out/'service_sessions.jsonl').write_bytes(b'')
+        with self.assertRaisesRegex(ValueError,'reset or rewritten'):
+            verify_prior_ledgers(self.out,config)
+
+    def test_v2_adopts_all_existing_jobs_and_leaves_v1_plan_unchanged(self):
+        image=self.art/'original.png';image.write_bytes(b'original-pixels')
+        jobs=self.art/'summary_jobs.jsonl'
+        jobs.write_bytes(b''.join(json.dumps(dict(job_id=i)).encode()+b'\n' for i in range(1500)))
+        plan=self.out/'preparation_plan.json'
+        save(plan,dict(experiment='T037_PREP',config=dict(page_budget=8),jobs_path=str(jobs),jobs_sha256=sha(jobs),summary_job_count=1500))
+        frozen=self.out/'preparation_freeze.json'
+        save(frozen,dict(plan_sha256=sha(plan),sources={},resources={str(jobs):sha(jobs),str(image):sha(image)}))
+        index=self.out/'summary_job_index.json';save(index,dict(jobs=1500))
+        receipts={}
+        for source in (plan,frozen,index):
+            snapshot=self.art/('archived_'+source.name);snapshot.write_bytes(source.read_bytes())
+            receipts[str(source)]=dict(path=str(snapshot),sha256=sha(snapshot))
+        manifest=self.art/'manifest.json';save(manifest,dict(receipts=receipts))
+        prior=self.out/'scorer_probe_prior_attempts.json';save(prior,dict(attempts=[]))
+        options=dict(scorer_phase='v2_summary_only',scorer_probe_expected_calls=2,study_scorer_probe_hard_cap=5,
+                     prior_scorer_attempt_manifest=str(manifest),prior_scorer_attempts_path=str(prior))
+        original_sha=sha(plan)
+        with patch.object(driver,'v2_settings',return_value=options),patch.object(driver,'prior_phase_gate'):
+            driver.adopt_summary_jobs()
+        adopted=json.loads((self.out/'preparation_v2_plan.json').read_text())
+        self.assertEqual(sha(plan),original_sha)
+        self.assertEqual(adopted['jobs_sha256'],sha(jobs))
+        self.assertEqual(adopted['config']['scorer_probe_expected_calls'],2)
+        receipt=json.loads((self.out/'summary_jobs_v2_adoption.json').read_text())
+        self.assertEqual(receipt['rerendered_pages'],0)
+        image.write_bytes(b'changed')
+        with patch.object(driver,'v2_settings',return_value=options),patch.object(driver,'prior_phase_gate'):
+            with self.assertRaisesRegex(ValueError,'job/image/resource changed'):
+                driver.adopt_summary_jobs()
+
     def test_cleanup_only_signals_owned_child(self):
         instance=driver.Driver.__new__(driver.Driver)
         process=type('Process',(),dict(pid=123,poll=lambda self:None))()

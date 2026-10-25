@@ -1,0 +1,34 @@
+{
+  "author": "external_data independent method reviewer; no v2 model outputs observed",
+  "cases": [
+    "v2_retained",
+    "v2_omitted"
+  ],
+  "decoding": {
+    "max_tokens": 8192,
+    "native_thinking": false,
+    "temperature": 0.6,
+    "top_p": 0.95
+  },
+  "domain": "fictional literary work structure; unrelated to equipment inspection and temperature rubric example",
+  "fixture_id": "independent_literary_structure_v2_20261025",
+  "formal48_labels_or_predictions_used": false,
+  "gate": {
+    "known_c_in_unit_interval": true,
+    "minimum_related_r": 0.5,
+    "omission_order": "r_omitted*(1-c_omitted) > r_retained*(1-c_retained)",
+    "retention_order": "c_omitted < c_retained"
+  },
+  "model": "docmemo-model",
+  "omitted_relation_note": "The omitted summary keeps the novel/chapter topic but does not state or imply the chapter count37.",
+  "omitted_summary": "The Amber Atlas is a fictional novel organized into chapters.",
+  "physical_call_cap": 2,
+  "purpose": "Single preformal semantic-interface calibration on fresh synthetic content; not benchmark QA or evidence repair certification.",
+  "question": "Find source clues about the chapter count of the fictional novel.",
+  "retained_entailment_note": "The source and retained paraphrase identify the same fictional novel and exactly37 chapters; digits are paraphrased as words.",
+  "retained_summary": "There are thirty-seven chapters in the made-up novel The Amber Atlas.",
+  "seed": 2026103701,
+  "selection_rule": "Fixed independently before v2 calls; no choosing variants after observing v2 output.",
+  "source_clue": "The fictional novel The Amber Atlas consists of 37 chapters.",
+  "stop_rule": "This fixture and the prompt are frozen before the two new calls. If v2 fails, stop this current scorer recipe; no v3 or new variants after outputs."
+}

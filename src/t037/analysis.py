@@ -347,7 +347,10 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
                        for row in summary_ends.values()),
                   summary_cap=len(summary_starts) <= 1500,
                   synthetic_scorer_probe_passed=probe is not None and probe['passed']
-                       and probe['physical_requests']==3,
+                       and probe['physical_requests']==2 and probe['prior_physical_requests']==3
+                       and probe['study_physical_requests']==5 and probe['historical_controls_passed'],
+                  study_qwen_cap=probe is not None and summary_path.exists()
+                       and study_calls+prior+len(summary_starts)+probe['study_physical_requests']<=1805,
                   offline_receipts_complete=receipt_paths_complete and type(expected_summaries) is int
                        and expected_summaries >= 50 and len(summary_starts) == expected_summaries,
                   absolute_deadline=all(type(event.get('unix')) in (int, float)
@@ -377,11 +380,14 @@ def costs(plan, plan_hash, output, public_output, results, study_root=ART):
                 offline_summary_requests=len(summary_starts) if summary_path.exists() else None,
                 offline_summary_usage=(usage_summary(row.get('usage') for row in summary_ends.values())
                                        if summary_path.exists() else None),
-                offline_scorer_probe_requests=probe['physical_requests'] if probe else None,
+                offline_scorer_probe_requests=probe['study_physical_requests'] if probe else None,
+                current_scorer_probe_requests=probe['physical_requests'] if probe else None,
+                prior_scorer_probe_requests=probe['prior_physical_requests'] if probe else None,
+                prior_scorer_probe_attempts=probe['prior_attempts'] if probe else None,
                 offline_scorer_probe_usage=usage_summary(probe['usage']) if probe else None,
                 offline_scorer_probe_seconds=probe['request_seconds'] if probe else None,
                 offline_scorer_probe_receipt_sha256=probe['receipt_sha256'] if probe else None,
-                study_physical_qwen_requests=(study_calls+prior+len(summary_starts)+probe['physical_requests']
+                study_physical_qwen_requests=(study_calls+prior+len(summary_starts)+probe['study_physical_requests']
                      if summary_path.exists() and probe else None),
                 study_physical_qwen_usage=(usage_summary(study_generation_usages+
                      [row.get('usage') for row in summary_ends.values()]+probe['usage'])

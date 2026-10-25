@@ -109,6 +109,25 @@ def load_runtime_plan(path, *, require_frozen=True):
     return plan, __import__('hashlib').sha256(path.read_bytes()).hexdigest()
 
 
+def verify_prior_ledgers(output, config):
+    """V2 appends to the exact v1 GPU history; no phase can reset its cost."""
+    if config.get('scorer_phase') != 'v2_summary_only':
+        return
+    from src.t037.runner import sha
+    output = Path(output).resolve()
+    manifest_path = Path(config['prior_scorer_attempt_manifest'])
+    if sha(manifest_path) != config.get('prior_scorer_attempt_manifest_sha256'):
+        raise ValueError('Prior scorer archive manifest changed')
+    manifest = json.loads(manifest_path.read_text())
+    for filename in ('prep_gpu_sessions.jsonl', 'service_sessions.jsonl'):
+        path = output / filename
+        snapshot = manifest.get('receipts', {}).get(str(path))
+        if not isinstance(snapshot, dict) or sha(snapshot['path']) != snapshot.get('sha256'):
+            raise ValueError('Missing or changed archived GPU ledger')
+        if not path.read_bytes().startswith(Path(snapshot['path']).read_bytes()):
+            raise ValueError('Global GPU ledger was reset or rewritten across scorer phases')
+
+
 def output_directory(plan_path, config=None):
     if config is None:
         config = json.loads(Path(plan_path).read_text()).get('config', {})
@@ -140,6 +159,7 @@ def serve(plan_path):
     ART.mkdir(parents=True, exist_ok=True)
     with (output / '.service.lock').open('a') as service_lock:
         fcntl.flock(service_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        verify_prior_ledgers(output, config)
         occupied, unknown = session_totals(output / 'service_sessions.jsonl')
         if unknown:
             raise RuntimeError('Unsettled T037 GPU session; inspect ownership and cost before restarting')

@@ -109,6 +109,20 @@ class RunnerContracts(unittest.TestCase):
         self.assertNotIn(b'arm', body)
         self.assertEqual(len({encoded(runner.build_final_request(self.case, [1, 2], 'SHARED', self.config)) for a in 'BCD'}), 1)
 
+    def test_shared_retention_prompt_binds_only_input_summary_without_schema_or_decode_change(self):
+        prompt=runner.SHARED_INSTRUCTION
+        self.assertIn('ONLY the literal INPUT.pages',prompt)
+        self.assertIn('source_valid, r, the question, other pages, and your generated overview do NOT count',prompt)
+        self.assertIn('A shared topic alone gives c=0',prompt)
+        self.assertIn('Semantic paraphrases can retain facts',prompt)
+        self.assertIn('keys overview, pages, units',prompt)
+        self.assertEqual(prompt.count('One rubric-only contrast:'),1)
+        self.assertNotIn('Amber Atlas',prompt)
+        self.assertNotIn('supervisor signature',prompt)
+        request=runner.build_navigation_request(self.case,'shared_navigation',self.config)
+        self.assertEqual((request['max_tokens'],request['temperature'],request['top_p']),(8192,.6,.95))
+        self.assertEqual(request['seed'],self.case['seed'])
+
     def test_draft_check_never_calls_api_and_run_requires_freeze(self):
         save(self.path, self.plan)
         with patch('httpx.Client') as client:
