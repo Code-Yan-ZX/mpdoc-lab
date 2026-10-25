@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "experiment": "T039_HEADROOM",
+  "kind": "independent_reader_grader_code_CPU_review",
+  "status": "PASS_CODE_REQUIRES_ACTUAL_REQUEST_PREFLIGHT",
+  "passed": true,
+  "review_completed_unix": 1792952159.624124,
+  "checks": {
+    "unchanged_T035_reader_prompt_and_empty_overview_native_document_text": true,
+    "same_full_original150dpi_images_page_count_order_and_common_context_budget": true,
+    "B39101_R_O39102_native_thinking_false_no_GT_arm_or_certificate_in_prompt": true,
+    "exact_complete_payload_SHA_alias_including_seed_images_and_page_labels": true,
+    "unresolved_neutral_or_already_supported_O_reuses_R_physical_response": true,
+    "fixed48formal_B_R_O_144logical_and2interface_B_R_4logical_no_drop": true,
+    "source_C_and_swap_P_gates_at_least4_before_preparing_requests": true,
+    "single_concurrency_owned_exact_plan_freeze_service_and_cumulative_GPU_time": true,
+    "durable_request_before_HTTP_exact_wire_raw_before_parse": true,
+    "formal_physical_once_only144cap_failed_execution_retained_as_incorrect_overlay": true,
+    "unknown_HTTP_never_automatically_retried_or_resumed": true,
+    "smoke_total6_physical_and_separate_global2technical_retries_only_known_settled_failures": true,
+    "unique_answer_or_not_answerable_stop_HTTP200_query_update_mixed_rejected": true,
+    "smoke4_normal_formats_and4_valid_standing_judgments_gate_formal_irrespective_of_accuracy": true,
+    "same_standing_evaluator_SHA_prompt_gpt6luna_add_notanswerable_512tokens_temp0": true,
+    "native_scalar0_negative0_and_entire_ordered_flat_list_to_truthy_judge_text": true,
+    "judge_shared148cap_with_interface4_and_formal144_no_SDK_retries": true,
+    "exact_physical_response_and_complete_GT_question_identity_judge_reuse": true,
+    "invalid_or_length_or_swallowed_error_score0_does_not_count_valid_incorrect_judgment": true,
+    "reader_and_judge_total_wall_alarms_and_absolute_deadline_no_complete_after_deadline": true,
+    "phase_freeze_binds_exact_reader_runtime_freeze_and_all_grading_inputs": true,
+    "source_and_test_hashes_stable_across_independent_CPU_runs": true
+  },
+  "unresolved_material_code_findings": [],
+  "resolved_findings": [
+    {
+      "id": "reader_mixed_terminal",
+      "problem": "answer+query_update was accepted as normal",
+      "resolution": "Any query_update tag is rejected; regression and independent probe PASS"
+    },
+    {
+      "id": "reader_smoke_retry_count",
+      "problem": "Six-total smoke calls alone allowed more than two retries on first failed payload",
+      "resolution": "Separate global two-retry allowance enforced before dispatch and journal replay; independent third-retry-below-six probe PASS"
+    },
+    {
+      "id": "grader_total_deadline",
+      "problem": "Per-operation SDK timeout accepted a fake slow reply after absolute deadline",
+      "resolution": "Main-thread total wall alarm plus late-wire and final-completion deadline rejection; independent fake slow request now unknown/nonretriable"
+    },
+    {
+      "id": "grader_reader_freeze_binding",
+      "problem": "Grading phase did not snapshot exact reader freeze bytes",
+      "resolution": "Exact reader_plan_freeze included in phase input hashes; replaced-freeze test PASS"
+    }
+  ],
+  "tests": {
+    "repository_synthetic_tests_passed": 74,
+    "independent_boundary_probes_passed": 8,
+    "total_passed": 82,
+    "CPU_receipt_path": "/home/yzx/doct/artifacts/T039/headroom/audits/runtime_runner_reader_grader_cpu_receipt.json",
+    "CPU_receipt_sha256": "b081c385656580ec84bc87f5b0b2a923fed12a13ff8004a87e217afd68c73d01",
+    "independent_probe_path": "/home/yzx/doct/artifacts/T039/headroom/audits/runtime_runner_reader_grader_checks.py",
+    "independent_probe_sha256": "bab0870b9996d73cb91ce8d893d88ba6dcd17a95889942787d49a850640058a7"
+  },
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_reader.py": "5b9197821da6c07bc821e08a190cee8819315ab34e826b2f27f53eb4b108b94b",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_headroom_reader.py": "84b92a1a8c28439b735730b99e11a8de48f67db323a810714ba6d1d8ca7b18dd",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_grade.py": "a990472189719c89e3eb558314b4298deb90bd26e49e1e9f5ce5a5e005687cfe",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_headroom_grade.py": "766e6379643458fe05deb554d6b0c4574269ab8af7d82c11a221e439d0ca1a42",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_prepare.py": "db450de3cba521b7b9f32420d06d51a45e46153b6f6847a5b8610c6c7f5f0bc5",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_retrieve.py": "e9f4a855cbf5bb4efd596afc8abc71568f1be6cdbcbc50b6cd0a81f89da0a2c1",
+    "/home/yzx/doct/mpdoc-lab/src/t039/headroom_runtime.py": "06954ee3dcb197e1f9b4987228b9b4e4357de7d96665ab82a338f7030e5eb05f",
+    "/home/yzx/doct/mpdoc-lab/src/t035/runner.py": "bd9f9f2850fdcaf12e80c8557bb530950e6944cb636130f94052f405ae3ab926",
+    "/home/yzx/doct/mpdoc-lab/evaluation/evaluate_responses.py": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T039_reader_headroom.md": "c49c94ca5f477c262808d9801bc5a884f18b1bba8c054f06444e4c0cd6371dda"
+  },
+  "reader_rules_sha256": "cbe5e239c98afbaad49786713003d98666f5141d741533c25ecea21be9be0a41",
+  "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+  "actual_reader_plan_or_real_payloads_reviewed": false,
+  "pending_actual_preflight": [
+    "After frozen all-page retrieval, recompute actual P and stop ifP<4 before any QA.",
+    "Bind actual complete144formal+4interface logical manifest and exact full-payload physical aliases.",
+    "Measure every actual original image/input using the fixed local tokenizer/processor; no image removal/shrinking/cohort replacement on budget failure.",
+    "Freeze actual reader_plan, resources and exact code before owned service; runtime performs full model/resource SHA once and fresh localGPU1 memory/port check.",
+    "Only valid four-reader/four-standing-judge smoke receipts permit any formal request."
+  ],
+  "review_operations": {
+    "real_QA_outputs_opened": false,
+    "retrieval_rankings_opened": false,
+    "peer_raw_source_reviews_opened": false,
+    "real_model_calls": 0,
+    "real_API_calls": 0,
+    "GPU_queries": 0,
+    "real_encoder_or_service_launches": 0,
+    "model_weight_bytes_rehashed": 0
+  },
+  "limitations": [
+    "Source code and synthetic CPU transport checks establish implementation controls, not scientific efficacy or QA correctness.",
+    "Actual request preflight is still required; this metadata does not itself authorize a launch.",
+    "Agent engineering/review effort is nonzero; token/money usage not exposed by this session."
+  ]
+}
