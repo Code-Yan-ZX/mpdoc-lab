@@ -1,0 +1,65 @@
+{
+  "activity": {
+    "encoder_or_service_launches": 0,
+    "model_or_API_calls": 0,
+    "peer_semantic_source_review_files_read": false,
+    "real_GPU_queries": 0,
+    "real_process_signals": 0,
+    "source_edits": false
+  },
+  "agent": "/root/external_data",
+  "checked_controls": {
+    "child_group_release_includes_remaining_workers": true,
+    "fixed_14400_gpu_seconds": true,
+    "fixed_at_most_86400_absolute_interval": true,
+    "large_hash_before_fresh_gpu_snapshot": true,
+    "last_worker_receipt_detects_settled_ledger_truncation": true,
+    "post_snapshot_small_source_plan_freeze_recheck": true,
+    "prelaunch_port_8039_and_4gib_reserve": true,
+    "private_pid_start_ticks_pgid_sid_command_identity_checks": true,
+    "release_reserve_60_seconds": true,
+    "runtime_4gib_free_guard": true,
+    "shared_flock_prevents_parallel_wrappers": true,
+    "single_fixed_shared_encoder_service_ledger": true,
+    "stop_no_pid_only_signals": true,
+    "unresolved_start_blocks_relaunch": true
+  },
+  "findings": [
+    {
+      "id": "HR-R1",
+      "location": "headroom_runtime.load_plan",
+      "priority": "P1",
+      "problem": "Nonempty resources membership does not require the actual reader or encoder model files. A valid synthetic plan containing only gate plus provenance text was accepted with zero Qwen model resources. The comment claiming all model weights are mandatory overstates enforcement.",
+      "requested_resolution": "Enforce a bound model inventory with exact required-file coverage, or supply and independently review a mandatory plan-builder completeness prerequisite before launch.",
+      "status": "OPEN_OWNER_NOTIFIED"
+    },
+    {
+      "id": "HR-R2",
+      "location": "headroom_runtime.session_totals",
+      "priority": "P2",
+      "problem": "start unix=100 then end unix=99 with occupied_seconds=0 and process_group_released=true was accepted as settled zero; chronology is not validated.",
+      "requested_resolution": "Reject backward end/start and event order, retaining malformed ledgers as blocked; reject nonfinite cumulative sums.",
+      "status": "OPEN_OWNER_NOTIFIED"
+    }
+  ],
+  "handoff": "Both findings sent to runtime owner and ROOT. ROOT authorized moving to independent positive source certification while owner resolves implementation.",
+  "limitations": [
+    "This review has no actual frozen headroom execution plan, encoder implementation or plan-builder completeness audit yet; those remain prelaunch prerequisites.",
+    "No real process ownership cleanup, GPU availability, vLLM startup or reader/encoder behavior was exercised.",
+    "Ledger external deletion of both history and receipt is not protected by cryptographic storage; no such action was performed."
+  ],
+  "reviewed_sources_sha256": {
+    "src/t039/headroom_runtime.py": "571a1a78bd477772ffbbc02fbea8a2f8769150bd5d0df324909e02044aa21474",
+    "src/t039/test_headroom_runtime.py": "c0a56071ef4b7c72ecc764f21bb7404c430bcb307551307cbda3f3c4a86237bd"
+  },
+  "reviewer_id": "external_data",
+  "status": "CHANGES_REQUESTED_NO_LAUNCH_APPROVAL",
+  "tests": {
+    "command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest src.t039.test_headroom_runtime -v",
+    "failed": 0,
+    "passed": 25,
+    "reported_elapsed_seconds": 0.124,
+    "scope": "synthetic CPU tests only; all child/GPU/signal operations mocked"
+  },
+  "timestamp_utc": "2026-10-25T17:40:13.042872+00:00"
+}
