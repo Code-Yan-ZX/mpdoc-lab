@@ -75,9 +75,13 @@ def compare_float(left, right):
     return math.isclose(float(left), float(right), rel_tol=0, abs_tol=1e-12)
 
 
+def hist(case):
+    return int(case.get("historical_score", case.get("evaluation_only", {}).get("historical_score")))
+
+
 def numerical_diagnosis(cases, score, arm):
-    old_wrong = [c for c in cases if c["historical_score"] == 0]
-    old_right = [c for c in cases if c["historical_score"] == 1]
+    old_wrong = [c for c in cases if hist(c) == 0]
+    old_right = [c for c in cases if hist(c) == 1]
     rescues = [c for c in old_wrong if score[c["sample_id"], "A"] == 0
                and score[c["sample_id"], arm] == 1]
     harms = [c["sample_id"] for c in old_right if score[c["sample_id"], arm] == 0]
@@ -121,7 +125,7 @@ def analyze(output=OUT):
     cases = plan["cases"]
     assert len(cases) == 32 and len({c["sample_id"] for c in cases}) == 32
     assert len({c["pdf_sha256"] for c in cases}) == 32
-    assert Counter(c["historical_score"] for c in cases) == {0: 16, 1: 16}
+    assert Counter(hist(c) for c in cases) == {0: 16, 1: 16}
     expected = {(c["sample_id"], a) for c in cases for a in ARMS}
     by_id = {c["sample_id"]: c for c in cases}
     result, judgments = {}, {}
@@ -152,8 +156,8 @@ def analyze(output=OUT):
     numerical_gates = {}
     for arm in ARMS:
         aggregates[arm] = dict(correct=sum(score[c["sample_id"], arm] for c in cases),
-                               historical_correct_retained=sum(score[c["sample_id"], arm] for c in cases if c["historical_score"] == 1),
-                               historical_wrong_correct=sum(score[c["sample_id"], arm] for c in cases if c["historical_score"] == 0),
+                               historical_correct_retained=sum(score[c["sample_id"], arm] for c in cases if hist(c) == 1),
+                               historical_wrong_correct=sum(score[c["sample_id"], arm] for c in cases if hist(c) == 0),
                                execution_failure_ids=[c["sample_id"] for c in cases if result[c["sample_id"], arm]["execution_status"] == "failed"])
         assert analysis["aggregate"]["arms"][arm]["correct"] == aggregates[arm]["correct"]
         assert analysis["aggregate"]["arms"][arm]["n"] == 32
@@ -188,6 +192,10 @@ def analyze(output=OUT):
                 expected_hash = expected_hash["sha256"] if isinstance(expected_hash, dict) else expected_hash
                 assert sha(path) == expected_hash, str(path)
                 frozen_count += 1
+    protected = read(output / "protected_scientific_assets.json")
+    for protected_path, expected_hash in protected.items():
+        assert sha(protected_path) == expected_hash, protected_path
+    assert len(protected) == 159
     # Independent original-pixel and budget checks on the fixed plan.
     prepared = read(output / "prepared.json")
     original = {c["sample_id"]: c["model_input"] for c in prepared["cases"]}
@@ -298,7 +306,7 @@ def analyze(output=OUT):
             assert isinstance(entry["evidence_note"], str) and entry["evidence_note"].strip()
             assert entry["reviewed_pages"] and set(entry["reviewed_pages"]).issubset(by_id[key[0]]["pages_for_qa"])
             if entry["verified_reading_repair"]:
-                assert by_id[key[0]]["historical_score"] == 0 and score[key[0], "A"] == 0 and score[key] == 1
+                assert hist(by_id[key[0]]) == 0 and score[key[0], "A"] == 0 and score[key] == 1
                 assert entry["source_images_reviewed"] and entry["same_question_scope"]
                 assert not entry["solely_format_change"] and not entry["answer_leakage"]
                 assert all(result[key[0], arm]["execution_status"] == "success" for arm in ("A", key[1]))
@@ -326,7 +334,8 @@ def analyze(output=OUT):
                 independently_recomputed_numerical_gates=numerical_gates,
                 source_gate_audit=source_gate_audit, decision=expected_decision,
                 source_gate_note="Existing qualitative review classifications were audited against the score/plan constraints; no new benchmark labels were assigned.",
-                frozen_source_resource_checks=frozen_count, plan_image_occurrences_checked=input_checks,
+                frozen_source_resource_checks=frozen_count, protected_old_scientific_assets_checked=len(protected),
+                plan_image_occurrences_checked=input_checks,
                 generation=generation, prior_generation=prior, study_generation_requests=generation_total,
                 judge_requests=len(judge_starts), judge_usage=judge_usage, owned_gpu_occupied_seconds=seconds,
                 output_sha256={str(p):sha(p) for p in (output/"plan.json", output/"analysis.json", output/"judgments.jsonl", output/"requests.jsonl", output/"judge_requests.jsonl")},

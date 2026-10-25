@@ -1,0 +1,217 @@
+{
+  "plan_sha256": "c48a7d97de760070303b0d2eccd7ad7921643290619de3d668d81a7979c6b752",
+  "reviewer": "/root",
+  "review_type": "Qualitative source/trace attribution by an agent; no replacement benchmark scoring or independent human labels.",
+  "model_api_calls": 0,
+  "gpu_calls": 0,
+  "reviews": [
+    {
+      "sample_id": "mmlb-0628",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Source Figure 5 has green predicted B; Figure 6 visibly strikes the original predictions in red for Examples 1, 3 and 4 and supplies green revisions, whereas Example 2 has green A without a struck correction. D completes with 2. A repeatedly considers 2 versus unanswerability, consumes all 8192 output tokens and has no terminal answer. Its frozen execution zero remains unchanged. This win cannot satisfy the both-normal-executions reading-repair requirement; the intervention may affect source use and stopping together. No purely formatting attribution is inferred. The automatic p19 first crop itself includes only the tail of Example 3 and Example 4; all original pages remain in overviews and other D crops are supplied.",
+      "reviewed_pages": [
+        9,
+        19
+      ],
+      "classification": "execution_completion_recovery_not_certified_reading_repair",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+          "sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/01_page19.png",
+          "sha256": "055723f3692ba95bfb0570985126565f301bf6fca55ad273fa9b7d90973e8897"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0628/D/00_page19.png",
+          "sha256": "d5f73c1a3f642ee8758b925f49a87f66ba023005d10393fa0519ecb184b04d60"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0628/D/01_page9.png",
+          "sha256": "92c9ff146cd2d9365b89b0ddcf78095c3824888e258dcb0ecd8febb78d50041a"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0628.json",
+          "sha256": "6ef9757e1e2e775c27928ddf701832dac5dc74cfbf91378ca5f00291307d3770",
+          "execution_status": "failed",
+          "finish_reason": "length",
+          "predicted_answer": ""
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0628.json",
+          "sha256": "fbda70b622d7ec01e8f86b831c011d345cbaa3e698de50310ce96523283bb997",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "2"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0106",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": true,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p23 left Skyskraperen photo and the actual D first crop preserve seven visible stemmed wine goblets: two on the left, two near the center, two right of center, and the partial goblet at the far right image boundary. Short straight-sided water tumblers are separate objects. The p25 Skyskraperen listing is also reviewed and does not supply a numeric count. A completes normally with 5; D completes normally with 7. The crop contains the full target photo and surrounding title, and D auxiliary text has no goblet count or derived answer. This is a source-supported same-scope visual enumeration repair; it does not identify which two objects A omitted or isolate resolution from the other fixed D input changes.",
+      "reviewed_pages": [
+        23,
+        25
+      ],
+      "classification": "source_supported_photographic_object_count_repair",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0106/00_page23.png",
+          "sha256": "241b83bbea6ca38c221a458cbe548a15c74d20460b8ea45dd70213d0a4a0b6a6"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0106/01_page25.png",
+          "sha256": "7b15935e039129fa7963dd6f65483339dc83ef3bc200020ec4564eba6f7d3743"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0106/D/00_page23.png",
+          "sha256": "1af671e874cd7208b4a2c2989aab7f63ed69fb6599164398f8f2dab7f58285be"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0106.json",
+          "sha256": "d241dfe752d5337ed11b67416965fca1886edd7f76678bddc740adce3e67f66b",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "5"
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0106.json",
+          "sha256": "c9bf8544d05925c9618282f9a1167388e26269f077666ae65bfbcaa7a57a9895",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "7"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0889",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": false,
+      "evidence_note": "All three panels, legend and colorbar survive in the actual D crop. In panel (c), aux. loss is the solid triangle curve, while naive finetune is dotted thin; the caption says confidence loss does better in this weak-to-strong comparison. A receives standing credit for finetune but its trace incorrectly calls the solid triangles finetune and misidentifies the aux. loss legend. D answers finetuning with the confidence loss. Across all six methods/panels, ground-truth finetuning in (a) reaches higher accuracy than weak-label aux. loss in (c), and the broad question does not specify supervision/compute comparison. Thus neither the standing A credit nor the D loss establishes correct versus incorrect legend reading by itself; D appears to use the narrower caption/panel-c comparison. Keep both scores and flag scope ambiguity, without relabeling or rerunning.",
+      "reviewed_pages": [
+        14
+      ],
+      "classification": "comparison_scope_and_legend_ambiguity_not_a_clean_reading_loss",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0889/00_page14.png",
+          "sha256": "4ebf204f97f7718b4e3da44f088f63f2c047eaad05d1e44d295cdbf8564b00a2"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0889/D/00_page14.png",
+          "sha256": "04a869c84db8fa12ac7b43ccbf4ccf2bb425f576a1fcc4c7a8f79cfbd3921e4c"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0889.json",
+          "sha256": "a1739d822eee06ba713da9b02ceb9fcba8f0f9cbecb04f17c8448a468119198c",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetune"
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0889.json",
+          "sha256": "588a5cd0fb6786b104d5de6686097a86e575fa49bf27fa9a916107f470b11869",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetuning with the confidence loss"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0194",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p4 visibly contains the traditional gate photo with the Qinghuayuan inscription; it remains recognizable in the actual D overview. p23 mentions the old gate area but has no gate photo; p34 is a map. All four automatic detail crops instead select overlapping p23 teaching-building text, so no detailed p4 gate photo is supplied. A answers 1 despite acknowledging the photo is not explicitly labeled Old Gate. D also sees the p4 photo but emphasizes the missing explicit identity, says the count cannot be determined, then outputs 0. This is not demonstrated failure to see the object: detail selection misses the target while final identity/scope handling changes. Whole-document wording cannot be certified from three supplied pages. Selection, resolution and final reasoning are not independently isolated; frozen standing loss remains unchanged.",
+      "reviewed_pages": [
+        23,
+        34,
+        4
+      ],
+      "classification": "automatic_detail_selection_miss_with_identity_and_global_scope_uncertainty",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/00_page23.png",
+          "sha256": "36b9a8b8c9edf20a258243ff98500d0959d4a3a2772beed867685ab5e1707d05"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/01_page34.png",
+          "sha256": "fe41cb4abaca2a0695687be551e00add4f17f919164692cdfea97c7dbc66f3c5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/02_page4.png",
+          "sha256": "398073743ac915e5bc91a2f6dd08959a22b7288cec7ba03fd173a4341371912c"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/overview/02_page4.png",
+          "sha256": "f9440e03e0d2d8755c2748d7d27ac7e313ab05ea1abedb514a11c6c60547b213"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/00_page23.png",
+          "sha256": "2b6bf78bdee7bbe26a25e64f3a11565031be6677420a3fc87a001adbeb170930"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/01_page23.png",
+          "sha256": "b0fdd5ccd9aad55c231516ba8ef3c03fa858e8bfe2ae9841edd277b04150d81c"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/02_page23.png",
+          "sha256": "eeab0606f752661c4cd930630128cd58dfdb370fcd37511e1003d6663974002e"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/03_page23.png",
+          "sha256": "d02af5f4703beebc70e745b5aa7fdde4ac994a3d337443029a932b094e054125"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0194.json",
+          "sha256": "1c31dab570c95fbfbd2606e4e37c010c6676bb7ff23dacd04ca224bbdd73eed4",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "1"
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0194.json",
+          "sha256": "09bb37c872e0ff348760c6b35116feae85fd6c3167c56b1a5d220e8ddf7ac725",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "0"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    }
+  ]
+}

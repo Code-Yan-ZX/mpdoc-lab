@@ -1,0 +1,238 @@
+{
+  "plan_sha256": "c48a7d97de760070303b0d2eccd7ad7921643290619de3d668d81a7979c6b752",
+  "reviewer": "/root/t035_grade_analysis",
+  "review_type": "Qualitative source/trace attribution by an agent; no replacement benchmark scoring or independent human labels.",
+  "model_api_calls": 0,
+  "gpu_calls": 0,
+  "reviews": [
+    {
+      "sample_id": "mmlb-0628",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p9 Figure 5 shows green predicted answer B; p19 Figure 6 visibly has red struck original predictions and green revisions for Examples 1, 3 and 4, while Example 2 has green A without a correction. C transcribes those source color/strike cues and returns 2. A consumed the 8192-token ceiling, repeatedly considered the same count 2 versus unanswerability, and never produced a terminal answer (finish_reason length). The paired gain therefore includes terminal execution completion; it cannot meet the registered clean-reading-repair gate requiring both executions to succeed. The evidence supports improved use of correction marks, but does not isolate that effect from stopping/reasoning behavior; solely_format_change is deliberately false rather than inferred from truncation.",
+      "reviewed_pages": [
+        9,
+        19
+      ],
+      "classification": "execution_completion_recovery_with_source_reading_support_not_certified_reading_repair",
+      "source_images": [
+        {
+          "page": 9,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+          "sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec"
+        },
+        {
+          "page": 19,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/01_page19.png",
+          "sha256": "055723f3692ba95bfb0570985126565f301bf6fca55ad273fa9b7d90973e8897"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0628.json",
+          "sha256": "6ef9757e1e2e775c27928ddf701832dac5dc74cfbf91378ca5f00291307d3770",
+          "execution_status": "failed",
+          "finish_reason": "length",
+          "predicted_answer": ""
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0628.json",
+          "sha256": "92d5a449e9d773faeb60f3bbaaef8226cc9966038a7255bb0cf2ecc66c60402b",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "2"
+        }
+      },
+      "oracle_annotation_sha256": "fa87b86f79c8d8790933facfe92a6c2644c3e8c863a458f53d5191d24e19fd59",
+      "C_local_text_sha256": "b817debff971d3368fe9935ec380cee4bfadb011d7821c00a89336941413fdff",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0141",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": true,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p14 right column clearly contains Radley Horton, Columbia University, and Patrick Kinney, Columbia University; original p15 left column contains Carlos Perez Garcia-Pando, Columbia University. The Chapter Authors heading and complete continued lists are preserved in C, without a supplied total or selected-author answer. A returns 2 and names only Kinney and Garcia-Pando, omitting the visible Horton row. C returns 3 and names all three, within the same Chapter Authors scope. Both A and C complete normally; this is a source-supported recovery of a missed affiliation row, rather than a terminal-format change.",
+      "reviewed_pages": [
+        14,
+        15
+      ],
+      "classification": "verified_missing_affiliation_row_reading_repair",
+      "source_images": [
+        {
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0141/00_page14.png",
+          "sha256": "2723819dda21fa1863886074db33f2c68120626acaadd09ecc4c1289c5cb357d"
+        },
+        {
+          "page": 15,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0141/01_page15.png",
+          "sha256": "647e87f9439555ef6ca24c367786f26545c5a7ce450fa263a79690899ad600c4"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0141.json",
+          "sha256": "b2d507f7b5544d4ae40e6844569a451ee610ec11b30a71eeed70a89546401b13",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "2"
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0141.json",
+          "sha256": "b833a9a40440a6358afad0e0cd797eded62cd3fb4b750e0be58f0bee5db22ef6",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "3"
+        }
+      },
+      "oracle_annotation_sha256": "ed5414548d2f4eed259bea30fb2b8a7a46bce488a2dff7a9806c53461a9b22b9",
+      "C_local_text_sha256": "d7c3239f019c8a9d4f81bdfa9f611fd830305e63c49e0a66784fde95453d5503",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0653",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": false,
+      "evidence_note": "Before inference, the original source and faithful C transcription already showed a doctorate in all three departments: p17 Economics lists Doctor of Philosophy under Research; p18 English lists PhD; p20 History explicitly says degrees by research and dissertation at both the MA and PhD levels. A preserves that source claim and answers that none lacks a PhD. C answers Department of History, despite quoting the explicit MA/PhD sentence in its own trace, because it narrows attention to the separate coursework-programme list containing Masters/Diplomas/Certificates. That scope does not establish absence of a research PhD. The fixed-score C win conflicts with the visible source/question presupposition and cannot certify a reading repair. Formal scores and dataset references remain untouched.",
+      "reviewed_pages": [
+        17,
+        18,
+        20
+      ],
+      "classification": "source_question_evaluator_conflict_and_coursework_scope_narrowing",
+      "source_images": [
+        {
+          "page": 17,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0653/00_page17.png",
+          "sha256": "cfa40958609b2c6ba155607c00ee3603e9b9fae7b3cb62a1d4010d61fed0c504"
+        },
+        {
+          "page": 18,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0653/01_page18.png",
+          "sha256": "aeed41d4c251acf71751cb881bf631bb5ea91bab0c0f68064350865ae531c0ff"
+        },
+        {
+          "page": 20,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0653/02_page20.png",
+          "sha256": "f7420c5cf7299d5e68813747458b4f1e211aa12e9809f01557a07c57d2757d42"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0653.json",
+          "sha256": "95f3f35b216a6427e726e29abfa015ef1ded3db6a70a33f2604b292a23c120fa",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "None of the listed departments (Economics, English Language and Literature, or History) fail to provide a PhD programme; all three offer it."
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0653.json",
+          "sha256": "7b899cf4cf3b77b78ca76b8d8bc473e18716db3f528f795e2f669a22875b5e01",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "Department of History"
+        }
+      },
+      "oracle_annotation_sha256": "66a170151bd23d9d361dfb2b7d37f53911af5983730e2d2f67975cf6748823ac",
+      "C_local_text_sha256": "fa6c98fabc2440fa070a610a23918164f02c1ada9f063c6c7f8ba137051c212a",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0889",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": false,
+      "evidence_note": "The original Figure 9 has panels a/b/c and six legend methods. Panel a ground-truth finetuning reaches the highest displayed accuracy (about 91%), while panel c confidence-loss/auxiliary-loss finetuning is the strongest in the narrower weak-to-strong comparison. C correctly acknowledges finetune g.t. in panel a but chooses the panel-c confidence-loss method as its final answer, following the caption sentence about that narrower setting. Thus the C loss is consistent with a comparison-scope/selection error after faithful text, not missing characters or an answer-format change. A final finetune receives the standing score, but its explanation also misidentifies panel-c curves; this review does not claim that the A rationale is fully faithful.",
+      "reviewed_pages": [
+        14
+      ],
+      "classification": "caption_panel_scope_narrowing_after_accurate_transcription",
+      "source_images": [
+        {
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0889/00_page14.png",
+          "sha256": "4ebf204f97f7718b4e3da44f088f63f2c047eaad05d1e44d295cdbf8564b00a2"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0889.json",
+          "sha256": "a1739d822eee06ba713da9b02ceb9fcba8f0f9cbecb04f17c8448a468119198c",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetune"
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0889.json",
+          "sha256": "f4e93f6a0396778edf7163ab1ae710e26ba40772aa5ad6a627033ea8730f3203",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetuning with the confidence loss (finetune with aux. loss)"
+        }
+      },
+      "oracle_annotation_sha256": "d09869c306a4ecfdbb1d19247f1998a7558055afd4805f2a6937bcd89adb41d5",
+      "C_local_text_sha256": "fa46c19e5ce99ca3e163ddfb20f744aa76178a306b37560bd0c624de114fa27f",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0435",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original physical p42 and C transcription both show the complete # imports block with line 1 %matplotlib inline and nine subsequent import/from-import statements. A explicitly excludes the notebook magic and returns 9. C explicitly counts %matplotlib inline as an additional import and returns 10. The transcription matches the original code and supplies no library count. This is a semantic category/counting regression after reading the same code block; it is neither evidence leakage nor a mere output-format difference.",
+      "reviewed_pages": [
+        42
+      ],
+      "classification": "semantic_counting_regression_magic_command_treated_as_import",
+      "source_images": [
+        {
+          "page": 42,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0435/00_page42.png",
+          "sha256": "81e135ed53817cdaa79c3dfbf7d6fa57b9d427e1e25711ec8c9b5f58ad4e012a"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0435.json",
+          "sha256": "435ce5dd0f4d12788a0a529761489d47eac81fe41d9a3cb2aa3c1306c22a0aec",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "9"
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0435.json",
+          "sha256": "83a8273d642eefb3892d37c53d87e520c5528165a7fc04bf1ce716507cf10301",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "10"
+        }
+      },
+      "oracle_annotation_sha256": "797a770fb6c269c90974fa85033df97ae9f653d69f344566325b23d5e873ef0e",
+      "C_local_text_sha256": "2dc13c1fd7d9c17613b0bcf61e0d3ea9d67eb63429fae038ad40ecd59a965a85",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    }
+  ]
+}

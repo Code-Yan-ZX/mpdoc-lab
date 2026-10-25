@@ -1,0 +1,954 @@
+{
+  "plan_sha256": "c48a7d97de760070303b0d2eccd7ad7921643290619de3d668d81a7979c6b752",
+  "status": "complete_all_frozen_difference_targets",
+  "review_type": "Qualitative source/trace attribution by agents; standing benchmark scores are unchanged. These are not independent human labels.",
+  "review_targets": 16,
+  "physical_cases": 11,
+  "model_api_calls": 0,
+  "gpu_calls": 0,
+  "components": [
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T035/mechanism_reviews/B_reviews.json",
+      "sha256": "20732f15d64b8ea62ef6eee4d25802b078f260825ed6d00bb4a543373cd23c97",
+      "reviewer": "/root/t035_runner"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T035/mechanism_reviews/C_reviews.json",
+      "sha256": "46e20b200c26a9bc4ee4383938f46e70ec87a92bf315e01795b30fa011f0b714",
+      "reviewer": "/root/t035_grade_analysis"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T035/mechanism_reviews/D_reviews.json",
+      "sha256": "b8883f5a11ba2435047822d235a0b42e150ca66ea2b20060ba88b9b8e0c8cba1",
+      "reviewer": "/root"
+    }
+  ],
+  "reviews": [
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "qualitative_count_reading_recovery_on_historical_correct_case",
+      "evidence_note": "原QA页8的Notification and Status Icons表保留13行双列（26项），页9保留14行双列（28项），B裁片均完整并保留小图标。A最终终答48，解释为24+24；B逐项列举并终答54，与源表项数吻合。该变化是可见表项枚举修复，非格式变化、非答案文本注入；但此题历史正确，严格不属于预注册old-wrong救回，不认证为训练救回。页10属于Control Panel示意，不能把所有UI图标无差别混入该两页Notification and Status Icons表。",
+      "final_traces": [
+        {
+          "answer": "48",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0089.json",
+          "sha256": "680d3024e2e4c5e0e6f3e7af8f3c7610a5c1045de0e5c470020d82628a536687",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "54",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0089.json",
+          "sha256": "bc634c46f861c85266e5d7d1990d2381f8cfe70c9dafa49e4fc387d0c5f7cf23",
+          "terminal_status": "success"
+        }
+      ],
+      "historical_score": 1,
+      "numerical_judge_unchanged": true,
+      "reviewed_pages": [
+        8,
+        9,
+        10
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": true,
+      "sample_id": "mmlb-0089",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 8,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0089/00_page8.png",
+          "role": "A_original_page",
+          "sha256": "43526197ba9a22cd78d80e26b112a511b158db8a02855be0a4bf598f4866f644"
+        },
+        {
+          "actually_viewed": true,
+          "page": 9,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0089/01_page9.png",
+          "role": "A_original_page",
+          "sha256": "f8b3b81732e528f4d5f18d31a9feb3c1b244a2504219ea346bb330437f6a3952"
+        },
+        {
+          "actually_viewed": true,
+          "page": 10,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0089/02_page10.png",
+          "role": "A_original_page",
+          "sha256": "5dcbd670a354f529670fa8e70193e5b34e05b7281bb406d0a93ed08a28721a37"
+        },
+        {
+          "actually_viewed": true,
+          "page": 8,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0089/B/00_page8.png",
+          "role": "B_detail",
+          "sha256": "a2cf2ece6ffa798132fa4398f72993ecb9ba577d06574ff34a11080848cee91d"
+        },
+        {
+          "actually_viewed": true,
+          "page": 9,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0089/B/01_page9.png",
+          "role": "B_detail",
+          "sha256": "93ec1ec01ffa0a004a82d0ca4fddbbfd852e0f1a8ca4b5a968d416b23a1cf4bb"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": false
+    },
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "verified_old_wrong_affiliation_enumeration_reading_repair",
+      "evidence_note": "原图页14的Chapter Authors名单右列明确列出Radley Horton, Columbia University及Patrick Kinney, Columbia University；页15左列另列Carlos Perez Garcia-Pando, Columbia University。B三个完整列裁片均保留所有作者/附属单位及Chapter Authors标题。A正常终答2，理由只列Kinney与Garcia-Pando，漏掉Horton；B正常终答3并列出三人。该old-wrong且并发A错/B对病例是源图可验证的遗漏修复，问题仍为chapter authors及同一附属单位范围，非纯格式变化、非GT答案注入。",
+      "final_traces": [
+        {
+          "answer": "2",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0141.json",
+          "sha256": "b2d507f7b5544d4ae40e6844569a451ee610ec11b30a71eeed70a89546401b13",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "3",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0141.json",
+          "sha256": "fad49aeddf318ccc094ac2df312e99795ae37050ac55630f541ece776dc88b12",
+          "terminal_status": "success"
+        }
+      ],
+      "historical_score": 0,
+      "numerical_judge_unchanged": true,
+      "reviewed_pages": [
+        14,
+        15
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": true,
+      "sample_id": "mmlb-0141",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0141/00_page14.png",
+          "role": "A_original_page",
+          "sha256": "2723819dda21fa1863886074db33f2c68120626acaadd09ecc4c1289c5cb357d"
+        },
+        {
+          "actually_viewed": true,
+          "page": 15,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0141/01_page15.png",
+          "role": "A_original_page",
+          "sha256": "647e87f9439555ef6ca24c367786f26545c5a7ce450fa263a79690899ad600c4"
+        },
+        {
+          "actually_viewed": true,
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0141/B/00_page14.png",
+          "role": "B_detail",
+          "sha256": "937e6f6974075fe43ef2cdb6ed791df727115dd43dc7e2e650e48633a590c253"
+        },
+        {
+          "actually_viewed": true,
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0141/B/01_page14.png",
+          "role": "B_detail",
+          "sha256": "cd1a21267e35d579fbbb6427af09e0c92bee0c51fead472589610419070c4dc7"
+        },
+        {
+          "actually_viewed": true,
+          "page": 15,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0141/B/02_page15.png",
+          "role": "B_detail",
+          "sha256": "ce915624664ef538363dcae9c2241a2b1603af72a5240218cb3a1f4532c2902c"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": true
+    },
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "ambiguous_steps_vs_functions_interpretation_change",
+      "evidence_note": "原QA页56/57及B完整USB节裁片呈现的是Load recipes等菜单功能和用途，并未给出编号操作程序。A终答Not answerable，明确理由是没有numbered sequence of steps；B终答9，明确把各menu option视为separate operation并相加。B能列出源菜单功能，但该0→1主要涉及把steps解释为functions的范围/语义选择，事前注释已记录该歧义。固定评分保持B=1，但不因此认证为真实视觉读取救回；无答案文本泄漏，非纯输出格式变化。",
+      "final_traces": [
+        {
+          "answer": "Not answerable",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0476.json",
+          "sha256": "7291a5678e88d8adaf51331f39a4228dccbe04a2d2aa3cff26b8de752d4e3e9a",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "9",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0476.json",
+          "sha256": "9a6000f6e72084e7edeefd376b968aa88894fa85cbb5683aa0a8466e8c390dc9",
+          "terminal_status": "success"
+        }
+      ],
+      "historical_score": 0,
+      "numerical_judge_unchanged": true,
+      "reviewed_pages": [
+        56,
+        57
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": false,
+      "sample_id": "mmlb-0476",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 56,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0476/00_page56.png",
+          "role": "A_original_page",
+          "sha256": "4487cbf3de6eacec45a75fdb80ac1d42bbd023700897b4805161b5a465f23281"
+        },
+        {
+          "actually_viewed": true,
+          "page": 57,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0476/01_page57.png",
+          "role": "A_original_page",
+          "sha256": "83d8332f3167395dabdde692e45807b7d36b7079c5bcd391c3a1e9345d218795"
+        },
+        {
+          "actually_viewed": true,
+          "page": 56,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0476/B/00_page56.png",
+          "role": "B_detail",
+          "sha256": "4c96be695ff8490fd7b872c844f5ca7913bfb0bb5b577362870fe8857db1dec3"
+        },
+        {
+          "actually_viewed": true,
+          "page": 57,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0476/B/01_page57.png",
+          "role": "B_detail",
+          "sha256": "cda00544f6ca8226bef9dbfd12ce9a5b36fb1267aa40af9c63d720b7a30d2201"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": false
+    },
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "cross_panel_method_scope_and_legend_specificity_change",
+      "evidence_note": "原图和B实际裁片均保留Figure9全部三panel、六种方法图例、曲线、colorbar及完整caption；未见先前MuPDF警告损坏目标图。A最终泛称finetune被固定评分接受，但其解释把(c)实线三角的aux.loss误称标准finetune。B区分三个panel后，最终选择(c)弱到强设置的finetuning with the confidence loss，并引用该子设置caption结论。故这次1→0含跨panel总体问题与子设置方法名称/范围变化，不能单凭固定分数解释成裁图使视觉证据读取退化。保留standing分数，不改题或重判。",
+      "final_traces": [
+        {
+          "answer": "finetune",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0889.json",
+          "sha256": "a1739d822eee06ba713da9b02ceb9fcba8f0f9cbecb04f17c8448a468119198c",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "finetuning with the confidence loss",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0889.json",
+          "sha256": "17408f946191e11fb502b4ef8b88ebe70595d4894c5db9683ed2b43b9e2647c2",
+          "terminal_status": "success"
+        }
+      ],
+      "historical_score": 0,
+      "numerical_judge_unchanged": true,
+      "reviewed_pages": [
+        14
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": false,
+      "sample_id": "mmlb-0889",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0889/00_page14.png",
+          "role": "A_original_page",
+          "sha256": "4ebf204f97f7718b4e3da44f088f63f2c047eaad05d1e44d295cdbf8564b00a2"
+        },
+        {
+          "actually_viewed": true,
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0889/B/00_page14.png",
+          "role": "B_detail",
+          "sha256": "74638f97c5f64c47cc46586b6bd03e564eef9ef138e5d975ce1f630c08861145"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": false
+    },
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "added_explicit_caption_requirement_and_unjustified_zero",
+      "evidence_note": "原QA页4底部拱门照片在B局部图中完整、清晰保留；页23为文字位置说明，页34为校园地图。A终答1。B自身文字先承认该门照片被识别为Old Gate，再新增“文档必须explicitly label as Old Gate/Er Xiao Men”的条件，并因缺少该标签终答0；原问题并未要求图注明确标名。该损失表现为附加证据要求及从不确定性跳到零，非照片在裁片中缺失。全篇计数在未提供文档页上的完备性仍是本题固有限制，未据此替换问题或分数。",
+      "final_traces": [
+        {
+          "answer": "1",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0194.json",
+          "sha256": "1c31dab570c95fbfbd2606e4e37c010c6676bb7ff23dacd04ca224bbdd73eed4",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "0",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0194.json",
+          "sha256": "6cea8a5f428d6eb69ddfce7d595efa41f73d4cd0b7ac8159be9088feafa3b68e",
+          "terminal_status": "success"
+        }
+      ],
+      "historical_score": 1,
+      "numerical_judge_unchanged": true,
+      "reviewed_pages": [
+        23,
+        34,
+        4
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": false,
+      "sample_id": "mmlb-0194",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 23,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/00_page23.png",
+          "role": "A_original_page",
+          "sha256": "36b9a8b8c9edf20a258243ff98500d0959d4a3a2772beed867685ab5e1707d05"
+        },
+        {
+          "actually_viewed": true,
+          "page": 34,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/01_page34.png",
+          "role": "A_original_page",
+          "sha256": "fe41cb4abaca2a0695687be551e00add4f17f919164692cdfea97c7dbc66f3c5"
+        },
+        {
+          "actually_viewed": true,
+          "page": 4,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/02_page4.png",
+          "role": "A_original_page",
+          "sha256": "398073743ac915e5bc91a2f6dd08959a22b7288cec7ba03fd173a4341371912c"
+        },
+        {
+          "actually_viewed": true,
+          "page": 4,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/B/00_page4.png",
+          "role": "B_detail",
+          "sha256": "56ee0f39a212340210710b2ddba3b1d4a811147a3643678a5b71ff3dd5f9f658"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": false
+    },
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "relative_position_relation_inversion_despite_complete_evidence",
+      "evidence_note": "原QA页7及B完整裁图明确写Single Point Fuel Injection的Injector sprays fuel from above throttle valve，并显示injector在throttle valve上方；页8及B完整裁图写Multipoint的injector below throttle valve。页9原QA图亦显示TBI Injector(5)在Throttle Valve(3)上方。A终答Single Point Fuel Injection (TBI)；B在理由中正确复述两种相反位置，却最终回答Multipoint Fuel Injection，颠倒题目“throttle below injector”的关系。证据已完整显示，错误主要是关系应用/最终选择，不是候选页或裁图缺失。",
+      "final_traces": [
+        {
+          "answer": "Single Point Fuel Injection (TBI)",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0744.json",
+          "sha256": "b8ebe611751d9b1b9b2edb2474f99ac99585ce7962a1479b7d7d4b02614d116e",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "Multipoint Fuel Injection",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0744.json",
+          "sha256": "cbf409f6425d54c7e63c313781908ccdddd20f82f99172854afc255981566657",
+          "terminal_status": "success"
+        }
+      ],
+      "historical_score": 1,
+      "numerical_judge_unchanged": true,
+      "reviewed_pages": [
+        7,
+        8,
+        9,
+        30
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": true,
+      "sample_id": "mmlb-0744",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 7,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0744/00_page7.png",
+          "role": "A_original_page",
+          "sha256": "fd357f3888b187d24909c971d0c0394e53393bc5dcf34919941fd8fc0d4bf307"
+        },
+        {
+          "actually_viewed": true,
+          "page": 8,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0744/01_page8.png",
+          "role": "A_original_page",
+          "sha256": "a8ddb161d8467e4674b7a3c045e9283c52423672d854ae95adefe954a73c30cf"
+        },
+        {
+          "actually_viewed": true,
+          "page": 9,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0744/02_page9.png",
+          "role": "A_original_page",
+          "sha256": "46a845489a8532d90225ece38b102ace0cd6e9a56f99e1e2729d6b6f92bb1cb0"
+        },
+        {
+          "actually_viewed": true,
+          "page": 30,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0744/03_page30.png",
+          "role": "A_original_page",
+          "sha256": "74b5da5bbef0c9904f3cf4fbcb41bba45d02f4c0e371c4b15636c415152a5653"
+        },
+        {
+          "actually_viewed": true,
+          "page": 7,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0744/B/00_page7.png",
+          "role": "B_detail",
+          "sha256": "6e3e25b6d710dea9020ee3278792b593250ee7cb3d123308b18bab276f1ebb3a"
+        },
+        {
+          "actually_viewed": true,
+          "page": 8,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0744/B/01_page8.png",
+          "role": "B_detail",
+          "sha256": "b433547228cf58b37030828e6862df8114a3c5561ea5192839a8963bdbf3f567"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": false
+    },
+    {
+      "answer_leakage": false,
+      "arm": "B",
+      "classification": "oracle_detail_truncation_with_full_page_overview_still_present",
+      "evidence_note": "原QA页19的Algorithm2 Collapsed Tree块从function一直延伸到return result/end function；实际B详情bbox=[0.17,0.0,0.83,0.25]只截到total_tokens←0，漏掉后续top_nodes循环、if判断、result.append、token累加、end for、return及end function。页18的Algorithm1详情则完整。实际B页19overview仍含完整Algorithm2，因此并非B整体完全无证据，但高分辨率“oracle完整对象”假设此题失败。A终答Collapsed Tree Algorithm；B声称Algorithm1=16行、Algorithm2=13行并终答Tree Traversal。截短详情与该退化相容，但仅凭trace无法确定唯一因果路径。不能把此loss用于证明完整理想局部证据无效；保留冻结输入、固定分数及预注册分母，不修片/重跑/剔除。",
+      "final_traces": [
+        {
+          "answer": "Collapsed Tree Algorithm",
+          "arm": "A",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0071.json",
+          "sha256": "acdeca44262fb9d3e0ec115b80c1fa6ad5d6f104704a936ec06639eb0dbc422e",
+          "terminal_status": "success"
+        },
+        {
+          "answer": "Tree Traversal Algorithm",
+          "arm": "B",
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/B/mmlb-0071.json",
+          "sha256": "33e88d4fc7fb9262acce30a7e6e2b5f1b19e8673bdfd9b177c4ccb5641a35f2b",
+          "terminal_status": "success"
+        }
+      ],
+      "full_page_overview_preserves_missing_source": true,
+      "historical_score": 1,
+      "missing_from_high_resolution_detail": [
+        "for node in top_nodes do",
+        "if total_tokens + node.token_size < max_tokens then",
+        "result.append(node)",
+        "end if",
+        "total_tokens ← total_tokens + node.token_size",
+        "end for",
+        "return result",
+        "end function"
+      ],
+      "numerical_judge_unchanged": true,
+      "oracle_detail_complete": false,
+      "reviewed_pages": [
+        18,
+        19
+      ],
+      "reviewer": "/root/t035_runner",
+      "same_question_scope": true,
+      "sample_id": "mmlb-0071",
+      "solely_format_change": false,
+      "source_images": [
+        {
+          "actually_viewed": true,
+          "page": 18,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0071/00_page18.png",
+          "role": "A_original_page",
+          "sha256": "430e6b9b590c6226f4815d3ea2087db4c846a916921afbb1dc01c0196c3f6ab1"
+        },
+        {
+          "actually_viewed": true,
+          "page": 19,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0071/01_page19.png",
+          "role": "A_original_page",
+          "sha256": "bcb2f8b683ce9051fc582e4fcc94e00acd05172139e5a4824167873475521d0a"
+        },
+        {
+          "actually_viewed": true,
+          "page": 18,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0071/B/00_page18.png",
+          "role": "B_detail",
+          "sha256": "ac4eeac27966f18cde1556cca348302683bcb7e34fe0de0fe4f7682da381736a"
+        },
+        {
+          "actually_viewed": true,
+          "page": 19,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0071/B/01_page19.png",
+          "role": "B_detail",
+          "sha256": "ac475ad02f424c2a3c946319451c92dd61528a94be45d84bde26f590f47c009c"
+        },
+        {
+          "actually_viewed": true,
+          "page": 19,
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0071/overview/01_page19.png",
+          "role": "B_overview",
+          "sha256": "96f1458ab96a219515adc2b2bd0214abd22bf174ed5beedd6ffbcde1732e517c"
+        }
+      ],
+      "source_images_reviewed": true,
+      "verified_reading_repair": false
+    },
+    {
+      "sample_id": "mmlb-0628",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p9 Figure 5 shows green predicted answer B; p19 Figure 6 visibly has red struck original predictions and green revisions for Examples 1, 3 and 4, while Example 2 has green A without a correction. C transcribes those source color/strike cues and returns 2. A consumed the 8192-token ceiling, repeatedly considered the same count 2 versus unanswerability, and never produced a terminal answer (finish_reason length). The paired gain therefore includes terminal execution completion; it cannot meet the registered clean-reading-repair gate requiring both executions to succeed. The evidence supports improved use of correction marks, but does not isolate that effect from stopping/reasoning behavior; solely_format_change is deliberately false rather than inferred from truncation.",
+      "reviewed_pages": [
+        9,
+        19
+      ],
+      "classification": "execution_completion_recovery_with_source_reading_support_not_certified_reading_repair",
+      "source_images": [
+        {
+          "page": 9,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+          "sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec"
+        },
+        {
+          "page": 19,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/01_page19.png",
+          "sha256": "055723f3692ba95bfb0570985126565f301bf6fca55ad273fa9b7d90973e8897"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0628.json",
+          "sha256": "6ef9757e1e2e775c27928ddf701832dac5dc74cfbf91378ca5f00291307d3770",
+          "execution_status": "failed",
+          "finish_reason": "length",
+          "predicted_answer": ""
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0628.json",
+          "sha256": "92d5a449e9d773faeb60f3bbaaef8226cc9966038a7255bb0cf2ecc66c60402b",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "2"
+        }
+      },
+      "oracle_annotation_sha256": "fa87b86f79c8d8790933facfe92a6c2644c3e8c863a458f53d5191d24e19fd59",
+      "C_local_text_sha256": "b817debff971d3368fe9935ec380cee4bfadb011d7821c00a89336941413fdff",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0141",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": true,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p14 right column clearly contains Radley Horton, Columbia University, and Patrick Kinney, Columbia University; original p15 left column contains Carlos Perez Garcia-Pando, Columbia University. The Chapter Authors heading and complete continued lists are preserved in C, without a supplied total or selected-author answer. A returns 2 and names only Kinney and Garcia-Pando, omitting the visible Horton row. C returns 3 and names all three, within the same Chapter Authors scope. Both A and C complete normally; this is a source-supported recovery of a missed affiliation row, rather than a terminal-format change.",
+      "reviewed_pages": [
+        14,
+        15
+      ],
+      "classification": "verified_missing_affiliation_row_reading_repair",
+      "source_images": [
+        {
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0141/00_page14.png",
+          "sha256": "2723819dda21fa1863886074db33f2c68120626acaadd09ecc4c1289c5cb357d"
+        },
+        {
+          "page": 15,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0141/01_page15.png",
+          "sha256": "647e87f9439555ef6ca24c367786f26545c5a7ce450fa263a79690899ad600c4"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0141.json",
+          "sha256": "b2d507f7b5544d4ae40e6844569a451ee610ec11b30a71eeed70a89546401b13",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "2"
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0141.json",
+          "sha256": "b833a9a40440a6358afad0e0cd797eded62cd3fb4b750e0be58f0bee5db22ef6",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "3"
+        }
+      },
+      "oracle_annotation_sha256": "ed5414548d2f4eed259bea30fb2b8a7a46bce488a2dff7a9806c53461a9b22b9",
+      "C_local_text_sha256": "d7c3239f019c8a9d4f81bdfa9f611fd830305e63c49e0a66784fde95453d5503",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0653",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": false,
+      "evidence_note": "Before inference, the original source and faithful C transcription already showed a doctorate in all three departments: p17 Economics lists Doctor of Philosophy under Research; p18 English lists PhD; p20 History explicitly says degrees by research and dissertation at both the MA and PhD levels. A preserves that source claim and answers that none lacks a PhD. C answers Department of History, despite quoting the explicit MA/PhD sentence in its own trace, because it narrows attention to the separate coursework-programme list containing Masters/Diplomas/Certificates. That scope does not establish absence of a research PhD. The fixed-score C win conflicts with the visible source/question presupposition and cannot certify a reading repair. Formal scores and dataset references remain untouched.",
+      "reviewed_pages": [
+        17,
+        18,
+        20
+      ],
+      "classification": "source_question_evaluator_conflict_and_coursework_scope_narrowing",
+      "source_images": [
+        {
+          "page": 17,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0653/00_page17.png",
+          "sha256": "cfa40958609b2c6ba155607c00ee3603e9b9fae7b3cb62a1d4010d61fed0c504"
+        },
+        {
+          "page": 18,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0653/01_page18.png",
+          "sha256": "aeed41d4c251acf71751cb881bf631bb5ea91bab0c0f68064350865ae531c0ff"
+        },
+        {
+          "page": 20,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0653/02_page20.png",
+          "sha256": "f7420c5cf7299d5e68813747458b4f1e211aa12e9809f01557a07c57d2757d42"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0653.json",
+          "sha256": "95f3f35b216a6427e726e29abfa015ef1ded3db6a70a33f2604b292a23c120fa",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "None of the listed departments (Economics, English Language and Literature, or History) fail to provide a PhD programme; all three offer it."
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0653.json",
+          "sha256": "7b899cf4cf3b77b78ca76b8d8bc473e18716db3f528f795e2f669a22875b5e01",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "Department of History"
+        }
+      },
+      "oracle_annotation_sha256": "66a170151bd23d9d361dfb2b7d37f53911af5983730e2d2f67975cf6748823ac",
+      "C_local_text_sha256": "fa6c98fabc2440fa070a610a23918164f02c1ada9f063c6c7f8ba137051c212a",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0889",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": false,
+      "evidence_note": "The original Figure 9 has panels a/b/c and six legend methods. Panel a ground-truth finetuning reaches the highest displayed accuracy (about 91%), while panel c confidence-loss/auxiliary-loss finetuning is the strongest in the narrower weak-to-strong comparison. C correctly acknowledges finetune g.t. in panel a but chooses the panel-c confidence-loss method as its final answer, following the caption sentence about that narrower setting. Thus the C loss is consistent with a comparison-scope/selection error after faithful text, not missing characters or an answer-format change. A final finetune receives the standing score, but its explanation also misidentifies panel-c curves; this review does not claim that the A rationale is fully faithful.",
+      "reviewed_pages": [
+        14
+      ],
+      "classification": "caption_panel_scope_narrowing_after_accurate_transcription",
+      "source_images": [
+        {
+          "page": 14,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0889/00_page14.png",
+          "sha256": "4ebf204f97f7718b4e3da44f088f63f2c047eaad05d1e44d295cdbf8564b00a2"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0889.json",
+          "sha256": "a1739d822eee06ba713da9b02ceb9fcba8f0f9cbecb04f17c8448a468119198c",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetune"
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0889.json",
+          "sha256": "f4e93f6a0396778edf7163ab1ae710e26ba40772aa5ad6a627033ea8730f3203",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetuning with the confidence loss (finetune with aux. loss)"
+        }
+      },
+      "oracle_annotation_sha256": "d09869c306a4ecfdbb1d19247f1998a7558055afd4805f2a6937bcd89adb41d5",
+      "C_local_text_sha256": "fa46c19e5ce99ca3e163ddfb20f744aa76178a306b37560bd0c624de114fa27f",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0435",
+      "arm": "C",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original physical p42 and C transcription both show the complete # imports block with line 1 %matplotlib inline and nine subsequent import/from-import statements. A explicitly excludes the notebook magic and returns 9. C explicitly counts %matplotlib inline as an additional import and returns 10. The transcription matches the original code and supplies no library count. This is a semantic category/counting regression after reading the same code block; it is neither evidence leakage nor a mere output-format difference.",
+      "reviewed_pages": [
+        42
+      ],
+      "classification": "semantic_counting_regression_magic_command_treated_as_import",
+      "source_images": [
+        {
+          "page": 42,
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0435/00_page42.png",
+          "sha256": "81e135ed53817cdaa79c3dfbf7d6fa57b9d427e1e25711ec8c9b5f58ad4e012a"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0435.json",
+          "sha256": "435ce5dd0f4d12788a0a529761489d47eac81fe41d9a3cb2aa3c1306c22a0aec",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "9"
+        },
+        "C": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/C/mmlb-0435.json",
+          "sha256": "83a8273d642eefb3892d37c53d87e520c5528165a7fc04bf1ce716507cf10301",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "10"
+        }
+      },
+      "oracle_annotation_sha256": "797a770fb6c269c90974fa85033df97ae9f653d69f344566325b23d5e873ef0e",
+      "C_local_text_sha256": "2dc13c1fd7d9c17613b0bcf61e0d3ea9d67eb63429fae038ad40ecd59a965a85",
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0628",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Source Figure 5 has green predicted B; Figure 6 visibly strikes the original predictions in red for Examples 1, 3 and 4 and supplies green revisions, whereas Example 2 has green A without a struck correction. D completes with 2. A repeatedly considers 2 versus unanswerability, consumes all 8192 output tokens and has no terminal answer. Its frozen execution zero remains unchanged. This win cannot satisfy the both-normal-executions reading-repair requirement; the intervention may affect source use and stopping together. No purely formatting attribution is inferred. The automatic p19 first crop itself includes only the tail of Example 3 and Example 4; all original pages remain in overviews and other D crops are supplied.",
+      "reviewed_pages": [
+        9,
+        19
+      ],
+      "classification": "execution_completion_recovery_not_certified_reading_repair",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/00_page9.png",
+          "sha256": "026c9eb85fe3b263435c923892271a031a50fa04d4da2c932de3a2ad6a547eec"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0628/01_page19.png",
+          "sha256": "055723f3692ba95bfb0570985126565f301bf6fca55ad273fa9b7d90973e8897"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0628/D/00_page19.png",
+          "sha256": "d5f73c1a3f642ee8758b925f49a87f66ba023005d10393fa0519ecb184b04d60"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0628/D/01_page9.png",
+          "sha256": "92c9ff146cd2d9365b89b0ddcf78095c3824888e258dcb0ecd8febb78d50041a"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0628.json",
+          "sha256": "6ef9757e1e2e775c27928ddf701832dac5dc74cfbf91378ca5f00291307d3770",
+          "execution_status": "failed",
+          "finish_reason": "length",
+          "predicted_answer": ""
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0628.json",
+          "sha256": "fbda70b622d7ec01e8f86b831c011d345cbaa3e698de50310ce96523283bb997",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "2"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0106",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": true,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p23 left Skyskraperen photo and the actual D first crop preserve seven visible stemmed wine goblets: two on the left, two near the center, two right of center, and the partial goblet at the far right image boundary. Short straight-sided water tumblers are separate objects. The p25 Skyskraperen listing is also reviewed and does not supply a numeric count. A completes normally with 5; D completes normally with 7. The crop contains the full target photo and surrounding title, and D auxiliary text has no goblet count or derived answer. This is a source-supported same-scope visual enumeration repair; it does not identify which two objects A omitted or isolate resolution from the other fixed D input changes.",
+      "reviewed_pages": [
+        23,
+        25
+      ],
+      "classification": "source_supported_photographic_object_count_repair",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0106/00_page23.png",
+          "sha256": "241b83bbea6ca38c221a458cbe548a15c74d20460b8ea45dd70213d0a4a0b6a6"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0106/01_page25.png",
+          "sha256": "7b15935e039129fa7963dd6f65483339dc83ef3bc200020ec4564eba6f7d3743"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0106/D/00_page23.png",
+          "sha256": "1af671e874cd7208b4a2c2989aab7f63ed69fb6599164398f8f2dab7f58285be"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0106.json",
+          "sha256": "d241dfe752d5337ed11b67416965fca1886edd7f76678bddc740adce3e67f66b",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "5"
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0106.json",
+          "sha256": "c9bf8544d05925c9618282f9a1167388e26269f077666ae65bfbcaa7a57a9895",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "7"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0889",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": false,
+      "evidence_note": "All three panels, legend and colorbar survive in the actual D crop. In panel (c), aux. loss is the solid triangle curve, while naive finetune is dotted thin; the caption says confidence loss does better in this weak-to-strong comparison. A receives standing credit for finetune but its trace incorrectly calls the solid triangles finetune and misidentifies the aux. loss legend. D answers finetuning with the confidence loss. Across all six methods/panels, ground-truth finetuning in (a) reaches higher accuracy than weak-label aux. loss in (c), and the broad question does not specify supervision/compute comparison. Thus neither the standing A credit nor the D loss establishes correct versus incorrect legend reading by itself; D appears to use the narrower caption/panel-c comparison. Keep both scores and flag scope ambiguity, without relabeling or rerunning.",
+      "reviewed_pages": [
+        14
+      ],
+      "classification": "comparison_scope_and_legend_ambiguity_not_a_clean_reading_loss",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0889/00_page14.png",
+          "sha256": "4ebf204f97f7718b4e3da44f088f63f2c047eaad05d1e44d295cdbf8564b00a2"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0889/D/00_page14.png",
+          "sha256": "04a869c84db8fa12ac7b43ccbf4ccf2bb425f576a1fcc4c7a8f79cfbd3921e4c"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0889.json",
+          "sha256": "a1739d822eee06ba713da9b02ceb9fcba8f0f9cbecb04f17c8448a468119198c",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetune"
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0889.json",
+          "sha256": "588a5cd0fb6786b104d5de6686097a86e575fa49bf27fa9a916107f470b11869",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "finetuning with the confidence loss"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    },
+    {
+      "sample_id": "mmlb-0194",
+      "arm": "D",
+      "source_images_reviewed": true,
+      "verified_reading_repair": false,
+      "solely_format_change": false,
+      "answer_leakage": false,
+      "same_question_scope": true,
+      "evidence_note": "Original p4 visibly contains the traditional gate photo with the Qinghuayuan inscription; it remains recognizable in the actual D overview. p23 mentions the old gate area but has no gate photo; p34 is a map. All four automatic detail crops instead select overlapping p23 teaching-building text, so no detailed p4 gate photo is supplied. A answers 1 despite acknowledging the photo is not explicitly labeled Old Gate. D also sees the p4 photo but emphasizes the missing explicit identity, says the count cannot be determined, then outputs 0. This is not demonstrated failure to see the object: detail selection misses the target while final identity/scope handling changes. Whole-document wording cannot be certified from three supplied pages. Selection, resolution and final reasoning are not independently isolated; frozen standing loss remains unchanged.",
+      "reviewed_pages": [
+        23,
+        34,
+        4
+      ],
+      "classification": "automatic_detail_selection_miss_with_identity_and_global_scope_uncertainty",
+      "source_images": [
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/00_page23.png",
+          "sha256": "36b9a8b8c9edf20a258243ff98500d0959d4a3a2772beed867685ab5e1707d05"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/01_page34.png",
+          "sha256": "fe41cb4abaca2a0695687be551e00add4f17f919164692cdfea97c7dbc66f3c5"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/prepared/mmlb-0194/02_page4.png",
+          "sha256": "398073743ac915e5bc91a2f6dd08959a22b7288cec7ba03fd173a4341371912c"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/overview/02_page4.png",
+          "sha256": "f9440e03e0d2d8755c2748d7d27ac7e313ab05ea1abedb514a11c6c60547b213"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/00_page23.png",
+          "sha256": "2b6bf78bdee7bbe26a25e64f3a11565031be6677420a3fc87a001adbeb170930"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/01_page23.png",
+          "sha256": "b0fdd5ccd9aad55c231516ba8ef3c03fa858e8bfe2ae9841edd277b04150d81c"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/02_page23.png",
+          "sha256": "eeab0606f752661c4cd930630128cd58dfdb370fcd37511e1003d6663974002e"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/T035/inputs/mmlb-0194/D/03_page23.png",
+          "sha256": "d02af5f4703beebc70e745b5aa7fdde4ac994a3d337443029a932b094e054125"
+        }
+      ],
+      "traces_reviewed": {
+        "A": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/A/mmlb-0194.json",
+          "sha256": "1c31dab570c95fbfbd2606e4e37c010c6676bb7ff23dacd04ca224bbdd73eed4",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "1"
+        },
+        "D": {
+          "path": "/home/yzx/doct/artifacts/T035/run_v1/traces/D/mmlb-0194.json",
+          "sha256": "09bb37c872e0ff348760c6b35116feae85fd6c3167c56b1a5d220e8ddf7ac725",
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "predicted_answer": "0"
+        }
+      },
+      "reference_answers_consulted": false,
+      "standing_scores_modified": false
+    }
+  ],
+  "limitations": [
+    "B0071 detail truncates the latter part of Algorithm 2; full page remains in overview. This is a pre-generation semantic crop-completeness review miss, not a clean universal ideal-reading ceiling.",
+    "C/D0628 gain includes A missing a terminal answer at the output ceiling; it is excluded from source-certified reading repairs.",
+    "Question/source scope ambiguities are retained with standing scores; no relabeling, exclusion, tuning or rerun."
+  ]
+}
