@@ -13,6 +13,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T033 | 跨页视觉对应与对齐可行性验证（user-directed） | T032 | RUNNING | CPU，GPU尚未启动 | 先盲清点缓存与真实开发病例，核对自然错配是否足够；有门槛的同tile四臂A/P/R/X oracle诊断，未过门不做自动matcher/确认。第一关≤32 QA，累计≤160生成/200裁判/4h服务。协议见T033_cross_page_alignment.md。 |
 | T032 | 冻结SD+DocMemo摘要上的关系保持视觉预算分配小试（user-directed） | T029 | DONE | - | v3开发8/确认80题（79物理PDF），352逻辑全评、0未决；A/I/G/J=46/41/46/40，J−I−1、J−G/A−6，未过继续门、不扩1091。G点估计同A但非劣未证。340新QA+18校准+旧70=428生成，300新裁判；旧2usage未知保留。独立审计PASS，GPU累计4.9356h已释放。见T032_report.md。 |
 | T031 | T030合成有效/真实NOOP根因诊断（user-directed） | T030 | DONE | - | 69逻辑/64新生成/63prefix全结清、独立审计PASS、T030未变，GPU0释放。未发现训练/加载接线bug；干预26真实自然格全部NOOP，减记录/升像素/源转录未唤起；base26有20接口失败且存在跨指标误修。换图干预跟随3/4、完整2/4，说明窄读图能力而非全面核验。短NOOP分支CE系数偏重3.06倍是待测机制；停止两记录value-only配方，保留绑定问题，不重训/扩量。见T031_report.md。 |
 | T030 | 数值绑定干预训练与真实纠错小试（user-directed） | T029 | DONE | - | 两组同Qwen3.5-9B/64步训练与四格224真实+96合成全完成、0未决。confirm普通/干预patch均32/48，0胜0负、p1、PDF CI[0,0]；核心0/5、广义0/12修复，原正确24/24保留但均不改（各47合法NOOP+1共同回退）。两rewrite均31/48，救1损2；合成35/48→43/48未迁移。执行15/15 PASS、39必查原页复核全齐；不扩1091，GPU0释放。见T030_report.md。 |
