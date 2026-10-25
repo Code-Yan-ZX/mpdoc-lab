@@ -1,0 +1,45 @@
+{
+  "cohort_selected": false,
+  "excluded_t037_doc_ids": 50,
+  "excluded_t037_questions": 597,
+  "labels_opened": false,
+  "lexical_prescreen_doc_ids": 90,
+  "lexical_prescreen_questions": 152,
+  "model_calls": 0,
+  "patterns": {
+    "interrogative": "\\b(?:how many|how much|what (?:is|was|were|are)|what percentage|what percent|which (?:company|organization|country|year|month|date|value|number))\\b",
+    "metric": "\\b(?:revenue|income|profit|rate|percentage|percent|amount|number|total|count|cost|price|value|ratio|population|expenditure|assets|liabilities|employees|staff|sales|share|dividend|margin|output|return|capital|budget)\\b",
+    "multiple": "\\b(?:list|all|each|compare|comparison|difference|differences|sum|average|calculate|increase|decrease|growth|change|maximum|minimum|highest|lowest|largest|smallest|between)\\b",
+    "year": "\\b(?:19|20)\\d{2}\\b"
+  },
+  "public_projection": {
+    "path": "/home/yzx/doct/artifacts/T039/public_metadata_projection.jsonl",
+    "sha256": "bb2cf8beec54fadf04f05fe0212fe79041819730af66a9669da67be59bf95e6a"
+  },
+  "qa_calls": 0,
+  "question_only_rubric": "Ask for one factual scalar, name, date, or proportion; no calculation, enumeration, multiple-item comparison or explanation. The question explicitly names its target subject (organization/country/project or a well-defined population/business object) and an exact time, metric or scope condition. If single-value demand or subject cannot be established from the question alone, reject as ineligible/unknown. Never inspect answer, evidence annotation or PDF to decide eligibility. Freeze every decision before identity selection and label transfer.",
+  "reason_counts": {
+    "no_year_or_metric_literal": 654,
+    "not_registered_single_value_interrogative": 78,
+    "question_only_manual_review_pending": 152,
+    "question_type_not_extract": 798,
+    "registered_multiple_or_calculation_phrase": 46
+  },
+  "remaining_doc_ids": 346,
+  "remaining_questions": 1728,
+  "review_table": {
+    "path": "/home/yzx/doct/artifacts/T039/question_review_table.jsonl",
+    "sha256": "91524404569087d7935b6d676cb567d8ae4e077003d1f50b93b2fcb3fb555a1d"
+  },
+  "source": {
+    "dataset": "dengchao/LongDocURL",
+    "metadata_path": "/home/yzx/doct/artifacts/T037/official/LongDocURL_public_with_subtask_category.jsonl",
+    "metadata_sha256": "cf4497a6067f80cb915b1d6fe5d1a4ecd43fc99b35e9536a3f6594dcd224725f",
+    "pdf_cache": "/home/yzx/doct/artifacts/T037/documents",
+    "pdf_files": 396,
+    "revision": "5c96dbe9055f0382f207228d0f84b77206b6bcb6"
+  },
+  "status": "PRESELECTION_ONLY_NO_COHORT",
+  "total_questions": 2325,
+  "training_calls": 0
+}

@@ -1,0 +1,101 @@
+{
+  "CPU_tests": {
+    "command": "python3 -B -m unittest src.t039.test_data -q",
+    "passed": true,
+    "synthetic_only": true,
+    "tests": 18
+  },
+  "bound_sources_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/cohort_identity.jsonl": "a72b040a2a1737ce8c92cb0c1142c967a17528ead7969140ba63b5d49832d8a7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/cohort_selection_freeze.json": "056e1399a3bc93b62ced8d40b12009a30622b541fb416d3363e3fcdff8b8be83",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/identity_audit.json": "b009855f98cdc4b7e0b92b3bedee48604c7b97cb93bffacf9d31856b58e8a92e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/identity_feature_availability.json": "c56647bb7d174a4ce6249aab7cf3944087fb58fda6a3c48c16327d2ccdad1d2e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/preselection_inventory.json": "ab1ba4a6e22e0375758cdcd4a8268ea2331a554f62ff32fff2354f9267fdaf31",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/prior_identity_references.json": "2bf146898df4d5eb15b57cb1cf972564682d80d79fe2cb65dba9ab795e1c1ea5",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/question_eligibility_freeze.json": "c7276d408f35c10fc5daca31877ce6b88977ff6c6bc30782c935f8a7ba6f2cb8",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/selection_receipt.json": "056e1399a3bc93b62ced8d40b12009a30622b541fb416d3363e3fcdff8b8be83",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/source_archive_binding.json": "aa3b53642676dd869af4d8df5c7c7b2230faa38b6abd3b8a338ce73092ef6bbb",
+    "/home/yzx/doct/mpdoc-lab/research/results/T039/study_start.json": "5f7dc53e12d1005a0dc325e48cb8efe5015c0b49640e104f74602a51468c70fa",
+    "/home/yzx/doct/mpdoc-lab/src/t037/data.py": "3e9bd5218b6745f517cb9f143725c846afbbc0017d604bbe843667fea5687d5a",
+    "/home/yzx/doct/mpdoc-lab/src/t039/data.py": "25597bc05620329f30aba2510d5b82931d372e2a0e5874ca5f0beb9360ff04ab",
+    "/home/yzx/doct/mpdoc-lab/src/t039/test_data.py": "e06578dbcff087158fb3e682d91c170f171d96b04d64099ab6271b876e8dd05b"
+  },
+  "checks": {
+    "all_152_eligibility_decisions_present": true,
+    "all_prelabel_frozen_inputs_current": true,
+    "at_most_80_at_least_40_pdfs": true,
+    "at_most_two_questions_per_physical_pdf": true,
+    "cohort_and_identity_bytes_bound": true,
+    "eligibility_and_cohort_frozen_in_order_before_deadline": true,
+    "eligibility_file_sha_matches_freeze": true,
+    "eligible_conditions_include_subject_and_another_axis": true,
+    "full_projection_1728_rows": true,
+    "full_projection_only_permitted_fields": true,
+    "labels_still_closed": true,
+    "metadata_sha_matches_registered": true,
+    "no_question_or_answer_fields_in_repo_identity": true,
+    "no_recorded_experiment_calls": true,
+    "original_one_day_window": true,
+    "pinned_metadata_revision": true,
+    "projection_sha_bound_to_preselection_and_cohort": true,
+    "question_only_eligibility_attestations": true,
+    "selected_copied_pdfs_sha_match": true,
+    "selection_matches_independent_id_only_recount": true
+  },
+  "content_access": {
+    "T037_answer_rows_decoded_for_review": 0,
+    "new_model_or_GPU_calls": 0,
+    "projection_loaded_programmatically_for_schema_and_hash_only": true,
+    "real_labels_file_opened": false,
+    "real_question_or_answer_contents_inspected_or_displayed": false
+  },
+  "independent_file_checks": {
+    "all_matched": true,
+    "candidate_fingerprint_SHA_checks": 73,
+    "excluded_content_match_recomputed": "body_near_duplicate; identical to recorded match against earlier accepted candidate",
+    "prior_pdf_and_fingerprint_plus_candidate_pdf_SHA_checks": 437,
+    "selected_question_PDF_copy_SHA_checks": 80
+  },
+  "limitations": [
+    "Question eligibility semantics were not independently re-read, per the instruction to avoid sample bodies; input isolation, structural records and attestations were checked.",
+    "Content disjointness uses the registered title/body/page/tiny-image heuristics, not a proof that no derivative exists. Missing or low-contrast feature channels remain explicitly reported.",
+    "The preparer checked the pinned archive as a whole; this review independently checked all 73 selected-source archive member PDF bytes and the bound archive receipt, without a second whole-archive scan.",
+    "Post-commit label-transfer authorization is a trusted ROOT attestation; no git command was run by this reviewer."
+  ],
+  "next_stage": "ROOT may commit this preparation snapshot and then perform the already-authorized, hash-bound label transfer. This review does not certify any evidence pair or QA gain.",
+  "observed_counts": {
+    "T037_excluded_physical_docs": 50,
+    "T037_raw_rows_skipped_without_JSON_decoding": 597,
+    "accepted_identity_docs": 72,
+    "eligible_docs": 73,
+    "eligible_questions": 112,
+    "excluded_identity_docs": 1,
+    "identity_comparisons": 15856,
+    "prescreen_questions": 152,
+    "prior_machine_fingerprint_only_history": 18,
+    "prior_natural_pdf_refs": 182,
+    "public_projection_rows": 1728,
+    "selected_machine_only_exposed_pdfs": 4,
+    "selected_machine_only_exposed_questions": 5,
+    "selected_physical_pdfs": 61,
+    "selected_questions": 80,
+    "source_questions": 2325
+  },
+  "passed": true,
+  "resolved_before_label_opening": [
+    "Invalid official evidence annotations now remain per-case unknown instead of aborting the entire label transfer.",
+    "Full 1728-row allowed-field public projection is now separately archived and hash-bound without changing the frozen eligibility decisions or selected identities."
+  ],
+  "reviewed_at_utc": "2026-10-25T16:26:41.285274+00:00",
+  "reviewer": "/root/selector",
+  "scope": "Independent static-code and CPU metadata/byte-identity review before label transfer; source review and QA evaluation are separate.",
+  "source_isolation": {
+    "eligibility_and_selector_receive_public_projection_only": true,
+    "invalid_or_empty_reference_annotations_preserved_and_marked_unknown_without_replacement": true,
+    "native_answer_type_preserved_in_transfer": true,
+    "raw_T037_doc_skip_precedes_full_JSON_parse": true,
+    "reviewer_script_AST_forbidden_answer_evidence_prediction_accesses": 0,
+    "selected_labels_only_after_root_commit_attestation_and_hash_checks": true
+  },
+  "status": "PASS_PRELABEL_PREPARATION"
+}
