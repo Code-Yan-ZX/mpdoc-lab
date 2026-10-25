@@ -1,0 +1,128 @@
+{
+  "baseline": {
+    "fusion": "Equal RRF, rank starting1, score=1/(60+rank_BM25)+1/(60+rank_ColQwen). Ties in each ranking and final fusion resolve by smaller physical page ID. Freeze tokenizer, BM25 parameters, encoder/processor, weights, cached-source hashes and exact ranking implementation before calls.",
+    "input": "Question only; rank every physical page of the question document. BM25 uses full native page text, not summaries or source prefixes; unavailable text remains explicit. ColQwen2.5 scores full original pages.",
+    "new_implementation_requirement": "The fullsource BM25+ColQwen fusion must be implemented/audited; it is not the old T037 summary navigation or two-prefix source control.",
+    "selected_pages": "Top min(8,total_pages), no GT/oracle/query-answer information. B/R/O all use complete150dpi RGB original pages in ascending physical-page order."
+  },
+  "budget": {
+    "aggregate_gpu_seconds_max": 14400,
+    "formal_logical_reader_jobs": 144,
+    "formal_physical_reader_cap_formula": "96+P <=144 under exact R/O aliasing; all starts including failures count, no retries.",
+    "gpu_accounting": "Sum owned GPU session seconds across devices, including startup, encoder, reader, failed/in-flight work. Source-review agent compute/token/vision cost is separately reported and not called free.",
+    "interface_reader_cap": 6,
+    "qa_policy": "No intermediate correctness-driven stopping, reranking, oracle edits or seed/prompt retries. Preflight/interface failures and resource timeout stop feasibility with incomplete outcomes, not a negative headroom claim.",
+    "stage_wall_deadline": "One new absolute24h window, frozen only after data gate; no extension of original data-stage deadline.",
+    "total_reader_physical_cap": 150
+  },
+  "coverage": {
+    "C": "Number of48 with complete, consistent, budget-feasible certified support sets.",
+    "P": "Number of48 with such a certified set not wholly contained in B, producing a feasible changed O page set. This is an opportunity count, not a rescue count.",
+    "bound": "Number of eligible distinct-question new-evidence repairs <=P<=C<=48. P is not a rescue estimate; it can include equivalent-support cases later rejected by the mechanism audit.",
+    "cost_saving_precheck": "If the completed bounded source audit yields C<=3, then P<=C<=3 and the repair gate is already unreachable; stop before encoder/reader inference. Otherwise P is computed only after ranking freeze, so a P<=3 stop can include recorded encoder GPU cost but no reader QA.",
+    "ordering": "Freeze source-or-neutral mapping independent of baseline rankings/outcomes. Freeze fullsource BM25+ColQwen ranking implementation/config before retrieval and then freeze actual complete rankings. Compute P only from those frozen maps; no prediction or judge score is consulted.",
+    "proposal": "Do not introduce an unexplained24/32 coverage quota. Report C, P and every neutral reason before QA. If P<4, four distinct new-evidence repair questions are unreachable under this recipe: stop before QA without replacing cases.",
+    "stop_classification": "When certification/budget gaps could supply missing opportunities, use SOURCE_COVERAGE_OR_BUDGET_INSUFFICIENT. If all48 are certified but P<4, use CERTIFIED_MISSING_SUPPORT_OPPORTUNITY_BELOW_GATE. Neither is a general reader-no-headroom conclusion.",
+    "zero_to_three_rule": "Use P<=3 (equivalently P<4) only as a pre-reader logical reachability stop, never as a correctness-driven early stop."
+  },
+  "date": "2026-10-26",
+  "interpretation": {
+    "negative": "If a completed run misses the investment gate, stop this recipe once. State HEADROOM_GATE_NOT_MET_IN_CERTIFIED_SUBSET with C/P coverage; do not claim no headroom for unresolved cases or all PDFQA.",
+    "next": "Passing does not establish trainability, scalable supervision, a new algorithm or SOTA. Data-value tests and algorithm-value tests still require matched ordinary certified-hard-negative pairwise and same-label setwise controls.",
+    "not_a_mathematical_bound": "The mixed-policy O-R net is not automatically a mathematical lower bound on a hypothetical full-oracle gain: effects on unresolved cases could have either sign. Do not assume monotonicity or extrapolate covered cases.",
+    "positive": "A passed gate demonstrates source-certified realizable repairs for this fixed certified-or-neutral policy under a strong baseline and fixed reader. The count of demonstrated repairs is an existence claim.",
+    "stop_labels": {
+      "CERTIFIED_MISSING_SUPPORT_OPPORTUNITY_BELOW_GATE": "All48 certified butP<=3; current missing-support intervention cannot meet four repairs under this baseline. Does not exclude other selection utilities such as less distracting equivalent evidence.",
+      "EVALUATION_INTERFACE_FEASIBILITY_FAIL": "Cannot construct exact-identity standing-evaluator-compatible targets for all48; keep identities and stop before formal QA, do not drop or replace unsupported native GT.",
+      "HEADROOM_GATE_NOT_MET_IN_CERTIFIED_SUBSET": "Full completed48 run withP>=4 missed the investment gate. Stop this recipe once; report C/P and neutral reasons, without extrapolating absence of headroom to uncovered cases.",
+      "HEADROOM_NECESSARY_CONDITION_PASS": "Both paired gains, both protection limits and four source-certified distinct-question repairs pass; still not training or algorithm validation.",
+      "INCOMPLETE_RESOURCE_OR_TRANSPORT_FEASIBILITY_FAIL": "Stage/GPU cap, unknown HTTP or missing judge outcomes prevents the declared comparison; no automatic retry and no negative headroom claim.",
+      "SOURCE_COVERAGE_OR_BUDGET_INSUFFICIENT": "P<=3 with unresolved source/GT/budget/review-cap cases capable of hiding further opportunities. No reader QA; no global no-headroom claim."
+    }
+  },
+  "oracle_mapping": {
+    "O_certified": "Include all certified support pages then fill to K in baseline rank order; reader displays all pages ascending. No truncating a support set to fit.",
+    "O_unresolved": "Use exact R pages/seed/payload and reuse its physical response and same-case judge result. Mark UNRESOLVED_NEUTRAL_CONTROL with a separate source-side reason. Never count as an evidence repair.",
+    "blinding_scope": "Blind to baseline retrieval/rankings and all reader predictions, judge outcomes and model-success hints. Not blind to native official GT or evidence annotations; existing label exposure is explicitly disclosed. GT/evidence may seed offline search, never substitute for original-page source certification.",
+    "construction": "Independently source-certify a complete support set for the actual full question, including entity/time/metric/unit/scope and explicit native-GT compatibility. Official GT/evidence can seed inspection. Freeze all48 records before any QA outcome; unresolved target, scope or GT mismatch uses neutral O.",
+    "independence": "Two independent original-page reviewers; disagreement/ambiguous scope/equivalent-support uncertainty remains unresolved. Do not copy a local relation-only or negative-pair certificate as full positive oracle certification.",
+    "map_audit": "For every question record certified support/filler/reader pages or neutral reason, two-reviewer receipt IDs, source/render hashes, R/O payload SHA equality, and logical-to-physical request mapping. No answers enter reader payloads.",
+    "multiple_sets": "Among complete sets actually certified by the fixed review procedure, choose fewest pages then lexicographically smallest sorted physical-page tuple; do not claim globally minimal evidence.",
+    "proposed_audit_bounds": {
+      "case_order": "Frozen48 selection_rank order, both reviewers cover the same cases independently, no answer-success-based scheduling.",
+      "maximum_distinct_original_pages_per_question_per_reviewer": 12,
+      "maximum_new_review_minutes_per_question_per_reviewer": 10,
+      "over_limit": "SOURCE_REVIEW_LIMIT_REACHED or SOURCE_AUDIT_DEADLINE_UNREVIEWED remains a neutral record; keep the question in48. A support set itself still must fit K<=8 and the common reader ceilings.",
+      "procedure": "Inspect official full reference pages and required shared context; permit bounded native-text lookup and explicit internal pointers from the question/official labels. No access to baseline selected pages, ranks or generated outputs. Record every reused and newly viewed page. Stop at the first per-case/overall bound; do not add search rounds until a question certifies.",
+      "source_audit_absolute_window_hours_inside_stage": 8,
+      "status": "Investment-bound recommendation, not frozen; ROOT must accept exact bounds before the48 audit."
+    },
+    "reason_categories": [
+      "QUESTION_SCOPE_UNRESOLVED",
+      "SOURCE_SUPPORT_UNRESOLVED",
+      "GT_SOURCE_INCONSISTENT",
+      "CERTIFIED_SUPPORT_OVER_PAGE_BUDGET",
+      "ORACLE_RENDER_OR_VISUAL_BUDGET_UNAVAILABLE"
+    ],
+    "required_receipt_fields": [
+      "selected48_identity_freeze_sha256; sample_id; question_sha256; pdf_sha256 and total physical pages",
+      "reviewer_id and distinct review_session_id; independence flags for other-review unseen and no baseline-rank/prediction/outcome exposure; nativeGT exposure explicitly true/allowed",
+      "native_label_sha256 and native_answer_sha256; declared original official reference-page IDs, with no automatic positive status",
+      "full question-target signature and native-GT compatibility yes/no/unknown; complete sufficient support-page tuple or unresolved neutral reason",
+      "all actually used complete physical pages with render path/SHA, reused-own-review path/SHA, newly viewed/reused flags, required context and source provenance",
+      "per-case start/end/limit and actual unique-page count; exact time unknown if unavailable; cumulative window/stop reason",
+      "original source review record path/SHA, mapping merge path/SHA, two matching independently submitted support/target/GT checks, and ROOT original-PDF render replay for counted support/context",
+      "separate source-review agent time/token/vision/price availability and past-vs-new reuse accounting; never call agent review free"
+    ],
+    "reuse": "The same two source reviewers may independently reuse only their own frozen original-page reviews with exact candidate/question/PDF/render/record SHA provenance, or inspect additional complete pages. Reuse does not remove historical source-label exposure or prior agent cost; never read the other reviewer conclusions before submission."
+  },
+  "outcomes": {
+    "all48": "Include every frozen question in the logical outcome table. Neutral O contributes exactly0 to O-R; it can differ from B through the reread control and cannot establish source-repair causality.",
+    "arms": [
+      "B",
+      "R",
+      "O"
+    ],
+    "evaluation": "Use unchanged standing gpt-6-luna evaluator and explicit native-label-to-text adapter with type-sensitive hashes. Unsupported GT is preflight feasibility failure, not a replacement sample. Execution failures and unknown judge transport remain distinct; unknown judgment blocks final accuracy.",
+    "gate": "Require O-B net>=4 AND O-R net>=4; separately lose at most1 originally-correct question against each comparator; certify at least4 distinct questions with normal B/R/O completions, B and R both incorrect, O correct, and two independent source auditors certifying a newly necessary fact introduced by the source page intervention.",
+    "mechanism_audit": "Independently inspect all O/B/R correctness divergences and losses; verify full original page sets and alternative support, not annotation recall or keyword occurrence. Unresolved neutral cases never enter the repair count.",
+    "primary_denominator": 48,
+    "repair_unit": "At most one repair per question. With one PDF per question, four repairs already span four PDFs and therefore satisfy the inherited>=3PDF requirement.",
+    "reporting": "Report paired all48 gains/losses and uncertainty, plus descriptive C/P subset results and neutral coverage. No covered-only result becomes a new pass gate.",
+    "unchanged_sets": "All O=R page sets, including already-covered certified support and unresolved neutrals, reuse the same payload/physical response and identical same-case standing-judge result; no repeated same-seed invocation."
+  },
+  "purpose": "Proposed conservative necessary-condition diagnostic after the T039 source-data gate; ROOT must separately freeze the actual protocol before selection or model calls.",
+  "reader": {
+    "ceilings": {
+      "context_tokens": 131072,
+      "pages": 8,
+      "text_tokens": 20000,
+      "visual_tokens": 65536
+    },
+    "decode": {
+      "enable_thinking": false,
+      "final_max_tokens": 8192,
+      "temperature": 0.1,
+      "top_p": 0.001
+    },
+    "instruction": "Exact existing T035 FINAL_INSTRUCTION; empty navigation_overview and LOCAL_DOCUMENT_TEXT in all arms.",
+    "model": "Local frozen Qwen3.5-9B via docmemo-model; exact source/weight/processor bindings required.",
+    "same_budget": "Same actual page count K as B; common ceilings, source preprocessing and ordering. No crop, oracle-only transcription, extra overview, page priority or adaptive token increase.",
+    "seed_recommendation": {
+      "B": 2026103901,
+      "R_and_O": 2026103902,
+      "note": "Proposal constants only; ROOT freezes once before inference. Neutral O reuses R physical result, not a separate same-seed invocation."
+    }
+  },
+  "scope": {
+    "actual48_selected": false,
+    "frozen_core_changes": 0,
+    "new_model_api_gpu_encoder_training_calls": 0,
+    "real_questions_or_labels_inspected_for_this_proposal": false
+  },
+  "selection": {
+    "role": "Development diagnostic, not independent confirmation or a prevalence sample.",
+    "rule": "Use original frozen cohort.selection_rank then sample_id; take first48 distinct physical PDF SHA256, one question per PDF. No replacement for source ambiguity, missing oracle, budget failure, unsupported GT or model outcomes."
+  },
+  "status": "RECOMMENDATION_ONLY_NOT_PREREGISTERED_NOT_EXECUTED"
+}

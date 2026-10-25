@@ -271,6 +271,37 @@ class RequestTests(unittest.TestCase):
                     token_counter=lambda payload: 200)
 
 
+class NeutralControlTests(unittest.TestCase):
+    def test_unresolved_oracle_reuses_r_exactly_without_claiming_support(self):
+        item = case()
+        baseline, _, images = material(item)
+        unresolved = {k: item[k] for k in ('sample_id', 'pdf_sha256', 'question_sha256')}
+        unresolved.update(status='UNRESOLVED_NEUTRAL_CONTROL', reason='source scope unresolved',
+                          source_review_receipt_sha256='a' * 64)
+        result = prep.build_neutral_requests(item, baseline, unresolved, images,
+            baseline_seed=1, paired_seed=2, token_counter=lambda payload: 200)
+        jobs = result['logical_requests']
+        self.assertEqual(jobs[1]['payload'], jobs[2]['payload'])
+        self.assertNotEqual(jobs[0]['request_sha256'], jobs[1]['request_sha256'])
+        self.assertIsNone(result['audit']['certified_support_pages'])
+        self.assertEqual(prep.deduplicate_requests(jobs)['physical_request_count'], 2)
+        self.assertNotIn('unresolved', str(jobs[2]['payload']))
+
+    def test_missing_or_foreign_unresolved_receipt_cannot_create_neutral_control(self):
+        item = case()
+        baseline, _, images = material(item)
+        unresolved = {k: item[k] for k in ('sample_id', 'pdf_sha256', 'question_sha256')}
+        unresolved.update(status='UNRESOLVED_NEUTRAL_CONTROL', reason='scope unresolved',
+                          source_review_receipt_sha256='a' * 64)
+        for key, value in [('status', 'certified'), ('reason', ''),
+                           ('source_review_receipt_sha256', None), ('sample_id', 'foreign')]:
+            bad = deepcopy(unresolved)
+            bad[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                prep.build_neutral_requests(item, baseline, bad, images,
+                    baseline_seed=1, paired_seed=2, token_counter=lambda payload: 200)
+
+
 class BudgetAndDedupTests(unittest.TestCase):
     def test_visual_placeholders_replaced_once_and_all_caps_are_enforced(self):
         result = build()

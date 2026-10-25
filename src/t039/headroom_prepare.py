@@ -339,6 +339,54 @@ def build_arm_requests(case, frozen_selection, certified_oracle, images, *,
         final_instruction_sha256=hashlib.sha256(FINAL_INSTRUCTION.encode('utf8')).hexdigest()))
 
 
+def build_neutral_requests(case, frozen_selection, unresolved_source, images, *,
+                          baseline_seed, paired_seed, token_counter,
+                          config=ReaderBudget()):
+    """Keep an uncertified case in all arms without inventing an oracle.
+
+    O is exactly the R request. The unresolved source receipt is retained only
+    in audit metadata; it cannot enter reader content or be called a support
+    certificate. Callers must also reuse R's physical response and judge result.
+    """
+    _identity(case)
+    _bound_record(unresolved_source, case, 'Unresolved source record')
+    if (unresolved_source.get('status') != 'UNRESOLVED_NEUTRAL_CONTROL' or
+            not isinstance(unresolved_source.get('reason'), str) or
+            not unresolved_source['reason'].strip()):
+        raise ValueError('Neutral control requires an explicit unresolved-source reason')
+    _sha(unresolved_source.get('source_review_receipt_sha256'), 'source review receipt')
+    if (any(type(s) is not int or not 0 <= s < 2**32 for s in (baseline_seed, paired_seed))
+            or baseline_seed == paired_seed):
+        raise ValueError('Neutral control requires distinct unsigned32-bit B/R seeds')
+    _bound_record(frozen_selection, case, 'Frozen baseline selection')
+    _sha(frozen_selection.get('selection_receipt_sha256'), 'selection receipt')
+    ranked = _pages(frozen_selection.get('ranked_pages'), case['total_pages'],
+                    maximum=config.page_budget, name='Frozen baseline ranked_pages')
+    pages = sorted(ranked)
+    if not isinstance(images, Mapping) or any(p not in images for p in pages):
+        raise ValueError('A baseline original page is unavailable; do not replace the case')
+    measurements = [_image(images[p], p, case) for p in pages]
+    requests = []
+    for arm in ARMS:
+        seed = baseline_seed if arm == 'B' else paired_seed
+        payload = _reader_payload(case, pages, images, seed, config)
+        budget = check_request_budget(payload, measurements, token_counter, config=config)
+        requests.append(dict(job_id=f"{case['sample_id']}:{arm}", sample_id=case['sample_id'],
+            arm=arm, pages=list(pages), seed=seed, payload=payload,
+            request_sha256=value_sha256(payload), budget=budget,
+            image_measurements=deepcopy(measurements)))
+    assert requests[1]['request_sha256'] == requests[2]['request_sha256']
+    return dict(logical_requests=requests, audit=dict(
+        status='UNRESOLVED_NEUTRAL_CONTROL', certified_support_pages=None,
+        baseline_selection_sha256=value_sha256(frozen_selection),
+        unresolved_source_sha256=value_sha256(unresolved_source),
+        source_review_receipt_sha256=unresolved_source['source_review_receipt_sha256'],
+        selection_receipt_sha256=frozen_selection['selection_receipt_sha256'],
+        baseline_ranked_pages=ranked, reader_page_order='ascending_physical_page_id',
+        page_count=len(ranked), oracle_alias='R', navigation_overview='', local_document_text='',
+        final_instruction_sha256=hashlib.sha256(FINAL_INSTRUCTION.encode('utf8')).hexdigest()))
+
+
 def deduplicate_requests(logical_requests):
     """Map logical arms to exact full canonical-payload physical requests.
 
