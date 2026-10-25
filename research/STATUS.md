@@ -13,6 +13,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T035 | 32题局部证据读取上限验证（user-directed） | T034 | RUNNING | 0（服务未启动） | 固定32题/32PDF、16旧错16旧对，single/multi各8每层；A原图/B准确局部图/C准确局部转录/D自动证据，1调用8192输出、同每题视觉cap。源图注释及交叉审阅冻结前进行，0新QA/裁判。门为oracle各自相对同期A旧错至少4救回跨3PDF、原正确损失≤1且净增>0；最多一天/GPU4h，未过即换方向，无训练。见T035协议。 |
 | T034 | 组合条件视觉证据绑定同预算小试（user-directed） | T033 | DONE | - | 无训练约束原型，dev8/confirm48共168全评0未决；U/I/J均22/48，J−I1胜1负净0、35PDF CI[−6.00,+6.12]pp，J−U全平。旧正确保留U/J21、I22；6题源图复核认证绑定修复0，效果/保护/机制门失败，不扩1091。正式173+旧21=194生成、裁判61成功+连接失败1=62（失败usage未知）；GPU累计3595.387秒已释放。独立统计/输入/旧基线保护终审PASS。见T034_report.md。 |
 | T033 | 跨页视觉对应与对齐可行性验证（user-directed） | T032 | DONE | - | CPU清点173题/32PDF，12例/10PDF源图复核仅1明确路由观察+1条件线索，0认证QA布局，未过真实性门，STOP_BEFORE_QA。已实现同tile位置对照及独立接口，4tile/3atlas仅示意、非评测输入；12项合成/静态检查及独审通过。0新QA/裁判/训练/服务，无准确率结论，不做自动matcher/确认。见T033_report.md。 |
 | T032 | 冻结SD+DocMemo摘要上的关系保持视觉预算分配小试（user-directed） | T029 | DONE | - | v3开发8/确认80题（79物理PDF），352逻辑全评、0未决；A/I/G/J=46/41/46/40，J−I−1、J−G/A−6，未过继续门、不扩1091。G点估计同A但非劣未证。340新QA+18校准+旧70=428生成，300新裁判；旧2usage未知保留。独立审计PASS，GPU累计4.9356h已释放。见T032_report.md。 |
