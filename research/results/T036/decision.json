@@ -1,0 +1,55 @@
+{
+  "task": "T036",
+  "status": "DONE_DIRECTION_SELECTION",
+  "pilot_status": "PROPOSED_NOT_EXECUTED",
+  "selected": "summary_omission_aware_page_set_navigation",
+  "alternatives": [
+    "source_evidence_perturbation_answerability_calibration",
+    "executable_full_document_enumeration_aggregation"
+  ],
+  "new_calls": {
+    "QA": 0,
+    "judge": 0,
+    "training": 0,
+    "encoder": 0
+  },
+  "probability_statement": "Qualitative investment judgment only: selected candidate has the best relative near-term value; absolute expected chance of robust gain is medium-low and SOTA chance is low/unquantified. Not a measured or calibrated probability.",
+  "pilot_proposal": {
+    "target_questions": 48,
+    "target_distinct_external_PDFs": 48,
+    "target_not_yet_verified": true,
+    "maximum_workdays_including_preparation": 2,
+    "training": false,
+    "primary_contrast": "D-C",
+    "shared_controls": "B/C/D source index, candidate pool, scoring output and reader overview; C/D same coverage objective, lambda, dedup and solver; only summary-retention weighting differs",
+    "continue_if": {
+      "D_minus_C_net_at_least": 4,
+      "C_correct_D_wrong_at_most": 1,
+      "source_verified_new_evidence_repairs_at_least": 4,
+      "repair_PDFs_at_least": 3,
+      "D_minus_B_positive": true,
+      "D_minus_A_nonnegative": true,
+      "all_budget_and_input_gates_pass": true
+    },
+    "failure_action": "stop this recipe; no confirmation-set tuning or automatic training",
+    "success_action": "independent larger confirmation first; no immediate training",
+    "natural_NA_protection": "not verified in proposed external data; cannot claim from this pilot"
+  },
+  "documents": {
+    "research/reports/T036_report.md": "0324bb93da030d70f7b750b1152514921ffc24d3b3c09d1b5f80ad03b33e5786",
+    "research/protocols/T036_navigation_pilot_proposal.md": "1e2922564463a063323f778a48930899e109b0fb0d363813fa6bb9054c4f9f1d",
+    "research/results/T036/navigation_inventory.json": "330228fa4fa56f4543c869d7dceb4c65f319971d3c52ddcf8c354631f69add94",
+    "research/results/T036/exposure_inventory.json": "c33df2493b69e5fc379520e67e208686028a7eb77393145806f6d9cfcb1b2b8f",
+    "research/results/T036/reproduction.json": "a79c8553d934a1024cea7a9f2662d413f3933f1e9b492d16cd3caa1e002abc28"
+  },
+  "review": {
+    "reviewer": "/root/pivot_critique",
+    "substantive_corrections_incorporated": [
+      "same C/D coverage objective and lambda isolates retention factor",
+      "shared scoring capacity and truncation feasibility before inference",
+      "content near-duplicate checks beyond physical SHA",
+      "normal C completion and new necessary source fact required for repair"
+    ]
+  },
+  "created_at_utc": "2026-10-25T12:02:41.008744+00:00"
+}
