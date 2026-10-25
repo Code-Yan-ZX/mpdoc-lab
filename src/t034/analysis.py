@@ -216,7 +216,9 @@ def prior_generation_costs(output):
         if sha(plan_path) != entry['plan_sha256']:
             raise ValueError('Archived development plan hash differs from its manifest')
         plan = json.loads(plan_path.read_text())
-        if plan.get('experiment') != 'T034' or entry.get('reason') != 'pre-confirmation interface repair':
+        reason = entry.get('reason')
+        if (plan.get('experiment') != 'T034' or not isinstance(reason, str) or
+                not (reason == 'pre-confirmation interface repair' or reason.startswith('pre-confirmation interface repair: '))):
             raise ValueError('Unexpected archived attempt identity or authorization reason')
         cases = {case['sample_id']: case for case in plan['cases']}
         starts, ends = {}, {}
@@ -266,6 +268,66 @@ def prior_generation_costs(output):
     if len(physical) > 32:
         raise ValueError('Archived pre-confirmation development exceeds its 32-request allowance')
     return dict(manifest=str(manifest_path), attempts=attempts, physical_requests=physical, input_sha256=sources)
+
+
+def judging_incident_costs(output, active_journal):
+    """Count archived failed physical requests once; copied successes stay active.
+
+    Original archived basenames intentionally differ from judge_requests.jsonl,
+    so the ordinary settled-active-journal scanner must not count them again.
+    """
+    path = output / 'judging_incidents.json'
+    if not path.exists():
+        return dict(incidents=[], extra_failed_requests=0, extra_unknown_usages=[], input_sha256={})
+    manifest = json.loads(path.read_text())
+    if not isinstance(manifest.get('incidents'), list):
+        raise ValueError('Invalid judging-incident manifest')
+    active_body = Path(active_journal).read_bytes()
+    active = {json.loads(line)['event'] + ':' + str(json.loads(line)['request_id']): line
+              for line in active_body.splitlines(keepends=True) if line.strip()}
+    details, sources, seen = [], {str(path): sha(path)}, set()
+    for incident in manifest['incidents']:
+        directory = Path(incident['directory'])
+        if not directory.is_absolute() or directory.resolve() in seen:
+            raise ValueError('Judging incident directories must be absolute and unique')
+        directory = directory.resolve()
+        seen.add(directory)
+        original_requests = directory / 'judge_requests_original.jsonl'
+        original_scores = directory / 'judgments_pending.jsonl'
+        if (sha(original_requests) != incident['original_requests_sha256']
+                or sha(original_scores) != incident['original_scores_sha256']):
+            raise ValueError('Original incident journal/score bytes differ')
+        starts, ends = {}, {}
+        for line in original_requests.read_bytes().splitlines(keepends=True):
+            row = json.loads(line)
+            target = starts if row['event'] == 'request_start' else ends if row['event'] == 'request_end' else None
+            if target is None or row['request_id'] in target:
+                raise ValueError('Invalid archived judging incident journal')
+            target[row['request_id']] = row
+            if row['request_id'] in incident['successful_copied_ids']:
+                key = row['event'] + ':' + str(row['request_id'])
+                if active.get(key) != line:
+                    raise ValueError('Copied successful judge rows were not preserved byte for byte')
+        failed_id = incident['failed_request_id']
+        if (starts.keys() != ends.keys() or set(starts) != set(incident['successful_copied_ids']) | {failed_id}
+                or ends[failed_id].get('success') is not False or incident.get('failed_unknown_usage') is not True
+                or any(ends[rid].get('success') is not True for rid in incident['successful_copied_ids'])):
+            raise ValueError('Archived judging incident failed/successful identities differ')
+        recovered_key = 'request_start:' + str(incident['recovery_active_request_id'])
+        if recovered_key not in active:
+            raise RuntimeError('The authorized recovery has not produced a settled active physical request')
+        recovered = json.loads(active[recovered_key])
+        if recovered['payload_sha256'] != starts[failed_id]['payload_sha256'] or recovered['payload'] != starts[failed_id]['payload']:
+            raise ValueError('Recovery payload differs from the archived original failed request')
+        details.append(dict(directory=str(directory), failed_original_request_id=failed_id,
+                            recovery_active_request_id=incident['recovery_active_request_id'],
+                            recovery_physical_study_serial=incident['physical_study_serial'],
+                            extra_failed_physical_requests=1, extra_unknown_usage_requests=1,
+                            copied_successes_counted_only_in_active=len(incident['successful_copied_ids']),
+                            failed_elapsed_seconds=ends[failed_id].get('seconds'), automatic_retry=False))
+        sources.update({str(original_requests): sha(original_requests), str(original_scores): sha(original_scores)})
+    return dict(incidents=details, extra_failed_requests=len(details), extra_unknown_usages=[None] * len(details),
+                input_sha256=sources)
 
 
 def physical_costs(plan, ph, output, results, readers):
@@ -347,7 +409,9 @@ def physical_costs(plan, ph, output, results, readers):
     if type(study_generation_cap) is not int or not formal_generation_cap <= study_generation_cap <= 256:
         raise ValueError('T034 study generation cap must cover formal jobs and remain at most 256')
     judge_starts, judge_ends = journal_entries(output / 'judge_requests.jsonl')
-    total_judge = study_judge_count(output)
+    judge_incidents = judging_incident_costs(output, output / 'judge_requests.jsonl')
+    active_total_judge = study_judge_count(output)
+    total_judge = active_total_judge + judge_incidents['extra_failed_requests']
     occupied, unknown_sessions = session_totals(study_root(output) / 'service_sessions.jsonl')
     if unknown_sessions:
         raise RuntimeError('GPU service sessions must be settled before cost analysis')
@@ -382,8 +446,16 @@ def physical_costs(plan, ph, output, results, readers):
                 summed_generation_request_seconds=sum(row['seconds'] for row in physical),
                 by_physical_stage=by_stage,
                 physical_judge_requests=len(judge_starts), study_physical_judge_requests=total_judge,
+                active_study_physical_judge_requests=active_total_judge,
+                archived_failed_physical_judge_requests=judge_incidents['extra_failed_requests'],
+                judging_incidents=judge_incidents['incidents'],
+                judging_incident_input_sha256=judge_incidents['input_sha256'],
                 judge_usage=usage_summary(row['response'].get('usage') for row in judge_ends.values()),
+                study_judge_usage=usage_summary([row['response'].get('usage') for row in judge_ends.values()]
+                                                + judge_incidents['extra_unknown_usages']),
                 summed_judge_request_seconds=sum(row['seconds'] for row in judge_ends.values()),
+                study_summed_judge_request_seconds=sum(row['seconds'] for row in judge_ends.values())
+                    + sum(row['failed_elapsed_seconds'] or 0 for row in judge_incidents['incidents']),
                 gpu=dict(occupied_seconds=occupied, occupied_hours=occupied/3600, settled_session_count=len(settled),
                          sessions=settled, hard_limit_seconds=plan['config']['gpu_limit_seconds']),
                 budget_checks=limits, all_budgets_respected=all(limits.values()), physical_request_audit=physical,
@@ -542,6 +614,7 @@ def analyze(plan_path, split='confirm', repetitions=10000, mechanism_review=None
     manifest_paths += [Path(row['trace_path']) for row in results.values()]
     report['input_sha256'] = {str(path): sha(path) if path.exists() else None for path in manifest_paths}
     report['input_sha256'].update(costs['prior_attempt_input_sha256'])
+    report['input_sha256'].update(costs['judging_incident_input_sha256'])
     if mechanism_review:
         report['input_sha256'][str(Path(mechanism_review).resolve())] = sha(mechanism_review)
     paired = []
