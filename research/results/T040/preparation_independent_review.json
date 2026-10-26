@@ -1,0 +1,70 @@
+{
+  "experiment": "T040",
+  "status": "PASS",
+  "reviewer": "/root/selector",
+  "created_unix": 1792984865.1409247,
+  "scope": "Independent CPU source, prepared-input and frozen-plan audit; no QA/source-semantic judgement",
+  "reviewed_sources": {
+    "/home/yzx/doct/mpdoc-lab/src/t040/prepare.py": "e12d4838ba6ce533eb96303ff2104d1bc8d7eca0b9972c48930c63b7b12db5b9",
+    "/home/yzx/doct/mpdoc-lab/src/t040/test_prepare.py": "c2693ea788866c16d690b9d4240263bb57eb3c7d51210df05674db27f849acc6",
+    "/home/yzx/doct/mpdoc-lab/src/t040/program.py": "6ad11ef07ff944a1dc1996e884c5558efe58cd754bb6864f46298dc5bfd28c00",
+    "/home/yzx/doct/mpdoc-lab/src/t040/runner.py": "cd96d330f3cdf52ea454a3bc30a1b2d5e770ce8d1a2340589f98d703e36bdf07",
+    "/home/yzx/doct/mpdoc-lab/src/t040/runtime.py": "24a38efb6e76ef5ec37770e4fe94141479d508a52a780764a936c594fc5ee9c8",
+    "/home/yzx/doct/mpdoc-lab/src/t040/freeze.py": "5281aca82680b037d4154194d5d9d1fd09d69d10d9bf1d52a99c53d32fcf3401"
+  },
+  "frozen_plan": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T040/reader_plan.json",
+    "sha256": "d4d52747b0a2266861f9f99fe8238c28584a49d8f8f061f4b45fe9b6634dfa7d",
+    "freeze_path": "/home/yzx/doct/mpdoc-lab/research/results/T040/reader_plan_freeze.json",
+    "freeze_sha256": "ccc8e5a4664bc7995197d7b66561663753b8c9f134c005e297c3b6be34cf6483",
+    "prepared_manifest_sha256": "194bf8bbf3dd9712358eb42197070659b0222d84e6bf336dddc375e22a0eba4e"
+  },
+  "checks": {
+    "synthetic_prepare_tests": 6,
+    "synthetic_program_tests": 24,
+    "all_tests_passed": true,
+    "logical_requests": 114,
+    "physical_requests": 102,
+    "formal_questions": 32,
+    "formal_binding_eligible": 22,
+    "source_truncated_cases": 0,
+    "whole_pages_same_order_and_bytes_all_arms": true,
+    "common_source_sha_and_exposed_ids_checked": true,
+    "public_common_field_allowlist_checked": true,
+    "native_zero_C_exact_B_payload_and_executor_alias": true,
+    "only_known_technical_failures_retryable": true,
+    "source_failure_and_unit_failure_not_retryable": true,
+    "source_token_limit_is_separate_from_prompt_and_total_context": true,
+    "percent_and_display_scale_prompt_examples_execute": true,
+    "source_files": 9,
+    "resource_files": 610,
+    "protected_assets_sha_verified": 148,
+    "model_inventory_metadata_closure_verified": 52,
+    "non_model_resources_sha_verified": 558,
+    "model_weights_rehashed": false,
+    "model_config_tokenizer_template_processor_bound_by_inventory": true,
+    "input_projection_hashes_match_question_and_common_source": true
+  },
+  "limitations": [
+    "No native question/answer or page semantics were adjudicated. Source token occurrence does not certify entity/year/row applicability.",
+    "The synthetic all-spans-too-large edge leaves original-native eligibility true with an empty exposed inventory; frozen runner rejects it. All38 actual inputs have zero truncation, so no current job uses this edge."
+  ],
+  "new_calls": {
+    "qa": 0,
+    "judge": 0,
+    "training": 0,
+    "encoder": 0
+  },
+  "new_model_weights_loads": 0,
+  "independent_measurement_receipt": null,
+  "measurement_crosscheck": {
+    "text_runtime_check": "UNKNOWN_CANCELLED_SLOW_IMPORT",
+    "visual_shape_checks_against_actual_AutoImageProcessor": 8,
+    "visual_shape_checks_passed": true,
+    "note": "First CPU-only actual processor check passed eight synthetic dimensions. The first text probe incorrectly measured the two-key BatchEncoding container instead of input_ids; its assertion did not test tokenizer equality. Corrected probe cancelled at ROOT request during slow import, so no text-runtime equality claim. Frozen tokenizer/Jinja source and shape implementation independently inspected. ROOT smoke usage will provide actual budget validation.",
+    "cancelled_own_python_pid": 1372178,
+    "cuda_visible_devices": "",
+    "model_weights_loaded": false,
+    "api_calls": 0
+  }
+}
