@@ -1,6 +1,6 @@
 # T041 Report — 来源绑定可执行回答真实效能验证
 
-- Status: **RUNNING — GPU0计划已冻结，已启动服务校验/加载**，尚无T041效能结果。
+- Status: **RUNNING — 记录层技术恢复后续跑**，尚无完整T041效能结果。
 - 用户在T040接口结案后明确要求实际验证，原T040全部保留。
 - 协议：T041_source_grounded_execution.md；固定同38PDF/32formal/4dev/2interface。
 
@@ -12,6 +12,11 @@
 并3项双审真实机制修复才考虑继续。该条件须由正式结果和源审判断，不能由接口修复推定。
 
 ## RESULTS
+
+接口6logical全部完成（5normal、1格式失败0），5次原站立裁判输出均有效；dev12logical
+完整生成（9normal、3失败0）。首次formal在7physical/9logical后触发记录重放实现错误，
+该时点全研究23physical/27logical均已持久化；没有未知HTTP，不删/不重新生成它们。
+15:58已启动独立登记的技术续跑，仅剩formal79physical/87logical。最终结果仍待结清。
 
 已准备114logical/102physical；原生数字为空的10formal/2dev沿事前C=B中性别名。
 38题同源148张原页，源文字最大40174 tokens，总输入最大47218、visual最大16640，
@@ -41,6 +46,24 @@ T041是用户新授权后的独立实验，不回写T040。接口兼容和继续
 CPU准备后会话在13:01附近被用户中断，自动等待服务当时尚未启动，期间没有T041
 GPU或模型运行。用户15:26告知显卡空出后恢复检查，15:28启动已冻结的实际workflow；
 原20:50绝对截止不重置。不能将中断间隔写成持续运行或持续监测的实验时间。
+
+首次formal的unit_check.dimension留下内层Python tuple；JSON落盘自动变list，原
+collect_results直接Python==误报。ROOT和两位独审证明全27行canonical JSON逐字节
+相同，只有B/C同响应中性别名2行的容器类型不同，答案/数值/错误/状态不变。独立
+T041_record_recovery.md、recovery.py和resume_study.py只在记录返回边界做JSON往返，
+保原7冻结源码/plan/manifest、所有raw和原27行。恢复freeze同时强制校验原23raw、
+journal和27行/已有5裁判前缀，以及23已发与79未发严格互斥；不重新发已结清请求。
+此为首次推断后的技术实现修复，明确偏离“执行入口完全固定”，没有科学配方变更。
+
+首次服务清理时进程归属等待发生竞态，原进程实际已退出但账本未自动结清。独立两次
+PID/私有组/端口/GPU检查确认原进程全无后，ROOT按审计append一个end，未删原start，
+并归档原未决worker。第一会话以1248.822049秒**占用上界**扣费，含已经释放后的空闲，
+不是精确实耗；实际释放时刻不能由日志推定。原14400秒和20:50不重置。最终总GPU
+成本若含此项也只能称上界。原始异常及独审/结清证据保留，未向未知进程发信号。
+
+第一次恢复freeze在发出任何恢复请求前补充了新服务PID就绪检查：旧released worker
+在新wrapper校验期间不能被误当新服务终止。旧freeze保留为recovery_freeze_prelaunch，
+当前freeze af6c9c54…在恢复前提交，recovery.py的JSON等价适配本身未改变。
 
 ## ANOMALIES
 
