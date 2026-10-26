@@ -15,7 +15,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T042 | SLEUTH启发的逐页线索与筛图融合小试（user-directed） | T029 | RUNNING | 0 | 原48题版因vLLM缓存缺失/P0-P1漂移技术中止：217请求全结清、56结果、7 HTTP500、0裁判，GPU5853.196秒已释放，无效能结论。独立cache0修复版取原排序前16formal+2interface，三臂全部重跑、不拼旧答案；54结果/204请求，原GPU4h和8h绝对期限不扩。修复plan35dfd0d8已冻结推送，49项CPU/706项输入/24项判分预检通过，GPU0/8043启动，见T042_cache_repair.md。 |
+| T042 | SLEUTH启发的逐页线索与筛图融合小试（user-directed） | T029 | RUNNING | 0 | 原48题版因vLLM缓存缺失/P0-P1漂移技术中止：217请求全结清、56结果、7 HTTP500、0裁判，GPU5853.196秒已释放，无效能结论。独立cache0修复版取原排序前16formal+2interface，三臂全部重跑、不拼旧答案；54结果/204请求，原GPU4h和8h绝对期限不扩。修复plan35dfd0d8已冻结推送，49项CPU/706项输入/24项判分预检通过，GPU0/8043运行中；两接口6结果全success、实际wire357项PASS。见T042_cache_repair.md。 |
 | T041 | 来源绑定可执行回答真实效能验证（user-directed） | T040 | DONE | — | 固定32题三臂全评：A18/B11/C11，C−B2胜2负净0，C−A3胜10负净−7，继续门失败停止本配方。两胜均B失败/C正确拒答，源修复未审null；102生成/78裁判全结清、0未决，22正式known0不删。记录JSON tuple/list等价恢复只续79未发、原23保留；GPU总≤2351.137秒(含人工保守上界)已释放，209保护通过，42项终审PASS。见T041_report.md。 |
 | T040 | 新研究机制筛选与直接受控小试（user-directed） | T039 | DONE | — | 来源绑定可执行回答已实跑接口：A1次正常，B初次+2额外技术retry均literal数值类型不符合Decimal字符串schema；4请求全HTTP200/stop且结清，按门停止。C/dev/formal/裁判/训练0，效能NOT_EVALUATED、不能判来源假设失败；GPU384.592秒已释放，148保护资产未变。见T040_report.md。 |
 | T039 | 真实证据交换监督的数据门与受控小试（user-directed） | T038 | DONE | — | 数据门66认证对/42PDF通过，但固定48题强全文检索必要门失败：C34、未知14，31认证支持集已包含，仅P3换页机会<4，按协议停止本配方。50PDF/4263页完整编码，GPU19.632分钟已释放，0QA/裁判/训练，无效能结论。完整独审/22保护资产通过；源审错误续行与额外9页零判断披露保留。见T039_report.md。 |
