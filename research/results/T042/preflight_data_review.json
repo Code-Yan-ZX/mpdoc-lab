@@ -1,0 +1,76 @@
+{
+  "schema": "T042_preflight_data_scientific_review_v1",
+  "reviewed_unix": 1793007392.6581876,
+  "status": "PASS",
+  "review_scope": [
+    "data_selection",
+    "mechanism",
+    "runner_inputs_and_durable_budget",
+    "standing_grade_contract",
+    "analysis_contract",
+    "freeze_source_selection"
+  ],
+  "excluded_scope": [
+    "runtime_process_lifecycle",
+    "actual_model_quality",
+    "actual_model_service_capacity",
+    "new_model_weight_hash_validation"
+  ],
+  "reviewed_source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t042/mechanism.py": "b5a0b2184a12ef189806fb7aa4a6c1d85d37dff5052ec3b1063ca468e21f4b88",
+    "/home/yzx/doct/mpdoc-lab/src/t042/grade.py": "022cc6210966def4f8fb67a23d2b17a7e900944c9a4c37a5032bad70c7984c34",
+    "/home/yzx/doct/mpdoc-lab/src/t042/data.py": "50623767d152366ac872be094231dc7be100ac3a185b3ab9ddb11a5bda18a300",
+    "/home/yzx/doct/mpdoc-lab/src/t042/__init__.py": "ec0d89f4f98c0aabc28e5bb987066058cb1a9a32461adebfa472cd7bf83a1a20",
+    "/home/yzx/doct/mpdoc-lab/src/t042/runner.py": "0c4a19db5617ebbe59c5615147130b0bf6ef68257ae4afdfe173e83594c7d3d8",
+    "/home/yzx/doct/mpdoc-lab/src/t042/analysis.py": "79db613d2f79c1595973190f090bfc7a59dc23a855e31430cc08ce45594f9d7f",
+    "/home/yzx/doct/mpdoc-lab/src/t042/freeze.py": "274dfbb40a946c73772623bc63dcf879d5b563e6e3eeb5368f3e42be935f13a7",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T042_sleuth_fusion.md": "4880389c636790ef2eeb9bf05fb1a3ac366cf4d334accd35bcc3bb222ffef2bf",
+    "/home/yzx/doct/mpdoc-lab/tests/test_t042_mechanism.py": "bdd3e5dfa0e94b02fddce597608ddc1ac60b0bf0bd1df66c74ff70323fa598ac",
+    "/home/yzx/doct/mpdoc-lab/tests/test_t042_runner.py": "415c8d0d076acf1bad9860f52bec0deab6c16d1f89e38924219de75dfdf1713c"
+  },
+  "source_changed_during_check": [],
+  "actual_checks": {
+    "source_syntax_and_imports": "PASS",
+    "existing_cpu_tests": 25,
+    "historical_A_wire_bytes": 50,
+    "all_B_images_preserved": 50,
+    "C_all_clues_preserved_when_images_filtered": 50,
+    "C_retained_image_order_and_bytes": 50,
+    "B_C_final_nonmessage_settings_equal_A": 50,
+    "page_stage_same_budget_and_image": 100,
+    "injected_label_sentinels_absent": 150,
+    "grade_analysis_imports": "PASS",
+    "standing_probe_reuse": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T021/judge_probes.json",
+      "sha256": "08264fc84ab59e86e3ee8e0091d0ea7d8c294926c417d9e76c681d292322c255",
+      "passed": 9,
+      "total": 9,
+      "new_physical_requests": 0
+    },
+    "synthetic_explicit_refusal_diagnostic": "PASS"
+  },
+  "baseline_22_hashes_match": true,
+  "data_output_bindings_verified": 7,
+  "physical_pdfs": 50,
+  "formal": 48,
+  "interface": 2,
+  "total_pages": 241,
+  "max_original_images_per_case": 30,
+  "physical_generation_upper_bound": 632,
+  "judge_upper_bound": 150,
+  "scientific_interpretation": "C-B is structured clues plus image screening jointly; B/C share additional calls/output caps but not exact realized tokens; all data are internal development examples.",
+  "blocking_findings": [],
+  "reporting_notes": [],
+  "no_external_service_calls": true,
+  "no_GPU_calls": true,
+  "new_generation_calls": 0,
+  "new_judge_calls": 0,
+  "prior_review_sha256": "ccd2e818056ec6a5d682fce863280d998ff12c3c8edb892d60c74ec51765e6d4",
+  "resolved_findings": [
+    {
+      "issue": "Missing answerable explicit refusal diagnostic",
+      "resolution": "analysis.summarize and case_table now count not_answerable terminal tags only with full answerable denominators and explicit semantic-coverage limitation",
+      "verification": "Synthetic three-case fixture verified A/B/C counts, IDs, denominator, rate, and limitation text; no real-case correctness labels generated."
+    }
+  ]
+}
