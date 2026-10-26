@@ -1,0 +1,222 @@
+{
+  "schema": "T042_repair_scientific_interpretation_review_v1",
+  "experiment": "T042_repair",
+  "status": "PARTIAL_TECHNICAL_ABORT_DURING_JUDGING",
+  "review_utc": "2026-10-26T13:13:57.170614+00:00",
+  "scope": "Scientific interpretation of complete generation and incomplete standing-judge evaluation. This review does not create, alter, infer, or replace correctness labels.",
+  "input_bindings": [
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/plan.json",
+      "sha256": "35dfd0d8bb2a2cfb490098726cb298815dfedd82bc38a81652f49e84b3a18e68",
+      "bytes": 10964
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/generation_complete.json",
+      "sha256": "8859e3f2bc978de7c56d453a5cf2d03299dcb1532d137b77fb3f7805e25387b6",
+      "bytes": 252
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/generation_requests.jsonl",
+      "sha256": "49002d40f5a7d7eec61f21750124deb3e0e4f0895092ad8e572977cec9a6bcfd",
+      "bytes": 239224
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/results.jsonl",
+      "sha256": "9e0b25a938ddd4373915cf5aa0ddc329ac5677f0c5776a597cf986565bcfe02b",
+      "bytes": 92420
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/judge_requests.jsonl",
+      "sha256": "20053a58e47c73b0c0b160660f09f6df820a31dc40fd4fe53b2357acfc954b1b",
+      "bytes": 20227
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/judgments.jsonl",
+      "sha256": "05de708245eab3a9d9434cbd4f9acc4cb2229e4ba77802d15de1d76714e70bb8",
+      "bytes": 15213
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/final_wire_review.json",
+      "sha256": "3e446b27c35808a6673961c3ee74460aad2b28605ed75a5b840f3b54682fe586",
+      "bytes": 414848
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/background_baseline_comparison.json",
+      "sha256": "293b59908a0da9b2bef9646bbf168a6234c73ef89799ef072587ec225a172876",
+      "bytes": 1776
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/protocols/T042_cache_repair.md",
+      "sha256": "9c5da7ddcc94e39505adbba9b03bf2d6385e734c25e3c409556b4d8e5742aeb9",
+      "bytes": 3477
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/protocols/T042_sleuth_fusion.md",
+      "sha256": "4880389c636790ef2eeb9bf05fb1a3ac366cf4d334accd35bcc3bb222ffef2bf",
+      "bytes": 6165
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/reports/T042_report.md",
+      "sha256": "2a6dba0a6b0f22ffe939bf7bb8101be97e67b25f2536b2560181260576ee28c1",
+      "bytes": 11665
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042/technical_closeout.json",
+      "sha256": "a64435384ddc2cd7a65523ceb8aebdd5b7b2e34a33bbf41f84ea14e48b1924df",
+      "bytes": 154519
+    }
+  ],
+  "restrictions_observed": {
+    "new_api_calls": 0,
+    "new_model_calls": 0,
+    "judge_calls": 0,
+    "label_edits": 0,
+    "prompt_edits": 0,
+    "new_experiments": 0,
+    "ground_truth_answer_semantics_read": false,
+    "prediction_semantics_read": false,
+    "partial_correctness_scores_aggregated": false,
+    "final_report_edited": false
+  },
+  "verified_execution": {
+    "generation_complete": true,
+    "physical_generation_requests": 204,
+    "logical_results": 54,
+    "interface_cases": 2,
+    "formal_cases": 16,
+    "physical_pdfs": 18,
+    "technical_wire_audit_status": "PASS_COMPLETE",
+    "technical_wire_checks": 4598,
+    "technical_wire_anomalies": 0,
+    "http_status_counts": {
+      "200": 204
+    },
+    "execution_status_counts": {
+      "failed": 5,
+      "success": 49
+    },
+    "C_selected_images": 75,
+    "C_retained_images": 48,
+    "C_dropped_images": 27,
+    "C_page_parse_status_counts": {
+      "page_mismatch_fallback": 2,
+      "valid_json": 73
+    },
+    "all_page_clues_preserved_per_wire_audit": true,
+    "meaning": "The implemented clue extraction and image-screening mechanism actually ran, including real image removals and conservative fallback. This establishes intervention execution, not clue correctness or accuracy benefit."
+  },
+  "judge_stop": {
+    "physical_requests_started": 6,
+    "local_end_records": 6,
+    "successful_responses": 5,
+    "unknown_remote_outcome_requests": 1,
+    "unknown_request_id": 6,
+    "error_type": "APIConnectionError",
+    "http_status_available": false,
+    "response_available": false,
+    "logical_judgment_records": 8,
+    "unresolved_logical_records": 1,
+    "execution_failure_zero_records_already_materialized": 2,
+    "analysis_json_exists": false,
+    "automatic_retry_performed": false,
+    "meaning": "A local error/end record closes local logging but does not prove the remote request was never processed or charged. Unknown judgment stays unresolved; do not treat it as zero, discard it, or resend automatically."
+  },
+  "effectiveness_conclusion": {
+    "complete_effectiveness_evaluation_available": false,
+    "accuracy_reportable": false,
+    "paired_C_minus_B_reportable": false,
+    "paired_C_minus_A_reportable": false,
+    "confidence_intervals_reportable": false,
+    "failure_contribution_to_wins_or_losses_reportable": false,
+    "support_for_current_fusion": null,
+    "evidence_against_current_fusion": null,
+    "full_SLEUTH_effectiveness_inference_allowed": false,
+    "reason_zh": "完整生成不等于完整效能评测。裁判阶段技术中止，不能以已有少量标签报告部分准确率、配对胜负、区间或失败贡献；目前既不能支持也不能否定这版融合是否更准，更不能据此否定完整SLEUTH。"
+  },
+  "scientific_design_assessment": {
+    "internal_control_zh": "固定同一模型、历史导航和候选页、原始图片顺序、原题采样参数、终答预算与抽取器，三臂全新生成，并使用同一standing裁判，是可审计的内部受控比较设计。失败保留分母、未知判分保留未知，均有助于防止结果选择。",
+    "judge_limit_zh": "统一裁判提高评分的一致性，但裁判标签不等于人工核对原始PDF后的绝对事实真值。自动评分差异不能自动称为已经证实的事实修复。",
+    "confirmation_limit_zh": "16题来自反复开发的MMLongBench，且前缀规模在原技术执行状态已被观察、尚无准确率标签后按剩余预算确定。它是新的内部开发子集，不是全程预注册的16题确认集，也不是未接触独立PDF验证集。",
+    "C_minus_B_estimand_zh": "如将来补全同一批固定答案的评估，C−B检验逐页结构化线索与图片筛选的组合，相对普通逐页笔记加全部图片的增量；不能单独归因筛图或线索格式，不能视作完整SLEUTH复现。",
+    "C_minus_A_estimand_zh": "C−A同时包含额外逐页阅读、线索组织和筛图；单独优于A不能证明SLEUTH启发机制优于普通额外阅读。B/C物理调用数及输出上限一致，但不是实际token或耗时严格相等。",
+    "failure_analysis_limit_zh": "后续完整评分应以全分母结果为主，并拆出执行失败涉及的配对优势或损失。仅比较两臂都执行成功的子集是事后描述，不能替代主比较或证明因果机制。",
+    "novelty_limit_zh": "此处是借鉴已有逐页线索保留与图像筛选思想的工程适配；组合本身不构成已确立的原创算法贡献。",
+    "paper_comparison_limit_zh": "不同论文或不同配置的分数差不能归因于某方法分数虚高。需要先区分backbone、方法配方、输入与抽取配置、数据分母及judge；本轮不据此评价DocMemo论文成绩真实性。"
+  },
+  "historical_background": {
+    "independently_verified": true,
+    "source": "/home/yzx/doct/mpdoc-lab/research/results/T029_r2/judging_final/per_case_contributions.csv",
+    "source_sha256": "cd9915285c627a906a0a56e9340ffacd63472b9f49f2a97b1755a548f693c6c8",
+    "recount_rule": "CSV group == NA maps to UNA; score columns are parsed as numeric 0.0/1.0. all=1091, UNA=244, answerable=847.",
+    "scope": "Existing T029_r2 controlled local comparison, all 1091 cases. These are not original paper table scores or full multi-cycle DocMemo reproduction. No new inference/judging or new pilot scores used.",
+    "arms": {
+      "SD + DocMemo summaries frozen baseline": {
+        "score_column": "score:s1c0p0",
+        "all": {
+          "correct": 661,
+          "n": 1091,
+          "accuracy": 0.6058661778185152
+        },
+        "UNA": {
+          "correct": 129,
+          "n": 244,
+          "accuracy": 0.5286885245901639
+        },
+        "answerable": {
+          "correct": 532,
+          "n": 847,
+          "accuracy": 0.628099173553719
+        }
+      },
+      "SimpleDoc": {
+        "score_column": "score:s0c0p0",
+        "all": {
+          "correct": 621,
+          "n": 1091,
+          "accuracy": 0.5692025664527957
+        },
+        "UNA": {
+          "correct": 125,
+          "n": 244,
+          "accuracy": 0.5122950819672131
+        },
+        "answerable": {
+          "correct": 496,
+          "n": 847,
+          "accuracy": 0.5855962219598583
+        }
+      },
+      "DocMemo local controlled": {
+        "score_column": "score:docmemo_native",
+        "all": {
+          "correct": 652,
+          "n": 1091,
+          "accuracy": 0.5976168652612283
+        },
+        "UNA": {
+          "correct": 108,
+          "n": 244,
+          "accuracy": 0.4426229508196721
+        },
+        "answerable": {
+          "correct": 544,
+          "n": 847,
+          "accuracy": 0.6422668240850059
+        }
+      }
+    },
+    "mix_with_repair_pilot_effects": false,
+    "interpretation_zh": "历史本地受控比较中，冻结底座UNA为129/244（52.87%），SimpleDoc为125/244（51.23%），DocMemo本地受控版本为108/244（44.26%）。这些是已有底座背景，不能充当这轮融合效果，也不是论文表格复现。"
+  },
+  "next_step": {
+    "execute_now": false,
+    "regenerate_answers": false,
+    "expand_sample": false,
+    "change_prompt_or_method": false,
+    "change_judge": false,
+    "automatic_resend_unknown_request": false,
+    "minimal_action_zh": "下一阶段只先明确未知请求和已完成裁判响应的恢复/复用策略，完成这同一批54条固定答案的standing gpt-6-luna评估；在恢复策略明确前保持停止。本审查不触发任何新API调用。",
+    "reason_zh": "当前缺的是完整效能标签，不是新生成或更大样本。先完成同一批固定答案的评估，才能判断是否存在值得后续确认的信号；目前没有依据建议扩量，也没有依据因效能否定融合。"
+  },
+  "user_facing_draft_zh": "现有设计适合做内部受控比较：三组使用相同底座、历史导航和输入页，评分规则一致，失败与未知结果也没有被悄悄剔除。但统一裁判不等于绝对真实正确，这16题也不是独立确认集。这次修复版已完整生成，逐页线索和筛图确实运行了；裁判却遇到一次无响应连接错误，所以目前还不能说融合后更准，也不能说它无效。我们借鉴的是SLEUTH的线索整理与图像筛选模块，C−B将来只能检验两者组合的增量，不能证明各模块独立贡献或完整SLEUTH的成败。下一步应先明确恢复策略，把这同一批固定答案的原裁判评估补完整，再决定研究是否继续；现在不需要重生成、扩量或调提示。"
+}

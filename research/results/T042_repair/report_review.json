@@ -1,0 +1,82 @@
+{
+  "schema": "T042_repair_report_review_v1",
+  "reviewed_utc": "2026-10-26T13:20:33.381636+00:00",
+  "status": "PASS_NO_BLOCKING_FINDINGS",
+  "report": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/reports/T042_repair_report.md",
+    "sha256": "56a1ac946d6dce51885fbe72e42b2cf65fad0597935fdf9c0853d96e99578698",
+    "bytes": 12148
+  },
+  "status_file": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/STATUS.md",
+    "sha256": "21968ae99978ab925fc897f5ef18fa18cabc73c93e358a4dfa68a58d774e5bb6",
+    "bytes": 21357
+  },
+  "status_T042_line": "| T042 | SLEUTH启发的逐页线索与筛图融合小试（user-directed） | T029 | BLOCKED | - | 原48题版缓存故障技术中止，217请求/56结果/0裁判保留。独立cache0修复版16formal+2interface全54生成、204请求全HTTP200，C真实删27/75图且全部线索保留；formal A/B/C执行失败1/1/3。standing裁判第6请求APIConnectionError未知，8逻辑标签仅7结清+1未决、另46未物化；按冻结规则不自动重发，不给部分准确率或方法成败。4598项wire审计与完整性门拒绝通过，22底座资产不变。旧+新GPU11388.730秒已释放，需完整判分后才能评估收益，不扩量/训练/调提示；见T042_repair_report.md。 |",
+  "inputs": [
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/scientific_interpretation_review.json",
+      "sha256": "f28bbdc2799cc75deae1c419de83c175c092461b8c0c228896ab4fb9e395c7fc",
+      "bytes": 11484
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/independent_statistics_review.json",
+      "sha256": "8658b6789bc38022ca146d19c46d9da233fdb5b73d41e033773fa47a59b9d6b5",
+      "bytes": 373141
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/final_wire_review.json",
+      "sha256": "3e446b27c35808a6673961c3ee74460aad2b28605ed75a5b840f3b54682fe586",
+      "bytes": 414848
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/generation_requests.jsonl",
+      "sha256": "49002d40f5a7d7eec61f21750124deb3e0e4f0895092ad8e572977cec9a6bcfd",
+      "bytes": 239224
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/results.jsonl",
+      "sha256": "9e0b25a938ddd4373915cf5aa0ddc329ac5677f0c5776a597cf986565bcfe02b",
+      "bytes": 92420
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/judge_requests.jsonl",
+      "sha256": "20053a58e47c73b0c0b160660f09f6df820a31dc40fd4fe53b2357acfc954b1b",
+      "bytes": 20227
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/judgments.jsonl",
+      "sha256": "05de708245eab3a9d9434cbd4f9acc4cb2229e4ba77802d15de1d76714e70bb8",
+      "bytes": 15213
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T042_repair/background_baseline_comparison.json",
+      "sha256": "293b59908a0da9b2bef9646bbf168a6234c73ef89799ef072587ec225a172876",
+      "bytes": 1776
+    }
+  ],
+  "checks": {
+    "generation_completion_distinguished_from_effectiveness": true,
+    "unknown_judge_preserved_and_not_scored_zero": true,
+    "no_partial_accuracy_or_paired_CI_claim": true,
+    "full_SLEUTH_not_claimed_or_falsified": true,
+    "development_prefix_and_post_technical_selection_disclosed": true,
+    "historical_UNA_context_not_pooled_with_pilot": true,
+    "DocMemo_paper_inflation_not_inferred": true,
+    "request_token_timing_image_counts_recomputed_from_journal_and_results": true,
+    "judge_known_token_lower_bound_recomputed": true,
+    "launch_commit_matches": true,
+    "formal_execution_failure_counts_match": true,
+    "R1_complete_independent_audit_available": true,
+    "R1_audit_checks": 2836,
+    "R2_replay_pass_reported_by_root": true,
+    "no_API_calls": true,
+    "no_label_changes": true,
+    "no_existing_receipt_changes": true
+  },
+  "blocking_findings": [],
+  "numerical_findings": [],
+  "scientific_overclaims": [],
+  "nonblocking_editorial_note_zh": "ANOMALIES中“以上5次是真实生成失败”可以细化为“终答结构/抽取失败”，避免孤立引用时误以为发生HTTP生成故障；上下文已明确204次HTTP200及execution_status，故不构成事实错误。",
+  "conclusion_zh": "报告与STATUS准确体现本轮技术生成完成、裁判未知导致效能评估未完成的边界。数值复算一致，未发现阻塞、效能过度claim或历史UNA混入新pilot的问题。"
+}
