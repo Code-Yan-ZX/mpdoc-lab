@@ -1,0 +1,30 @@
+{"unix": 1792985295.4787998, "event": "owned_service_ready", "plan_sha256": "d4d52747b0a2266861f9f99fe8238c28584a49d8f8f061f4b45fe9b6634dfa7d"}
+{"unix": 1792985295.4789665, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t040.runner", "smoke", "--plan", "/home/yzx/doct/mpdoc-lab/research/results/T040/reader_plan.json"]}
+Traceback (most recent call last):
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/yzx/doct/mpdoc-lab/src/t040/runner.py", line 694, in <module>
+    raise SystemExit(main())
+  File "/home/yzx/doct/mpdoc-lab/src/t040/runner.py", line 688, in main
+    value=execute(args.plan,'interface' if args.action=='smoke' else args.action)
+  File "/home/yzx/doct/mpdoc-lab/src/t040/runner.py", line 657, in execute
+    _need(sum(s['split']=='interface' and s['attempt']>1 for s in starts.values()) < 2,
+  File "/home/yzx/doct/mpdoc-lab/src/t040/runner.py", line 61, in _need
+    raise ValueError(message)
+ValueError: The two total settled technical smoke retries are exhausted
+{"unix": 1792985351.4300883, "event": "command_end", "module": "src.t040.runner", "returncode": 1}
+{"unix": 1792985351.4302444, "event": "workflow_incomplete_stopping_only_verified_owned_service"}
+Traceback (most recent call last):
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/yzx/doct/mpdoc-lab/src/t040/run_study.py", line 90, in <module>
+    main()
+  File "/home/yzx/doct/mpdoc-lab/src/t040/run_study.py", line 64, in main
+    command('src.t040.runner','smoke','--plan',PLAN)
+  File "/home/yzx/doct/mpdoc-lab/src/t040/run_study.py", line 25, in command
+    raise RuntimeError(f'Frozen stage {module} failed; no automatic retry')
+RuntimeError: Frozen stage src.t040.runner failed; no automatic retry

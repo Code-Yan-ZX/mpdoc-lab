@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "experiment": "T040",
+  "status": "PASS",
+  "reviewer": "/root/selector",
+  "created_unix": 1792985750.695565,
+  "study_outcome": "INTERFACE_GATE_FAIL_STOPPED",
+  "efficacy_status": "NOT_EVALUATED",
+  "scientific_hypothesis_rejected": false,
+  "scope": "Independent CPU mechanical raw/journal/freeze replay; no generation or answer-correctness judgment.",
+  "calls": [
+    {
+      "call_index": 1,
+      "arm": "A",
+      "attempt": 1,
+      "split": "interface",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "technical_valid": true,
+      "execution_status": "success",
+      "error_code": null,
+      "usage": {
+        "prompt_tokens": 29557,
+        "completion_tokens": 257,
+        "total_tokens": 29814
+      },
+      "http_seconds": 15.51933541893959,
+      "prepared_input_tokens": 29557,
+      "observed_minus_prepared_prompt_tokens": 0,
+      "prompt_plus_max_output_tokens": 37749,
+      "source_text_tokens": 21009,
+      "visual_tokens": 8320
+    },
+    {
+      "call_index": 2,
+      "arm": "B",
+      "attempt": 1,
+      "split": "interface",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "technical_valid": false,
+      "execution_status": "failed",
+      "error_code": "ast_schema",
+      "usage": {
+        "prompt_tokens": 30120,
+        "completion_tokens": 252,
+        "total_tokens": 30372
+      },
+      "http_seconds": 12.997622318100184,
+      "prepared_input_tokens": 30120,
+      "observed_minus_prepared_prompt_tokens": 0,
+      "prompt_plus_max_output_tokens": 38312,
+      "source_text_tokens": 21009,
+      "visual_tokens": 8320,
+      "literal_leaf_json_types": {
+        "float": 1
+      }
+    },
+    {
+      "call_index": 3,
+      "arm": "B",
+      "attempt": 2,
+      "split": "interface",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "technical_valid": false,
+      "execution_status": "failed",
+      "error_code": "ast_schema",
+      "usage": {
+        "prompt_tokens": 30120,
+        "completion_tokens": 252,
+        "total_tokens": 30372
+      },
+      "http_seconds": 8.531903002876788,
+      "prepared_input_tokens": 30120,
+      "observed_minus_prepared_prompt_tokens": 0,
+      "prompt_plus_max_output_tokens": 38312,
+      "source_text_tokens": 21009,
+      "visual_tokens": 8320,
+      "literal_leaf_json_types": {
+        "float": 1
+      }
+    },
+    {
+      "call_index": 4,
+      "arm": "B",
+      "attempt": 3,
+      "split": "interface",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "technical_valid": false,
+      "execution_status": "failed",
+      "error_code": "ast_schema",
+      "usage": {
+        "prompt_tokens": 30120,
+        "completion_tokens": 252,
+        "total_tokens": 30372
+      },
+      "http_seconds": 8.782585788983852,
+      "prepared_input_tokens": 30120,
+      "observed_minus_prepared_prompt_tokens": 0,
+      "prompt_plus_max_output_tokens": 38312,
+      "source_text_tokens": 21009,
+      "visual_tokens": 8320,
+      "literal_leaf_json_types": {
+        "float": 1
+      }
+    }
+  ],
+  "actual_call_counts": {
+    "generation": 4,
+    "interface": 4,
+    "dev": 0,
+    "formal": 0,
+    "judge": 0,
+    "training": 0,
+    "encoder": 0
+  },
+  "caps": {
+    "interface_physical": 8,
+    "study_generation": 116,
+    "global_technical_extra_retries": 2,
+    "observed_extra_retries": 2,
+    "retry_cap_exhausted_before_fifth_request": true
+  },
+  "outcomes": {
+    "required_interface_logical_jobs": 6,
+    "attempted_distinct_logical_jobs": 2,
+    "technical_valid_logical_jobs": 1,
+    "technical_failed_physical_calls": 3,
+    "failed_completion_contents_identical": true,
+    "logical_results_persisted": 1,
+    "all_http_states_settled": true,
+    "formal_expected_logical_jobs": 96,
+    "formal_evaluated_logical_jobs": 0,
+    "accuracy_by_arm": null,
+    "paired_gains": null,
+    "true_repairs": null
+  },
+  "usage": {
+    "prompt_tokens": 119917,
+    "completion_tokens": 1013,
+    "total_tokens": 120930
+  },
+  "http_seconds": 45.831446528900415,
+  "cost": {
+    "gpu_occupied_seconds": 384.5922204009257,
+    "gpu_occupied_hours": 0.10683117233359048,
+    "recorded_stage_to_release_seconds": 1607.4286437034607,
+    "host_agent_tokens_and_price": null,
+    "dollar_cost": null,
+    "pre_registration_research_cost": "Research before this recorded stage is nonzero; exact host-agent duration/tokens/price unavailable. No T040 experimental model/API/GPU calls yet."
+  },
+  "clock": {
+    "study_started_unix": 1792983750.9534693,
+    "study_deadline_unix": 1793012550.9534693,
+    "gpu_started_unix": 1792984973.7898855,
+    "gpu_released_unix": 1792985358.382113,
+    "gpu_wall_elapsed_seconds": 384.59222745895386,
+    "gpu_monotonic_occupied_seconds": 384.5922204009257,
+    "all_requests_inside_gpu_session_and_original_deadline": true
+  },
+  "integrity": {
+    "frozen_sources_unchanged": 9,
+    "nonmodel_resources_sha_verified": 558,
+    "model_inventory_metadata_closure_verified": 52,
+    "model_weights_rehashed": false,
+    "protected_assets_sha_verified": 148,
+    "workflow_source_matches_launch": true,
+    "observed_prompt_matches_preparation_for_all_four_calls": true,
+    "distinct_payloads_with_budget_observation": 2
+  },
+  "release": {
+    "worker_state": "released",
+    "gpu_ledger_settled": true,
+    "live_owned_wrapper": false,
+    "live_owned_child": false,
+    "owned_process_group_members": 0,
+    "gpu_queries": 0,
+    "signals_sent_by_this_review": 0
+  },
+  "root_output_replay": {
+    "result_summary_sha256": "61ec0e748b09c6be4aebe8200a8aab655abca1b0f5c4c4fef531f0af38d550e1",
+    "generation_outcomes_sha256": "c093bfc15b2a690894f75a22b43a0441eb08a1926f0cd320b18a5193f862075d",
+    "exact_canonical_bytes_match": true
+  },
+  "bindings": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/reader_plan.json": "d4d52747b0a2266861f9f99fe8238c28584a49d8f8f061f4b45fe9b6634dfa7d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/reader_plan_freeze.json": "ccc8e5a4664bc7995197d7b66561663753b8c9f134c005e297c3b6be34cf6483",
+    "/home/yzx/doct/artifacts/T040/reader/prepared_manifest.json": "194bf8bbf3dd9712358eb42197070659b0222d84e6bf336dddc375e22a0eba4e",
+    "/home/yzx/doct/artifacts/T040/reader/requests.jsonl": "90918949357667a791c346f2c1332f0c466222c7e55f6203fc1901076e16bc16",
+    "/home/yzx/doct/artifacts/T040/reader/logical_results.jsonl": "a350a7ea4f8a73a921fbf2667ecbe402e5294b82a63ceac3c03aed40f83fa1c2",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/gpu_sessions.jsonl": "b0e9d77ea0eee887997909f52c572fa7d937c1d60c229e4b003be99f68758b57",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/worker.json": "aee9908c4b27c39f0fc36fb0b63bd438455dce6abf78854afe275d8a1f5e494d",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/workflow_start.json": "48f69ffc0ef4dead78537197cf8d7e3113b61276fbefd5192f1aa5f16de69bac",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/workflow_end.json": "8ce9f7dab662e9669100d4d7ed60a6badd43c9c822b98109da22cb0343e1cd5e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/study_start.json": "65b20f0dea152cc4b2395fe0e390edb2581ad0d84aac44eb48e12eccf4b550a2",
+    "/home/yzx/doct/mpdoc-lab/research/results/T040/protected_before.json": "ab3f190a3f1c232c91df9d974f9c682d5960c65df7666da6781fcdcd9d3b367c",
+    "/home/yzx/doct/mpdoc-lab/src/t040/closeout.py": "330a7b4d9451ee895195d192277db668f93c85f2469f872b36a9c7cc37b3d49c",
+    "/home/yzx/doct/mpdoc-lab/src/t040/run_study.py": "543f3cf356997247e057eaf22b591e67ec07f60f3052ab9bfe051233ca5936ab"
+  },
+  "new_calls_by_this_review": {
+    "qa": 0,
+    "judge": 0,
+    "training": 0,
+    "encoder": 0
+  },
+  "frozen_code_modified": false,
+  "limitations": [
+    "This is an interface schema-compliance stop. No QA efficacy estimate exists and the source-binding scientific hypothesis is not rejected.",
+    "Repeated B calls used the same frozen payload and seed; no repair prompt or decoder change was attempted.",
+    "Budget equality is observed for two distinct interface payloads only, not unrun dev/formal jobs.",
+    "All nonmodel resource hashes and model inventory closure were checked; model weights were not rehashed by this audit."
+  ]
+}

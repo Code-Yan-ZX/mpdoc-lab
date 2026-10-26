@@ -1,0 +1,160 @@
+{
+  "B_attempts": 3,
+  "B_distinct_content_bodies": 1,
+  "B_distinct_full_HTTP_responses": 3,
+  "B_distinct_payloads": 1,
+  "bug_boundary": "Strict schema rejection matches frozen code and quoted schema examples; usability/prompt-serialization fragility remains a real implementation limitation. No judgment of the factual correctness or operator choice is made.",
+  "completed_unix": 1792985652.7701077,
+  "diagnosis": "The frozen B responses used JSON numeric literal leaves where the published restricted AST implementation requires nonempty decimal strings. JSON/HTTP/finish parsing succeeded; the strict AST schema rejected the representation before number binding, unit or arithmetic evaluation. The stored prompt illustrates quoted literal strings but lacks a separate explicit mandatory-string prohibition of JSON numbers. This is a model-to-AST serialization/interface compatibility failure, not measured evidence-selection, source-binding or arithmetic efficacy.",
+  "experiment": "T040",
+  "gpu_inference_calls": 0,
+  "inference_limitations": [
+    "No dev/formal outcomes or standing judgments were produced; efficacy remains unmeasured",
+    "The posthoc CPU coercion is diagnostic only and cannot count as a successful interface, QA answer, source repair or experiment version",
+    "Three identical B contents under the same frozen request/seed are not independent mechanism evidence",
+    "C generation and the second interface case were not reached"
+  ],
+  "inspected_physical_requests": 4,
+  "new_judge_calls": 0,
+  "new_model_api_calls": 0,
+  "normal_HTTP200_stop_requests": 4,
+  "parsing_bug_found": false,
+  "prepared_manifest_sha256": "194bf8bbf3dd9712358eb42197070659b0222d84e6bf336dddc375e22a0eba4e",
+  "private_probe": {
+    "all3_posthoc_programs_execute_normally": true,
+    "correctness_judged": false,
+    "exact_original_failures_retained": true,
+    "ground_truth_read": false,
+    "not_part_of_frozen_experiment": true,
+    "number_of_counterfactual_model_calls": 0,
+    "only_literal_numeric_to_string": true,
+    "path": "/home/yzx/doct/artifacts/T040/posthoc_diagnosis/literal_string_probe.json",
+    "sha256": "ad31bf4fde8d82ef27140caa9ea423a1d5bbd733b86569eecc1169e28c5559dc"
+  },
+  "raw_answer_content_written_only_to_artifacts": true,
+  "reader_journal_sha256": "90918949357667a791c346f2c1332f0c466222c7e55f6203fc1901076e16bc16",
+  "request_findings": [
+    {
+      "arm": "A",
+      "attempt": 1,
+      "content_sha256": "94de1ffb9b4ce7618d9babbf564b1183c744beef3b919e3a528d706b63df30d2",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "raw_path": "/home/yzx/doct/artifacts/T040/reader/raw/reader-64f3855d0d0d4f2baf90d8cfb8876c89.response.bin",
+      "raw_sha256": "530ff201139986f6a4142ed10b8d5255f629b0025afe7686e72421e25c7d98a8",
+      "request_id": "reader-64f3855d0d0d4f2baf90d8cfb8876c89",
+      "request_sha256": "7cb6bc6108eb4987ea630dcc4d87a8c2dd110796cfdbdf7a37bf2e297d37650c"
+    },
+    {
+      "arm": "B",
+      "attempt": 1,
+      "changed_paths": [
+        [
+          "program",
+          "args",
+          0,
+          "literal"
+        ]
+      ],
+      "content_sha256": "f3b0fdddbb051bd15e211799a34935d4c95393040bef3a0574a4be927a706feb",
+      "counterfactual_error_code": null,
+      "counterfactual_status": "normal",
+      "counterfactual_technical_valid": true,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "instruction_literal_examples": 5,
+      "instruction_literal_examples_all_strings": true,
+      "literal_json_types": {
+        "float": 1,
+        "int": 0
+      },
+      "numeric_literal_fields_changed": 1,
+      "only_literal_value_types_changed": true,
+      "original_error_code": "ast_schema",
+      "original_status": "execution_failed",
+      "original_technical_valid": false,
+      "raw_path": "/home/yzx/doct/artifacts/T040/reader/raw/reader-5541bead59b547e18196cebef95ecc88.response.bin",
+      "raw_sha256": "324deb419121fbe4de811788a9acede756f1eecb85bf9ac822f2dc2e17ce9609",
+      "request_id": "reader-5541bead59b547e18196cebef95ecc88",
+      "request_sha256": "9f7fb9d31630a32cf3a3803d670a8151fde62850780566f58dd63e540ad586ba"
+    },
+    {
+      "arm": "B",
+      "attempt": 2,
+      "changed_paths": [
+        [
+          "program",
+          "args",
+          0,
+          "literal"
+        ]
+      ],
+      "content_sha256": "f3b0fdddbb051bd15e211799a34935d4c95393040bef3a0574a4be927a706feb",
+      "counterfactual_error_code": null,
+      "counterfactual_status": "normal",
+      "counterfactual_technical_valid": true,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "instruction_literal_examples": 5,
+      "instruction_literal_examples_all_strings": true,
+      "literal_json_types": {
+        "float": 1,
+        "int": 0
+      },
+      "numeric_literal_fields_changed": 1,
+      "only_literal_value_types_changed": true,
+      "original_error_code": "ast_schema",
+      "original_status": "execution_failed",
+      "original_technical_valid": false,
+      "raw_path": "/home/yzx/doct/artifacts/T040/reader/raw/reader-bc0fbe7e994b4cc7aaf90e6d6e6ece19.response.bin",
+      "raw_sha256": "f5de2489317baa1611ca1e58e3a77b64ef9249ee95b45203d23b1be2f06345f8",
+      "request_id": "reader-bc0fbe7e994b4cc7aaf90e6d6e6ece19",
+      "request_sha256": "9f7fb9d31630a32cf3a3803d670a8151fde62850780566f58dd63e540ad586ba"
+    },
+    {
+      "arm": "B",
+      "attempt": 3,
+      "changed_paths": [
+        [
+          "program",
+          "args",
+          0,
+          "literal"
+        ]
+      ],
+      "content_sha256": "f3b0fdddbb051bd15e211799a34935d4c95393040bef3a0574a4be927a706feb",
+      "counterfactual_error_code": null,
+      "counterfactual_status": "normal",
+      "counterfactual_technical_valid": true,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "instruction_literal_examples": 5,
+      "instruction_literal_examples_all_strings": true,
+      "literal_json_types": {
+        "float": 1,
+        "int": 0
+      },
+      "numeric_literal_fields_changed": 1,
+      "only_literal_value_types_changed": true,
+      "original_error_code": "ast_schema",
+      "original_status": "execution_failed",
+      "original_technical_valid": false,
+      "raw_path": "/home/yzx/doct/artifacts/T040/reader/raw/reader-c0ce3cfa6f2c4250ab40f2d0272d2f78.response.bin",
+      "raw_sha256": "47ed2e3bece8e405da7537b5923f35ed8990c1633b40509308f7731e66cd8cfa",
+      "request_id": "reader-c0ce3cfa6f2c4250ab40f2d0272d2f78",
+      "request_sha256": "9f7fb9d31630a32cf3a3803d670a8151fde62850780566f58dd63e540ad586ba"
+    }
+  ],
+  "reviewer": "external_data",
+  "schema_version": 1,
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t040/data.py": "5e4d2a62edbc532cc980a7e49e8227845ba72c953292b13f03aea1217b3629d7",
+    "/home/yzx/doct/mpdoc-lab/src/t040/grade.py": "6a9490aeeac94c81dbd417ce503515f071849db09f692c162304381304c51f69",
+    "/home/yzx/doct/mpdoc-lab/src/t040/prepare.py": "e12d4838ba6ce533eb96303ff2104d1bc8d7eca0b9972c48930c63b7b12db5b9",
+    "/home/yzx/doct/mpdoc-lab/src/t040/program.py": "6ad11ef07ff944a1dc1996e884c5558efe58cd754bb6864f46298dc5bfd28c00",
+    "/home/yzx/doct/mpdoc-lab/src/t040/runner.py": "cd96d330f3cdf52ea454a3bc30a1b2d5e770ce8d1a2340589f98d703e36bdf07"
+  },
+  "source_unchanged": true,
+  "started_unix": 1792985652.729934,
+  "status": "INDEPENDENT_DIAGNOSIS_COMPLETE"
+}
