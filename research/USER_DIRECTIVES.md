@@ -487,3 +487,9 @@ T041完成（2026-10-26）：真实固定32题/96逻辑结果全评，A直答18�
 > 就是咱们自己的基线 评测方法其实也定了。而且也很科学，是科学的么？   那其实最终目的就是评判 模型回答这个VQA到底有没有更准确。 那我们下一步可以尝试的idea，要不尝试融合一下 SLEUTH的思路尝试一下呢？
 
 执行：登记T042，保留现有冻结底座与standing gpt-6-luna判分，直接做固定历史导航输出上的三臂阅读小试。A复用原QA payload重新生成；B普通逐页笔记+全部原图；C单调用提取结构化clue并筛图，所有页文字clue始终保留。50题/50PDF（2接口+48formal）按题ID哈希与物理PDF去重，不按旧错题选样，共241原页，无额外页帽；图片逐张从原wire恢复并与150dpi原PDF像素核对。B/C同新增逐页调用数及2048输出上限，最终同16384，实际成本另报；本次仅SLEUTH启发适配，不称完整复现或创新成立。632生成/最多150裁判，单GPU累计4h/绝对8h，不自动训练、扩1091或调提示v2。协议见protocols/T042_sleuth_fusion.md。
+
+### T042 execution amendment — 2026-10-26
+
+Under the same user request to try a SLEUTH-inspired fusion, the initial frozen 48-formal-case run was stopped before judging after confirmed vLLM multimodal-cache infrastructure failures. All 217 physical requests were settled and retained; 56 result rows were written, with the last received final response preserved before result materialization. The owned service was released after 5853.19642984774 seconds. No accuracy labels were obtained and the original inputs, code, plan and outputs remain unchanged.
+
+A separate cache-disabled repair pilot uses the unchanged first 2 interface and first 16 formal cases in the original fixed ordering. This smaller development subset was chosen after observing execution states to fit the remaining original resource budget; it is not an independent confirmation or completion of the original 48-case study. All three arms regenerate from scratch; no old predictions or judgments are reused. The sole model-service change is disabling the multimodal processor cache, plus immediate stop on HTTP 500. It retains the original four-hour cumulative GPU cap, absolute deadline, model, prompts, inputs, parser and standing judge. The 204 new generation requests plus the original 217 remain below the original 632-request cap. See `research/protocols/T042_cache_repair.md`.
