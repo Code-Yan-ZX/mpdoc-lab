@@ -1,0 +1,68 @@
+{
+  "experiment": "T041",
+  "status": "PASS",
+  "scope": "Synthetic CPU checks only; the accounting CLI has not read the actual T041 generation/judge outputs or written final receipts.",
+  "synthetic_tests": 20,
+  "passed": 20,
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t041/account.py": "376e983f70d9eb430085f904ef3de366a2e5018d6d5df1716c63998fcc6f90a7",
+    "/home/yzx/doct/mpdoc-lab/src/t041/test_account.py": "e65a9069b509872faecf62c5e251d847efb6cc9c33fe51807c9a1e474c55ae5b"
+  },
+  "coverage": [
+    "102physical/114logical with12aliases and split counts",
+    "physical usage charged once",
+    "format versus execution failures and known0 overlays",
+    "neutral B/C failure alias",
+    "missing usage retains None and known lower subtotal",
+    "unreleased GPU or missing logical row cannot finalize",
+    "unknown judge and unmatched HTTP fail closed",
+    "anonymous metadata excludes raw question/prediction/sample IDs",
+    "incomplete and check CLI modes write no final files",
+    "complete immutable output replay",
+    "96physical fake judge wire replay with prefix and anchor tampering rejection"
+  ],
+  "actual_model_calls": 0,
+  "actual_judge_calls": 0,
+  "frozen_sources_modified": false,
+  "previous_test_run": {
+    "receipt_sha256": "c3dc25fc1b4468bb1ae380b4f3e48d5183e87816e2a973b92236d71ca991c831",
+    "synthetic_tests": 11,
+    "source_sha256": {
+      "/home/yzx/doct/mpdoc-lab/src/t041/account.py": "6a853629d9cb9dde8f2301563e3b97cf111bb0d5c38611f8833ef9723df2d942",
+      "/home/yzx/doct/mpdoc-lab/src/t041/test_account.py": "55b8b9c5bc7572a7215ee386d63e44471ab8262f86bb9aba406ec32390807dc1"
+    }
+  },
+  "added_resource_guard_tests": [
+    "exact occupancy/deadline boundaries accepted",
+    "truncated prior settled session rejected by worker ledger SHA",
+    "settled occupied_seconds over original frozen cap rejected",
+    "GPU shutdown after original deadline rejected"
+  ],
+  "actual_accounting_run": false,
+  "live_QA_read": false,
+  "frozen_scientific_sources_sha_unchanged": true,
+  "intermediate_resource_guard_run": {
+    "receipt_sha256": "13a5388501178cdd7f290e08ff1ee2ed581f275b0e5d8aeeb9596082072e2a50",
+    "synthetic_tests": 15,
+    "source_sha256": {
+      "/home/yzx/doct/mpdoc-lab/src/t041/account.py": "f1b2a2942ccfd039dac53c3ab6993afe52960eecaaa69aada2f9e2c01860ec89",
+      "/home/yzx/doct/mpdoc-lab/src/t041/test_account.py": "c285c3061dd68a8be82ba923ee8df83fb39f22c1e8c1b81154d8696659ba0991"
+    }
+  },
+  "additional_phase_prefix_regression": "marker prefix0 with the valid empty-prefix SHA is rejected; phase prefixes must contain all referenced request IDs and formal must bind the full shared journal",
+  "pre_recovery_guard_run": {
+    "receipt_sha256": "997ad0e7f621377d61ff7732625f2e874f0a668c434b8b91e134ae6597859341",
+    "synthetic_tests": 15,
+    "source_sha256": {
+      "/home/yzx/doct/mpdoc-lab/src/t041/account.py": "6bc029a68f2142fe83b097d45586bd741a1b24250063b216568d4c4063a78c34",
+      "/home/yzx/doct/mpdoc-lab/src/t041/test_account.py": "36b2bef149f2ce68b03aab9348736b35ff44fd7670a10bdb08fb86ebc7dfd355"
+    }
+  },
+  "added_recovery_metadata_tests": [
+    "upper-bound-only and mixed exact/upper GPU sessions have conservative bounds and separate counts",
+    "nonboolean upper-bound flags rejected",
+    "registered adapter/protocol/source freeze and append-only prefix bindings validated",
+    "changed old prefix or missing installed adapter rejected",
+    "changed registered recovery source rejected"
+  ]
+}
