@@ -70,10 +70,13 @@ def main():
         runtime._save(OUT/'service_launch.json',dict(experiment='T041',launcher_pid=worker.pid,
             started_unix=time.time(),plan_sha256=runtime.sha(plan)))
         record('service_launched',launcher_pid=worker.pid,gpu_id=selected)
-        with (logdir/'workflow.log').open('xb') as log:
-            workflow=subprocess.run([PYTHON,'-m','src.t041.run_study'],cwd=ROOT,
-                stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
-        record('workflow_finished',returncode=workflow.returncode)
+        try:
+            with (logdir/'workflow.log').open('xb') as log:
+                workflow=subprocess.run([PYTHON,'-m','src.t041.run_study'],cwd=ROOT,
+                    stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
+            record('workflow_finished',returncode=workflow.returncode)
+        finally:
+            runtime.stop(OUT/'reader_plan.json')
 
 
 if __name__=='__main__':
