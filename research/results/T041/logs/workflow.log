@@ -1,0 +1,244 @@
+{"unix": 1793000249.9616733, "event": "owned_service_ready", "plan_sha256": "c6f243a9952bdd53b7841f3122395c9dce4d153eb32d72f05c7e2a989768d013"}
+{"unix": 1793000249.9618797, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t041.runner", "smoke", "--plan", "/home/yzx/doct/mpdoc-lab/research/results/T041/reader_plan.json"]}
+{"expected_logical_requests":6,"experiment":"T041","failed_logical_completions":1,"http_seconds":79.78139060735703,"job_ids_sha256":"afed27556ae2a6cbd767b71abae655c18b50075e24dd57f9f4b9fe295acdd88d","journal_path":"/home/yzx/doct/artifacts/T041/reader/requests.jsonl","journal_projection_sha256":"3a345ea7ac57b132c766c0450fc3810e74d2166d2a291e157f6e4aecfa3f62b8","logical_results_path":"/home/yzx/doct/artifacts/T041/reader/logical_results.jsonl","logical_results_projection_sha256":"639c4c2b76d987e2dfa7aa7c5167b67c51f4d1bcec6bab90fc845b90f385d3af","normal_logical_completions":5,"physical_requests":6,"physical_usage":[{"completion_tokens":257,"completion_tokens_details":null,"prompt_tokens":29557,"prompt_tokens_details":null,"total_tokens":29814},{"completion_tokens":68,"completion_tokens_details":null,"prompt_tokens":30156,"prompt_tokens_details":null,"total_tokens":30224},{"completion_tokens":68,"completion_tokens_details":null,"prompt_tokens":30012,"prompt_tokens_details":null,"total_tokens":30080},{"completion_tokens":143,"completion_tokens_details":null,"prompt_tokens":39649,"prompt_tokens_details":null,"total_tokens":39792},{"completion_tokens":109,"completion_tokens_details":null,"prompt_tokens":40248,"prompt_tokens_details":null,"total_tokens":40357},{"completion_tokens":163,"completion_tokens_details":null,"prompt_tokens":40104,"prompt_tokens_details":null,"total_tokens":40267}],"prepared_manifest_sha256":"3e86d2f27bbc85855e6d929f5cd4e4feaff14145f97d175f20aa9ff54d7249c5","reader_plan_sha256":"c6f243a9952bdd53b7841f3122395c9dce4d153eb32d72f05c7e2a989768d013","split":"interface","technical_valid_items":5,"wire_valid_items":6}
+{"unix": 1793000333.564443, "event": "command_end", "module": "src.t041.runner", "returncode": 0}
+{"unix": 1793000333.5645702, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t041.grade", "prepare", "--reader-plan", "/home/yzx/doct/mpdoc-lab/research/results/T041/reader_plan.json", "--split", "interface", "--model", "gpt-6-luna", "--add_notanswerable"]}
+{
+  "status": "FROZEN_NO_API",
+  "split": "interface",
+  "phase_plan_path": "/home/yzx/doct/artifacts/T041/grading/interface_plan.json",
+  "phase_plan_sha256": "6c5839905a919bd92b6877f2a8debbc3c4ef6938547485dccbe5aa45450e85f2",
+  "freeze_path": "/home/yzx/doct/artifacts/T041/grading/interface_freeze.json",
+  "freeze_sha256": "2f3978c054670d0dffc8b43a7cb7c9eb41a7adefc618955abd00cadf0ee88c21",
+  "logical_items": 6,
+  "distinct_physical_judgments": 5,
+  "api_calls": 0
+}
+{"unix": 1793000352.3342707, "event": "command_end", "module": "src.t041.grade", "returncode": 0}
+{"unix": 1793000352.3344185, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t041.grade", "check", "--reader-plan", "/home/yzx/doct/mpdoc-lab/research/results/T041/reader_plan.json", "--split", "interface", "--model", "gpt-6-luna", "--add_notanswerable"]}
+{
+  "status": "READY_NO_API",
+  "split": "interface",
+  "logical_items": 6,
+  "complete_judgments": 0,
+  "pending_logical_items": 6,
+  "new_physical_requests": 5,
+  "cumulative_physical_judge_requests": 0,
+  "judge_hard_cap": 114,
+  "api_calls": 0
+}
+{"unix": 1793000360.6464317, "event": "command_end", "module": "src.t041.grade", "returncode": 0}
+{"unix": 1793000360.6465976, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t041.grade", "grade", "--reader-plan", "/home/yzx/doct/mpdoc-lab/research/results/T041/reader_plan.json", "--split", "interface", "--model", "gpt-6-luna", "--add_notanswerable"]}
+INFO:httpx:HTTP Request: POST https://llm-api.net/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://llm-api.net/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://llm-api.net/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://llm-api.net/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://llm-api.net/v1/chat/completions "HTTP/1.1 200 OK"
+{
+  "status": "COMPLETE",
+  "split": "interface",
+  "logical_items": 6,
+  "complete_judgments": 6,
+  "pending_logical_items": 0,
+  "new_physical_requests": 5,
+  "cumulative_physical_judge_requests": 5,
+  "judge_hard_cap": 114,
+  "api_calls": 5,
+  "valid_judge_outputs": 5,
+  "normal_execution_count": 5,
+  "technical_valid_items": 5,
+  "wire_valid_items": 6,
+  "execution_failure_zero_overlays": 1,
+  "score_path": "/home/yzx/doct/artifacts/T041/grading/interface_judgments.jsonl",
+  "score_sha256": "7cce4314a0a8e9d634b4c9935c1bf08e302aa0ecc89b4afd410c068f46ccc421",
+  "journal_sha256": "81bba970c8eb1db457856e1d34f848a15d3ec6a4e282ddea470d858ec7767d13",
+  "physical_judge_usage": [
+    {
+      "request_id": 1,
+      "usage": {
+        "completion_tokens": 11,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 112,
+          "engine_ttlt_ms": 194,
+          "pre_inference_ms": 84,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 244,
+          "service_ttlt_ms": 319,
+          "user_visible_ttft_ms": 160
+        },
+        "prompt_tokens": 126,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 137
+      },
+      "seconds": 9.825826661195606
+    },
+    {
+      "request_id": 2,
+      "usage": {
+        "completion_tokens": 11,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 66,
+          "engine_ttlt_ms": 123,
+          "pre_inference_ms": 74,
+          "service_tbt_ms": 5,
+          "service_ttft_ms": 394,
+          "service_ttlt_ms": 445,
+          "user_visible_ttft_ms": 320
+        },
+        "prompt_tokens": 125,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 136
+      },
+      "seconds": 11.041810822673142
+    },
+    {
+      "request_id": 3,
+      "usage": {
+        "completion_tokens": 11,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 4,
+          "engine_ttft_ms": 70,
+          "engine_ttlt_ms": 122,
+          "pre_inference_ms": 110,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 378,
+          "service_ttlt_ms": 451,
+          "user_visible_ttft_ms": 268
+        },
+        "prompt_tokens": 125,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 136
+      },
+      "seconds": 7.467379323672503
+    },
+    {
+      "request_id": 4,
+      "usage": {
+        "completion_tokens": 11,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 8,
+          "engine_ttft_ms": 96,
+          "engine_ttlt_ms": 188,
+          "pre_inference_ms": 49,
+          "service_tbt_ms": 8,
+          "service_ttft_ms": 328,
+          "service_ttlt_ms": 412,
+          "user_visible_ttft_ms": 279
+        },
+        "prompt_tokens": 115,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 126
+      },
+      "seconds": 5.439170613884926
+    },
+    {
+      "request_id": 5,
+      "usage": {
+        "completion_tokens": 11,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 5,
+          "engine_ttft_ms": 92,
+          "engine_ttlt_ms": 156,
+          "pre_inference_ms": 76,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 436,
+          "service_ttlt_ms": 498,
+          "user_visible_ttft_ms": 360
+        },
+        "prompt_tokens": 115,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 126
+      },
+      "seconds": 6.559983853716403
+    }
+  ]
+}
+{"unix": 1793000409.4791527, "event": "command_end", "module": "src.t041.grade", "returncode": 0}
+{"unix": 1793000409.4792943, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t041.runner", "dev", "--plan", "/home/yzx/doct/mpdoc-lab/research/results/T041/reader_plan.json"]}
+{"expected_logical_requests":12,"experiment":"T041","failed_logical_completions":3,"http_seconds":113.69195134751499,"job_ids_sha256":"416603acc7f678590850c5fdfcf5e5f47260e155b056dcef33a909304529354c","journal_path":"/home/yzx/doct/artifacts/T041/reader/requests.jsonl","journal_projection_sha256":"26d1c9067c4f5f758ca88d4fcd707be574321a1eee2fddd57c3f8525be952684","logical_results_path":"/home/yzx/doct/artifacts/T041/reader/logical_results.jsonl","logical_results_projection_sha256":"acfe64f41e4a848823b345a89b917602a591bd789d29a11930c4664f7a9fcb84","normal_logical_completions":9,"physical_requests":10,"physical_usage":[{"completion_tokens":240,"completion_tokens_details":null,"prompt_tokens":27763,"prompt_tokens_details":null,"total_tokens":28003},{"completion_tokens":302,"completion_tokens_details":null,"prompt_tokens":28362,"prompt_tokens_details":null,"total_tokens":28664},{"completion_tokens":44,"completion_tokens_details":null,"prompt_tokens":28218,"prompt_tokens_details":null,"total_tokens":28262},{"completion_tokens":211,"completion_tokens_details":null,"prompt_tokens":6081,"prompt_tokens_details":null,"total_tokens":6292},{"completion_tokens":44,"completion_tokens_details":null,"prompt_tokens":6680,"prompt_tokens_details":null,"total_tokens":6724},{"completion_tokens":101,"completion_tokens_details":null,"prompt_tokens":1652,"prompt_tokens_details":null,"total_tokens":1753},{"completion_tokens":48,"completion_tokens_details":null,"prompt_tokens":2251,"prompt_tokens_details":null,"total_tokens":2299},{"completion_tokens":251,"completion_tokens_details":null,"prompt_tokens":46381,"prompt_tokens_details":null,"total_tokens":46632},{"completion_tokens":133,"completion_tokens_details":null,"prompt_tokens":46980,"prompt_tokens_details":null,"total_tokens":47113},{"completion_tokens":159,"completion_tokens_details":null,"prompt_tokens":46836,"prompt_tokens_details":null,"total_tokens":46995}],"prepared_manifest_sha256":"3e86d2f27bbc85855e6d929f5cd4e4feaff14145f97d175f20aa9ff54d7249c5","reader_plan_sha256":"c6f243a9952bdd53b7841f3122395c9dce4d153eb32d72f05c7e2a989768d013","split":"dev","technical_valid_items":11,"wire_valid_items":12}
+{"unix": 1793000527.2854717, "event": "command_end", "module": "src.t041.runner", "returncode": 0}
+{"unix": 1793000527.2856278, "event": "command_start", "argv": ["/home/yzx/doct/artifacts/envs/mpdoc/bin/python", "-m", "src.t041.runner", "formal", "--plan", "/home/yzx/doct/mpdoc-lab/research/results/T041/reader_plan.json"]}
+Traceback (most recent call last):
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/yzx/doct/mpdoc-lab/src/t041/runner.py", line 688, in <module>
+    raise SystemExit(main())
+  File "/home/yzx/doct/mpdoc-lab/src/t041/runner.py", line 682, in main
+    value=execute(args.plan,'interface' if args.action=='smoke' else args.action)
+  File "/home/yzx/doct/mpdoc-lab/src/t041/runner.py", line 643, in execute
+    rows=_settled_rows(output,split,ph,manifest)
+  File "/home/yzx/doct/mpdoc-lab/src/t041/runner.py", line 564, in _settled_rows
+    return collect_results(output,plan_sha256,manifest)
+  File "/home/yzx/doct/mpdoc-lab/src/t041/runner.py", line 427, in collect_results
+    _need(row == _result(jobs[jid], latest[jobs[jid]['physical_request_id']], manifest, plan_sha256, manifest_sha256=mh),
+  File "/home/yzx/doct/mpdoc-lab/src/t041/runner.py", line 61, in _need
+    raise ValueError(message)
+ValueError: Logical response/alias differs from durable raw response
+{"unix": 1793000597.781308, "event": "command_end", "module": "src.t041.runner", "returncode": 1}
+{"unix": 1793000597.7813723, "event": "workflow_incomplete_stopping_only_verified_owned_service"}
+Traceback (most recent call last):
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/yzx/doct/mpdoc-lab/src/t041/run_study.py", line 90, in <module>
+    main()
+  File "/home/yzx/doct/mpdoc-lab/src/t041/run_study.py", line 67, in main
+    command('src.t041.runner','formal','--plan',PLAN)
+  File "/home/yzx/doct/mpdoc-lab/src/t041/run_study.py", line 25, in command
+    raise RuntimeError(f'Frozen stage {module} failed; no automatic retry')
+RuntimeError: Frozen stage src.t041.runner failed; no automatic retry
