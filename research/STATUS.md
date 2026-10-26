@@ -15,7 +15,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T041 | 来源绑定可执行回答真实效能验证（user-directed） | T040 | RUNNING | — | 用户明确要求继续实跑；独立新协议，复用固定32formal/4dev/2interface，不改T040。修Decimal字面值兼容，格式失败单列0不阻断固定题集；正在CPU准备，当前GPU资源不足，未开始新推理。 |
+| T041 | 来源绑定可执行回答真实效能验证（user-directed） | T040 | RUNNING | 0 | 固定32formal/4dev/2interface三臂已准备并选卡冻结，正在启动来源绑定可执行回答真实验证；102physical无技术重试，模型格式失败单列0保留完整分母，沿原站立裁判；T040失败原样保留。 |
 | T040 | 新研究机制筛选与直接受控小试（user-directed） | T039 | DONE | — | 来源绑定可执行回答已实跑接口：A1次正常，B初次+2额外技术retry均literal数值类型不符合Decimal字符串schema；4请求全HTTP200/stop且结清，按门停止。C/dev/formal/裁判/训练0，效能NOT_EVALUATED、不能判来源假设失败；GPU384.592秒已释放，148保护资产未变。见T040_report.md。 |
 | T039 | 真实证据交换监督的数据门与受控小试（user-directed） | T038 | DONE | — | 数据门66认证对/42PDF通过，但固定48题强全文检索必要门失败：C34、未知14，31认证支持集已包含，仅P3换页机会<4，按协议停止本配方。50PDF/4263页完整编码，GPU19.632分钟已释放，0QA/裁判/训练，无效能结论。完整独审/22保护资产通过；源审错误续行与额外9页零判断披露保留。见T039_report.md。 |
 | T038 | T037停止后的新研究机制筛选（user-directed） | T037 | DONE | — | 建议真实证据交换监督先做≤1天数据门；目前仅训练信号候选，需同监督pairwise/setwise强控制。OptiSet/CMDR等已覆盖普通集合训练与难负例，候选答案分离/引用闭合亦有近前作。已复核历史证据，0新推理/裁判/训练/新数据审计，不恢复T037评分器。见T038_report.md。 |
