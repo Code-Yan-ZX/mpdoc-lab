@@ -1,0 +1,59 @@
+{
+  "GPU_queries_or_launches_by_reviewer": 0,
+  "all_existing_canonical_JSON_bytes_preserved": true,
+  "all_existing_prediction_answer_type_error_execution_flags_preserved": true,
+  "cpu_replay_path": "/home/yzx/doct/mpdoc-lab/research/results/T041/recovery_adapter_cpu_replay.json",
+  "cpu_replay_sha256": "dba311519ff437851559a3695ac2f030f94275b90cd9771f595310608dfddadb",
+  "diagnosis_sha256": "4796dac3ede02b2d3cac64b4634959a88b32cc14dbdacec14695d3aab505f013",
+  "driver_exact_issued_and_unissued_sets_enforced": true,
+  "driver_grades_dev_then_formal": true,
+  "driver_original_record_and_raw_prefix_guard_present": true,
+  "driver_prior_GPU_settlement_guard_present": true,
+  "experiment": "T041",
+  "limitations": [
+    "Manual GPU settlement evidence and occupied-time upper bound were independently handled by runtime reviewer; this review verifies their frozen receipt/ledger bindings and driver gate, without new GPU queries",
+    "Continuation remains subject to original deadline and cumulative GPU budget; this record is not a QA efficacy claim",
+    "Native GT was accessed only through existing frozen grader validation in CPU replay, not judged or changed"
+  ],
+  "negative_CPU_probes": [
+    {
+      "name": "tampered_recovery_source_hash",
+      "result": "blocked_before_launch"
+    },
+    {
+      "name": "tampered_original_input_prefix_hash",
+      "result": "blocked_before_launch"
+    }
+  ],
+  "new_generation_requests": 0,
+  "new_judge_requests": 0,
+  "original_interface_and_dev_markers_valid": true,
+  "original_interface_phase_and_judgments_valid": true,
+  "original_interface_physical_judges": 5,
+  "original_logical_rows": 27,
+  "original_settled_physical": 23,
+  "recovery_freeze_path": "/home/yzx/doct/mpdoc-lab/research/results/T041/recovery_freeze.json",
+  "recovery_freeze_sha256": "b0debf1256d78e67556e43a9d34b81a3eaf0c8b8b21ca150d4d1af7509c4d916",
+  "registered_current_input_hashes_verified": 40,
+  "registered_source_count": 3,
+  "remaining_formal_logical": 87,
+  "remaining_formal_physical": 79,
+  "resolved_findings": [
+    {
+      "finding": "Initial newdriver did not consume frozen original resources/prefix hashes",
+      "resolution": "Newdriver now verifies every pre_resume_input_sha256 before creating recovery_start or launching, then replays exact23/27/79 and verifies both old markers and prior runtime settled state"
+    }
+  ],
+  "review_completed_unix": 1793001417.298976,
+  "review_scope": "Independent record-only adapter/continuation review and actual existing-record CPU replay, not answer correctness or GPU-state witnessing",
+  "reviewer": "external_data",
+  "schema_version": 1,
+  "scientific_source_edits_by_reviewer": 0,
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T041_record_recovery.md": "40705005d138deab796568475aba2a4056af68759df3a7588999f544c757b6a9",
+    "/home/yzx/doct/mpdoc-lab/src/t041/recovery.py": "5952f60e1356ea3bf421621964de7937693453c56fe920a883d82c56b8235c50",
+    "/home/yzx/doct/mpdoc-lab/src/t041/resume_study.py": "d46467c1dccc2258c7f915b91e3f7f11b3ef68e0a884377a3f82ef467ce1eef4"
+  },
+  "status": "PASS",
+  "unresolved_material_findings": []
+}

@@ -5,7 +5,6 @@ import subprocess
 import time
 
 from src.t041 import runtime
-from src.t041.run_study import wait_ready
 
 OUT,ROOT,PYTHON=runtime.RUNTIME_DIR,runtime.ROOT,runtime.PYTHON
 PLAN=OUT/'reader_plan.json'
@@ -20,6 +19,30 @@ def command(action,*args):
 def grade(split):
     for mode in ('prepare','check','grade'):
         command('grade',mode,'--reader-plan',PLAN,'--split',split,'--model','gpt-6-luna','--add_notanswerable')
+
+
+def wait_ready(worker):
+    import httpx
+    plan,ph=runtime._basic_plan(PLAN)
+    deadline=min(time.time()+900,plan['config']['deadline_unix']-60)
+    with httpx.Client(trust_env=False,follow_redirects=False,timeout=3.)as client:
+        while time.time()<deadline:
+            if worker.poll()is not None:raise RuntimeError('New owned service wrapper exited before readiness')
+            state=runtime.status(PLAN);record=state.get('record',{})
+            # The archived released first-session receipt persists while the
+            # new wrapper validates weights. Only its own receipt is terminal.
+            if record.get('wrapper_pid')==worker.pid:
+                if record.get('state')in('released','unresolved'):
+                    raise RuntimeError('New owned service stopped before readiness')
+                if state['live_child']and state['live_wrapper']and record.get('plan_sha256')==ph:
+                    try:
+                        response=client.get(plan['config']['endpoint']+'/models')
+                        if response.status_code==200 and [m['id']for m in response.json()['data']]==['docmemo-model']:
+                            print(json.dumps(dict(unix=time.time(),event='recovery_owned_service_ready',wrapper_pid=worker.pid)),flush=True)
+                            return
+                    except (httpx.HTTPError,ValueError,KeyError,TypeError):pass
+            time.sleep(3)
+    raise RuntimeError('New owned service did not become ready in bounded startup window')
 
 
 def main():
@@ -56,7 +79,7 @@ def main():
     runtime._save(OUT/'recovery_service_launch.json',dict(pid=worker.pid,unix=time.time()))
     success=False
     try:
-        wait_ready()
+        wait_ready(worker)
         command('runner','formal','--plan',PLAN)
         deadline=time.time()+60
         while time.time()<deadline:
