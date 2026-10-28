@@ -105,6 +105,177 @@ def _number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
 
 
+def audit_generation_requests(events: list[dict], generations: dict[str, list[dict]],
+                              cases: list[dict], plan_sha256: str,
+                              included_arms: dict[str, list[str]]) -> dict:
+    """Reconcile physical requests with results; never multiply usage by n.
+
+    `generated_candidates` means observed returned choices, not an estimate of
+    server work. It is unknown when any request is pending or its outcome is
+    unknown. A start records a physical HTTP attempt, not proof of delivery.
+    """
+    case_map = {c["sample_id"]: c for c in cases}
+    starts, ends = {}, {}
+    errors = []
+    for event in events:
+        arm, split = event.get("arm"), event.get("split")
+        if split not in included_arms or arm not in included_arms[split]:
+            continue
+        rid, sid = event.get("request_id"), event.get("sample_id")
+        if not isinstance(rid, str) or not rid or sid not in case_map:
+            errors.append("Request has invalid request/sample identity")
+            continue
+        if event.get("plan_sha256") != plan_sha256 or case_map[sid]["split"] != split:
+            errors.append(f"Request identity/plan mismatch: {rid}")
+        target = starts if event.get("event") == "start" else ends if event.get("event") == "end" else None
+        if target is None:
+            errors.append(f"Unknown request event: {rid}")
+        elif rid in target:
+            errors.append(f"Duplicate {event['event']} request event: {rid}")
+        else:
+            target[rid] = event
+    for rid, end in ends.items():
+        start = starts.get(rid)
+        if start is None:
+            errors.append(f"Response without request start: {rid}")
+            continue
+        for key in ("sample_id", "arm", "split", "plan_sha256", "n", "image_count", "payload_sha256"):
+            if start.get(key) != end.get(key):
+                errors.append(f"Request/response {key} mismatch: {rid}")
+        if end.get("outcome") not in ("received", "unknown"):
+            errors.append(f"Invalid request outcome: {rid}")
+        if end.get("outcome") == "received":
+            count, finishes = end.get("choices_count"), end.get("finish_reasons")
+            if type(count) is not int or count < 0 or not isinstance(finishes, list) or len(finishes) != count:
+                errors.append(f"Response choice/finish count mismatch: {rid}")
+            elif any(f is not None and not isinstance(f, str) for f in finishes):
+                errors.append(f"Invalid choice finish reason: {rid}")
+    for rid, start in starts.items():
+        if type(start.get("n")) is not int or not 1 <= start["n"] <= 8:
+            errors.append(f"Invalid requested candidate multiplicity: {rid}")
+        if type(start.get("image_count")) is not int or start["image_count"] < 0:
+            errors.append(f"Invalid request image count: {rid}")
+
+    linked = set()
+    for arm, results in generations.items():
+        for result in results:
+            split, sid = result.get("split"), result.get("sample_id")
+            if split not in included_arms or arm not in included_arms[split]:
+                continue
+            request_ids = result.get("request_ids")
+            if not isinstance(request_ids, list) or any(not isinstance(r, str) for r in request_ids) or len(set(request_ids)) != len(request_ids):
+                errors.append(f"Invalid result request_ids: {arm}:{sid}")
+                continue
+            if len(request_ids) != result.get("calls"):
+                errors.append(f"Result physical call count mismatch: {arm}:{sid}")
+            sample_ends = []
+            for rid in request_ids:
+                if rid in linked:
+                    errors.append(f"Physical request linked to multiple results: {rid}")
+                linked.add(rid)
+                end = ends.get(rid)
+                if end is None or end.get("outcome") != "received" or (end.get("arm"), end.get("sample_id")) != (arm, sid):
+                    errors.append(f"Result references missing/unsettled/foreign response: {arm}:{sid}:{rid}")
+                else:
+                    sample_ends.append(end)
+            # Same recorded subtotal convention as the frozen Recorder.summary.
+            known = [r["usage"] for r in sample_ends if isinstance(r.get("usage"), dict)]
+            expected = dict(
+                prompt_tokens=sum(u.get("prompt_tokens", 0) for u in known),
+                completion_tokens=sum(u.get("completion_tokens", 0) for u in known),
+                unknown_usage_calls=len(sample_ends)-len(known),
+                image_exposures=sum(r.get("image_count", 0)*r.get("n", 0) for r in sample_ends),
+                length_choices=sum(f == "length" for r in sample_ends for f in r.get("finish_reasons", [])),
+            )
+            for key, expected_value in expected.items():
+                if result.get(key) != expected_value:
+                    errors.append(f"Result/journal {key} mismatch: {arm}:{sid}")
+
+    by_split = {}
+    for split, arms in included_arms.items():
+        by_split[split] = {}
+        for arm in arms:
+            arm_starts = [r for r in starts.values() if r["split"] == split and r["arm"] == arm]
+            arm_ends = [ends[r["request_id"]] for r in arm_starts if r["request_id"] in ends]
+            received = [r for r in arm_ends if r.get("outcome") == "received"]
+            pending = len(arm_starts)-len(arm_ends)
+            unknown = sum(r.get("outcome") == "unknown" for r in arm_ends)
+            returned = sum(r["choices_count"] for r in received if type(r.get("choices_count")) is int)
+            usage_complete = all(isinstance(r.get("usage"), dict) and
+                                 all(_number(r["usage"].get(k)) for k in ("prompt_tokens", "completion_tokens"))
+                                 for r in received) and not pending and not unknown
+            prompt = sum(r["usage"]["prompt_tokens"] for r in received
+                         if isinstance(r.get("usage"), dict) and _number(r["usage"].get("prompt_tokens")))
+            completion = sum(r["usage"]["completion_tokens"] for r in received
+                             if isinstance(r.get("usage"), dict) and _number(r["usage"].get("completion_tokens")))
+            by_split[split][arm] = dict(
+                physical_http_calls=len(arm_starts), physical_http_responses=len(received),
+                pending_http_calls=pending, unknown_outcome_http_calls=unknown,
+                requested_candidates=sum(r["n"] for r in arm_starts if type(r.get("n")) is int),
+                generated_candidates=returned if not pending and not unknown and not errors else None,
+                returned_candidates_observed=returned,
+                requested_multiplicity_counts=dict(sorted(Counter(str(r.get("n")) for r in arm_starts).items())),
+                choice_finish_counts=dict(sorted(Counter(f or "unknown" for r in received for f in r.get("finish_reasons", [])).items())),
+                http_status_counts=dict(sorted(Counter(str(r.get("status_code")) for r in received).items())),
+                image_blocks_sent=sum(r["image_count"] for r in arm_starts if type(r.get("image_count")) is int),
+                candidate_image_exposures_requested=sum(r["image_count"]*r["n"] for r in arm_starts
+                                                        if type(r.get("image_count")) is int and type(r.get("n")) is int),
+                prompt_tokens=prompt if usage_complete else None,
+                completion_tokens=completion if usage_complete else None,
+                prompt_tokens_recorded_subtotal=prompt, completion_tokens_recorded_subtotal=completion,
+                request_ids_without_final_result=[r["request_id"] for r in arm_starts if r["request_id"] not in linked],
+            )
+    return dict(
+        validation_errors=errors, by_split=by_split,
+        complete=not errors and starts.keys() == ends.keys() and
+                 all(e.get("outcome") == "received" for e in ends.values()) and starts.keys() == linked,
+        definitions=dict(
+            physical_http_calls="Unique physical HTTP attempts recorded at start; a start is not proof of network delivery.",
+            generated_candidates="Returned response choices across all HTTP calls, including intermediate candidates; null for unsettled/invalid requests.",
+            tokens="Raw service usage, summed once per response, never multiplied by n; not an estimate of hardware FLOPs or prefix-cache savings.",
+            image_blocks_sent="Image blocks in request payloads, counted once per physical HTTP attempt.",
+            candidate_image_exposures_requested="Request image blocks times requested completion multiplicity; not unique pages or actual visual tokens.",
+        ),
+    )
+
+
+def docpilot_termination(result: dict, trace: dict) -> dict:
+    """Describe frozen native state without changing its answer or score."""
+    state = trace.get("state")
+    if not isinstance(state, dict):
+        if result.get("execution_status") == "failed":
+            return dict(classification="adapter_execution_failure_without_native_state",
+                        error_type=trace.get("error_type"))
+        raise ValueError("Successful DocPilot result missing native state")
+    candidate = state.get("candidate_answer")
+    answer = candidate.get("answer", "") if isinstance(candidate, dict) else ""
+    if answer != result.get("predicted_answer"):
+        raise ValueError("DocPilot native candidate differs from frozen predicted answer")
+    done = state.get("done")
+    if type(done) is not bool:
+        raise ValueError("DocPilot native done flag missing")
+    budget, history = state.get("budget", {}), state.get("history", [])
+    steps, cap = budget.get("step_used"), budget.get("max_steps")
+    verification = state.get("verification")
+    accepted = verification.get("accepted") if isinstance(verification, dict) else None
+    finish_steps = sum(h.get("action", {}).get("action_type") == "finish" for h in history)
+    limit_reached = type(steps) is int and type(cap) is int and steps >= cap
+    if done:
+        classification = "native_terminal_accepted" if accepted is True else "native_terminal_other"
+    elif limit_reached:
+        classification = "step_budget_reached_with_candidate" if answer else "step_budget_reached_without_candidate"
+    else:
+        classification = "nonterminal_with_candidate" if answer else "nonterminal_without_candidate"
+    return dict(classification=classification, native_done=done,
+                execution_status=result.get("execution_status"),
+                verification="accepted" if accepted is True else "rejected" if accepted is False else "absent",
+                has_candidate_answer=bool(answer), answer_returned_without_native_terminal=bool(answer) and not done,
+                native_step_used=steps, native_max_steps=cap, finish_action_count=finish_steps,
+                decision_action_count=len(history)-finish_steps,
+                last_action_type=history[-1].get("action", {}).get("action_type") if history else None,
+                token_length_truncated=result.get("final_finish_reason") == "length")
+
+
 def _accounting(generations: list[dict], denominator: int) -> dict:
     """Report missing/unknown accounting explicitly, never as known zero cost."""
     fields = ("calls", "prompt_tokens", "completion_tokens", "image_exposures",
@@ -202,7 +373,7 @@ def _decision(summary: dict) -> dict:
         "All selected examples are previously exposed internal development data.",
         "McNemar probabilities are exact for paired question outcomes but assume independent discordant questions; repeated questions from a PDF may violate that assumption.",
         "PDF-cluster bootstrap intervals describe paired uncertainty while preserving within-PDF dependence; all pairwise comparisons are exploratory and unadjusted for multiplicity.",
-        "Physical image exposures count image blocks times completion multiplicity, not unique PDF pages or model visual tokens.",
+        "Legacy image_exposures are completion-multiplicity-weighted image blocks; image_blocks_sent separately counts physical request payload image blocks.",
     ]
     return decision
 
@@ -427,6 +598,59 @@ def write_report(directory: Path, summary: dict, suffix: str = "") -> None:
     temporary.replace(path)
 
 
+def attach_runtime_reporting(summary: dict, generations: dict[str, list[dict]],
+                             cases: list[dict], events: list[dict],
+                             native_traces: dict[str, dict], trace_errors: list[str] | None = None) -> dict:
+    """Attach receipt-based cost and native termination, withholding stale effects."""
+    included = {s: summary["formal_arms"] if s == "formal" else summary["interface_arms"]
+                for s in summary["requested_splits"]}
+    audit = audit_generation_requests(events, generations, cases, summary["plan_sha256"], included)
+    summary["generation_cost_audit"] = audit
+    errors = audit["validation_errors"] + list(trace_errors or [])
+    for split, arm_costs in audit["by_split"].items():
+        for arm, cost in arm_costs.items():
+            summary["progress"][split][arm]["request_accounting"] = cost
+            effect = summary.get("effects", {}).get(split)
+            if effect is not None:
+                effect["arms"][arm]["request_accounting"] = cost
+    native_details = {}
+    for split, arms in included.items():
+        if "D_docpilot" not in arms:
+            continue
+        details = {}
+        for result in generations.get("D_docpilot", []):
+            if result.get("split") != split:
+                continue
+            sid = result["sample_id"]
+            try:
+                details[sid] = docpilot_termination(result, native_traces[sid])
+            except (ValueError, KeyError, TypeError) as exc:
+                errors.append(f"DocPilot native trace invalid {sid}: {exc}")
+        native = dict(
+            result_samples=sum(r.get("split") == split for r in generations.get("D_docpilot", [])),
+            audited_samples=len(details),
+            classification_counts=dict(sorted(Counter(r["classification"] for r in details.values()).items())),
+            verification_counts=dict(sorted(Counter(r.get("verification", "unavailable") for r in details.values()).items())),
+            per_sample=details,
+            interpretation="Describes native termination only; budget candidates retain the frozen prediction and standing score. Automatic finish is excluded from decision_action_count.",
+        )
+        native_details[split] = native
+        summary["progress"][split]["D_docpilot"]["native_termination"] = native
+        effect = summary.get("effects", {}).get(split)
+        if effect is not None:
+            effect["arms"]["D_docpilot"]["native_termination"] = native
+    summary["docpilot_native_termination"] = native_details
+    if errors:
+        summary["validation_errors"].extend(errors)
+        summary["status"] = "invalid_progress_only"
+    elif summary["status"] == "complete" and not audit["complete"]:
+        summary["status"] = "progress_only"
+    if summary["status"] != "complete":
+        summary.pop("effects", None)
+    summary["decision"] = _decision(summary)
+    return summary
+
+
 def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progress: bool = False) -> dict:
     directory = Path(directory)
     plan_path = directory / "plan.json"
@@ -453,11 +677,28 @@ def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progre
     if eligibility and eligibility.get("plan_sha256", ph) != ph:
         input_errors.append("Eligibility refers to a different plan")
     selected_splits = ("interface", "formal") if split == "all" else (split,)
+    generations = {a: rows(directory / "arms" / a / "results.jsonl") for a in arms}
     result = analyze_data(
-        plan, case_rows, {a: rows(directory / "arms" / a / "results.jsonl") for a in arms},
+        plan, case_rows, generations,
         rows(directory / "judgments.jsonl"), plan_sha256=ph, eligibility=eligibility,
         splits=selected_splits, force_progress=force_progress or bool(input_errors),
     )
+    native_traces, trace_errors = {}, []
+    for row in generations.get("D_docpilot", []):
+        included = result["formal_arms"] if row.get("split") == "formal" else result["interface_arms"]
+        if row.get("split") not in selected_splits or "D_docpilot" not in included:
+            continue
+        try:
+            path = Path(row["trace_path"])
+            if sha(path) != row["trace_sha256"]:
+                raise ValueError("SHA256 mismatch")
+            native_traces[row["sample_id"]] = json.loads(path.read_text())
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            trace_errors.append(f"DocPilot trace binding failed {row['sample_id']}: {exc}")
+    # Read the journal after results, so newly finalized rows cannot refer to a
+    # request absent merely because an earlier journal snapshot was used.
+    attach_runtime_reporting(result, generations, case_rows, rows(directory / "generation_requests.jsonl"),
+                             native_traces, trace_errors)
     if input_errors:
         result["status"] = "invalid_progress_only"
         result["validation_errors"].extend(input_errors)

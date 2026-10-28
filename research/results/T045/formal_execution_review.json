@@ -1,0 +1,847 @@
+{
+  "status": "PASS_EXECUTION_AUDIT_FAILURE_MECHANISMS_DOCUMENTED",
+  "snapshot_unix": 1793182780.4231822,
+  "scope": "Read-only CPU execution audit; no API or judge calls, no frozen inputs/generator edits, no tuning or accuracy inference. Pending live requests are not failures.",
+  "journal_sha256": "13f670cc64630c03658bf0278f81deaec635649be265f5f082238af2f671ac4e",
+  "ledger": {
+    "starts": 255,
+    "ends": 249,
+    "pending_ids": [
+      "0061ef36d64641aa8b9b96adf6b4d282",
+      "2353b890a6d6435e820babb70e748fce",
+      "3c707b3dad4a4a75b5fe27adf741489a",
+      "4aac0df2665a427cb324e1e1447eb794",
+      "507fc8ddadd445eab4b41256cce9bcc9",
+      "8b89fbe27c4d4e618fd586798a4ce52e"
+    ],
+    "status_counts": {
+      "200": 249
+    },
+    "model_counts": {
+      "docmemo-model": 255
+    },
+    "all_wire_compressed_and_decoded_hashes_checked": true,
+    "all_started_fixed_contract_checked": true,
+    "all_completed_result_trace_hashes_and_journal_cost_links_checked": true,
+    "budget_reserved_later_snapshot": 257,
+    "max_generation_requests": 9000
+  },
+  "result_snapshot": {
+    "A_sd": [
+      {
+        "split": "interface",
+        "execution_status": "success",
+        "count": 6
+      },
+      {
+        "split": "formal",
+        "execution_status": "success",
+        "count": 5
+      }
+    ],
+    "B_doclens": [
+      {
+        "split": "interface",
+        "execution_status": "success",
+        "count": 6
+      },
+      {
+        "split": "formal",
+        "execution_status": "success",
+        "count": 2
+      }
+    ],
+    "C_hybrid": [
+      {
+        "split": "interface",
+        "execution_status": "success",
+        "count": 6
+      },
+      {
+        "split": "formal",
+        "execution_status": "success",
+        "count": 4
+      }
+    ],
+    "D_docpilot": [
+      {
+        "split": "interface",
+        "execution_status": "success",
+        "count": 6
+      },
+      {
+        "split": "formal",
+        "execution_status": "success",
+        "count": 1
+      }
+    ],
+    "E_plain": [
+      {
+        "split": "interface",
+        "execution_status": "success",
+        "count": 4
+      },
+      {
+        "split": "interface",
+        "execution_status": "failed",
+        "count": 2
+      },
+      {
+        "split": "formal",
+        "execution_status": "failed",
+        "count": 2
+      },
+      {
+        "split": "formal",
+        "execution_status": "success",
+        "count": 1
+      }
+    ],
+    "F_context": [
+      {
+        "split": "interface",
+        "execution_status": "success",
+        "count": 4
+      },
+      {
+        "split": "interface",
+        "execution_status": "failed",
+        "count": 2
+      },
+      {
+        "split": "formal",
+        "execution_status": "failed",
+        "count": 1
+      },
+      {
+        "split": "formal",
+        "execution_status": "success",
+        "count": 1
+      }
+    ]
+  },
+  "EF_failures": [
+    {
+      "arm": "E_plain",
+      "sample_id": "mmlb-0159",
+      "split": "interface",
+      "mechanism": "QA_QUERY_UPDATE_WITHOUT_TERMINAL",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/E_plain/mmlb-0159.json",
+      "trace_sha256": "516c522d6d1d545a89fb0e57125fbe619a62ca4284e453ff545ea4f765eaa512",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": null,
+        "reason": "navigation_only"
+      },
+      "navigation": {
+        "selected_pages_raw": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "selected_pages_reader": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 0,
+        "candidate_count": 27,
+        "native_nonempty_pages": 0,
+        "native_page_count": 27,
+        "EF_cards_identical": true,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": "1, 2, 3, 4, 5"
+      },
+      "qa": {
+        "finish_reason": "stop",
+        "unclosed_analysis_stack": [],
+        "analysis_repair": null,
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": "navigation_only",
+        "query_update_present_outside_analysis": true,
+        "raw_open_answer_tags": 0,
+        "raw_close_answer_tags": 0,
+        "raw_query_update_tail": "What are three bad fonts according to the presentation? Please search for pages that specifically discuss font selection, typography best practices, or list specific fonts that should be avoided in presentations. Look for sections that critique particular typefaces or provide font recommendations."
+      },
+      "stages": [
+        {
+          "request_id": "4656c6765a494405909c8d285fa890cd",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 189,
+            "completion_tokens_details": null,
+            "prompt_tokens": 606,
+            "prompt_tokens_details": null,
+            "total_tokens": 795
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0159/4656c6765a494405909c8d285fa890cd.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0159/4656c6765a494405909c8d285fa890cd.response.json.gz"
+        },
+        {
+          "request_id": "cd743406935d47ed907859eb8b67743f",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 614,
+            "completion_tokens_details": null,
+            "prompt_tokens": 8254,
+            "prompt_tokens_details": null,
+            "total_tokens": 8868
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 5,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0159/cd743406935d47ed907859eb8b67743f.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0159/cd743406935d47ed907859eb8b67743f.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    },
+    {
+      "arm": "E_plain",
+      "sample_id": "mmlb-0678",
+      "split": "interface",
+      "mechanism": "QA_OUTPUT_LENGTH_WITH_UNCLOSED_ANALYSIS",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/E_plain/mmlb-0678.json",
+      "trace_sha256": "10219d6a57e51e01f72bfaa63e9774bbb9bab09c3dc1c98676f49e7c53f8e46a",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": null,
+        "reason": "unclosed_analysis_requires_stop"
+      },
+      "navigation": {
+        "selected_pages_raw": [
+          3,
+          22
+        ],
+        "selected_pages_reader": [
+          3,
+          22
+        ],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 24,
+        "candidate_count": 24,
+        "native_nonempty_pages": 24,
+        "native_page_count": 24,
+        "EF_cards_identical": false,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": "3, 22"
+      },
+      "qa": {
+        "finish_reason": "length",
+        "unclosed_analysis_stack": [
+          "scratchpad"
+        ],
+        "analysis_repair": null,
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": null,
+        "query_update_present_outside_analysis": false,
+        "raw_open_answer_tags": 56,
+        "raw_close_answer_tags": 55,
+        "raw_query_update_tail": null
+      },
+      "stages": [
+        {
+          "request_id": "c0fe06e4c5c54872a40b1a11f8a7196b",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 231,
+            "completion_tokens_details": null,
+            "prompt_tokens": 6287,
+            "prompt_tokens_details": null,
+            "total_tokens": 6518
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0678/c0fe06e4c5c54872a40b1a11f8a7196b.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0678/c0fe06e4c5c54872a40b1a11f8a7196b.response.json.gz"
+        },
+        {
+          "request_id": "7f130e2b68534ce8b5c03a2d71b38eaf",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 16384,
+            "completion_tokens_details": null,
+            "prompt_tokens": 5590,
+            "prompt_tokens_details": null,
+            "total_tokens": 21974
+          },
+          "finish_reasons": [
+            "length"
+          ],
+          "image_count": 2,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0678/7f130e2b68534ce8b5c03a2d71b38eaf.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0678/7f130e2b68534ce8b5c03a2d71b38eaf.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    },
+    {
+      "arm": "E_plain",
+      "sample_id": "mmlb-0271",
+      "split": "formal",
+      "mechanism": "QA_QUERY_UPDATE_WITHOUT_TERMINAL",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/E_plain/mmlb-0271.json",
+      "trace_sha256": "4b4cf0a3d5d44507ee87899199bb065bdd0b62594e6c6a5fe2698b616174dad9",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": null,
+        "reason": "navigation_only"
+      },
+      "navigation": {
+        "selected_pages_raw": [
+          1
+        ],
+        "selected_pages_reader": [
+          1
+        ],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 0,
+        "candidate_count": 30,
+        "native_nonempty_pages": 0,
+        "native_page_count": 31,
+        "EF_cards_identical": true,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": "1"
+      },
+      "qa": {
+        "finish_reason": "stop",
+        "unclosed_analysis_stack": [],
+        "analysis_repair": null,
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": "navigation_only",
+        "query_update_present_outside_analysis": true,
+        "raw_open_answer_tags": 0,
+        "raw_close_answer_tags": 0,
+        "raw_query_update_tail": "In the figure on slide 14, how many more locations are there for Established compared to Developing?"
+      },
+      "stages": [
+        {
+          "request_id": "b07a4f9f28c14a029b7ea7c21055fbb1",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 217,
+            "completion_tokens_details": null,
+            "prompt_tokens": 616,
+            "prompt_tokens_details": null,
+            "total_tokens": 833
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0271/b07a4f9f28c14a029b7ea7c21055fbb1.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0271/b07a4f9f28c14a029b7ea7c21055fbb1.response.json.gz"
+        },
+        {
+          "request_id": "d2ab90cd2bc84312ae29ec9274127291",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 290,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2684,
+            "prompt_tokens_details": null,
+            "total_tokens": 2974
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 1,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0271/d2ab90cd2bc84312ae29ec9274127291.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0271/d2ab90cd2bc84312ae29ec9274127291.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    },
+    {
+      "arm": "E_plain",
+      "sample_id": "mmlb-0364",
+      "split": "formal",
+      "mechanism": "QA_QUERY_UPDATE_WITHOUT_TERMINAL",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/E_plain/mmlb-0364.json",
+      "trace_sha256": "c90f17ec7f981abc4c6a43d69d334549d762aae2e68f1ba589d639d1519c0551",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": null,
+        "reason": "navigation_only"
+      },
+      "navigation": {
+        "selected_pages_raw": [
+          18,
+          19,
+          20
+        ],
+        "selected_pages_reader": [
+          18,
+          19,
+          20
+        ],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 20,
+        "candidate_count": 20,
+        "native_nonempty_pages": 20,
+        "native_page_count": 20,
+        "EF_cards_identical": false,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": "18, 19, 20"
+      },
+      "qa": {
+        "finish_reason": "stop",
+        "unclosed_analysis_stack": [],
+        "analysis_repair": null,
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": "navigation_only",
+        "query_update_present_outside_analysis": true,
+        "raw_open_answer_tags": 0,
+        "raw_close_answer_tags": 0,
+        "raw_query_update_tail": "Retrieve the \"Notes to Accounts\" section of the financial statements, specifically focusing on \"Schedule 3\" which details \"Loan funds\" or \"Borrowings\". This section should list the specific banks and financial institutions associated with the secured, unsecured, and deferred credit loans taken by Godfrey Phillips India Limited."
+      },
+      "stages": [
+        {
+          "request_id": "35b4d11d5fb5417ebeaf05bda295a749",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": null,
+            "prompt_tokens": 12390,
+            "prompt_tokens_details": null,
+            "total_tokens": 12646
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0364/35b4d11d5fb5417ebeaf05bda295a749.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0364/35b4d11d5fb5417ebeaf05bda295a749.response.json.gz"
+        },
+        {
+          "request_id": "868a87fbe4be482e82f57b71a98461c8",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 847,
+            "completion_tokens_details": null,
+            "prompt_tokens": 7759,
+            "prompt_tokens_details": null,
+            "total_tokens": 8606
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 3,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0364/868a87fbe4be482e82f57b71a98461c8.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/E_plain/mmlb-0364/868a87fbe4be482e82f57b71a98461c8.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    },
+    {
+      "arm": "F_context",
+      "sample_id": "mmlb-0159",
+      "split": "interface",
+      "mechanism": "QA_QUERY_UPDATE_WITHOUT_TERMINAL",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/F_context/mmlb-0159.json",
+      "trace_sha256": "f814910c4f2b932b89c211b3bac04a9adb80c60a9ce02ce9f8b0e6b20e111e06",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": null,
+        "reason": "navigation_only"
+      },
+      "navigation": {
+        "selected_pages_raw": [
+          1
+        ],
+        "selected_pages_reader": [
+          1
+        ],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 0,
+        "candidate_count": 27,
+        "native_nonempty_pages": 0,
+        "native_page_count": 27,
+        "EF_cards_identical": true,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": "1"
+      },
+      "qa": {
+        "finish_reason": "stop",
+        "unclosed_analysis_stack": [],
+        "analysis_repair": null,
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": "navigation_only",
+        "query_update_present_outside_analysis": true,
+        "raw_open_answer_tags": 0,
+        "raw_close_answer_tags": 0,
+        "raw_query_update_tail": "What are three bad fonts according to the presentation? Please search for a slide that lists specific font names, discusses typography mistakes, or categorizes fonts as good or bad."
+      },
+      "stages": [
+        {
+          "request_id": "b8f6f21d378946a5a49faa289c1be144",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 169,
+            "completion_tokens_details": null,
+            "prompt_tokens": 606,
+            "prompt_tokens_details": null,
+            "total_tokens": 775
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0159/b8f6f21d378946a5a49faa289c1be144.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0159/b8f6f21d378946a5a49faa289c1be144.response.json.gz"
+        },
+        {
+          "request_id": "190bd8bfd5fd408985fc06d51fd39422",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 386,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2626,
+            "prompt_tokens_details": null,
+            "total_tokens": 3012
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 1,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0159/190bd8bfd5fd408985fc06d51fd39422.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0159/190bd8bfd5fd408985fc06d51fd39422.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    },
+    {
+      "arm": "F_context",
+      "sample_id": "mmlb-0424",
+      "split": "interface",
+      "mechanism": "EMPTY_NAVIGATION_THEN_QA_QUERY_UPDATE",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/F_context/mmlb-0424.json",
+      "trace_sha256": "6c68a297cabc7e3e426778f8e31ddf6cc9fa1aa3a0be4d580d2839fc9b3d1c04",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": "scratchpad_think_close",
+        "reason": "navigation_only"
+      },
+      "navigation": {
+        "selected_pages_raw": [],
+        "selected_pages_reader": [],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 0,
+        "candidate_count": 30,
+        "native_nonempty_pages": 0,
+        "native_page_count": 68,
+        "EF_cards_identical": true,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": ""
+      },
+      "qa": {
+        "finish_reason": "stop",
+        "unclosed_analysis_stack": [],
+        "analysis_repair": "scratchpad_think_close",
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": "navigation_only",
+        "query_update_present_outside_analysis": true,
+        "raw_open_answer_tags": 0,
+        "raw_close_answer_tags": 0,
+        "raw_query_update_tail": "Retrieve the specific pages or sections of the document that discuss the intersection, overlap, or relationship between \"Danger Zone\" and \"Machine Learning\". Focus on content related to risks, adversarial examples, security vulnerabilities, or ethical considerations where these two concepts intersect."
+      },
+      "stages": [
+        {
+          "request_id": "c12492ffa178435485bda5a68825e8b6",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 220,
+            "completion_tokens_details": null,
+            "prompt_tokens": 608,
+            "prompt_tokens_details": null,
+            "total_tokens": 828
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0424/c12492ffa178435485bda5a68825e8b6.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0424/c12492ffa178435485bda5a68825e8b6.response.json.gz"
+        },
+        {
+          "request_id": "f808883891f3412f88ca8b8cb29690a4",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 5276,
+            "completion_tokens_details": null,
+            "prompt_tokens": 1277,
+            "prompt_tokens_details": null,
+            "total_tokens": 6553
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0424/f808883891f3412f88ca8b8cb29690a4.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0424/f808883891f3412f88ca8b8cb29690a4.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    },
+    {
+      "arm": "F_context",
+      "sample_id": "mmlb-0271",
+      "split": "formal",
+      "mechanism": "QA_QUERY_UPDATE_WITHOUT_TERMINAL",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/F_context/mmlb-0271.json",
+      "trace_sha256": "dcd1b32425bced9a2f2a6786b4e60bce2a5adda5ddbe9d9aea4e52df2ed12b74",
+      "parser_replayed": {
+        "answer": "",
+        "status": "missing_terminal",
+        "response_type": "missing_terminal",
+        "repair": null,
+        "reason": "navigation_only"
+      },
+      "navigation": {
+        "selected_pages_raw": [
+          1
+        ],
+        "selected_pages_reader": [
+          1
+        ],
+        "finish_reason": "stop",
+        "nonempty_candidate_cards": 0,
+        "candidate_count": 30,
+        "native_nonempty_pages": 0,
+        "native_page_count": 31,
+        "EF_cards_identical": true,
+        "EF_candidates_identical": true,
+        "raw_selected_tag": "1"
+      },
+      "qa": {
+        "finish_reason": "stop",
+        "unclosed_analysis_stack": [],
+        "analysis_repair": null,
+        "outer_terminal_nodes": 0,
+        "outer_protocol_error": "navigation_only",
+        "query_update_present_outside_analysis": true,
+        "raw_open_answer_tags": 0,
+        "raw_close_answer_tags": 0,
+        "raw_query_update_tail": "In the figure on slide 14, how many more locations are there for Established compared to Developing?"
+      },
+      "stages": [
+        {
+          "request_id": "82bc2ab111fd445589877151a0a56631",
+          "stage": "navigation",
+          "attempt": 1,
+          "step": 1,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 217,
+            "completion_tokens_details": null,
+            "prompt_tokens": 616,
+            "prompt_tokens_details": null,
+            "total_tokens": 833
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 0,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0271/82bc2ab111fd445589877151a0a56631.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0271/82bc2ab111fd445589877151a0a56631.response.json.gz"
+        },
+        {
+          "request_id": "8949465f413749fea23405a6ad86f453",
+          "stage": "qa",
+          "attempt": 1,
+          "step": 2,
+          "status_code": 200,
+          "outcome": "received",
+          "usage": {
+            "completion_tokens": 289,
+            "completion_tokens_details": null,
+            "prompt_tokens": 2684,
+            "prompt_tokens_details": null,
+            "total_tokens": 2973
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "image_count": 1,
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0271/8949465f413749fea23405a6ad86f453.request.json.gz",
+          "response_path": "/home/yzx/doct/artifacts/T045/wire/F_context/mmlb-0271/8949465f413749fea23405a6ad86f453.response.json.gz"
+        }
+      ],
+      "calls": 2,
+      "per_sample_call_limit": 64,
+      "call_budget_exhausted": false,
+      "transport_exception": null,
+      "traceback": null
+    }
+  ],
+  "input_availability": [
+    {
+      "split": "interface",
+      "status": "has_nonempty_cards",
+      "count": 3
+    },
+    {
+      "split": "interface",
+      "status": "all_candidate_cards_empty",
+      "count": 3
+    },
+    {
+      "split": "formal",
+      "status": "all_candidate_cards_empty",
+      "count": 45
+    },
+    {
+      "split": "formal",
+      "status": "has_nonempty_cards",
+      "count": 115
+    }
+  ],
+  "EF_identical_cards_by_split": {
+    "interface": 3,
+    "formal": 54
+  },
+  "mechanism_notes": [
+    "The existing QA prompt explicitly permits query_update + notes (prompts/doc_qa_prompt.txt54-60,71-75). Frozen runner.py165-179 performs one navigation and one QA, then extracts a terminal. Thus query_update is valid under the inherited prompt but lacks a terminal answer for this first-pass experiment; it is recorded as execution_status=failed/missing_terminal, not an HTTP failure.",
+    "An empty native-text card set differs from an empty navigation output: E/F0271 and E/F0159 have empty cards but selected nonempty pages; F0424 has both empty cards and empty selected_pages.",
+    "The E0678 interface QA exhausted its per-request16384 output tokens and retained unclosed analysis; it did not exhaust64 calls or global request budget.",
+    "Repeated answer tags inside unclosed analysis are not final answers under the frozen parser; no alternative extraction or rejudging was used.",
+    "Identical E/F cards and same seed do not ensure bit-identical concurrent service outputs; E/F0159 differ in selected pages although the navigation inputs are identical. This is a realized nondeterminism observation, not evidence of a contextual-card treatment effect.",
+    "Native text marked available may still contain control-code/glyph artifacts; nonempty is only a structural availability count, not a quality judgment."
+  ],
+  "frozen_source_changes": [],
+  "issues": [],
+  "identical_navigation_wire_pair_checks": [
+    {
+      "sample_id": "mmlb-0159",
+      "request_ids": [
+        "4656c6765a494405909c8d285fa890cd",
+        "b8f6f21d378946a5a49faa289c1be144"
+      ],
+      "payload_sha256": [
+        "29a4f1c6388357e434bba9b4597efac05337d115ffd710973b0e825d2bfd8828",
+        "29a4f1c6388357e434bba9b4597efac05337d115ffd710973b0e825d2bfd8828"
+      ],
+      "request_payloads_exactly_equal": true,
+      "same_seed": true,
+      "navigation_response_texts_equal": false
+    },
+    {
+      "sample_id": "mmlb-0271",
+      "request_ids": [
+        "b07a4f9f28c14a029b7ea7c21055fbb1",
+        "82bc2ab111fd445589877151a0a56631"
+      ],
+      "payload_sha256": [
+        "eb8dc10e32483bf325fb02108cb1eb460893f2f8dbd152f30aca8644b1d49093",
+        "eb8dc10e32483bf325fb02108cb1eb460893f2f8dbd152f30aca8644b1d49093"
+      ],
+      "request_payloads_exactly_equal": true,
+      "same_seed": true,
+      "navigation_response_texts_equal": true
+    }
+  ]
+}

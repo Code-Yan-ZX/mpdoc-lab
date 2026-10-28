@@ -7,7 +7,8 @@ import tempfile
 import unittest
 
 from src.t045.analysis import (
-    analyze_data, exact_mcnemar, generation_fingerprint, paired_comparisons,
+    analyze_data, attach_runtime_reporting, audit_generation_requests,
+    docpilot_termination, exact_mcnemar, generation_fingerprint, paired_comparisons,
     write_report,
 )
 from src.t045.common import digest
@@ -193,6 +194,85 @@ class PairingTests(unittest.TestCase):
         self.assertEqual(decision["context_vs_full_source_retrieval"]["net_percentage_points"], -50)
         self.assertEqual(decision["automatic_actions"], [])
         self.assertFalse(decision["sota_claim"])
+
+
+class RuntimeAccountingTests(unittest.TestCase):
+    def request_fixture(self):
+        data = fixture({"B_doclens": [1]})
+        row = data[2]["B_doclens"][0]
+        row.update(calls=1, request_ids=["request1"], prompt_tokens=100,
+                   completion_tokens=800, image_exposures=24, length_choices=1)
+        rebind(data, "B_doclens", 0)
+        start = dict(event="start", request_id="request1", sample_id="s0", arm="B_doclens",
+                     split="formal", plan_sha256="plan", n=8, image_count=3, payload_sha256="payload")
+        end = dict(start, event="end", outcome="received", status_code=200,
+                   choices_count=8, finish_reasons=["stop"]*7+["length"],
+                   usage=dict(prompt_tokens=100, completion_tokens=800))
+        return data, [start, end]
+
+    def test_one_http_eight_choices_usage_once_and_image_metrics_separate(self):
+        data, events = self.request_fixture()
+        report = attach_runtime_reporting(analyze(data), data[2], data[1], events, {})
+        self.assertEqual(report["status"], "complete")
+        cost = report["effects"]["formal"]["arms"]["B_doclens"]["request_accounting"]
+        self.assertEqual((cost["physical_http_calls"], cost["requested_candidates"], cost["generated_candidates"]), (1, 8, 8))
+        self.assertEqual(cost["choice_finish_counts"], {"stop": 7, "length": 1})
+        self.assertEqual((cost["prompt_tokens"], cost["completion_tokens"]), (100, 800))
+        self.assertEqual((cost["image_blocks_sent"], cost["candidate_image_exposures_requested"]), (3, 24))
+
+    def test_unfinished_request_cannot_look_like_zero_cost_or_complete_effects(self):
+        data, events = self.request_fixture()
+        events.append(dict(events[0], request_id="pending"))
+        report = attach_runtime_reporting(analyze(data), data[2], data[1], events, {})
+        self.assertEqual(report["status"], "progress_only")
+        self.assertNotIn("effects", report)
+        cost = report["generation_cost_audit"]["by_split"]["formal"]["B_doclens"]
+        self.assertEqual((cost["physical_http_calls"], cost["requested_candidates"]), (2, 16))
+        self.assertEqual(cost["returned_candidates_observed"], 8)
+        self.assertIsNone(cost["generated_candidates"])
+        self.assertIsNone(cost["completion_tokens"])
+        self.assertEqual(cost["completion_tokens_recorded_subtotal"], 800)
+
+    def test_duplicate_receipt_and_aggregate_tampering_block_effects(self):
+        for failure in ("duplicate", "usage", "header"):
+            with self.subTest(failure=failure):
+                data, events = self.request_fixture()
+                if failure == "duplicate":
+                    events.append(deepcopy(events[-1]))
+                elif failure == "usage":
+                    data[2]["B_doclens"][0]["completion_tokens"] *= 8
+                    rebind(data, "B_doclens", 0)
+                else:
+                    events[-1]["n"] = 1
+                report = attach_runtime_reporting(analyze(data), data[2], data[1], events, {})
+                self.assertEqual(report["status"], "invalid_progress_only")
+                self.assertNotIn("effects", report)
+
+    def test_successful_auto_finish_is_not_step_budget_termination(self):
+        result = dict(predicted_answer="yes", execution_status="success", final_finish_reason="stop")
+        trace = dict(state=dict(done=True, candidate_answer=dict(answer="yes"),
+                               verification=dict(accepted=True), budget=dict(step_used=17, max_steps=16),
+                               history=[dict(action=dict(action_type="extract"))]*16+
+                                       [dict(action=dict(action_type="finish"))]))
+        report = docpilot_termination(result, trace)
+        self.assertEqual(report["classification"], "native_terminal_accepted")
+        self.assertEqual((report["decision_action_count"], report["finish_action_count"]), (16, 1))
+        self.assertFalse(report["answer_returned_without_native_terminal"])
+
+    def test_native_budget_candidate_is_described_without_reclassifying_answer(self):
+        result = dict(predicted_answer="yes", execution_status="success", final_finish_reason="stop")
+        trace = dict(state=dict(done=False, candidate_answer=dict(answer="yes"),
+                               verification=None, budget=dict(step_used=16, max_steps=16),
+                               history=[dict(action=dict(action_type="extract"))]*16))
+        frozen = deepcopy(result)
+        report = docpilot_termination(result, trace)
+        self.assertEqual(report["classification"], "step_budget_reached_with_candidate")
+        self.assertEqual(report["verification"], "absent")
+        self.assertTrue(report["answer_returned_without_native_terminal"])
+        self.assertEqual(result, frozen)
+        trace["state"]["candidate_answer"]["answer"] = "changed"
+        with self.assertRaisesRegex(ValueError, "differs"):
+            docpilot_termination(result, trace)
 
 
 if __name__ == "__main__":
