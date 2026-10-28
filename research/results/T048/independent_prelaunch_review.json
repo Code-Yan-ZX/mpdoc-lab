@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "experiment": "T048",
+  "reviewer": "/root/t047_prior_and_review",
+  "reviewed_at_utc": "2026-10-28T16:40:41.316510+00:00",
+  "status": "PRELAUNCH_CORE_REVIEW_PASS",
+  "final_generation_audit": false,
+  "model_api_calls": 0,
+  "judge_api_calls": 0,
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t048/common.py": "9f43b61738390ca36ea5f56df8a9577a9897b89fa00e673a66ae79939a89f1bc",
+    "/home/yzx/doct/mpdoc-lab/src/t048/replay.py": "4e4986596000cc5cbea545c2178d1455914054d8fcf6082a0655c267332838b8",
+    "/home/yzx/doct/mpdoc-lab/src/t048/prepare.py": "276a19b1a7c6ece6696036cbc4f629a538a81311d84974bb7796a619f6e24202",
+    "/home/yzx/doct/mpdoc-lab/src/t048/runner.py": "1ed147531ee502f2bfc8ff6147b0da90f098390e799dd6359be8a28656a7c96e",
+    "/home/yzx/doct/mpdoc-lab/src/t048/grade.py": "ea71165f8726b2cfca423c784d29e4075e784b214a9c87f15c1192a75a7fb363",
+    "/home/yzx/doct/mpdoc-lab/src/t048/analysis.py": "67e2244336f0762767c3f0958f38a5b2e8ff6e31276a87c9eb8b8e9a7e1e9666",
+    "/home/yzx/doct/mpdoc-lab/src/t048/namespace.py": "824f8149b89d3c6a5a7f80d4fd1bb658dbb0c1db58b9ccb136c12738394f5cd2"
+  },
+  "independent_cpu_checks": [
+    {
+      "command": "python3 -m unittest src.t048.test_replay src.t048.test_runner -v",
+      "passed": 15
+    },
+    {
+      "command": "python3 -m unittest src.t048.test_grade src.t048.test_analysis -v",
+      "passed": 32
+    }
+  ],
+  "namespace_validation": {
+    "implemented_by_this_reviewer": true,
+    "independent_counterreview": "/root/t047_prepare_generate confirmed namespace and offline tokenizer-cache binding",
+    "command": "python3 -m unittest src.t048.test_namespace -v",
+    "passed": 7,
+    "real_bwrap_filesystem_isolation_passed": true,
+    "network_disabled_real_replay": {
+      "boundary_receipt": "/home/yzx/doct/artifacts/T048/runtime/namespaces/d_preflight_v2/01b3e70d28714f949c5e76cad0bca005/boundary_receipt.json",
+      "sha256": "572cf93176cfe615f74da5ede09e6e99d5ecf928bb2d06da112cfcc12a6dd870",
+      "received_responses_replayed": 9,
+      "exact_unknown_step": 10,
+      "host_workspace_unchanged": true,
+      "host_cache_unchanged": true,
+      "host_tokenizer_cache_unchanged": true
+    }
+  },
+  "reviewed_properties": [
+    "All already-completed original B/D outcomes, including known failures, are inherited without outcome selection or new generation.",
+    "Exactly two declared interrupted samples replay only their saved successful responses; each reconstructed payload, stage and attempt must match its original actual wire before the one exact-payload unknown replacement.",
+    "Original 2950 requests including both unknowns remain permanently counted against global9000 and per-case64 limits; original deadline1793310344 is retained.",
+    "CPU response replay does not count as a second model call; native logical call identities and actual physical attempts are recorded separately.",
+    "Global unknown/5xx and deadline exhaustion halt without unrun/unknown zeros. Valid in-flight responses must still be settled after another worker fails.",
+    "Generation reads only public projections and its freeze; private truth and old judge cache are isolated.",
+    "Standing gpt-6-luna evaluator and source bytes remain unchanged, and missing/invalid labels withhold all seven-method complete effects.",
+    "Frozen resources must be a static whitelist; live service logs, budgets, future wires and mutable private namespace copies are excluded.",
+    "The restart is explicitly disclosed as a new owned server with exact original argv and verified model assets; original continuous-server identity is not claimed."
+  ],
+  "required_final_checks": [
+    "CPU freeze and public/private manifest verification before first science request.",
+    "Independent generation_audit.json must bind both complete166-result files and the exact new journal before final effects.",
+    "Recheck the final 5xx reservation gate and static-resource whitelist if changed after these source hashes."
+  ],
+  "original_T045_D_prelaunch_input_coverage_complete": false,
+  "limitations": [
+    "The original T045 DocPilot prelaunch JSON binding gap remains. T048 prospective binding does not retroactively repair it.",
+    "This review permits a bounded technical continuation; it does not establish method innovation, answer accuracy, generalization or external SOTA."
+  ]
+}

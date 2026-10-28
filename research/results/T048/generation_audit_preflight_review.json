@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "experiment": "T048",
+  "status": "AUDITOR_PREFLIGHT_PASS",
+  "reviewed_at_utc": "2026-10-28T16:51:42.205626+00:00",
+  "auditor": {
+    "path": "/home/yzx/doct/mpdoc-lab/scripts/t048_generation_audit.py",
+    "sha256": "32f83a44812fdc644cbf3de4cb352be3c2088ac05c8d94e7f04e0ab3b09e2819"
+  },
+  "tests": {
+    "command": "python3 -m unittest scripts.test_t048_generation_audit -v",
+    "passed": 5
+  },
+  "counterreview": "/root/t047_grade_analysis reviewed analysis schema, native traces, raw cost and exact bound-output contract; its two guards were added.",
+  "guards_added": [
+    "A received new HTTP5xx cannot be accepted as a scored method failure.",
+    "The inherited twelve-record interface gate requires zero new physical HTTP calls."
+  ],
+  "real_old_interface_check": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T048/original_interface_wire_audit.json",
+    "sha256": "b2ffa3d91f76289eae98cc8762dd3cf1ab66066c98b6c1bd75dc1961a3f955b0",
+    "results": 12,
+    "wires": 270,
+    "note": "The real original-interface check used the preceding auditor bytes. Subsequent changes only add new-request/early-interface guards and do not alter its old-wire/native replay path."
+  },
+  "final_generation_audit_passed": false,
+  "original_T045_D_prelaunch_input_coverage_complete": false,
+  "model_api_calls": 0,
+  "judge_api_calls": 0
+}

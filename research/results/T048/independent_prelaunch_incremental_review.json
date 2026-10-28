@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "experiment": "T048",
+  "reviewer": "/root/t047_prior_and_review",
+  "reviewed_at_utc": "2026-10-28T16:42:39.148325+00:00",
+  "status": "FINAL_PRELAUNCH_INCREMENTAL_REVIEW_PASS",
+  "prior_core_review": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T048/independent_prelaunch_review.json",
+    "sha256": "3f752904bf43f68e0b0a7316c49727bce1258e0452253f0f22f07379e0ae41b1"
+  },
+  "final_source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t048/prepare.py": "276a19b1a7c6ece6696036cbc4f629a538a81311d84974bb7796a619f6e24202",
+    "/home/yzx/doct/mpdoc-lab/src/t048/runner.py": "1ed147531ee502f2bfc8ff6147b0da90f098390e799dd6359be8a28656a7c96e",
+    "/home/yzx/doct/mpdoc-lab/src/t048/replay.py": "4e4986596000cc5cbea545c2178d1455914054d8fcf6082a0655c267332838b8",
+    "/home/yzx/doct/mpdoc-lab/src/t048/namespace.py": "824f8149b89d3c6a5a7f80d4fd1bb658dbb0c1db58b9ccb136c12738394f5cd2"
+  },
+  "verified_changes": [
+    "Static public resource whitelist replaces live ART tree sweep; mutable service logs, runtime copies, future wires, budgets and traces are excluded. Namespace spec and boundary receipts are explicitly SHA-bound.",
+    "HTTP5xx and unknowns block subsequent new reservations and restart; settlement remains permitted, so another in-flight actual200 is durably retained."
+  ],
+  "additional_independent_test": {
+    "command": "python3 -m unittest src.t048.test_runner -v",
+    "passed": 10,
+    "includes": "Both unknown-first/200-later and 5xx-first/200-later concurrent settlement fixtures"
+  },
+  "generation_audit_implementation": {
+    "path": "/home/yzx/doct/mpdoc-lab/scripts/t048_generation_audit.py",
+    "sha256": "c2fed166a1db2be101db52138b908960846913fd97738c72efc9b990ceacdb66",
+    "tests": {
+      "command": "python3 -m unittest scripts.test_t048_generation_audit -v",
+      "passed": 4
+    },
+    "interface_command": "python3 scripts/t048_generation_audit.py --split interface",
+    "final_command": "python3 scripts/t048_generation_audit.py --split all",
+    "receipt_scope": "record_consistency_only; final requires332 and exact bound result/journal snapshot"
+  },
+  "model_api_calls": 0,
+  "judge_api_calls": 0,
+  "original_T045_D_prelaunch_input_coverage_complete": false,
+  "remaining": "Root must CPU-freeze and verify public/private manifests before scientific calls. Final-generation audit is intentionally not yet passed."
+}
