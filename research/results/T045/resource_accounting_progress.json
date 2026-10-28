@@ -1,0 +1,398 @@
+{
+  "report_type": "RESOURCE_ACCOUNTING_PROGRESS_NOT_FINAL",
+  "version": 1,
+  "experiment": "T045",
+  "collected_started_unix": 1793194904.4118903,
+  "collected_finished_unix": 1793194904.6358736,
+  "collected_utc": "2026-10-28T13:41:44.635874+00:00",
+  "state": "active",
+  "scientific_outputs_or_correctness_inspected": false,
+  "scope": "Read-only resource receipt/log/process metadata audit. No API, signal, process control, lease action, STOP_SERVER change, restart or privilege action. Only this progress JSON was written.",
+  "definitions": {
+    "wall_seconds": "Elapsed calendar time, never multiplied by GPU count.",
+    "index_weighted_supervisor_seconds": "Sum over selected GPU indices of the supervisor interval envelope; separate accounting quantity, not wall time, not measured GPU busy seconds, and not a certified bound on descendant GPU residency after API exit.",
+    "gpu_busy_seconds": "Unknown without device/process utilization integration; no zero or fabricated estimate substituted.",
+    "current_total_duration": "Unknown until a matching current server release receipt and owned-process/GPU release observations exist; represented by null while active.",
+    "server_log_time_zone": "Server log HH:MM:SS values match Asia/Shanghai (UTC+08:00); Unix receipts are the authoritative interval timestamps.",
+    "per_method_latency": "Concurrent method requests share the same server/GPU. Aggregate service residency cannot be assigned as isolated per-method benchmark latency."
+  },
+  "source_bindings": [
+    {
+      "path": "/home/yzx/doct/artifacts/T045/server_failed_tp2.json",
+      "bytes": 1068,
+      "sha256": "cf3081f97dd9d342ee3838693504a5e772650206095edcbbdefdde4822515e75"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T045/server_preflight_attempt2.json",
+      "bytes": 913,
+      "sha256": "4ccf86d680c6390e35d41cc3a90c465675656c8079e544c713a984ae83edd7f4"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T045/server_before_sampler_alignment.json",
+      "bytes": 867,
+      "sha256": "239dcbfbd4d8407ba086f42e448374160d6817e706c88a7b34b1ff45e38a2340"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T045/server_released.json",
+      "bytes": 1023,
+      "sha256": "2f7ea20c325e610dcd2f2b08fea3c347627b50e147aee575eb4076c7bf4405c5"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T045/server.json",
+      "bytes": 867,
+      "sha256": "41862009b06d4f69b3260bde7dde8c8f8733bf6dd27f94c071ca12a72394c91e"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/protocols/T045_fixed_backbone_methods.md",
+      "bytes": 4513,
+      "sha256": "5540c445ebfb5ed5af3d0f30ba418446f4e4866fea2d7a2a73a8bbb7471b9ff6"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T045/plan.json",
+      "bytes": 1065,
+      "sha256": "14c25137dfbd92a34e051d957f44c2d2cd2d16229c70033387cfa55d692ce1f4"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T045/workflow_started.json",
+      "bytes": 109,
+      "sha256": "514d55f75982e7382e529d8408117e6401c20fd678d150897829b6b5a4987dde"
+    },
+    {
+      "path": "/home/yzx/doct/mpdoc-lab/scripts/t045_serve.py",
+      "bytes": 3567,
+      "sha256": "35ae84bb15ed44dea3a5d37cb981c37871e1ccbf8ea2d3a2952ec54e46aad919"
+    }
+  ],
+  "captured_append_only_prefixes": {
+    "server_log": {
+      "path": "/home/yzx/doct/artifacts/T045/logs/server.log",
+      "captured_bytes": 672766,
+      "sha256": "3c4442f041523979dbdcce08a1eb226a6b94061d2107b7c5921356e3e45c79f2",
+      "complete_lines": 4099
+    },
+    "generation_request_ledger": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T045/generation_requests.jsonl",
+      "captured_bytes": 6014925,
+      "sha256": "a7ac5bef3d5799ff1770e01df3c97a990b588c21f7ba91dea3a4d1f3af5bc79f",
+      "complete_rows": 4332,
+      "method": "Captured read prefix through last newline; file continues appending."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "purpose": "Failed pre-scientific TP2 startup",
+      "state": "ended_failure",
+      "gpu_indices": [
+        0,
+        2
+      ],
+      "selected_gpu_count": 2,
+      "server_pid": 586354,
+      "server_pgid": 586354,
+      "server_sid": null,
+      "owner_wrapper_pid": null,
+      "owner_wrapper_pgid": null,
+      "owner_identity_note": "Historical wrapper PID/PGID and server SID not retained in these receipts; do not infer. server PGID comes from receipt.",
+      "engine_pid_log": 587015,
+      "worker_pids_log": [
+        587190,
+        587191
+      ],
+      "started_unix": 1793180206.2357795,
+      "started_utc": "2026-10-28T09:36:46.235780+00:00",
+      "ended_unix": 1793180508.5532465,
+      "ended_utc": "2026-10-28T09:41:48.553246+00:00",
+      "completed_service_supervisor_seconds": 302.3174674510956,
+      "duration_definition": "Elapsed wall-clock interval from supervisor measurement immediately before Popen to the final receipt measurement after owned child exit/cleanup; includes startup, polling and cleanup. Not measured GPU kernel busy time or per-device residency.",
+      "returncode": 1,
+      "source_receipt": {
+        "path": "/home/yzx/doct/artifacts/T045/server_failed_tp2.json",
+        "bytes": 1068,
+        "sha256": "cf3081f97dd9d342ee3838693504a5e772650206095edcbbdefdde4822515e75"
+      },
+      "failure": "FlashInfer sampler JIT invoked /usr/local/cuda:/usr/local/cuda/bin/nvcc, which the shell could not find; engine initialization failed.",
+      "failure_log_evidence": [
+        {
+          "line_1based": 156,
+          "text": "(Worker_TP1 pid=587191) ERROR 10-28 17:41:28 [multiproc_executor.py:1055] /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+        }
+      ],
+      "http_access_log_counts": {},
+      "scientific_generation_request_starts_before_attempt_end": 0,
+      "index_weighted_supervisor_seconds_envelope": 604.6349349021912,
+      "measured_gpu_resident_seconds": null,
+      "measured_gpu_busy_seconds": null,
+      "upper_bound_note": "Two selected GPU indices times supervisor elapsed is an index-weighted scheduling envelope, not actual aggregate GPU busy time; no per-process GPU residency timeline was collected.",
+      "gpu_release_verification": "No historical per-owned-process GPU release receipt. The after GPU snapshot is aggregate shared-device memory and cannot establish the exit time of every descendant. API exit alone is not a certified GPU residency endpoint.",
+      "physical_gpu_residency_upper_bound_seconds": null
+    },
+    {
+      "attempt": 2,
+      "purpose": "Single-GPU preflight stopped before scientific launch to align sampler backend",
+      "state": "ended_before_scientific_requests",
+      "gpu_indices": [
+        2
+      ],
+      "selected_gpu_count": 1,
+      "server_pid": 592150,
+      "server_pgid": 592150,
+      "server_sid": null,
+      "owner_wrapper_pid": null,
+      "owner_wrapper_pgid": null,
+      "owner_identity_note": "Historical wrapper PID/PGID and server SID not retained in these receipts; server PGID comes from receipt.",
+      "engine_pid_log": 592606,
+      "worker_pids_log": [],
+      "started_unix": 1793180586.362372,
+      "started_utc": "2026-10-28T09:43:06.362372+00:00",
+      "ended_unix": 1793180814.588446,
+      "ended_utc": "2026-10-28T09:46:54.588446+00:00",
+      "completed_service_supervisor_seconds": 228.22607445716858,
+      "duration_definition": "Elapsed wall-clock interval from supervisor measurement immediately before Popen to the final receipt measurement after owned child exit/cleanup; includes startup, polling and cleanup. Not measured GPU kernel busy time or per-device residency.",
+      "returncode": -9,
+      "source_identity_receipt": {
+        "path": "/home/yzx/doct/artifacts/T045/server_before_sampler_alignment.json",
+        "bytes": 867,
+        "sha256": "239dcbfbd4d8407ba086f42e448374160d6817e706c88a7b34b1ff45e38a2340"
+      },
+      "duplicate_identity_receipt": {
+        "path": "/home/yzx/doct/artifacts/T045/server_preflight_attempt2.json",
+        "bytes": 913,
+        "sha256": "4ccf86d680c6390e35d41cc3a90c465675656c8079e544c713a984ae83edd7f4"
+      },
+      "source_end_receipt": {
+        "path": "/home/yzx/doct/artifacts/T045/server_released.json",
+        "bytes": 1023,
+        "sha256": "2f7ea20c325e610dcd2f2b08fea3c347627b50e147aee575eb4076c7bf4405c5"
+      },
+      "sampler_alignment_evidence": [
+        {
+          "line_1based": 439,
+          "text": "(EngineCore pid=592606) INFO 10-28 17:44:31 [topk_topp_sampler.py:78] Using FlashInfer for top-p & top-k sampling."
+        }
+      ],
+      "stop_reason_evidence_note": "Sampler alignment intent is the operator/run-history account; the old receipt itself records returncode -9 but does not encode who initiated termination or an earlier TERM timestamp. Do not infer a detailed signal timeline from that returncode.",
+      "http_access_log_counts": {},
+      "scientific_generation_request_starts_before_attempt_end": 0,
+      "index_weighted_supervisor_seconds_envelope": 228.22607445716858,
+      "measured_gpu_resident_seconds": null,
+      "measured_gpu_busy_seconds": null,
+      "gpu_release_verification": "Release receipt records API child exit and aggregate GPU 2 at 17 MiB. No historical process-by-process release timestamp or integrated device utilization was retained.",
+      "physical_gpu_residency_upper_bound_seconds": null
+    },
+    {
+      "attempt": 3,
+      "purpose": "Current frozen-method shared inference service",
+      "state": "active",
+      "gpu_indices": [
+        2
+      ],
+      "selected_gpu_count": 1,
+      "server_pid": 595227,
+      "server_pgid": 595227,
+      "server_sid": 595227,
+      "owner_wrapper_pid": 595219,
+      "owner_wrapper_pgid": 595219,
+      "owner_wrapper_sid": 595219,
+      "engine_pid": 595646,
+      "started_unix": 1793180813.059956,
+      "started_utc": "2026-10-28T09:46:53.059956+00:00",
+      "ended_unix": null,
+      "ended_utc": null,
+      "completed_service_supervisor_seconds": null,
+      "duration_definition": "Elapsed wall-clock interval from supervisor measurement immediately before Popen to the final receipt measurement after owned child exit/cleanup; includes startup, polling and cleanup. Not measured GPU kernel busy time or per-device residency.",
+      "observed_unix": 1793194904.6358736,
+      "observed_utc": "2026-10-28T13:41:44.635874+00:00",
+      "elapsed_supervisor_seconds_so_far": 14091.575917482376,
+      "minimum_elapsed_scientific_window_seconds_so_far": 13882.290846586227,
+      "returncode": null,
+      "source_identity_receipt": {
+        "path": "/home/yzx/doct/artifacts/T045/server.json",
+        "bytes": 867,
+        "sha256": "41862009b06d4f69b3260bde7dde8c8f8733bf6dd27f94c071ca12a72394c91e"
+      },
+      "release_receipt_for_this_identity": null,
+      "stale_old_release_is_not_current_release": true,
+      "actual_selected_environment": {
+        "CUDA_HOME": "/usr/local/cuda",
+        "CUDA_VISIBLE_DEVICES": "2",
+        "CUDA_PATH": "/usr/local/cuda",
+        "VLLM_USE_FLASHINFER_SAMPLER": "0"
+      },
+      "sampler_log_evidence": [
+        {
+          "line_1based": 494,
+          "text": "(EngineCore pid=595646) INFO 10-28 17:48:13 [topk_topp_sampler.py:62] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0."
+        }
+      ],
+      "http_access_log_counts_at_captured_prefix": {
+        "GET /health 200": 2,
+        "POST /v1/chat/completions 200": 2163,
+        "POST /v1/chat/completions 400": 1
+      },
+      "index_weighted_supervisor_seconds_so_far": 14091.575917482376,
+      "final_index_weighted_supervisor_seconds": null,
+      "measured_gpu_resident_seconds": null,
+      "measured_gpu_busy_seconds": null,
+      "original_wrapper_12h_expiry_unix": 1793224013.059956,
+      "original_wrapper_12h_expiry_utc": "2026-10-28T21:46:53.059956+00:00",
+      "lifetime_limit_note": "Original wrapper has a 12-hour insurance trigger; the scientific plan separately has a 36-hour deadline. This read-only audit does not activate or assess future lease changes. A configured limit is not an observed final duration.",
+      "physical_gpu_residency_upper_bound_seconds": null
+    }
+  ],
+  "scientific_launch": {
+    "workflow_started_unix": 1793181021.9947882,
+    "first_generation_request": {
+      "request_id": "480f6fadfc614a8382c02260f3fad6fa",
+      "arm": "A_sd",
+      "split": "interface",
+      "sample_id": "mmlb-0681",
+      "stage": "navigation",
+      "unix": 1793181022.345027
+    },
+    "first_generation_request_utc": "2026-10-28T09:50:22.345027+00:00",
+    "first_formal_generation_request": {
+      "request_id": "82bc2ab111fd445589877151a0a56631",
+      "arm": "F_context",
+      "split": "formal",
+      "sample_id": "mmlb-0271",
+      "stage": "navigation",
+      "unix": 1793182327.5517254
+    },
+    "first_formal_generation_request_utc": "2026-10-28T10:12:07.551725+00:00",
+    "first_request_after_latest_historical_end_seconds": 207.75658106803894,
+    "prior_attempts_scientific_requests_observed": 0,
+    "evidence": "Full captured scientific ledger has no starts before the current service; append-only API log has no HTTP requests attributed to the two historical API server PIDs. Startup warmup and model loading still consumed resources."
+  },
+  "completed_historical_startup_accounting": {
+    "attempt_count": 2,
+    "sum_supervisor_intervals_seconds": 530.5435419082642,
+    "sum_index_weighted_supervisor_seconds_envelope": 832.8610093593597,
+    "wall_span_earliest_start_through_historical_end_seconds": 608.3526663780212,
+    "gap_between_attempt1_end_and_attempt2_start_seconds": 77.8091254234314,
+    "attempt2_receipt_interval_overlap_with_current_start_seconds": 1.5284898281097412,
+    "overlap_note": "Attempt 2 receipt includes child exit/cleanup measurement 1.53 s after current Popen timestamp. These measurement intervals are not disjoint device-residency intervals; do not blindly sum them as study wall time."
+  },
+  "current_observation": {
+    "boot_id": "c5004ef7-6159-4045-a8ed-0fd646de8fb0",
+    "processes": {
+      "586354": {
+        "pid": 586354,
+        "present": false
+      },
+      "592150": {
+        "pid": 592150,
+        "present": false
+      },
+      "595219": {
+        "pid": 595219,
+        "present": true,
+        "state": "S",
+        "ppid": 2291926,
+        "pgid": 595219,
+        "sid": 595219,
+        "starttime_ticks": 320516748,
+        "cmdline": [
+          "python3",
+          "-u",
+          "scripts/t045_serve.py"
+        ],
+        "euid": 1017
+      },
+      "595227": {
+        "pid": 595227,
+        "present": true,
+        "state": "S",
+        "ppid": 595219,
+        "pgid": 595227,
+        "sid": 595227,
+        "starttime_ticks": 320516759,
+        "cmdline": [
+          "/home/yzx/doct/artifacts/envs/mpdoc/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/home/yzx/doct/artifacts/models/Qwen3.5-9B",
+          "--served-model-name",
+          "docmemo-model",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8045",
+          "--tensor-parallel-size",
+          "1",
+          "--max-model-len",
+          "131072",
+          "--gpu-memory-utilization",
+          "0.70",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "2048",
+          "--enforce-eager",
+          "--trust-remote-code",
+          "--mm-processor-cache-gb",
+          "0",
+          "--limit-mm-per-prompt",
+          "{\"image\":256}",
+          "--dtype",
+          "bfloat16"
+        ],
+        "euid": 1017
+      },
+      "595646": {
+        "pid": 595646,
+        "present": true,
+        "state": "R",
+        "ppid": 595227,
+        "pgid": 595227,
+        "sid": 595227,
+        "starttime_ticks": 320519042,
+        "cmdline": [
+          "VLLM::EngineCore"
+        ],
+        "euid": 1017
+      }
+    },
+    "owned_gpu_observation_started_unix": 1793194904.5050871,
+    "owned_gpu_observation_ended_unix": 1793194904.635871,
+    "gpu2_query": "2, GPU-d6b0eb27-5dc8-b9c7-1823-3936963f3919, NVIDIA GeForce RTX 4090 D, 49140, 37740, 71",
+    "owned_compute_app_rows": [
+      "595646, GPU-d6b0eb27-5dc8-b9c7-1823-3936963f3919, 37718"
+    ],
+    "gpu_observation_note": "Point snapshot confirms engine PID 595646 on GPU 2; it does not measure integrated GPU-seconds. Other users processes were not changed or copied into the resource result."
+  },
+  "generation_transport_accounting": {
+    "starts_in_captured_ledger": 2168,
+    "ends_in_captured_ledger": 2164,
+    "status_counts": {
+      "200": 2163,
+      "400": 1
+    },
+    "known_http400": {
+      "arm": "B_doclens",
+      "sample_id": "mmlb-0852",
+      "stage": "doclens/004/AnswerSampler",
+      "cause": "365 image blocks exceed the frozen server limit of 256; known execution failure, no retry and no workflow abort.",
+      "token_cost_note": "Usage for failed HTTP is unknown; reported token totals must be recorded subtotals rather than silently complete totals."
+    },
+    "cost_claim_limit": "An HTTP start, returned candidate, image block exposure, recorded token subtotal and shared service wall interval are distinct quantities. This progress metadata does not report partial correctness or final method costs."
+  },
+  "remaining_finalization": [
+    "Require current server identity-matched release receipt for PID 595227; stale server_released.json for 592150 cannot settle current duration.",
+    "Confirm owned server/engine release without touching foreign processes; record final observed timestamps.",
+    "Retain failed startup/sampler-preflight overhead separately from scientific requests and external judge resources.",
+    "Report absent historical wrapper IDs, exact device-residency intervals and integrated utilization as unknown; do not replace with zero."
+  ],
+  "reproduction": {
+    "historical_durations": "Read started_unix, ended_unix and elapsed_seconds from server_failed_tp2.json and the PID-592150 server_released.json; cross-check elapsed against ended-started.",
+    "first_scientific_request": "min(row[\"unix\"] for complete JSONL rows in generation_requests.jsonl if row[\"event\"]==\"start\"); formal additionally split==formal.",
+    "current_elapsed": "observation Unix time minus current server.json started_unix, only after validating /proc PID starttime/cmdline and PID/PGID/SID against recorded identity.",
+    "read_only_commands": [
+      "nvidia-smi -i 2 --query-gpu=index,uuid,name,memory.total,memory.used,utilization.gpu --format=csv,noheader,nounits",
+      "nvidia-smi --query-compute-apps=pid,gpu_uuid,used_gpu_memory --format=csv,noheader,nounits"
+    ],
+    "generation_accuracy": "Not read or computed.",
+    "helper_used_this_snapshot": "/tmp/t045_resource_accounting_progress.py (local read-only helper; only final metadata JSON is a deliverable)"
+  }
+}
