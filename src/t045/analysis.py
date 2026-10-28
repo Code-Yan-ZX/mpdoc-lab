@@ -276,6 +276,71 @@ def docpilot_termination(result: dict, trace: dict) -> dict:
                 token_length_truncated=result.get("final_finish_reason") == "length")
 
 
+SOURCE_STRATA = ("cards_changed", "identical_nonempty", "both_empty")
+
+
+def describe_source_cards(plain: dict, context: dict, source_identity: dict) -> dict:
+    """Classify the actual card strings rendered by the frozen navigator.
+
+    Offsets, extraction metadata and serialized card-file hashes are deliberately
+    absent from the classification rule. Only the candidate pages' card text is
+    rendered, in the exact physical-page order used by runner.simple.
+    """
+    for body in (plain, context):
+        for key in ("sample_id", "question_sha256", "pdf_sha256"):
+            if body.get(key) != source_identity[key]:
+                raise ValueError(f"Source card {key} binding mismatch")
+    candidates = plain.get("candidate_pages")
+    if (not isinstance(candidates, list) or any(type(p) is not int or p < 1 for p in candidates)
+            or len(set(candidates)) != len(candidates) or candidates != context.get("candidate_pages")):
+        raise ValueError("Source card candidate pages differ or are invalid")
+    texts = []
+    rendered = []
+    for body in (plain, context):
+        cards = body.get("cards")
+        if not isinstance(cards, dict):
+            raise ValueError("Source card map missing")
+        selected = {str(p): cards.get(str(p), "") for p in candidates}
+        if any(not isinstance(value, str) for value in selected.values()):
+            raise ValueError("Source card text must be a string")
+        texts.append(selected)
+        rendered.append("".join(f"Page {p}: {selected[str(p)]}\n\n" for p in sorted(candidates) if selected[str(p)]))
+    e, f = texts
+    if any(len(e[str(p)]) != len(f[str(p)]) for p in candidates):
+        raise ValueError("Paired source card character budgets differ")
+    changed = [p for p in candidates if e[str(p)] != f[str(p)]]
+    category = ("cards_changed" if rendered[0] != rendered[1] else
+                "identical_nonempty" if rendered[0] else "both_empty")
+    return dict(
+        **source_identity, category=category, candidate_page_count=len(candidates),
+        changed_card_pages=changed, changed_card_count=len(changed),
+        both_empty_card_count=sum(not e[str(p)] and not f[str(p)] for p in candidates),
+        plain_nonempty_card_count=sum(bool(v) for v in e.values()),
+        context_nonempty_card_count=sum(bool(v) for v in f.values()),
+        plain_rendered_characters=len(rendered[0]), context_rendered_characters=len(rendered[1]),
+        identical_rendered_navigation_cards=rendered[0] == rendered[1],
+        plain_rendered_cards_sha256=digest(rendered[0]), context_rendered_cards_sha256=digest(rendered[1]),
+    )
+
+
+def load_source_card_descriptors(cases: list[dict], artifact_directory: Path,
+                                 frozen_resources: dict[str, str]) -> dict[str, dict]:
+    """Read only pre-frozen card artifacts, with source identity and SHA checks."""
+    descriptors = {}
+    for case in cases:
+        bodies = []
+        for arm in ("E_plain", "F_context"):
+            path = Path(artifact_directory) / "cards" / arm / (case["sample_id"] + ".json")
+            expected = frozen_resources.get(str(path))
+            if not expected or sha(path) != expected:
+                raise ValueError(f"Source card missing frozen binding or SHA mismatch: {path}")
+            bodies.append(json.loads(path.read_text()))
+        identity = dict(sample_id=case["sample_id"], pdf_sha256=case["pdf_sha256"],
+                        question_sha256=case["question_sha256"])
+        descriptors[case["sample_id"]] = describe_source_cards(*bodies, identity)
+    return descriptors
+
+
 def _accounting(generations: list[dict], denominator: int) -> dict:
     """Report missing/unknown accounting explicitly, never as known zero cost."""
     fields = ("calls", "prompt_tokens", "completion_tokens", "image_exposures",
@@ -596,6 +661,18 @@ def write_report(directory: Path, summary: dict, suffix: str = "") -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(buf.getvalue())
     temporary.replace(path)
+    subgroup_buf = io.StringIO(newline="")
+    subgroup_writer = csv.DictWriter(subgroup_buf, fieldnames=("source_stratum", *PAIR_FIELDS), lineterminator="\n")
+    subgroup_writer.writeheader()
+    if summary["status"] == "complete":
+        for split_report in summary.get("source_intervention", {}).get("by_split", {}).values():
+            for category, group in split_report["groups"].items():
+                if group.get("paired_F_minus_E") is not None:
+                    subgroup_writer.writerow(dict(source_stratum=category, **group["paired_F_minus_E"]))
+    subgroup_path = directory / f"source_strata_paired{suffix}.csv"
+    temporary = subgroup_path.with_suffix(subgroup_path.suffix + ".tmp")
+    temporary.write_text(subgroup_buf.getvalue())
+    temporary.replace(subgroup_path)
 
 
 def attach_runtime_reporting(summary: dict, generations: dict[str, list[dict]],
@@ -651,6 +728,77 @@ def attach_runtime_reporting(summary: dict, generations: dict[str, list[dict]],
     return summary
 
 
+def attach_source_intervention_reporting(summary: dict, descriptors: dict[str, dict],
+                                         cases: list[dict], judgments: list[dict],
+                                         request_events: list[dict] | None = None) -> dict:
+    """Posthoc source-only descriptors; subgroup outcomes require full completion."""
+    selected = [c for c in cases if c["split"] in summary["requested_splits"]]
+    expected_ids = {c["sample_id"] for c in selected}
+    if set(descriptors) != expected_ids:
+        raise ValueError("Source intervention descriptors do not cover the exact selected cases")
+    if any(d.get("category") not in SOURCE_STRATA for d in descriptors.values()):
+        raise ValueError("Invalid source intervention category")
+    report = dict(
+        scope="posthoc_source_only_descriptive_stratification", confirmatory=False,
+        grouping_uses_predictions_or_scores=False,
+        primary_denominator_unchanged=summary["expected_counts"],
+        category_definitions=dict(
+            cards_changed="The exact rendered navigation card strings differ between E and F.",
+            identical_nonempty="The exact rendered navigation card strings are equal and nonempty.",
+            both_empty="Both rendered navigation card strings are empty; the shared question/prompt remain present.",
+        ),
+        interpretation=[
+            "These strata are reporting additions, not pre-registered confirmatory subgroups; no sample is removed from the primary 160-question comparison.",
+            "Identical card text with identical navigation payload and seed can still produce generation/execution variation in this run; outcome differences in that stratum cannot establish a card-construction effect.",
+            "Navigation changes may affect both selected pages and the generated document overview passed to QA; effects are not attributable solely to page selection.",
+            "Subgroup intervals and exact tests are exploratory and unadjusted; they are not a test of effect heterogeneity between strata.",
+        ],
+        descriptors=descriptors, by_split={},
+    )
+    navigation = defaultdict(list)
+    for event in request_events or []:
+        if event.get("event") == "start" and event.get("stage") == "navigation" and event.get("arm") in ("E_plain", "F_context"):
+            navigation[(event.get("sample_id"), event["arm"])].append(event)
+    for split in summary["requested_splits"]:
+        split_cases = [c for c in selected if c["split"] == split]
+        groups = {}
+        for category in SOURCE_STRATA:
+            group_cases = [c for c in split_cases if descriptors[c["sample_id"]]["category"] == category]
+            ids = [c["sample_id"] for c in group_cases]
+            payload_counts = Counter()
+            for sid in ids:
+                e, f = navigation.get((sid, "E_plain"), []), navigation.get((sid, "F_context"), [])
+                if len(e) == len(f) == 1 and e[0].get("payload_sha256") and f[0].get("payload_sha256"):
+                    payload_counts["same_payload_and_seed" if (e[0]["payload_sha256"], e[0].get("seed")) ==
+                                   (f[0]["payload_sha256"], f[0].get("seed")) else "different_payload_or_seed"] += 1
+                else:
+                    payload_counts["not_yet_comparable"] += 1
+            groups[category] = dict(n=len(group_cases), sample_ids=ids,
+                                    physical_pdf_clusters=len({c["pdf_sha256"] for c in group_cases}),
+                                    navigation_request_comparison=dict(payload_counts))
+        report["by_split"][split] = dict(n=len(split_cases), groups=groups)
+        effect = summary.get("effects", {}).get(split)
+        if summary["status"] != "complete" or effect is None or not {"E_plain", "F_context"}.issubset(effect["arms"]):
+            continue
+        scores = {arm: {r["sample_id"]: int(r["score"]) for r in judgments
+                        if r["arm"] == arm and r["split"] == split}
+                  for arm in ("E_plain", "F_context")}
+        for category, group in groups.items():
+            group_cases = [c for c in split_cases if c["sample_id"] in set(group["sample_ids"])]
+            group["paired_F_minus_E"] = (paired_comparisons(group_cases, scores, ["E_plain", "F_context"], split)[0]
+                                          if group_cases else None)
+        whole = next(p for p in effect["paired"] if {p["arm_a"], p["arm_b"]} == {"E_plain", "F_context"})
+        whole = (whole if whole["arm_b"] == "F_context" else
+                 dict(whole, b_wins=whole["b_losses"], b_losses=whole["b_wins"], net_correct=-whole["net_correct"]))
+        group_pairs = [g["paired_F_minus_E"] for g in groups.values() if g["paired_F_minus_E"] is not None]
+        for field in ("n", "b_wins", "b_losses", "net_correct"):
+            if sum(p[field] for p in group_pairs) != whole[field]:
+                raise ValueError(f"Source strata do not reconstruct the primary comparison: {field}")
+        report["by_split"][split]["primary_pair_totals_reconstructed"] = True
+    summary["source_intervention"] = report
+    return summary
+
+
 def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progress: bool = False) -> dict:
     directory = Path(directory)
     plan_path = directory / "plan.json"
@@ -669,7 +817,8 @@ def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progre
     if plan.get("cases_sha256") != sha(cases_path):
         input_errors.append("Case file SHA256 differs from frozen plan")
     freeze_path = directory / "freeze.json"
-    if freeze_path.exists() and json.loads(freeze_path.read_text()).get("plan_sha256") != ph:
+    frozen = json.loads(freeze_path.read_text()) if freeze_path.exists() else {}
+    if freeze_path.exists() and frozen.get("plan_sha256") != ph:
         input_errors.append("Plan SHA256 differs from freeze record")
     arms = _arm_list(plan.get("arms"), "plan.arms")
     eligibility_path = directory / "eligibility.json"
@@ -678,9 +827,10 @@ def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progre
         input_errors.append("Eligibility refers to a different plan")
     selected_splits = ("interface", "formal") if split == "all" else (split,)
     generations = {a: rows(directory / "arms" / a / "results.jsonl") for a in arms}
+    judgments = rows(directory / "judgments.jsonl")
     result = analyze_data(
         plan, case_rows, generations,
-        rows(directory / "judgments.jsonl"), plan_sha256=ph, eligibility=eligibility,
+        judgments, plan_sha256=ph, eligibility=eligibility,
         splits=selected_splits, force_progress=force_progress or bool(input_errors),
     )
     native_traces, trace_errors = {}, []
@@ -697,13 +847,25 @@ def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progre
             trace_errors.append(f"DocPilot trace binding failed {row['sample_id']}: {exc}")
     # Read the journal after results, so newly finalized rows cannot refer to a
     # request absent merely because an earlier journal snapshot was used.
-    attach_runtime_reporting(result, generations, case_rows, rows(directory / "generation_requests.jsonl"),
-                             native_traces, trace_errors)
+    request_events = rows(directory / "generation_requests.jsonl")
+    attach_runtime_reporting(result, generations, case_rows, request_events, native_traces, trace_errors)
     if input_errors:
         result["status"] = "invalid_progress_only"
         result["validation_errors"].extend(input_errors)
         result.pop("effects", None)
         result["decision"] = _decision(result)
+    if {"E_plain", "F_context"}.issubset(arms):
+        try:
+            selected_cases = [c for c in case_rows if c["split"] in selected_splits]
+            descriptors = load_source_card_descriptors(selected_cases, cases_path.parent,
+                                                        frozen.get("prepared_resources", {}))
+            attach_source_intervention_reporting(result, descriptors, selected_cases, judgments, request_events)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            result["status"] = "invalid_progress_only"
+            result["validation_errors"].append(f"Source intervention reporting validation: {exc}")
+            result.pop("effects", None)
+            result.pop("source_intervention", None)
+            result["decision"] = _decision(result)
     return result
 
 

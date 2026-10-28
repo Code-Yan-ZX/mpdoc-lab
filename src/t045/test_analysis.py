@@ -7,11 +7,11 @@ import tempfile
 import unittest
 
 from src.t045.analysis import (
-    analyze_data, attach_runtime_reporting, audit_generation_requests,
-    docpilot_termination, exact_mcnemar, generation_fingerprint, paired_comparisons,
-    write_report,
+    analyze_data, attach_runtime_reporting, attach_source_intervention_reporting,
+    describe_source_cards, docpilot_termination, exact_mcnemar, generation_fingerprint,
+    load_source_card_descriptors, paired_comparisons, write_report,
 )
-from src.t045.common import digest
+from src.t045.common import digest, sha
 
 
 def fixture(arm_scores, *, split="formal", pdfs=None):
@@ -273,6 +273,89 @@ class RuntimeAccountingTests(unittest.TestCase):
         trace["state"]["candidate_answer"]["answer"] = "changed"
         with self.assertRaisesRegex(ValueError, "differs"):
             docpilot_termination(result, trace)
+
+
+class SourceInterventionTests(unittest.TestCase):
+    def identity(self, sid="s0"):
+        return dict(sample_id=sid, question_sha256="q"*64, pdf_sha256="a"*64)
+
+    def cards(self, first, second="", *, identity=None, **metadata):
+        return dict(identity or self.identity(), candidate_pages=[2, 1],
+                    cards={"1": first, "2": second}, **metadata)
+
+    def test_metadata_changes_do_not_create_a_text_intervention(self):
+        e = self.cards("alpha", details=dict(rule="plain", source_offset=3))
+        f = self.cards("alpha", details=dict(rule="context", source_offset=9))
+        f["cards"]["999"] = "not a candidate; never rendered"
+        self.assertNotEqual(digest(e), digest(f))
+        descriptor = describe_source_cards(e, f, self.identity())
+        self.assertEqual(descriptor["category"], "identical_nonempty")
+        self.assertEqual(descriptor["changed_card_count"], 0)
+        self.assertEqual(descriptor["plain_rendered_cards_sha256"], digest("Page 1: alpha\n\n"))
+
+    def test_empty_and_actual_text_change_are_separate(self):
+        blank = self.cards("")
+        descriptor = describe_source_cards(blank, blank, self.identity())
+        self.assertEqual(descriptor["category"], "both_empty")
+        self.assertEqual(descriptor["both_empty_card_count"], 2)
+        changed = describe_source_cards(self.cards("alpha"), self.cards("omega"), self.identity())
+        self.assertEqual(changed["category"], "cards_changed")
+        self.assertEqual(changed["changed_card_pages"], [1])
+        with self.assertRaisesRegex(ValueError, "character budgets"):
+            describe_source_cards(self.cards("alpha"), self.cards("longer"), self.identity())
+
+    def test_only_frozen_file_contents_are_accepted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bindings = {}
+            for arm in ("E_plain", "F_context"):
+                path = root / "cards" / arm / "s0.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(self.cards("alpha")))
+                bindings[str(path)] = sha(path)
+            result = load_source_card_descriptors([self.identity()], root, bindings)
+            self.assertEqual(result["s0"]["category"], "identical_nonempty")
+            (root / "cards" / "F_context" / "s0.json").write_text(json.dumps(self.cards("omega")))
+            with self.assertRaisesRegex(ValueError, "SHA mismatch"):
+                load_source_card_descriptors([self.identity()], root, bindings)
+
+    def subgroup_data(self):
+        data = fixture({"E_plain": [0, 1, 1, 0], "F_context": [1, 0, 1, 1]})
+        descriptors = {}
+        pairs = [("alpha", "omega"), ("alpha", "omega"), ("", ""), ("alpha", "alpha")]
+        for case, (e, f) in zip(data[1], pairs, strict=True):
+            identity = self.identity(case["sample_id"])
+            descriptors[case["sample_id"]] = describe_source_cards(
+                self.cards(e, identity=identity), self.cards(f, identity=identity), identity)
+        return data, descriptors
+
+    def test_full_denominator_is_preserved_and_identical_text_noise_is_visible(self):
+        data, descriptors = self.subgroup_data()
+        summary = attach_source_intervention_reporting(analyze(data), descriptors, data[1], data[3])
+        self.assertEqual(summary["effects"]["formal"]["n"], 4)
+        report = summary["source_intervention"]
+        self.assertFalse(report["confirmatory"])
+        self.assertFalse(report["grouping_uses_predictions_or_scores"])
+        groups = report["by_split"]["formal"]["groups"]
+        changed = groups["cards_changed"]["paired_F_minus_E"]
+        self.assertEqual((changed["n"], changed["b_wins"], changed["b_losses"], changed["net_correct"]), (2, 1, 1, 0))
+        self.assertEqual(groups["identical_nonempty"]["paired_F_minus_E"]["net_correct"], 1)
+        self.assertEqual(groups["both_empty"]["paired_F_minus_E"]["net_correct"], 0)
+        self.assertTrue(report["by_split"]["formal"]["primary_pair_totals_reconstructed"])
+
+    def test_incomplete_run_has_source_descriptors_but_no_subgroup_scores(self):
+        data, descriptors = self.subgroup_data()
+        data[3].pop()
+        summary = attach_source_intervention_reporting(analyze(data), descriptors, data[1], data[3])
+        self.assertEqual(summary["status"], "progress_only")
+        self.assertNotIn("effects", summary)
+        for group in summary["source_intervention"]["by_split"]["formal"]["groups"].values():
+            self.assertNotIn("paired_F_minus_E", group)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            write_report(target, summary)
+            with (target / "source_strata_paired.csv").open() as file:
+                self.assertEqual(list(csv.DictReader(file)), [])
 
 
 if __name__ == "__main__":
