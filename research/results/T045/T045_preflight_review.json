@@ -1,0 +1,177 @@
+{
+  "review": "T045_independent_CPU_preflight",
+  "created_unix": 1793180704.3728342,
+  "scope": "read-only code/data/wire checks; no model, GPU launch, HTTP or judge",
+  "status": "PASS_REVIEWED_COMPONENTS_PENDING_FROZEN_RESOURCE_AND_LIVE_INTERFACE_CHECKS",
+  "source_sha256": {
+    "research/protocols/T045_fixed_backbone_methods.md": "5540c445ebfb5ed5af3d0f30ba418446f4e4866fea2d7a2a73a8bbb7471b9ff6",
+    "src/t045/prepare.py": "ac304c02a78092bd5f456ca322152f4e04ecfeaca479d0bfe838603a6b3fd3a1",
+    "src/t045/common.py": "3a5cb9fb754aa2148c09b46ad7fcd5d12c2ee9a5e31c4cf274887fb7c53ac97d",
+    "src/t045/runner.py": "88c5f78eadf5d2660947d42a2189ec0f83ba2472aca206454c7961c8d724d9b1",
+    "src/t045/retrieval.py": "8a5525b72eb59988ebe721d0d4c7ae2ff9e5de3e7a2356ea494971f74b15211f",
+    "src/t045/prepare_inputs.py": "7f92289ba4f02a932040cace936a19c38d7a4460a5430fc00767f05ae42f874d"
+  },
+  "selection": {
+    "score_blind": true,
+    "interface": 6,
+    "formal": 160,
+    "formal_strata": {
+      "single": 70,
+      "multi": 52,
+      "NA": 36,
+      "unannotated": 2
+    },
+    "physical_pdf_count": 69,
+    "rule": "document filename round-robin; corrected protocol matches code",
+    "pdf_alias_sha_groups": 1,
+    "interface_formal_shared_physical_pdf_count": 3,
+    "independence": "internal development; no independent confirmation claim",
+    "T029_vs_T029_r2_critical_fields_equal_all1091": true
+  },
+  "baseline_A_fixture": {
+    "source_sha256": "e83ab74f09b97d8f76d1e5798bee63ae400bc35e23df5eefd22d81dcefbf653f",
+    "all166_navigation_matches": 166,
+    "navigation_total": 166,
+    "fixtures": [
+      {
+        "sample_id": "mmlb-0681",
+        "success": true,
+        "stages": {
+          "navigation": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          },
+          "qa": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          }
+        }
+      },
+      {
+        "sample_id": "mmlb-0159",
+        "success": true,
+        "stages": {
+          "navigation": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          },
+          "qa": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          }
+        }
+      },
+      {
+        "sample_id": "mmlb-0678",
+        "success": true,
+        "stages": {
+          "navigation": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          },
+          "qa": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          }
+        }
+      },
+      {
+        "sample_id": "mmlb-0431",
+        "success": true,
+        "stages": {
+          "navigation": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          },
+          "qa": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          }
+        }
+      },
+      {
+        "sample_id": "mmlb-0424",
+        "success": true,
+        "stages": {
+          "navigation": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          },
+          "qa": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          }
+        }
+      },
+      {
+        "sample_id": "mmlb-0677",
+        "success": true,
+        "stages": {
+          "navigation": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          },
+          "qa": {
+            "semantic_payload_equal_except_declared_seed": true,
+            "differing_fields": []
+          }
+        }
+      }
+    ]
+  },
+  "EF_fairness": {
+    "available_cases": 166,
+    "missing": [],
+    "card_pairs": 4355,
+    "different_cards": 1802,
+    "identical_cases": 57,
+    "mismatches": []
+  },
+  "public_projection": {
+    "passes": true,
+    "allowed_input_fields": [
+      "doc_id",
+      "question"
+    ],
+    "GT_and_support_annotations_excluded": true
+  },
+  "fixed_findings": [
+    {
+      "issue": "qa_t0i0a0 means O1 and preserves duplicate/invalid pages unlike SD",
+      "resolution": "runner changed to c0n0o0q0; old actual request fixture passed"
+    },
+    {
+      "issue": "global budget/deadline caught as per-sample failure would convert unrun samples to zero",
+      "resolution": "StudyBudgetExceeded and ServiceFailure now propagate; runtime validation still needed"
+    },
+    {
+      "issue": "protocol claimed physical PDF round-robin but selection uses filename",
+      "resolution": "protocol corrected, unchanged cohort retained, physical SHA clusters used"
+    }
+  ],
+  "pending": [
+    {
+      "id": "freeze_resources",
+      "requirement": "All actual source resources must be frozen and verified before use, including cards/rankings, legacy text_doc, DocLens JPEG/Markdown/crops; load_plan snapshot checks sources only"
+    },
+    {
+      "id": "interface_gate",
+      "requirement": "Before formal, external orchestrator must enforce method-specific real interface completion and standing-judge connection; D unavailable must not be ranked as algorithm zero"
+    },
+    {
+      "id": "live_server",
+      "requirement": "Use same model weights/dtype/context and shared TP2 service; successful load was not certified by this CPU review; observed log nvcc path error requires service-only environment fix"
+    },
+    {
+      "id": "C_reader_order",
+      "requirement": "Use selected_reader_pages or disclose RRF-ranked page order; snapshot runner order differed from retrieval RULES physical-order declaration"
+    }
+  ],
+  "limitations": [
+    "A fixture covers all166 navigation prompts and six interface QA actual wire reconstructions, not every possible newly generated navigation output",
+    "Exact PNG bytes were canonicalized to compare semantic input; declared new seed and explicit stream=false were normalized",
+    "Equal E/F source and per-page character budgets do not imply equal tokenizer counts; actual usage must be reported",
+    "E/F intervention can change both selected pages and navigation overview sent to QA",
+    "No accuracy/efficacy assessment was performed"
+  ]
+}

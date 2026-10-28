@@ -1,0 +1,449 @@
+"""Complete-denominator, research-only T045 reporting. No model/API calls.
+
+All differences are explicitly ``arm_b - arm_a``. Bootstrap units are physical
+PDF SHA256 values, including when several document names refer to the same PDF.
+An incomplete selected split produces progress only, never partial accuracy.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+import io
+import itertools
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from src.t045.common import ART, OUT, digest, rows, save, sha
+
+EXPECTED_COUNTS = {"interface": 6, "formal": 160}
+BOOTSTRAP_REPLICATES = 20_000
+BOOTSTRAP_SEED = 20261028045
+PAIR_FIELDS = (
+    "split", "arm_a", "arm_b", "direction", "n", "pdf_clusters",
+    "a_correct", "b_correct", "b_wins", "b_losses", "both_correct",
+    "both_incorrect", "net_correct", "net_percentage_points",
+    "mcnemar_exact_two_sided_p", "b_greater_exact_one_sided_p",
+    "cluster_bootstrap_ci95_low_pp", "cluster_bootstrap_ci95_high_pp",
+    "bootstrap_replicates", "bootstrap_seed",
+)
+
+
+def generation_fingerprint(result: dict, case: dict) -> str:
+    """Identical binding to grade.fingerprint, without importing its API code."""
+    return digest(dict(result=result, input=case["input"], pdf_sha256=case["pdf_sha256"]))
+
+
+def exact_mcnemar(wins: int, losses: int) -> tuple[float, float]:
+    """Return exact two-sided McNemar and one-sided P(B greater than A)."""
+    n = wins + losses
+    if not n:
+        return 1.0, 1.0
+    denominator = 2**n
+    lower_tail = sum(math.comb(n, k) for k in range(min(wins, losses) + 1)) / denominator
+    greater_tail = sum(math.comb(n, k) for k in range(wins, n + 1)) / denominator
+    return min(1.0, 2 * lower_tail), greater_tail
+
+
+def paired_comparisons(
+    cases: list[dict], scores: dict[str, dict[str, int]], arms: list[str], split: str,
+    *, replicates: int = BOOTSTRAP_REPLICATES, seed: int = BOOTSTRAP_SEED,
+) -> list[dict]:
+    """Question-weighted paired effect, resampling whole physical PDF clusters.
+
+    Each bootstrap replicate samples the original number of PDF clusters with
+    replacement. All questions in a sampled PDF travel together; the replicate's
+    question count is its denominator, rather than the number of clusters.
+    """
+    if not cases or replicates < 1:
+        raise ValueError("Nonempty cases and positive bootstrap replicates required")
+    ids = [c["sample_id"] for c in cases]
+    cluster_ids = sorted({c["pdf_sha256"] for c in cases})
+    positions = {value: index for index, value in enumerate(cluster_ids)}
+    membership = np.array([positions[c["pdf_sha256"]] for c in cases], dtype=np.int64)
+    counts = np.bincount(membership, minlength=len(cluster_ids))
+    # Identical cluster draws for every contrast in this split. Split-specific
+    # seeds avoid implying independent questions across the six interface cases.
+    split_seed = seed + (0 if split == "formal" else 1)
+    rng = np.random.default_rng(split_seed)
+    draws = rng.integers(0, len(cluster_ids), size=(replicates, len(cluster_ids)))
+    sampled_n = counts[draws].sum(axis=1)
+    result = []
+    for arm_a, arm_b in itertools.combinations(arms, 2):
+        a = np.array([scores[arm_a][sid] for sid in ids], dtype=np.int64)
+        b = np.array([scores[arm_b][sid] for sid in ids], dtype=np.int64)
+        difference = b - a
+        wins, losses = int((difference == 1).sum()), int((difference == -1).sum())
+        sums = np.bincount(membership, weights=difference, minlength=len(cluster_ids))
+        boot = 100 * sums[draws].sum(axis=1) / sampled_n
+        lo, hi = np.quantile(boot, [0.025, 0.975], method="linear")
+        two_sided, greater = exact_mcnemar(wins, losses)
+        result.append(dict(
+            split=split, arm_a=arm_a, arm_b=arm_b, direction=f"{arm_b} - {arm_a}",
+            n=len(cases), pdf_clusters=len(cluster_ids), a_correct=int(a.sum()),
+            b_correct=int(b.sum()), b_wins=wins, b_losses=losses,
+            both_correct=int(((a == 1) & (b == 1)).sum()),
+            both_incorrect=int(((a == 0) & (b == 0)).sum()),
+            net_correct=wins-losses, net_percentage_points=100 * (wins-losses) / len(cases),
+            mcnemar_exact_two_sided_p=two_sided, b_greater_exact_one_sided_p=greater,
+            cluster_bootstrap_ci95_low_pp=float(lo), cluster_bootstrap_ci95_high_pp=float(hi),
+            bootstrap_replicates=replicates, bootstrap_seed=split_seed,
+        ))
+    return result
+
+
+def _refusal(value: Any) -> bool:
+    # Exact evaluator-style sentinel, not a heuristic classifier of prose.
+    return isinstance(value, str) and value.strip().casefold() == "not answerable"
+
+
+def _number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+
+
+def _accounting(generations: list[dict], denominator: int) -> dict:
+    """Report missing/unknown accounting explicitly, never as known zero cost."""
+    fields = ("calls", "prompt_tokens", "completion_tokens", "image_exposures",
+              "length_choices", "elapsed_seconds", "model_http_seconds")
+    result: dict[str, Any] = {}
+    unknown_usage_rows = [r for r in generations if not _number(r.get("unknown_usage_calls"))]
+    unknown_usage_calls = sum(r["unknown_usage_calls"] for r in generations if _number(r.get("unknown_usage_calls")))
+    result["unknown_usage_calls"] = unknown_usage_calls
+    result["missing_usage_status_samples"] = len(unknown_usage_rows)
+    for field in fields:
+        available = [r[field] for r in generations if _number(r.get(field))]
+        missing = len(generations) - len(available)
+        subtotal = sum(available)
+        complete = missing == 0
+        if field in ("prompt_tokens", "completion_tokens"):
+            complete = complete and unknown_usage_calls == 0 and not unknown_usage_rows
+        result[field] = subtotal if complete else None
+        result[field + "_recorded_subtotal"] = subtotal
+        result[field + "_missing_samples"] = missing
+        result[field + "_per_expected_sample"] = subtotal / denominator if complete and denominator else None
+    result["qa_page_exposures"] = sum(len(r["pages_for_qa"]) for r in generations if isinstance(r.get("pages_for_qa"), list))
+    result["qa_pages_missing_samples"] = sum(not isinstance(r.get("pages_for_qa"), list) for r in generations)
+    result["final_truncations"] = sum(r.get("final_finish_reason") == "length" for r in generations)
+    result["samples_with_any_length_finish"] = sum(_number(r.get("length_choices")) and r["length_choices"] > 0 for r in generations)
+    result["refusal_sentinel_count"] = sum(_refusal(r.get("predicted_answer")) for r in generations)
+    result["execution_failures"] = sum(r.get("execution_status") != "success" for r in generations)
+    result["execution_successes"] = sum(r.get("execution_status") == "success" for r in generations)
+    return result
+
+
+def _arm_list(value: Any, name: str, allowed: list[str] | None = None) -> list[str]:
+    arms = list(value) if isinstance(value, (list, dict)) else []
+    if not arms or any(not isinstance(a, str) or not a for a in arms) or len(arms) != len(set(arms)):
+        raise ValueError(f"{name} must contain unique nonempty arm names")
+    if allowed is not None and set(arms) - set(allowed):
+        raise ValueError(f"{name} contains arms outside the frozen plan")
+    return arms
+
+
+def _direction(pairs: list[dict], treatment: str, control: str) -> dict | None:
+    for row in pairs:
+        if {row["arm_a"], row["arm_b"]} == {treatment, control}:
+            sign = 1 if row["arm_b"] == treatment else -1
+            lo, hi = row["cluster_bootstrap_ci95_low_pp"], row["cluster_bootstrap_ci95_high_pp"]
+            return dict(treatment=treatment, control=control,
+                        net_percentage_points=sign * row["net_percentage_points"],
+                        cluster_bootstrap_ci95_pp=[lo, hi] if sign == 1 else [-hi, -lo],
+                        exact_two_sided_p=row["mcnemar_exact_two_sided_p"])
+    return None
+
+
+def _decision(summary: dict) -> dict:
+    decision: dict[str, Any] = dict(
+        scope="internal_development_research_only", automatic_actions=[],
+        sota_claim=False, interface_scores_are_method_eligibility_criteria=False,
+    )
+    if summary["status"] != "complete":
+        decision.update(status="withheld_incomplete_or_invalid",
+                        recommendation="Resolve missing or invalid records before comparing methods.")
+        return decision
+    formal = summary.get("effects", {}).get("formal")
+    if formal is None:
+        decision.update(status="interface_only_no_method_selection",
+                        recommendation="Use interface execution and receipt checks to establish eligibility; do not select methods by these scores.")
+        return decision
+    arm_stats = formal["arms"]
+    best = max(r["correct"] for r in arm_stats.values())
+    leaders = [a for a, r in arm_stats.items() if r["correct"] == best]
+    decision.update(status="manual_research_review", observed_accuracy_leaders=leaders,
+                    recommendation="Review the observed leaders together with paired uncertainty and generation cost; these development results do not establish external superiority.")
+    pairs = formal["paired"]
+    # These two controls answer different questions: E isolates the card
+    # construction mechanism; C tests whether that mechanism beats full-source
+    # retrieval with the same backbone. Do not substitute F>A for either test.
+    context_arm = next((a for a in arm_stats if a in ("F_context", "F_dependency")), None)
+    plain_arm = next((a for a in arm_stats if a == "E_plain"), None)
+    if context_arm and plain_arm:
+        context = _direction(pairs, context_arm, plain_arm)
+        assert context is not None
+        effect = context["net_percentage_points"]
+        low = context["cluster_bootstrap_ci95_pp"][0]
+        context["assessment"] = ("no_positive_point_estimate" if effect <= 0 else
+                                  "positive_exploratory_signal" if low > 0 else
+                                  "positive_point_estimate_uncertain")
+        decision["context_construction_vs_plain"] = context
+        if "C_hybrid" in arm_stats:
+            decision["context_vs_full_source_retrieval"] = _direction(pairs, context_arm, "C_hybrid")
+    decision["inference_limits"] = [
+        "All selected examples are previously exposed internal development data.",
+        "McNemar probabilities are exact for paired question outcomes but assume independent discordant questions; repeated questions from a PDF may violate that assumption.",
+        "PDF-cluster bootstrap intervals describe paired uncertainty while preserving within-PDF dependence; all pairwise comparisons are exploratory and unadjusted for multiplicity.",
+        "Physical image exposures count image blocks times completion multiplicity, not unique PDF pages or model visual tokens.",
+    ]
+    return decision
+
+
+def analyze_data(
+    plan: dict, cases: list[dict], generations: dict[str, list[dict]], judgments: list[dict],
+    *, plan_sha256: str, eligibility: dict | None = None,
+    splits: tuple[str, ...] = ("interface", "formal"),
+    expected_counts: dict[str, int] | None = None, force_progress: bool = False,
+    bootstrap_replicates: int = BOOTSTRAP_REPLICATES,
+) -> dict:
+    """Pure reporting entry point; smaller expected counts are for CPU fixtures.
+
+    CLI always enforces the fixed 6-interface/160-formal protocol. Eligibility is
+    an independently recorded interface decision, never inferred from accuracy.
+    """
+    expected_counts = EXPECTED_COUNTS if expected_counts is None else expected_counts
+    arms = _arm_list(plan.get("arms"), "plan.arms")
+    eligibility = eligibility or {}
+    formal_arms = _arm_list(eligibility.get("formal_arms", arms), "eligibility.formal_arms", arms)
+    interface_arms = _arm_list(eligibility.get("interface_arms", arms), "eligibility.interface_arms", arms)
+    if not splits or any(s not in EXPECTED_COUNTS for s in splits) or len(set(splits)) != len(splits):
+        raise ValueError("Choose unique interface/formal splits")
+    by_split_arms = {"formal": formal_arms, "interface": interface_arms}
+    summary: dict[str, Any] = dict(
+        experiment="T045", status="progress_only", research_only=True,
+        protocol_backbone="Qwen3.5-9B", protocol_judge="gpt-6-luna",
+        plan_sha256=plan_sha256, requested_splits=list(splits),
+        expected_counts={s: expected_counts[s] for s in splits},
+        planned_arms=arms, formal_arms=formal_arms, interface_arms=interface_arms,
+        excluded_formal_arms=[a for a in arms if a not in formal_arms],
+        eligibility=eligibility, progress={}, validation_errors=[],
+        denominator_policy="Every expected sample including execution failures; unresolved judgments block all selected-split effects.",
+        comparison_direction="arm_b - arm_a; b_wins means B correct and A incorrect",
+        bootstrap=dict(unit="physical_pdf_sha256", replicates=bootstrap_replicates,
+                       seed=BOOTSTRAP_SEED, estimand="question-weighted paired accuracy difference"),
+    )
+    errors = summary["validation_errors"]
+    case_map: dict[str, dict] = {}
+    for case in cases:
+        sid = case.get("sample_id")
+        if not isinstance(sid, str) or not sid:
+            errors.append("Case missing nonempty sample_id")
+            continue
+        if sid in case_map:
+            errors.append(f"Duplicate case {sid}")
+        case_map[sid] = case
+        pdf_hash = case.get("pdf_sha256")
+        if not isinstance(pdf_hash, str) or len(pdf_hash) != 64 or any(c not in "0123456789abcdef" for c in pdf_hash):
+            errors.append(f"Case {sid} missing physical PDF SHA256")
+        if case.get("split") not in EXPECTED_COUNTS:
+            errors.append(f"Unknown case split for {sid}")
+        if not isinstance(case.get("input"), dict):
+            errors.append(f"Missing original input for {sid}")
+    by_split = {s: [c for c in cases if c.get("split") == s] for s in splits}
+    for split, selected in by_split.items():
+        if len(selected) != expected_counts[split]:
+            errors.append(f"{split} case denominator {len(selected)} != expected {expected_counts[split]}")
+
+    gen_index: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    grade_index: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for arm, values in generations.items():
+        if arm not in arms:
+            errors.append(f"Result file for unplanned arm {arm}")
+            continue
+        for row in values:
+            sid = row.get("sample_id")
+            if sid not in case_map:
+                errors.append(f"Unknown generation sample {arm}:{sid}")
+                continue
+            if row.get("arm") != arm:
+                errors.append(f"Result stored under wrong arm {arm}:{sid}")
+                continue
+            gen_index[(sid, arm)].append(row)
+    for row in judgments:
+        sid, arm = row.get("sample_id"), row.get("arm")
+        if sid not in case_map or arm not in arms:
+            errors.append(f"Unknown judgment identity {arm}:{sid}")
+            continue
+        grade_index[(sid, arm)].append(row)
+
+    settled: dict[str, dict[str, dict[str, int]]] = {}
+    all_complete = True
+    for split, selected in by_split.items():
+        effective = by_split_arms[split]
+        split_progress = summary["progress"][split] = {}
+        settled[split] = {}
+        for arm in arms:
+            included = arm in effective
+            scores: dict[str, int] = {}
+            valid_generations = []
+            absent_generation, absent_judgment, unresolved, invalid = [], [], [], []
+            local_errors = []
+            for case in selected:
+                sid = case["sample_id"]
+                found_gen = gen_index.get((sid, arm), [])
+                found_grade = grade_index.get((sid, arm), [])
+                if not found_gen:
+                    absent_generation.append(sid)
+                if not found_grade:
+                    absent_judgment.append(sid)
+                if len(found_gen) > 1 or len(found_grade) > 1:
+                    local_errors.append(f"Duplicate generation or judgment: {arm}:{sid}")
+                    invalid.append(sid)
+                    continue
+                if found_gen:
+                    result = found_gen[0]
+                    valid_generations.append(result)
+                    mismatches = []
+                    for key, expected in (("split", split), ("pdf_sha256", case["pdf_sha256"]),
+                                          ("input_sha256", digest(case["input"])), ("plan_sha256", plan_sha256)):
+                        if result.get(key) != expected:
+                            mismatches.append(f"generation.{key}")
+                    if result.get("execution_status") not in ("success", "failed"):
+                        mismatches.append("generation.execution_status")
+                    if not isinstance(result.get("predicted_answer"), str):
+                        mismatches.append("generation.predicted_answer")
+                    if found_grade:
+                        judgment = found_grade[0]
+                        if judgment.get("unresolved_judge") is not False:
+                            unresolved.append(sid)
+                        for key, expected in (("split", split), ("pdf_sha256", case["pdf_sha256"]),
+                                              ("plan_sha256", plan_sha256),
+                                              ("predicted_answer", result.get("predicted_answer")),
+                                              ("generation_fingerprint", generation_fingerprint(result, case)),
+                                              ("judge_model", "gpt-6-luna"), ("judge_max_tokens", 512),
+                                              ("judge_temperature", 0), ("add_notanswerable", True),
+                                              ("execution_failure", result.get("execution_status") != "success")):
+                            if judgment.get(key) != expected:
+                                mismatches.append(f"judgment.{key}")
+                        score = judgment.get("score")
+                        if not isinstance(score, (int, float)) or isinstance(score, bool) or score not in (0, 1):
+                            if sid not in unresolved:
+                                mismatches.append("judgment.score")
+                        elif result.get("execution_status") != "success" and score != 0:
+                            mismatches.append("execution_failure_must_score_zero")
+                        elif not mismatches and sid not in unresolved:
+                            scores[sid] = int(score)
+                    if mismatches:
+                        invalid.append(sid)
+                        local_errors.append(f"Binding/configuration mismatch {arm}:{sid}: {', '.join(mismatches)}")
+            complete = not (absent_generation or absent_judgment or unresolved or invalid)
+            split_progress[arm] = dict(
+                included_in_effects=included, expected_samples=expected_counts[split],
+                generation_records=len(valid_generations), settled_valid_labels=len(scores),
+                complete=complete, missing_generation_ids=absent_generation,
+                missing_judgment_ids=absent_judgment, unresolved_judge_ids=unresolved,
+                invalid_record_ids=sorted(set(invalid)), record_errors=local_errors,
+                accounting_on_available_generations=_accounting(valid_generations, expected_counts[split]),
+            )
+            if included:
+                all_complete = all_complete and complete
+                errors.extend(local_errors)
+                settled[split][arm] = scores
+
+    if errors:
+        summary["status"] = "invalid_progress_only"
+    elif all_complete and not force_progress:
+        summary["status"] = "complete"
+        summary["effects"] = {}
+        for split, selected in by_split.items():
+            effective = by_split_arms[split]
+            arm_summaries = {}
+            for arm in effective:
+                generation_rows = [gen_index[(c["sample_id"], arm)][0] for c in selected]
+                correct = sum(settled[split][arm].values())
+                n = expected_counts[split]
+                arm_summaries[arm] = dict(
+                    n=n, correct=correct, incorrect=n-correct,
+                    accuracy=correct/n, accuracy_percent=100*correct/n,
+                    **_accounting(generation_rows, n),
+                )
+            summary["effects"][split] = dict(
+                n=expected_counts[split], physical_pdf_clusters=len({c["pdf_sha256"] for c in selected}),
+                arms=arm_summaries,
+                paired=paired_comparisons(selected, settled[split], effective, split,
+                                          replicates=bootstrap_replicates),
+            )
+    summary["decision"] = _decision(summary)
+    return summary
+
+
+def write_report(directory: Path, summary: dict, suffix: str = "") -> None:
+    """Overwrite even stale complete artifacts when a rerun finds missing data."""
+    directory = Path(directory)
+    save(directory / f"summary{suffix}.json", summary)
+    save(directory / f"decision{suffix}.json", summary["decision"])
+    buf = io.StringIO(newline="")
+    writer = csv.DictWriter(buf, fieldnames=PAIR_FIELDS, lineterminator="\n")
+    writer.writeheader()
+    for effect in summary.get("effects", {}).values():
+        writer.writerows(effect["paired"])
+    path = directory / f"paired{suffix}.csv"
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(buf.getvalue())
+    temporary.replace(path)
+
+
+def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progress: bool = False) -> dict:
+    directory = Path(directory)
+    plan_path = directory / "plan.json"
+    plan = json.loads(plan_path.read_text())
+    ph = sha(plan_path)
+    cases_path = Path(plan.get("cases_path", ART / "cases.jsonl"))
+    case_rows = rows(cases_path)
+    input_errors = []
+    if plan.get("cases_sha256") != sha(cases_path):
+        input_errors.append("Case file SHA256 differs from frozen plan")
+    freeze_path = directory / "freeze.json"
+    if freeze_path.exists() and json.loads(freeze_path.read_text()).get("plan_sha256") != ph:
+        input_errors.append("Plan SHA256 differs from freeze record")
+    arms = _arm_list(plan.get("arms"), "plan.arms")
+    eligibility_path = directory / "eligibility.json"
+    eligibility = json.loads(eligibility_path.read_text()) if eligibility_path.exists() else None
+    if eligibility and eligibility.get("plan_sha256", ph) != ph:
+        input_errors.append("Eligibility refers to a different plan")
+    selected_splits = ("interface", "formal") if split == "all" else (split,)
+    result = analyze_data(
+        plan, case_rows, {a: rows(directory / "arms" / a / "results.jsonl") for a in arms},
+        rows(directory / "judgments.jsonl"), plan_sha256=ph, eligibility=eligibility,
+        splits=selected_splits, force_progress=force_progress or bool(input_errors),
+    )
+    if input_errors:
+        result["status"] = "invalid_progress_only"
+        result["validation_errors"].extend(input_errors)
+        result.pop("effects", None)
+        result["decision"] = _decision(result)
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--split", choices=("all", "interface", "formal"), default="all")
+    parser.add_argument("--progress", action="store_true", help="Suppress effects even when all selected records are complete")
+    args = parser.parse_args()
+    suffix = "" if args.split == "all" else "_" + args.split
+    try:
+        summary = analyze_directory(args.out, split=args.split, force_progress=args.progress)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        summary = dict(experiment="T045", status="invalid_progress_only", research_only=True,
+                       requested_splits=[args.split], validation_errors=[f"{type(exc).__name__}: {exc}"])
+        summary["decision"] = _decision(summary)
+    write_report(args.out, summary, suffix)
+    print(json.dumps(dict(status=summary["status"], summary_path=str(args.out / f"summary{suffix}.json"),
+                         validation_errors=summary.get("validation_errors", [])), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

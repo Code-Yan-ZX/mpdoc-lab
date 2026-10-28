@@ -505,3 +505,14 @@ Under the same user request to try a SLEUTH-inspired fusion, the initial frozen 
 A separate cache-disabled repair pilot uses the unchanged first 2 interface and first 16 formal cases in the original fixed ordering. This smaller development subset was chosen after observing execution states to fit the remaining original resource budget; it is not an independent confirmation or completion of the original 48-case study. All three arms regenerate from scratch; no old predictions or judgments are reused. The sole model-service change is disabling the multimodal processor cache, plus immediate stop on HTTP 500. It retains the original four-hour cumulative GPU cap, absolute deadline, model, prompts, inputs, parser and standing judge. The 204 new generation requests plus the original 217 remain below the original 632-request cap. See `research/protocols/T042_cache_repair.md`.
 
 T042 修复版技术收尾（2026-10-26）：18题/54三臂结果全部生成，204物理生成全部HTTP200且结清，0缓存HTTP500；49结构成功/5失败（formal A/B/C为1/1/3），失败保留全分母规则。C实际删27/75图、保48图，并保留所有页文字线索；4598项全wire审计通过，22原底座资产与冻结来源不变。standing gpt-6-luna第6物理裁判遇到APIConnectionError，无状态/响应/usage，按冻结协议停止，不重发未知请求或更换裁判。共5有效裁判响应+1未知，8逻辑标签中7结清+1未决，另46尚未物化；没有汇总部分准确率、配对效果或源认证修复，不能判定融合有效/无效。原analysis完整性门真实运行并拒绝、0网络尝试。新GPU5535.533862941898秒，加旧版5853.19642984774秒合计11388.730292789638秒，低于4h且全部释放；旧新生成421次、裁判6次均完整保留。任务为BLOCKED（判分未完成），生成已完成；下一步应先明确裁判恢复策略并补齐这批固定答案的原评估，不重生成/扩量/训练/改提示。本次未自动启动恢复。报告及全部技术结果见reports/T042_repair_report.md。
+
+
+## 2026-10-28：同模型方法SOTA，直接实际实验
+
+用户原话：
+
+> 换模型胜出的 一点意义都没有呀。肯定大家模型什么的都是要固定的，大家方法在同一套里面的这种sota呢。你直接去实验吧 拿实验数据说话 有了实验数据 你也更好分析。
+
+执行：登记T045，所有在线生成/辅助模型固定同一Qwen3.5-9B权重、同一服务和standing gpt-6-luna评估。同期现有底座、DocLens、全文混检、DocPilot移植版；另以同源候选/每页等字符预算/同调用上限比较普通片段与邻近上下文片段导航。6接口＋160正式开发题先冻结，不能按旧正确性或源可认证性挑题，不把内部小试称SOTA。原基线资产与旧成绩保留，真实请求/原页映射/成本与所有失败持续记账，先smoke再正式。
+
+启动记录：他人任务占用三GPU时尝试0/2剩余显存TP2加载，同权重无量化；0科学请求时遇CUDA_HOME污染导致FlashInfer编译nvcc路径错误，已保留日志与失败session成本并退出。随后GPU2自然空闲，改用原生单GPU2并规范本服务CUDA_HOME与原实验一致的采样器环境；不修改其他人的进程或全局环境。
