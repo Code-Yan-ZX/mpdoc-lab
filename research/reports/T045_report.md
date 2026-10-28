@@ -1,13 +1,13 @@
 # T045 Report — 固定 Qwen3.5-9B 的方法比较
 
-- Status: PARTIAL — 原六组中的 A/C/E/F 已完整结算；B/D 仍执行，不提供六组排名。
+- Status: INTERRUPTED_BY_OPERATOR — 原六组中的A/C/E/F已完整结算；B/D正式完成48/72，独立T048准备最小恢复，暂不提供六组排名。
 - Commit of generation code used: `eb3b40e1`；实际字节以原 `results/T045/freeze.json` 为准。原 plan SHA `14c25137dfbd92a34e051d957f44c2d2cd2d16229c70033387cfa55d692ce1f4`。
-- GPUs used / wall time: 当前原服务 GPU2/PID595227 仍运行，最终时长未结清；历史启动尝试与计时定义见 `results/T045/resource_accounting_progress.json`。并行请求延时不当作独立 GPU 忙时或方法吞吐。
+- GPUs used / wall time: 原服务GPU2/PID595227及engine595646已退出，原owner释放收据确认本次23052.427861秒；旧两启动尝试另记，不据GPU总显存断言其他任务已释放。历史启动尝试与计时定义见 `results/T045/resource_accounting_progress.json`。并行请求延时不当作独立GPU忙时或方法吞吐。
 
 ## SUMMARY
 
 用户要求固定生成模型，实际比较方法。原六组共享同一未量化 BF16 Qwen3.5-9B，沿未改 standing `gpt-6-luna`；6 接口题与 160 正式题事前固定。
-预先固定的四组报告视图 A/C/E/F 已各完成全部 160 正式题及绑定标签，0 未决，执行失败保留分母；B/D 继续原实验。
+预先固定的四组报告视图 A/C/E/F 已各完成全部160正式题及绑定标签，0未决，执行失败保留分母；B/D被操作事故中断，尚无完整效能结果。
 原底座 A=90/160，全文混检 C=86/160，普通片段 E=70/160，上下文片段原型 F=73/160。
 主 F−E 为 16 胜、13 负，净 +3（+1.875pp），物理 PDF 聚类 95% CI [−4.546,+8.589]pp；未证明收益。F 比原底座少答对 17 题，目前不替换原底座。
 这是一批已被历史实验暴露的内部开发题；不称独立确认、创新成立或 SOTA。独立常规检索回退 T046 不覆盖此处原 C。
@@ -59,8 +59,10 @@
 - D 的移植还读取 3,526 个旧 MinerU `N_content_list.json`，这些 JSON 漏入原事前 SHA 清单。原 freeze 不修改，D 不删除、不补称完整事前绑定。事后清单、2,974 张图片匹配及最初59条选择器提示逐字重建，仅支持暴露内容当前一致，不能补出不存在的事前字节证据；见 `content_list_post_start_inventory.json`、`audit_progress.json`。
 - D 是作者 ReAct/tools 框架接入本地旧 MinerU 的同9B移植；未复现论文完整训练，不能按完整训练结果宣称复现。B 保留官方 native8候选及 adjudication，不能把一次 HTTP 当单候选成本。
 - CUDA_HOME 污染导致的首次 TP2 启动失败发生在科学请求前；随后单卡预服务为对齐采样器停止，再启动原生 GPU2 服务。未丢弃科学推理，所有启动记录/成本保留，未操作他人任务。
-- 2026-10-28 16:09 UTC明确激活有限服务保险：原supervisor另有12h退出实现，慢方法仍在运行，为完成原科学36h计划将同一live服务延续至原截止前，不重启或换权重、不延长科学/调用预算。独立timer和watcher先就绪，仅暂停原owner，由原owner在完成/中止/有限截止恢复清理；helper激活后不改。此举明确偏离原服务12h上限，静态激活/真实信号及恢复边界见 `server_lease_activation.json` / `protocols/T045_server_runtime_amendment.md`；最终释放尚待验证。
-- 四组完整视图是报告层增加的固定范围，不改六组试验或 eligibility；B/D 继续，不按四组分数提前终止慢方法。原完整六组分析仍待全部结清。
+- 2026-10-28 16:09 UTC明确激活有限服务保险：原supervisor另有12h退出实现，为完成原科学36h计划有限延续同一live服务，不延长科学/调用预算。独立timer和watcher先就绪，仅暂停原owner；helper激活后不改。16:10事故STOP标记触发保险恢复原owner，当前595219/595227/595646已实际退出，非旧592150收据。此举明确偏离原服务12h上限，真实激活/恢复边界与释放核验见 `server_lease_activation.json`、`server_lease_release_verification.json` / `protocols/T045_server_runtime_amendment.md`。
+- 四组完整视图是报告层增加的固定范围，不改六组试验或eligibility；事故前B/D继续原集，没有按四组分数提前终止慢方法。原连续六组因事故未完整，T048恢复结果须另行标明技术修订。
+- 16:10 UTC操作者把无CLI的workflow误用 `--help` 执行，重复入口未通过B/D未结清journal门，写abort/STOP导致原服务提前结束；这是操作错误。原workflow_started被覆盖，原启动证据由原commit及最早请求保留，不伪装仍为原值。2950个start/end中2个end为RemoteProtocolError/unknown（B1086 step3、D0495 step10），无response/usage，不记0；旧已完整B54/D78含各6接口，A/C/E/F及判分字节未变。独立审计全部冻结源码/资源/原22资产通过。事故/标记/费用永久保留，详见 `operator_incident_review.json`。
+- T048另行预登记最小技术恢复：旧完成全复用、旧200只精确payload CPU重放、仅两unknown允许同payload一次technical replacement，新服务同权重同配置但新PID；原T045/科学截止/累计9000和每题64不重置。尚未恢复请求，不称原连续六臂结果。见 `protocols/T048_operator_recovery.md`。
 
 ## ANOMALIES
 
@@ -78,7 +80,7 @@
 
 在四组中，直接读图 C 改善部分可答题，却丢失较多 NA 正确数。独立常规修正T046已全评为C2 92/160，较原C净+6，但较原A事后仅净+2且CI跨零；不覆盖本试验原C、不换底座。下一步T047在CPU准备实际普通融合与条件表核查，固定同输入/预算并提供共享完整条件核查的强控制；它是新登记的开发机制实验，不按GT事后拼分，不称条件表或融合新颖，尚无结果。没有训练、扩1091或改本试验提示。
 
-等待原 B/D 完整结果；结合T046及全部分歧源审、完整成本决定后续投入。任何正结果仍需明确同骨干、适配/训练范围、开发数据属性与独立确认边界。
+先完成T048最小恢复并结清B/D固定全分母；结合T046及全部分歧源审、完整成本决定后续投入。任何正结果仍需明确同骨干、适配/训练范围、开发数据属性、操作技术修订与独立确认边界。
 
 ## QUESTIONS
 
