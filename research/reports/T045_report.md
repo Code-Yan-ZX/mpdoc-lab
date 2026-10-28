@@ -59,6 +59,7 @@
 - D 的移植还读取 3,526 个旧 MinerU `N_content_list.json`，这些 JSON 漏入原事前 SHA 清单。原 freeze 不修改，D 不删除、不补称完整事前绑定。事后清单、2,974 张图片匹配及最初59条选择器提示逐字重建，仅支持暴露内容当前一致，不能补出不存在的事前字节证据；见 `content_list_post_start_inventory.json`、`audit_progress.json`。
 - D 是作者 ReAct/tools 框架接入本地旧 MinerU 的同9B移植；未复现论文完整训练，不能按完整训练结果宣称复现。B 保留官方 native8候选及 adjudication，不能把一次 HTTP 当单候选成本。
 - CUDA_HOME 污染导致的首次 TP2 启动失败发生在科学请求前；随后单卡预服务为对齐采样器停止，再启动原生 GPU2 服务。未丢弃科学推理，所有启动记录/成本保留，未操作他人任务。
+- 2026-10-28 16:09 UTC明确激活有限服务保险：原supervisor另有12h退出实现，慢方法仍在运行，为完成原科学36h计划将同一live服务延续至原截止前，不重启或换权重、不延长科学/调用预算。独立timer和watcher先就绪，仅暂停原owner，由原owner在完成/中止/有限截止恢复清理；helper激活后不改。此举明确偏离原服务12h上限，静态激活/真实信号及恢复边界见 `server_lease_activation.json` / `protocols/T045_server_runtime_amendment.md`；最终释放尚待验证。
 - 四组完整视图是报告层增加的固定范围，不改六组试验或 eligibility；B/D 继续，不按四组分数提前终止慢方法。原完整六组分析仍待全部结清。
 
 ## ANOMALIES
