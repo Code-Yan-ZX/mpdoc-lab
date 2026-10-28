@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 from src.t046.common import digest, wire, read_wire, encoded, sha, save, load_frozen
 from src.t046.prepare import (select_pages, readiness, Replay, ReplayMismatch, EVALUATOR_SHA,
-                             public_reference_generation)
+                             public_reference_generation, bind_pdf_sources)
 
 
 def ranking(zero=True):
@@ -31,6 +31,69 @@ def fixture():
 
 
 class PrepareTests(unittest.TestCase):
+    def test_pdf_alias_exact_case_target_is_bound_under_both_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); documents = root / 'reader'; documents.mkdir()
+            target = root / 'original.pdf'; target.write_bytes(b'original PDF bytes')
+            alias = documents / 'document.pdf'; alias.symlink_to(target)
+            case = dict(sample_id='s', input={'doc_id': alias.name}, pdf_path=str(target), pdf_sha256=sha(target))
+            freeze = {'resources': {str(target): sha(target)}}
+            original_freeze = deepcopy(freeze)
+            hashes, binding = bind_pdf_sources(case, freeze, documents_dir=documents)
+            self.assertEqual(hashes, {str(target): case['pdf_sha256'], str(alias): case['pdf_sha256']})
+            self.assertEqual(binding['reference_resource_key'], case['pdf_path'])
+            self.assertEqual(binding['resolved_path'], str(target))
+            self.assertEqual(freeze, original_freeze)
+
+    def test_pdf_alias_other_target_rejected_even_with_identical_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); target = root / 'original.pdf'; other = root / 'other.pdf'
+            target.write_bytes(b'identical'); other.write_bytes(b'identical')
+            alias = root / 'document.pdf'; alias.symlink_to(other)
+            case = dict(sample_id='s', input={'doc_id': alias.name}, pdf_path=str(target), pdf_sha256=sha(target))
+            with self.assertRaisesRegex(ValueError, 'outside this case'):
+                bind_pdf_sources(case, {'resources': {str(target): sha(target)}}, documents_dir=root)
+
+    def test_pdf_original_target_sha_drift_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); target = root / 'original.pdf'; target.write_bytes(b'original')
+            alias = root / 'document.pdf'; alias.symlink_to(target)
+            case = dict(sample_id='s', input={'doc_id': alias.name}, pdf_path=str(target), pdf_sha256=sha(target))
+            freeze = {'resources': {str(target): sha(target)}}
+            target.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'canonical PDF bytes changed'):
+                bind_pdf_sources(case, freeze, documents_dir=root)
+
+    def test_pdf_dangling_alias_or_missing_original_manifest_key_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); target = root / 'original.pdf'; target.write_bytes(b'original')
+            alias = root / 'document.pdf'; alias.symlink_to(root / 'missing.pdf')
+            case = dict(sample_id='s', input={'doc_id': alias.name}, pdf_path=str(target), pdf_sha256=sha(target))
+            with self.assertRaises(FileNotFoundError):
+                bind_pdf_sources(case, {'resources': {str(target): sha(target)}}, documents_dir=root)
+            alias.unlink(); alias.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, 'canonical PDF resource SHA'):
+                bind_pdf_sources(case, {'resources': {str(alias): sha(target)}}, documents_dir=root)
+
+    def test_frozen_loader_rejects_alias_retarget_even_when_hash_is_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); target = root / 'original.pdf'; other = root / 'other.pdf'
+            target.write_bytes(b'identical'); other.write_bytes(b'identical')
+            alias = root / 'document.pdf'; alias.symlink_to(target)
+            case = dict(sample_id='s', input={'doc_id': alias.name}, pdf_path=str(target), pdf_sha256=sha(target))
+            hashes, binding = bind_pdf_sources(case, {'resources': {str(target): sha(target)}}, documents_dir=root)
+            public = root / 'public.jsonl'
+            public.write_bytes(b''.join(encoded({'sample_id': str(i)}) + b'\n' for i in range(166)))
+            save(root / 'plan.json', {'artifacts': {'public_cases': {'path': str(public), 'sha256': sha(public)}},
+                                     'resolved_pdf_bindings': [binding]})
+            save(root / 'freeze.json', {'plan_sha256': sha(root / 'plan.json'), 'sources': {},
+                                       'prepared_resources': dict(hashes, **{str(public): sha(public)})})
+            self.assertEqual(len(load_frozen(root, public_only=True)[2]), 166)
+            alias.unlink(); alias.symlink_to(other)
+            self.assertEqual(sha(alias), case['pdf_sha256'])
+            with self.assertRaisesRegex(ValueError, 'alias/canonical binding changed'):
+                load_frozen(root, public_only=True)
+
     def test_strict_zero_and_visual_ties_physical_reader_order(self):
         got = select_pages(ranking())
         self.assertTrue(got['bm25_all_zero'])

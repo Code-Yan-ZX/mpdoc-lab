@@ -52,6 +52,32 @@ def public_reference_generation(result, provenance, reference_payload_sha256):
             for key in ('original_plan_sha256', 'original_generation_sha256', 'request')})
 
 
+def bind_pdf_sources(case, old_freeze, *, documents_dir=None):
+    """Bind the reader's alias only to this case's original frozen PDF path.
+
+    No same-name/hash lookup is allowed. The old manifest remains unchanged;
+    T046 explicitly records both paths and the original canonical resource key.
+    """
+    documents_dir = Path(documents_dir) if documents_dir is not None else ROOT / 'data/MMLongBench/documents'
+    doc_id = case['input']['doc_id']
+    require(Path(doc_id).name == doc_id, 'PDF doc_id must name the original document directly')
+    alias = documents_dir / doc_id
+    canonical = Path(case['pdf_path'])
+    require(canonical.is_absolute() and canonical.resolve(strict=True) == canonical,
+            'Original case PDF path is not canonical')
+    require(alias.resolve(strict=True) == canonical, 'QA PDF alias resolves outside this case original PDF path')
+    expected = old_freeze['resources'].get(str(canonical))
+    require(expected == case['pdf_sha256'], 'Original canonical PDF resource SHA differs from case binding')
+    require(sha(canonical) == expected, 'Original canonical PDF bytes changed')
+    require(sha(alias) == expected, 'QA PDF alias bytes differ from original canonical PDF')
+    require(alias.resolve(strict=True) == canonical, 'QA PDF alias changed during source verification')
+    return ({str(canonical): expected, str(alias): expected},
+            dict(sample_id=case['sample_id'], alias_path=str(alias), canonical_path=str(canonical),
+                 resolved_path=str(canonical), pdf_sha256=expected,
+                 reference_resource_category='resources', reference_resource_key=str(canonical),
+                 reference_resource_sha256=expected))
+
+
 def select_pages(ranking):
     """Strict zero test; deterministic score ties; no answer/result argument."""
     pages = ranking['pages']
@@ -311,11 +337,13 @@ def prepare(freeze=False):
             candidates.setdefault(content.strip(), []).append((starts[rid], end, payload, body))
     functions = evaluator_functions()
     public, truths, refs, genrefs, copied_events, judge_proofs = [], [], [], [], [], []
-    source_hashes, absent_paths = {}, []
+    source_hashes, absent_paths, resolved_pdf_bindings = {}, [], []
     for case, decision in zip(cases, decisions):
         sid = case['sample_id']; result, judgment = gs[sid], js[sid]
-        for path in (Path(case['pdf_path']), ROOT / 'data/MMLongBench/documents' / decision['doc_id'],
-                     Path(decision['ranking_path']), ROOT / 'data/MMLongBench/text_doc' / decision['doc_id'].replace('.pdf', '.txt')):
+        pdf_hashes, pdf_binding = bind_pdf_sources(case, old_freeze)
+        source_hashes.update(pdf_hashes); resolved_pdf_bindings.append(pdf_binding)
+        for path in (Path(decision['ranking_path']),
+                     ROOT / 'data/MMLongBench/text_doc' / decision['doc_id'].replace('.pdf', '.txt')):
             if path.exists():
                 expected = old_freeze['resources'].get(str(path), old_freeze['prepared_resources'].get(str(path)))
                 require(expected == sha(path), 'C source not originally frozen or changed: ' + str(path))
@@ -389,7 +417,8 @@ def prepare(freeze=False):
         deadline_unix=min(frozen_time + 21600, old_plan['deadline_unix']),
         limits=dict(generation_http=166, per_case_generation_http=1, judge_http=220),
         max_generation_requests=166, max_judge_requests=220, artifacts=artifacts,
-        automatic_full1091_or_training=False, source_hashes=source_hashes, shared_server_identity=server_identity)
+        automatic_full1091_or_training=False, source_hashes=source_hashes,
+        resolved_pdf_bindings=resolved_pdf_bindings, shared_server_identity=server_identity)
     require(plan['model'] == 'Qwen3.5-9B' and plan['model_alias'] == 'docmemo-model'
             and plan['endpoint'] == 'http://127.0.0.1:8045/v1', 'Original service/model drift')
     sources = list((ROOT / 'src/t046').glob('*.py')) + [ROOT / 'src/t029/bridge.py',

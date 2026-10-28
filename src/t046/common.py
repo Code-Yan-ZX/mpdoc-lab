@@ -122,6 +122,16 @@ def load_frozen(directory=OUT, *, public_only=False):
     for path in freeze.get('absent_paths', []):
         if Path(path).exists():
             raise ValueError(f'Previously absent input appeared: {path}')
+    for binding in plan.get('resolved_pdf_bindings', []):
+        canonical = Path(binding['canonical_path'])
+        if (canonical.resolve(strict=True) != canonical
+                or Path(binding['alias_path']).resolve(strict=True) != canonical
+                or binding['resolved_path'] != str(canonical)
+                or binding['reference_resource_key'] != str(canonical)
+                or binding['reference_resource_sha256'] != binding['pdf_sha256']
+                or any(freeze['prepared_resources'].get(path) != binding['pdf_sha256']
+                       for path in (str(canonical), binding['alias_path']))):
+            raise ValueError('Frozen QA PDF alias/canonical binding changed')
     for spec in plan['artifacts'].values():
         if spec['path'] in private_paths:
             continue
