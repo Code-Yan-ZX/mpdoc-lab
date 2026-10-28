@@ -1,0 +1,199 @@
+"""CPU tests of reporting invariants; no generation or evaluator requests."""
+from copy import deepcopy
+import csv
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from src.t045.analysis import (
+    analyze_data, exact_mcnemar, generation_fingerprint, paired_comparisons,
+    write_report,
+)
+from src.t045.common import digest
+
+
+def fixture(arm_scores, *, split="formal", pdfs=None):
+    n = len(next(iter(arm_scores.values())))
+    cases = [dict(sample_id=f"s{i}", split=split, group="single",
+                  pdf_sha256=(pdfs or [format(j + 1, "064x") for j in range(n)])[i],
+                  input=dict(doc_id=f"alias-{i}.pdf", question=f"Question {i}?", answer="yes"))
+             for i in range(n)]
+    results, judgments = {}, []
+    for arm, scores in arm_scores.items():
+        results[arm] = []
+        for case, score in zip(cases, scores, strict=True):
+            row = dict(sample_id=case["sample_id"], arm=arm, split=split,
+                       pdf_sha256=case["pdf_sha256"], input_sha256=digest(case["input"]),
+                       plan_sha256="plan", predicted_answer="yes" if score else "no",
+                       execution_status="success", final_finish_reason="stop",
+                       calls=2, prompt_tokens=100, completion_tokens=10, unknown_usage_calls=0,
+                       image_exposures=3, length_choices=0, elapsed_seconds=1,
+                       model_http_seconds=.8, pages_for_qa=[1, 2, 3])
+            results[arm].append(row)
+            judgments.append(dict(sample_id=case["sample_id"], arm=arm, split=split,
+                                  pdf_sha256=case["pdf_sha256"], plan_sha256="plan",
+                                  predicted_answer=row["predicted_answer"],
+                                  generation_fingerprint=generation_fingerprint(row, case),
+                                  unresolved_judge=False, score=score, judge_model="gpt-6-luna",
+                                  judge_max_tokens=512, judge_temperature=0,
+                                  add_notanswerable=True, execution_failure=False))
+    return dict(arms=list(arm_scores)), cases, results, judgments
+
+
+def analyze(fixture_data, **kwargs):
+    plan, cases, results, judgments = fixture_data
+    split = cases[0]["split"]
+    return analyze_data(plan, cases, results, judgments, plan_sha256="plan",
+                        splits=(split,), expected_counts={split: len(cases)}, **kwargs)
+
+
+def rebind(data, arm, index):
+    _, cases, results, judgments = data
+    row = results[arm][index]
+    grade = next(j for j in judgments if j["sample_id"] == row["sample_id"] and j["arm"] == arm)
+    grade["generation_fingerprint"] = generation_fingerprint(row, cases[index])
+    grade["predicted_answer"] = row["predicted_answer"]
+    grade["execution_failure"] = row["execution_status"] != "success"
+
+
+class CompletenessTests(unittest.TestCase):
+    def test_one_missing_result_withholds_every_effect_and_replaces_stale_tables(self):
+        data = fixture({"A_sd": [1, 0], "B_doclens": [1, 1]})
+        complete = analyze(data)
+        self.assertEqual(complete["effects"]["formal"]["arms"]["A_sd"]["n"], 2)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            write_report(target, complete)
+            with (target / "paired.csv").open() as file:
+                self.assertEqual(len(list(csv.DictReader(file))), 1)
+            data[2]["B_doclens"].pop()
+            incomplete = analyze(data)
+            self.assertEqual(incomplete["status"], "progress_only")
+            self.assertNotIn("effects", incomplete)
+            self.assertEqual(incomplete["progress"]["formal"]["B_doclens"]["expected_samples"], 2)
+            self.assertEqual(incomplete["progress"]["formal"]["B_doclens"]["missing_generation_ids"], ["s1"])
+            self.assertNotIn("observed_accuracy_leaders", incomplete["decision"])
+            write_report(target, incomplete)
+            with (target / "paired.csv").open() as file:
+                self.assertEqual(list(csv.DictReader(file)), [])
+            self.assertNotIn("effects", json.loads((target / "summary.json").read_text()))
+
+    def test_missing_unresolved_stale_and_duplicate_labels_all_block(self):
+        for failure in ("missing", "unresolved", "stale", "duplicate"):
+            with self.subTest(failure=failure):
+                data = fixture({"A_sd": [1, 0], "B_doclens": [1, 1]})
+                grades = data[3]
+                if failure == "missing":
+                    grades.pop()
+                elif failure == "unresolved":
+                    grades[-1].update(unresolved_judge=True, score=None)
+                elif failure == "stale":
+                    grades[-1]["generation_fingerprint"] = "stale"
+                else:
+                    grades.append(deepcopy(grades[-1]))
+                report = analyze(data)
+                self.assertNotEqual(report["status"], "complete")
+                self.assertNotIn("effects", report)
+
+    def test_formal_exclusion_is_explicit_never_inferred_from_missing_results(self):
+        data = fixture({"A_sd": [1, 0], "D_docpilot": [0, 0]})
+        data[2]["D_docpilot"] = []
+        data[3][:] = [r for r in data[3] if r["arm"] != "D_docpilot"]
+        self.assertEqual(analyze(data)["status"], "progress_only")
+        report = analyze(data, eligibility={"formal_arms": ["A_sd"], "reason": "interface unavailable"})
+        self.assertEqual(report["status"], "complete")
+        self.assertEqual(list(report["effects"]["formal"]["arms"]), ["A_sd"])
+        self.assertFalse(report["progress"]["formal"]["D_docpilot"]["included_in_effects"])
+        self.assertEqual(report["excluded_formal_arms"], ["D_docpilot"])
+
+    def test_interface_can_be_reported_without_formal_generations(self):
+        data = fixture({"A_sd": [1, 0], "B_doclens": [0, 1]}, split="interface")
+        report = analyze(data)
+        self.assertEqual(report["status"], "complete")
+        self.assertEqual(report["decision"]["status"], "interface_only_no_method_selection")
+        self.assertNotIn("formal", report["effects"])
+
+    def test_fixed_denominator_does_not_shrink_to_observed_cohort(self):
+        plan, cases, results, grades = fixture({"A_sd": [1, 0]})
+        report = analyze_data(plan, cases, results, grades, plan_sha256="plan", splits=("formal",))
+        self.assertEqual(report["status"], "invalid_progress_only")
+        self.assertNotIn("effects", report)
+        self.assertIn("formal case denominator 2 != expected 160", report["validation_errors"])
+
+    def test_execution_failure_stays_in_denominator_and_cannot_score_correct(self):
+        data = fixture({"A_sd": [1, 0]})
+        row = data[2]["A_sd"][1]
+        row.update(execution_status="failed", predicted_answer="")
+        rebind(data, "A_sd", 1)
+        report = analyze(data)
+        arm = report["effects"]["formal"]["arms"]["A_sd"]
+        self.assertEqual((arm["n"], arm["correct"], arm["execution_failures"]), (2, 1, 1))
+        data[3][1]["score"] = 1
+        self.assertEqual(analyze(data)["status"], "invalid_progress_only")
+
+    def test_unknown_usage_is_not_reported_as_complete_cost(self):
+        data = fixture({"A_sd": [1, 0]})
+        data[2]["A_sd"][1].update(unknown_usage_calls=1, prompt_tokens=0)
+        rebind(data, "A_sd", 1)
+        arm = analyze(data)["effects"]["formal"]["arms"]["A_sd"]
+        self.assertIsNone(arm["prompt_tokens"])
+        self.assertIsNone(arm["prompt_tokens_per_expected_sample"])
+        self.assertEqual(arm["prompt_tokens_recorded_subtotal"], 100)
+        self.assertEqual(arm["unknown_usage_calls"], 1)
+        self.assertEqual(arm["image_exposures"], 6)
+
+
+class PairingTests(unittest.TestCase):
+    def test_pair_direction_and_exact_discordance_test(self):
+        data = fixture({"A_sd": [1, 0, 0, 1], "B_doclens": [0, 1, 1, 1]})
+        pair = analyze(data)["effects"]["formal"]["paired"][0]
+        self.assertEqual(pair["direction"], "B_doclens - A_sd")
+        self.assertEqual((pair["b_wins"], pair["b_losses"], pair["net_correct"]), (2, 1, 1))
+        self.assertEqual(pair["net_percentage_points"], 25)
+        self.assertEqual((pair["both_correct"], pair["both_incorrect"]), (1, 0))
+        # With six wins and no losses, the exact two-sided binomial probability
+        # is the two all-identical outcomes among the 64 equiprobable outcomes.
+        self.assertEqual(exact_mcnemar(6, 0), (2 / 64, 1 / 64))
+        self.assertEqual(exact_mcnemar(0, 6), (2 / 64, 1.0))
+        self.assertEqual(exact_mcnemar(0, 0), (1.0, 1.0))
+
+    def test_identical_physical_pdf_aliases_are_one_cluster(self):
+        shared_pdf = "a" * 64
+        data = fixture({"A_sd": [0, 0, 1], "B_doclens": [1, 1, 0]}, pdfs=[shared_pdf] * 3)
+        pair = analyze(data)["effects"]["formal"]["paired"][0]
+        self.assertEqual(pair["pdf_clusters"], 1)
+        # Every resample must contain all three questions in this one PDF,
+        # despite three different doc_id aliases and discordant outcomes.
+        self.assertAlmostEqual(pair["cluster_bootstrap_ci95_low_pp"], 100 / 3)
+        self.assertAlmostEqual(pair["cluster_bootstrap_ci95_high_pp"], 100 / 3)
+
+    def test_pdf_clusters_preserve_question_weighting_and_reverse_symmetry(self):
+        pdfs = ["a" * 64] * 9 + ["b" * 64]
+        data = fixture({"A_sd": [0] * 9 + [1], "B_doclens": [1] * 9 + [0]}, pdfs=pdfs)
+        cases = data[1]
+        scores = {"A_sd": {f"s{i}": v for i, v in enumerate([0] * 9 + [1])},
+                  "B_doclens": {f"s{i}": v for i, v in enumerate([1] * 9 + [0])}}
+        normal = paired_comparisons(cases, scores, ["A_sd", "B_doclens"], "formal")[0]
+        repeat = paired_comparisons(cases, scores, ["A_sd", "B_doclens"], "formal")[0]
+        reverse = paired_comparisons(cases, scores, ["B_doclens", "A_sd"], "formal")[0]
+        self.assertEqual(normal, repeat)
+        self.assertEqual(normal["bootstrap_replicates"], 20_000)
+        self.assertEqual(normal["net_percentage_points"], 80)
+        self.assertEqual((normal["cluster_bootstrap_ci95_low_pp"], normal["cluster_bootstrap_ci95_high_pp"]), (-100, 100))
+        self.assertEqual(reverse["net_percentage_points"], -normal["net_percentage_points"])
+        self.assertEqual(reverse["b_wins"], normal["b_losses"])
+        self.assertEqual(reverse["cluster_bootstrap_ci95_low_pp"], -normal["cluster_bootstrap_ci95_high_pp"])
+
+    def test_context_gain_over_baseline_does_not_replace_plain_control(self):
+        report = analyze(fixture({"A_sd": [0, 0], "C_hybrid": [1, 1],
+                                  "E_plain": [1, 1], "F_context": [1, 0]}))
+        decision = report["decision"]
+        self.assertEqual(decision["context_construction_vs_plain"]["assessment"], "no_positive_point_estimate")
+        self.assertEqual(decision["context_vs_full_source_retrieval"]["net_percentage_points"], -50)
+        self.assertEqual(decision["automatic_actions"], [])
+        self.assertFalse(decision["sota_claim"])
+
+
+if __name__ == "__main__":
+    unittest.main()

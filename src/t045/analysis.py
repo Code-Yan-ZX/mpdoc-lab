@@ -189,6 +189,12 @@ def _decision(summary: dict) -> dict:
         context["assessment"] = ("no_positive_point_estimate" if effect <= 0 else
                                   "positive_exploratory_signal" if low > 0 else
                                   "positive_point_estimate_uncertain")
+        context["execution_failure_difference"] = (arm_stats[context_arm]["execution_failures"] -
+                                                   arm_stats[plain_arm]["execution_failures"])
+        context["refusal_sentinel_difference"] = (arm_stats[context_arm]["refusal_sentinel_count"] -
+                                                  arm_stats[plain_arm]["refusal_sentinel_count"])
+        context["recipe_disposition"] = ("stop_this_recipe_for_no_observed_net_gain" if effect <= 0 else
+                                          "review_all_discordant_source_cases_before_any_followup")
         decision["context_construction_vs_plain"] = context
         if "C_hybrid" in arm_stats:
             decision["context_vs_full_source_retrieval"] = _direction(pairs, context_arm, "C_hybrid")
@@ -233,6 +239,7 @@ def analyze_data(
         comparison_direction="arm_b - arm_a; b_wins means B correct and A incorrect",
         bootstrap=dict(unit="physical_pdf_sha256", replicates=bootstrap_replicates,
                        seed=BOOTSTRAP_SEED, estimand="question-weighted paired accuracy difference"),
+        primary_comparison=plan.get("primary_comparison", "F_context minus E_plain"),
     )
     errors = summary["validation_errors"]
     case_map: dict[str, dict] = {}
@@ -364,17 +371,42 @@ def analyze_data(
                 generation_rows = [gen_index[(c["sample_id"], arm)][0] for c in selected]
                 correct = sum(settled[split][arm].values())
                 n = expected_counts[split]
+                groups = {}
+                for group in sorted({c.get("group", "unspecified") for c in selected}):
+                    group_cases = [c for c in selected if c.get("group", "unspecified") == group]
+                    group_results = [gen_index[(c["sample_id"], arm)][0] for c in group_cases]
+                    group_correct = sum(settled[split][arm][c["sample_id"]] for c in group_cases)
+                    refusal_correct = sum(
+                        _refusal(r["predicted_answer"]) and settled[split][arm][r["sample_id"]] == 1
+                        for r in group_results
+                    )
+                    groups[group] = dict(
+                        n=len(group_cases), correct=group_correct,
+                        incorrect=len(group_cases)-group_correct,
+                        accuracy_percent=100*group_correct/len(group_cases),
+                        correct_refusal_sentinels=refusal_correct,
+                        **_accounting(group_results, len(group_cases)),
+                    )
                 arm_summaries[arm] = dict(
                     n=n, correct=correct, incorrect=n-correct,
                     accuracy=correct/n, accuracy_percent=100*correct/n,
-                    **_accounting(generation_rows, n),
+                    by_group=groups, **_accounting(generation_rows, n),
                 )
             summary["effects"][split] = dict(
                 n=expected_counts[split], physical_pdf_clusters=len({c["pdf_sha256"] for c in selected}),
+                group_counts=dict(Counter(c.get("group", "unspecified") for c in selected)),
                 arms=arm_summaries,
                 paired=paired_comparisons(selected, settled[split], effective, split,
                                           replicates=bootstrap_replicates),
             )
+            summary["effects"][split]["discordant_samples"] = [
+                dict(arm_a=a, arm_b=b,
+                     b_win_ids=[c["sample_id"] for c in selected
+                                if settled[split][b][c["sample_id"]] > settled[split][a][c["sample_id"]]],
+                     b_loss_ids=[c["sample_id"] for c in selected
+                                 if settled[split][b][c["sample_id"]] < settled[split][a][c["sample_id"]]])
+                for a, b in itertools.combinations(effective, 2)
+            ]
     summary["decision"] = _decision(summary)
     return summary
 
@@ -403,6 +435,13 @@ def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progre
     cases_path = Path(plan.get("cases_path", ART / "cases.jsonl"))
     case_rows = rows(cases_path)
     input_errors = []
+    if plan.get("model") != "Qwen3.5-9B":
+        input_errors.append("Plan backbone differs from fixed Qwen3.5-9B protocol")
+    if plan.get("formal_questions") != 160 or plan.get("interface_questions") != 6:
+        input_errors.append("Plan denominators differ from fixed 160-formal/6-interface protocol")
+    expected_judge = dict(model="gpt-6-luna", max_tokens=512, temperature=0, add_notanswerable=True)
+    if plan.get("judge") != expected_judge:
+        input_errors.append("Plan judge differs from standing evaluator protocol")
     if plan.get("cases_sha256") != sha(cases_path):
         input_errors.append("Case file SHA256 differs from frozen plan")
     freeze_path = directory / "freeze.json"
