@@ -1,0 +1,72 @@
+{
+  "experiment": "T047",
+  "status": "PASS",
+  "scope": "Independent incremental static and CPU-only workflow review before freeze/model execution",
+  "reviewer_task": "/root/t047_grade_analysis",
+  "unix": 1793205139.6145403,
+  "api_requests_sent": 0,
+  "freeze_performed_by_reviewer": false,
+  "service_actions_performed": false,
+  "prior_review_preserved": true,
+  "tests": {
+    "command": "python3 -m unittest src.t047.test_prepare src.t047.test_runner src.t047.test_grade src.t047.test_analysis scripts.test_t047_study -q",
+    "passed": true,
+    "total": 58,
+    "existing_src_tests": 49,
+    "workflow_incremental_tests": 9,
+    "log_path": "/tmp/T047_independent_incremental_tests.log",
+    "log_sha256": "32a8487ece7dc18c667ecd167ff5468a9ae457b14b25a8a717d59f4e44f52cf2"
+  },
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t047/__init__.py": "7eb4e5d0877fa4f9ef7a9187336d6417683c6d891d235e361619982b37e8c72e",
+    "/home/yzx/doct/mpdoc-lab/src/t047/analysis.py": "c3f15264188e16de926fc75a4a21c97cf1795525c1488b6c3f15cdbc6bc2e243",
+    "/home/yzx/doct/mpdoc-lab/src/t047/common.py": "975e6fad1159ffe91553860b70917e0fb4aa9306cb94b76855301b4181a11626",
+    "/home/yzx/doct/mpdoc-lab/src/t047/grade.py": "176149fe2fb3ed5419fa14b48a410d4ef70951c201e93eda7e04d4431e56737a",
+    "/home/yzx/doct/mpdoc-lab/src/t047/prepare.py": "7708438ae3c97115b5d9ca482504fd483cb78d67cc6a4dcf851ffdde9fcd050f",
+    "/home/yzx/doct/mpdoc-lab/src/t047/prompts.py": "51b4aa7b6ed323873f9cd83c25c49c3e5d0a9aeb0698ac6a8ebc69bddbeee963",
+    "/home/yzx/doct/mpdoc-lab/src/t047/runner.py": "1e443589a12a47e58b89b753bf81bb54002753051f2fd8cf1f28525817922643",
+    "/home/yzx/doct/mpdoc-lab/src/t047/test_analysis.py": "0cace4f3efe0d3ba6bbeeea31a4ab55f5bf4b073422c9f42431195bd12ba21f5",
+    "/home/yzx/doct/mpdoc-lab/src/t047/test_grade.py": "4ae04a653b5a7fa41f6e46c0325430a2fb3e053b6210cb3b06fdd1f451e776ee",
+    "/home/yzx/doct/mpdoc-lab/src/t047/test_prepare.py": "ed3fb62dc1b2deb71657898719d45e0f2053707df7740a329500b9d9f363105d",
+    "/home/yzx/doct/mpdoc-lab/src/t047/test_runner.py": "ea8f54e880a2b6841d9349d1240110800ef2ffa599ccec96c4513cf17098b4ee",
+    "/home/yzx/doct/mpdoc-lab/scripts/t047_study.py": "f5acf3fa8736e87b17f486fad49ce5adfa53c3d95c64ffe68b63045bd52eed73",
+    "/home/yzx/doct/mpdoc-lab/scripts/test_t047_study.py": "f35276664d93d3340e9350c75bcf06c33403934f2bb3974b8e3cc74e56d36622",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T047_evidence_arbitration.md": "9f0c2d05d389ab030e4448a9831c10fb739a1da13dcac2a20a02514280f2abec",
+    "/home/yzx/doct/mpdoc-lab/src/t045/analysis.py": "8745f3238c7c5d2e6c557934c97ee8493e92c7a650969378a25e5474c51e5ae4",
+    "/home/yzx/doct/mpdoc-lab/src/t045/common.py": "3a5cb9fb754aa2148c09b46ad7fcd5d12c2ee9a5e31c4cf274887fb7c53ac97d",
+    "/home/yzx/doct/mpdoc-lab/src/t046/common.py": "7be2c269abaa6202bd72222c472a0819a421928bf8f347a242cdc9a10e5aa4d5",
+    "/home/yzx/doct/mpdoc-lab/src/t046/prepare.py": "a146e72eeb99fc0d71d1e6da84cc30bcbd060bfc60313d0e6d6d8ad0ae5673de",
+    "/home/yzx/doct/mpdoc-lab/src/t029/bridge.py": "5559dae3b3df04f49a3a833cdd7e3bf8bdf15a36a5d6047f2d7d910a5f28f358",
+    "/home/yzx/doct/mpdoc-lab/src/t021_revision/response.py": "b89e1749ff7e37bc72ac90c81f89242d99ad08fbf8aec11544bd31348c30c3dc",
+    "/home/yzx/doct/mpdoc-lab/evaluation/evaluate_responses.py": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+    "/home/yzx/doct/mpdoc-lab/prompts/doc_qa_prompt.txt": "b65d455fb603f7d1b9b1ebc2c3bffae28c74bd93b8975ace26a764e8716f732d"
+  },
+  "reviewed_contracts": [
+    "Interface expected status matches actual analysis: interface_complete_no_effects; no interface accuracy/effects released.",
+    "Formal execution requires twelve bound settled interface records plus successful raw request audit with complete=true.",
+    "CLI help and omitted --execute never enter execute; duplicate/concurrent workflow refusal precedes plan loading/status mutation and never writes a replacement abort.",
+    "Grade failure, invalid gate, validation errors, and incomplete raw ledger all prevent formal execution.",
+    "Child subprocess timeouts use the finite plan deadline; workflow owns no model service and never issues service controls.",
+    "The replacement server identity is explicitly registered before the first T047 freeze/request; new PID941311 and engine943126 are not represented as uninterrupted original T045 processes.",
+    "Protocol retains original T045 records and identifies T048 recovery; it no longer claims the interrupted original workflow continues.",
+    "Existing exact-GT cache, numeric judge validation, complete-formal denominator, cost attribution and source-review investment gate CPU tests all pass."
+  ],
+  "findings": [
+    {
+      "id": "interface_raw_audit_complete_guard",
+      "status": "FIXED_BEFORE_FREEZE_OR_API",
+      "description": "A complete interface summary with an extra received but unlinked request could have audit.complete=false without validation errors. Workflow and analysis now both reject this state; incremental negative test passes."
+    }
+  ],
+  "runtime_preconditions_remaining": [
+    "CPU preparation must bind all reviewed source and prepared resource hashes and verify the actual live server/weights.",
+    "Actual generation/judge raw receipts remain subject to interface and final audits; CPU test PASS is not an experiment success or model-quality claim."
+  ],
+  "artifacts_present_at_review": {
+    "plan.json": false,
+    "freeze.json": false,
+    "public_freeze.json": false,
+    "generation_requests.jsonl": false,
+    "workflow_started.json": false
+  }
+}

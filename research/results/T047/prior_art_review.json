@@ -1,0 +1,82 @@
+{
+  "task": "T047",
+  "reviewer": "/root/t047_prior_and_review",
+  "reviewed_at_utc": "2026-10-28T15:58:14.385086+00:00",
+  "scope": "Read-only primary-source overlap review of four named papers; not an exhaustive novelty search and not an accuracy evaluation.",
+  "api_calls": {
+    "generation": 0,
+    "judge": 0
+  },
+  "sources": [
+    {
+      "title": "HiEvi-RAG: Hierarchical Evidence-Driven Reasoning for Long Document Understanding",
+      "venue": "EMNLP 2026",
+      "url": "https://aclanthology.org/2026.emnlp-main.311/",
+      "pdf_url": "https://aclanthology.org/2026.emnlp-main.311.pdf",
+      "local_pdf_sha256": "6e6eeff130a941bcd90634aa1cc8f390e163274d9bc4417e629586eb76f436cc",
+      "locators": [
+        "Section 3.2",
+        "Section 3.4",
+        "Appendix B, Figures 3 and 4"
+      ],
+      "verified_coverage": "Question decomposition already identifies entities, numeric values, temporal constraints, qualifiers, and logical relations. The verifier examines pages, reasons across pages, selects supporting evidence, and answers or abstains. It is trained with GRPO; T047 does not reproduce that training.",
+      "claim_limit": "Do not call condition extraction, multi-page verification, source-only answering, or abstention new."
+    },
+    {
+      "title": "EviDocVLM: Evidence-Aligned Reinforcement Learning for Multi-Page Document Question Answering",
+      "venue": "Findings of EMNLP 2026",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1448/",
+      "pdf_url": "https://aclanthology.org/2026.findings-emnlp.1448.pdf",
+      "local_pdf_sha256": "d6f4be97d73a05566d54c91209f219568639b1162eed4e7914af65acf305941c",
+      "locators": [
+        "Section 3.1",
+        "Sections 3.2 and 3.3"
+      ],
+      "verified_coverage": "The paper uses page-qualified source handles and quoted support before an answer. It explicitly excludes the source-map serialization itself from its contribution. Its contribution couples citation reliability with answer reward and aligns an evidence-view answer distribution during training.",
+      "claim_limit": "Page addresses, quotation tables, citation validity, and support-before-answer serialization are not sufficient novelty. T047 prompt formatting does not implement the paper's training objectives."
+    },
+    {
+      "title": "DocLens: A Tool-Augmented Multi-Agent Framework for Long Visual Document Understanding",
+      "venue": "ACL 2026",
+      "url": "https://aclanthology.org/2026.acl-long.1234/",
+      "pdf_url": "https://aclanthology.org/2026.acl-long.1234.pdf",
+      "locators": [
+        "Section 3.1",
+        "Section 3.2"
+      ],
+      "verified_coverage": "The framework unions sampled navigation pages, collects page screenshots, OCR, and cropped elements, samples candidate reasoning/answers, and adjudicates among them. Thus evidence union, candidate fusion, and an extra adjudication call are established controls.",
+      "claim_limit": "T047 is a bounded A/C2 fusion and arbitration experiment, not an exact reproduction of native DocLens or a new fusion algorithm."
+    },
+    {
+      "title": "DocPilot: Interactive Agent Orchestration and Training for Long Visual Document Understanding",
+      "venue": "arXiv preprint, submitted 2026-10-15",
+      "url": "https://arxiv.org/abs/2610.21327",
+      "html_url": "https://arxiv.org/html/2610.21327v1",
+      "locators": [
+        "Section 2.2, Equation 3",
+        "Appendix B.2"
+      ],
+      "verified_coverage": "Analyze checks candidate grounding, evidence sufficiency, and remaining gaps or inconsistencies. Rejection feeds further evidence seeking and reasoning. The method also trains action capabilities and orchestration; T047 uses one bounded arbitration pass and does not reproduce that curriculum.",
+      "claim_limit": "Do not classify this preprint as an EMNLP paper on the checked metadata. Candidate verification and gap-driven refinement are already covered."
+    }
+  ],
+  "assessment": {
+    "worth_running_as": "A low-cost mechanism gate under fixed Qwen3.5-9B, shared evidence, candidate answers, and generation budgets.",
+    "primary_question": "Does explicit natural-language binding of question conditions to observed/contradictory/not-seen page evidence improve complete-160 paired accuracy over a strong free-form verifier?",
+    "not_established": [
+      "algorithmic novelty",
+      "novelty against all prior literature",
+      "independent generalization",
+      "external benchmark SOTA",
+      "evidence faithfulness from accuracy alone"
+    ],
+    "strong_control_requirements": [
+      "B and C receive byte-identical evidence, images, candidate order, overview, question, and decoding except their organization instructions.",
+      "Both B and C must check the same entity/time/metric/scope/unit/page distinctions and may reject both candidates, correct them, or abstain. C adds an explicit condition-to-source/status organization only.",
+      "Neutral candidate labels and deterministic order balancing must be the same in both arms.",
+      "The complete pipeline inherits actual A and C2 model calls and adds one new arbitration call per arm. Report inherited, new, and logical totals separately; normal maximum is four, not one.",
+      "Any apparent improvement on the exposed development cases requires separate confirmation before a generalization or SOTA claim."
+    ]
+  },
+  "code_review_status": "pending; no T047 implementation files were present at this review timestamp"
+}
