@@ -23,6 +23,7 @@ from src.t045.common import ART, OUT, digest, rows, save, sha
 EXPECTED_COUNTS = {"interface": 6, "formal": 160}
 BOOTSTRAP_REPLICATES = 20_000
 BOOTSTRAP_SEED = 20261028045
+COMPLETED_METHOD_VIEW_ARMS = ("A_sd", "C_hybrid", "E_plain", "F_context")
 PAIR_FIELDS = (
     "split", "arm_a", "arm_b", "direction", "n", "pdf_clusters",
     "a_correct", "b_correct", "b_wins", "b_losses", "both_correct",
@@ -397,6 +398,10 @@ def _decision(summary: dict) -> dict:
         scope="internal_development_research_only", automatic_actions=[],
         sota_claim=False, interface_scores_are_method_eligibility_criteria=False,
     )
+    if summary.get("report_view_arms") is not None:
+        decision.update(comparison_scope="fixed_completed_method_view_of_original_six_arm_study",
+                        report_view_arms=summary["report_view_arms"],
+                        six_method_ranking_provided=False)
     if summary["status"] != "complete":
         decision.update(status="withheld_incomplete_or_invalid",
                         recommendation="Resolve missing or invalid records before comparing methods.")
@@ -449,6 +454,7 @@ def analyze_data(
     splits: tuple[str, ...] = ("interface", "formal"),
     expected_counts: dict[str, int] | None = None, force_progress: bool = False,
     bootstrap_replicates: int = BOOTSTRAP_REPLICATES,
+    report_view_arms: tuple[str, ...] | None = None,
 ) -> dict:
     """Pure reporting entry point; smaller expected counts are for CPU fixtures.
 
@@ -463,6 +469,14 @@ def analyze_data(
     if not splits or any(s not in EXPECTED_COUNTS for s in splits) or len(set(splits)) != len(splits):
         raise ValueError("Choose unique interface/formal splits")
     by_split_arms = {"formal": formal_arms, "interface": interface_arms}
+    # This is an explicitly fixed reporting view, not a changed experimental
+    # plan or eligibility decision. Default all-method analysis is unchanged.
+    if report_view_arms is not None:
+        if tuple(report_view_arms) != COMPLETED_METHOD_VIEW_ARMS or splits != ("formal",):
+            raise ValueError("Only the fixed A/C/E/F formal completed-method view is supported")
+        _arm_list(list(report_view_arms), "report_view_arms", formal_arms)
+    effect_arms = {s: list(report_view_arms) if report_view_arms is not None else by_split_arms[s]
+                   for s in splits}
     summary: dict[str, Any] = dict(
         experiment="T045", status="progress_only", research_only=True,
         protocol_backbone="Qwen3.5-9B", protocol_judge="gpt-6-luna",
@@ -476,7 +490,24 @@ def analyze_data(
         bootstrap=dict(unit="physical_pdf_sha256", replicates=bootstrap_replicates,
                        seed=BOOTSTRAP_SEED, estimand="question-weighted paired accuracy difference"),
         primary_comparison=plan.get("primary_comparison", "F_context minus E_plain"),
+        effect_arms_by_split=effect_arms,
     )
+    if report_view_arms is not None:
+        summary.update(
+            report_view_arms=list(report_view_arms),
+            report_view=dict(
+                kind="fixed_completed_method_view_of_original_six_arm_study",
+                arm_selection_basis="Explicitly fixed A/C/E/F reporting scope; not chosen using correctness scores.",
+                original_plan_sha256=plan_sha256,
+                original_planned_arms=arms,
+                original_formal_arms=formal_arms,
+                primary_comparison="F_context minus E_plain",
+                completion_denominator_per_arm=expected_counts["formal"],
+                full_study_continues=True, remaining_methods=[a for a in arms if a not in report_view_arms],
+                study_plan_or_eligibility_changed=False, six_method_ranking_provided=False,
+                interpretation="Complete 160-question method comparisons within the fixed A/C/E/F view; B/D continue under the original six-arm plan. This view does not establish a six-method ranking or SOTA.",
+            ),
+        )
     errors = summary["validation_errors"]
     case_map: dict[str, dict] = {}
     for case in cases:
@@ -524,7 +555,7 @@ def analyze_data(
     settled: dict[str, dict[str, dict[str, int]]] = {}
     all_complete = True
     for split, selected in by_split.items():
-        effective = by_split_arms[split]
+        effective = effect_arms[split]
         split_progress = summary["progress"][split] = {}
         settled[split] = {}
         for arm in arms:
@@ -584,6 +615,7 @@ def analyze_data(
             complete = not (absent_generation or absent_judgment or unresolved or invalid)
             split_progress[arm] = dict(
                 included_in_effects=included, expected_samples=expected_counts[split],
+                eligible_under_study_protocol=arm in by_split_arms[split],
                 generation_records=len(valid_generations), settled_valid_labels=len(scores),
                 complete=complete, missing_generation_ids=absent_generation,
                 missing_judgment_ids=absent_judgment, unresolved_judge_ids=unresolved,
@@ -601,7 +633,7 @@ def analyze_data(
         summary["status"] = "complete"
         summary["effects"] = {}
         for split, selected in by_split.items():
-            effective = by_split_arms[split]
+            effective = effect_arms[split]
             arm_summaries = {}
             for arm in effective:
                 generation_rows = [gen_index[(c["sample_id"], arm)][0] for c in selected]
@@ -679,8 +711,9 @@ def attach_runtime_reporting(summary: dict, generations: dict[str, list[dict]],
                              cases: list[dict], events: list[dict],
                              native_traces: dict[str, dict], trace_errors: list[str] | None = None) -> dict:
     """Attach receipt-based cost and native termination, withholding stale effects."""
-    included = {s: summary["formal_arms"] if s == "formal" else summary["interface_arms"]
-                for s in summary["requested_splits"]}
+    included = summary.get("effect_arms_by_split") or {
+        s: summary["formal_arms"] if s == "formal" else summary["interface_arms"]
+        for s in summary["requested_splits"]}
     audit = audit_generation_requests(events, generations, cases, summary["plan_sha256"], included)
     summary["generation_cost_audit"] = audit
     errors = audit["validation_errors"] + list(trace_errors or [])
@@ -799,7 +832,8 @@ def attach_source_intervention_reporting(summary: dict, descriptors: dict[str, d
     return summary
 
 
-def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progress: bool = False) -> dict:
+def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progress: bool = False,
+                      report_view_arms: tuple[str, ...] | None = None) -> dict:
     directory = Path(directory)
     plan_path = directory / "plan.json"
     plan = json.loads(plan_path.read_text())
@@ -832,10 +866,11 @@ def analyze_directory(directory: Path = OUT, *, split: str = "all", force_progre
         plan, case_rows, generations,
         judgments, plan_sha256=ph, eligibility=eligibility,
         splits=selected_splits, force_progress=force_progress or bool(input_errors),
+        report_view_arms=report_view_arms,
     )
     native_traces, trace_errors = {}, []
     for row in generations.get("D_docpilot", []):
-        included = result["formal_arms"] if row.get("split") == "formal" else result["interface_arms"]
+        included = result["effect_arms_by_split"].get(row.get("split"), [])
         if row.get("split") not in selected_splits or "D_docpilot" not in included:
             continue
         try:

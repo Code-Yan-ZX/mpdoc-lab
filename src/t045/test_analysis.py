@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from src.t045.analysis import (
-    analyze_data, attach_runtime_reporting, attach_source_intervention_reporting,
+    COMPLETED_METHOD_VIEW_ARMS, analyze_data, attach_runtime_reporting, attach_source_intervention_reporting,
     describe_source_cards, docpilot_termination, exact_mcnemar, generation_fingerprint,
     load_source_card_descriptors, paired_comparisons, write_report,
 )
@@ -356,6 +356,86 @@ class SourceInterventionTests(unittest.TestCase):
             write_report(target, summary)
             with (target / "source_strata_paired.csv").open() as file:
                 self.assertEqual(list(csv.DictReader(file)), [])
+
+
+class CompletedMethodViewTests(unittest.TestCase):
+    def data(self):
+        plain = [i % 2 for i in range(160)]
+        context = [1, *plain[1:]]
+        data = fixture({"A_sd": [1]*160, "B_doclens": [0]*160, "C_hybrid": [0]*160,
+                        "D_docpilot": [0]*160, "E_plain": plain, "F_context": context})
+        # The two slower arms remain eligible and have only two completed cases.
+        for arm in ("B_doclens", "D_docpilot"):
+            data[2][arm] = data[2][arm][:2]
+        data[3][:] = [g for g in data[3] if g["arm"] in COMPLETED_METHOD_VIEW_ARMS or g["sample_id"] in ("s0", "s1")]
+        return data
+
+    def view(self, data):
+        return analyze_data(*data, plan_sha256="original-six-arm-plan",
+                            splits=("formal",), report_view_arms=COMPLETED_METHOD_VIEW_ARMS)
+
+    def bound_data(self):
+        data = self.data()
+        for values in data[2].values():
+            for row in values:
+                row["plan_sha256"] = "original-six-arm-plan"
+        for row in data[3]:
+            row["plan_sha256"] = "original-six-arm-plan"
+            case = next(c for c in data[1] if c["sample_id"] == row["sample_id"])
+            generation = next(g for g in data[2][row["arm"]] if g["sample_id"] == row["sample_id"])
+            row["generation_fingerprint"] = generation_fingerprint(generation, case)
+        return data
+
+    def test_complete_four_methods_report_160_while_original_six_arm_run_is_incomplete(self):
+        data = self.bound_data()
+        original_plan = deepcopy(data[0])
+        original_results = deepcopy(data[2])
+        report = self.view(data)
+        self.assertEqual(report["status"], "complete")
+        self.assertEqual(report["planned_arms"], original_plan["arms"])
+        self.assertEqual(report["formal_arms"], original_plan["arms"])
+        self.assertEqual(report["report_view_arms"], list(COMPLETED_METHOD_VIEW_ARMS))
+        self.assertEqual(report["plan_sha256"], "original-six-arm-plan")
+        self.assertEqual(report["eligibility"], {})
+        self.assertFalse(report["report_view"]["study_plan_or_eligibility_changed"])
+        self.assertTrue(report["report_view"]["full_study_continues"])
+        self.assertFalse(report["decision"]["six_method_ranking_provided"])
+        self.assertEqual(set(report["effects"]["formal"]["arms"]), set(COMPLETED_METHOD_VIEW_ARMS))
+        self.assertTrue(all(a["n"] == 160 for a in report["effects"]["formal"]["arms"].values()))
+        pair = next(p for p in report["effects"]["formal"]["paired"] if p["arm_a"] == "E_plain" and p["arm_b"] == "F_context")
+        self.assertEqual((pair["n"], pair["b_wins"], pair["b_losses"], pair["net_percentage_points"]), (160, 1, 0, .625))
+        original = analyze_data(*data, plan_sha256="original-six-arm-plan", splits=("formal",))
+        self.assertEqual(original["status"], "progress_only")
+        self.assertNotIn("effects", original)
+        self.assertEqual(data[0], original_plan)
+        self.assertEqual(data[2], original_results)
+
+    def test_each_view_arm_missing_one_label_withholds_all_effects(self):
+        for arm in COMPLETED_METHOD_VIEW_ARMS:
+            with self.subTest(arm=arm):
+                data = self.bound_data()
+                data[3][:] = [g for g in data[3] if (g["arm"], g["sample_id"]) != (arm, "s159")]
+                report = self.view(data)
+                self.assertEqual(report["status"], "progress_only")
+                self.assertNotIn("effects", report)
+                self.assertNotIn("observed_accuracy_leaders", report["decision"])
+
+    def test_stale_or_unresolved_view_label_cannot_satisfy_completion(self):
+        for failure in ("stale", "unresolved"):
+            with self.subTest(failure=failure):
+                data = self.bound_data()
+                label = next(g for g in data[3] if g["arm"] == "F_context")
+                if failure == "stale":
+                    label["generation_fingerprint"] = "different-run"
+                else:
+                    label.update(unresolved_judge=True, score=None)
+                self.assertNotIn("effects", self.view(data))
+
+    def test_reporting_arms_cannot_be_selected_adaptively(self):
+        data = self.bound_data()
+        with self.assertRaisesRegex(ValueError, "fixed A/C/E/F"):
+            analyze_data(*data, plan_sha256="original-six-arm-plan", splits=("formal",),
+                         report_view_arms=("A_sd", "B_doclens", "E_plain", "F_context"))
 
 
 if __name__ == "__main__":
