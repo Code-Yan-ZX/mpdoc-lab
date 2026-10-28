@@ -1,0 +1,58 @@
+{
+  "reviewer": "audit_local",
+  "reviewed_at_utc": "2026-10-28T11:46:41.415361+00:00",
+  "status": "PASS_OFFLINE_PREPARATION_WITH_EXPLICIT_BOUNDARIES",
+  "activation_authorized_by_this_review": false,
+  "files": {
+    "scripts/t045_server_lease.py": {
+      "sha256": "b4a8c54155da3d83d1253bc0844c3b0dd7157e4ac88ce774a7e447039b21c4b7",
+      "bytes": 32546
+    },
+    "scripts/test_t045_server_lease.py": {
+      "sha256": "3d895a1738cf814e84b27b0b86f8e9019de8206c1b89203a5b1b59d425ebe17e",
+      "bytes": 23335
+    },
+    "scripts/t045_serve.py": {
+      "sha256": "35ae84bb15ed44dea3a5d37cb981c37871e1ccbf8ea2d3a2952ec54e46aad919",
+      "bytes": 3567
+    }
+  },
+  "verification": {
+    "command": "python3 -m unittest discover -s scripts -p test_t045_server_lease.py -v",
+    "tests_passed": 38,
+    "real_signals_sent": 0,
+    "systemd_units_created": 0,
+    "model_requests": 0,
+    "frozen_inputs_modified": 0
+  },
+  "verified_design": [
+    "pidfd identity validation, no PID-only signaling fallback",
+    "timer confirmed before detached same-scope watcher and owner SIGSTOP",
+    "bounded state-lock recovery revokes only verified activation helper and confirms pidfd exit before bypass",
+    "manager metadata update re-reads state under lock and respects previous recovery",
+    "actual child PID/PGID/SID verified; original supervisor owns GPU cleanup",
+    "early undo retains independent monotonic watcher after prior pause; manager loss plus wall-clock rollback covered offline",
+    "deadline within original plan, one immutable lease, no linger/settings modification",
+    "deadline/explicit finish marks STOP_SERVER; marker write failure CONT then SIGTERM only original supervisor",
+    "cleanup_requested separated from server_release_confirmed",
+    "original server identity gone/replaced/zombie/exited branch resumes only original supervisor; does not signal server or assert GPU release"
+  ],
+  "resolved_review_findings": [
+    "manager read could overwrite concurrent resumed state",
+    "unbounded recovery lock blocked both recovery mechanisms",
+    "wall-clock rollback made CONT insufficient for original supervisor cleanup",
+    "actual server PGID/SID not checked",
+    "manager loss plus clock rollback could discard both finite recovery paths"
+  ],
+  "limitations": [
+    "No actual activation, timer firing, process signaling or GPU release was tested; all mutation paths tested with FakeHost or mock wrappers only.",
+    "Activation must be separately chosen and recorded; helper source must remain unchanged after activation.",
+    "A cleanup request is not confirmation of GPU release; original supervisor TERM-to-KILL grace still uses its original wall clock.",
+    "Host/kernel failure, unkillable activation helper, common-scope termination, or simultaneous recovery-mechanism failure are not guaranteed recoverable."
+  ],
+  "incremental_review": {
+    "change": "watcher exits after observing original server identity gone/replaced or state Z/X, with original supervisor resume",
+    "tests_passed": 38,
+    "no_new_blockers": true
+  }
+}
