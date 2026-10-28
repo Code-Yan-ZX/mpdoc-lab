@@ -20,7 +20,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
-| T048 | 操作事故后的固定模型技术恢复（user-directed） | T045 | READY | — | 尚未freeze/API。原B/D完成54/78含各6接口全部复用；剩余formal112/88，两个unknown只准完整payload同一technical replacement、此前200精确CPU重放。原2950次/每题64/原截止累计不重置；新独立服务同配置权重，原T045不覆盖。见T048_operator_recovery.md。 |
+| T048 | 操作事故后的固定模型技术恢复（user-directed） | T045 | RUNNING | 2（共享941311/943126） | plan69344f6f、100公共/103私有源码及14681/17786资源实际全量核验通过；公开/私有/无网络namespace装载均PASS、0GT公开访问。新工作流显式启动，12接口仅复用后继续原formal；54/78旧完成含失败不重跑，两unknown只精确replacement。原2950+新≤9000/每题64/原截止不重置，暂无全7方法结果。 |
 | T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | BLOCKED | 已释放 | INTERRUPTED_BY_OPERATOR：误调用无CLI workflow --help触发重复入口abort/STOP，原service595227/engine595646已退出。A/C/E/F全160及29源审保留；B/D完整48/72，两个RemoteProtocolError unknown不填0，原freeze/结果不改；T048独立准备技术恢复，暂无六组排名。见operator_incident_review.json/T045_report.md。 |
 | T044 | 跨页实例完整性结构补读受控小试（user-directed） | T029 | DONE | — | 固定24formal+2interface完成源级机会门；formal16无边、6有边但B=C、仅2实际请求不同，选择器可归因机会P2<预设3，STOP_BEFORE_QA，不弱化普通B或改样。独审重建905页索引/270图逐像素与wire一致；0QA/裁判/GPU，无准确率结论、不自动全量。见T044_report.md。 |
 | T043 | 完整支持条件下的阅读改进空间（user-directed） | T039,T029 | DONE | — | 固定34formal四臂A/O/B/C均34/34，C−B及C−A净0、真实修复候选0，探索门失败停止本配方。216生成/49裁判+2synthetic均结清，GPU2507.577秒已释放；37支持PNG分工复核目标相容，至少13题过程/引用问题另记，不替standing分。自然48仅CPU准备，未确认/训练/扩1091；基线与评测保留。见T043_report.md。 |

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "experiment": "T048",
+  "reviewer": "/root/t047_prior_and_review",
+  "reviewed_at_utc": "2026-10-28T17:07:21.394711+00:00",
+  "status": "PASS",
+  "passed": true,
+  "scope": "Actual frozen input manifests and generation/private-truth isolation before first T048 scientific request",
+  "plan_sha256": "69344f6f50a4a55b1badb58fb778ce8cdd278d9da6b2fb4fd8d06a0ce827fdd2",
+  "freeze_sha256": "c86175b0fdce532a2c07d8f98e258046513a2b543d6c2fbcfded800701c4bab2",
+  "public_freeze_sha256": "03c8980e8786db7e5e78413e35f04ebda9d5e6ead524947927dd00bff14fc971",
+  "verification_receipts": {
+    "host_public_manifest_verification.json": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T048/host_public_manifest_verification.json",
+      "sha256": "c58985501cf4bad186ef9cbc4dc34fbe4410c6d573758239d61935bb137ee4bb"
+    },
+    "private_manifest_verification.json": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T048/private_manifest_verification.json",
+      "sha256": "d17c546fca95b22ae0b4a35d011daf02668f8a8c27b0a86054a2b5697feae0e4"
+    },
+    "namespace_public_manifest_verification.json": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T048/namespace_public_manifest_verification.json",
+      "sha256": "864243a603ab38ca024abc688025165fc4f00bfa1435ac7458a0858a0a139d75"
+    },
+    "frozen_contract_verification.json": {
+      "path": "/home/yzx/doct/mpdoc-lab/research/results/T048/frozen_contract_verification.json",
+      "sha256": "ead33fb8739c174164a60fb2e057f6158eba2d2c1f51d4833cb9151a57466046"
+    }
+  },
+  "actual_mode_checks": {
+    "host_public": {
+      "passed": true,
+      "opened_paths": 14783,
+      "hashed_paths": 14782,
+      "private_access_attempts": 0,
+      "private_artifacts_absent_from_returned_plan": true
+    },
+    "private": {
+      "passed": true,
+      "performed_by": "/root/t047_prepare_generate in parallel at root request",
+      "sources_verified": 103,
+      "prepared_resources_verified": 17786,
+      "merged_artifacts_verified": 16,
+      "public_cases_verified": 166
+    },
+    "namespace_public": {
+      "passed": true,
+      "network_disabled": true,
+      "opened_paths": 14788,
+      "hashed_paths": 14782,
+      "private_artifacts_accessed": false,
+      "mutable_clone_input_files_hashed": false,
+      "host_workspace_cache_and_tokenizer_SHA_unchanged": true
+    }
+  },
+  "manifest_counts": {
+    "public_sources": 100,
+    "public_resources": 14681,
+    "private_sources": 103,
+    "private_resources": 17786
+  },
+  "cohort": {
+    "total": 166,
+    "interface": 6,
+    "formal": 160,
+    "source_status_by_arm": {
+      "B_doclens": {
+        "reference_reuse": 54,
+        "replay_unknown": 1,
+        "new_generation": 111
+      },
+      "D_docpilot": {
+        "reference_reuse": 78,
+        "replay_unknown": 1,
+        "new_generation": 87
+      }
+    },
+    "completed_reference_projections_exactly_verified": 132,
+    "active_boundary_cases": 2
+  },
+  "generation_public_annotations": {
+    "original_T045_cases_path_bound": false,
+    "private_ground_truth_files_opened_or_hashed": false,
+    "private_judge_files_opened_or_hashed": false,
+    "only_input_fields": [
+      "doc_id",
+      "question"
+    ]
+  },
+  "immutable_runtime_proofs_bound": [
+    "/home/yzx/doct/artifacts/T048/runtime/namespaces/d_preflight_v2/01b3e70d28714f949c5e76cad0bca005/boundary_receipt.json",
+    "/home/yzx/doct/artifacts/T048/runtime/namespaces/d_preflight_v2/01b3e70d28714f949c5e76cad0bca005/spec.json"
+  ],
+  "mutable_runtime_paths_bound": [],
+  "live_service_logs_bound": false,
+  "actual_fixed_backbone": {
+    "pids": [
+      941311,
+      943126
+    ],
+    "actual_processes": [
+      {
+        "pid": 941311,
+        "ppid": 941303,
+        "pgid": 941311,
+        "sid": 941311,
+        "start_ticks": 322887693,
+        "boot_id": "c5004ef7-6159-4045-a8ed-0fd646de8fb0",
+        "command_sha256": "1aca89336a87e156a52cf3da2feb0b6188db8f2c086e2a1b260a0bfde7db01a2"
+      },
+      {
+        "pid": 943126,
+        "ppid": 941311,
+        "pgid": 941311,
+        "sid": 941311,
+        "start_ticks": 322901213,
+        "boot_id": "c5004ef7-6159-4045-a8ed-0fd646de8fb0",
+        "command_sha256": "4904b437c3198e47e0cde8d4558d656783900ae92d83aeac710c9d5e239da43e"
+      }
+    ],
+    "same_original_argv": true,
+    "quantization": null,
+    "model_assets": 17,
+    "model_manifest_sha256": "9b6b0d4b8b6e1c79ed23ee903e9d92e12218e2b7ceb4e117b99ecc800ac1f54f"
+  },
+  "scientific_limits": {
+    "original_physical_requests": 2950,
+    "new_request_limit": 6050,
+    "total_request_limit": 9000,
+    "per_case_limit_including_original_unknown": 64,
+    "deadline_unix": 1793310344,
+    "model_output_tokens": 16384,
+    "model_context_tokens": 131072
+  },
+  "original_T045_D_prelaunch_input_coverage_complete": false,
+  "prospective_T048_D_content_JSON_files_bound": 3526,
+  "model_api_calls": 0,
+  "judge_api_calls": 0,
+  "T048_generation_requests_at_review": 0,
+  "T048_judge_requests_at_review": 0,
+  "frozen_sources_or_manifests_modified": false,
+  "limitations": [
+    "This prospective T048 check does not repair the original T045 DocPilot JSON prelaunch binding gap.",
+    "The model files and full original argv match; the replacement service has new process IDs and is not the original continuously running process.",
+    "This is a first-request manifest/isolation gate, not final generation audit, answer accuracy, novelty, independent generalization or SOTA evidence."
+  ]
+}
