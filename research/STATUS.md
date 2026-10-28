@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-10-28）：** T045固定Qwen3.5-9B的四组完整视图已结算各160题：原底座A90、混检C86、普通片段E70、上下文原型F73。主F−E16胜13负净+3，PDF聚类95%CI[−4.546,+8.589]pp；F低于A17题，不替换原底座。全部29分歧已源审，不能据子组/具体字段作因果收益或SOTA声明。B DocLens与D DocPilot继续原正式集，独立常规检索回退T046在跑；原standing评测/基线保留。D实际读取3526个旧MinerU结构JSON漏入事前SHA的缺口公开保留，不补称事前绑定。见[T045阶段报告](reports/T045_report.md)及results/T045/completed_method_view/summary.json。
+**当前执行（2026-10-28）：** 固定同一Qwen3.5-9B及standing评估，T045完整四组各160题为原底座A90、混检C86、普通片段E70、上下文原型F73；F−E净+3/聚类CI跨零，F低于A17。独立常规全零BM25回退T046已完成：C2 92/160，较C8胜2负净+6，聚类95%CI[+0.621,+7.143]pp、McNemar p=.109375；与A事后比较仅净+2且CI跨零，不据此替换底座或称创新/SOTA。T045全部29及T046全部10分歧源审、T046独立终审均齐。B DocLens与D DocPilot继续原正式集；T047普通融合/条件表同输入同预算机制对照在CPU准备，尚未冻结或调用。D旧结构JSON事前SHA缺口保留。见[T045阶段报告](reports/T045_report.md)／[T046完整报告](reports/T046_report.md)。
 
 **最新小试（2026-10-27）：** T043证据齐全条件群四臂均34/34，未观察到当前笔记方法的准确率收益；该群主要单页提取，不能推广为复杂跨页无空间。T044固定24题仅2题与强普通补读形成不同实际请求，未过源级机会门，QA未启动。两个当前配方均停止，不训练、不确认、不自动全量；原底座与standing评测不变。详见[T043](reports/T043_report.md)／[T044](reports/T044_report.md)及[决定收据](results/T043_T044/decision.json)。
 
@@ -19,7 +19,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | RUNNING | 2（共享客户端） | 原C166生成/标签已齐；59 CPU测试及独审、全部166实际payload重建/117严格相等复用通过，13源码/1288资源冻结，plan 2fca0895。沿用同一595227服务，先6接口后160formal，49新生成；无准确率结论，原T045不改。见results/T046/preparation_receipt.json。 |
+| T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
 | T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | RUNNING | 2 | 固定四组各160全评A/C/E/F=90/86/70/73，F−E净+3/CI跨零，低于A17，29分歧源审已齐；B/D继续原集，暂无六组排名。D旧结构JSON事前SHA缺口保留，原freeze/分母不改。见T045_report.md。 |
 | T044 | 跨页实例完整性结构补读受控小试（user-directed） | T029 | DONE | — | 固定24formal+2interface完成源级机会门；formal16无边、6有边但B=C、仅2实际请求不同，选择器可归因机会P2<预设3，STOP_BEFORE_QA，不弱化普通B或改样。独审重建905页索引/270图逐像素与wire一致；0QA/裁判/GPU，无准确率结论、不自动全量。见T044_report.md。 |
 | T043 | 完整支持条件下的阅读改进空间（user-directed） | T039,T029 | DONE | — | 固定34formal四臂A/O/B/C均34/34，C−B及C−A净0、真实修复候选0，探索门失败停止本配方。216生成/49裁判+2synthetic均结清，GPU2507.577秒已释放；37支持PNG分工复核目标相容，至少13题过程/引用问题另记，不替standing分。自然48仅CPU准备，未确认/训练/扩1091；基线与评测保留。见T043_report.md。 |
