@@ -25,7 +25,7 @@
 
 先完成六个接口逻辑结果，再完成 160 个正式逻辑结果。预计新生成 49 次，其余 117 次明确复用。硬上限 166 次新生成 HTTP、每题一次，不自动重试。T046 是现有 T045 服务的客户端，不创建、重启或停止模型服务，不操作 T045 的停止标记或服务保险。
 
-沿用未修改的 `evaluation/evaluate_responses.py` 与 standing `gpt-6-luna`，原提示、temperature=0、max_tokens=512、add_notanswerable=True。只有完整输入、参考答案及预测都精确匹配时才复用原判分；保留原 raw identity。最多 220 次新裁判 HTTP；仅连接/超时允许一次明确记录的重试。网络未知、非法判分或未运行题不填零；已知方法执行失败计零，分母不变。
+沿用未修改的 `evaluation/evaluate_responses.py` 与 standing `gpt-6-luna`，原提示、temperature=0、max_tokens=512、add_notanswerable=True。只有完整输入、参考答案及预测都精确匹配时才复用原判分；保留原 raw identity。最多 220 次新裁判 HTTP；仅连接/超时允许一次明确记录的重试。网络未知、非法判分或未运行题不填零；已知方法执行失败计零，分母不变。生成 HTTP 5xx 按共享服务基础设施故障处理：保留已收到原始响应后停止，不记普通方法零分，也不重发；4xx 和 HTTP 200 下已知终答结构/解析失败按执行失败零分保留。
 
 独立截止为 freeze 后六小时，且不得晚于 T045 原科学截止 Unix 1793310344。触发预算或截止则保留全部轨迹并报告未完成，不以部分分母比较优劣。
 
