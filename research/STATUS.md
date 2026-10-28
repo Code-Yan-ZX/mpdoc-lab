@@ -19,7 +19,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | HOLD | — | 源级规则及原166题先登记；等C全部生成/标签结清后冻结实际payload并独审，预计49新调用+117严格相等复用，完整160formal比较。未生成、无准确率结论；原T045不改。见protocols/T046_zero_bm25_fallback.md。 |
+| T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | RUNNING | 2（共享客户端） | 原C166生成/标签已齐；59 CPU测试及独审、全部166实际payload重建/117严格相等复用通过，13源码/1288资源冻结，plan 2fca0895。沿用同一595227服务，先6接口后160formal，49新生成；无准确率结论，原T045不改。见results/T046/preparation_receipt.json。 |
 | T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | RUNNING | 2 | 同9B六组接口36/36，160×6正式题在跑，逐题判分结清；D旧OCR结构JSON事前SHA缺口公开保留，原freeze与分母不改。见protocols/T045_fixed_backbone_methods.md及results/T045/audit_progress.json。 |
 | T044 | 跨页实例完整性结构补读受控小试（user-directed） | T029 | DONE | — | 固定24formal+2interface完成源级机会门；formal16无边、6有边但B=C、仅2实际请求不同，选择器可归因机会P2<预设3，STOP_BEFORE_QA，不弱化普通B或改样。独审重建905页索引/270图逐像素与wire一致；0QA/裁判/GPU，无准确率结论、不自动全量。见T044_report.md。 |
 | T043 | 完整支持条件下的阅读改进空间（user-directed） | T039,T029 | DONE | — | 固定34formal四臂A/O/B/C均34/34，C−B及C−A净0、真实修复候选0，探索门失败停止本配方。216生成/49裁判+2synthetic均结清，GPU2507.577秒已释放；37支持PNG分工复核目标相容，至少13题过程/引用问题另记，不替standing分。自然48仅CPU准备，未确认/训练/扩1091；基线与评测保留。见T043_report.md。 |
