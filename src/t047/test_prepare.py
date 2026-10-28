@@ -11,6 +11,7 @@ from src.t047.common import ARMS, REFERENCE_ARMS, digest, encoded, immutable, sh
 from src.t047.prepare import (candidate_projection, public_reference_generation, union_pages,
     build_payload, bind_pdf_sources, read_receipt, judge_mapping, Replay, ReplayMismatch,
     context_bound, readiness, EVALUATOR_SHA)
+from src.t047.prepare import cache_actual_png, verify_original_qa_content
 from src.t047.prompts import prompt_text, ORGANIZATION
 
 
@@ -183,6 +184,49 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(usage_cost({})['unknown_usage_calls'], 1)
         self.assertEqual(usage_cost({'prompt_tokens': True, 'completion_tokens': 3})['unknown_usage_calls'], 1)
         self.assertEqual(usage_cost({'prompt_tokens': 0, 'completion_tokens': 0})['unknown_usage_calls'], 0)
+
+    def test_same_pdf_page_keeps_distinct_actual_png_variants_and_preserves_legacy(self):
+        first = b'\x89PNG\r\n\x1a\nfirst original PNG variant'
+        second = b'\x89PNG\r\n\x1a\nsecond original PNG variant'
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            legacy = root / 'pages/pdfsha/89.png'
+            legacy.parent.mkdir(parents=True)
+            legacy.write_bytes(first)
+            a = cache_actual_png('pdfsha', 89, first, artifact_root=root)
+            b = cache_actual_png('pdfsha', 89, second, artifact_root=root)
+            self.assertNotEqual(a, b)
+            self.assertEqual(a.read_bytes(), first)
+            self.assertEqual(b.read_bytes(), second)
+            self.assertEqual(legacy.read_bytes(), first)
+            self.assertEqual(cache_actual_png('pdfsha', 89, first, artifact_root=root), a)
+
+    def test_original_qa_reconstruction_preserves_source_order_and_requires_all_bytes(self):
+        public = {'doc_id': 'x.pdf', 'question': 'q'}
+        expected = [{'type': 'text', 'text': 'original text'}, {'type': 'image_url', 'image_url': {'url': 'original PNG bytes'}}]
+        rebuilt = dict(pages=[7, 89], content=deepcopy(expected), image_sha256=['page7', 'page89'])
+        with patch('src.t029.bridge.build_qa', return_value=rebuilt) as builder:
+            verified = verify_original_qa_content(public, [7, 89], 'original overview', expected)
+            builder.assert_called_once_with(public, [7, 89], 'original overview', 'c0n0o0q0', {})
+            self.assertEqual(verified['pages'], [7, 89])
+            changed = deepcopy(expected)
+            changed[1]['image_url']['url'] = 'different representation of same page'
+            with self.assertRaisesRegex(ValueError, 'content/images differ'):
+                verify_original_qa_content(public, [7, 89], 'original overview', changed)
+        with patch('src.t029.bridge.build_qa', return_value=dict(rebuilt, pages=[89, 7])):
+            with self.assertRaisesRegex(ValueError, 'sequence'):
+                verify_original_qa_content(public, [7, 89], 'original overview', expected)
+
+    def test_original_requested_invalid_and_duplicate_pages_are_preserved_for_reader(self):
+        public = {'doc_id': 'x.pdf', 'question': 'q'}
+        requested = [7, 999, 89, 7]
+        content = [{'type': 'text', 'text': 'Original reader fallback text must stay empty'}]
+        rebuilt = dict(pages=[7, 89], content=content, image_sha256=['page7', 'page89'])
+        with patch('src.t029.bridge.build_qa', return_value=rebuilt) as builder:
+            proof = verify_original_qa_content(public, [7, 89], 'overview', content, requested_pages=requested)
+            builder.assert_called_once_with(public, requested, 'overview', 'c0n0o0q0', {})
+            self.assertEqual(proof['requested_pages'], requested)
+            self.assertEqual(proof['pages'], [7, 89])
 
 
 if __name__ == '__main__':

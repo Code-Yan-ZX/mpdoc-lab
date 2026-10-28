@@ -122,6 +122,33 @@ def image_parts(payload, pages):
     return result
 
 
+def verify_original_qa_content(public, pages, overview, actual_content, *, requested_pages=None):
+    """Rebuild each original reader in its own original rendering page order.
+
+    MuPDF can retain different decoded image representations after prior pages
+    in the same PDF handle. The sorted cross-reader union is not the original
+    reader sequence and cannot replace that reconstruction.
+    """
+    from src.t029.bridge import build_qa
+    require(set(public) == {'doc_id', 'question'}, 'Private input reached original QA reconstruction')
+    requested = list(pages if requested_pages is None else requested_pages)
+    rebuilt = build_qa(public, requested, overview, 'c0n0o0q0', {})
+    require(rebuilt['pages'] == pages, 'Original QA reconstruction changed its physical page sequence')
+    require(encoded(rebuilt['content']) == encoded(actual_content),
+            'Original QA content/images differ from the actual wire under its original page sequence')
+    return dict(requested_pages=requested, pages=list(pages), content_sha256=digest(rebuilt['content']), image_sha256=rebuilt['image_sha256'])
+
+
+def cache_actual_png(pdf_sha256, page, body, *, artifact_root=ART):
+    """Retain exact original variants; never equate PDF/page with PNG identity."""
+    require(type(page) is int and page >= 1 and body.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid original PNG page artifact')
+    image_sha256 = hashlib.sha256(body).hexdigest()
+    path = Path(artifact_root) / 'pages' / pdf_sha256 / f'{page}.{image_sha256}.png'
+    immutable_bytes(path, body)
+    require(sha(path) == image_sha256, 'Original PNG variant cache bytes changed')
+    return path
+
+
 def build_payload(public, arm, image_by_page):
     """Only public projections and already verified PNG bytes enter generation."""
     allowed = {'sample_id', 'split', 'doc_id', 'question', 'pdf_sha256', 'input_sha256', 'seed',
@@ -275,7 +302,7 @@ def reference_wires(case, result, starts, ends):
     return cost, request, pairs
 
 
-def original_reader_text(case, pages, overview, old_freeze, source_hashes, absent):
+def bind_original_reader_resources(case, old_freeze, source_hashes, absent):
     path = ROOT / 'data/MMLongBench/text_doc' / case['input']['doc_id'].replace('.pdf', '.txt')
     if path.exists():
         expected = old_freeze['resources'].get(str(path), old_freeze['prepared_resources'].get(str(path)))
@@ -284,16 +311,8 @@ def original_reader_text(case, pages, overview, old_freeze, source_hashes, absen
     else:
         require(str(path) in old_freeze['absent_paths'], 'Unexpected missing old QA text source')
         absent.add(str(path))
-    try:
-        data = json.loads(path.read_bytes())
-        texts = [str(data[page - 1]) for page in pages]
-    except Exception:
-        texts = ['' for _ in pages]
-    sections = '\n\n'.join(f'--- Page {page} Text ---\n{text}' for page, text in zip(pages, texts) if text.strip())
     template = ROOT / 'prompts/doc_qa_prompt.txt'
     require(old_freeze['sources'].get(str(template)) == sha(template), 'Original QA template source drift')
-    return template.read_text().format(QUESTION=case['input']['question'], DOCUMENT_SUMMARY=overview.strip(),
-        RETRIEVED_PAGE_NUMBERS=', '.join(map(str, pages)), PAGE_TEXT=sections)
 
 
 class ReplayMismatch(BaseException):
@@ -479,6 +498,12 @@ def prepare(freeze=False):
     status, gs, js = readiness(cases, generations, judgments, hashes)
     if not freeze or status['status'] != 'READY_FOR_CPU_FREEZE':
         return status
+    render_receipt_path = OUT / 'render_order_source_receipt.json'
+    render_receipt = json.loads(render_receipt_path.read_text())
+    require(render_receipt.get('status') == 'CPU_RENDER_ORDER_VARIANTS_REPRODUCED'
+            and render_receipt.get('model_api_calls') == render_receipt.get('judge_api_calls') == 0
+            and render_receipt.get('diagnostic_source_sha256') == sha(ROOT / 'src/t047/render_diagnostic.py'),
+            'The source rendering-order diagnostic must be reproducible and bound before freeze')
     require(time.time() < ORIGINAL_DEADLINE and old_plan['deadline_unix'] == ORIGINAL_DEADLINE, 'Original scientific deadline reached or changed')
     audit_path = T046_OUT / 'independent_final_audit.json'
     audit = json.loads(audit_path.read_text())
@@ -518,8 +543,6 @@ def prepare(freeze=False):
     tokenizer = AutoTokenizer.from_pretrained(old_plan['model_path'], local_files_only=True, trust_remote_code=True)
     source_hashes, private_hashes, absent, bindings = {}, {}, set(), []
     public_cases, truths, references, public_references, generation_proofs, judge_proofs, context_checks = [], [], [], [], {}, {}, []
-    rendering_cache = {}
-    import fitz
     for case in cases:
         sid = case['sample_id']
         source_pdf_hashes, binding = bind_pdf_sources(case, old_freeze)
@@ -552,16 +575,21 @@ def prepare(freeze=False):
                         and trace['pages_for_qa'] == result['pages_for_qa'], 'A generated overview/page trace differs from actual navigation response')
                 overview = generated_overview[:OVERVIEW_LIMIT]
                 original_overview = generated_overview
+                original_requested_pages = selected
             else:
                 original_overview = ''
-            original_text = original_reader_text(case, result['pages_for_qa'], original_overview, old_freeze, source_hashes, absent)
-            actual_text = [part for part in qa['messages'][0]['content'] if part.get('type') == 'text']
-            require(actual_text == [dict(type='text', text=original_text)], 'Original reader text differs from its source/template construction')
+                original_requested_pages = result['pages_for_qa']
+            bind_original_reader_resources(case, old_freeze, source_hashes, absent)
+            qa_reconstruction = verify_original_qa_content(
+                {key: case['input'][key] for key in ('doc_id', 'question')},
+                result['pages_for_qa'], original_overview, qa['messages'][0]['content'],
+                requested_pages=original_requested_pages)
             raw, judge_pair = prove_judgment(case, result, label, mapping, functions)
             provenance = dict(original_plan_sha256=hashes[arm], original_generation_sha256=digest(result),
                 original_judgment_sha256=digest(label), generation_request_ids=result['request_ids'],
                 judge_request_ids=[row['request_id'] for row in judge_pair if row['event'] == 'start'],
-                generation_events_sha256=digest([row for pair in pairs for row in pair[:2]]))
+                generation_events_sha256=digest([row for pair in pairs for row in pair[:2]]),
+                original_qa_reconstruction=qa_reconstruction)
             per_reference[arm] = dict(generation=deepcopy(result), judgment=deepcopy(label), raw_judgment=raw,
                                      reference_provenance=provenance)
             for start, end, _ in pairs:
@@ -586,20 +614,10 @@ def prepare(freeze=False):
                 actual_images[page] = body
         require(set(actual_images) == set(pages), 'Actual source page union mismatch')
         images = {}
-        with fitz.open(case['pdf_path']) as pdf:
-            for page in pages:
-                require(page <= pdf.page_count, 'Reference physical page outside original PDF')
-                key = (case['pdf_sha256'], page)
-                if key not in rendering_cache:
-                    rendered = pdf[page - 1].get_pixmap(dpi=150).tobytes('png')
-                    page_path = ART / 'pages' / case['pdf_sha256'] / f'{page}.png'
-                    immutable_bytes(page_path, rendered)
-                    rendering_cache[key] = page_path
-                page_path = rendering_cache[key]
-                rendered = page_path.read_bytes()
-                require(rendered == actual_images[page], 'Actual source QA PNG differs from original PDF150dpi rendering')
-                source_hashes[str(page_path)] = sha(page_path)
-                images[page] = rendered
+        for page in pages:
+            page_path = cache_actual_png(case['pdf_sha256'], page, actual_images[page])
+            source_hashes[str(page_path)] = sha(page_path)
+            images[page] = actual_images[page]
         public = dict(sample_id=sid, split=case['split'], doc_id=case['input']['doc_id'], question=case['input']['question'],
             pdf_sha256=case['pdf_sha256'], input_sha256=digest({key: case['input'][key] for key in ('doc_id', 'question')}),
             seed=SEED_BASE + case['dataset_index'], selected_reader_pages=pages, candidates=candidates, overview=overview)
@@ -631,6 +649,7 @@ def prepare(freeze=False):
         hashes)
     require(encoded(gs_after) == encoded(gs) and encoded(js_after) == encoded(js), 'Original reference subset changed during preparation')
     artifacts, private_artifacts = {}, {}
+    artifacts['render_order_source_receipt'] = dict(path=str(render_receipt_path), sha256=sha(render_receipt_path))
     _write_rows(artifacts, 'public_cases', ART / 'public_cases.jsonl', public_cases)
     _write_rows(artifacts, 'reference_public_generations', ART / 'reference/public_generations.jsonl', public_references)
     _write_rows(private_artifacts, 'reference_generation_requests', ART / 'private/reference_generation_requests.jsonl', generation_proofs.values())
@@ -663,7 +682,7 @@ def prepare(freeze=False):
         max_generation_requests=332, max_judge_requests=400, artifacts=artifacts,
         candidate_order_rule='Reverse A/C2 order iff low bit of first SHA256(sample_id UTF8) byte is one; labels X/Y only',
         overview_policy=dict(source='Actual A navigation response, trace checked', max_characters=OVERVIEW_LIMIT, verified_document_text=False),
-        image_policy='Deduplicated union of actual A and C2 QA pages, physical ascending, <=30; exact PDF150dpi PNG bytes and explicit per-image physical labels',
+        image_policy='Deduplicated union of actual A and C2 QA pages, physical ascending, <=30; preserve actual wire PNG bytes after exact original-reader page-order reconstruction; cache PDF/page/PNG-SHA variants; explicit per-image physical labels',
         context_preflight='Original A QA plus C2 QA actual prompt tokens, including duplicate image allowance, plus new local text tokens and 16384 output; conservative accounting, not exact processor tokenization',
         automatic_full1091_or_training=False, resolved_pdf_bindings=bindings, shared_server_identity=shared)
     require(plan['model'] == 'Qwen3.5-9B' and plan['model_alias'] == 'docmemo-model'
@@ -680,6 +699,7 @@ def prepare(freeze=False):
          ROOT / 'src/t045/analysis.py', ROOT / 'src/t045/common.py'] if path.exists()}
     public_resources = {str(path): sha(path) for path in ART.rglob('*') if path.is_file() and ART / 'private' not in path.parents}
     public_resources.update(source_hashes)
+    public_resources[str(render_receipt_path)] = sha(render_receipt_path)
     public_resources.update(shared['model_config_sha256'])
     for path in Path(old_plan['model_path']).glob('tokenizer*'):
         if path.is_file():

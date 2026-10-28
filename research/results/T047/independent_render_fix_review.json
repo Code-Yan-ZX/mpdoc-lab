@@ -1,0 +1,89 @@
+{
+  "experiment": "T047",
+  "status": "PASS",
+  "scope": "Independent CPU-only prelaunch review of minimal original-PNG variant preparation fix",
+  "unix": 1793206664.3796337,
+  "model_api_calls": 0,
+  "judge_api_calls": 0,
+  "freeze_performed_by_reviewer": false,
+  "tests": {
+    "total": 61,
+    "src_tests": 52,
+    "workflow_tests": 9,
+    "passed": true,
+    "command": "python3 -m unittest src.t047.test_prepare src.t047.test_runner src.t047.test_grade src.t047.test_analysis scripts.test_t047_study -q",
+    "log_path": "/tmp/T047_render_variant_review_tests.log",
+    "log_sha256": "9cc9c6190f533831355bcdcd0d887539cae4354c4c6791fbd3d209a01937d517"
+  },
+  "real_original_wire_reconstruction": {
+    "checked_original_QA_requests": 3,
+    "all_complete_content_bytes_matched": true,
+    "results": [
+      {
+        "sample_id": "mmlb-0031",
+        "reference": "A_sd",
+        "exact_original_sequence_content": true,
+        "page89_png": "6b7b64a04095de4e7493ecaaad8435a0666b0d07e1981fbddd98c713875b7ecb"
+      },
+      {
+        "sample_id": "mmlb-0031",
+        "reference": "C2_zero_bm25_fallback",
+        "exact_original_sequence_content": true,
+        "page89_png": "6b7b64a04095de4e7493ecaaad8435a0666b0d07e1981fbddd98c713875b7ecb"
+      },
+      {
+        "sample_id": "mmlb-0032",
+        "reference": "A_sd",
+        "exact_original_sequence_content": true,
+        "page89_png": "08b08373c0e40b364320a03a46f94a008cee8b4d94fbebdaa113ffee70b93e79"
+      }
+    ],
+    "log_path": "/tmp/T047_render_variant_actual_review.log",
+    "log_sha256": "1d586a73ebb3cc1e5371ea1b84a51053ae92eb976905812fac821210d4a5b513",
+    "environment": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python"
+  },
+  "diagnostic_source_receipt": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T047/render_order_source_receipt.json",
+    "sha256": "93e3bca6dffad972647087ace69509f47af4d0017905677cf3a9c7ac58da60ed"
+  },
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t047/prepare.py": "3a56b7dcb9d4bf3d01f6a56eb6f4b4dec49bba03c3a41240fed0e20fb8345def",
+    "/home/yzx/doct/mpdoc-lab/src/t047/test_prepare.py": "6d1c699440318751ec1d42bf93854adbcdd7bb9abada7fbb5e2948b692ad4444",
+    "/home/yzx/doct/mpdoc-lab/src/t047/render_diagnostic.py": "a085b90839e20eb2421c7e618e76b4b3ffa80846b0e6b21dd1c2daa056e05400",
+    "/home/yzx/doct/mpdoc-lab/src/t047/prompts.py": "51b4aa7b6ed323873f9cd83c25c49c3e5d0a9aeb0698ac6a8ebc69bddbeee963",
+    "/home/yzx/doct/mpdoc-lab/src/t047/common.py": "975e6fad1159ffe91553860b70917e0fb4aa9306cb94b76855301b4181a11626",
+    "/home/yzx/doct/mpdoc-lab/src/t047/runner.py": "1e443589a12a47e58b89b753bf81bb54002753051f2fd8cf1f28525817922643",
+    "/home/yzx/doct/mpdoc-lab/src/t047/grade.py": "176149fe2fb3ed5419fa14b48a410d4ef70951c201e93eda7e04d4431e56737a",
+    "/home/yzx/doct/mpdoc-lab/src/t047/analysis.py": "c3f15264188e16de926fc75a4a21c97cf1795525c1488b6c3f15cdbc6bc2e243",
+    "/home/yzx/doct/mpdoc-lab/scripts/t047_study.py": "f5acf3fa8736e87b17f486fad49ce5adfa53c3d95c64ffe68b63045bd52eed73",
+    "/home/yzx/doct/mpdoc-lab/scripts/test_t047_study.py": "f35276664d93d3340e9350c75bcf06c33403934f2bb3974b8e3cc74e56d36622",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T047_evidence_arbitration.md": "8e656b5d6efe91d1bc1030875026b3ba69439d7b9594faeb90a498960267a508",
+    "/home/yzx/doct/mpdoc-lab/src/t029/bridge.py": "5559dae3b3df04f49a3a833cdd7e3bf8bdf15a36a5d6047f2d7d910a5f28f358",
+    "/home/yzx/doct/mpdoc-lab/evaluation/evaluate_responses.py": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21"
+  },
+  "scientific_immutability": {
+    "all_original_T045_frozen_sources_checked": 87,
+    "all_unchanged": true,
+    "prompts_unchanged_from_prior_review": true,
+    "original_variant_wire_bytes_preserved": true,
+    "legacy_page89_cache_unchanged": true,
+    "T048_sources_not_edited_by_reviewer": true
+  },
+  "reviewed_fix": [
+    "Both original source readers reconstruct complete actual QA content in each original request page sequence, with original A raw requested pages retained. A mismatched byte still fails.",
+    "The target union uses the verified original wire PNG bytes. A/C2 overlap within a case still requires byte equality.",
+    "The cache includes actual PNG SHA in its name. Distinct actual variants of one physical PDF/page remain distinct; the older valid cache is neither overwritten nor used as a universal page representation.",
+    "Prompt organization, decoding, candidate order, full cohort, GT, standing evaluator and old method code are unchanged."
+  ],
+  "limitations": [
+    "The 115954-pixel difference is real rendering-history dependence, not an encoding-only difference. No pixel equality or historical package hash is invented.",
+    "This receipt permits a new CPU preparation attempt only. Actual completed freeze, all 332 target payloads, public/private read isolation and all 332 reference labels still require the final frozen-input review before any model request."
+  ],
+  "manifests_or_requests_present": {
+    "plan.json": false,
+    "freeze.json": false,
+    "public_freeze.json": false,
+    "generation_requests.jsonl": false,
+    "judge_requests.jsonl": false
+  }
+}
