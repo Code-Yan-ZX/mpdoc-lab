@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-10-28）：** T045固定Qwen3.5-9B，同期比较现有底座、DocLens、全文混检与DocPilot，并做同源等字符预算的导航原型E/F对照。六组各6接口已完成，160×6正式生成在跑；原基线与standing评测保留，暂无完整正式准确率结论。独审发现D实际读取的3526个旧MinerU结构JSON漏入事前SHA；旧freeze不改，事后清单及59条提示逐字重建一致仅作补充证据，不冒称完整事前绑定。其余输入/原22资产与已完成记录核验通过，见results/T045/audit_progress.json。
+**当前执行（2026-10-28）：** T045固定Qwen3.5-9B的四组完整视图已结算各160题：原底座A90、混检C86、普通片段E70、上下文原型F73。主F−E16胜13负净+3，PDF聚类95%CI[−4.546,+8.589]pp；F低于A17题，不替换原底座。全部29分歧已源审，不能据子组/具体字段作因果收益或SOTA声明。B DocLens与D DocPilot继续原正式集，独立常规检索回退T046在跑；原standing评测/基线保留。D实际读取3526个旧MinerU结构JSON漏入事前SHA的缺口公开保留，不补称事前绑定。见[T045阶段报告](reports/T045_report.md)及results/T045/completed_method_view/summary.json。
 
 **最新小试（2026-10-27）：** T043证据齐全条件群四臂均34/34，未观察到当前笔记方法的准确率收益；该群主要单页提取，不能推广为复杂跨页无空间。T044固定24题仅2题与强普通补读形成不同实际请求，未过源级机会门，QA未启动。两个当前配方均停止，不训练、不确认、不自动全量；原底座与standing评测不变。详见[T043](reports/T043_report.md)／[T044](reports/T044_report.md)及[决定收据](results/T043_T044/decision.json)。
 
@@ -20,7 +20,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | RUNNING | 2（共享客户端） | 原C166生成/标签已齐；59 CPU测试及独审、全部166实际payload重建/117严格相等复用通过，13源码/1288资源冻结，plan 2fca0895。沿用同一595227服务，先6接口后160formal，49新生成；无准确率结论，原T045不改。见results/T046/preparation_receipt.json。 |
-| T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | RUNNING | 2 | 同9B六组接口36/36，160×6正式题在跑，逐题判分结清；D旧OCR结构JSON事前SHA缺口公开保留，原freeze与分母不改。见protocols/T045_fixed_backbone_methods.md及results/T045/audit_progress.json。 |
+| T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | RUNNING | 2 | 固定四组各160全评A/C/E/F=90/86/70/73，F−E净+3/CI跨零，低于A17，29分歧源审已齐；B/D继续原集，暂无六组排名。D旧结构JSON事前SHA缺口保留，原freeze/分母不改。见T045_report.md。 |
 | T044 | 跨页实例完整性结构补读受控小试（user-directed） | T029 | DONE | — | 固定24formal+2interface完成源级机会门；formal16无边、6有边但B=C、仅2实际请求不同，选择器可归因机会P2<预设3，STOP_BEFORE_QA，不弱化普通B或改样。独审重建905页索引/270图逐像素与wire一致；0QA/裁判/GPU，无准确率结论、不自动全量。见T044_report.md。 |
 | T043 | 完整支持条件下的阅读改进空间（user-directed） | T039,T029 | DONE | — | 固定34formal四臂A/O/B/C均34/34，C−B及C−A净0、真实修复候选0，探索门失败停止本配方。216生成/49裁判+2synthetic均结清，GPU2507.577秒已释放；37支持PNG分工复核目标相容，至少13题过程/引用问题另记，不替standing分。自然48仅CPU准备，未确认/训练/扩1091；基线与评测保留。见T043_report.md。 |
 | T042 | SLEUTH启发的逐页线索与筛图融合小试（user-directed） | T029 | BLOCKED | - | 原48题版缓存故障技术中止，217请求/56结果/0裁判保留。独立cache0修复版16formal+2interface全54生成、204请求全HTTP200，C真实删27/75图且全部线索保留；formal A/B/C执行失败1/1/3。standing裁判第6请求APIConnectionError未知，8逻辑标签仅7结清+1未决、另46未物化；按冻结规则不自动重发，不给部分准确率或方法成败。4598项wire审计与完整性门拒绝通过，22底座资产不变。旧+新GPU11388.730秒已释放，需完整判分后才能评估收益，不扩量/训练/调提示；见T042_repair_report.md。 |
