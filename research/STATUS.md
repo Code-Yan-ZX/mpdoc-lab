@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-10-28）：** 固定同一Qwen3.5-9B及standing评估，T045完整四组各160题为原底座A90、混检C86、普通片段E70、上下文原型F73；F−E净+3/聚类CI跨零，F低于A17。T046完整C2 92/160，较C净+6但较A事后仅净+2/CI跨零，不替换底座或称创新/SOTA。16:10 UTC操作者误执行无CLI的workflow入口触发STOP，原T045技术中断，B/D正式完整48/72，两实际请求unknown永久保留、不补0。独审核验原源码/资源及全部已完成结果未改；独立T048准备最小恢复，同权重/配置/截止/累计预算，旧完成全部复用、仅两unknown精确payload技术replacement，尚未恢复请求。T047普通融合/条件表仍CPU-only、未freeze/API。D原事前JSON缺口保留。见[T045阶段报告](reports/T045_report.md)／[T046完整报告](reports/T046_report.md)及[T048技术恢复协议](protocols/T048_operator_recovery.md)。
+**当前执行（2026-10-30）：** 固定同一Qwen3.5-9B及standing评估。T046 C2为92/160，原A为90/160，两者差异区间跨零；无外部SOTA结论。T048恢复B/D生成各166条并经全量原始记录审计通过，正式裁判在B mmlb-0992收到429中止，目前B/D各44个正式标签结清、不能排名；原unknown和429不补0。新评分续接正单独准备，原截止过期及服务空转至截止已披露。T047冻结后未启动即过期，保留原计划，重登记准备中。见[T048阶段报告](reports/T048_report.md)及[T046完整报告](reports/T046_report.md)。
 
 **最新小试（2026-10-27）：** T043证据齐全条件群四臂均34/34，未观察到当前笔记方法的准确率收益；该群主要单页提取，不能推广为复杂跨页无空间。T044固定24题仅2题与强普通补读形成不同实际请求，未过源级机会门，QA未启动。两个当前配方均停止，不训练、不确认、不自动全量；原底座与standing评测不变。详见[T043](reports/T043_report.md)／[T044](reports/T044_report.md)及[决定收据](results/T043_T044/decision.json)。
 
@@ -20,7 +20,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
-| T048 | 操作事故后的固定模型技术恢复（user-directed） | T045 | RUNNING | 2（共享941311/943126） | plan69344f6f、100公共/103私有源码及14681/17786资源实际全量核验通过；公开/私有/无网络namespace装载均PASS、0GT公开访问。新工作流显式启动，12接口仅复用后继续原formal；54/78旧完成含失败不重跑，两unknown只精确replacement。原2950+新≤9000/每题64/原截止不重置，暂无全7方法结果。 |
+| T048 | 操作事故后的固定模型技术恢复（user-directed） | T045 | BLOCKED | 已释放 | B/D各166生成全完成，独立原始记录审计PASS；第二新judge请求HTTP429，B/D各44正式标签结清、B0992未决，不报告完整准确率。原截止后服务自动释放，空转时间已披露；另建评分续接，不改旧文件。见T048_report.md。 |
 | T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | BLOCKED | 已释放 | INTERRUPTED_BY_OPERATOR：误调用无CLI workflow --help触发重复入口abort/STOP，原service595227/engine595646已退出。A/C/E/F全160及29源审保留；B/D完整48/72，两个RemoteProtocolError unknown不填0，原freeze/结果不改；T048独立准备技术恢复，暂无六组排名。见operator_incident_review.json/T045_report.md。 |
 | T044 | 跨页实例完整性结构补读受控小试（user-directed） | T029 | DONE | — | 固定24formal+2interface完成源级机会门；formal16无边、6有边但B=C、仅2实际请求不同，选择器可归因机会P2<预设3，STOP_BEFORE_QA，不弱化普通B或改样。独审重建905页索引/270图逐像素与wire一致；0QA/裁判/GPU，无准确率结论、不自动全量。见T044_report.md。 |
 | T043 | 完整支持条件下的阅读改进空间（user-directed） | T039,T029 | DONE | — | 固定34formal四臂A/O/B/C均34/34，C−B及C−A净0、真实修复候选0，探索门失败停止本配方。216生成/49裁判+2synthetic均结清，GPU2507.577秒已释放；37支持PNG分工复核目标相容，至少13题过程/引用问题另记，不替standing分。自然48仅CPU准备，未确认/训练/扩1091；基线与评测保留。见T043_report.md。 |
