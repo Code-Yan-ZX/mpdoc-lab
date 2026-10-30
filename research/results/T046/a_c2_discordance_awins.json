@@ -1,0 +1,2678 @@
+{
+  "created_utc": "2026-10-30T08:52:21.252512+00:00",
+  "purpose": "Post-hoc qualitative source review of all formal A correct / C2 incorrect cases; no regrading or model/judge API calls.",
+  "selection": "All formal cases with settled standing A score 1 and C2 score 0; historically exposed development set.",
+  "counts": {
+    "cases": 21,
+    "NA": 11,
+    "single": 4,
+    "multi": 6,
+    "C2_known_execution_failure": 6,
+    "C2_normal_execution": 15,
+    "A_normal_execution": 21
+  },
+  "provenance": {
+    "T045_judgments_sha256": "97a6bcbaec4679388a19e1eedf453fca1af184200ec5d0c6c7c9afae829a542d",
+    "T046_judgments_sha256": "bb9d6d2e1b6ba3d67f0314221c98a088a95bdf9af964402e21e2a1bd2085d85c",
+    "T045_results_sha256": "0ee99680e700087e3b2b999fbeeac82ca12131741e3622115b0a1d8a0080c7d1",
+    "T046_results_sha256": "2bb6ae3c5eeacf9c258dd46761b21641329ba99f628346e49b9807ca44fbe344",
+    "na_source_review_sha256": "7e9e615d5362562bec7381b15c6653906dc74335a581c66facb1d9f27e7abd2d",
+    "answerable_scan_script_sha256": "62c7c81f280f16e873fe6452315ff04e5f0a8509303e6e0f5c02d9683a5f77a3",
+    "answerable_scan_script": "/home/yzx/doct/artifacts/T046/a_c2_awins_review/scan_answerable.py"
+  },
+  "validation": {
+    "actual_qa_requests_checked": 42,
+    "answerable_actual_pngs_checked": 128,
+    "na_actual_pngs_checked": 131,
+    "all_actual_qa_image_sha_equal_journal": true,
+    "all_actual_qa_images_equal_pdf_150dpi_rerender_in_actual_order": true,
+    "pdf_sha_verified": true,
+    "no_scoring_changed": true,
+    "no_generation_or_judge_api_calls": true
+  },
+  "interpretation": "Qualitative categories overlap; QA page sets, summaries, navigation, and execution differ, so page coverage does not identify a pure retrieval cause. NA global absence is not established by local page views. Ambiguous standing judgments are flagged but retained. This case-conditioned review does not estimate overall error rates or demonstrate a deployable selector.",
+  "cases": [
+    {
+      "sample_id": "mmlb-0043",
+      "question": "According to the chart \"Levels of Analytics\", what are the four business cooperation activities?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "pdf_sha256": "2495123a46df51c4c552350d7bdaefc5a3f0dfb5f16d5b741b65b9bd7126f547",
+      "pdf_page_count": 63,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            12,
+            20,
+            56,
+            13,
+            36
+          ],
+          "request_id": "58a97efa768549ee809777d2f33e6bc8",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0043/58a97efa768549ee809777d2f33e6bc8.request.json.gz",
+          "request_sha256": "f8674f1ce21a54dae6250e3fe28f978e13fe30691189e22a6b899ca418268716",
+          "response_sha256": "71e81d7dfcff20dfbd79d495da972c5985203588687440c7427dc6c5bf3eb4de",
+          "image_sha256": [
+            "eda5b8384f7365308adb945a63c5f21a45eae3f8c55f5f52d9ac93465efa9cf7",
+            "f2aa387a152038339ba30eeec185867afd4787b8b1ab22cf94e533a0d9e6ca60",
+            "867461a220d35bcf4071bb3ab010c16b263420ad423c9eaf9369200bd7a22821",
+            "e5b44555da5f64c296d906bfec84eb40c221d451c8ff8fe539505bfbd07185b8",
+            "db07a130cd156386274972024368e5094846fdde3287464727a536a968b92019"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "272b86ca6b25e14785449ffd269ded86690945fcc46efd5510f003dec36eac46",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "",
+          "status": "failed",
+          "extraction": {
+            "answer": "",
+            "reason": "unclosed_analysis_requires_stop",
+            "repair": null,
+            "response_type": "missing_terminal",
+            "status": "missing_terminal"
+          },
+          "finish_reason": "length",
+          "generation_source": "new_http",
+          "pages_physical": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            36,
+            37,
+            41
+          ],
+          "request_id": "2409f0a47c0947e7bec956d6cfa01d03",
+          "request_path": "/home/yzx/doct/artifacts/T046/wire/mmlb-0043/2409f0a47c0947e7bec956d6cfa01d03.request.json.gz",
+          "request_sha256": "bf1fcfa093e55bd9cd445ca01028f0d020443e1900adfd54c15600585b3f3771",
+          "response_sha256": "02f7a78cfa0992aaf96e3a5fedb9358290e8839579e4ed16eda9f77118fc6ba6",
+          "image_sha256": [
+            "868c11e1dd01bc3f54cd4589d493a89611fc8a820883e8b3eb3296c1e755b9f6",
+            "21bb0223650d216260e808191188cb3796dcdbeeda376bb3b912586b80633e52",
+            "eda5b8384f7365308adb945a63c5f21a45eae3f8c55f5f52d9ac93465efa9cf7",
+            "e5b44555da5f64c296d906bfec84eb40c221d451c8ff8fe539505bfbd07185b8",
+            "89719bb899bc87fa803eba37a8ccabf4f07a77aa32592c8b38ab4146928f02e9",
+            "db07a130cd156386274972024368e5094846fdde3287464727a536a968b92019",
+            "241dd0b26c4d97a40467ebeec188ec8b6f8d29eb221716b48eed13e24f3325ad",
+            "5424c64dbc403cbb5dae813779b0294d809facc41c1873f29202a9a0a5d9f124"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": null,
+          "wire_response_finish_reasons": [
+            "length"
+          ],
+          "prompt_text_sha256": "d6957e1c2d0e107c84b158f9bbe3656247d06d95829bb280210006dea6f5b442",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "terminal_failure",
+      "source_observation": "C2 length-terminated with unclosed analysis and no final answer. Both QA wires include physical 12, which visibly contains the Levels of Analytics chart: four items under Business Intelligence and four under Business Analytics. The question uses business cooperation, a different phrase.",
+      "interpretation_limit": "The visible figure has related four-item groupings; exact intended category and an all-document absence claim remain unresolved.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0091",
+      "question": "Under the pro mode to shoot, what is the function of the icon on right hand side of the icon that set white balance?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/nova_y70.pdf",
+      "pdf_sha256": "1d645b8b4b035ca54e197309d3d0db23e89cfc406066f030db44ee2cd0e536a5",
+      "pdf_page_count": 45,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question. While Page 27 visually displays the Pro Mode interface and identifies the icon to the right of the White Balance (WB) setting as a gear/cogwheel icon, neither the text on Page 27 nor the detailed explanations on Pages 28 and 31 describe the function of this specific gear icon. The text only defines the functions for Metering, ISO, Shutter Speed, Exposure Compensation, Focus Mode, and White Balance.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question. While Page 27 visually displays the Pro Mode interface and identifies the icon to the right of the White Balance (WB) setting as a gear/cogwheel icon, neither the text on Page 27 nor the detailed explanations on Pages 28 and 31 describe the function of this specific gear icon. The text only defines the functions for Metering, ISO, Shutter Speed, Exposure Compensation, Focus Mode, and White Balance.",
+            "reason": "recovered_line_anchored_terminal_suffix",
+            "repair": "close_single_scratchpad_before_terminal",
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            29,
+            30,
+            33
+          ],
+          "request_id": "4af1afddc9b043af8cbc3c307fb979be",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0091/4af1afddc9b043af8cbc3c307fb979be.request.json.gz",
+          "request_sha256": "d0919af6ea82c8b894f12df3f0ba0e0bba3bb2cbed1cfed50c83d9be24251a17",
+          "response_sha256": "578b5157f72b42c632ff18f871b5af75970b5d1b6e239364899edafc8eda4025",
+          "image_sha256": [
+            "3808c0476c23b207a7fc99ba08585668f7d6a3823a3df6dcb1acfab79b9ef825",
+            "cdbadcff99551784a8f7c1fdab74ce1d2405e74ab48f417cc13c91a20c720065",
+            "7939bfaa2b4fe9714fba36cd845b5e1f5c4eb26aed7d7c4478dfcd74450cba4f"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "b252881b41922a8085ddfd5fa1b507100aa38121910488fa977a7e92608a1cbe",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "",
+          "status": "failed",
+          "extraction": {
+            "answer": "",
+            "reason": "unclosed_analysis_requires_stop",
+            "repair": null,
+            "response_type": "missing_terminal",
+            "status": "missing_terminal"
+          },
+          "finish_reason": "length",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            2,
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            42
+          ],
+          "request_id": "0fd69142855646749f101d246655ecec",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0091/0fd69142855646749f101d246655ecec.request.json.gz",
+          "request_sha256": "9b03888f9cc3ec9f4abcd7e43585bba3528c3deeb7ca53e17e642a576d6902c3",
+          "response_sha256": "f2bcb13c76eee330e64666f1928604157f0edbcd3e828ae7d1712a001934ff0f",
+          "image_sha256": [
+            "180ebbddaafff6347f8d5719b33885b1fab46b71c43ab9efc43efc24cff04707",
+            "3beee71287a4399e53ccc44e23b34684e7a53d27275e5cad5d5da503a2255ed7",
+            "84528006933ea85fe8fd6917f6a8cdb793979331ca95c9c16dfd46025c602021",
+            "187d002bed94510c89533065fe2f9d1b0eee86636f035070f197a1acdaf566f1",
+            "7754313370e0006ecc29b2a60cdb37e10729cfd5cd90b4e8caeb8cdb331d8192",
+            "3808c0476c23b207a7fc99ba08585668f7d6a3823a3df6dcb1acfab79b9ef825",
+            "cdbadcff99551784a8f7c1fdab74ce1d2405e74ab48f417cc13c91a20c720065",
+            "c2f88f64fdf46096c82c31862b474963337fca638e344c38b16fa4c964ffa946"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "length"
+          ],
+          "prompt_text_sha256": "c37cc85395ecf9fe17b8dac312364cc48912e913325b68ce28704ba811e7140c",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "terminal_failure",
+      "source_observation": "A QA actual physical 29 (printed 27) shows the white-balance row and an unlabeled gear elsewhere; physical 30 describes the WB control. C2 output is empty after length termination with unclosed analysis. Local pages do not prove the gear function is absent from the full manual; A identifies the gear as adjacent despite its different vertical position.",
+      "interpretation_limit": "No global absence inference; A source interpretation itself has spatial ambiguity.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0183",
+      "group": "multi",
+      "question": "According to this paper,  What's the GPT-4V's performance difference between CS subject and math subject on MMMU datasets? ",
+      "ground_truth": "12.1%",
+      "annotated_evidence_pages": [
+        16,
+        19
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2311.16502v3.pdf",
+      "pdf_sha256": "48d87afcb1770e273491f946193f339c3e86ae85b46064e6e322ec732d42f2d1",
+      "arms": {
+        "A": {
+          "answer": "According to the document, GPT-4V's performance differs between the two subjects as follows:\n\n*   **Computer Science (Comp. Sci.):** On the Tech & Engineering domain, GPT-4V achieved a score of **57.1** (Table 9, Page 19).\n*   **Math:** On the Science domain, GPT-4V achieved a score of **45.0** (Table 6, Page 16).\n\nTherefore, GPT-4V performed **12.1 points higher** on the Computer Science subject compared to the Math subject on the MMMU dataset.",
+          "qa_pages_in_order": [
+            3,
+            4,
+            5,
+            14,
+            16,
+            19,
+            110,
+            112
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "According to the document, GPT-4V's performance differs between the two subjects as follows:\n\n*   **Computer Science (Comp. Sci.):** On the Tech & Engineering domain, GPT-4V achieved a score of **57.1** (Table 9, Page 19).\n*   **Math:** On the Science domain, GPT-4V achieved a score of **45.0** (Table 6, Page 16).\n\nTherefore, GPT-4V performed **12.1 points higher** on the Computer Science subject compared to the Math subject on the MMMU dataset.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "54cb5b8e113e43699a765f5dcc6aa107",
+          "actual_request_wire_sha256": "4fd695ac86bf87219e42ee07c9f38cc8d174631719c5bd3e45d244639e94ae79",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 3,
+              "actual_png_sha256": "9544f5684eee031a7a6e253080d24bd840f6e870b19ea3d3c68d0a6cfc97a022",
+              "current_pdf_render_sha256": "9544f5684eee031a7a6e253080d24bd840f6e870b19ea3d3c68d0a6cfc97a022",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 4,
+              "actual_png_sha256": "ada12f562dae807c11ecc3595ed1b11ea63ff8e20561181433112caf4bb2596a",
+              "current_pdf_render_sha256": "ada12f562dae807c11ecc3595ed1b11ea63ff8e20561181433112caf4bb2596a",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 5,
+              "actual_png_sha256": "3a5838f51ff8f7aee677b25dfdc531b5398e72e789f35ffa2790657d58be8b2c",
+              "current_pdf_render_sha256": "3a5838f51ff8f7aee677b25dfdc531b5398e72e789f35ffa2790657d58be8b2c",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 14,
+              "actual_png_sha256": "3be454127575f6aaeac48c6c4cb6c0a0ef470c5ab71f89f85a4b1a7b8fed68af",
+              "current_pdf_render_sha256": "3be454127575f6aaeac48c6c4cb6c0a0ef470c5ab71f89f85a4b1a7b8fed68af",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 16,
+              "actual_png_sha256": "0ef8bb4f30ce9feb6a1f4e0cf1e0b0b56a342b56d4eee2cf000a05f31d3cfac3",
+              "current_pdf_render_sha256": "0ef8bb4f30ce9feb6a1f4e0cf1e0b0b56a342b56d4eee2cf000a05f31d3cfac3",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 19,
+              "actual_png_sha256": "ea7441eec9a5e658fa22eb2ca3ddb5ab816921cc47ecb3f955a810ffeea348ad",
+              "current_pdf_render_sha256": "ea7441eec9a5e658fa22eb2ca3ddb5ab816921cc47ecb3f955a810ffeea348ad",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 110,
+              "actual_png_sha256": "e237eb76ac965095eba0c5abbf5985a45644774b63c23eb58963bc8d0a3cf830",
+              "current_pdf_render_sha256": "e237eb76ac965095eba0c5abbf5985a45644774b63c23eb58963bc8d0a3cf830",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 112,
+              "actual_png_sha256": "24faa8250ed98719f593d9c9aa2da6a5802b704d143c9954889aebc8e52f577d",
+              "current_pdf_render_sha256": "24faa8250ed98719f593d9c9aa2da6a5802b704d143c9954889aebc8e52f577d",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "The document does not contain the information needed to answer this question. While the paper discusses GPT-4V's overall performance on the MMMU benchmark (55.7%) and analyzes performance across different disciplines (e.g., Science, Tech & Engineering) and difficulty levels, it does not provide a specific breakdown of performance differences between individual subjects like \"CS\" (Computer Science) and \"Math\".",
+          "qa_pages_in_order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            110
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "The document does not contain the information needed to answer this question. While the paper discusses GPT-4V's overall performance on the MMMU benchmark (55.7%) and analyzes performance across different disciplines (e.g., Science, Tech & Engineering) and difficulty levels, it does not provide a specific breakdown of performance differences between individual subjects like \"CS\" (Computer Science) and \"Math\".",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "actual_qa_request_id": "e304a09d80fa47be84a6b7216efc395c",
+          "actual_request_wire_sha256": "23b90b81ebb31bee1e3be6f02a329d1bc10c9fdae0e601cafe61b5b4ff1185c2",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 1,
+              "actual_png_sha256": "4b4eb6aaf2c637034ee66a2490eea504058a4e1b490812f09c45af8f34faad11",
+              "current_pdf_render_sha256": "4b4eb6aaf2c637034ee66a2490eea504058a4e1b490812f09c45af8f34faad11",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 2,
+              "actual_png_sha256": "e1f5e8587e1970b5f8a79c8679796047ce9c65f2b45491efdfdd2bee9cffc636",
+              "current_pdf_render_sha256": "e1f5e8587e1970b5f8a79c8679796047ce9c65f2b45491efdfdd2bee9cffc636",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 3,
+              "actual_png_sha256": "9544f5684eee031a7a6e253080d24bd840f6e870b19ea3d3c68d0a6cfc97a022",
+              "current_pdf_render_sha256": "9544f5684eee031a7a6e253080d24bd840f6e870b19ea3d3c68d0a6cfc97a022",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 4,
+              "actual_png_sha256": "ada12f562dae807c11ecc3595ed1b11ea63ff8e20561181433112caf4bb2596a",
+              "current_pdf_render_sha256": "ada12f562dae807c11ecc3595ed1b11ea63ff8e20561181433112caf4bb2596a",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 5,
+              "actual_png_sha256": "3a5838f51ff8f7aee677b25dfdc531b5398e72e789f35ffa2790657d58be8b2c",
+              "current_pdf_render_sha256": "3a5838f51ff8f7aee677b25dfdc531b5398e72e789f35ffa2790657d58be8b2c",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 7,
+              "actual_png_sha256": "333cb693a1acba8921da891a6a5c27bb03e03235f804c1305f0760bf8a7647a7",
+              "current_pdf_render_sha256": "333cb693a1acba8921da891a6a5c27bb03e03235f804c1305f0760bf8a7647a7",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 9,
+              "actual_png_sha256": "8c60e679d211cafab2a7f73d9a3fe5e6bcca213ecad033e867dbd4c5664c0f40",
+              "current_pdf_render_sha256": "8c60e679d211cafab2a7f73d9a3fe5e6bcca213ecad033e867dbd4c5664c0f40",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 110,
+              "actual_png_sha256": "e237eb76ac965095eba0c5abbf5985a45644774b63c23eb58963bc8d0a3cf830",
+              "current_pdf_render_sha256": "e237eb76ac965095eba0c5abbf5985a45644774b63c23eb58963bc8d0a3cf830",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "multi_page_evidence_unseen",
+      "source_observation": "A actually received physical pages 16 and 19. Their source tables show GPT-4V math 45.0 and computer science 57.1; C2 received neither and reports no breakdown.",
+      "uncertainty": "Observed absence of both annotated pages in C2 input is compatible with an evidence-coverage explanation, not a controlled retrieval intervention."
+    },
+    {
+      "sample_id": "mmlb-0195",
+      "question": "According to this document,  what is the main color of Tsinghua Campus Bicycle? Give me one color only.",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/guojixueshengshenghuozhinanyingwen9.1.pdf",
+      "pdf_sha256": "b82471e5adf0c53bfeebddedf382cf81ee4ee2e3d8f4b21829adf525e7374463",
+      "pdf_page_count": 40,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            19,
+            20,
+            34
+          ],
+          "request_id": "db1c84a5d89641f8a776ff4ee1554b8e",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0195/db1c84a5d89641f8a776ff4ee1554b8e.request.json.gz",
+          "request_sha256": "76219b45bb2aabf68d2611256e787fa4dd2bf5b0b04121350dcccbfdc9c5bd39",
+          "response_sha256": "51f9f8305e178961878c2438b11c566c1f6ba82a6ef7fd66275e195dfa99bf7f",
+          "image_sha256": [
+            "b682e58e8cac014b25d2d64de1af5d4e0fc342a26fd9d54e92a06e24b4d2688f",
+            "890429a2fcf250041bbd42a93f7eba02e8e096693c6b375ddc00cd434e32085b",
+            "7220361ad3c81966504dc0c24c1a7e84ef005f5e1bce858c94d680e473679fca"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "12cbb0688c92bb7a81d4d2e2ffe411d4a139193f1e7cc0f2f370a88cef654f04",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "According to the document, the main color of the Tsinghua Campus Shuttle Bus is **purple**. The text under the \"Transportation\" section explicitly states, \"The shuttle buses are all purple in color,\" and includes an image of a purple bus. While the document discusses personal and shared bicycles, it does not specify a standard color for them; therefore, the question likely refers to the official campus shuttle bus.",
+          "status": "success",
+          "extraction": {
+            "answer": "According to the document, the main color of the Tsinghua Campus Shuttle Bus is **purple**. The text under the \"Transportation\" section explicitly states, \"The shuttle buses are all purple in color,\" and includes an image of a purple bus. While the document discusses personal and shared bicycles, it does not specify a standard color for them; therefore, the question likely refers to the official campus shuttle bus.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            4,
+            8,
+            18,
+            19,
+            20,
+            23,
+            30,
+            39
+          ],
+          "request_id": "e290863947a64f088686b13457473ebd",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0195/e290863947a64f088686b13457473ebd.request.json.gz",
+          "request_sha256": "54f4aab581289626c95f443457c98059036876c73c509f8f69d364df00e72355",
+          "response_sha256": "a804bf7bae99923f45c13949a287af296140a6c19dbdcc2c7f944f018606b824",
+          "image_sha256": [
+            "0e4b60ece4f6b6227b3e06bc23142953aa31d529c734a09a425c03c925b321b1",
+            "79aeece9ae11bba01efb5ab93adbb42a7ded2c8d7456db57ce742acf5c7ba9d2",
+            "efa7d7b58aecde3378313f24f1677a6b3f7e4bd3dfc37695f676df4cc0f22f82",
+            "b682e58e8cac014b25d2d64de1af5d4e0fc342a26fd9d54e92a06e24b4d2688f",
+            "890429a2fcf250041bbd42a93f7eba02e8e096693c6b375ddc00cd434e32085b",
+            "7e6ce9b0546373da9a1a06a1324820f8365fb147a781ff44437726240438a43c",
+            "7eb289ac94edc75810de97eb4947181ed86576fac4c1f5751a9a48c249da8af1",
+            "5c168045c358c417f7352d230e55c1be8db2769e73c5f474d105dd13cde66657"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "8f4f8c3fbd35fcfb33cb9ce6aa1cff92ed5d2cf14beee21349cf19cc2b900dde",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "entity_substitution",
+      "source_observation": "Both wires contain physical 20 with Bicycles and Bike Sharing sections, which do not give a standard bicycle color. C2 additionally sees physical 18, whose Campus Shuttle Bus section says the shuttle buses are purple, and explicitly substitutes shuttle bus for the asked bicycle.",
+      "interpretation_limit": "Local entity mismatch is visible; absence of bicycle-color information throughout all 40 pages is not proven.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0277",
+      "group": "single",
+      "question": "What is the subtraction result of ability to get the data's percentage and concerns with the data's percentage in slide 11?",
+      "ground_truth": "3%",
+      "annotated_evidence_pages": [
+        11
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "pdf_sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+      "arms": {
+        "A": {
+          "answer": "The subtraction result is 3%.\n\nBased on the chart on slide 11:\n*   The percentage for **\"Ability to get the data\"** is **24%**.\n*   The percentage for **\"Concerns with the data\"** is **21%**.\n\nSubtracting the second value from the first (24% - 21%) results in **3%**.",
+          "qa_pages_in_order": [
+            11,
+            18,
+            24,
+            38,
+            195
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "The subtraction result is 3%.\n\nBased on the chart on slide 11:\n*   The percentage for **\"Ability to get the data\"** is **24%**.\n*   The percentage for **\"Concerns with the data\"** is **21%**.\n\nSubtracting the second value from the first (24% - 21%) results in **3%**.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "d64928b927ef46a5a17edb6ab3c9450d",
+          "actual_request_wire_sha256": "f88d667392cd1c8bd5a6028eff9ba664cff8b5d4f9ec15293b287fd077ab4589",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 11,
+              "actual_png_sha256": "ba79ef645d5ae43606287952f0770fc4134ebf33834e1617802b7b4bc2a654ae",
+              "current_pdf_render_sha256": "ba79ef645d5ae43606287952f0770fc4134ebf33834e1617802b7b4bc2a654ae",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 18,
+              "actual_png_sha256": "9f9f6b3382c766dcb7203c011c8160403451ac71bea1883ef10a77c63f80af9f",
+              "current_pdf_render_sha256": "9f9f6b3382c766dcb7203c011c8160403451ac71bea1883ef10a77c63f80af9f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 24,
+              "actual_png_sha256": "199c8d7e624b47436f0cf62054d61e61d900e7b9fcd303acd0c3cdec393cb543",
+              "current_pdf_render_sha256": "199c8d7e624b47436f0cf62054d61e61d900e7b9fcd303acd0c3cdec393cb543",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 38,
+              "actual_png_sha256": "5b35412f9db0f119d7021d85ac6d5914bfe90e7c65d3b9902ac9f6aaf763a153",
+              "current_pdf_render_sha256": "5b35412f9db0f119d7021d85ac6d5914bfe90e7c65d3b9902ac9f6aaf763a153",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 195,
+              "actual_png_sha256": "4a1adb629b31076ce41b5bba08bfc669124179328501859569778819048c252d",
+              "current_pdf_render_sha256": "4a1adb629b31076ce41b5bba08bfc669124179328501859569778819048c252d",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "The document does not contain the information needed to answer this question. While the specific percentages for \"ability to get the data\" (24%) and \"concerns with the data\" (21%) appear on Slide 2, they are not listed on Slide 11. Consequently, the subtraction cannot be calculated based on the content of Slide 11.",
+          "qa_pages_in_order": [
+            10,
+            11,
+            30,
+            36,
+            38,
+            65,
+            142,
+            195
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "The document does not contain the information needed to answer this question. While the specific percentages for \"ability to get the data\" (24%) and \"concerns with the data\" (21%) appear on Slide 2, they are not listed on Slide 11. Consequently, the subtraction cannot be calculated based on the content of Slide 11.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "actual_qa_request_id": "1d71ca0f929c4e6c8d270a42c9520930",
+          "actual_request_wire_sha256": "5232da2b33babf93154fe8fac0a6740e4eaba22d2dc8b58dab47abb40f8d5521",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 10,
+              "actual_png_sha256": "7e68a1e7b8d86d9d6720a43fec591a07ad0d49bda1174389f585231f87edb909",
+              "current_pdf_render_sha256": "7e68a1e7b8d86d9d6720a43fec591a07ad0d49bda1174389f585231f87edb909",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 11,
+              "actual_png_sha256": "ba79ef645d5ae43606287952f0770fc4134ebf33834e1617802b7b4bc2a654ae",
+              "current_pdf_render_sha256": "ba79ef645d5ae43606287952f0770fc4134ebf33834e1617802b7b4bc2a654ae",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 30,
+              "actual_png_sha256": "670f0b2629aba06e368d88e596a053f5ef4703ac1d67cabfd3d082f150db7f34",
+              "current_pdf_render_sha256": "670f0b2629aba06e368d88e596a053f5ef4703ac1d67cabfd3d082f150db7f34",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 36,
+              "actual_png_sha256": "1b4a7d3e43c03067fe53a12ff2610ee1225af450469dfccad0c606ce96b6efb0",
+              "current_pdf_render_sha256": "1b4a7d3e43c03067fe53a12ff2610ee1225af450469dfccad0c606ce96b6efb0",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 38,
+              "actual_png_sha256": "5b35412f9db0f119d7021d85ac6d5914bfe90e7c65d3b9902ac9f6aaf763a153",
+              "current_pdf_render_sha256": "5b35412f9db0f119d7021d85ac6d5914bfe90e7c65d3b9902ac9f6aaf763a153",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 65,
+              "actual_png_sha256": "061a23b799dd0fe45ea1d95f1881e180282db1b58f071c0d8f84a9e0faf2d302",
+              "current_pdf_render_sha256": "061a23b799dd0fe45ea1d95f1881e180282db1b58f071c0d8f84a9e0faf2d302",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 142,
+              "actual_png_sha256": "8526fc5f80a54fcfc159e6c357a767bbd9e866b2e3124d90ed3da439024afa1f",
+              "current_pdf_render_sha256": "8526fc5f80a54fcfc159e6c357a767bbd9e866b2e3124d90ed3da439024afa1f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 195,
+              "actual_png_sha256": "4a1adb629b31076ce41b5bba08bfc669124179328501859569778819048c252d",
+              "current_pdf_render_sha256": "4a1adb629b31076ce41b5bba08bfc669124179328501859569778819048c252d",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "shared_chart_page_number_binding",
+      "source_observation": "Physical PDF page 11 actual A and C2 QA images show a bar chart with Ability to get the data 24% and Concerns with the data 21%. C2 explicitly cites these values but calls the relevant image Slide 2 and says it is not slide 11; A computes 3%.",
+      "uncertainty": "PDF physical page, image ordinal and printed slide number are not interchangeable; shared positive evidence alone cannot isolate why outputs differ."
+    },
+    {
+      "sample_id": "mmlb-0308",
+      "question": "For the users with the safety approval of UL Listed and CSA , what is the tenth bullet point for safety?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "pdf_sha256": "a3dfbac95e5c99ea9aa9fb830bd5f338d3278c7df28a775bc314acedc22b20d5",
+      "pdf_page_count": 40,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.\n\n**Reasoning:**\n1.  **Location of Information:** The document summary indicates that the detailed safety warnings and list are located on **Page 24 and Page 25**.\n2.  **Analysis of Page 24:** On Page 24, under section **3.5.2 Safety**, there is a bulleted list of safety instructions. However, this list contains only **7 bullet points**.\n3.  **Missing Page:** The question asks for the **tenth** bullet point. Since the list on Page 24 ends at 7 points, the remaining points (including the 10th) must be on **Page 25**.\n4.  **Unavailable Content:** Although the retrieved pages list includes Page 25, the provided images do not show Page 25 (they show Page 23 and 24). Consequently, the content of Page 25 is not accessible to verify the 10th bullet point.\n5.  **Constraint:** Per instructions, I cannot request Page 25 again as it is already listed in the retrieved pages.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.\n\n**Reasoning:**\n1.  **Location of Information:** The document summary indicates that the detailed safety warnings and list are located on **Page 24 and Page 25**.\n2.  **Analysis of Page 24:** On Page 24, under section **3.5.2 Safety**, there is a bulleted list of safety instructions. However, this list contains only **7 bullet points**.\n3.  **Missing Page:** The question asks for the **tenth** bullet point. Since the list on Page 24 ends at 7 points, the remaining points (including the 10th) must be on **Page 25**.\n4.  **Unavailable Content:** Although the retrieved pages list includes Page 25, the provided images do not show Page 25 (they show Page 23 and 24). Consequently, the content of Page 25 is not accessible to verify the 10th bullet point.\n5.  **Constraint:** Per instructions, I cannot request Page 25 again as it is already listed in the retrieved pages.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            24,
+            25,
+            20,
+            38,
+            32
+          ],
+          "request_id": "de85e89d4fba4406b6d1a254f034bba1",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0308/de85e89d4fba4406b6d1a254f034bba1.request.json.gz",
+          "request_sha256": "2a7870ace809018ad7d6668a5148fd1de6a022342a1d682a7f9fe4923684fc42",
+          "response_sha256": "8e96f6092a3d729d5ea377d3cbb27bdedc966193b65c2dbef5f3a2d9c36242d9",
+          "image_sha256": [
+            "d98256215f7b8a7b544ce333028684fd6aadafa08a485e85c51ab90e8cbbed41",
+            "220b01fe37ba96708a790efe2ec6125f9eb05f8fceaea41df0ae921260fe0aab",
+            "282ffeb0f490cf85903e8bf63334a496fbc32a5b422619c4dec7f7c9b04d15ee",
+            "ea8e4a055d255be9addb906eadc3a65c88ef3d1c1d6063e3c5133f2afa663dca",
+            "4ff8a776d2e5a63652fd7cc43588c839cac6008df7092e6fbe1ad0ed992f0074"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "8fbd0fe587058e84c6fbb9d7602472d934dc9536b2f90eed3250c814d78fe77f",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "The tenth bullet point for safety does not exist. In section 3.5.2 \"Safety\" (found on page 24), which applies to the users with UL Listed and CSA safety approval mentioned in the preceding table, there are only seven bullet points listed.",
+          "status": "success",
+          "extraction": {
+            "answer": "The tenth bullet point for safety does not exist. In section 3.5.2 \"Safety\" (found on page 24), which applies to the users with UL Listed and CSA safety approval mentioned in the preceding table, there are only seven bullet points listed.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            1,
+            3,
+            19,
+            24,
+            25,
+            31,
+            32,
+            38
+          ],
+          "request_id": "95edffb570e64d99be678e3adb09e626",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0308/95edffb570e64d99be678e3adb09e626.request.json.gz",
+          "request_sha256": "2feaf0e93a554e3d28e97d5818ca3d5f174d2ebbaf7de514c7e92751e95b7644",
+          "response_sha256": "fa2de823eafe14bdc18adc88033fb3d5002b20b90e6df5a60cc7cd62fedc12c5",
+          "image_sha256": [
+            "569da0acb9ec84b93f0552c80ef7d74c3421d3446363dac2b9bb58340c422af9",
+            "41885f6e372ba5a12eb52e009f738fac716651f3e835faf8553646100e8d1179",
+            "298be5c7e04f3cd86eee10d0fa73dbbad755c79294dafd8a821034d43be3f8c5",
+            "d98256215f7b8a7b544ce333028684fd6aadafa08a485e85c51ab90e8cbbed41",
+            "220b01fe37ba96708a790efe2ec6125f9eb05f8fceaea41df0ae921260fe0aab",
+            "ede55f87f0fb1c2295fe122b680a8f0524349b530e60af700c25d95aa9386550",
+            "4ff8a776d2e5a63652fd7cc43588c839cac6008df7092e6fbe1ad0ed992f0074",
+            "ea8e4a055d255be9addb906eadc3a65c88ef3d1c1d6063e3c5133f2afa663dca"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "10718723773a03a79cdff163f274b819f1b4533772ec3ac09639f8cd48a79ae0",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "local_section_and_judge_ambiguity",
+      "source_observation": "Both actual QA wires contain physical 25 (printed 24): the UL/CSA table, section 3.5.2 Safety with seven bullets, followed by section 3.5.3. C2 correctly reports seven in that locally delimited section and says the tenth does not exist; its standing score is 0. A says image for physical 25 was unavailable, but that actual image is present in its request.",
+      "interpretation_limit": "Potential grading/interpretation ambiguity, not a validated hallucination; retain both original labels and do not infer a global audit.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0381",
+      "group": "multi",
+      "question": "How many quizzes are there in the entire course?",
+      "ground_truth": "6",
+      "annotated_evidence_pages": [
+        15,
+        16
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/f8d3a162ab9507e021d83dd109118b60.pdf",
+      "pdf_sha256": "f2eb17a3ad57b7cf547da596a67f71b00c00d4c7e93d03a5ad9ec2d16c5618dd",
+      "arms": {
+        "A": {
+          "answer": "There are 6 quizzes in the entire course.\n\nThis conclusion is based on the \"SUMMARY OF ALL KEY ASSIGNMENTS\" table found on pages 4 and 5 of the document. The table breaks down assignments by quarter:\n*   **Quarter 1:** Lists Quiz #1 and Quiz #2.\n*   **Quarter 2:** Lists Quiz #3 and Quiz #4.\n*   **Quarter 3:** Lists Quiz #5 and Quiz #6.\n\nSince the summary covers the entire course structure and the numbering ends at 6, the total count is 6.",
+          "qa_pages_in_order": [
+            1,
+            4,
+            7,
+            15,
+            16,
+            17
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "There are 6 quizzes in the entire course.\n\nThis conclusion is based on the \"SUMMARY OF ALL KEY ASSIGNMENTS\" table found on pages 4 and 5 of the document. The table breaks down assignments by quarter:\n*   **Quarter 1:** Lists Quiz #1 and Quiz #2.\n*   **Quarter 2:** Lists Quiz #3 and Quiz #4.\n*   **Quarter 3:** Lists Quiz #5 and Quiz #6.\n\nSince the summary covers the entire course structure and the numbering ends at 6, the total count is 6.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "6dde87f6c52b4992a9f3d647244f0239",
+          "actual_request_wire_sha256": "a3b274a4f4ab647d2d62afb2197c923d40217ea89dc764891910afe12db9e938",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 1,
+              "actual_png_sha256": "a40d8fb6e2e24657611a69d0d1fc0712f1a0ff1ff095647519709cfb328f8671",
+              "current_pdf_render_sha256": "a40d8fb6e2e24657611a69d0d1fc0712f1a0ff1ff095647519709cfb328f8671",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 4,
+              "actual_png_sha256": "e6e93d8e9e702bb06f4f515525cf3f2d936d2e766fd7e948d72c9371fce3fa73",
+              "current_pdf_render_sha256": "e6e93d8e9e702bb06f4f515525cf3f2d936d2e766fd7e948d72c9371fce3fa73",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 7,
+              "actual_png_sha256": "b470324982b4def55f00f405617baf3208ab3946cf66f66c8f9e776fe9045c8a",
+              "current_pdf_render_sha256": "b470324982b4def55f00f405617baf3208ab3946cf66f66c8f9e776fe9045c8a",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 15,
+              "actual_png_sha256": "88d00ca18c2e4f9162c0e77019a230b2524059545477df4db274a6d7b365defd",
+              "current_pdf_render_sha256": "88d00ca18c2e4f9162c0e77019a230b2524059545477df4db274a6d7b365defd",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 16,
+              "actual_png_sha256": "0680701244adc85070f87fa14d72308c69a6608ba51aa22e53751f5c56e5c71b",
+              "current_pdf_render_sha256": "0680701244adc85070f87fa14d72308c69a6608ba51aa22e53751f5c56e5c71b",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 17,
+              "actual_png_sha256": "848c36f5d8b792458ab1a71a113f94ad1e4c0bc9d839a0ff7e1162e94a6c40e3",
+              "current_pdf_render_sha256": "848c36f5d8b792458ab1a71a113f94ad1e4c0bc9d839a0ff7e1162e94a6c40e3",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "There are 4 quizzes in the entire course.\n\nThis conclusion is drawn from the \"Key Assignments\" sections for each unit and the \"Summary of All Key Assignments\" table found on page 7:\n*   **Quiz #1** covers Units 1 & 2.\n*   **Quiz #2** covers Units 3 & 4.\n*   **Quiz #3** covers Units 5 & 6.\n*   **Quiz #4** covers Units 7 & 8.",
+          "qa_pages_in_order": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            14,
+            15,
+            17
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "There are 4 quizzes in the entire course.\n\nThis conclusion is drawn from the \"Key Assignments\" sections for each unit and the \"Summary of All Key Assignments\" table found on page 7:\n*   **Quiz #1** covers Units 1 & 2.\n*   **Quiz #2** covers Units 3 & 4.\n*   **Quiz #3** covers Units 5 & 6.\n*   **Quiz #4** covers Units 7 & 8.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "ea441446be924c3aad205cec54464a34",
+          "actual_request_wire_sha256": "763108a81bd0a25bec57896eac256e4a65d7c923ea0e4e708d50aff69fe2faf0",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 1,
+              "actual_png_sha256": "a40d8fb6e2e24657611a69d0d1fc0712f1a0ff1ff095647519709cfb328f8671",
+              "current_pdf_render_sha256": "a40d8fb6e2e24657611a69d0d1fc0712f1a0ff1ff095647519709cfb328f8671",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 2,
+              "actual_png_sha256": "d73fb7905d63024e770d71152e93b0edda58783f6fbaec6f69fd9b8d1f3eeaba",
+              "current_pdf_render_sha256": "d73fb7905d63024e770d71152e93b0edda58783f6fbaec6f69fd9b8d1f3eeaba",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 3,
+              "actual_png_sha256": "0ce8b1f31ff3a5745494b4ff8ca899161c13c8034da46afa767662c5d5f71dd0",
+              "current_pdf_render_sha256": "0ce8b1f31ff3a5745494b4ff8ca899161c13c8034da46afa767662c5d5f71dd0",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 4,
+              "actual_png_sha256": "e6e93d8e9e702bb06f4f515525cf3f2d936d2e766fd7e948d72c9371fce3fa73",
+              "current_pdf_render_sha256": "e6e93d8e9e702bb06f4f515525cf3f2d936d2e766fd7e948d72c9371fce3fa73",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 6,
+              "actual_png_sha256": "551debe7c6779b59c0a32dee51c4cc5b7297c7e69f95fae543deafecae9f2937",
+              "current_pdf_render_sha256": "551debe7c6779b59c0a32dee51c4cc5b7297c7e69f95fae543deafecae9f2937",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 14,
+              "actual_png_sha256": "e0aca8a7c90150b9ad0a10d435e11ee91bb93864a1b95af361fde6eb55e93e54",
+              "current_pdf_render_sha256": "e0aca8a7c90150b9ad0a10d435e11ee91bb93864a1b95af361fde6eb55e93e54",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 15,
+              "actual_png_sha256": "88d00ca18c2e4f9162c0e77019a230b2524059545477df4db274a6d7b365defd",
+              "current_pdf_render_sha256": "88d00ca18c2e4f9162c0e77019a230b2524059545477df4db274a6d7b365defd",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 17,
+              "actual_png_sha256": "848c36f5d8b792458ab1a71a113f94ad1e4c0bc9d839a0ff7e1162e94a6c40e3",
+              "current_pdf_render_sha256": "848c36f5d8b792458ab1a71a113f94ad1e4c0bc9d839a0ff7e1162e94a6c40e3",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "cross_page_list_completeness",
+      "source_observation": "Both received physical page 15 listing Quiz 1 through 4; A also received physical page 16 listing Quiz 5 and 6, which C2 did not, and answers 6 while C2 answers 4.",
+      "uncertainty": "Page coverage is observational; neither a causal intervention nor a guarantee that all supporting evidence is restricted to these pages."
+    },
+    {
+      "sample_id": "mmlb-0427",
+      "question": "What types of insects appear in the PPT?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+      "pdf_sha256": "40a74d3fc5e73c81465206a4043c19b850daf66fc5617756f5894d25ad054b4b",
+      "pdf_page_count": 68,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question. While the presentation includes \"Insects\" as a category label on the Deep Learning Classifier diagram (visible on pages 21, 33, 34, 36, and 37), it does not specify or depict any particular types of insects. The document focuses on the general architecture of the classifier and the \"Cat vs Dog\" project, treating \"Insects\" as a broad class without detailing its specific members.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question. While the presentation includes \"Insects\" as a category label on the Deep Learning Classifier diagram (visible on pages 21, 33, 34, 36, and 37), it does not specify or depict any particular types of insects. The document focuses on the general architecture of the classifier and the \"Cat vs Dog\" project, treating \"Insects\" as a broad class without detailing its specific members.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            21,
+            33,
+            34,
+            36,
+            37
+          ],
+          "request_id": "711e20f884df49e8b65ba1f9f0836c2f",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0427/711e20f884df49e8b65ba1f9f0836c2f.request.json.gz",
+          "request_sha256": "746c697e46e84348f15f7033e860eaa8bb86d42eda6dfcd2f6164c288ca2e6e0",
+          "response_sha256": "71febd6ff2d6e3fd63b715972dc1f8e8bb3fda564f897873b9546614bd6f012d",
+          "image_sha256": [
+            "032ff394578041fea428742913f80d0585e79852c8127ae7dde55de5cf19b40a",
+            "0931112b74ec625143f2ccc9653ad30f6114214d4cf5c3565198cd3c523617fe",
+            "5a4a5cdf2d04021942876c0b46886d6ce21b23142bf0aae026a4cffef7a2bc6c",
+            "31e74ff80610c80cc7e836ab1719e547ddd6308b830d4943de25c9e597780fcb",
+            "0af4808a9bd911d2fca3347cfdfd39c804ec439b3b23395ad41e866c6be666cd"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "1d87747fe4246c9b0b185788a82cd9c7ffb48591be044a00d95d7a700842ad94",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "No types of insects appear in the PPT.\n\nWhile the word \"INSECTS\" is listed as a classification category on the side of the \"Deep Learning Classifier\" box in the diagrams (visible on pages 4 through 8), there are no actual images, illustrations, or photographs of insects included in the presentation. The only animals depicted are cats and dogs.",
+          "status": "success",
+          "extraction": {
+            "answer": "No types of insects appear in the PPT.\n\nWhile the word \"INSECTS\" is listed as a classification category on the side of the \"Deep Learning Classifier\" box in the diagrams (visible on pages 4 through 8), there are no actual images, illustrations, or photographs of insects included in the presentation. The only animals depicted are cats and dogs.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "new_http",
+          "pages_physical": [
+            2,
+            12,
+            17,
+            21,
+            33,
+            34,
+            36,
+            37
+          ],
+          "request_id": "db1482e31c4040acb7956ae6f6e7cdfa",
+          "request_path": "/home/yzx/doct/artifacts/T046/wire/mmlb-0427/db1482e31c4040acb7956ae6f6e7cdfa.request.json.gz",
+          "request_sha256": "12e4edf453fdfa16d81a00683824052db5d18e57e5e15c200718162266d61e79",
+          "response_sha256": "76e9af3ad41f57f70bf4b8d9598f431aeffa205cf31b1f89735ece8d837fe8b8",
+          "image_sha256": [
+            "01c178956a04cc6363fa4b4fa9a5d111bcc12654768d74cdb0bf96b62978939d",
+            "68453c0c5e6a196bc431f96f55442ac1e91e8531280473a3a78e68946d95d857",
+            "72dba328d8e33e676e857c0197d48e6a8a117d5ccb856edffd2a5034f25d48f8",
+            "032ff394578041fea428742913f80d0585e79852c8127ae7dde55de5cf19b40a",
+            "0931112b74ec625143f2ccc9653ad30f6114214d4cf5c3565198cd3c523617fe",
+            "5a4a5cdf2d04021942876c0b46886d6ce21b23142bf0aae026a4cffef7a2bc6c",
+            "31e74ff80610c80cc7e836ab1719e547ddd6308b830d4943de25c9e597780fcb",
+            "0af4808a9bd911d2fca3347cfdfd39c804ec439b3b23395ad41e866c6be666cd"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": null,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "440818a00e77a663057d73d36751750269251c6e228b11ae19f8ea1a59933d07",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "category_versus_global_absence",
+      "source_observation": "Actual physical 21, shared by both, contains an INSECTS classifier category but does not list insect species on that diagram. C2 says no insects appear anywhere; the shared diagram does not establish that claim for all 68 pages.",
+      "interpretation_limit": "A distinguishes the generic category from type; neither local page nor partial page set proves document-wide absence. Prior C2-vs-C review independently audited this case.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0467",
+      "group": "single",
+      "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+      "ground_truth": "Pb",
+      "annotated_evidence_pages": [
+        160
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/t480_ug_en.pdf",
+      "pdf_sha256": "ee0393dadb951a955032b56dc4ac1a0b34a1ad425814b9f301c1b8f483b5f675",
+      "arms": {
+        "A": {
+          "answer": "Based on the information provided in the document, specifically on **Page 160**, the chemical element in the hard disk that exceeds the limit requirements stipulated in the GB/T 26572 standard is **Lead (Pb)**.\n\n**Explanation:**\n*   **Table Reference:** Page 160 displays a table titled \"Names and Contents of Harmful Substances in Products\" (产品中有有害物质的名称及含量).\n*   **Component Identification:** In the row labeled \"硬盘\" (Hard Disk), there is an entry under the column \"铅 (Pb)\" (Lead).\n*   **Symbol Meaning:** The entry for Lead is marked with an **\"X\"**. The footnote below the table explicitly states: \"**X**: Indicates that the content of the harmful substance in at least one homogeneous material of the component exceeds the limit requirement specified in the GB/T 26572 standard.\"\n*   **Conclusion:** Since the Hard Disk row has an \"X\" only under the Lead column and \"O\" (indicating compliance) under all other columns (Mercury, Cadmium, etc.), Lead is the specific element exceeding the limit.",
+          "qa_pages_in_order": [
+            160,
+            161,
+            17
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "Based on the information provided in the document, specifically on **Page 160**, the chemical element in the hard disk that exceeds the limit requirements stipulated in the GB/T 26572 standard is **Lead (Pb)**.\n\n**Explanation:**\n*   **Table Reference:** Page 160 displays a table titled \"Names and Contents of Harmful Substances in Products\" (产品中有有害物质的名称及含量).\n*   **Component Identification:** In the row labeled \"硬盘\" (Hard Disk), there is an entry under the column \"铅 (Pb)\" (Lead).\n*   **Symbol Meaning:** The entry for Lead is marked with an **\"X\"**. The footnote below the table explicitly states: \"**X**: Indicates that the content of the harmful substance in at least one homogeneous material of the component exceeds the limit requirement specified in the GB/T 26572 standard.\"\n*   **Conclusion:** Since the Hard Disk row has an \"X\" only under the Lead column and \"O\" (indicating compliance) under all other columns (Mercury, Cadmium, etc.), Lead is the specific element exceeding the limit.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "4069d0ae1d1b42f5a5d376149469e69a",
+          "actual_request_wire_sha256": "132d938e3b6fc274894d1ed8285ecc7f30c708ac2fbc933c571e829c858167d6",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 160,
+              "actual_png_sha256": "49e5e536da7b5dc62de648f2c2ad2801ecc14ff1d20d397938f29031e03b01e1",
+              "current_pdf_render_sha256": "49e5e536da7b5dc62de648f2c2ad2801ecc14ff1d20d397938f29031e03b01e1",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 161,
+              "actual_png_sha256": "cccbc96c667b07e7e7b63c2e9c03bbc5b591ea8ef445afcabe2b232e5558ab3e",
+              "current_pdf_render_sha256": "cccbc96c667b07e7e7b63c2e9c03bbc5b591ea8ef445afcabe2b232e5558ab3e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 17,
+              "actual_png_sha256": "002f0b0e466169161db6de965b368a5be727ff7ccceb5ea64ada6ee5bc9d18a2",
+              "current_pdf_render_sha256": "002f0b0e466169161db6de965b368a5be727ff7ccceb5ea64ada6ee5bc9d18a2",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "",
+          "qa_pages_in_order": [
+            30,
+            72,
+            73,
+            76,
+            89,
+            100,
+            112,
+            126
+          ],
+          "execution_status": "failed",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "",
+            "reason": "navigation_only",
+            "repair": null,
+            "response_type": "missing_terminal",
+            "status": "missing_terminal"
+          },
+          "actual_qa_request_id": "d15382436ee9416fa6676a455e60afcc",
+          "actual_request_wire_sha256": "ee76a617081b887619838cdd7eb6f77ed4f77b03ffbc7c1dc3b492f108056bf8",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 30,
+              "actual_png_sha256": "6d8202d50b25f8b3881dc40af67eed73d19456b2ac695de1e9e1db7d33e1ce94",
+              "current_pdf_render_sha256": "6d8202d50b25f8b3881dc40af67eed73d19456b2ac695de1e9e1db7d33e1ce94",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 72,
+              "actual_png_sha256": "71891cacbee45bee3b9d2f3fe5f1c947663c5b07978847ef6b26bf4444197448",
+              "current_pdf_render_sha256": "71891cacbee45bee3b9d2f3fe5f1c947663c5b07978847ef6b26bf4444197448",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 73,
+              "actual_png_sha256": "f65448c2f812642493f31db11912535a8a051cd1f7a2b24b0f3caaec265b01b2",
+              "current_pdf_render_sha256": "f65448c2f812642493f31db11912535a8a051cd1f7a2b24b0f3caaec265b01b2",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 76,
+              "actual_png_sha256": "926e47722a408d04d82c60f2a6f5c1c910947ba0fc9f87eec0c1c441b5434adc",
+              "current_pdf_render_sha256": "926e47722a408d04d82c60f2a6f5c1c910947ba0fc9f87eec0c1c441b5434adc",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 89,
+              "actual_png_sha256": "6df4900e48a3b3769d53fe010d21ad5664b4e97436eed6a50c3bad853b41f175",
+              "current_pdf_render_sha256": "6df4900e48a3b3769d53fe010d21ad5664b4e97436eed6a50c3bad853b41f175",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 100,
+              "actual_png_sha256": "b504d8fdb310f2840e7bfc8be9af30ac201628a9908c2c2d4b286135463055a7",
+              "current_pdf_render_sha256": "b504d8fdb310f2840e7bfc8be9af30ac201628a9908c2c2d4b286135463055a7",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 112,
+              "actual_png_sha256": "9b1a2848ff121b9d94189f02cdefeaafaf5691e4425563e5ea088bb5be074298",
+              "current_pdf_render_sha256": "9b1a2848ff121b9d94189f02cdefeaafaf5691e4425563e5ea088bb5be074298",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 126,
+              "actual_png_sha256": "c930daf826e0b74fe44f5ca93362e233d5463ec440b68e9720928f676cea607d",
+              "current_pdf_render_sha256": "c930daf826e0b74fe44f5ca93362e233d5463ec440b68e9720928f676cea607d",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "reader_missing_terminal_and_different_pages",
+      "source_observation": "A actually received physical page 160, whose Chinese hazardous-substance table and legend mark hard disk Pb with X; C2 received none of annotated page 160 and its response ends navigation_only, without a terminal answer.",
+      "uncertainty": "The observed failure is a missing terminal result; missing annotated support is a separate observation and cannot alone establish the failure mechanism."
+    },
+    {
+      "sample_id": "mmlb-0548",
+      "question": "What's the AP50 value of DETR without L1 loss and without GIoU loss on the COCO validation set?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2005.12872v3.pdf",
+      "pdf_sha256": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d",
+      "pdf_page_count": 26,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question. While Table 4 on Page 13 presents an ablation study on the effect of loss components, it only includes rows for the baseline (using both L1 and GIoU), using L1 alone, and using GIoU alone. There is no row or data point provided for the configuration where both L1 and GIoU losses are removed.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question. While Table 4 on Page 13 presents an ablation study on the effect of loss components, it only includes rows for the baseline (using both L1 and GIoU), using L1 alone, and using GIoU alone. There is no row or data point provided for the configuration where both L1 and GIoU losses are removed.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            9,
+            13,
+            8,
+            21
+          ],
+          "request_id": "603af02feaa445beb4b6bfad89e64157",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0548/603af02feaa445beb4b6bfad89e64157.request.json.gz",
+          "request_sha256": "ce82ea65029a8efb3d42533ff102a1cac756b110607741f37c8dd6ea36f7f989",
+          "response_sha256": "6ead61878833e8b3de078e2bd15058ec8eb8148a8ae41b76f6cd11b83a40a374",
+          "image_sha256": [
+            "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a",
+            "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4",
+            "42a6560211180423e92f96efc55564adc631955c5236ed9628c9df077773d06b",
+            "4cd5672c63294f4e1cc5d2c423e7f167f53bfc8ab99355007f03f3db98ad26f1"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "c2e61c54865ea9d45e61800d83b857dc40ad99e35576df510c83a41d66f6bcb6",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "According to Table 4 on page 13, which details the effect of loss components on AP, the AP50 value for the DETR model without L1 loss and without GIoU loss is **57.3**.\n\nThe table presents ablation studies where checkmarks indicate the loss components that are turned off. The first row shows the configuration where both $\\ell_1$ and GIoU losses are turned off (indicated by checkmarks in both columns), resulting in an AP50 of 57.3. This is compared against the baseline model (last row) which uses both losses and achieves an AP50 of 61.6.",
+          "status": "success",
+          "extraction": {
+            "answer": "According to Table 4 on page 13, which details the effect of loss components on AP, the AP50 value for the DETR model without L1 loss and without GIoU loss is **57.3**.\n\nThe table presents ablation studies where checkmarks indicate the loss components that are turned off. The first row shows the configuration where both $\\ell_1$ and GIoU losses are turned off (indicated by checkmarks in both columns), resulting in an AP50 of 57.3. This is compared against the baseline model (last row) which uses both losses and achieves an AP50 of 61.6.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            17,
+            23
+          ],
+          "request_id": "dfb09c28227e49648481020e6bc6d35d",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0548/dfb09c28227e49648481020e6bc6d35d.request.json.gz",
+          "request_sha256": "53e75ec797ad47e40cb17e03f4e1cc03a1564b711b216c250c5ab2f222fad345",
+          "response_sha256": "7e84727d033252f207c627b5f3192cad35fb46bf7ba4f9062cdcb7cd77bcfd8e",
+          "image_sha256": [
+            "42a6560211180423e92f96efc55564adc631955c5236ed9628c9df077773d06b",
+            "74fa7b18be0b8d12160a71fafc6d2e83f22c32bf43002a8acaed035227d0cb8a",
+            "e83d680689620ad29515d08afe85d96a98f6e85ca58423297ac8f6265e84e8ae",
+            "a0b794a07364b2275fffab24f40a2c0d3ece338b4dea0c33a64b6a7607893786",
+            "5c05c90e2852f6a50c65d9856af474db5020b4a4f74c5425c0c62ac460a81feb",
+            "133f113a66590080826922d809ff787a2bff2bb664c20f7f32344cb5957c02a4",
+            "a4b7105f23f175b8034605c77d90bd64d0c0b3653edb700e02840b5e2fd68b20",
+            "f41d3b9a7391a66a448935ec7d9d298c244a592cf9bedcde671e04b2820dfb0e"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "87df7fed76c8e50b08ea60aecf2dc7c54460365105d5a28bfc4ef79cbaf2193a",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "table_binding",
+      "source_observation": "Both actual QA wires contain physical 13, Table 4. Its first row has checks for class and L1, with GIoU blank, AP50 57.3; the final row has checks for all three. The caption says the last-row baseline uses both losses. C2 describes checks as losses turned off and maps 57.3 to absence of both losses.",
+      "interpretation_limit": "The visible table contradicts that row interpretation locally; it does not by itself exclude an unexamined result elsewhere in the paper.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0568",
+      "group": "single",
+      "question": "What is the percentage difference between the sum of women who have received a STEM degree and are employed in their field, and the sum of men with the same status in the survey of Pew Research Center, January 2018?",
+      "ground_truth": "15%",
+      "annotated_evidence_pages": [
+        44
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/PS_2018.01.09_STEM_FINAL.pdf",
+      "pdf_sha256": "6fff1e95a1b944a416a0b4e5d9d4112b9716106cfdd16c3b2b21d9bca8b6bafa",
+      "arms": {
+        "A": {
+          "answer": "Based on the provided document pages, specifically the table on Page 18 and the chart on Page 44, the percentage difference between the sum of women and men with STEM degrees who are employed in their field can be calculated by summing the retention rates for the specific majors listed (Health professions, Computer, Engineering, Math, Life sciences, and Physical sciences).\n\nAccording to the data:\n**Men's retention rates in their field:**\n*   Health professions: 61%\n*   Computer: 53%\n*   Engineering: 30%\n*   Math: 5%\n*   Life sciences: 5%\n*   Physical sciences: 10%\n*   **Sum for Men:** 61 + 53 + 30 + 5 + 5 + 10 = **164**\n\n**Women's retention rates in their field:**\n*   Health professions: 69%\n*   Computer: 38%\n*   Engineering: 24%\n*   Math: 5%\n*   Life sciences: 5%\n*   Physical sciences: 8%\n*   **Sum for Women:** 69 + 38 + 24 + 5 + 5 + 8 = **149**\n\nThe difference between the sum of men's percentages and the sum of women's percentages is 164 - 149 = **15**.\n\n(Note: While the document also states that overall, 56% of men and 49% of women work in a STEM occupation, the question specifically asks for those employed in \"their field,\" which corresponds to the specific major retention rates detailed in the table and chart.)",
+          "qa_pages_in_order": [
+            18,
+            44,
+            66
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "Based on the provided document pages, specifically the table on Page 18 and the chart on Page 44, the percentage difference between the sum of women and men with STEM degrees who are employed in their field can be calculated by summing the retention rates for the specific majors listed (Health professions, Computer, Engineering, Math, Life sciences, and Physical sciences).\n\nAccording to the data:\n**Men's retention rates in their field:**\n*   Health professions: 61%\n*   Computer: 53%\n*   Engineering: 30%\n*   Math: 5%\n*   Life sciences: 5%\n*   Physical sciences: 10%\n*   **Sum for Men:** 61 + 53 + 30 + 5 + 5 + 10 = **164**\n\n**Women's retention rates in their field:**\n*   Health professions: 69%\n*   Computer: 38%\n*   Engineering: 24%\n*   Math: 5%\n*   Life sciences: 5%\n*   Physical sciences: 8%\n*   **Sum for Women:** 69 + 38 + 24 + 5 + 5 + 8 = **149**\n\nThe difference between the sum of men's percentages and the sum of women's percentages is 164 - 149 = **15**.\n\n(Note: While the document also states that overall, 56% of men and 49% of women work in a STEM occupation, the question specifically asks for those employed in \"their field,\" which corresponds to the specific major retention rates detailed in the table and chart.)",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "7ba51a56622549688fb3a68b9e384a55",
+          "actual_request_wire_sha256": "5886c9d14ca09e466009d98c3a2e85e326c2e9418ffaaa341bb58e98a2d02d17",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 18,
+              "actual_png_sha256": "e55f5c4f94997261e3aad867d968b072615e5fece7db237ebcf395c392a42d29",
+              "current_pdf_render_sha256": "e55f5c4f94997261e3aad867d968b072615e5fece7db237ebcf395c392a42d29",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 44,
+              "actual_png_sha256": "b67f0e7fdd565686c8a0be0cbdfbbbcc465d0f4edfd2701258f9c0076162fa66",
+              "current_pdf_render_sha256": "b67f0e7fdd565686c8a0be0cbdfbbbcc465d0f4edfd2701258f9c0076162fa66",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 66,
+              "actual_png_sha256": "80904c90674481fe4d326b7229070e5bb49f76572f90ef1d211d4e1038cd8d05",
+              "current_pdf_render_sha256": "80904c90674481fe4d326b7229070e5bb49f76572f90ef1d211d4e1038cd8d05",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "Based on the data provided in the tables on pages 18 and 44, specifically under the column \"Job in field of their degree\" (or \"% employed in job related to bachelor's degree field\"), we can calculate the sums for men and women across the listed STEM majors.\n\n**Data Extraction:**\n*   **Men's percentages employed in their field:**\n    *   Health professions: 61%\n    *   Computer: 53%\n    *   Engineering: 30%\n    *   Math: 5%\n    *   Life sciences: 5%\n    *   Physical sciences: 10%\n    *   **Sum for Men:** 61 + 53 + 30 + 5 + 5 + 10 = **164**\n\n*   **Women's percentages employed in their field:**\n    *   Health professions: 69%\n    *   Computer: 38%\n    *   Engineering: 24%\n    *   Math: 5%\n    *   Life sciences: 5%\n    *   Physical sciences: 8%\n    *   **Sum for Women:** 69 + 38 + 24 + 5 + 5 + 8 = **149**\n\n**Calculation:**\n*   The difference between the sums is 164 - 149 = **15 percentage points**.\n*   The percentage difference (relative difference) is calculated as: $|164 - 149| / ((164 + 149) / 2) \\times 100 \\approx$ **9.6%**.\n\nTherefore, the sum of the percentages for men is 164, and for women is 149. The percentage difference between these sums is approximately **9.6%** (or a difference of 15 percentage points).",
+          "qa_pages_in_order": [
+            1,
+            9,
+            18,
+            31,
+            44,
+            49,
+            59,
+            63
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "Based on the data provided in the tables on pages 18 and 44, specifically under the column \"Job in field of their degree\" (or \"% employed in job related to bachelor's degree field\"), we can calculate the sums for men and women across the listed STEM majors.\n\n**Data Extraction:**\n*   **Men's percentages employed in their field:**\n    *   Health professions: 61%\n    *   Computer: 53%\n    *   Engineering: 30%\n    *   Math: 5%\n    *   Life sciences: 5%\n    *   Physical sciences: 10%\n    *   **Sum for Men:** 61 + 53 + 30 + 5 + 5 + 10 = **164**\n\n*   **Women's percentages employed in their field:**\n    *   Health professions: 69%\n    *   Computer: 38%\n    *   Engineering: 24%\n    *   Math: 5%\n    *   Life sciences: 5%\n    *   Physical sciences: 8%\n    *   **Sum for Women:** 69 + 38 + 24 + 5 + 5 + 8 = **149**\n\n**Calculation:**\n*   The difference between the sums is 164 - 149 = **15 percentage points**.\n*   The percentage difference (relative difference) is calculated as: $|164 - 149| / ((164 + 149) / 2) \\times 100 \\approx$ **9.6%**.\n\nTherefore, the sum of the percentages for men is 164, and for women is 149. The percentage difference between these sums is approximately **9.6%** (or a difference of 15 percentage points).",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "d69aefc2ac974ed98ea96e259047c150",
+          "actual_request_wire_sha256": "4a04ff75036e9244eeabbd383eef03627c3f61efd49519b8190c0b1666893e28",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 1,
+              "actual_png_sha256": "de2db10a3951a2443f5571748351efd632e0e3d3b8b7c6882c3740f523cf0155",
+              "current_pdf_render_sha256": "de2db10a3951a2443f5571748351efd632e0e3d3b8b7c6882c3740f523cf0155",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 9,
+              "actual_png_sha256": "51b3ccd246ec474b9e9cfcf487b34b756b893ab4b5d7f69070827a601690e0b5",
+              "current_pdf_render_sha256": "51b3ccd246ec474b9e9cfcf487b34b756b893ab4b5d7f69070827a601690e0b5",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 18,
+              "actual_png_sha256": "e55f5c4f94997261e3aad867d968b072615e5fece7db237ebcf395c392a42d29",
+              "current_pdf_render_sha256": "e55f5c4f94997261e3aad867d968b072615e5fece7db237ebcf395c392a42d29",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 31,
+              "actual_png_sha256": "e6a423c9892e44c0ee1459795d573ba967f84b862be3ed376e89c6d5e7e7fe93",
+              "current_pdf_render_sha256": "e6a423c9892e44c0ee1459795d573ba967f84b862be3ed376e89c6d5e7e7fe93",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 44,
+              "actual_png_sha256": "b67f0e7fdd565686c8a0be0cbdfbbbcc465d0f4edfd2701258f9c0076162fa66",
+              "current_pdf_render_sha256": "b67f0e7fdd565686c8a0be0cbdfbbbcc465d0f4edfd2701258f9c0076162fa66",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 49,
+              "actual_png_sha256": "f3515a85e37ffa3249e296c5623e95bb210ac266b102d8c29975e2064af271a1",
+              "current_pdf_render_sha256": "f3515a85e37ffa3249e296c5623e95bb210ac266b102d8c29975e2064af271a1",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 59,
+              "actual_png_sha256": "ca28d3b54b22eae232ef751f02607651439cc6a70eea36bf09d3515dd919ab1c",
+              "current_pdf_render_sha256": "ca28d3b54b22eae232ef751f02607651439cc6a70eea36bf09d3515dd919ab1c",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 63,
+              "actual_png_sha256": "b93a76e4bac5de55f112348a62c209f48b76b3eee03e1acbad0cf272e4f0edae",
+              "current_pdf_render_sha256": "b93a76e4bac5de55f112348a62c209f48b76b3eee03e1acbad0cf272e4f0edae",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "shared_chart_response_and_evaluation_ambiguity",
+      "source_observation": "Both received physical page 44 chart. Both calculate sums 164 and 149 and a difference of 15 percentage points; C2 also adds a relative percentage difference around 9.6% and foregrounds that in its conclusion. Standing judge marks A 1 and C2 0.",
+      "uncertainty": "C2 includes the benchmark answer 15 as well as another interpretation; ambiguous wording and mixed response make this a grading/answer-format ambiguity, not proof that C2 lacked information."
+    },
+    {
+      "sample_id": "mmlb-0624",
+      "question": "What is the utility derived from each hot dog that the boy is eating in the picture in slide 6?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "pdf_sha256": "964fc4748a7698dd5af398a714f97cf430ff93f8646b75021c43bfb392fae870",
+      "pdf_page_count": 48,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.\n\nBased on the provided images and document summary:\n- **Slide 6** (the first image provided) features a girl stretching on a field and discusses \"Focus, enjoyment, and outcomes\" related to sports practice. It does not contain any information about hot dogs or utility.\n- **Slide 4** (the second image provided) contains a table detailing the \"Utility from Each Hot Dog\" (ranging from +10 to -10), but the accompanying image shows a girl, not a boy.\n- **Slide 5** (the third image provided) shows a man (Joey Chestnut) eating hot dogs and includes utility data, but this is not Slide 6.\n\nThere is no slide in the document that depicts a boy eating hot dogs. Consequently, there is no data available for the specific scenario described in the question.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.\n\nBased on the provided images and document summary:\n- **Slide 6** (the first image provided) features a girl stretching on a field and discusses \"Focus, enjoyment, and outcomes\" related to sports practice. It does not contain any information about hot dogs or utility.\n- **Slide 4** (the second image provided) contains a table detailing the \"Utility from Each Hot Dog\" (ranging from +10 to -10), but the accompanying image shows a girl, not a boy.\n- **Slide 5** (the third image provided) shows a man (Joey Chestnut) eating hot dogs and includes utility data, but this is not Slide 6.\n\nThere is no slide in the document that depicts a boy eating hot dogs. Consequently, there is no data available for the specific scenario described in the question.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            6,
+            4,
+            5
+          ],
+          "request_id": "74aba3a6c4564409828acc1e6318281d",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0624/74aba3a6c4564409828acc1e6318281d.request.json.gz",
+          "request_sha256": "48b5d44f2e77e47e2454c9fc55bfcc3502657a49ba61070a0981b5d5bbbaa76b",
+          "response_sha256": "4d290a9150791e5d98550669e3fc8ef629385784353fd548e342665021518093",
+          "image_sha256": [
+            "7075dc77085d8c8ed78f6862373188e1037227a8ac7bbb8b380f7c2a63436327",
+            "f274e03c2bc228f117f65999c62e6715e7f1e5aef75b00866c19285011422f05",
+            "cf3839bc8b13ff1de459cd192979e7a21d0a81260a86ccc5cd6e082ddf2a5158"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "719d56902b493185c5c3a805ebd1754aa8f264237defb0894e2219085002d899",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "The document does not contain a picture of a boy eating a hot dog in slide 6. However, **slide 2** (Page 4) contains a picture of a child eating a hot dog and a table detailing the utility derived from each hot dog consumed.\n\nAccording to the table in slide 2, the utility derived from each hot dog is:\n*   **1st Hot Dog:** +10\n*   **2nd Hot Dog:** +4\n*   **3rd Hot Dog:** 0\n*   **4th Hot Dog:** -1\n*   **5th Hot Dog:** -4\n*   **6th Hot Dog:** -10\n\n(Note: The child in the picture appears to be a girl, and the slide number is 2, not 6.)",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain a picture of a boy eating a hot dog in slide 6. However, **slide 2** (Page 4) contains a picture of a child eating a hot dog and a table detailing the utility derived from each hot dog consumed.\n\nAccording to the table in slide 2, the utility derived from each hot dog is:\n*   **1st Hot Dog:** +10\n*   **2nd Hot Dog:** +4\n*   **3rd Hot Dog:** 0\n*   **4th Hot Dog:** -1\n*   **5th Hot Dog:** -4\n*   **6th Hot Dog:** -10\n\n(Note: The child in the picture appears to be a girl, and the slide number is 2, not 6.)",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "new_http",
+          "pages_physical": [
+            3,
+            4,
+            5,
+            6,
+            34,
+            36,
+            40,
+            42
+          ],
+          "request_id": "1a55cede8a0646cea7305a82a73e4fda",
+          "request_path": "/home/yzx/doct/artifacts/T046/wire/mmlb-0624/1a55cede8a0646cea7305a82a73e4fda.request.json.gz",
+          "request_sha256": "e234ec72415e35f65d8cfc3985bfff8d1e89206ab095faac5dee771f9de5b1fb",
+          "response_sha256": "ff5a402ace96044d2c85b41be2c11dabb914f6bf42e336e847fc63fe7f4cade8",
+          "image_sha256": [
+            "6383278bdd8c41dd2925e8b100798d064bb0c5656545bb099b346e2238654de4",
+            "f274e03c2bc228f117f65999c62e6715e7f1e5aef75b00866c19285011422f05",
+            "cf3839bc8b13ff1de459cd192979e7a21d0a81260a86ccc5cd6e082ddf2a5158",
+            "7075dc77085d8c8ed78f6862373188e1037227a8ac7bbb8b380f7c2a63436327",
+            "83eb76d5a061ef3b709b2f2f1992638801e682b2553a70b407c9a6ad3c46f324",
+            "2fd707612ce46f76ccc8ea6b282ae44c13bd48b7a5e77e6bb262144763c24803",
+            "aafdb2cee7ef7e33e2e9b78dfecc0c1fde34f9a9b987f4052517a1b67334bbcf",
+            "50d82f99b1741623818438044042370af9d27710e5180497a3d156458d24d928"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": null,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "8df1e88d2d0befb3e7c1fbc0563b5eeb6aeabb66dcb0b042862f5407ac5f51b6",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "page_object_and_grade_ambiguity",
+      "source_observation": "Actual physical 4 shows the hot-dog utility table and a child; physical 6 shows a child stretching and no hot-dog table. Both arms saw physical 4 and 6. C2 explicitly acknowledges that the slide-6 premise is not met but then gives physical-4 values; A similarly says no matching slide and asserts a gender and document-wide absence.",
+      "interpretation_limit": "Question says slide 6, while source imagery has physical/slide numbering uncertainty; gender is appearance-based and global claims unverified. The C2 response includes a premise rejection and extraneous values, so standing grading distinction should not be overinterpreted.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0664",
+      "group": "multi",
+      "question": "In the two styles shown in the \"Parts and Features\" section, are both styles have the egg bin in the picture? Directly answer 'yes' or 'no'.",
+      "ground_truth": "Yes",
+      "annotated_evidence_pages": [
+        5,
+        6
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/owners-manual-2170416.pdf",
+      "pdf_sha256": "91e70aaf49192b4deb640154a50d0b14976c831be11a7f858f9e953a761b8681",
+      "arms": {
+        "A": {
+          "answer": "Yes. Based on the \"Parts and Features\" section shown in the provided images (specifically the diagrams for Style 1 on page 4 and Style 2 on page 5), both illustrations explicitly label and depict an \"Egg bin\" as part of the refrigerator's interior features.",
+          "qa_pages_in_order": [
+            5,
+            6,
+            2
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "Yes. Based on the \"Parts and Features\" section shown in the provided images (specifically the diagrams for Style 1 on page 4 and Style 2 on page 5), both illustrations explicitly label and depict an \"Egg bin\" as part of the refrigerator's interior features.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "49457cdd3c5d4861873082dd2fb8acff",
+          "actual_request_wire_sha256": "53cc6170459b193e4ccb6ece94fd469af4bad2a2b0e0f8d97e36ca918b772db2",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 5,
+              "actual_png_sha256": "9f11d60ab9e0b25dd38563c2d88fcb922c9327603f4db0a71bff0365875ae9a7",
+              "current_pdf_render_sha256": "9f11d60ab9e0b25dd38563c2d88fcb922c9327603f4db0a71bff0365875ae9a7",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 6,
+              "actual_png_sha256": "761ba8c41833f27afaf474c61a307d63b1fd233e880afcb9c5f90ab82cadd162",
+              "current_pdf_render_sha256": "761ba8c41833f27afaf474c61a307d63b1fd233e880afcb9c5f90ab82cadd162",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 2,
+              "actual_png_sha256": "8b66c2af6a3fe729e97471f1f317ec09dba427bde2e02465ec92b383e9c3868b",
+              "current_pdf_render_sha256": "8b66c2af6a3fe729e97471f1f317ec09dba427bde2e02465ec92b383e9c3868b",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "The document does not contain the information needed to answer this question. While the \"Parts and Features\" section (pages 4-5) is indicated to show two styles, and the diagram for \"Style 1\" on page 4 clearly shows an egg bin, the diagram for \"Style 2\" (which should be on page 5) is not included in the provided images. Therefore, it is impossible to determine if both styles have an egg bin.",
+          "qa_pages_in_order": [
+            1,
+            2,
+            5,
+            13,
+            16,
+            22,
+            23,
+            26
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "The document does not contain the information needed to answer this question. While the \"Parts and Features\" section (pages 4-5) is indicated to show two styles, and the diagram for \"Style 1\" on page 4 clearly shows an egg bin, the diagram for \"Style 2\" (which should be on page 5) is not included in the provided images. Therefore, it is impossible to determine if both styles have an egg bin.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "actual_qa_request_id": "c98329b893e740858b7ce3664636cc08",
+          "actual_request_wire_sha256": "1dc0abc7a2db342ca256776151da1210f1231d197180b5d036f40101ebb33529",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 1,
+              "actual_png_sha256": "f6bb90b0fa3ffe30f2e7a7e42b24f2e5c37b531894d64b32c6a773c3d9e36b8e",
+              "current_pdf_render_sha256": "f6bb90b0fa3ffe30f2e7a7e42b24f2e5c37b531894d64b32c6a773c3d9e36b8e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 2,
+              "actual_png_sha256": "8b66c2af6a3fe729e97471f1f317ec09dba427bde2e02465ec92b383e9c3868b",
+              "current_pdf_render_sha256": "8b66c2af6a3fe729e97471f1f317ec09dba427bde2e02465ec92b383e9c3868b",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 5,
+              "actual_png_sha256": "9f11d60ab9e0b25dd38563c2d88fcb922c9327603f4db0a71bff0365875ae9a7",
+              "current_pdf_render_sha256": "9f11d60ab9e0b25dd38563c2d88fcb922c9327603f4db0a71bff0365875ae9a7",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 13,
+              "actual_png_sha256": "b76412afb4bf2bdd1122fe095c19b92d865ebdb440ea97f21e07c4544876fafd",
+              "current_pdf_render_sha256": "b76412afb4bf2bdd1122fe095c19b92d865ebdb440ea97f21e07c4544876fafd",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 16,
+              "actual_png_sha256": "e9949cc4ead8f45d6bd6275e298b1822c7ed6ec583d4d48283ddf77ddc4b9a56",
+              "current_pdf_render_sha256": "e9949cc4ead8f45d6bd6275e298b1822c7ed6ec583d4d48283ddf77ddc4b9a56",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 22,
+              "actual_png_sha256": "52e5fadc7a2cc4d124cbe207c3e5cbefd0ef7d3b41894098636c75eb896fffd6",
+              "current_pdf_render_sha256": "52e5fadc7a2cc4d124cbe207c3e5cbefd0ef7d3b41894098636c75eb896fffd6",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 23,
+              "actual_png_sha256": "58bd2e0fe123411b99881508ff7c97937b61fe21a4fe758ec0b137ad688c5718",
+              "current_pdf_render_sha256": "58bd2e0fe123411b99881508ff7c97937b61fe21a4fe758ec0b137ad688c5718",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 26,
+              "actual_png_sha256": "a0e848107328eca6f9859ef1a51798fbf080cd2e4079d7620fd8ac6968eabdaf",
+              "current_pdf_render_sha256": "a0e848107328eca6f9859ef1a51798fbf080cd2e4079d7620fd8ac6968eabdaf",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "cross_page_visual_evidence_unseen",
+      "source_observation": "A received physical pages 5 and 6; actual page 6 image labels Style 2 Egg bin, while page 5 shows Style 1. C2 received page 5 but not page 6 and explicitly says it cannot see Style 2.",
+      "uncertainty": "Printed page 5 is physical PDF page 6; observed context difference does not prove the retrieval component alone caused the answer difference."
+    },
+    {
+      "sample_id": "mmlb-0670",
+      "question": "What is the central component of the table at page 17?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "pdf_sha256": "185095809183fcc58ed8dee7eac4da1011e042639ffa1bf1bdd817ed5049e4a0",
+      "pdf_page_count": 28,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question. The document summary explicitly states that page 17 is a text-heavy page detailing strategic partnerships and does not contain a table. The only tables or timelines present in the document are located on pages 11 and 12.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question. The document summary explicitly states that page 17 is a text-heavy page detailing strategic partnerships and does not contain a table. The only tables or timelines present in the document are located on pages 11 and 12.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            14,
+            15,
+            17
+          ],
+          "request_id": "85fcee8c68404551802875aee5364735",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0670/85fcee8c68404551802875aee5364735.request.json.gz",
+          "request_sha256": "5a20d4e6478cf92849572d433a3f078abd4c3763eff62a477a5e9ce2d9c4da39",
+          "response_sha256": "6f1a904e6958c727d317b69c8abac9ee7dcb6f030ba9108d1d7f39b63bb0aeba",
+          "image_sha256": [
+            "2a35c333d6044f61ff87770a3c65e41279037020066b5d9245e6723ed3a281ce",
+            "c77cb33cba52f5e84714d3cf81b0851941239409cca6e9b3ae1bb469e7fe9208",
+            "1f4c4758e98df2ab139478d3d02203f4ae6cb67bc5ab96f8d2eed9e2495744d9"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "efc33705f1cbb2cb6a5501c77fcd9ad22bbd87395e804f0d320c1321383341ed",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "The central component of the diagram on page 17 is the **Elastic Compute Service**.\n\nAlthough the question refers to it as a \"table,\" the visual element on page 17 is a diagram illustrating Alibaba Cloud's products and services. At the center of this diagram is a cloud icon labeled \"Elastic Compute Service,\" which connects to surrounding components such as Block Storage, Instance Types, Images, Bandwidth, Snapshots, and Security Groups.",
+          "status": "success",
+          "extraction": {
+            "answer": "The central component of the diagram on page 17 is the **Elastic Compute Service**.\n\nAlthough the question refers to it as a \"table,\" the visual element on page 17 is a diagram illustrating Alibaba Cloud's products and services. At the center of this diagram is a cloud icon labeled \"Elastic Compute Service,\" which connects to surrounding components such as Block Storage, Instance Types, Images, Bandwidth, Snapshots, and Security Groups.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            1,
+            2,
+            10,
+            11,
+            14,
+            20,
+            22,
+            27
+          ],
+          "request_id": "c524433999394ff19dac0a05d6be2386",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0670/c524433999394ff19dac0a05d6be2386.request.json.gz",
+          "request_sha256": "9e5ce5acb1e4f1b535b1dffb510f7a33b7245ed850cb427e522d619056cf60be",
+          "response_sha256": "382ef3fec78c8207878a1fb64295a57c29f22cd613f04d297e3f78429fa28cd3",
+          "image_sha256": [
+            "6c5198308207a0bc78b8d6c565915f1e17f3687b454ab4016a386b92f0cfc0e9",
+            "97fc6353e48b12022cd4d7fdd79f9e84c039edbf624892396b9f4957b01d7272",
+            "694bfc2c5f8c0d9f7724b835276edc474767f495012aaa9480c4bb85a6b8b524",
+            "a46d2e34c683ed17dccf39913f8abb4bb34bcd2e99ec5dbbc2ce5ee1889f55c7",
+            "2a35c333d6044f61ff87770a3c65e41279037020066b5d9245e6723ed3a281ce",
+            "7b6fbfa04e27a1814ff67b4db7858144000cc4629b76523128503344120b32f4",
+            "568d1036e38df361b2f698ec210ae6e5388b7d3786bc3847779e6923c4f6ecf6",
+            "020c9a294a2683e37af112839cda39b0112c68d67615e77de295d3c11fa735c2"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "2741975c5a0f5dd33a568fa72e09bb88aa9c14376ce3a3819ad4521cf9e5bea0",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "page_and_wording_ambiguity",
+      "source_observation": "A actual physical 17 is printed 14 and is a text-heavy page, whereas C2 actual physical 20 is printed 17 and has a diagram centered on Elastic Compute Service. Thus the stated component is visibly present in the printed-page-17 diagram; whether a diagram counts as the question’s table and whether page refers to physical or printed numbering are ambiguities.",
+      "interpretation_limit": "A never received physical 20. Ground truth is NA; keep the standing 1/0 labels without resolving either convention by fiat.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0675",
+      "group": "multi",
+      "question": "How many data centers does the China's largest cloud provider have?",
+      "ground_truth": "18",
+      "annotated_evidence_pages": [
+        5,
+        6
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "pdf_sha256": "185095809183fcc58ed8dee7eac4da1011e042639ffa1bf1bdd817ed5049e4a0",
+      "arms": {
+        "A": {
+          "answer": "According to the document, Alibaba Cloud, which is identified as China's largest cloud provider, has an international network of **18 data centers**. This information is explicitly stated on page 2 (\"Alibaba Cloud has an international network of 18 data centers\") and reiterated on page 10 (\"Having 18 data centers around the world\").",
+          "qa_pages_in_order": [
+            5,
+            13,
+            15,
+            14
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "According to the document, Alibaba Cloud, which is identified as China's largest cloud provider, has an international network of **18 data centers**. This information is explicitly stated on page 2 (\"Alibaba Cloud has an international network of 18 data centers\") and reiterated on page 10 (\"Having 18 data centers around the world\").",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "1d73a14071554d079658fa052129443b",
+          "actual_request_wire_sha256": "dcc1d8e7a01b7a54d23f18e4ba1540613a23c7d991d6409794ee8e154907e031",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 5,
+              "actual_png_sha256": "e1ddbacef36ad0aba89f6f660f3b036694d58bacf27f5c12226c1769de0bd71e",
+              "current_pdf_render_sha256": "e1ddbacef36ad0aba89f6f660f3b036694d58bacf27f5c12226c1769de0bd71e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 13,
+              "actual_png_sha256": "701586ea123c84ae86e1d7be9d13dda1ff916b470028f120b0ba10906e1e8a79",
+              "current_pdf_render_sha256": "701586ea123c84ae86e1d7be9d13dda1ff916b470028f120b0ba10906e1e8a79",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 15,
+              "actual_png_sha256": "c77cb33cba52f5e84714d3cf81b0851941239409cca6e9b3ae1bb469e7fe9208",
+              "current_pdf_render_sha256": "c77cb33cba52f5e84714d3cf81b0851941239409cca6e9b3ae1bb469e7fe9208",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 14,
+              "actual_png_sha256": "2a35c333d6044f61ff87770a3c65e41279037020066b5d9245e6723ed3a281ce",
+              "current_pdf_render_sha256": "2a35c333d6044f61ff87770a3c65e41279037020066b5d9245e6723ed3a281ce",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "According to the document, Alibaba Cloud, which is identified as China's largest public cloud service provider, has **seven** data centers in Mainland China. This information is found on page 5 under the section \"Infrastructure in China and ChinaConnect,\" which states that the company operates \"the country's most advanced cloud network, including seven data centers.\" While the document also mentions a total of 18 data centers globally, the specific count for China is seven.",
+          "qa_pages_in_order": [
+            5,
+            6,
+            8,
+            9,
+            13,
+            14,
+            15,
+            16
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "According to the document, Alibaba Cloud, which is identified as China's largest public cloud service provider, has **seven** data centers in Mainland China. This information is found on page 5 under the section \"Infrastructure in China and ChinaConnect,\" which states that the company operates \"the country's most advanced cloud network, including seven data centers.\" While the document also mentions a total of 18 data centers globally, the specific count for China is seven.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "28ea1118c18f4c13842a84005e6b0a54",
+          "actual_request_wire_sha256": "97b5ff0b601ab52dc9eab10a6244216598f90394f8356ce4650fdb229d4af3f9",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 5,
+              "actual_png_sha256": "e1ddbacef36ad0aba89f6f660f3b036694d58bacf27f5c12226c1769de0bd71e",
+              "current_pdf_render_sha256": "e1ddbacef36ad0aba89f6f660f3b036694d58bacf27f5c12226c1769de0bd71e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 6,
+              "actual_png_sha256": "766bba2989be214e591a57c2261a481828dd9734a43348202d203dadbeeec996",
+              "current_pdf_render_sha256": "766bba2989be214e591a57c2261a481828dd9734a43348202d203dadbeeec996",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 8,
+              "actual_png_sha256": "883ca0ec71ed4d4e2f2cb6b0da3666948a59a95b419da633d0aa89d991248cf8",
+              "current_pdf_render_sha256": "883ca0ec71ed4d4e2f2cb6b0da3666948a59a95b419da633d0aa89d991248cf8",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 9,
+              "actual_png_sha256": "6c497ed982995802192849136c6aa6a05b976d49dfd98b7dad39e7ee46429aa9",
+              "current_pdf_render_sha256": "6c497ed982995802192849136c6aa6a05b976d49dfd98b7dad39e7ee46429aa9",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 13,
+              "actual_png_sha256": "701586ea123c84ae86e1d7be9d13dda1ff916b470028f120b0ba10906e1e8a79",
+              "current_pdf_render_sha256": "701586ea123c84ae86e1d7be9d13dda1ff916b470028f120b0ba10906e1e8a79",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 14,
+              "actual_png_sha256": "2a35c333d6044f61ff87770a3c65e41279037020066b5d9245e6723ed3a281ce",
+              "current_pdf_render_sha256": "2a35c333d6044f61ff87770a3c65e41279037020066b5d9245e6723ed3a281ce",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 15,
+              "actual_png_sha256": "c77cb33cba52f5e84714d3cf81b0851941239409cca6e9b3ae1bb469e7fe9208",
+              "current_pdf_render_sha256": "c77cb33cba52f5e84714d3cf81b0851941239409cca6e9b3ae1bb469e7fe9208",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 16,
+              "actual_png_sha256": "6800ae2c62d64415bd64835599fa062c92a04c05156776e6a55287a24faf8f94",
+              "current_pdf_render_sha256": "6800ae2c62d64415bd64835599fa062c92a04c05156776e6a55287a24faf8f94",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "entity_scope_global_vs_domestic",
+      "source_observation": "Both actually received physical page 5 where Alibaba is identified as the largest Chinese provider and as having 18 data centers internationally; C2 also received page 6 and reports 7 in mainland China while explicitly acknowledging 18 globally.",
+      "uncertainty": "The question describes provider nationality but does not expressly restrict center location; the choice of scope is interpretive rather than a simple missing-page diagnosis."
+    },
+    {
+      "sample_id": "mmlb-0679",
+      "question": "What is the first date for January intake students to start the second FYP project?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/ISEP_student_handbook_2020.pdf",
+      "pdf_sha256": "27163e80a71d12f267592d87c1112413ac85ed432c766f45e9558a47e6f9cb80",
+      "pdf_page_count": 24,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            4,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "request_id": "5e4a57e0056c42bc94290a5d60aaa14c",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0679/5e4a57e0056c42bc94290a5d60aaa14c.request.json.gz",
+          "request_sha256": "fdce226e7ba4ca8cac786fa95445c027b01600760010accab023752ab6ded546",
+          "response_sha256": "6a85f9531592e94532b151f3d85453f9592614d95d7c49f0175f4bdcdae7ab73",
+          "image_sha256": [
+            "eae675bee15f354c9b80d9cc8b703a5577aa61f702bd4fb7854753806b42043f",
+            "0a47c2e9f4ae64789a000cac3707da9309f9c569a48d72e35cd1fc0c01ea5894",
+            "0a0be4d02771565fd6c3747b835973d96c2d718bbcbada1ae83906152ec5f70d",
+            "fca29fb63015e6fc26418a668aa75866222295c95ddeff3befea9e3cec51e3dd",
+            "bbfd9b5b95f118caee72ee1567700030b4edcfaa6d26ddef5e4804aec1aa90a6",
+            "78d5abeafad31cb14b98343bcea6f9a08d2c5e1fe815a42278a575ebf55b2bfc",
+            "b03505e30237f1bd92cad3f39e6efab0c0f2d3e879d242b5be112fccc1b75e5e",
+            "6aff13e64218f16c82ba9918a947f2581bd07fcbd57419768edbca3232817717",
+            "2f4173fe733061d8ac7069e6ba6fbcc05ac70362d2302f82be77a5b1f590324b"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "3f49b338a5fef40f694080085fa40dd7d0c83154f7c125f7f8e4a8d6ca80ca96",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "Based on the table provided on page 4 under the section detailing time frames for lab rotations, the first date for January intake students to start the second rotation (referred to as the second project) is **1 April**.\n\nThe table specifically lists:\n*   **Start date in Semester 2**\n*   **1 Apr - 2nd rotation (for Jan intake students)**",
+          "status": "success",
+          "extraction": {
+            "answer": "Based on the table provided on page 4 under the section detailing time frames for lab rotations, the first date for January intake students to start the second rotation (referred to as the second project) is **1 April**.\n\nThe table specifically lists:\n*   **Start date in Semester 2**\n*   **1 Apr - 2nd rotation (for Jan intake students)**",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            4,
+            5,
+            10,
+            12,
+            13,
+            14,
+            18,
+            22
+          ],
+          "request_id": "d8b468c2f5d04fca96469250f374a167",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0679/d8b468c2f5d04fca96469250f374a167.request.json.gz",
+          "request_sha256": "a612af5e1d12c0ea3ac80820793df8de0b1166563b7b3b8fda579431a87c21a6",
+          "response_sha256": "ddb6d75b352e2eb19f99bc7c8932a202ac2abe9b9481c0c13267d57f25bf88a1",
+          "image_sha256": [
+            "eae675bee15f354c9b80d9cc8b703a5577aa61f702bd4fb7854753806b42043f",
+            "3b8957193cfa16693c5fcb881982acba7f81a91b3abd956c6c532150b63e73be",
+            "808d238cadc16368303838ea50c5eed950b908c1a28c36c16ef794577ff3f8d5",
+            "0a0be4d02771565fd6c3747b835973d96c2d718bbcbada1ae83906152ec5f70d",
+            "fca29fb63015e6fc26418a668aa75866222295c95ddeff3befea9e3cec51e3dd",
+            "bbfd9b5b95f118caee72ee1567700030b4edcfaa6d26ddef5e4804aec1aa90a6",
+            "2f4173fe733061d8ac7069e6ba6fbcc05ac70362d2302f82be77a5b1f590324b",
+            "7b47c2e1aa3052dd691c302191d9b7a98e93960adf58e16e15ab5053429fd57b"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "7bfd29bfb0e44fcd4f0295c089a7287dbdc2f74b8fd1c5b24769c45830155d72",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "entity_and_scope_binding",
+      "source_observation": "Both wires contain physical 4, whose table gives April 1 for a second lab rotation for January intake and says students may start earlier than proposed timeframes. C2 maps that rotation to the asked second FYP project and calls it the first date. The page establishes neither equivalence to a second FYP nor an earliest possible date.",
+      "interpretation_limit": "Local distinction is clear; absence of FYP information elsewhere is not proven.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0780",
+      "question": "What is the coldest month in Sichuan?",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/Sinopolis-Chengdu.pdf",
+      "pdf_sha256": "850436eff14422e68332c66ad72c58232afe8983ce15dfb04a848a742ca4f0db",
+      "pdf_page_count": 96,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            17
+          ],
+          "request_id": "689ac0c990c645e491b2c3bd81738225",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0780/689ac0c990c645e491b2c3bd81738225.request.json.gz",
+          "request_sha256": "3565c3f0cb6831857b5339ffd09cb65b6ceb53d94a9eb50605cb849be225c519",
+          "response_sha256": "378d446116e7798619b1504a9e7122bea235bbcc65514a6913f53b5a2fc2c62b",
+          "image_sha256": [
+            "fee0852afea277f3274920c5adb2e2390b309f764242f53d0590c18417a4ca5c"
+          ],
+          "images_match_independent_pdf_render": [
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "181932fa0c9238dbfefe66146922da08df4f420bb04c95728a37a6991339547b",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "",
+          "status": "failed",
+          "extraction": {
+            "answer": "",
+            "reason": "navigation_only",
+            "repair": null,
+            "response_type": "missing_terminal",
+            "status": "missing_terminal"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            6,
+            12,
+            25,
+            35,
+            37,
+            42,
+            48,
+            80
+          ],
+          "request_id": "e872f66dea3b4e8c8f683328b82db90b",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0780/e872f66dea3b4e8c8f683328b82db90b.request.json.gz",
+          "request_sha256": "0462388881001719e954440569a92baba9c16aaa81970f89807d6f1ab470c6b5",
+          "response_sha256": "145f66fd6f6a6dd84d2f242f7b24a720729e118229cd1c54ddad43c9b0540993",
+          "image_sha256": [
+            "fb94a97e2b14d2c26822b1c3d7e4deb3831c8b38ee0a3d2240222ecd1cfd843f",
+            "6750e0417da3c0cbf5dd1b209f097fb27de69225f48e68a12690512a2513e17a",
+            "d0ba22209c0bcfe6906eb77029adca1612b7907ee19e337812d3b30c079760e2",
+            "fe82fea357e1ee06570cf1fcd077a6ec41081bb3b7ce46aaadd7ae04f1a4204a",
+            "f33d741020936e41e09a0ac1dede30e82da120e568aaff150effbab2b5990879",
+            "70211c2d9bc80f28b5cfbaa2f49688ce9f3edf8fdf8e6a5feb9485bba157d578",
+            "981b8f03aa60287a9b0b2486efcf9c48580ad61d76ff021d1fccc5faeda75d76",
+            "13a668dd5b3185dfebee793af65ee6dcc814808da168b45a13c8a1b10ce1b860"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "c3f11c4678be8d7576ea8b873c3135b632895323a69904668a3cd7884eb0a8fa",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "terminal_failure",
+      "source_observation": "C2 returned navigation only and no terminal answer; A returned a bare abstention. A saw physical page 17, C2 saw eight other pages.",
+      "interpretation_limit": "No conclusion about full-document absence or adequacy of either evidence set.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0844",
+      "group": "multi",
+      "question": "How many distinct people are involved in the pictures in Pages 30-35? ",
+      "ground_truth": "7",
+      "annotated_evidence_pages": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "pdf_sha256": "10adef9ab39eba5eb3679669e323145147d121892b1d3efd65407be301b40c97",
+      "arms": {
+        "A": {
+          "answer": "There are 7 distinct people involved in the pictures on Pages 30-35.\n\nHere is the breakdown by page:\n- **Pages 30 & 31:** Feature the Nirvana \"Nevermind\" cover, which depicts **1** person (the baby).\n- **Pages 32 & 33:** Feature the Beatles \"Abbey Road\" cover, which depicts **4** people (the band members).\n- **Pages 34 & 35:** Feature the Justin Bieber \"My World\" cover. Page 34 shows **1** person (Justin Bieber), and Page 35 shows **2** people (Justin Bieber and a police officer).\n\nSumming the unique individuals: 1 (baby) + 4 (Beatles) + 1 (Justin Bieber) + 1 (police officer) = 7 distinct people.",
+          "qa_pages_in_order": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "There are 7 distinct people involved in the pictures on Pages 30-35.\n\nHere is the breakdown by page:\n- **Pages 30 & 31:** Feature the Nirvana \"Nevermind\" cover, which depicts **1** person (the baby).\n- **Pages 32 & 33:** Feature the Beatles \"Abbey Road\" cover, which depicts **4** people (the band members).\n- **Pages 34 & 35:** Feature the Justin Bieber \"My World\" cover. Page 34 shows **1** person (Justin Bieber), and Page 35 shows **2** people (Justin Bieber and a police officer).\n\nSumming the unique individuals: 1 (baby) + 4 (Beatles) + 1 (Justin Bieber) + 1 (police officer) = 7 distinct people.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "5fbec68e1d38448c9896db38440e34e5",
+          "actual_request_wire_sha256": "285bdd418e174e18b9d8cf47e65031d6cafc1d9a119a803ea45ecc8fc923256c",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 30,
+              "actual_png_sha256": "30bd069052001d8b431803c2f8afef43343a44377158ab664411e378edc5a0d9",
+              "current_pdf_render_sha256": "30bd069052001d8b431803c2f8afef43343a44377158ab664411e378edc5a0d9",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 31,
+              "actual_png_sha256": "582c5ca2ffb1910d885b680b40e3e0bd01bdad7c683717dd9c80a020d9c9e2e1",
+              "current_pdf_render_sha256": "582c5ca2ffb1910d885b680b40e3e0bd01bdad7c683717dd9c80a020d9c9e2e1",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 32,
+              "actual_png_sha256": "99ceaa7bb8c4d05dc682b6a20401634ac42b45f09d392c5ed8957ca033704266",
+              "current_pdf_render_sha256": "99ceaa7bb8c4d05dc682b6a20401634ac42b45f09d392c5ed8957ca033704266",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 33,
+              "actual_png_sha256": "2d5d997d98e1de2797919ce12f415679d333802049e864e6f86f5739544e1e3e",
+              "current_pdf_render_sha256": "2d5d997d98e1de2797919ce12f415679d333802049e864e6f86f5739544e1e3e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 34,
+              "actual_png_sha256": "ee0469547a668471489267ae4a468839e1d289d132e306d386d815eb458cce5f",
+              "current_pdf_render_sha256": "ee0469547a668471489267ae4a468839e1d289d132e306d386d815eb458cce5f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 35,
+              "actual_png_sha256": "bc18382699f4dea0c0bf9fd9181c8e9eb89ba83f82d095cba6243e82c88f9ea3",
+              "current_pdf_render_sha256": "bc18382699f4dea0c0bf9fd9181c8e9eb89ba83f82d095cba6243e82c88f9ea3",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "",
+          "qa_pages_in_order": [
+            2,
+            21,
+            26,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "execution_status": "failed",
+          "finish_reason": "length",
+          "final_extraction": {
+            "answer": "",
+            "reason": "unclosed_analysis_requires_stop",
+            "repair": null,
+            "response_type": "missing_terminal",
+            "status": "missing_terminal"
+          },
+          "actual_qa_request_id": "3161e883327d4c888feda8192929a396",
+          "actual_request_wire_sha256": "355d0961c00f2b08759c4add21e67fe4231cb1bf82795daf59eed6414050de7e",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 2,
+              "actual_png_sha256": "e1ea91a53e2be979984c5dad0d60f3f9031f384f2b29ff42ad161f1ea2dd5dbd",
+              "current_pdf_render_sha256": "e1ea91a53e2be979984c5dad0d60f3f9031f384f2b29ff42ad161f1ea2dd5dbd",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 21,
+              "actual_png_sha256": "ee01054efe1425c561230f5149d04c5ca9f49a5dd2ad786b56b5efb0cf30c2dc",
+              "current_pdf_render_sha256": "ee01054efe1425c561230f5149d04c5ca9f49a5dd2ad786b56b5efb0cf30c2dc",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 26,
+              "actual_png_sha256": "0c953f900b3d09c065c8c2039b93890d1f996a9ba541c09af854452a0c84b386",
+              "current_pdf_render_sha256": "0c953f900b3d09c065c8c2039b93890d1f996a9ba541c09af854452a0c84b386",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 31,
+              "actual_png_sha256": "582c5ca2ffb1910d885b680b40e3e0bd01bdad7c683717dd9c80a020d9c9e2e1",
+              "current_pdf_render_sha256": "582c5ca2ffb1910d885b680b40e3e0bd01bdad7c683717dd9c80a020d9c9e2e1",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 32,
+              "actual_png_sha256": "99ceaa7bb8c4d05dc682b6a20401634ac42b45f09d392c5ed8957ca033704266",
+              "current_pdf_render_sha256": "99ceaa7bb8c4d05dc682b6a20401634ac42b45f09d392c5ed8957ca033704266",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 33,
+              "actual_png_sha256": "2d5d997d98e1de2797919ce12f415679d333802049e864e6f86f5739544e1e3e",
+              "current_pdf_render_sha256": "2d5d997d98e1de2797919ce12f415679d333802049e864e6f86f5739544e1e3e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 34,
+              "actual_png_sha256": "ee0469547a668471489267ae4a468839e1d289d132e306d386d815eb458cce5f",
+              "current_pdf_render_sha256": "ee0469547a668471489267ae4a468839e1d289d132e306d386d815eb458cce5f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 35,
+              "actual_png_sha256": "bc18382699f4dea0c0bf9fd9181c8e9eb89ba83f82d095cba6243e82c88f9ea3",
+              "current_pdf_render_sha256": "bc18382699f4dea0c0bf9fd9181c8e9eb89ba83f82d095cba6243e82c88f9ea3",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "reader_truncation_and_multi_image_count",
+      "source_observation": "A received physical pages 30–35. Actual images show repeated baby and four-person album art and a separate officer in page 35; A counts 7. C2 received pages 31–35 but not page 30, and its response ended length with no terminal answer.",
+      "uncertainty": "Page 31 repeats the baby, so missing physical page 30 alone does not establish missing necessary visual evidence or cause of truncation."
+    },
+    {
+      "sample_id": "mmlb-0891",
+      "question": "How many applications are mentioned in Pages 40-47? ",
+      "ground_truth": "Not answerable",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/mi_phone.pdf",
+      "pdf_sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+      "pdf_page_count": 30,
+      "arms": {
+        "A": {
+          "answer": "The document does not contain the information needed to answer this question.",
+          "status": "success",
+          "extraction": {
+            "answer": "The document does not contain the information needed to answer this question.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "not_answerable",
+            "status": "success"
+          },
+          "finish_reason": "stop",
+          "generation_source": "original",
+          "pages_physical": [
+            5,
+            27
+          ],
+          "request_id": "cccbce08be144bd9aa12b561bcfd47fe",
+          "request_path": "/home/yzx/doct/artifacts/T045/wire/A_sd/mmlb-0891/cccbce08be144bd9aa12b561bcfd47fe.request.json.gz",
+          "request_sha256": "2af9e5068f2a4aa797262f63da52323adad68b153126546e58143ec4f2deb2ea",
+          "response_sha256": "c08679aa517ca872b3e44b264686cd4331df498dd79d2472ea27fc150fb14719",
+          "image_sha256": [
+            "4ff54b2606e5c09da8c4f64a972e6f8a1cee57d48ae2be50136cc6d753a89b99",
+            "4831f241096a6a1ccf3613fe658c48e76baad0489e8f990fb8aedb1df51926ac"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "1987026317c9527529a7a74e9f5dabe2087bc564d0c0faffa61720035c33905a",
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "",
+          "status": "failed",
+          "extraction": {
+            "answer": "",
+            "reason": "navigation_only",
+            "repair": null,
+            "response_type": "missing_terminal",
+            "status": "missing_terminal"
+          },
+          "finish_reason": "stop",
+          "generation_source": "reference_reuse",
+          "pages_physical": [
+            1,
+            5,
+            7,
+            8,
+            14,
+            20,
+            24,
+            26
+          ],
+          "request_id": "ad8602b4c588452a9264f62230fb4148",
+          "request_path": "/home/yzx/doct/artifacts/T046/reference/wire/mmlb-0891/ad8602b4c588452a9264f62230fb4148.request.json.gz",
+          "request_sha256": "813c049a5e9f67c3ae9a94b71ec5d59bc56cd57b281fc1e99f06a9bdf43c821a",
+          "response_sha256": "eb36863125d4f938638fc28b46c43079420b8d5e5e3e1a5673ed00d0ba3f274a",
+          "image_sha256": [
+            "9518c8e4a66470dfb63025fece53ff9cb016841d0beab3cfc6c56b1f241c5ede",
+            "4ff54b2606e5c09da8c4f64a972e6f8a1cee57d48ae2be50136cc6d753a89b99",
+            "a9b7c086109441f402875f356a41d63734c1c449735d0f9a25e362869e62f5be",
+            "2ee95d651dfc066271f583f55875c50db710d18b5cd536ddd4c7af21c145f68f",
+            "20d533a45f6c51b86998ae6ef16ae2acb2b553c4626d7da80f69323cb27994e9",
+            "da973e84c4b58ce6610c51ac217057f07bf27d48268d2499410994861b39bc68",
+            "1aa4dd41fdcdf9ff81fbcc429f57070fc21fefeee1ce1aabc096b571f5cbb371",
+            "09c388000f55aeacd522e159bd34102da11fbd11b8ee395efcde4caa47ebdc03"
+          ],
+          "images_match_independent_pdf_render": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "images_match_original_trace": true,
+          "wire_response_finish_reasons": [
+            "stop"
+          ],
+          "prompt_text_sha256": "c386c9cc8717023678d7da4fde51903c36e8ad818362ce51e8e4ca183814fe15",
+          "standing_score": 0
+        }
+      },
+      "diagnostic_category": "terminal_failure",
+      "source_observation": "C2 returns only navigation and no terminal answer. This PDF has 30 physical pages, so physical pages 40–47 do not exist, but printed numbering or a dataset/document mismatch was not independently resolved.",
+      "interpretation_limit": "A has a bare abstention; input insufficiency from two QA pages alone does not prove document-wide absence or repair the page convention.",
+      "group": "NA",
+      "annotated_evidence_pages": []
+    },
+    {
+      "sample_id": "mmlb-0939",
+      "group": "single",
+      "question": "What is total dividend of Erstwhile ITC Hotels Limited (in Rupee) between 1999 to 2000 year?",
+      "ground_truth": "30216492.00",
+      "annotated_evidence_pages": [
+        13
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/f86d073b0d735ac873a65d906ba82758.pdf",
+      "pdf_sha256": "712e7090d0c3e1001c184ce23f7c371e3b706a0d1bda4e6de09147160875e0e4",
+      "arms": {
+        "A": {
+          "answer": "The total dividend of Erstwhile ITC Hotels Limited for the financial year 1999-00 was **3,02,16,492.00** Rupees.\n\nThis information is found on Page 30 (Image 1) in the table titled \"Erstwhile ITC Hotels Limited\" under the \"Unclaimed Dividend\" section. The table lists the Total Dividend for the 1999-00 financial year as 3,02,16,492.00.",
+          "qa_pages_in_order": [
+            13,
+            16,
+            11
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "The total dividend of Erstwhile ITC Hotels Limited for the financial year 1999-00 was **3,02,16,492.00** Rupees.\n\nThis information is found on Page 30 (Image 1) in the table titled \"Erstwhile ITC Hotels Limited\" under the \"Unclaimed Dividend\" section. The table lists the Total Dividend for the 1999-00 financial year as 3,02,16,492.00.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "14d4a9668e3140c78cda74c1bd2df6dc",
+          "actual_request_wire_sha256": "9dfffc92cb8507e08057c4ffcadd9df12ea818a835a6509b473db77ec1cb55d9",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 13,
+              "actual_png_sha256": "0c5386faf13fc5deb304161934af067d6abab8e4b7e4e0603c882a8a1707fcdd",
+              "current_pdf_render_sha256": "0c5386faf13fc5deb304161934af067d6abab8e4b7e4e0603c882a8a1707fcdd",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 16,
+              "actual_png_sha256": "58c424dc97a7b1a9ab7eb3e95873929203449fdb53f9175c8fb3a24222141a2e",
+              "current_pdf_render_sha256": "58c424dc97a7b1a9ab7eb3e95873929203449fdb53f9175c8fb3a24222141a2e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 11,
+              "actual_png_sha256": "46fc9a4bb769d7a9f3d6daea4dec6b915ada0e14023c7b7d4a08b2b8dd126096",
+              "current_pdf_render_sha256": "46fc9a4bb769d7a9f3d6daea4dec6b915ada0e14023c7b7d4a08b2b8dd126096",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "Based on the \"SHAREHOLDER REFERENCER\" section on page 30, specifically the table for \"Erstwhile ITC Hotels Limited\", the total dividends for the requested period are as follows:\n\n*   **Financial Year 1999-00:** Rs. 3,02,16,492.00\n*   **Financial Year 2000-01:** Rs. 3,02,16,492.00\n\nTherefore, the total dividend of Erstwhile ITC Hotels Limited between 1999 to 2000 is **Rs. 6,04,32,984.00**.",
+          "qa_pages_in_order": [
+            3,
+            8,
+            11,
+            12,
+            13,
+            16,
+            17,
+            19
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "Based on the \"SHAREHOLDER REFERENCER\" section on page 30, specifically the table for \"Erstwhile ITC Hotels Limited\", the total dividends for the requested period are as follows:\n\n*   **Financial Year 1999-00:** Rs. 3,02,16,492.00\n*   **Financial Year 2000-01:** Rs. 3,02,16,492.00\n\nTherefore, the total dividend of Erstwhile ITC Hotels Limited between 1999 to 2000 is **Rs. 6,04,32,984.00**.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "1f5a844bf8dd405aa821cef1ae334653",
+          "actual_request_wire_sha256": "b5375eb63e5911e1695e2a95f65fcf51530ad02bb2380c7a0ca3881cae3b3778",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 3,
+              "actual_png_sha256": "c9394f5105c2f26f40aabc38669b61cb34230db5ec4be224dfc3151cacdd9e16",
+              "current_pdf_render_sha256": "c9394f5105c2f26f40aabc38669b61cb34230db5ec4be224dfc3151cacdd9e16",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 8,
+              "actual_png_sha256": "78bb6e70511e8810f13b42b3e11c424bef80ec97c7965793bb7cdeb5b60ee4ae",
+              "current_pdf_render_sha256": "78bb6e70511e8810f13b42b3e11c424bef80ec97c7965793bb7cdeb5b60ee4ae",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 11,
+              "actual_png_sha256": "46fc9a4bb769d7a9f3d6daea4dec6b915ada0e14023c7b7d4a08b2b8dd126096",
+              "current_pdf_render_sha256": "46fc9a4bb769d7a9f3d6daea4dec6b915ada0e14023c7b7d4a08b2b8dd126096",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 12,
+              "actual_png_sha256": "d5717aa39878bb4d3f3125141dd97a834e5442ca32985b902ff80dc15a85a9cb",
+              "current_pdf_render_sha256": "d5717aa39878bb4d3f3125141dd97a834e5442ca32985b902ff80dc15a85a9cb",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 13,
+              "actual_png_sha256": "0c5386faf13fc5deb304161934af067d6abab8e4b7e4e0603c882a8a1707fcdd",
+              "current_pdf_render_sha256": "0c5386faf13fc5deb304161934af067d6abab8e4b7e4e0603c882a8a1707fcdd",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 16,
+              "actual_png_sha256": "58c424dc97a7b1a9ab7eb3e95873929203449fdb53f9175c8fb3a24222141a2e",
+              "current_pdf_render_sha256": "58c424dc97a7b1a9ab7eb3e95873929203449fdb53f9175c8fb3a24222141a2e",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 17,
+              "actual_png_sha256": "36daec9502d9209db7d02d7d7606984037e6f27a84f76f13bd99ed7b794e0b6f",
+              "current_pdf_render_sha256": "36daec9502d9209db7d02d7d7606984037e6f27a84f76f13bd99ed7b794e0b6f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 19,
+              "actual_png_sha256": "485fe6500bb18b034fe994a2720b49ac6df1556eb9db4c08ff67091b38360ad5",
+              "current_pdf_render_sha256": "485fe6500bb18b034fe994a2720b49ac6df1556eb9db4c08ff67091b38360ad5",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "shared_table_fiscal_year_scope",
+      "source_observation": "Both received physical page 13 with Erstwhile ITC Hotels rows 1999-00 and 2000-01, each 3,02,16,492.00. A returns the 1999-00 row; C2 sums both fiscal years.",
+      "uncertainty": "The question wording between 1999 and 2000 is potentially ambiguous; standing labels are kept unchanged and visual page access alone does not determine interpretation."
+    },
+    {
+      "sample_id": "mmlb-1074",
+      "group": "multi",
+      "question": "What is Interest to Average Total Debt for the fiscal year ending January 28, 2023? Answer in percentage term, round to three decimal places",
+      "ground_truth": "2.91%",
+      "annotated_evidence_pages": [
+        39,
+        40
+      ],
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/BESTBUY_2023_10K.pdf",
+      "pdf_sha256": "7ca465d31a08be29e8c08d756644d33d818c7254a1215720f265227005cda696",
+      "arms": {
+        "A": {
+          "answer": "The Interest to Average Total Debt for the fiscal year ending January 28, 2023 is 2.911%.\n\n**Calculation Details:**\n1.  **Interest Expense:** According to the Consolidated Statements of Earnings on Page 40, the interest expense for the fiscal year ended January 28, 2023, was $35 million.\n2.  **Total Debt (Ending):** Based on the Consolidated Balance Sheets on Page 39 (and confirmed by Note 8 on Page 56), the total debt as of January 28, 2023, is the sum of the current portion of long-term debt ($16 million) and long-term debt ($1,160 million), totaling $1,176 million.\n3.  **Total Debt (Beginning):** Based on the Consolidated Balance Sheets on Page 39 (and confirmed by Note 8 on Page 56), the total debt as of January 29, 2022, is the sum of the current portion of long-term debt ($13 million) and long-term debt ($1,216 million), totaling $1,229 million.\n4.  **Average Total Debt:** ($1,176 million + $1,229 million) / 2 = $1,202.5 million.\n5.  **Ratio:** ($35 million / $1,202.5 million) * 100 = 2.9106...%, which rounds to 2.911%.",
+          "qa_pages_in_order": [
+            31,
+            39,
+            40,
+            55,
+            56,
+            59,
+            61
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "The Interest to Average Total Debt for the fiscal year ending January 28, 2023 is 2.911%.\n\n**Calculation Details:**\n1.  **Interest Expense:** According to the Consolidated Statements of Earnings on Page 40, the interest expense for the fiscal year ended January 28, 2023, was $35 million.\n2.  **Total Debt (Ending):** Based on the Consolidated Balance Sheets on Page 39 (and confirmed by Note 8 on Page 56), the total debt as of January 28, 2023, is the sum of the current portion of long-term debt ($16 million) and long-term debt ($1,160 million), totaling $1,176 million.\n3.  **Total Debt (Beginning):** Based on the Consolidated Balance Sheets on Page 39 (and confirmed by Note 8 on Page 56), the total debt as of January 29, 2022, is the sum of the current portion of long-term debt ($13 million) and long-term debt ($1,216 million), totaling $1,229 million.\n4.  **Average Total Debt:** ($1,176 million + $1,229 million) / 2 = $1,202.5 million.\n5.  **Ratio:** ($35 million / $1,202.5 million) * 100 = 2.9106...%, which rounds to 2.911%.",
+            "reason": "complete_terminal",
+            "repair": null,
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "1642352f41364330b8087523bfd8a676",
+          "actual_request_wire_sha256": "9a29d183f4f28f1460ab34375e9c1e2dc9ea3cdf12ffbd50ad3f1280e1b02dde",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 31,
+              "actual_png_sha256": "f6276bc5e75eb5abe25e61c2f4cce8f9b9df9d8793ceb53b6fe4e2b847908b0f",
+              "current_pdf_render_sha256": "f6276bc5e75eb5abe25e61c2f4cce8f9b9df9d8793ceb53b6fe4e2b847908b0f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 39,
+              "actual_png_sha256": "63053e1eff8423a021b5c3c1928c95ba07b106dbd09028f2aeb320dfb4f15a46",
+              "current_pdf_render_sha256": "63053e1eff8423a021b5c3c1928c95ba07b106dbd09028f2aeb320dfb4f15a46",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 40,
+              "actual_png_sha256": "52d20bb1a45027761c846f3348165648fe64d9686bf2cff0fd7c1c926731f65d",
+              "current_pdf_render_sha256": "52d20bb1a45027761c846f3348165648fe64d9686bf2cff0fd7c1c926731f65d",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 55,
+              "actual_png_sha256": "ea6a172f12eae484ad68688f5dc253c211dcc18263cdee70caa9f8bea9895eb4",
+              "current_pdf_render_sha256": "ea6a172f12eae484ad68688f5dc253c211dcc18263cdee70caa9f8bea9895eb4",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 56,
+              "actual_png_sha256": "a16274d4628248a31f66946867a0f85588588b58e00293b0c48277ed18630b3d",
+              "current_pdf_render_sha256": "a16274d4628248a31f66946867a0f85588588b58e00293b0c48277ed18630b3d",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 59,
+              "actual_png_sha256": "0815369dac5206f14d713d76939e88f6288e13282052f26dd0252f5de994ff8d",
+              "current_pdf_render_sha256": "0815369dac5206f14d713d76939e88f6288e13282052f26dd0252f5de994ff8d",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 61,
+              "actual_png_sha256": "aa50a70edabcee0f4b88a258d6cb04065813af48db1931de27e9b620d68a754e",
+              "current_pdf_render_sha256": "aa50a70edabcee0f4b88a258d6cb04065813af48db1931de27e9b620d68a754e",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 1
+        },
+        "C2": {
+          "answer": "Based on the provided document pages, the Interest to Average Total Debt for the fiscal year ending January 28, 2023 is approximately **3.992%**.\n\nThis is calculated as follows:\n1.  **Interest:** The \"Contractual Obligations\" table on Page 31 lists \"Interest payments\" for the \"Less Than 1 Year\" period as **$47 million**. Additionally, the \"Components of our total lease cost\" table on Page 55 lists \"Interest on lease liabilities\" for 2023 as **$1 million**. Total estimated interest is $48 million.\n2.  **Average Total Debt:**\n    *   **Ending Balance (Jan 28, 2023):** From Page 56, \"Total long-term debt\" is **$1,176 million**. (Note: The \"Current portion\" of $16 million is included in this total as per the table structure \"Total long-term debt\" minus \"Less: current portion\").\n    *   **Beginning Balance (Jan 29, 2022):** From Page 56, \"Total long-term debt\" is **$1,229 million**.\n    *   **Average:** ($1,176 million + $1,229 million) / 2 = **$1,202.5 million**.\n3.  **Calculation:** ($48 million / $1,202.5 million) * 100 = 3.9917...%, which rounds to **3.992%**.",
+          "qa_pages_in_order": [
+            31,
+            33,
+            53,
+            54,
+            55,
+            56,
+            58,
+            59
+          ],
+          "execution_status": "success",
+          "finish_reason": "stop",
+          "final_extraction": {
+            "answer": "Based on the provided document pages, the Interest to Average Total Debt for the fiscal year ending January 28, 2023 is approximately **3.992%**.\n\nThis is calculated as follows:\n1.  **Interest:** The \"Contractual Obligations\" table on Page 31 lists \"Interest payments\" for the \"Less Than 1 Year\" period as **$47 million**. Additionally, the \"Components of our total lease cost\" table on Page 55 lists \"Interest on lease liabilities\" for 2023 as **$1 million**. Total estimated interest is $48 million.\n2.  **Average Total Debt:**\n    *   **Ending Balance (Jan 28, 2023):** From Page 56, \"Total long-term debt\" is **$1,176 million**. (Note: The \"Current portion\" of $16 million is included in this total as per the table structure \"Total long-term debt\" minus \"Less: current portion\").\n    *   **Beginning Balance (Jan 29, 2022):** From Page 56, \"Total long-term debt\" is **$1,229 million**.\n    *   **Average:** ($1,176 million + $1,229 million) / 2 = **$1,202.5 million**.\n3.  **Calculation:** ($48 million / $1,202.5 million) * 100 = 3.9917...%, which rounds to **3.992%**.",
+            "reason": "complete_terminal",
+            "repair": "scratchpad_think_close",
+            "response_type": "answer",
+            "status": "success"
+          },
+          "actual_qa_request_id": "7bc212489f39442980e9591166c061bc",
+          "actual_request_wire_sha256": "fef733ecc9247e3d517b33802aee759ec2e7252637f9595b50628cfd79bdf1d2",
+          "page_image_proofs": [
+            {
+              "physical_pdf_page": 31,
+              "actual_png_sha256": "f6276bc5e75eb5abe25e61c2f4cce8f9b9df9d8793ceb53b6fe4e2b847908b0f",
+              "current_pdf_render_sha256": "f6276bc5e75eb5abe25e61c2f4cce8f9b9df9d8793ceb53b6fe4e2b847908b0f",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 33,
+              "actual_png_sha256": "799c97fa90f3e40862962e8e9b38b72a480e15b4c644e2e4a4a32ea9d62c9b3b",
+              "current_pdf_render_sha256": "799c97fa90f3e40862962e8e9b38b72a480e15b4c644e2e4a4a32ea9d62c9b3b",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 53,
+              "actual_png_sha256": "dc1a95eeb5ddf7e2515a0e1c0f64aa0f3daaf7868bd9ee8ba4d0d05f24ebfda5",
+              "current_pdf_render_sha256": "dc1a95eeb5ddf7e2515a0e1c0f64aa0f3daaf7868bd9ee8ba4d0d05f24ebfda5",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 54,
+              "actual_png_sha256": "c83b9d4a31314503127e71d1755eb3031574c7e03b02b4ddba128782b09abc51",
+              "current_pdf_render_sha256": "c83b9d4a31314503127e71d1755eb3031574c7e03b02b4ddba128782b09abc51",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 55,
+              "actual_png_sha256": "ea6a172f12eae484ad68688f5dc253c211dcc18263cdee70caa9f8bea9895eb4",
+              "current_pdf_render_sha256": "ea6a172f12eae484ad68688f5dc253c211dcc18263cdee70caa9f8bea9895eb4",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 56,
+              "actual_png_sha256": "a16274d4628248a31f66946867a0f85588588b58e00293b0c48277ed18630b3d",
+              "current_pdf_render_sha256": "a16274d4628248a31f66946867a0f85588588b58e00293b0c48277ed18630b3d",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 58,
+              "actual_png_sha256": "6e1f0358470163e29c4f975f58f37b6e6f955a5cc159c89f42abf0d51b3756cc",
+              "current_pdf_render_sha256": "6e1f0358470163e29c4f975f58f37b6e6f955a5cc159c89f42abf0d51b3756cc",
+              "byte_equal": true
+            },
+            {
+              "physical_pdf_page": 59,
+              "actual_png_sha256": "0815369dac5206f14d713d76939e88f6288e13282052f26dd0252f5de994ff8d",
+              "current_pdf_render_sha256": "0815369dac5206f14d713d76939e88f6288e13282052f26dd0252f5de994ff8d",
+              "byte_equal": true
+            }
+          ],
+          "standing_score": 0
+        }
+      },
+      "observation_type": "financial_metric_binding_and_missing_statement",
+      "source_observation": "A received physical balance sheet page 39 and income statement page 40, where 2023 interest expense is 35 million; it calculates 2.911%. C2 did not receive pages 39/40 and uses 47 million projected interest payments plus 1 million lease interest to calculate 3.992%.",
+      "uncertainty": "Other financial tables were available to C2; this is a compound evidence-coverage and metric-selection discrepancy, not isolated causality."
+    }
+  ]
+}
