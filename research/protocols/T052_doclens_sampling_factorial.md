@@ -2,6 +2,8 @@
 
 状态：**设计草案，尚未冻结、未运行、未发模型或裁判请求**。目标是测量既有 DocLens 适配在相同 Qwen3.5-9B 权重、相同数据和预算边界下，导航候选数与答案候选数从 1 增至 8 对最终答案及计算成本的影响。它是方法消融和成本研究，不是新算法，也不是独立 SOTA 证明。现有 T049 的 8/8 结果 112/160（70%）只作为已曝光开发集的历史锚，不把它与新确认集直接拼表或称相同实验。
 
+既有工作边界：[DocLens 原论文 Appendix D.1](https://arxiv.org/html/2511.11552) 已分析导航与答案采样的 test-time scaling，报告导航从单样本到8样本的证据页召回明显上升，而答案采样的收益较早趋于饱和。这里的2×2只是核验这些趋势能否迁移到当前固定9B及我们的完整系统、量化因子交互和实际计算成本；不能把分别调节这两种采样数本身作为新颖方法。
+
 ## 已核验的真实代码路径
 
 使用 T045 已冻结的 `src/t045/doclens_adapter.py`（SHA256 `6daed107bfadcfa1e042e263bf2f566d03e8e672c895ee9841cad106d370d646`）和其中已核验、包含 T009 修补的官方 DocLens 代码：`agents/page_navigator_agent.py` SHA `46d52f43bbe072fa5b13af30aa027fae5392d0847206b2148af6553ef1526bb8`、`agents/answer_sampler_agent.py` SHA `8e68d5a1cee18614018e15844366077451dcbc41efed4b01392c0d9de5286a99`、`agents/adjudicator_agent.py` SHA `ccac5e808e318767f06b4c14f75245ff09077a1552379921a7291a064e576ace`、`utils/doclens_processor.py` SHA `47ed26a6eddab1a5e432c1dd848841b6be793a594b38b79efb872d7cbba87de9`、`utils/generation_utils.py` SHA `3e221148526ef24895a9bc781102cf498b605bcc4bf9acbb02b92fb99222be3c`。这些是当前本地修改版文件哈希，不能冒称未修改的官方发布版本；原始 T045 及 T048 服务中断/恢复的历史不抹除。
