@@ -1,0 +1,34 @@
+{
+  "actual_T050_freeze_verified": false,
+  "actual_live_service_verified": false,
+  "findings": [
+    "T050 prepare inherits the original public cases and payloads and validates each before freezing; postfreeze implementation rechecks the actual public and private manifests and all target payloads, but the actual freeze and live service did not yet exist at review time.",
+    "Service owner derives command from bound original receipt with only GPU utilization 0.70 to 0.50; model weight hashes and live environment require actual pre-request verification.",
+    "Owner contains a 1200-second readiness timeout, 2700-second unstarted timeout, wall/monotonic finite deadline, scoped own process group termination, and plan/ready-bound workflow terminal checks.",
+    "Public loader is separate from private grading loader; file-open trace observes Path.open, builtins.open, io.open and os.open, but tracing is evidence of exercised code paths, not a general operating-system sandbox.",
+    "Workflow does not enforce the independent review receipt itself; launcher must verify PASS and binding to this exact plan and ready receipt before dispatch.",
+    "Direct path invocation of scripts/t050_postfreeze_review.py from the repository root fails to resolve src; invoke it as python -m scripts.t050_postfreeze_review.",
+    "The 0.50 memory configuration and new service identity are declared differences and do not establish bitwise deterministic generation."
+  ],
+  "full_T047_manifest_rehashed_in_this_review": false,
+  "judge_api_calls": 0,
+  "model_api_calls": 0,
+  "offline_test_command": "/home/yzx/doct/artifacts/envs/mpdoc/bin/python -m unittest scripts.test_t050_serve scripts.test_t050_study scripts.test_t050_postfreeze_review src.t050.test_runner src.t050.test_grade src.t050.test_analysis",
+  "offline_test_result": "PASS",
+  "offline_tests": 58,
+  "review_scope": "Independent read-only static inspection and offline tests; not a review of actual T050 freeze or live service",
+  "service_starts": 0,
+  "source_sha256": {
+    "research/protocols/T050_arbitration_relaunch.md": "7463d9d9b4248e8d6b6edfd79836aa57fc4e4c7b6958742572aeae6e54cd1b52",
+    "scripts/t050_postfreeze_review.py": "f01d6161e7130dfc6537526f8226f6fd6ff2565870b5c7112f54c25de112afec",
+    "scripts/t050_serve.py": "50c1a3e8e29a96f7b0b1e5883da061c94abaf8b64d553ab868df2891221c547f",
+    "scripts/t050_study.py": "473695d70f9f136d9eefc86ca7cf3b935aa0e39e7af982553148b6c8e3a769bf",
+    "src/t050/analysis.py": "5881e171265854ca218870a99833d3daa4c62336a4d6ca782385f4d70e0222ee",
+    "src/t050/common.py": "02351c0be8aac957ead3a157abafb94c7b7281baf3f08663d10b2d9f2407700f",
+    "src/t050/grade.py": "c8e133deec9c4be9f0b6ebc68e874a9755bb446b9cfc06107dd26f444087163e",
+    "src/t050/prepare.py": "8a85cbe037f929fc3af66120bbb3d4eeabde91f9946b51df55abc422be22b481",
+    "src/t050/runner.py": "9f40e9f4a29add3efdd1291d8bcb83a1bb44a39d692a6bb8c327d4a46c3b454b"
+  },
+  "status": "PASS_STATIC_REVIEW_WITH_REQUIRED_LIVE_GATE",
+  "unix": 1793349223.1934807
+}
