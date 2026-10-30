@@ -20,7 +20,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
-| T050 | T047到期未启动后的同payload仲裁重登记（user-directed） | T047 | RUNNING | 2（新owner启动中） | 原166题/332 payload冻结继承，原T047零请求；新服务相同BF16权重、0.50显存比例，参数差异披露。独立静态核验通过，实际服务加载中；未发模型/裁判请求，真实冻结后须再独审，并等待T049裁判完结。 |
+| T050 | T047到期未启动后的同payload仲裁重登记（user-directed） | T047 | BLOCKED | 已释放 | 0.50比例的服务启动失败：131072上下文需4.11 GiB KV而仅有3.98 GiB。自有进程已退出；没有冻结T050计划，也没有模型或裁判请求。完整失败保留，独立T051评估0.54比例重试，仍需显存余量与新计划核验。 |
 | T049 | T048固定生成的判分技术续接（user-directed） | T048 | RUNNING | 无GPU | plan 5ed538b6；原100结清标签重放，429无标签并只允许一次完全相同payload技术替代，195个未评答案；standing裁判、累计预算与10秒串行节流绑定。原生成审计与冻结清单哈希绑定；本次直接检查评分所用数据，不重验图片权重。最终独审PASS，开始评分。 |
 | T048 | 操作事故后的固定模型技术恢复（user-directed） | T045 | BLOCKED | 已释放 | B/D各166生成全完成，独立原始记录审计PASS；第二新judge请求HTTP429，B/D各44正式标签结清、B0992未决，不报告完整准确率。原截止后服务自动释放，空转时间已披露；另建评分续接，不改旧文件。见T048_report.md。 |
 | T045 | 固定同模型的方法竞争及源导航原型（user-directed） | T029,T044 | BLOCKED | 已释放 | INTERRUPTED_BY_OPERATOR：误调用无CLI workflow --help触发重复入口abort/STOP，原service595227/engine595646已退出。A/C/E/F全160及29源审保留；B/D完整48/72，两个RemoteProtocolError unknown不填0，原freeze/结果不改；T048独立准备技术恢复，暂无六组排名。见operator_incident_review.json/T045_report.md。 |
