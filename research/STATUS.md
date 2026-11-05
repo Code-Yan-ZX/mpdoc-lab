@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-05）：** 用户授权新开源方法实际实验及部分全量。T053准备完整1091题同9B的fixed-top10与ViSAR-max10两臂比较；官方多向量检索/真实查询编码先行，全部旧样本仍为开发集。T054并行准备全部角色固定同一9B的DocAtlas免训练适配，先接口与固定160题竞争。当前GPU均为他人繁忙，先有限共用GPU2，不移动他人进程。方案与实际进度见protocols/T053_visar_full.md及results/T053。
+**当前执行（2026-11-05）：** T053全1091题检索及终审完成，fixed10平均9.9927页、ViSAR最多10页平均3.4170页；这不是QA准确率。累计检索GPU49.664分钟，原时间门续最后47题，所有旧结果和科学源码保留。9B首启在两次显存检查后被第三方新训练约22GiB占用，于权重加载前失败，0QA/0裁判/无正式plan。原服务退出，同型号单卡有限资源队列已实际启动（PID813675）（24h、含原失败至多3次启动），安全余量稳定60秒后自动同配置smoke→1091×2问答/评分，T054通过CPU独审后接固定160题。见protocols/T053_resource_queue.md及results/T053。
 
 **最新结算补记：** T051实际332结果已完成，普通仲裁103/160、条件仲裁108/160；6胜1负、p=.125，未过预设门，源审尚未完成。旧“RUNNING”记录为过时状态，以下已修正；DocLens112/160仍为当前已跑同9B最高点估计，非等预算或外部SOTA。
 
@@ -23,7 +23,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | RUNNING | 2（先检索编码，9B未启动） | 全量身份已准备；官方selector+现有全页多向量、1090唯一query编码准备。smoke通过后同配置全量，不声称原创/独立确认。 |
+| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | RUNNING | 检索GPU2已释放；9B待安全单卡 | 全1091检索/张量/哈希终审PASS；真实QA尚0。9B首启被第三方显存新分配阻断并已退出；有限24h资源队列接真实smoke后全量，不将基础设施失败计0或报QA准确率。 |
 | T054 | DocAtlas全角色同9B免训练适配（user-directed） | T045,T049 | RUNNING | CPU准备 | 官方源码已clone，保留原skill/工具环，主模型与搜索复核/建树均固定本地9B；先传输与MinerU接线，尚无QA成绩。 |
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
 | T051 | T050启动失败后的同payload单次技术重试（user-directed） | T047,T050 | DONE | 已释放 | 实际332生成与标签全结清；普通103/条件108，主6胜1负净+5，p=.125，未过预设门；source_review_completed=false，不训练/调提示/扩原配方。详见results/T051/summary.json、decision.json及2026-11-02结果汇总。 |

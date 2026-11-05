@@ -144,7 +144,8 @@ def workflow():
         deadline = time.time() + 48*3600 - 60
         service = generation = grading = doc = None
         try:
-            service = spawn([PYTHON, 'scripts/t053_serve.py', '--execute', '--gpu', '2', '--port', '8053',
+            selected_gpu = int(os.environ.get('T053_PHYSICAL_GPU', '2'))
+            service = spawn([PYTHON, 'scripts/t053_serve.py', '--execute', '--gpu', str(selected_gpu), '--port', '8053',
                              '--memory', '.47', '--deadline-unix', str(deadline)], 'service_owner.log')
             ready = ART / 'server_ready.json'
             ready_deadline = time.monotonic()+1250

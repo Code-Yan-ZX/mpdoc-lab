@@ -88,6 +88,53 @@ active-page similarity matrix requires approximately
 `O(N_active^2 * patches_per_page^2 * embedding_dimension)` work; optional
 `top_p`/`top_j`/`top_s` approximations remain disabled.
 
-Current measured retrieval totals will be appended after the frozen runs
-finish. All prior experiments, the standing evaluator, original PDF/page
-caches and QA baseline assets remain unchanged.
+All 1091 retrieval rows are complete. `retrieval.jsonl` SHA256 is
+`73f471a305ac170dac7a8a52855c6ff2d8e8409dfcbd7b85293e41e93c8f9da5`.
+Average selected pages are fixed5 **5.0000**, fixed10 **9.9927**, ViSAR max5
+**2.7232**, and ViSAR max10 **3.4170**. All 1091 fixed10/ViSAR10 ordered
+lists differ; 1086 differ as sets and five differ only in page order. These
+are input/cost diagnostics, not QA improvements.
+
+Actual cumulative GPU-stage session occupancy is **2979.842190749 seconds
+(49.664036512 minutes)** across three sessions: two-case smoke 46.528407958
+seconds, initial full prefix 2660.432541117 seconds, and authorized
+continuation 272.881241673 seconds. The initial process stopped after 1044
+complete cases at its case-boundary time check; cumulative occupancy then
+was 2706.960949 seconds, 6.960949 beyond the original 2700 estimate and
+within the already-authorized 10800-second window. Original `status=error`
+and traceback are retained as a time-budget stop, not an algorithm failure.
+The old PID was confirmed absent before continuation.
+
+The original freeze was preserved byte for byte as
+`retrieval_freeze_initial45m.json`; the active and separately archived
+continuation freeze differ from it only in `max_gpu_seconds:2700→10800`.
+All scientific source hashes remain identical. The 1044-line completed
+prefix and hashes of 1043 existing query tensors were sealed before
+continuation; final audit verifies those bytes unchanged. Only the remaining
+47 identities were selected. All sessions append to the same main ledger.
+
+Actual new query encodings total **1090**. There are **1093** case-selection
+executions, including the two retrieval smoke cases selected again in the
+full run; their query vectors are reused. Peak allocated PyTorch memory is
+**7898622976 bytes (7.3562 GiB)** and peak reserved memory is
+**8197767168 bytes (7.6348 GiB)**. All encoder PIDs (757570, 758931, 795188)
+exited and disappeared from `nvidia-smi`; no other processes were signaled.
+These occupancies include loading and bookkeeping and are not GPU active
+kernel time or complete project cost.
+
+The read-only CPU replay passed for all 1091 rows/intermediate tensors,
+1090 query tensor files, both time-only freeze versions, and all 135
+original PDF/page-cache hashes. It verifies exact preserved output/query
+prefixes, source/input hashes, ranking score order, physical page bounds,
+cap-after-k-star behavior, matrix/patch-weight integrity and cumulative cost.
+This is mechanical replay, not an independent QA evaluator or human source
+review.
+
+```bash
+CUDA_VISIBLE_DEVICES='' /home/yzx/doct/artifacts/envs/docmemo/bin/python research/results/T053/retrieval_audit.py
+```
+
+Final small artifacts are indexed in `research/results/T053/retrieval_manifest.json`.
+The retrieval component made **0 QA and 0 judge calls**; the parent workflow
+owns subsequent answering/evaluation. All prior experiments, the standing
+evaluator, original PDF/page caches and QA baseline assets remain unchanged.
