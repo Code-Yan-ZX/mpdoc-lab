@@ -1,5 +1,9 @@
 # STATUS
 
+**当前执行（2026-11-05）：** 用户授权新开源方法实际实验及部分全量。T053准备完整1091题同9B的fixed-top10与ViSAR-max10两臂比较；官方多向量检索/真实查询编码先行，全部旧样本仍为开发集。T054并行准备全部角色固定同一9B的DocAtlas免训练适配，先接口与固定160题竞争。当前GPU均为他人繁忙，先有限共用GPU2，不移动他人进程。方案与实际进度见protocols/T053_visar_full.md及results/T053。
+
+**最新结算补记：** T051实际332结果已完成，普通仲裁103/160、条件仲裁108/160；6胜1负、p=.125，未过预设门，源审尚未完成。旧“RUNNING”记录为过时状态，以下已修正；DocLens112/160仍为当前已跑同9B最高点估计，非等预算或外部SOTA。
+
 **当前执行（2026-10-30）：** 同一Qwen3.5-9B、standing评估，T048/T049技术恢复并全量结清：160正式题DocLens适配B 112、原A 90、C2 92、DocPilot适配D 54；B−A 29胜7负、净+13.75pp，PDF聚类CI[+7.14,+20.48]，但B多候选采样/更高成本，非等计算消融或独立外部SOTA。原操作事故/裁判429和D原JSON事前缺口保留。T050服务0.50配置启动失败、未请求已释放；T051准备0.54单次技术重试。见[T049报告](reports/T049_report.md)。
 
 **最新小试（2026-10-27）：** T043证据齐全条件群四臂均34/34，未观察到当前笔记方法的准确率收益；该群主要单页提取，不能推广为复杂跨页无空间。T044固定24题仅2题与强普通补读形成不同实际请求，未过源级机会门，QA未启动。两个当前配方均停止，不训练、不确认、不自动全量；原底座与standing评测不变。详见[T043](reports/T043_report.md)／[T044](reports/T044_report.md)及[决定收据](results/T043_T044/decision.json)。
@@ -19,8 +23,10 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | RUNNING | 2（先检索编码，9B未启动） | 全量身份已准备；官方selector+现有全页多向量、1090唯一query编码准备。smoke通过后同配置全量，不声称原创/独立确认。 |
+| T054 | DocAtlas全角色同9B免训练适配（user-directed） | T045,T049 | RUNNING | CPU准备 | 官方源码已clone，保留原skill/工具环，主模型与搜索复核/建树均固定本地9B；先传输与MinerU接线，尚无QA成绩。 |
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
-| T051 | T050启动失败后的同payload单次技术重试（user-directed） | T047,T050 | RUNNING | 2（服务准备） | 0.54比例、131072上下文、同Qwen3.5-9B与原332请求，服务ready、17权重重哈希与实际冻结独审PASS；plan13f6b02a，workflow已启动先跑12接口，正式效果尚未知。 |
+| T051 | T050启动失败后的同payload单次技术重试（user-directed） | T047,T050 | DONE | 已释放 | 实际332生成与标签全结清；普通103/条件108，主6胜1负净+5，p=.125，未过预设门；source_review_completed=false，不训练/调提示/扩原配方。详见results/T051/summary.json、decision.json及2026-11-02结果汇总。 |
 | T050 | T047到期未启动后的同payload仲裁重登记（user-directed） | T047 | BLOCKED | 已释放 | 0.50比例的服务启动失败：131072上下文需4.11 GiB KV而仅有3.98 GiB。自有进程已退出；没有冻结T050计划，也没有模型或裁判请求。完整失败保留，独立T051评估0.54比例重试，仍需显存余量与新计划核验。 |
 | T049 | T048固定生成的判分技术续接（user-directed） | T048 | DONE | 无GPU | 全332结清、196新judge HTTP200，原429保留；独立双账本及原始响应重放PASS。正式B112/A90/C292/D54；B−A29胜7负+13.75pp，成本不等、开发集非外部SOTA。见T049_report.md。 |
 | T048 | 操作事故后的固定模型技术恢复（user-directed） | T045 | BLOCKED | 已释放 | B/D各166生成全完成，独立原始记录审计PASS；第二新judge请求HTTP429，B/D各44正式标签结清、B0992未决，不报告完整准确率。原截止后服务自动释放，空转时间已披露；另建评分续接，不改旧文件。见T048_report.md。 |
