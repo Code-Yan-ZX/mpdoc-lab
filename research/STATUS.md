@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-05）：** T053全1091题检索及终审完成，fixed10平均9.9927页、ViSAR最多10页平均3.4170页；不是QA准确率。累计检索GPU49.664分钟。真实6题×2臂smoke全部结清：每臂4有效终答、2个navigation_only已知失败，原≥5/6门为false，原workflow/服务正常停止，旧门/源/plan/结果完整保留。现已明确登记post-smoke/pre-full开发续跑：4失败按0原样复用，不重试、不改方法/样本/原2400及3000累计预算/48h绝对截止。17项CPU测试及独立源审PASS，有限候GPU进程已实际启动（PID843295，最多12h），足量同型单卡稳定60秒后自动同配置1091×2问答/standing评分；T054新ready接线及28项路由核验独审PASS，接同服务2接口→160正式题。当前显存不足，尚无新QA准确率。见protocols/T053_continuation_full.md和results/T053/continuation。
+**当前状态（2026-11-05 16:30:46 CST）：** 用户要求关闭VLM服务。T053续跑控制器、生成、评分、DocAtlas子流程及9B服务均已退出；8053端口关闭、服务正常释放returncode=0，自动候GPU/续跑已停止。已有结果和费用记录保留，不自动恢复。停机收据见results/T053/continuation/user_stop.json。
 
 **最新结算补记：** T051实际332结果已完成，普通仲裁103/160、条件仲裁108/160；6胜1负、p=.125，未过预设门，源审尚未完成。旧“RUNNING”记录为过时状态，以下已修正；DocLens112/160仍为当前已跑同9B最高点估计，非等预算或外部SOTA。
 
@@ -23,8 +23,8 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | RUNNING | 全检索已释放；全QA候安全单卡 | 全1091检索终审PASS；真实12逻辑smoke每臂4/6，原门false，4个无终答失败保留计0。显式开发续跑独审/17 CPU检查PASS，PID843295有限12h候GPU后自动全1091×2；原方法/结果/累计预算/截止不变，无新准确率。 |
-| T054 | DocAtlas全角色同9B免训练适配（user-directed） | T045,T049 | RUNNING | CPU完成，候T053共享服务 | 保留官方skill/工具环，所有角色同原9B；MinerU接线/真实工具CPU集成/故障保护通过，新ready路由28项及独审PASS、0模型/裁判API；服务就绪后2接口→固定160正式题，尚无QA成绩。 |
+| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | HOLD | — | 用户要求关闭VLM；本轮控制器/服务/子流程均已停止，部分结果保留，不自动续跑。 |
+| T054 | DocAtlas全角色同9B免训练适配（user-directed） | T045,T049 | HOLD | — | 用户要求关闭VLM；本轮控制器/服务/子流程均已停止，部分结果保留，不自动续跑。 |
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
 | T051 | T050启动失败后的同payload单次技术重试（user-directed） | T047,T050 | DONE | 已释放 | 实际332生成与标签全结清；普通103/条件108，主6胜1负净+5，p=.125，未过预设门；source_review_completed=false，不训练/调提示/扩原配方。详见results/T051/summary.json、decision.json及2026-11-02结果汇总。 |
 | T050 | T047到期未启动后的同payload仲裁重登记（user-directed） | T047 | BLOCKED | 已释放 | 0.50比例的服务启动失败：131072上下文需4.11 GiB KV而仅有3.98 GiB。自有进程已退出；没有冻结T050计划，也没有模型或裁判请求。完整失败保留，独立T051评估0.54比例重试，仍需显存余量与新计划核验。 |
