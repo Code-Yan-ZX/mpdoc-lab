@@ -28,7 +28,9 @@
 
 SDK/HTTP不自动重试。每次物理请求先写 start 与 gzip payload，再写 end、原始响应、HTTP/finish/usage、图片数和阶段。timeout/连接中断/429/5xx 或已有无 end 的 start 写 STOP 并暂停，不填0或重新发请求。已知400/解析/终结/资源异常如实保留；已知完整执行失败在效能分母中计0。unknown usage 不伪造0费用。已存在完整结果不重跑；未结清的 sample session 不允许静默换新会话。
 
-首次请求绑定 T053 `server_ready.json` SHA、完整17个权重文件的既有验证收据、PID/start_ticks 与监听端口身份；每个主/辅助/建树物理请求前复用 T053 `verify_service` 检查 ready/PID/监听归属。辅助验证代码也绑定SHA，不读取T053实验答案或plan。模型服务改变立即暂停。已存在session、trace或物理在线请求而无最终result的样本，以及有建树请求/树文件却无完整索引收据的文档，均暂停等待明确技术恢复，不转成执行失败0。全局14,000次/12小时耗尽以BaseException暂停，不给余题写0；单题32次/单文档128次是事前方法预算，可记已知执行失败。工具JSON在进入官方argv映射前严格验证布尔/数组/对象类型，错误参数返回工具错误，不把字符串`"false"`按Python真值当True。
+首次请求绑定 T053 `server_ready.json` SHA、完整17个权重文件的既有验证收据、PID/start_ticks 与监听端口身份；每个主/辅助/建树物理请求前在T054核验绑定的ready并复用未改动的T053 runtime进程/监听helper。辅助验证代码也绑定SHA，不读取T053实验答案或plan。模型服务改变立即暂停。已存在session、trace或物理在线请求而无最终result的样本，以及有建树请求/树文件却无完整索引收据的文档，均暂停等待明确技术恢复，不转成执行失败0。全局14,000次/12小时耗尽以BaseException暂停，不给余题写0；单题32次/单文档128次是事前方法预算，可记已知执行失败。工具JSON在进入官方argv映射前严格验证布尔/数组/对象类型，错误参数返回工具错误，不把字符串`"false"`按Python真值当True。
+
+首次真实请求前的传输接线修订：可通过绝对路径环境变量`T054_SHARED_READY`显式指定新服务ready，默认仍为`/home/yzx/doct/artifacts/T053/server_ready.json`。续跑服务指定`/home/yzx/doct/artifacts/T053/continuation/server_ready.json`，其同目录`model_verification.json`必须匹配canonical17文件模型清单。首次绑定后，ready路径与SHA写入T054 runtime，后续子进程不依赖环境变量、不得静默换服务。允许任一相同型号的物理单卡，GPU index必须合法且只读`nvidia-smi --id=<index> --query-gpu=index,name,uuid`返回同index、严格名称`NVIDIA GeForce RTX 4090 D`；GPU index/name/UUID固定写入服务身份。每call继续检查ready SHA与owner PID/start_ticks/端口归属，无须重复硬件查询，不修改任何ready字节。其余必须保持.47显存比例、64k context、32图、2序列、4096 batch、8053端口、BF16同权重与原工具parser。`src/t053/runner.py:verify_service`硬编码旧ready，因此修订后仅复用未改动的`runtime.process_start_ticks/listener_owned`，在T054自身实现等价的ready/PID/监听核验；不更改任何T053原冻结文件。不改算法、提示、解析、样本或预算，前三版CPU freeze与字节保留；第三版接线误加的GPU2限定在0API阶段纠正，GPU0/1/2同型号均接受。
 
 ## 判分、比较和报告
 

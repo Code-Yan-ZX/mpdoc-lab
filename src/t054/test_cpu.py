@@ -140,6 +140,8 @@ def smoke():
     assert not bad_array.ok, 'JSON encoded string must not masquerade as evidence array'
     from .test_guards import run_guards
     guard_result = run_guards()
+    from .test_service_ready import run_service_guards
+    service_guards = run_service_guards()
     # Enter the actual PageIndex algorithm; stop at its first intercepted
     # generation boundary. No response is supplied and no tree is produced.
     from .adapter import build_tree
@@ -168,6 +170,7 @@ def smoke():
         archive_and_rechain=True, native_page_image_transport=True, read_3_page_cap_enforced=True,
         pageindex_algorithm_reaches_same9b_interception=True,
         bad_typed_tool_arguments_rejected=True, failure_injection_guards=guard_result,
+        shared_ready_routing_guards=service_guards,
         fixture_path=str(temporary), source_text_not_scored=True)
     save(OUT / 'cpu_smoke.json', receipt)
     print(json.dumps(receipt, ensure_ascii=False))

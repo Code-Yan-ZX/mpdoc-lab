@@ -132,11 +132,14 @@ def freeze():
     for path in sorted((ROOT / 'research/protocols').glob('T054*')):
         if path.is_file():
             files[str(path)] = sha(path)
-    from .service import SERVICE_HELPERS
+    from .service import SERVICE_HELPERS, MODEL_MANIFEST
     for path in SERVICE_HELPERS:
         files[str(path)] = sha(path)
+    files[str(MODEL_MANIFEST)] = sha(MODEL_MANIFEST)
     for path in sorted(OUT.glob('*.json')):
-        if path.name not in {'freeze.json', 'cpu_smoke.json', 'runtime.json'}:
+        # Independent review is generated after freezing. Its archived,
+        # versioned predecessors remain bound in this input snapshot.
+        if path.name not in {'freeze.json', 'cpu_smoke.json', 'runtime.json', 'independent_cpu_review.json'}:
             files[str(path)] = sha(path)
     for name in ('plan.json', 'documents.json', 'public_cases.jsonl'):
         path = OUT / name if name == 'plan.json' else ART / name

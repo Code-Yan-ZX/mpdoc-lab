@@ -48,3 +48,7 @@ CPU集成核验通过：3526页全部可读，2920个Markdown图引用全部成�
 无须用户追加许可。等待父代理提供安全共享的同9B服务，然后执行固定两题真实接口。
 
 真实入口由父代理`T053`工作流统一调度，本适配子代理不另行启动，避免双入口。独立CPU终审收据通过后，该工作流执行2接口→固定正式前8→全部160；异常请求不隐式重试。
+
+父代理的T053首轮真实smoke后释放原服务，T054仍为0真实API。因此在正式前归档第二版CPU freeze和字节，增补`T054_SHARED_READY`续跑服务ready接线；默认旧ready保留。T053旧`runner.verify_service`硬编码旧ready，现由T054核验显式绑定的ready SHA与同目录模型验证收据，仅复用未修改的T053 runtime进程/监听helper。17文件canonical模型清单、BF16、.47、64k/32图/2序列/4096 batch/8053均严格检查。不修改T053旧源码/plan，也不修改T054提示、模型、算法、解析、样本和预算。最新接线已完成父代理独立复核：新freeze全部文件/config校验通过，28项ready路由测试在阻断网络下复核通过，真实旧服务已释放而不能绑定，canonical17文件收据已核对；当前仍0真实模型/裁判API，等待新服务后执行原真实接口门。
+
+第三版接线误加了仅GPU2限制，已在0API阶段归档第三版freeze/源码后纠正。现允许同型号任一物理单卡；绑定时只读查询index/name/UUID，严格要求`NVIDIA GeForce RTX 4090 D`、index与ready配置一致，并将硬件身份固定到runtime。之后按原方式每call检查固定ready SHA/PID/start_ticks/socket，不重复硬件查询、不改ready。相关CPU测试覆盖同型GPU0/1/2接受、非法index/异型号/查询index不匹配拒绝；原完整工具integration结果按未改动的算法/传输/解析源码SHA作为source proof复用，没有重跑科学预测。
