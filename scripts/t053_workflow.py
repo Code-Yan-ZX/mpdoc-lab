@@ -129,7 +129,15 @@ def workflow():
             if path.exists():
                 summary = json.loads(path.read_text())
                 if summary['cases'] == 1091 and summary['output_sha256'] == sha(OUT / 'retrieval.jsonl'):
-                    break
+                    # The selector writes its summary before interpreter/CUDA
+                    # teardown. Require that recorded encoder sessions have
+                    # actually exited before allocating the model service.
+                    sessions = [json.loads(line) for line in (OUT / 'retrieval_sessions.jsonl').read_text().splitlines()]
+                    starts = {event['session_id']: event for event in sessions if event['event'] == 'start'}
+                    ends = {event['session_id']: event for event in sessions if event['event'] == 'end'}
+                    if starts.keys() == ends.keys() and all(not Path(f'/proc/{event["pid"]}').exists()
+                                                            for event in starts.values()):
+                        break
             if time.monotonic() >= wait_deadline:
                 raise RuntimeError('Full retrieval did not complete in the finite waiting window')
             time.sleep(5)

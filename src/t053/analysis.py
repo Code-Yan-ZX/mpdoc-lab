@@ -68,6 +68,11 @@ def analyze():
         net_percentage_points=100*(len(wins)-len(losses))/1091,
         pdf_cluster_bootstrap_ci95_pp=interval, bootstrap_replicates=20000, bootstrap_seed=20261105,
         mcnemar_exact_two_sided_p=mcnemar, mcnemar_question_independence_limitation=True)
+    summary['reader_comparison'] = dict(
+        different_physical_page_sets=sum(set(index[(sid, 'fixed10')]['pages_for_qa']) !=
+                                         set(index[(sid, 'visar10')]['pages_for_qa']) for sid in cases),
+        identical_payload_reuses=sum(index[(sid, 'visar10')]['same_payload_reuse_from'] is not None for sid in cases),
+        note='Rank-order differences alone do not change this reader: both arms use ascending physical page order.')
     save(OUT / 'summary.json', summary)
     save(OUT / 'paired.json', paired)
     a, b, comparison = summary['arms']['fixed10'], summary['arms']['visar10'], summary['paired']
