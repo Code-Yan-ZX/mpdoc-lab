@@ -52,3 +52,10 @@ CPU集成核验通过：3526页全部可读，2920个Markdown图引用全部成�
 父代理的T053首轮真实smoke后释放原服务，T054仍为0真实API。因此在正式前归档第二版CPU freeze和字节，增补`T054_SHARED_READY`续跑服务ready接线；默认旧ready保留。T053旧`runner.verify_service`硬编码旧ready，现由T054核验显式绑定的ready SHA与同目录模型验证收据，仅复用未修改的T053 runtime进程/监听helper。17文件canonical模型清单、BF16、.47、64k/32图/2序列/4096 batch/8053均严格检查。不修改T053旧源码/plan，也不修改T054提示、模型、算法、解析、样本和预算。最新接线已完成父代理独立复核：新freeze全部文件/config校验通过，28项ready路由测试在阻断网络下复核通过，真实旧服务已释放而不能绑定，canonical17文件收据已核对；当前仍0真实模型/裁判API，等待新服务后执行原真实接口门。
 
 第三版接线误加了仅GPU2限制，已在0API阶段归档第三版freeze/源码后纠正。现允许同型号任一物理单卡；绑定时只读查询index/name/UUID，严格要求`NVIDIA GeForce RTX 4090 D`、index与ready配置一致，并将硬件身份固定到runtime。之后按原方式每call检查固定ready SHA/PID/start_ticks/socket，不重复硬件查询、不改ready。相关CPU测试覆盖同型GPU0/1/2接受、非法index/异型号/查询index不匹配拒绝；原完整工具integration结果按未改动的算法/传输/解析源码SHA作为source proof复用，没有重跑科学预测。
+
+
+## 2026-11-06 实际停机数据CPU诊断
+
+原服务实际发出88次PageIndex建树请求，87个HTTP200响应、1个停机未结，在线QA和正式结果均0。首接口题mmlb-0681对应24页学生手册，实际花费84次建树调用后，冻结adapter拒绝PageIndex输出的非法物理范围`12:9`；不是网络失败，也不能据此判断QA准确率。第二文档发出4次树调用，其中1次停机时未结，原unknown及费用保留。首题结果中的calls=0仅指在线agent调用，不能据此把84次建树称为免费。
+
+本次只做CPU取证，未改原算法、adapter范围约束或旧结果。GPU1优先T053全1091题对照；T054仍HOLD，先设计明确索引恢复后再申请计算。原始ledger、故障收据与逐文档成本见`research/results/T054/restart_cpu_diagnosis_20261106.json`。
