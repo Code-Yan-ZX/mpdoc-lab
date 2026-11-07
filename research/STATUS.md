@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-06 12:43:53 CST）：** 用户恢复授权，GPU1同型单卡同原9B BF16/.47/64k配置服务已ready。T053恢复接线已冻结、7项CPU检查PASS、原科学与旧续跑源码不变；旧108结果及108标签复用，2个停机未结请求保持unknown并各登记一次精确payload技术replacement，原110生成/90裁判累计记账，原截止2026-11-07 14:22 CST与2400/3000帽不重置。固定1091×2剩余生成和standing评分已真实启动（控制器PID1932633）；两条精确replacement均HTTP200并已结算，已继续后续新题，非独立确认，无全量准确率。DocAtlas已知建树失败/1未结树调用保留，先CPU诊断，不加入本轮服务。见protocols/T053_user_resume_20261106.md和results/T053/resume_20261106。
+**最新结算（2026-11-07）：** T053完整1091题×2臂已于12:09 CST全评结清，0未决标签。相同原9B/gpt-6-luna：fixed10 671/1091（61.50%）、ViSAR10 591/1091（54.17%）；77胜157负、净−80（−7.333pp），PDF聚类95%CI[−10.345,−4.332]pp。读页9.993→3.417（−65.80%）、输入token−62.36%，终答失败88→193；这版适配降低准确率，不作为SOTA升级。事后描述性分解：终答状态不同题净−52，两边均有效终答862题净−28；不是格式修复可追回52题的因果估计，原页漏证据归因未审。2179物理生成含2旧unknown及精确replacement、1865裁判尝试含1已恢复transport_error，均在原预算/截止内。11:51 CST生成结束并正常释放服务，端口已关闭；旧smoke门false和开发集/适配偏差保留。报告reports/T053_report.md，结果results/T053/summary.json。DocAtlas仍HOLD于建树接口失败，暂无正式QA成绩。
 
 **最新结算补记：** T051实际332结果已完成，普通仲裁103/160、条件仲裁108/160；6胜1负、p=.125，未过预设门，源审尚未完成。旧“RUNNING”记录为过时状态，以下已修正；DocLens112/160仍为当前已跑同9B最高点估计，非等预算或外部SOTA。
 
@@ -23,7 +23,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | RUNNING | 1 | 用户授权恢复；原108结果/标签复用、2个停机unknown各一次相同payload技术replacement，GPU1同9B/原配置服务ready。7 CPU检查PASS，原累计预算和截止保持；固定1091×2剩余生成/评分已启动（PID1932633），两replacement已正常返回并继续新题，无全量准确率。 |
+| T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | DONE | 已释放 | 全1091×2生成/标签结清；fixed671/ViSAR591，净−80（−7.333pp），聚类CI[−10.345,−4.332]pp；终答失败88/193，平均读页9.993/3.417。开发恢复与2旧unknown保留，原预算/截止内；CPU结算核对PASS，服务已正常释放。不升级SOTA。 |
 | T054 | DocAtlas全角色同9B免训练适配（user-directed） | T045,T049 | HOLD | — | 原88次建树调用（87已收/1未知），接口首题known tree failure且尚未通过工具门。保留全部实际费用/未知/失败，先CPU诊断再安排GPU。 |
 | T046 | 全零BM25通道回退的固定检索强对照（user-directed） | T045 C | DONE | 2（共享客户端，无新服务） | 全166结清，49新生成/117严格payload复用、47新裁判、0未知/重试。正式C2 92/C86，8胜2负净+6，聚类CI[+.621,+7.143]pp、McNemar .109375；C2−A仅净+2/CI跨零，不换底座。常规强对照修正，非创新；10分歧源审及独立终审0错误。见T046_report.md。 |
 | T051 | T050启动失败后的同payload单次技术重试（user-directed） | T047,T050 | DONE | 已释放 | 实际332生成与标签全结清；普通103/条件108，主6胜1负净+5，p=.125，未过预设门；source_review_completed=false，不训练/调提示/扩原配方。详见results/T051/summary.json、decision.json及2026-11-02结果汇总。 |
