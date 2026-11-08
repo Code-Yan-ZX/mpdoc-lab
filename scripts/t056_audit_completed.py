@@ -202,6 +202,97 @@ def audit_inputs(plan_path, art):
     return plan, ph, out, cases, requests, freeze, report
 
 
+def audit_service_attempts(plan, ph, out, art, generation_starts, judge_starts):
+    """Verify the recorded service identity and count every explicit startup."""
+    from dataclasses import asdict
+    from src.t053 import runtime as owned
+    released_path = art/'server_released.json'
+    released = json.loads(released_path.read_text())
+    ready_path = art/'server_ready.json'
+    ready = json.loads(ready_path.read_text())
+    workflow = json.loads((out/'workflow_started.json').read_text())
+    require(released.get('launched') is True and released.get('ended_unix') is not None
+            and released.get('elapsed_seconds', -1) >= 0, 'Final service release receipt absent')
+    expected = asdict(owned.ServiceConfig(gpu=plan['service']['gpu'], port=plan['service']['port'],
+        memory=plan['service']['memory'], deadline_unix=plan['service_deadline_unix']))
+    seal_path = out/'startup_io_recovery_seal.json'
+    archived_root = art/'service_attempts'
+    archived = sorted(p.name for p in archived_root.iterdir() if p.is_dir()) if archived_root.exists() else []
+    attempts = []
+    if seal_path.exists():
+        seal = json.loads(seal_path.read_text())
+        old_dir = archived_root/'1'; old_path = old_dir/'server_released.json'
+        old = json.loads(old_path.read_text())
+        require(archived == ['1'], 'Unexpected additional service attempts')
+        require(seal['plan_sha256'] == ph and seal['scientific_requests_before_recovery'] == 0,
+                'Recovery changed scientific plan or followed scientific requests')
+        require(seal['source_sha256'] == sha(ROOT/'scripts/t056_serve_prefetch.py'), 'Recovery launcher source changed')
+        require(seal['previous_release_sha256'] == sha(old_path), 'Archived first release changed')
+        require(seal['checkpoint_loading'] == 'prefetch' and seal['startup_seconds'] == 3600,
+                'Recovery exceeds registered I/O-only change')
+        require(old['config'] == expected and old['command'] == owned.command(owned.ServiceConfig(**expected)),
+                'First attempt scientific settings differ')
+        require(old.get('launched') is True and old['elapsed_seconds'] >= 0, 'First attempt cost missing')
+        require(old['started_unix'] < old['ended_unix'] <= seal['unix'] <= released['started_unix'],
+                'Service recovery chronology differs')
+        require(not (old_dir/'server_ready.json').exists(), 'First attempt unexpectedly reached readiness')
+        for journal in old_dir.rglob('*requests.jsonl'):
+            require(not rows(journal), 'Archived first attempt dispatched scientific requests')
+        expected['startup_seconds'] = 3600
+        require(released['config'] == expected, 'Second attempt changes scientific service configuration')
+        require(released['command'] == owned.command(owned.ServiceConfig(**expected))
+                + ['--safetensors-load-strategy', 'prefetch'], 'Unexpected second-service CLI change')
+        old_verification_path = old_dir/'model_verification.json'
+        old_verification = json.loads(old_verification_path.read_text())
+        require(old['model_verification_sha256'] == sha(old_verification_path), 'First model verification changed')
+        attempts.append(dict(attempt=1, release_path=str(old_path), release_sha256=sha(old_path),
+                             elapsed_seconds=old['elapsed_seconds'], scientific_requests=0,
+                             release_reason=old.get('release_reason')))
+    else:
+        require(not archived, 'Archived attempts lack explicit recovery seal')
+        require(released['config'] == expected and released['command'] == owned.command(owned.ServiceConfig(**expected)),
+                'Unregistered service configuration/command change')
+        old_verification = None
+    for field in ('config', 'command', 'pid', 'pgid', 'proc_start_ticks', 'model_verification_sha256'):
+        require(ready[field] == released[field], 'Ready/released service identity differs: '+field)
+    require(ready['health_status'] == 200 and ready['ready_checked_unix'] >= released['started_unix'], 'Service readiness receipt')
+    expected_identity = dict(pid=ready['pid'], proc_start_ticks=ready['proc_start_ticks'], service_ready_sha256=sha(ready_path))
+    require(workflow['plan_sha256'] == ph and workflow['service_identity'] == expected_identity,
+            'Workflow bound to another actual service')
+    require(workflow['unix'] >= ready['ready_checked_unix'], 'Workflow precedes actual service readiness')
+    require(released.get('gpus') == [plan['service']['gpu']] and released.get('quantization') is None
+            and released.get('gpu_memory_utilization') == plan['service']['memory'], 'GPU/precision metadata differs')
+    for start in list(generation_starts.values()) + list(judge_starts.values()):
+        require(start['unix'] >= ready['ready_checked_unix'], 'Scientific request predates final service readiness')
+        if seal_path.exists(): require(start['unix'] > seal['unix'], 'Scientific request predates recovery')
+    verification_path = art/'model_verification.json'
+    verification = json.loads(verification_path.read_text())
+    require(released['model_verification_sha256'] == sha(verification_path), 'Final model verification changed')
+    require(verification['status'] == 'PASS' and len(verification['checks']) == 17,
+            'Expected original 17-file model identity verification')
+    require(verification['manifest_sha256'] == sha(verification['manifest']), 'Model checksum manifest changed')
+    if old_verification is not None:
+        require(old_verification['status'] == 'PASS' and old_verification['manifest_sha256'] == verification['manifest_sha256']
+                and old_verification['checks'] == verification['checks'], 'Recovery changed model file identities')
+    attempts.append(dict(attempt=len(attempts)+1, release_path=str(released_path), release_sha256=sha(released_path),
+                         elapsed_seconds=released['elapsed_seconds'], scientific_requests=len(generation_starts),
+                         release_reason=released.get('release_reason')))
+    total = sum(a['elapsed_seconds'] for a in attempts)
+    aggregate_path = out/'service_attempts_cost.json'
+    if aggregate_path.exists():
+        aggregate = json.loads(aggregate_path.read_text())
+        require(aggregate['plan_sha256'] == ph and len(aggregate['attempts']) == len(attempts), 'Aggregate service attempt count')
+        require(abs(aggregate['total_service_seconds'] - total) < 1e-6, 'Aggregate omits or changes service cost')
+        for actual, expected_attempt in zip(aggregate['attempts'], attempts):
+            for field in ('attempt', 'release_path', 'release_sha256', 'elapsed_seconds'):
+                require(actual[field] == expected_attempt[field], 'Aggregate service attempt receipt differs: '+field)
+    return dict(service_released=True, service_release_reason=released.get('release_reason'),
+                service_seconds=total, final_service_seconds=released['elapsed_seconds'], service_attempts=attempts,
+                actual_service_identity_verified=True, original_model_verification_receipts_matched=True,
+                io_only_recovery_verified=seal_path.exists(), aggregate_service_receipt_checked=aggregate_path.exists(),
+                first_attempt_zero_scientific_requests_verified=seal_path.exists())
+
+
 def audit_completed(plan, ph, out, cases, requests, freeze, art):
     starts, ends = runtime._generation_journal(out, ph)
     generated = runtime._results(plan, out, ph, cases, requests, ends)
@@ -242,13 +333,11 @@ def audit_completed(plan, ph, out, cases, requests, freeze, art):
             standing.validate_label(label, generated[key], truth[key[0]], ph, journal)
     completion = json.loads((out/'generation_complete.json').read_text())
     require(completion['plan_sha256'] == ph and completion['logical_count'] == 104, 'Generation completion receipt')
-    released = json.loads((art/'server_released.json').read_text())
-    require(released.get('ended_unix') is not None and released.get('elapsed_seconds', -1) >= 0, 'Service release receipt absent')
-    return dict(logical_results=104, logical_labels=104, physical_generation=len(starts),
+    service = audit_service_attempts(plan, ph, out, art, starts, journal.starts)
+    return dict(service, logical_results=104, logical_labels=104, physical_generation=len(starts),
         physical_judge_requests=len(journal.starts), complete_request_response_hash_and_extraction_replay=True,
         standing_process_item_full_recorded_response_replay=True, no_automatic_generation_or_judge_resends=True,
-        freeze_precedes_every_physical_request=True, service_released=True,
-        service_release_reason=released.get('release_reason'), service_seconds=released['elapsed_seconds'],
+        freeze_precedes_every_physical_request=True,
         physical_generation_usage=dict(usage), physical_image_exposures=exposures,
         private_answers_parsed=True, new_model_calls=0)
 
