@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-08）：** T056视觉条件—数值对应关系必要条件小试准备中：固定24正式PDF＋2接口，A原页/B同事实节点/G几何边/C源认证边，原9B/standing gpt-6-luna。C为oracle机制诊断，尚未训练新模块，无新准确率。源审、全部输入和代码先冻结再GPU；见protocols/T056_visual_correspondence_pilot.md。
+**当前执行（2026-11-08）：** T056视觉条件—数值对应关系必要条件小试已冻结并启动：固定24正式PDF＋2接口，A原页/B同事实节点/G几何边/C源认证边，原9B/standing gpt-6-luna。C为oracle机制诊断，尚未训练新模块，无新准确率。22正式关系图已双审、2未知回退；104payload/全部输入已封存，独立预启动审计PASS。GPU0/8056加载中，有限后台流程待ready衔接；见protocols/T056_visual_correspondence_pilot.md。
 
 **最新结算（2026-11-08）：** T055跨页联合收益小试全部完成：原9B/gpt-6-luna，40训练/24留出PDF＋2接口；固定top3中选2页，R5/C6/I6/U7/V7/J4（各/24）。J−R0胜1负、J−V0胜3负，当前gain-head不扩量；不能外推总体/SOTA。462生成/220真实裁判、448标签全结清，1条漏标签记0，无未知；全部wire/standing CPU重放/train-only重拟合/首标签前V登记及留出前封存核对PASS。GPU0服务已正常释放（1299.03秒）。详见reports/T055_report.md。
 
@@ -27,7 +27,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T056 | 视觉条件与数值对应关系机制小试（user-directed） | T034,T055 | RUNNING | 准备GPU0 | 24正式不同PDF＋2接口；同图/同原子节点对照源认证边与普通几何边，先认证/冻结后运行；oracle非已训练方法，见T056协议。 |
+| T056 | 视觉条件与数值对应关系机制小试（user-directed） | T034,T055 | RUNNING | GPU0/8056 | 24正式不同PDF＋2接口；22正式认证/2未知；全部104payload已封存、独审PASS，后台待模型ready自动衔接。oracle非已训练方法，见T056协议。 |
 | T055 | 跨页联合收益评分开发小试（user-directed） | T053 | DONE | 已释放 | 40训练/24留出＋2接口；J4/R5/C6/I6/U7/V7（各/24），当前增益头不扩量。462生成/220真实裁判/448标签结清，1漏标签按0，无未知；全CPU核对PASS。历史曝光多页小试非SOTA，见T055_report.md。 |
 | T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | DONE | 已释放 | 全1091×2生成/标签结清；fixed671/ViSAR591，净−80（−7.333pp），聚类CI[−10.345,−4.332]pp；终答失败88/193，平均读页9.993/3.417。开发恢复与2旧unknown保留，原预算/截止内；CPU结算核对PASS，服务已正常释放。不升级SOTA。 |
 | T054 | DocAtlas全角色同9B免训练适配（user-directed） | T045,T049 | HOLD | — | 原88次建树调用（87已收/1未知），接口首题known tree failure且尚未通过工具门。保留全部实际费用/未知/失败，先CPU诊断再安排GPU。 |
