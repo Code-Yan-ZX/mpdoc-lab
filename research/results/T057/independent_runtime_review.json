@@ -1,0 +1,147 @@
+{
+  "experiment": "T057",
+  "reviewer": "failure_mechanisms",
+  "scope": "Independent pre-freeze CPU runtime and source review; no model/API/GPU calls or private truth/old prediction reads",
+  "status": "PASS_CPU_PENDING_FREEZE_AND_LIVE_SMOKE",
+  "started_unix": 1794139382.4041877,
+  "finished_unix": 1794139398.8559637,
+  "source_sha256_before": {
+    "/home/yzx/doct/mpdoc-lab/src/t057/common.py": "f2c64d8c955e3632811c3ecda1eac9dd9c825bfb70a120dbc24a27baa1239627",
+    "/home/yzx/doct/mpdoc-lab/src/t057/service.py": "a51fc748e0fa982460c14576ea01fcb08c063214f342d5f99a152b03be1b4fa9",
+    "/home/yzx/doct/mpdoc-lab/src/t057/transport.py": "4a1bc85b457670ff3f925d6269cc28c053b573fd72c8ed726a2d5fadaed7fccd",
+    "/home/yzx/doct/mpdoc-lab/src/t057/study.py": "f252a1758bf94eb47c5793b7ba1037bc78b3d6c3b773985dd761f1d0df80461d",
+    "/home/yzx/doct/mpdoc-lab/src/t057/extractor.py": "3bff52817ced1d6cb5e66d67cfcf0d852f59dc23f1a5814c4cb7d9ae64622425",
+    "/home/yzx/doct/mpdoc-lab/src/t057/controller.py": "0d937213b789bf700b9e3d01b325a83a790736b9c413853b770798d10f263d98",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_transport.py": "ccf20c936ac756c656ab927d312c94ca8038d0848bf6ad591d8d1ff1bd8db1e3",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_extractor.py": "378eea4eb73e13b9d919b6c9ed9eb3978ce88ba21ac1686913d950885334d982",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_controller.py": "bec0963a0bcf3986bdeba408ac6861aecf5cc419395d12e3c3ad88ea670bfd42",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_analyze.py": "9e709f903bd2b6a8905b8803dd73212084ee3816fc2825974a63b24e72e42d6b",
+    "/home/yzx/doct/mpdoc-lab/scripts/t057_analyze.py": "2de50d280b869f83e4ef22e4ddf0030ff2526634c75ae447b64ea2a48ee8febf",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T057_agenticocr_pilot.md": "7d53743e3d8e897c66835340cbf0c17c61cfd7e68c22b124fbaa640c7016983f"
+  },
+  "source_sha256_after": {
+    "/home/yzx/doct/mpdoc-lab/src/t057/common.py": "f2c64d8c955e3632811c3ecda1eac9dd9c825bfb70a120dbc24a27baa1239627",
+    "/home/yzx/doct/mpdoc-lab/src/t057/service.py": "a51fc748e0fa982460c14576ea01fcb08c063214f342d5f99a152b03be1b4fa9",
+    "/home/yzx/doct/mpdoc-lab/src/t057/transport.py": "4a1bc85b457670ff3f925d6269cc28c053b573fd72c8ed726a2d5fadaed7fccd",
+    "/home/yzx/doct/mpdoc-lab/src/t057/study.py": "f252a1758bf94eb47c5793b7ba1037bc78b3d6c3b773985dd761f1d0df80461d",
+    "/home/yzx/doct/mpdoc-lab/src/t057/extractor.py": "3bff52817ced1d6cb5e66d67cfcf0d852f59dc23f1a5814c4cb7d9ae64622425",
+    "/home/yzx/doct/mpdoc-lab/src/t057/controller.py": "0d937213b789bf700b9e3d01b325a83a790736b9c413853b770798d10f263d98",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_transport.py": "ccf20c936ac756c656ab927d312c94ca8038d0848bf6ad591d8d1ff1bd8db1e3",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_extractor.py": "378eea4eb73e13b9d919b6c9ed9eb3978ce88ba21ac1686913d950885334d982",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_controller.py": "bec0963a0bcf3986bdeba408ac6861aecf5cc419395d12e3c3ad88ea670bfd42",
+    "/home/yzx/doct/mpdoc-lab/src/t057/test_analyze.py": "9e709f903bd2b6a8905b8803dd73212084ee3816fc2825974a63b24e72e42d6b",
+    "/home/yzx/doct/mpdoc-lab/scripts/t057_analyze.py": "2de50d280b869f83e4ef22e4ddf0030ff2526634c75ae447b64ea2a48ee8febf",
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T057_agenticocr_pilot.md": "7d53743e3d8e897c66835340cbf0c17c61cfd7e68c22b124fbaa640c7016983f"
+  },
+  "sources_unchanged_during_tests": true,
+  "test_run": {
+    "python": "/home/yzx/doct/artifacts/T057/venv/bin/python",
+    "modules": [
+      "src.t057.test_transport",
+      "src.t057.test_extractor",
+      "src.t057.test_controller",
+      "src.t057.test_analyze"
+    ],
+    "tests_run": 42,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "output": "test_acquisition_files_and_legacy_checks_manifest_formats (src.t057.test_transport.IdentityAndManifestTests) ... ok\ntest_deadline_must_be_finite_number_and_public_load_skips_private_manifest (src.t057.test_transport.IdentityAndManifestTests) ... ok\ntest_service_identity_requires_pid_ticks_owned_port_config_and_unreleased (src.t057.test_transport.IdentityAndManifestTests) ... ok\ntest_crossing_deadline_during_weights_verification_never_launches (src.t057.test_transport.ServiceOwnerTests) ... ok\ntest_exited_leader_still_cleans_observed_owned_detached_worker (src.t057.test_transport.ServiceOwnerTests) ... ok\ntest_stop_marker_during_weights_verification_never_launches (src.t057.test_transport.ServiceOwnerTests) ... ok\ntest_budget_caps_do_not_dispatch_or_zero_fill_remaining_cases (src.t057.test_transport.TransportTests) ... ok\ntest_changed_response_wire_blocks_restart (src.t057.test_transport.TransportTests) ... ok\ntest_deadline_prevents_http (src.t057.test_transport.TransportTests) ... ok\ntest_exact_replay_no_http_no_budget_and_payload_change_rejected (src.t057.test_transport.TransportTests) ... ok\ntest_physical_images_measured_at_32_and_256_limits (src.t057.test_transport.TransportTests) ... ok\ntest_reader_multiplicity_and_output_contract (src.t057.test_transport.TransportTests) ... ok\ntest_received_failure_semantics_identical_on_replay (src.t057.test_transport.TransportTests) ... ok\ntest_stable_stage_seed_and_distinct_semantic_attempts (src.t057.test_transport.TransportTests) ... ok\ntest_unknown_transport_has_one_attempt_and_blocks_restart (src.t057.test_transport.TransportTests) ... ok\ntest_unsettled_start_blocks_dispatch (src.t057.test_transport.TransportTests) ... ok\ntest_wrong_endpoint_alias_nonlocal_images_and_duplicate_extra_rejected (src.t057.test_transport.TransportTests) ... ok\ntest_author_missing_bbox_fallback_is_retained_and_disclosed (src.t057.test_extractor.ExtractorTests) ... ok\ntest_execution_guard_wrong_config_and_tampered_crop (src.t057.test_extractor.ExtractorTests) ... ok\ntest_legal_empty_uses_three_official_episodes_and_no_context_images (src.t057.test_extractor.ExtractorTests) ... ok\ntest_malformed_final_keeps_author_fallback_but_discloses_parse_failure (src.t057.test_extractor.ExtractorTests) ... ok\ntest_modified_official_source_fails_before_model_dispatch (src.t057.test_extractor.ExtractorTests) ... ok\ntest_no_json_array_retains_original_three_episode_default_empty (src.t057.test_extractor.ExtractorTests) ... ok\ntest_real_upstream_tool_loop_and_final_raw_ocr_context (src.t057.test_extractor.ExtractorTests) ... ok\ntest_unexpected_transport_exception_and_unknown_usage_are_not_swallowed (src.t057.test_extractor.ExtractorTests) ... ok\ntest_unknown_final_bbox_ocr_cannot_become_empty_raw_ocr_or_retry (src.t057.test_extractor.ExtractorTests) ... ok\ntest_unknown_mineru_call_escapes_all_nested_retries_and_restart (src.t057.test_extractor.ExtractorTests) ... ok\ntest_interface_failure_never_starts_formal_or_reader_and_cleans_owners (src.t057.test_controller.ControllerTests) ... {\"service_ready\": \"mineru\"}\n{\"service_ready\": \"extractor\"}\nok\ntest_no_implicit_controller_retry (src.t057.test_controller.ControllerTests) ... ok\ntest_pending_release_blocks_reader_handoff (src.t057.test_controller.ControllerTests) ... {\"service_ready\": \"mineru\"}\n{\"service_ready\": \"extractor\"}\nok\ntest_stage_order_and_release_handoff (src.t057.test_controller.ControllerTests) ... {\"service_ready\": \"mineru\"}\n{\"service_ready\": \"extractor\"}\n{\"service_ready\": \"reader\"}\nok\ntest_worker_exit_signal_race_does_not_skip_owner_cleanup (src.t057.test_controller.ControllerTests) ... {\"service_ready\": \"mineru\"}\n{\"service_ready\": \"extractor\"}\nok\ntest_exited_or_reused_owner_pid_is_inactive_but_live_worker_is_not (src.t057.test_analyze.StatisticsTests) ... ok\ntest_interfaces_cannot_raise_formal_score_or_shrink_pdf_denominator (src.t057.test_analyze.StatisticsTests) ... ok\ntest_missing_context_needs_received_failure_or_actual_exhausted_cap (src.t057.test_analyze.StatisticsTests) ... ok\ntest_parallel_owners_are_not_added_as_gpu_wall_time (src.t057.test_analyze.StatisticsTests) ... ok\ntest_unknown_usage_is_not_zero_and_nested_fields_have_coverage (src.t057.test_analyze.StatisticsTests) ... ok\ntest_completion_guard_runs_before_any_private_or_network_work (src.t057.test_analyze.WireTests) ... ok\ntest_raw_wire_replay_and_orphaned_reference_rejection (src.t057.test_analyze.WireTests) ... ok\ntest_received_service_stop_error_cannot_be_recast_as_known_failure (src.t057.test_analyze.WireTests) ... ok\ntest_response_usage_or_wire_mutation_cannot_pass_reconciliation (src.t057.test_analyze.WireTests) ... ok\ntest_unsettled_or_unknown_request_cannot_be_a_completed_audit (src.t057.test_analyze.WireTests) ... ok\n\n----------------------------------------------------------------------\nRan 42 tests in 16.128s\n\nOK\n"
+  },
+  "resolved_findings": [
+    {
+      "id": "replay_failure_class_drift",
+      "status": "fixed_and_cpu_verified",
+      "detail": "First and exact replay now share checked_response: 429/5xx and incomplete/inconsistent usage remain Abort; received 400/schema/count are KnownFailure. Replay sends no HTTP and reserves no further budget."
+    },
+    {
+      "id": "prelaunch_deadline_or_stop_crossed",
+      "status": "fixed_and_cpu_verified",
+      "detail": "Model verification crossing deadline or receiving STOP_SERVER does not reach Popen. Owner also has monotonic deadline."
+    },
+    {
+      "id": "leader_exit_before_worker",
+      "status": "fixed_and_cpu_verified",
+      "detail": "Observed descendant PID/start-tick identity retained; a detached worker is signaled after leader exit; no unrelated PID/group signal in fixture. Cleanup records released and pending PIDs."
+    },
+    {
+      "id": "nonfinite_deadline",
+      "status": "fixed_and_cpu_verified",
+      "detail": "NaN, infinities, bool, and string deadline rejected; public load removes private_manifest before verification."
+    },
+    {
+      "id": "interface_parse_fallback_passed_legal_empty_gate",
+      "status": "fixed_source_review",
+      "detail": "Interface gate now requires parse_defaulted_empty_pages==0 in addition to no failed pages and real MinerU call; author fallback behavior retained and disclosed in formal operation."
+    },
+    {
+      "id": "controller_worker_exit_cleanup_race",
+      "status": "fixed_and_cpu_verified",
+      "detail": "ProcessLookupError between worker poll and killpg no longer skips remaining owners; each owner cleanup is independent. Second post-SIGKILL wait failure is caught and recorded by source review."
+    },
+    {
+      "id": "concurrent_controller_launch",
+      "status": "fixed_source_review",
+      "detail": "CLI holds a nonblocking flock for full controller run; persistent controller_started marker forbids implicit restart."
+    },
+    {
+      "id": "posthoc_released_leader_and_worker_proof",
+      "status": "fixed_and_cpu_verified",
+      "detail": "Analysis handles exited/reused/zombie PID, requires released=true and no pending owned workers. Runtime Abort 429/5xx/invalid usage cannot become completed audit."
+    }
+  ],
+  "verified_boundaries": [
+    "Unknown delivery records one physical attempt with null usage; Recorder restart fails before new dispatch. Unsettled starts also block.",
+    "Changed payload or saved response bytes prevents exact replay; semantic episodes have distinct deterministic stage seeds.",
+    "Actual inline image counts enforce configured extractor32 and reader256, including rejected over-limit payloads before dispatch.",
+    "A/B n1 with4096 cap; DocLens n<=8 with16384 cap; same seed and thinking=false applied to reader wire.",
+    "Exact endpoint/alias and service config/plan/PID start-ticks/owned listener/released identity checks exercised.",
+    "Global exhaustion and per-case limits preserve actual request counts and do not dispatch remaining calls.",
+    "Acquisition files[{path,bytes,sha256}] and older checks schema accepted; raw HF siblings and changed weights rejected.",
+    "Official extractor empty[] runs three semantic episodes; malformed/no-array default-empty is retained but disclosed; unknown tool/final OCR is not swallowed or retried.",
+    "Extractor tool loop and final OCR context preserve original prompt, temperature, image grouping, padding, real MinerU no-repeat arguments under fake transport."
+  ],
+  "model_manifest_observation": {
+    "extractor_verification_path": "/home/yzx/doct/artifacts/T057/extractor_verification.json",
+    "format": "files[{path,bytes,sha256}]",
+    "file_count": 16,
+    "status": "PASS receipt observed; did not independently rehash all weight bytes",
+    "raw_acquisition_receipt_uses": "size; not interchangeable with verification bytes without conversion",
+    "mineru_verification_at_review": "present; final freeze/service verifies file bytes"
+  },
+  "limits": [
+    "No frozen plan existed at initial audit; final plan/model receipt/version/port/resource hashes require final freeze check.",
+    "No real vLLM health, model loading, GPU memory, no-repeat logits processor compatibility, or model outputs validated; interface smoke gate is still necessary.",
+    "Exact replay is a transport property. The extractor operation wrapper intentionally refuses unfinished started.json; no implicit extraction restart is assumed.",
+    "Owned worker cleanup covers observed PID identities; this CPU fixture cannot prove every possible process-spawn race.",
+    "This is engineering/protocol integrity review, not accuracy or scientific novelty evidence."
+  ],
+  "controller_review": {
+    "test_count": 5,
+    "passed": true,
+    "findings_resolved": true,
+    "verified": [
+      "Extractor interface precedes formal; interface failure launches no formal/reader work.",
+      "Both extraction owner releases must settle before reader launch; pending release blocks handoff.",
+      "Reader interface A/B/L precedes reader gate, then formal, then reader release, then grade.",
+      "No implicit controller restart; stage failure is not silently retried.",
+      "Absolute deadline abort enters cleanup; worker disappearing during signal does not bypass owner cleanup."
+    ],
+    "source_only": [
+      "CLI flock serializes controllers.",
+      "Second worker wait timeout is recorded while independent owner cleanup continues."
+    ],
+    "limitation": "No real processes launched; owned service internal finite deadline remains necessary if supervisor cleanup cannot settle."
+  },
+  "x_failure_review": {
+    "status": "PASS_SOURCE_REVIEW_AND_SYNTHETIC_HELPER_TEST",
+    "details": [
+      "Received method failure must be the unique final physical X response and have exact known reason.",
+      "Per-case exhaustion requires exactly cap physical X requests and one durable undispatched attempt; absent context alone is rejected.",
+      "Completed page prefix and interrupted operation identity/events jointly cover every physical X request; successful response references are verified.",
+      "B upstream-failure overlay requires zero reader requests and exact match to audited failed X reason.",
+      "Formal failures are preserved; private truth is not needed by these checks."
+    ],
+    "limitation": "The full 26-case real-artifact closeout is deferred until all generation and standing labels finish."
+  }
+}

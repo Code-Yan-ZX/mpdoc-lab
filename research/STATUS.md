@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-08）：** T057接入作者AgenticOCR-4B＋真实MinerU2.5动态工具，配固定原9B，与同top5原页读取及同期DocLens强方法比较。2接口＋24正式不同PDF按纯ID SHA固定，历史曝光开发小试；正在模型获取/CPU输入准备，尚无新模型调用或准确率。见protocols/T057_agenticocr_pilot.md。自有服务按有限阶段运行，默认仅GPU0，不停止他人进程。
+**当前执行（2026-11-08）：** T057接入作者AgenticOCR-4B＋真实MinerU2.5动态工具，配固定原9B，与同top5原页读取及同期DocLens强方法比较。2接口＋24正式不同PDF按纯ID SHA固定，历史曝光开发小试；作者4B/MinerU已获取校验，26题/130页与42项CPU测试通过，正在最终源封存；尚无GPU推理或准确率。见protocols/T057_agenticocr_pilot.md。自有服务按有限阶段运行，默认仅GPU0，不停止他人进程。
 
 **当前结算（2026-11-08）：** T056全部完成：固定24正式PDF＋2接口，原9B/standing gpt-6-luna；A13/B13/G12/C12（各/24），C−B1胜2负净−1，CI[−16.67,+8.33]pp。唯一胜例为范围拒答，全部3处分歧双审未见数值绑定修复，未达事前投入门，停止本版关系输入配方，不训练/扩量。104结果与标签、98真实生成/49裁判全部结清，无未知；完整wire/standing/冻结源及两次启动成本独审PASS。自有GPU0/8056已释放，两次owner累计3231.588秒（含首次零QA冷盘等待）；oracle小试非SOTA，见reports/T056_report.md及results/T056/decision.json。
 
@@ -29,7 +29,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T057 | 作者AgenticOCR训练权重＋同9B读取受控小试（user-directed） | T049,T056 | RUNNING | 待GPU0 | 2接口/24正式固定SHA选择，A同top5原页+B作者4B真实动态OCR+L同期DocLens；模型/CPU准备中，0新推理，非已训练自研模块或SOTA。 |
+| T057 | 作者AgenticOCR训练权重＋同9B读取受控小试（user-directed） | T049,T056 | RUNNING | 待GPU0 | 2接口/24正式固定SHA选择，A同top5原页+B作者4B真实动态OCR+L同期DocLens；模型已获取校验、42项CPU测试通过，最终源封存中；0新推理，非已训练自研模块或SOTA。 |
 | T056 | 视觉条件与数值对应关系机制小试（user-directed） | T034,T055 | DONE | 已释放 | A13/B13/G12/C12（各/24），C−B1胜2负净−1，唯一胜为拒答、观察绑定修复0，停止本配方不训练/扩量。104结果及标签全结清，98生成/49裁判，无未知；完整独审及3分歧双审通过，两次owner3231.588秒。oracle非已训练方法，见T056_report.md。 |
 | T055 | 跨页联合收益评分开发小试（user-directed） | T053 | DONE | 已释放 | 40训练/24留出＋2接口；J4/R5/C6/I6/U7/V7（各/24），当前增益头不扩量。462生成/220真实裁判/448标签结清，1漏标签按0，无未知；全CPU核对PASS。历史曝光多页小试非SOTA，见T055_report.md。 |
 | T053 | ViSAR与固定top10全1091题同阅读器比较（user-directed） | T029,T052文献 | DONE | 已释放 | 全1091×2生成/标签结清；fixed671/ViSAR591，净−80（−7.333pp），聚类CI[−10.345,−4.332]pp；终答失败88/193，平均读页9.993/3.417。开发恢复与2旧unknown保留，原预算/截止内；CPU结算核对PASS，服务已正常释放。不升级SOTA。 |

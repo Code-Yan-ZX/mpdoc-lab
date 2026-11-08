@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "started_unix": 1794137742.2921755,
+  "finished_unix": 1794138137.7271023,
+  "python": "/home/yzx/doct/artifacts/T057/venv/bin/python",
+  "packages": {
+    "torch": "2.13.0",
+    "vllm": "0.30.0",
+    "transformers": "5.17.0",
+    "openai": "3.19.2",
+    "mineru-vl-utils": "0.1.20",
+    "aiofiles": "25.1.0",
+    "httpx-retries": "0.6.0"
+  },
+  "cuda_visible_devices": "",
+  "model_weights_loaded": false,
+  "network_or_model_requests": 0,
+  "custom_logits_processor": "/home/yzx/doct/artifacts/T057/extractor_deps/mineru_vl_utils/logits_processor/vllm_v1_no_repeat_ngram.py",
+  "custom_logits_processor_tests": [
+    "CPU import",
+    "nonabstract subclass",
+    "added request extra_args",
+    "bigram suppression",
+    "move state",
+    "remove state"
+  ],
+  "mineru_client_methods": {
+    "__init__": "(self, backend: Literal['http-client', 'transformers', 'mlx-engine', 'lmdeploy-engine', 'vllm-engine', 'vllm-async-engine'], model_name: str | None = None, server_url: str | None = None, server_headers: dict[str, str] | None = None, model=None, processor=None, vllm_llm=None, vllm_async_llm=None, lmdeploy_engine=None, model_path: str | None = None, prompts: dict[str, str] = {'table': '\\nTable Recognition:', 'equation': '\\nFormula Recognition:', '[default]': '\\nText Recognition:', '[layout]': '\\nLayout Detection:'}, system_prompt: str = 'You are a helpful assistant.', sampling_params: dict[str, mineru_vl_utils.vlm_client.base_client.SamplingParams] = {'table': MinerUSamplingParams(temperature=0.0, top_p=0.01, top_k=1, presence_penalty=1.0, frequency_penalty=0.005, repetition_penalty=1.0, no_repeat_ngram_size=100, max_new_tokens=None), 'equation': MinerUSamplingParams(temperature=0.0, top_p=0.01, top_k=1, presence_penalty=1.0, frequency_penalty=0.05, repetition_penalty=1.0, no_repeat_ngram_size=100, max_new_tokens=None), '[default]': MinerUSamplingParams(temperature=0.0, top_p=0.01, top_k=1, presence_penalty=1.0, frequency_penalty=0.05, repetition_penalty=1.0, no_repeat_ngram_size=100, max_new_tokens=None), '[layout]': MinerUSamplingParams(temperature=0.0, top_p=0.01, top_k=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, no_repeat_ngram_size=100, max_new_tokens=None)}, layout_image_size: tuple[int, int] = (1036, 1036), min_image_edge: int = 28, max_image_edge_ratio: float = 50, simple_post_process: bool = False, handle_equation_block: bool = True, abandon_list: bool = False, abandon_paratext: bool = False, incremental_priority: bool = False, max_concurrency: int = 100, executor: concurrent.futures._base.Executor | None = None, batch_size: int = 0, http_timeout: int = 600, use_tqdm: bool = True, debug: bool = False, max_retries: int = 3, retry_backoff_factor: float = 0.5) -> None",
+    "content_extract": "(self, image: PIL.Image.Image, type: str = 'text', priority: int | None = None) -> str | None",
+    "two_step_extract": "(self, image: PIL.Image.Image, priority: int | None = None, not_extract_list: list[str] | None = None) -> list[mineru_vl_utils.structs.ContentBlock]"
+  },
+  "config_class": "Qwen3VLConfig",
+  "processor_class": "Qwen3VLProcessor",
+  "model_type": "qwen3_vl"
+}
