@@ -169,5 +169,131 @@ class WireTests(unittest.TestCase):
                 audit.analyze(self.out/'plan.json', self.out)
 
 
+class StartupRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        base = Path(self.temp.name)
+        self.out, self.art = base/'out', base/'art'
+        self.archive_dir = self.out/'startup_attempts/attempt0'
+        self.service_dir = self.art/'startup_attempts/attempt0/services'
+        self.archive_dir.mkdir(parents=True)
+        cfg = {role: dict(gpu=0, model_path=role) for role in ('extractor', 'mineru', 'reader')}
+        self.initial = dict(experiment='T057', created_unix=0., deadline_unix=100., service_seconds=40.,
+                            services=cfg, manifest={}, arms=['A', 'B', 'L'], max_generation_requests=16000)
+        self.initial_path = self.archive_dir/'plan.json'
+        audit.save(self.initial_path, self.initial)
+        self.initial_sha = audit.sha(self.initial_path)
+        self.archive = dict(experiment='T057', initial_plan_sha256=self.initial_sha, archived_unix=35.,
+                            initial_services_path=str(self.service_dir), zero_scientific_requests=True,
+                            zero_judge_requests=True, original_deadline_unix=100., extraction_phase_deadline_unix=50.,
+                            redirects={str(self.out/'plan.json'): dict(path=str(self.initial_path), sha256=self.initial_sha)})
+        for i, role in enumerate(('extractor', 'mineru')):
+            directory = self.service_dir/role
+            directory.mkdir(parents=True)
+            leader = 100 + i * 10
+            record = dict(role=role, config=cfg[role], plan_sha256=self.initial_sha,
+                          pid=leader, proc_start_ticks=1, started_unix=10. + 2*i)
+            released = dict(record, launched=True, released=True, cleanup_pending_pids=[],
+                            ended_unix=20. + 10*i, release_reason='startup_failed',
+                            observed_owned_processes={str(leader+j): j+1 for j in range(6+i)})
+            for name, value in [('server.json', record), ('server_released.json', released)]:
+                path = directory/name
+                audit.save(path, value)
+                self.archive['redirects'][str(self.art/'services'/role/name)] = dict(path=str(path), sha256=audit.sha(path))
+        self.plan = copy.deepcopy(self.initial)
+        self.plan['created_unix'] = 36.
+        for role, cfg in self.plan['services'].items():
+            cfg.update(cuda_home='/toolkit', flashinfer_workspace_base='/owned')
+            if role != 'reader':
+                cfg['phase_deadline_unix'] = 50.
+        self.archive_path = self.archive_dir/'archive.json'
+        self.plan['recovery'] = dict(kind='explicit_one_startup_environment_recovery',
+            initial_plan_path=str(self.initial_path), initial_plan_sha256=self.initial_sha,
+            archive_path=str(self.archive_path), initial_services_path=str(self.service_dir),
+            scientific_requests_before_recovery=0, judge_requests_before_recovery=0, source_changes={},
+            original_extraction_phase_deadline_unix=50., absolute_research_deadline_not_reset=True)
+        self.refresh_archive()
+        self.alive = patch.object(audit, 'owned_process_alive', return_value=False)
+        self.alive.start()
+
+    def tearDown(self):
+        self.alive.stop()
+        self.temp.cleanup()
+
+    def refresh_archive(self):
+        for value in self.archive['redirects'].values():
+            value['sha256'] = audit.sha(value['path'])
+        audit.save(self.archive_path, self.archive)
+        self.plan['recovery']['archive_sha256'] = audit.sha(self.archive_path)
+
+    def run_audit(self):
+        return audit.startup_recovery_audit(self.plan, self.out, self.art)
+
+    def test_failed_startup_cost_is_separate_and_all_owner_union_is_not_sum(self):
+        startup = self.run_audit()
+        self.assertEqual(startup['inactive_observed_processes'], 13)
+        self.assertEqual(startup['prediction_rows'], 0)
+        self.assertFalse(startup['method_failure'])
+        self.assertEqual(startup['summed_gpu_owner_union_seconds'], 20.)
+        self.assertEqual(startup['summed_model_owner_seconds'], 28.)
+        primary = audit.owner_cost({role: dict(gpu=0, started_unix=a, ended_unix=b, owner_seconds=b-a)
+                    for role, a, b in [('extractor', 40., 55.), ('mineru', 42., 58.), ('reader', 60., 70.)]}, 'primary')
+        overall = audit.overall_service_cost(primary, startup)
+        self.assertEqual(len(overall['owners']), 5)
+        self.assertEqual(overall['gpu_owner_interval_unions'], {'0': [[10., 30.], [40., 58.], [60., 70.]]})
+        self.assertEqual(overall['summed_gpu_owner_union_seconds'], 48.)
+        self.assertEqual(overall['summed_model_owner_seconds'], 69.)
+        self.assertEqual(audit.overall_service_cost(primary, None)['summed_gpu_owner_union_seconds'], 28.)
+        self.assertIsNone(audit.startup_recovery_audit(self.initial, self.out, self.art))
+
+    def test_archive_or_archived_release_mutation_cannot_pass(self):
+        self.archive_path.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'archive SHA'):
+            self.run_audit()
+        self.refresh_archive()
+        (self.service_dir/'extractor/server_released.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'Archived startup bytes'):
+            self.run_audit()
+
+    def test_legacy_ready_or_scientific_artifact_invalidates_zero_question_claim(self):
+        for path in (self.service_dir/'mineru/server_ready.json', self.archive_dir/'generation_requests.jsonl'):
+            path.write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'readiness|scientific or judge'):
+                self.run_audit()
+            path.unlink()
+
+    def test_matching_live_worker_or_missing_inventory_cannot_be_called_released(self):
+        with patch.object(audit, 'owned_process_alive', side_effect=lambda pid, ticks: int(pid) == 115):
+            with self.assertRaisesRegex(ValueError, 'still alive'):
+                self.run_audit()
+        path = self.service_dir/'mineru/server_released.json'
+        value = audit.read_json(path)
+        value['observed_owned_processes'].pop('116')
+        audit.save(path, value)
+        self.refresh_archive()
+        with self.assertRaisesRegex(ValueError, 'all 13'):
+            self.run_audit()
+
+    def test_recovery_cannot_reset_deadlines_or_change_scientific_parameters(self):
+        original = copy.deepcopy(self.plan)
+        for mutate in (lambda p: p.update(deadline_unix=101.),
+                       lambda p: p['services']['mineru'].update(phase_deadline_unix=51.),
+                       lambda p: p['services']['extractor'].update(model_path='replacement'),
+                       lambda p: p.update(max_generation_requests=16001)):
+            self.plan = copy.deepcopy(original)
+            mutate(self.plan)
+            with self.assertRaisesRegex(ValueError, 'deadline|parameters|scientific plan'):
+                self.run_audit()
+
+    def test_old_release_must_bind_initial_plan_and_confirm_cleanup(self):
+        path = self.service_dir/'mineru/server_released.json'
+        original = audit.read_json(path)
+        for key, value in [('plan_sha256', 'another-plan'), ('released', False), ('cleanup_pending_pids', [111])]:
+            audit.save(path, dict(original, **{key: value}))
+            self.refresh_archive()
+            with self.assertRaisesRegex(ValueError, 'identity/config|cleanup not confirmed'):
+                self.run_audit()
+
+
 if __name__ == '__main__':
     unittest.main()

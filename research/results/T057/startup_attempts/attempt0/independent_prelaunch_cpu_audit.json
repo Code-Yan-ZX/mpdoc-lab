@@ -1,0 +1,121 @@
+{
+  "status": "PASS_CPU_PRELAUNCH",
+  "started_unix": 1794140162.5222409,
+  "finished_unix": 1794140164.8377373,
+  "plan_path": "/home/yzx/doct/mpdoc-lab/research/results/T057/plan.json",
+  "plan_sha256": "eee75680019b9257e6930aa93b410e205a34f1eb6e1bbe2b40c6408fc78a0ad0",
+  "auditor_source_sha256": "c5fc8c2ad923f550c8b945fdaaebe021237aa54d19eaf80b3c4d714455354900",
+  "scientific_network_calls": 0,
+  "model_calls": 0,
+  "judge_calls": 0,
+  "gpu_started": false,
+  "private_truth_parsed": false,
+  "private_truth_identity_hash_only": true,
+  "manifest": {
+    "files": 5073,
+    "bytes_hashed": null,
+    "private_files": 1,
+    "public_private_disjoint": true,
+    "doclens_full_page_jpeg_files": 1084
+  },
+  "auditor_correction": {
+    "algorithm_branch": "HF LFS metadata applies to tokenizer.json as well as weight files; use SHA256 for LFS and Git blob SHA1 otherwise.",
+    "affected_file_sha256_matched_acquisition_and_official_hf": true,
+    "prior_full_manifest_pass_receipt": "/home/yzx/doct/artifacts/T057/prelaunch_manifest_pass_preserved.json",
+    "prior_full_manifest_pass_receipt_sha256": "99da78a27e37d937515266acd0022157877dd05f3694a3c5fd33436ecf9186bf",
+    "frozen_experiment_files_changed": false,
+    "repeated_manifest_scan_stopped_before_completion": true
+  },
+  "selection": {
+    "independently_recomputed": true,
+    "cases": 26,
+    "formal": 24,
+    "interface": 2,
+    "distinct_physical_pdfs": 26,
+    "excluded_all_interface_pool_pdfs": true,
+    "outcome_based_selection": false,
+    "fixed_maxsim_top5_cases": 26,
+    "historical_exposure": "Development cohort; not independent confirmation"
+  },
+  "models": {
+    "extractor": {
+      "repo_id": "zr-wang/AgenticOCR-4B",
+      "revision": "0f747ab80ac39fb0caed02247ee609877cf949a8",
+      "files": 16,
+      "weights": [
+        {
+          "path": "/home/yzx/doct/artifacts/models/AgenticOCR-4B/model-00002-of-00002.safetensors",
+          "bytes": 3885221448,
+          "sha256": "55ae8b682a2817d32a7b44619fd8a9da55a244394ac55f81273a82c647333edb"
+        },
+        {
+          "path": "/home/yzx/doct/artifacts/models/AgenticOCR-4B/model-00001-of-00002.safetensors",
+          "bytes": 4990497880,
+          "sha256": "7fe263272422445638612dfd09a715547711f260ed64976b66037018dda96f50"
+        }
+      ],
+      "weight_hash_evidence": "Actual acquisition SHA256, matched official pinned HF LFS SHA; not redundantly reread in this audit. Service owner rehashes before load.",
+      "verification_sha256": "4e6cdda13146dfc8b81f096a84daa0f1623a2463ca0acbccb77b99ccd006b196",
+      "hf_manifest_sha256": "1a7109921218c37d6a7bf285473cfe78de0c2676902f48d4b95beefac2df59f7"
+    },
+    "mineru": {
+      "repo_id": "opendatalab/MinerU2.5-2509-1.2B",
+      "revision": "1aa090b41282e64fadd79c10572221f91ec21924",
+      "files": 14,
+      "weights": [
+        {
+          "path": "/home/yzx/doct/artifacts/models/MinerU2.5-2509-1.2B/model.safetensors",
+          "bytes": 2312126640,
+          "sha256": "41256db636a3e619a55f4349e21c0403f27c91fd1b03655359c3092497cecd89"
+        }
+      ],
+      "weight_hash_evidence": "Actual acquisition SHA256, matched official pinned HF LFS SHA; not redundantly reread in this audit. Service owner rehashes before load.",
+      "verification_sha256": "80d18ac9c383d151def513262a12d4b83322f3ac671df5296f883d08bd38d433",
+      "hf_manifest_sha256": "82f12352e24cf0cb015580c5aabab5606146c2f2d6e880a451d0d861908d194f"
+    }
+  },
+  "reader_weight_sha_verified_at_startup_required": true,
+  "environment": {
+    "receipt_sha256": "19ef14852a0245a8dfad52a36d41084fbd6f828a143d69f6d7758591899f1d0c",
+    "mineru_receipt_sha256": "e2e0852296ee7a144e040b89986bd6d9bccf151a69f7ac34379a6e21764c8763",
+    "isolated_dependency_path": "/home/yzx/doct/artifacts/T057/extractor_deps",
+    "no_shared_environment_upgrade": true,
+    "custom_logits_processor_cpu_behavior_verified": true
+  },
+  "reader_capacity": {
+    "receipt_path": "/home/yzx/doct/artifacts/T057/reader_capacity_cpu_check.json",
+    "receipt_sha256": "d7d1f927e77d60efdd81a2673f7b390feb02472264ec1f71257026f5a3acfc8a",
+    "A_maximum_input_tokens": 17438,
+    "A_minimum_spare_tokens": 109026,
+    "A_B_original_page_encoder_identical_pairs": 130,
+    "B_L_dynamic_capacity_not_guaranteed": true,
+    "actual_token_usage_requires_post_generation_crosscheck": true
+  },
+  "reviewed_invariants": [
+    "Public preparation uses label-free pool; private join only after persisted SHA selection. Truth remains judge-only.",
+    "A contains full cached native PDF text and MinerU page markdown; B uses author trained extractor plus actual live crop OCR.",
+    "A/B share fixed top5 candidate page pool and full-page encoding; B can omit pages with no evidence under the author pipeline.",
+    "Official AgenticOCR source and client dependency Python sources are frozen; tool request builder and parser retained.",
+    "pN filenames preserve ranked insertion order under official 999999 fallback; disclosed before any QA.",
+    "Known extraction failure is per-case explicit B method failure, retaining attempted-failed and never-started page distinction.",
+    "Legal empty evidence remains distinct from malformed parser fallback; technical gates never use correctness.",
+    "DocLens retains native 8/8 candidates and adjudication with different page pool and cost; not an equal-budget ablation.",
+    "Controller releases both extraction services before starting 9B; cleanup only owns launched processes.",
+    "Per-service 4-hour and whole-study 8-hour caps include preparation/startup; request reservations precede physical HTTP.",
+    "Transport retains complete response usage and start/end wires; unknown usage or outcomes abort rather than becoming zero.",
+    "Grading requires all 78 logical reader records and uses unchanged standing evaluator; failures stay in fixed denominator.",
+    "Concurrent extractor/OCR service intervals must be reported as both per-service time and overlap-corrected GPU wall time."
+  ],
+  "limitations": [
+    "CPU pass does not guarantee GPU vision profiling or dense 4B 64k KV capacity; explicit startup failure remains possible.",
+    "A/B pixel equality refers to full pages shared by their fixed candidate pool; B additionally supplies generated crops and may omit empty pages.",
+    "Dynamic B and native DocLens L may hit runtime image/context caps; no adaptive capacity rescue was approved by this audit.",
+    "Reader weight file sizes and canonical manifest checked here; full actual SHA required and enforced by service owner before loading.",
+    "No training, GPU model load, inference, judge request, accuracy result, original-paper reproduction or SOTA conclusion is established."
+  ],
+  "tests": {
+    "source_receipt_sha256": "6670b2591698b722e2c900059a69a0950ec694d5b84cf213cf46c82b0629ace3",
+    "passed": 42
+  },
+  "scientific_artifacts_unchanged": true
+}

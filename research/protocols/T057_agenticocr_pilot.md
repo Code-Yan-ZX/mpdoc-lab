@@ -92,3 +92,23 @@ MinerU内部物理请求、源准备及服务墙钟。旧OCR准备成本与代�
 加实测8.266GiB权重后原0.36预算几乎无视觉/框架余量；CPU核算后改为0.42，MinerU改0.14。
 保留64k方法容量，总预算0.56按当前GPU余量仍满足4GiB保护；该核算不是GPU启动成功的保证。
 截至补记时0GPU模型启动、0生成/裁判，不改变算法、样本、输入或输出上限。
+
+## 2026-11-08 首轮零问题启动恢复
+
+首轮两个API/引擎已启动，MinerU在FlashInfer sampling JIT中因继承的
+CUDA_HOME=/usr/local/cuda:/usr/local/cuda错误列表找不到nvcc，未到ready。
+4B已装载权重但被总控及时停止；两服务released=true，13个登记子进程均退出，
+0接口/正式请求、0预测、0裁判；本次环境故障不记方法失败或准确率0。
+原plan、源快照、日志、owner与启动费用全部保留在startup_attempts/attempt0及对应ART目录，
+archive.json记录原路径到存档路径的逐字节SHA映射。
+
+登记一次明确的环境恢复，先在实验自有workspace执行真实sampling JIT编译/加载预检，
+CUDA_VISIBLE_DEVICES为空、显式sm89；通过才可第二次服务启动。
+child仅指定完整CUDA12.9工具链（当前torch为cu130，二者非完全同版，实际编译验证仍必要），
+FlashInfer workspace在T057自有目录，保留原FlashInfer sampler和作者no-repeat处理器，
+不删除或修改共享缓存、系统CUDA链接或他人环境。
+服务源码只增加显式child环境与原阶段绝对截止约束；分析新增首轮失败启动成本并集核算。
+问题、页、权重、模型/采样参数、.42/.14显存和调用预算保持不变。
+保留原8h研究绝对期限，并将X/MinerU阶段截止固定为首轮首owner起4h，恢复不重置该期限；
+恢复的单次启动等待仍最多3600s，并受原阶段与研究截止共同限制。
+新plan只更新已披露环境/成本实现的源码SHA和恢复记录，首个科学请求前另行独审与推送。

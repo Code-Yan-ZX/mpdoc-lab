@@ -1,0 +1,874 @@
+{"event": "child_started", "unix": 1794141391.3752587, "cuda_visible_devices": ""}
+{"event": "compile_begin", "unix": 1794141399.6873095, "torch": "2.13.0+cu130", "torch_cuda": "13.0", "toolkit_path": "/usr/local/cuda-12.9", "toolkit_version": "12.9", "spec_type": "JitSpecNvcc", "module_name": "sampling", "library_path": "/home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/sampling/sampling.so", "jit_directory": "/home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops", "lock_path": "/home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/tmp/sampling.lock"}
+ninja: Entering directory `/home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/sampling'
+[1/4]  /usr/local/cuda-12.9/bin/nvcc --generate-dependencies-with-compile -MF /home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/sampling/csrc_renorm.cuda.o.d -DPy_LIMITED_API=0x03090000 -D_GLIBCXX_USE_CXX11_ABI=1 -I/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cccl/cub -I/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cccl/libcudacxx/include -I/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cccl/thrust -isystem /home/yzx/doct/artifacts/envs/mpdoc/include/python3.10 -isystem /usr/local/cuda-12.9/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/tvm_ffi/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/tvm_ffi/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/csrc -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cutlass/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cutlass/tools/util/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/spdlog/include --compiler-options=-fPIC --expt-relaxed-constexpr -static-global-template-stub=false -gencode=arch=compute_89,code=sm_89 -DFLASHINFER_ENABLE_FP8_E8M0 -DFLASHINFER_ENABLE_FP4_E2M1 -std=c++17 --threads=1 -use_fast_math -Xfatbin=-compress-all --compress-mode=size -DFLASHINFER_ENABLE_F16 -DFLASHINFER_ENABLE_BF16 -DFLASHINFER_ENABLE_FP8_E4M3 -DFLASHINFER_ENABLE_FP8_E5M2 -g -O0 --device-debug -lineinfo --ptxas-options=-v -DCUTLASS_DEBUG_TRACE_LEVEL=2 -c /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/csrc/renorm.cu -o /home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/sampling/csrc_renorm.cuda.o 
+nvcc warning : '--device-debug (-G)' overrides '--generate-line-info (-lineinfo)'
+ptxas warning : Conflicting options --device-debug and --generate-line-info specified, ignoring --generate-line-info option
+ptxas info    : 218876 bytes gmem, 72 bytes cmem[3]
+ptxas info    : Function properties for _ZNK13__nv_bfloat16cv17__nv_bfloat16_rawEv
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 17.334 ms
+ptxas info    : Function properties for _ZN6__halfC1Ei
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 1.596 ms
+ptxas info    : Function properties for _ZNK6__halfcvfEv
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.936 ms
+ptxas info    : Function properties for _ZN6__halfC1Ef
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 0.922 ms
+ptxas info    : Function properties for _ZN13__nv_bfloat16C1Ei
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 0.924 ms
+ptxas info    : Function properties for _ZNK13__nv_bfloat16cvfEv
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.757 ms
+ptxas info    : Function properties for _ZN13__nv_bfloat16C1Ef
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 0.852 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p10calcBufLenIfEEii
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.137 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p14setBufPointersIfEEvPKT_PS3_S6_iRS5_RS6_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.475 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p12calcStartBitIfEEii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.799 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p12calcExponentEf
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.972 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p10twiddleOutIfEET_N3cub16_V_300302_SM_8906detail6TraitsIS3_E12UnsignedBitsEb
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.314 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p14calcFloatValueEjjm
+    56 bytes stack frame, 48 bytes spill stores, 48 bytes spill loads
+ptxas info    : Compile time = 2.431 ms
+ptxas info    : Function properties for _ZNK4cuda3std3__419__atomic_arithmeticIfNS1_24__thread_scope_block_tagEEcvfEv
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.946 ms
+ptxas info    : Function properties for _ZN4dim3C1E5uint3
+    16 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.963 ms
+ptxas info    : Function properties for _ZN7__half2aSERKS_
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.823 ms
+ptxas info    : Function properties for _ZN14__nv_bfloat162aSERKS_
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.790 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p10calcBucketIfEEiT_ij
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.725 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p13histAtomicAddILb1EfmEEvPT1_T0_
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.816 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p9twiddleInIfEEN3cub16_V_300302_SM_8906detail6TraitsIT_E12UnsignedBitsES7_b
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.056 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p13histAtomicAddILb0EffEEvPT1_T0_
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.722 ms
+ptxas info    : Function properties for _ZNK4cuda3std3__44plusIvEclIRfS5_EEDTplclgssr4cuda3stdE7forwardIT_Efp_Eclgssr4cuda3stdE7forwardIT0_Efp0_EEOS6_OS7_
+    48 bytes stack frame, 44 bytes spill stores, 44 bytes spill loads
+ptxas info    : Compile time = 0.840 ms
+ptxas info    : Function properties for _ZSt7forwardIRfEOT_RNSt16remove_referenceIS1_E4typeE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.532 ms
+ptxas info    : Function properties for _ZN4cuda3std3__419__atomic_arithmeticIfNS1_24__thread_scope_block_tagEE5storeEfNS1_12memory_orderE
+    24 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Compile time = 0.817 ms
+ptxas info    : Function properties for _ZN4cuda3std3__423__atomic_store_dispatchINS1_16__atomic_storageIfEEfNS1_24__thread_scope_block_tagELi0EEEvPT_T0_NS1_12memory_orderET1_
+    32 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Compile time = 1.106 ms
+ptxas info    : Function properties for _ZNK4cuda3std3__419__atomic_arithmeticIfNS1_24__thread_scope_block_tagEE4loadENS1_12memory_orderE
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.739 ms
+ptxas info    : Function properties for _ZN4cuda3std3__422__atomic_load_dispatchINS1_16__atomic_storageIfEENS1_24__thread_scope_block_tagELi0EEENT_14__underlying_tEPKS6_NS1_12memory_orderET0_
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.908 ms
+ptxas info    : Function properties for _ZN4cuda3std3__419__atomic_arithmeticIfNS1_24__thread_scope_block_tagEE21compare_exchange_weakERffNS1_12memory_orderE
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 1.429 ms
+ptxas info    : Function properties for _ZN4cuda3std3__439__atomic_compare_exchange_weak_dispatchINS1_16__atomic_storageIfEEfNS1_24__thread_scope_block_tagELi0EEEbPT_PT0_S8_NS1_12memory_orderESA_T1_
+    48 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Compile time = 1.253 ms
+ptxas info    : Function properties for _ZNK4cuda3std3__44plusIfEclERKfS5_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.737 ms
+ptxas info    : Function properties for _ZNK4cuda3__47maximumIvEclIfffEET1_RKT_RKT0_
+    32 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 0.935 ms
+ptxas info    : Function properties for _ZN4cuda3std3__44fmaxIfLb1ELi0EEENS1_11conditionalIL_ZNS1_13is_integral_vEEdT_E4typeES4_S4_
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 1.252 ms
+ptxas info    : Function properties for _ZNK4cuda3__47minimumIvEclIfffEET1_RKT_RKT0_
+    32 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 0.881 ms
+ptxas info    : Function properties for _ZN4cuda3std3__44fminIfLb1ELi0EEENS1_11conditionalIL_ZNS1_13is_integral_vEEdT_E4typeES4_S4_
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 1.276 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v117thread_group_baseILj4EEC2Ev
+    16 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 1.039 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v17details22thread_block_tile_implILj32EvLb0EEC2ILj32ENS0_12thread_blockELb0EEERKNS2_IXT_ET0_XT1_EEE
+    112 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 2.656 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v117thread_block_tileILj32ENS0_12thread_blockEEC2ERKS2_
+    24 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 1.240 ms
+ptxas info    : Function properties for _ZSt7forwardIRN18cooperative_groups4__v14plusIfEEEOT_RNSt16remove_referenceIS5_E4typeE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.827 ms
+ptxas info    : Function properties for _ZSt7forwardIN18cooperative_groups4__v14plusIfEEEOT_RNSt16remove_referenceIS4_E4typeE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.766 ms
+ptxas info    : Function properties for _ZN3cub16_V_300302_SM_8906detail25uninitialized_copy_singleIfRfLi0EEEvPT_OT0_
+    32 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 0.778 ms
+ptxas info    : Function properties for _ZN4cuda3std3__46memcpyILi0EEEPvS3_PKvm
+    48 bytes stack frame, 44 bytes spill stores, 44 bytes spill loads
+ptxas info    : Compile time = 2.656 ms
+ptxas info    : Function properties for _ZN4cuda3__424__is_valid_address_rangeEPKvm
+    40 bytes stack frame, 40 bytes spill stores, 40 bytes spill loads
+ptxas info    : Compile time = 1.983 ms
+ptxas info    : Function properties for _ZN4cuda3__422__are_ptrs_overlappingEPKvS2_m
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.119 ms
+ptxas info    : Function properties for _ZN4cuda3std3__45isnanEf
+    16 bytes stack frame, 12 bytes spill stores, 12 bytes spill loads
+ptxas info    : Compile time = 0.904 ms
+ptxas info    : Function properties for _ZN4cuda3std3__419__with_builtin_fmaxIfLb1ELi0EEET_S3_S3_
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.794 ms
+ptxas info    : Function properties for _ZN4cuda3std3__419__with_builtin_fminIfLb1ELi0EEET_S3_S3_
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.773 ms
+ptxas info    : Function properties for _ZN4cuda3std3__421__atomic_store_n_cudaIfNS1_24__thread_scope_block_tagEEEvPT_S4_iT0_
+    32 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 1.124 ms
+ptxas info    : Function properties for _ZN4cuda3std3__437__cuda_compare_exchange_weak_if_localIjEEbPVT_PS3_PKS3_Pb
+    56 bytes stack frame, 56 bytes spill stores, 56 bytes spill loads
+ptxas info    : Compile time = 1.978 ms
+ptxas info    : Function properties for _ZN4cuda6device3__426__internal_is_address_fromEPKvNS1_13address_spaceE
+    32 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 2.804 ms
+ptxas info    : Function properties for _ZN4cuda6device3__429__is_smem_valid_address_rangeEPKvm
+    32 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 1.960 ms
+ptxas info    : Function properties for _ZN4cuda6device3__429__cccl_is_valid_address_spaceENS1_13address_spaceE
+    16 bytes stack frame, 12 bytes spill stores, 12 bytes spill loads
+ptxas info    : Compile time = 1.033 ms
+ptxas info    : Function properties for _ZN4cuda6device3__419__is_smem_valid_ptrEPKv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.703 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p12calcMantissaEf
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.816 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p7alignToIiEET_S3_S3_
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.752 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p8calcMaskIfEEji
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.865 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p17vectorizedProcessIfZNS1_18filterAndHistogramILb1EfmEEvPKT0_PS4_iPNS1_7CounterIS4_EEPT1_PiSC_SD_iEUlfiE_EEvmmPKT_iS4_
+    152 bytes stack frame, 96 bytes spill stores, 96 bytes spill loads
+ptxas info    : Compile time = 4.668 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p17vectorizedProcessIfZNS1_18filterAndHistogramILb1EfmEEvPKT0_PS4_iPNS1_7CounterIS4_EEPT1_PiSC_SD_iEUlfiE0_EEvmmPKT_iS4_
+    168 bytes stack frame, 96 bytes spill stores, 96 bytes spill loads
+ptxas info    : Compile time = 4.535 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p17vectorizedProcessIfZNS1_18filterAndHistogramILb0EffEEvPKT0_PS4_iPNS1_7CounterIS4_EEPT1_PiSC_SD_iEUlfiE_EEvmmPKT_iS4_
+    152 bytes stack frame, 96 bytes spill stores, 96 bytes spill loads
+ptxas info    : Compile time = 4.129 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p17vectorizedProcessIfZNS1_18filterAndHistogramILb0EffEEvPKT0_PS4_iPNS1_7CounterIS4_EEPT1_PiSC_SD_iEUlfiE0_EEvmmPKT_iS4_
+    168 bytes stack frame, 96 bytes spill stores, 96 bytes spill loads
+ptxas info    : Compile time = 4.188 ms
+ptxas info    : Compiling entry function '_ZN3cub16_V_300302_SM_8906detail11EmptyKernelIvEEvv' for 'sm_89'
+ptxas info    : Function properties for _ZN3cub16_V_300302_SM_8906detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers, 352 bytes cmem[0]
+ptxas info    : Compile time = 0.435 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj16EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj16EfEEvPT2_S6_Pffj
+    2944 bytes stack frame, 108 bytes spill stores, 100 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 3016 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 801.592 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj8EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj8EfEEvPT2_S6_Pffj
+    2816 bytes stack frame, 108 bytes spill stores, 100 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2888 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 613.894 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj4EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj4EfEEvPT2_S6_Pffj
+    2752 bytes stack frame, 108 bytes spill stores, 100 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2824 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 629.981 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj2EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj2EfEEvPT2_S6_Pffj
+    2664 bytes stack frame, 68 bytes spill stores, 52 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2736 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 512.250 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj1EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj1024ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj1EfEEvPT2_S6_Pffj
+    2656 bytes stack frame, 68 bytes spill stores, 52 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2728 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 466.820 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj16EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj16EfEEvPT2_S6_Pffj
+    2944 bytes stack frame, 108 bytes spill stores, 100 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 3016 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 461.556 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj8EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj8EfEEvPT2_S6_Pffj
+    2816 bytes stack frame, 108 bytes spill stores, 100 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2888 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 498.309 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj4EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj4EfEEvPT2_S6_Pffj
+    2752 bytes stack frame, 108 bytes spill stores, 100 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2824 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 465.053 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj2EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj2EfEEvPT2_S6_Pffj
+    2664 bytes stack frame, 68 bytes spill stores, 52 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2736 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 484.077 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj1EfEEvPT2_S6_Pffj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling20TopPRenormProbKernelILj512ELN3cub16_V_300302_SM_89020BlockReduceAlgorithmE2ELj1EfEEvPT2_S6_Pffj
+    2656 bytes stack frame, 68 bytes spill stores, 52 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 2728 bytes cumulative stack size, 384 bytes cmem[0]
+ptxas info    : Compile time = 489.438 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1488 bytes stack frame, 784 bytes spill stores, 1624 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1544 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 129.299 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1680 bytes stack frame, 864 bytes spill stores, 1780 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1736 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 180.558 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1392 bytes stack frame, 784 bytes spill stores, 1624 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1448 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 130.151 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1584 bytes stack frame, 864 bytes spill stores, 1780 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1640 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 174.113 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1344 bytes stack frame, 784 bytes spill stores, 1624 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1400 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 113.212 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1536 bytes stack frame, 864 bytes spill stores, 1780 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1592 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 158.483 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1272 bytes stack frame, 480 bytes spill stores, 844 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1328 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 114.478 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1448 bytes stack frame, 528 bytes spill stores, 1156 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1504 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 181.347 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1272 bytes stack frame, 480 bytes spill stores, 844 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1328 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 110.380 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    1448 bytes stack frame, 528 bytes spill stores, 1156 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1504 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 189.056 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1728 bytes stack frame, 694 bytes spill stores, 1480 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1784 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 175.489 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1904 bytes stack frame, 774 bytes spill stores, 1636 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1960 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 201.205 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1680 bytes stack frame, 694 bytes spill stores, 1480 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1736 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 117.763 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1856 bytes stack frame, 774 bytes spill stores, 1636 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1912 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 168.378 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1592 bytes stack frame, 412 bytes spill stores, 736 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1648 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 102.452 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1760 bytes stack frame, 496 bytes spill stores, 1116 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1816 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 208.954 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1568 bytes stack frame, 412 bytes spill stores, 736 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1624 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 128.206 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1736 bytes stack frame, 512 bytes spill stores, 1156 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1792 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 189.927 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1576 bytes stack frame, 412 bytes spill stores, 736 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1632 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 127.886 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1744 bytes stack frame, 496 bytes spill stores, 1116 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1800 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 213.337 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1728 bytes stack frame, 694 bytes spill stores, 1480 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1824 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 131.549 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj16ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1904 bytes stack frame, 774 bytes spill stores, 1636 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 2000 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 229.014 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1680 bytes stack frame, 694 bytes spill stores, 1480 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1776 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 231.504 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj8ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1856 bytes stack frame, 774 bytes spill stores, 1636 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1952 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 215.333 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1592 bytes stack frame, 412 bytes spill stores, 736 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1688 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 130.460 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj4ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1760 bytes stack frame, 496 bytes spill stores, 1116 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1856 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 163.181 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1568 bytes stack frame, 412 bytes spill stores, 736 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1664 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 108.541 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj2ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1736 bytes stack frame, 512 bytes spill stores, 1156 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1832 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 199.610 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1576 bytes stack frame, 412 bytes spill stores, 736 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1672 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 196.222 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKRenormProbKernel_MultiCTAILj1024ELj1ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    1744 bytes stack frame, 496 bytes spill stores, 1116 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1840 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 158.001 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    688 bytes stack frame, 344 bytes spill stores, 744 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 744 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 36.465 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    800 bytes stack frame, 428 bytes spill stores, 940 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 856 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 61.496 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    592 bytes stack frame, 344 bytes spill stores, 744 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 648 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 43.847 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    704 bytes stack frame, 428 bytes spill stores, 940 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 760 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 60.742 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    544 bytes stack frame, 344 bytes spill stores, 744 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 600 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 49.376 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    656 bytes stack frame, 428 bytes spill stores, 940 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 712 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 69.077 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    472 bytes stack frame, 284 bytes spill stores, 432 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 528 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 34.786 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    576 bytes stack frame, 356 bytes spill stores, 784 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 632 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 51.788 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb1EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    464 bytes stack frame, 284 bytes spill stores, 432 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 520 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 30.597 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb0EfiEEvPT2_S3_PT3_jjjPNS0_13RadixRowStateEjj
+    568 bytes stack frame, 356 bytes spill stores, 784 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 624 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 47.936 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    768 bytes stack frame, 310 bytes spill stores, 700 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 824 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 38.780 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    896 bytes stack frame, 392 bytes spill stores, 888 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 952 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 59.365 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    720 bytes stack frame, 310 bytes spill stores, 700 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 776 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 48.285 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    848 bytes stack frame, 392 bytes spill stores, 888 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 904 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 65.312 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    648 bytes stack frame, 262 bytes spill stores, 400 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 704 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 34.998 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    752 bytes stack frame, 334 bytes spill stores, 692 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 808 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 59.039 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    632 bytes stack frame, 262 bytes spill stores, 400 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 688 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 36.744 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    736 bytes stack frame, 334 bytes spill stores, 692 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 792 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 54.078 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb1E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    640 bytes stack frame, 262 bytes spill stores, 400 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 696 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 37.212 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb0E6__halfiEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    744 bytes stack frame, 334 bytes spill stores, 692 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 800 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 63.924 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    768 bytes stack frame, 310 bytes spill stores, 700 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 824 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 42.457 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj16ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    896 bytes stack frame, 392 bytes spill stores, 888 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 952 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 63.256 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    720 bytes stack frame, 310 bytes spill stores, 700 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 776 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 45.737 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj8ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    848 bytes stack frame, 392 bytes spill stores, 888 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 904 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 66.920 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    648 bytes stack frame, 262 bytes spill stores, 400 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 704 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 41.544 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj4ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    752 bytes stack frame, 334 bytes spill stores, 692 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 808 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 66.948 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    632 bytes stack frame, 262 bytes spill stores, 400 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 688 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 36.970 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj2ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    736 bytes stack frame, 334 bytes spill stores, 692 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 792 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 70.656 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb1E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    640 bytes stack frame, 262 bytes spill stores, 400 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 696 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 33.701 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling34RadixTopKMaskLogitsKernel_MultiCTAILj1024ELj1ELb0E13__nv_bfloat16iEEvPT2_S4_PT3_jjjPNS0_13RadixRowStateEjj
+    744 bytes stack frame, 334 bytes spill stores, 692 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 800 bytes cumulative stack size, 336 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 51.268 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling9air_top_p24AirTopPRenormRadixKernelILb1EfEEvPNS1_7CounterIT0_EEPNSt11conditionalIXT_ENS7_IL_ZSt9is_same_vEmjE4typeEfE4typeEPiiPS4_SE_' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p24AirTopPRenormRadixKernelILb1EfEEvPNS1_7CounterIT0_EEPNSt11conditionalIXT_ENS7_IL_ZSt9is_same_vEmjE4typeEfE4typeEPiiPS4_SE_
+    1048 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 1 barriers, 1624 bytes cumulative stack size, 24836 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compile time = 46.341 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling9air_top_p23AirTopPRenormInitKernelIfmEEvPNS1_7CounterIT_EEiPKS4_PffPT0_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p23AirTopPRenormInitKernelIfmEEvPNS1_7CounterIT_EEiPKS4_PffPT0_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, used 0 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 4.018 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling9air_top_p24AirTopPRenormApplyKernelIfEEvPKT_PS3_PNS1_7CounterIS3_EEi' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p24AirTopPRenormApplyKernelIfEEvPKT_PS3_PNS1_7CounterIS3_EEi
+    336 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 384 bytes cumulative stack size, 168 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compile time = 16.625 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling9air_top_p24AirTopPRenormRadixKernelILb0EfEEvPNS1_7CounterIT0_EEPNSt11conditionalIXT_ENS7_IL_ZSt9is_same_vEmjE4typeEfE4typeEPiiPS4_SE_' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p24AirTopPRenormRadixKernelILb0EfEEvPNS1_7CounterIT0_EEPNSt11conditionalIXT_ENS7_IL_ZSt9is_same_vEmjE4typeEfE4typeEPiiPS4_SE_
+    1048 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 1624 bytes cumulative stack size, 16644 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compile time = 37.516 ms
+ptxas info    : Compiling entry function '_ZN10flashinfer8sampling9air_top_p23AirTopPRenormInitKernelIffEEvPNS1_7CounterIT_EEiPKS4_PffPT0_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p23AirTopPRenormInitKernelIffEEvPNS1_7CounterIT_EEiPKS4_PffPT0_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, used 0 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 2.227 ms
+ptxas info    : Function properties for _ZN4cuda3std3__416__atomic_storageIfE3getEv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.766 ms
+ptxas info    : Function properties for _ZNK4cuda3std3__416__atomic_storageIfE3getEv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.623 ms
+ptxas info    : Function properties for _ZN4cuda3std3__424__cuda_atomic_bind_storeIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagENS1_17integral_constantIbLb0EEEEclINS7_INS1_22__atomic_cuda_memorderELSB_1EEEEEvT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.094 ms
+ptxas info    : Function properties for _ZN4cuda3std3__424__cuda_atomic_bind_storeIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagENS1_17integral_constantIbLb0EEEEclINS7_INS1_22__atomic_cuda_memorderELSB_0EEEEEvT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.032 ms
+ptxas info    : Function properties for _ZN4cuda3std3__423__cuda_atomic_bind_loadIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagENS1_17integral_constantIbLb0EEEEclINS7_INS1_22__atomic_cuda_memorderELSB_2EEEEEvT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.052 ms
+ptxas info    : Function properties for _ZN4cuda3std3__423__cuda_atomic_bind_loadIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagENS1_17integral_constantIbLb0EEEEclINS7_INS1_22__atomic_cuda_memorderELSB_0EEEEEvT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.051 ms
+ptxas info    : Function properties for _ZN4cuda3std3__435__cuda_atomic_bind_compare_exchangeIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagEEclINS1_17integral_constantINS1_22__atomic_cuda_memorderELSA_2EEEEEbT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.366 ms
+ptxas info    : Function properties for _ZN4cuda3std3__435__cuda_atomic_bind_compare_exchangeIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagEEclINS1_17integral_constantINS1_22__atomic_cuda_memorderELSA_3EEEEEbT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.251 ms
+ptxas info    : Function properties for _ZN4cuda3std3__435__cuda_atomic_bind_compare_exchangeIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagEEclINS1_17integral_constantINS1_22__atomic_cuda_memorderELSA_1EEEEEbT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.240 ms
+ptxas info    : Function properties for _ZN4cuda3std3__435__cuda_atomic_bind_compare_exchangeIjNS1_25__atomic_cuda_operand_tagILNS1_21__atomic_cuda_operandE3ELm32EEENS1_24__thread_scope_block_tagEEclINS1_17integral_constantINS1_22__atomic_cuda_memorderELSA_0EEEEEbT_
+    24 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 1.232 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v112thread_groupC2Ej
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.778 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v117thread_group_baseILj1EEC2Ev
+    16 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 0.754 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v131__single_warp_thread_block_tileILj32EvEC2Ejj
+    40 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 1.266 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v131__single_warp_thread_block_tileILj32ENS0_12thread_blockEEC2Ev
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.616 ms
+ptxas info    : Function properties for _ZN18cooperative_groups4__v17details22thread_block_tile_implILj32ENS0_12thread_blockELb0EEC2ERKS3_
+    24 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 0.804 ms
+ptxas info    : Function properties for _ZN4cuda3std3__421__stronger_order_cudaEii
+    16 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.204 ms
+ptxas info    : Function properties for _ZN4cuda3std3__413to_underlyingINS_6device3__413address_spaceEEENS1_15underlying_typeIT_E4typeES7_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.514 ms
+ptxas info    : Function properties for _ZN4cuda3std3__415__atomic_memcmpEPKvS3_m
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.485 ms
+ptxas info    : Function properties for _ZN4cuda3std3__415__cuda_is_localEPVKv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.582 ms
+ptxas info    : Function properties for _ZN4cuda3std3__425__cuda_load_weak_if_localEPVKvPvm
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 1.164 ms
+ptxas info    : Function properties for _ZN4cuda3std3__426__cuda_store_weak_if_localEPVvPKvm
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 1.121 ms
+ptxas info    : Function properties for _ZN10flashinfer8sampling9air_top_p7ceilDivIiEET_S3_S3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.976 ms
+ptxas info    : Function properties for _ZZN18cooperative_groups4__v118reduce_store_asyncINS0_17thread_block_tileILj32EvEEfRfNS0_4plusIfEEEEvRKT_PT0_OT1_OT2_ENKUlS4_E_clES4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.739 ms
+ptxas info    : Function properties for _ZZN18cooperative_groups4__v118reduce_store_asyncINS0_17thread_block_tileILj32EvEEfLN4cuda3std3__412thread_scopeE2ERfNS0_4plusIfEEEEvRKT_RNS4_3__46atomicIT0_XT1_EEEOT2_OT3_ENKUlS8_E_clES8_
+    48 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 1.449 ms
+ptxas info    : Function properties for _ZZN18cooperative_groups4__v119reduce_update_asyncINS0_17thread_block_tileILj32EvEEfLN4cuda3std3__412thread_scopeE2ERfNS0_4plusIfEEEEvRKT_RNS4_3__46atomicIT0_XT1_EEEOT2_OT3_ENKUlS8_E_clES8_
+    168 bytes stack frame, 76 bytes spill stores, 76 bytes spill loads
+ptxas info    : Compile time = 2.669 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__419__cuda_atomic_storeIjEEvPT_RS4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS8_1EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagENS7_IbLb0EEE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.930 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__419__cuda_atomic_storeIjEEvPT_RS4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS8_0EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagENS7_IbLb0EEE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.897 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__418__cuda_atomic_loadIjEEvPKT_RS4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS9_2EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagENS8_IbLb0EEE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.888 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__418__cuda_atomic_loadIjEEvPKT_RS4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS9_0EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagENS8_IbLb0EEE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.915 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__430__cuda_atomic_compare_exchangeIjEEbPT_RS4_S4_S4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS8_2EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.990 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__430__cuda_atomic_compare_exchangeIjEEbPT_RS4_S4_S4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS8_3EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.018 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__430__cuda_atomic_compare_exchangeIjEEbPT_RS4_S4_S4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS8_1EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.998 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__430__cuda_atomic_compare_exchangeIjEEbPT_RS4_S4_S4_NS2_17integral_constantINS2_22__atomic_cuda_memorderELS8_0EEENS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.933 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3ptx3__415get_sreg_laneidIvEEjv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.495 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__419__atomic_store_cudaIfNS2_24__thread_scope_block_tagEEEvPT_RS5_iT0_
+    72 bytes stack frame, 48 bytes spill stores, 48 bytes spill loads
+ptxas info    : Compile time = 1.455 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__441__cuda_atomic_store_memory_order_dispatchINS2_24__cuda_atomic_bind_storeIjNS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagENS2_17integral_constantIbLb0EEEEES8_EEvRT_iT0_
+    32 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 1.475 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__420__atomic_load_n_cudaIfNS2_24__thread_scope_block_tagEEET_PKS5_iT0_
+    48 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 0.993 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__418__atomic_load_cudaIfNS2_24__thread_scope_block_tagEEEvPKT_RS5_iT0_
+    72 bytes stack frame, 48 bytes spill stores, 48 bytes spill loads
+ptxas info    : Compile time = 1.266 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__440__cuda_atomic_load_memory_order_dispatchINS2_23__cuda_atomic_bind_loadIjNS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagENS2_17integral_constantIbLb0EEEEES8_EEvRT_iT0_
+    32 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 1.518 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__430__atomic_compare_exchange_cudaIfNS2_24__thread_scope_block_tagEEEbPT_S6_S5_biiT0_
+    96 bytes stack frame, 64 bytes spill stores, 64 bytes spill loads
+ptxas info    : Compile time = 1.809 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__448__cuda_atomic_compare_swap_memory_order_dispatchINS2_35__cuda_atomic_bind_compare_exchangeIjNS2_25__atomic_cuda_operand_tagILNS2_21__atomic_cuda_operandE3ELm32EEENS2_24__thread_scope_block_tagEEES8_EEbRT_iiT0_
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 2.227 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3ptx3__424get_sreg_total_smem_sizeIvEEjv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.550 ms
+ptxas info    : Function properties for __assert_fail
+    8 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Compile time = 0.671 ms
+ptxas info    : Function properties for __isnanf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.500 ms
+ptxas info    : Function properties for nextafterf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.283 ms
+ptxas info    : Function properties for __syncthreads_or
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.602 ms
+ptxas info    : Function properties for __threadfence
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.526 ms
+ptxas info    : Function properties for __clzll
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.571 ms
+ptxas info    : Function properties for umin
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.470 ms
+ptxas info    : Function properties for fminf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.478 ms
+ptxas info    : Function properties for fmaxf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.482 ms
+ptxas info    : Function properties for fmax
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.540 ms
+ptxas info    : Function properties for __int2float_rz
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.448 ms
+ptxas info    : Function properties for __int2float_rd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.436 ms
+ptxas info    : Function properties for __int2float_ru
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.413 ms
+ptxas info    : Function properties for __uint_as_float
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.427 ms
+ptxas info    : Function properties for __float_as_uint
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.416 ms
+ptxas info    : Function properties for __iAtomicAdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.526 ms
+ptxas info    : Function properties for __uAtomicAdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.492 ms
+ptxas info    : Function properties for __ullAtomicAdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.041 ms
+ptxas info    : Function properties for __fAtomicAdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.728 ms
+ptxas info    : Function properties for __uAtomicInc
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.539 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143711make_float2Eff
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.762 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143711make_float4Effff
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.869 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514373minEjj
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.637 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514373minEff
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.659 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514373maxEff
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Compile time = 0.584 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514373maxEfd
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.764 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514379atomicAddEPii
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.673 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514379atomicAddEPjj
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.613 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514379atomicIncEPjj
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.660 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514379atomicAddEPyy
+    24 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Compile time = 0.720 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514379atomicAddEPff
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Compile time = 0.704 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143710__isGlobalEPKv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.659 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143710__isSharedEPKv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.507 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143712__isConstantEPKv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.582 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__isGridConstantEPKv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.713 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__shfl_down_syncEjiji
+    32 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 0.868 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__shfl_down_syncEjjji
+    24 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Compile time = 0.749 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143715__shfl_xor_syncEjfii
+    32 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Compile time = 0.902 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143711__nanosleepEj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.474 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514375__hgeE6__halfS0_
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.975 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143712__float2halfEf
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.670 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143712__half2floatE6__half
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.760 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143713__int2half_rnEi
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.705 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__half_as_ushortE6__half
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.781 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__ushort_as_halfEt
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.769 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514375__hgeE13__nv_bfloat16S0_
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 1.083 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__float2bfloat16Ef
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.996 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143719__float2bfloat16_rnEf
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.722 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143732__internal_device_bfloat162floatEt
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.630 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143725__internal_bfloat162floatEt
+    16 bytes stack frame, 12 bytes spill stores, 12 bytes spill loads
+ptxas info    : Compile time = 0.703 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143716__bfloat162floatE13__nv_bfloat16
+    32 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Compile time = 1.019 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143733__internal_device_int2bfloat16_rnEi
+    32 bytes stack frame, 32 bytes spill stores, 32 bytes spill loads
+ptxas info    : Compile time = 1.234 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143717__int2bfloat16_rnEi
+    16 bytes stack frame, 12 bytes spill stores, 12 bytes spill loads
+ptxas info    : Compile time = 0.672 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143720__bfloat16_as_ushortE13__nv_bfloat16
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.721 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a05143720__ushort_as_bfloat16Et
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.698 ms
+ptxas info    : Function properties for _ZZN10flashinfer8sampling9air_top_p18filterAndHistogramILb1EfmEEvPKT0_PS3_iPNS1_7CounterIS3_EEPT1_PiSB_SC_iENKUlfiE_clEfi
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 1.386 ms
+ptxas info    : Function properties for _ZZN10flashinfer8sampling9air_top_p18filterAndHistogramILb1EfmEEvPKT0_PS3_iPNS1_7CounterIS3_EEPT1_PiSB_SC_iENKUlfiE0_clEfi
+    48 bytes stack frame, 48 bytes spill stores, 48 bytes spill loads
+ptxas info    : Compile time = 2.050 ms
+ptxas info    : Function properties for _ZZN10flashinfer8sampling9air_top_p18filterAndHistogramILb0EffEEvPKT0_PS3_iPNS1_7CounterIS3_EEPT1_PiSB_SC_iENKUlfiE_clEfi
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Compile time = 1.293 ms
+ptxas info    : Function properties for _ZZN10flashinfer8sampling9air_top_p18filterAndHistogramILb0EffEEvPKT0_PS3_iPNS1_7CounterIS3_EEPT1_PiSB_SC_iENKUlfiE0_clEfi
+    48 bytes stack frame, 48 bytes spill stores, 48 bytes spill loads
+ptxas info    : Compile time = 1.950 ms
+ptxas info    : Function properties for _ZN39_INTERNAL_0856d238_9_renorm_cu_6a0514374cuda3std3__419__cuda_atomic_fenceENS2_24__thread_scope_block_tagENS2_17integral_constantINS2_22__atomic_cuda_memorderELS5_4EEE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compile time = 0.834 ms
+[2/4]  /usr/local/cuda-12.9/bin/nvcc --generate-dependencies-with-compile -MF /home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o.d -DPy_LIMITED_API=0x03090000 -D_GLIBCXX_USE_CXX11_ABI=1 -I/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cccl/cub -I/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cccl/libcudacxx/include -I/home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cccl/thrust -isystem /home/yzx/doct/artifacts/envs/mpdoc/include/python3.10 -isystem /usr/local/cuda-12.9/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/tvm_ffi/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/tvm_ffi/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/csrc -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cutlass/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/cutlass/tools/util/include -isystem /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/spdlog/include --compiler-options=-fPIC --expt-relaxed-constexpr -static-global-template-stub=false -gencode=arch=compute_89,code=sm_89 -DFLASHINFER_ENABLE_FP8_E8M0 -DFLASHINFER_ENABLE_FP4_E2M1 -std=c++17 --threads=1 -use_fast_math -Xfatbin=-compress-all --compress-mode=size -DFLASHINFER_ENABLE_F16 -DFLASHINFER_ENABLE_BF16 -DFLASHINFER_ENABLE_FP8_E4M3 -DFLASHINFER_ENABLE_FP8_E5M2 -g -O0 --device-debug -lineinfo --ptxas-options=-v -DCUTLASS_DEBUG_TRACE_LEVEL=2 -c /home/yzx/doct/artifacts/envs/mpdoc/lib/python3.10/site-packages/flashinfer/data/csrc/flashinfer_sampling_binding.cu -o /home/yzx/doct/artifacts/T057/compiler_preflight/.cache/flashinfer/0.6.18.post1/89/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o 
+nvcc warning : '--device-debug (-G)' overrides '--generate-line-info (-lineinfo)'
+ptxas warning : Conflicting options --device-debug and --generate-line-info specified, ignoring --generate-line-info option
+ptxas info    : 0 bytes gmem

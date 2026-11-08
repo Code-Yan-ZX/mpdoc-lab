@@ -248,6 +248,29 @@ class IdentityAndManifestTests(unittest.TestCase):
             with self.assertRaises(ValueError): service.verify_model(cfg)
 
 
+class CompilerEnvironmentTests(unittest.TestCase):
+    def test_explicit_toolkit_overrides_bad_inherited_list_without_global_mutation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            art=Path(directory); cuda=art/'cuda'; workspace=art/'workspace'
+            for rel in ('bin/nvcc','include/cuda.h','lib64/libcudart.so'):
+                p=cuda/rel;p.parent.mkdir(parents=True,exist_ok=True);p.touch()
+            cfg=dict(gpu=0,cuda_home=str(cuda),flashinfer_workspace_base=str(workspace))
+            with patch.object(service,'ART',art), patch.dict(service.os.environ,
+                    {'CUDA_HOME':'/bad:/bad','FLASHINFER_JIT_VERBOSE':'1','CUDA_VISIBLE_DEVICES':'2'}):
+                env=service.child_environment(cfg)
+                self.assertEqual(env['CUDA_HOME'],str(cuda))
+                self.assertEqual(env['CUDACXX'],str(cuda/'bin/nvcc'))
+                self.assertEqual(env['CUDA_VISIBLE_DEVICES'],'0')
+                self.assertEqual(env['FLASHINFER_JIT_DEBUG'],'0')
+                self.assertNotIn('FLASHINFER_JIT_VERBOSE',env)
+                self.assertEqual(service.os.environ['CUDA_HOME'],'/bad:/bad')
+                self.assertEqual(service.os.environ['CUDA_VISIBLE_DEVICES'],'2')
+
+    def test_explicit_toolkit_rejects_colon_list(self):
+        with self.assertRaisesRegex(ValueError,'one explicit absolute'):
+            service.child_environment(dict(gpu=0,cuda_home='/bad:/bad'))
+
+
 class ServiceOwnerTests(unittest.TestCase):
     @contextmanager
     def owner(self):
@@ -272,6 +295,24 @@ class ServiceOwnerTests(unittest.TestCase):
             popen = stack.enter_context(patch.object(service.subprocess, "Popen"))
             stack.enter_context(patch.object(service.urllib.request, "urlopen", side_effect=AssertionError("network forbidden")))
             yield root, art, out, now, verify, popen, stack
+
+    def test_recovery_phase_deadline_cannot_be_reset_by_new_owner(self):
+        with self.owner() as (root, art, out, now, verify, popen, stack):
+            def phase(cfg):
+                # New owner would have 4000 seconds under its local budget,
+                # but only 700 remain on the original extraction phase.
+                cfg['phase_deadline_unix']=1700.
+                return ['synthetic-no-process']
+            stack.enter_context(patch.object(service,'command',side_effect=phase))
+            plan=service.load_plan.return_value[0]
+            plan['services']['extractor']['phase_deadline_unix']=1700.
+            def cross(cfg):
+                now[0]=1701.;return {'status':'PASS'}
+            verify.side_effect=cross
+            with self.assertRaises(RuntimeError):service.serve('extractor')
+            popen.assert_not_called()
+            released=json.loads((art/'services/extractor/server_released.json').read_text())
+            self.assertEqual(released['deadline_unix'],1700.)
 
     def test_crossing_deadline_during_weights_verification_never_launches(self):
         with self.owner() as (root, art, out, now, verify, popen, stack):

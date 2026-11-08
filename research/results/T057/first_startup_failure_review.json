@@ -1,0 +1,222 @@
+{
+  "experiment": "T057",
+  "reviewer": "failure_mechanisms",
+  "status": "CONFIRMED_STARTUP_ENVIRONMENT_FAILURE_ZERO_GENERATION",
+  "review_started_unix": 1794141178.1256819,
+  "review_finished_unix": 1794141178.38784,
+  "first_plan_sha256": "eee75680019b9257e6930aa93b410e205a34f1eb6e1bbe2b40c6408fc78a0ad0",
+  "current_plan_still_first_plan": true,
+  "original_deadline_unix": 1794166370.4986148,
+  "workflow_abort": {
+    "error": "Service exited before readiness: mineru",
+    "error_type": "Abort",
+    "plan_sha256": "eee75680019b9257e6930aa93b410e205a34f1eb6e1bbe2b40c6408fc78a0ad0",
+    "unix": 1794140997.8090265
+  },
+  "failure_class": "service_startup_environment_failure_before_readiness",
+  "root_cause": {
+    "observed_inherited_CUDA_HOME": "/usr/local/cuda:/usr/local/cuda",
+    "expected_semantics": "single CUDA toolkit root directory, not a colon-delimited search list",
+    "failed_compiler_path": "/usr/local/cuda:/usr/local/cuda/bin/nvcc",
+    "source_log": "/home/yzx/doct/artifacts/T057/services/mineru/server.log",
+    "source_lines": [
+      {
+        "line": 129,
+        "text": "(EngineCore pid=178009) ERROR 11-08 20:29:51 [core.py:1366] RuntimeError: Ninja build failed. Ninja output:"
+      },
+      {
+        "line": 134,
+        "text": "(EngineCore pid=178009) ERROR 11-08 20:29:51 [core.py:1366] /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+      },
+      {
+        "line": 138,
+        "text": "(EngineCore pid=178009) ERROR 11-08 20:29:51 [core.py:1366] /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+      },
+      {
+        "line": 142,
+        "text": "(EngineCore pid=178009) ERROR 11-08 20:29:51 [core.py:1366] /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+      },
+      {
+        "line": 224,
+        "text": "(EngineCore pid=178009) RuntimeError: Ninja build failed. Ninja output:"
+      },
+      {
+        "line": 229,
+        "text": "(EngineCore pid=178009) /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+      },
+      {
+        "line": 233,
+        "text": "(EngineCore pid=178009) /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+      },
+      {
+        "line": 237,
+        "text": "(EngineCore pid=178009) /bin/sh: 1: /usr/local/cuda:/usr/local/cuda/bin/nvcc: not found"
+      }
+    ],
+    "cuda_symlink_target": "/usr/local/cuda-11.8",
+    "real_nvcc_path_exists": true,
+    "toolchain_compatibility": "not re-audited here; delegated separately; fixing the string alone is not claimed sufficient"
+  },
+  "generation_evidence": {
+    "journal_exists": false,
+    "physical_start_count": 0,
+    "physical_end_count": 0,
+    "generation_budget_exists": false,
+    "interface_gate_exists": false,
+    "extractions_jsonl_exists": false,
+    "reading_results_exist": {
+      "A": false,
+      "B": false,
+      "L": false
+    }
+  },
+  "service_release_evidence": {
+    "extractor": {
+      "release_path": "/home/yzx/doct/artifacts/T057/services/extractor/server_released.json",
+      "released": true,
+      "cleanup_pending_pids": [],
+      "release_reason": "owner_signal_15",
+      "api_pid": 174265,
+      "returncode": -9,
+      "elapsed_seconds": 603.3781017083675,
+      "ready_marker_exists": false,
+      "observed_owned_processes": [
+        {
+          "pid": 174265,
+          "recorded_start_ticks": 416493483,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 176932,
+          "recorded_start_ticks": 416518826,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178020,
+          "recorded_start_ticks": 416527470,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178021,
+          "recorded_start_ticks": 416527471,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178218,
+          "recorded_start_ticks": 416528927,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178223,
+          "recorded_start_ticks": 416528953,
+          "proc_exists": false,
+          "same_identity": false
+        }
+      ]
+    },
+    "mineru": {
+      "release_path": "/home/yzx/doct/artifacts/T057/services/mineru/server_released.json",
+      "released": true,
+      "cleanup_pending_pids": [],
+      "release_reason": "server_exited",
+      "api_pid": 173167,
+      "returncode": 1,
+      "elapsed_seconds": 560.3544127480127,
+      "ready_marker_exists": false,
+      "observed_owned_processes": [
+        {
+          "pid": 173167,
+          "recorded_start_ticks": 416484870,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 176931,
+          "recorded_start_ticks": 416518826,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178008,
+          "recorded_start_ticks": 416527403,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178009,
+          "recorded_start_ticks": 416527403,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178219,
+          "recorded_start_ticks": 416528927,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178222,
+          "recorded_start_ticks": 416528953,
+          "proc_exists": false,
+          "same_identity": false
+        },
+        {
+          "pid": 178873,
+          "recorded_start_ticks": 416533720,
+          "proc_exists": false,
+          "same_identity": false
+        }
+      ]
+    }
+  },
+  "owned_pid_count": 13,
+  "live_matching_owned_non_zombie_pids": [],
+  "all_observed_owned_identities_released": true,
+  "method_observation": {
+    "extractor_weights_loaded": true,
+    "extractor_model_loading_gib_from_log": 8.63,
+    "mineru_custom_logits_processor_preserved_by_vllm_v1_runner": true,
+    "interface_success_proven": false,
+    "accuracy_claim_permitted": false,
+    "known_method_failure_or_zero_score": false
+  },
+  "review_actions": {
+    "model_calls": 0,
+    "api_calls": 0,
+    "gpu_queries": 0,
+    "signals_sent": 0,
+    "process_restarts": 0,
+    "frozen_source_or_configuration_changes": 0,
+    "private_truth_or_old_predictions_read": false
+  },
+  "recovery_constraints_to_review": [
+    "Explicitly register exactly one recovery attempt; retain original raw logs, plan, and source identities.",
+    "Preserve original absolute eight-hour deadline; no time-budget reset.",
+    "Treat this zero-generation start failure as environment failure, not a known method answer failure or score0.",
+    "Any compiler/environment-only correction and all changed paths/versions must be declared before the first recovered model request."
+  ],
+  "evidence_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T057/workflow_abort.json": "5c7c60b8d4d431dc5a2d88faa7640d0d796d0eedc66033d8506f859402fd2bdb",
+    "/home/yzx/doct/mpdoc-lab/research/results/T057/plan.json": "eee75680019b9257e6930aa93b410e205a34f1eb6e1bbe2b40c6408fc78a0ad0",
+    "/home/yzx/doct/artifacts/T057/services/extractor/server_attempt.json": "6e08c3610b4aad57779412825483395c69c54a115e96a8af2e8935e91402cf2b",
+    "/home/yzx/doct/artifacts/T057/services/extractor/server_preflight.json": "387818c62530233e582180fd4e84e26f90b1ea64607c5666ba9e17ba8a69174e",
+    "/home/yzx/doct/artifacts/T057/services/extractor/model_verification.json": "16dc4d1fa210b1c8ad5a1527d9a77b2f7265aa5a048152733e503d56c9d37095",
+    "/home/yzx/doct/artifacts/T057/services/extractor/server.json": "49dfbe4cfdf0d213c7b874223f54eb52630039cfbca82700eb90a94569297e82",
+    "/home/yzx/doct/artifacts/T057/services/extractor/server_released.json": "1169966a8c2af1377ae51f9d0380907f68be865c7e29a3c5b9a5d15c5ccf78b3",
+    "/home/yzx/doct/artifacts/T057/services/extractor/server.log": "e25da03efa6515e6992f7cf07cd8d499efe8818f6a8f1572b0378f6467e88aad",
+    "/home/yzx/doct/artifacts/T057/services/mineru/server_attempt.json": "88035ad4e7824619808748d73e9b9a01b8a1c7c136816dd02ac104d103dcf3e0",
+    "/home/yzx/doct/artifacts/T057/services/mineru/server_preflight.json": "eb36d3676330b8a854a49a1f340bd2813a8311eb64f84b8347a9b5a92a624f8d",
+    "/home/yzx/doct/artifacts/T057/services/mineru/model_verification.json": "c8535d019ef774ae9f327f1e9f6583d7f8cb69e153f1f4144b7a2b0f8a8389eb",
+    "/home/yzx/doct/artifacts/T057/services/mineru/server.json": "fb21cebe7491cf9e064629f4fdc3d1bcbcd5bf9f5cf7e3104fb84c962a715a91",
+    "/home/yzx/doct/artifacts/T057/services/mineru/server_released.json": "727bfae3c85a6a30385fe6b7f181d87250f35232871fb1e80168ced80cc2891b",
+    "/home/yzx/doct/artifacts/T057/services/mineru/server.log": "35196494251b365cae784ec354406dee6f1ab5bdc517f1c9e9046631861117df",
+    "/home/yzx/doct/mpdoc-lab/research/results/T057/controller_started.json": "30820794be51b1bee20fc98f898c6059efc003aea3492409c4667a6a8721f4f4",
+    "/home/yzx/doct/mpdoc-lab/research/results/T057/combined_service_preflight.json": "fba073939169c7db04877a967c726e2d9fd2cfa8c2e206515f2a3afa2bd9710b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T057/logs/controller.log": "43149218329f644c037db6ec698943b193f23c7aad84b7169c0c767167f7686a"
+  }
+}

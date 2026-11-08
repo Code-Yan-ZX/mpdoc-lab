@@ -28,6 +28,31 @@ def command(cfg):
     return cmd
 
 
+def child_environment(cfg):
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(cfg['gpu']), OMP_NUM_THREADS='4',
+               TOKENIZERS_PARALLELISM='false', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
+    env['PYTHONPATH'] = cfg.get('dependencies_path', '') + os.pathsep + str(ROOT)
+    for k in ('http_proxy', 'https_proxy', 'all_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY'):
+        env.pop(k, None)
+    if cfg.get('cuda_home'):
+        value = cfg['cuda_home']
+        if not Path(value).is_absolute() or os.pathsep in value:
+            raise ValueError('CUDA_HOME must be one explicit absolute toolkit directory')
+        cuda = Path(value).resolve(strict=True)
+        if not all((cuda/p).exists() for p in ('bin/nvcc', 'include/cuda.h', 'lib64/libcudart.so')):
+            raise ValueError('Incomplete explicit CUDA compiler toolkit')
+        workspace = Path(cfg['flashinfer_workspace_base']).resolve()
+        if not workspace.is_relative_to(ART):
+            raise ValueError('T057 compiler workspace must be experiment-owned')
+        workspace.mkdir(parents=True, exist_ok=True)
+        env.update(CUDA_HOME=str(cuda), CUDA_PATH=str(cuda), CUDACXX=str(cuda/'bin/nvcc'),
+                   FLASHINFER_WORKSPACE_BASE=str(workspace), MAX_JOBS='2', FLASHINFER_JIT_DEBUG='0')
+        env.pop('FLASHINFER_JIT_VERBOSE', None)
+        env['PATH'] = str(cuda/'bin') + os.pathsep + env.get('PATH', '')
+        env['LD_LIBRARY_PATH'] = str(cuda/'lib64') + os.pathsep + env.get('LD_LIBRARY_PATH', '')
+    return env
+
+
 def verify_model(cfg):
     source = Path(cfg['verification_path'])
     check = json.loads(source.read_text())
@@ -53,7 +78,7 @@ def serve(role, plan_path=PLAN):
         if (art / 'server_attempt.json').exists():
             raise RuntimeError('This role has already had a service attempt; no implicit relaunch')
         begun, mono = time.time(), time.monotonic()
-        end = min(plan['deadline_unix'], begun + plan['service_seconds'])
+        end = min(plan['deadline_unix'], begun + plan['service_seconds'], cfg.get('phase_deadline_unix', float('inf')))
         mono_end = mono + end - begun
         if end - begun < 600:
             raise RuntimeError('Insufficient finite time remains for service')
@@ -103,11 +128,9 @@ def serve(role, plan_path=PLAN):
                 raise RuntimeError('GPU capacity changed while verifying weights')
             if stop or (art / 'STOP_SERVER').exists() or time.time() >= end or time.monotonic() >= mono_end:
                 raise RuntimeError('Owner stopped or deadline reached before Popen')
-            env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(cfg['gpu']), OMP_NUM_THREADS='4',
-                       TOKENIZERS_PARALLELISM='false', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
-            env['PYTHONPATH'] = cfg.get('dependencies_path', '') + os.pathsep + str(ROOT)
-            for k in ('http_proxy', 'https_proxy', 'all_proxy', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY'):
-                env.pop(k, None)
+            env = child_environment(cfg)
+            record['explicit_child_environment'] = {k:env[k] for k in
+                ('CUDA_VISIBLE_DEVICES','CUDA_HOME','CUDA_PATH','CUDACXX','FLASHINFER_WORKSPACE_BASE','MAX_JOBS','FLASHINFER_JIT_DEBUG') if k in env}
             log_path = art / 'server.log'
             with log_path.open('ab', buffering=0) as log:
                 child = subprocess.Popen(command(cfg), cwd=ROOT, env=env, stdout=log, stderr=log, start_new_session=True)
