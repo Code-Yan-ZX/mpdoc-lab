@@ -265,9 +265,11 @@ async def generate(split):
                         async with journal:
                             if count>=plan['max_generation_requests']:raise RuntimeError('Generation budget exhausted')
                             count+=1
-                            append(OUT/'generation_requests.jsonl',dict(event='start',request_id=rid,plan_sha256=ph,
+                            start=dict(event='start',request_id=rid,plan_sha256=ph,
                                    sample_id=case['sample_id'],arm=arm,payload_sha256=fp,request=request,
-                                   pages=info['pages'],image_sha256=info['image_sha256'],unix=time.time()))
+                                   pages=info['pages'],image_sha256=info['image_sha256'],unix=time.time())
+                            append(OUT/'generation_requests.jsonl',start)
+                            starts[rid]=start
                         begun=time.monotonic()
                         try:
                             response=await client.post(plan['endpoint'],json=payload)
@@ -404,6 +406,9 @@ def analyze():
             if type(v)==int:usage[k]+=v
     summary=dict(experiment='T055',plan_sha256=ph,n_heldout=24,train_pdfs=40,
                  correct={k:sum(r[k] for r in paired) for k in ('R','C','I','U','J')},
+                 intervention_correct={split:{a:sum(labels[f['sample_id'],a]['score'] for f in ff)
+                                              for a in SUBSETS}
+                                       for split,ff in [('train',train),('heldout',heldout)]},
                  comparisons=compare,opportunities=opportunities,
                  failures=dict(Counter(r['split'] for r in generated.values() if r['execution_status']!='success')),
                  physical_generation_requests=len(starts),physical_judge_requests=sum(e['event']=='start' for e in judge),

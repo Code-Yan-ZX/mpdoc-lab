@@ -4,6 +4,9 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import tempfile
+import asyncio
+import time
+from types import SimpleNamespace
 from unittest.mock import patch
 from src.t055 import study
 from src.t055.study import fit_model,predict,selectors,PAIRS,SUBSETS
@@ -69,6 +72,38 @@ class ScientificTests(unittest.TestCase):
                 (out/'predictions.jsonl').unlink()
                 study.learn()
                 self.assertEqual(first,((out/'models.json').read_bytes(),(out/'predictions.jsonl').read_bytes()))
+
+    def test_generation_runs_all_subsets_and_resume_makes_no_new_requests(self):
+        calls=[]
+        class Client:
+            def __init__(self,**kwargs):pass
+            async def __aenter__(self):return self
+            async def __aexit__(self,*args):pass
+            async def post(self,url,json):
+                calls.append(json)
+                return SimpleNamespace(status_code=200,json=lambda:dict(choices=[dict(
+                    message=dict(content='<answer>42</answer>'),finish_reason='stop')],
+                    usage=dict(prompt_tokens=2,completion_tokens=3)))
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/'out';art=Path(d)/'art';out.mkdir();art.mkdir()
+            append(art/'public.jsonl',dict(sample_id='x',split='train',input=dict(doc_id='x.pdf',question='q'),
+                                         pdf_sha256='p',seed=1))
+            append(out/'features.jsonl',dict(sample_id='x',candidates=[1,2,3]))
+            save(out/'plan.json',dict(manifest={},service_identity=dict(pid=1,proc_start_ticks=2),
+                 public_cases_path=str(art/'public.jsonl'),deadline_unix=time.time()+1200,
+                 max_generation_requests=500,endpoint='fake'))
+            def payload(case,f,arm,plan):
+                pages=[f['candidates'][i] for i in SUBSETS[arm]]
+                return dict(pages=pages),dict(pages=pages,image_sha256=['h']*len(pages))
+            with patch.object(study,'OUT',out),patch.object(study,'ART',art),\
+                 patch.object(study,'make_payload',payload),patch('httpx.AsyncClient',Client),\
+                 patch('src.t053.runtime.listener_owned',return_value=True),\
+                 patch('src.t053.runtime.process_start_ticks',return_value=2):
+                asyncio.run(study.generate('train'))
+                self.assertEqual(len(calls),7)
+                asyncio.run(study.generate('train'))
+                self.assertEqual(len(calls),7)
+                self.assertEqual(len((out/'generation_requests.jsonl').read_text().splitlines()),14)
 
 
 if __name__=='__main__':unittest.main()
