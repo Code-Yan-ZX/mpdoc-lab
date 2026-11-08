@@ -1,6 +1,6 @@
 # T057 — 作者训练AgenticOCR提取器的本地受控小试
 
-- Status: RUNNING；尚在接口前技术准备阶段，0科学请求/0判分，不填准确率0。
+- Status: RUNNING；26题提取全部完成，当前加载9B，尚未生成回答/判分。
 - 当前冻结plan SHA：`c3d9e8d6c29bdb92698b0df99c9a9a6192181b56bfd4a899c89e74c5fedbc960`。
 - 默认单GPU0；原研究截止2026-11-09 03:32:50 CST，提取阶段截止00:20:36 CST，不因恢复重置。
 
@@ -13,7 +13,13 @@
 
 ## RESULTS
 
-正式结果尚未产生。分母固定24；A/B/L各26份逻辑结果（含2接口），全部完成后用standing判分。
+正式准确率尚未产生。分母固定24；A/B/L各26份逻辑结果（含2接口），全部完成后用standing判分。
+
+提取阶段检查点：2接口＋24正式、共130页全部成功，无解析默认空列表、失败页或未完成页。
+正式120页中52页为合法空证据，接口10页中2页为空；此处不推断答题正确性。
+684个物理HTTP全部已收200：提取器263次；MinerU421次（作者循环工具2次，最终证据OCR419次）。
+接口技术门PASS；4B/MinerU均released=true且全部18个登记进程身份已退出。
+直接来源：`extractions.jsonl`、`extractor_smoke_gate.json`、`generation_requests.jsonl`及ART服务release记录。
 接口技术门不使用答案正确率。
 
 ## EXECUTION AND COST
@@ -56,7 +62,7 @@ attempt1已越过编译，KV初始化失败；源码证明整卡free-memory变�
 
 ## OWN ANALYSIS
 
-等待真实接口、正式生成及standing标签，不从初始化失败推断训练后提取器的能力。
+接口和正式提取已完成；等待原9B三臂回答及standing标签，不从初始化失败或提取终止状态推断准确率。
 新模块或表格上下文改进须等全部B−A分歧来源复核后再判断。
 固定权重的训练PDF重合尚未完成核验，不能宣称无泄漏；见`training_overlap_review.md`。
 
