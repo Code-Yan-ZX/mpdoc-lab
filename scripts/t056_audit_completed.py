@@ -1,0 +1,278 @@
+"""Independent CPU-only T056 input audit and completed-wire evaluator replay.
+
+No client is created. In complete mode the unchanged standing process_item is
+replayed against recorded judge responses; all socket connections are blocked.
+Prelaunch mode reads public source material and hashes private files, but does
+not parse private answers. Neither mode changes frozen inputs or runtime code.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import contextlib
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import socket
+import sys
+import time
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.t053 import judge as standing
+from src.t053.common import digest, rows, save, sha
+from src.t056 import runtime
+
+ART = Path('/home/yzx/doct/artifacts/T056')
+OUT = ROOT / 'research/results/T056'
+PREFIX = 'Source-local atomic words and numbers, with original PDF-point coordinates. '
+RELATIONS = {'row_header_of', 'column_header_of', 'legend_of', 'scope_of'}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def source_nodes_edges(sid, packet, annotation, review):
+    """Reconstruct provenance independently of t056_build.source_graph."""
+    if annotation['status'] == 'unknown' or review['status'] == 'reject':
+        return [], []
+    pages = {p['page']: p for p in packet['pages']}
+    nodes, edges = {}, {}
+    for number, obj in enumerate(annotation['objects']):
+        page = pages[obj['page']]
+        x0, y0, x1, y1 = obj['bbox']
+        require(0 <= x0 < x1 <= page['width'] and 0 <= y0 < y1 <= page['height'], 'Object bounds')
+        selected = {w['id']: w for w in page['words']
+                    if x0 <= (w['bbox'][0]+w['bbox'][2])/2 <= x1
+                    and y0 <= (w['bbox'][1]+w['bbox'][3])/2 <= y1}
+        for word in obj.get('manual_nodes', []):
+            require(word['id'] not in selected, 'Duplicate native/manual source ID')
+            a, b, c, d = word['bbox']
+            require(0 <= a < c <= page['width'] and 0 <= b < d <= page['height'], 'Manual node bounds')
+            require(x0 <= (a+c)/2 <= x1 and y0 <= (b+d)/2 <= y1, 'Manual node outside object')
+            selected[word['id']] = word
+        mapping = {wid: digest(['T056-node', sid, number, wid])[:14] for wid in selected}
+        for wid, word in selected.items():
+            opaque = mapping[wid]
+            require(opaque not in nodes, 'Opaque node collision')
+            nodes[opaque] = dict(id=opaque, text=word['text'], bbox=word['bbox'], page=obj['page'], object=number)
+        for edge in obj['edges']:
+            require(set(edge) == {'relation', 'labels', 'values'} and edge['relation'] in RELATIONS, 'Source edge schema')
+            require(edge['labels'] and edge['values'], 'Empty source edge')
+            require(not set(edge['labels']) & set(edge['values']), 'Self source edge')
+            require(set(edge['labels']+edge['values']) <= set(selected), 'Source edge outside object')
+            mapped = dict(relation=edge['relation'], labels=[mapping[i] for i in edge['labels']],
+                          values=[mapping[i] for i in edge['values']])
+            edges[digest(mapped)] = mapped
+    require(nodes and edges, 'Certified graph is empty')
+    compact = {old: 'n'+format(i, '03x') for i, old in enumerate(sorted(nodes))}
+    result = [dict(nodes[k], id=compact[k]) for k in sorted(nodes)]
+    relations = [dict(relation=edges[k]['relation'], labels=[compact[x] for x in edges[k]['labels']],
+                      values=[compact[x] for x in edges[k]['values']]) for k in sorted(edges)]
+    return result, relations
+
+
+def graph_and_base(text):
+    if PREFIX not in text:
+        return None, text
+    require(text.count(PREFIX) == 1, 'Multiple graph supplements')
+    start = text.index(PREFIX)
+    json_start = text.index('\n{"node_columns":', start) + 1
+    graph, length = json.JSONDecoder().raw_decode(text[json_start:])
+    finish = json_start + length
+    require(text[finish:finish+1] == '\n', 'Graph supplement terminator')
+    require(set(graph) == {'node_columns', 'nodes', 'relation_columns', 'relations'}, 'Graph payload fields')
+    require(graph['node_columns'] == ['id', 'physical_page', 'object', 'bbox_pdf_points', 'text'], 'Node columns differ')
+    require(graph['relation_columns'] == ['relation', 'labels', 'values'], 'Relation columns differ')
+    require(all(len(n) == 5 for n in graph['nodes']) and all(len(e) == 3 for e in graph['relations']), 'Array width differs')
+    decoded = dict(nodes=[dict(id=n[0], page=n[1], object=n[2], bbox=n[3], text=n[4]) for n in graph['nodes']],
+                   relations=[dict(relation=e[0], labels=e[1], values=e[2]) for e in graph['relations']])
+    return decoded, text[:start] + text[finish+1:]
+
+
+def audit_selection(cases, out):
+    from src.t034.data import METRIC_RE, CONDITION_RE
+    selection = json.loads((out/'selection.json').read_text())
+    require(sha(selection['public_population']) == selection['public_population_sha256'], 'Public population changed')
+    population = rows(selection['public_population'])
+    index = {c['sample_id']: c for c in population}
+    smoke = ['mmlb-0351', 'mmlb-0547']
+    excluded = {index[s]['pdf_sha256'] for s in smoke}
+    eligible = [c for c in population if not c['known_pdf_identity_anomaly']
+                and not c['known_anomaly_pdf_sha'] and c['pdf_sha256'] not in excluded
+                and METRIC_RE.search(c['input']['question'])
+                and len(CONDITION_RE.findall(c['input']['question'])) >= 2]
+    # Selection script uses standard JSON separators, unlike request digests.
+    def order(c):
+        raw = json.dumps(['T056-20261108-v1', c['sample_id']], ensure_ascii=False, sort_keys=True).encode()
+        return hashlib.sha256(raw).hexdigest()
+    chosen, seen = list(smoke), set(excluded)
+    for case in sorted(eligible, key=order):
+        if case['pdf_sha256'] not in seen:
+            seen.add(case['pdf_sha256']); chosen.append(case['sample_id'])
+        if len(chosen) == 26:
+            break
+    require(list(cases) == chosen, 'Fixed public SHA cohort/order differs')
+    require(len(eligible) == selection['eligible_questions'], 'Eligibility count differs')
+    require(len({c['pdf_sha256'] for c in eligible}) == selection['eligible_pdfs'], 'Eligible PDF count differs')
+    require(sorted(excluded) == selection['excluded_smoke_pdfs'], 'Smoke PDF exclusion differs')
+    require(selection['selection_used_answers_or_old_scores'] is False, 'Selection disclosure differs')
+    require(selection['historically_exposed_benchmark'] is True, 'Historical exposure disclosure missing')
+    for record, sid in zip(selection['cases'], chosen):
+        case = cases[sid]
+        require(record['sample_id'] == sid and record['split'] == case['split'], 'Selection identity/split')
+        require(record['pdf_sha256'] == case['pdf_sha256'] and record['pages'] == case['pages'], 'Selected input changed')
+        require(record['packet_sha256'] == sha(case['packet']), 'Packet differs from initial selection')
+        require(case['input'] == index[sid]['input'], 'Selected question changed')
+    return selection
+
+
+def audit_inputs(plan_path, art):
+    plan, ph, out = runtime.load_plan(plan_path)
+    cases, requests = runtime.load_requests(plan)
+    from scripts.t056_build import geometric_edges  # Already SHA-verified frozen implementation.
+    require(plan['arms'] == ['A', 'B', 'G', 'C'], 'Frozen four arms differ')
+    require(len(cases) == 26 and len(requests) == 104, 'Fixed logical denominator differs')
+    require(Counter(c['split'] for c in cases.values()) == {'smoke': 2, 'formal': 24}, 'Split denominator differs')
+    require(len({c['pdf_sha256'] for c in cases.values()}) == 26, 'PDF overlap')
+    require(str(ROOT/'src/t034/data.py') in plan['manifest'], 'Eligibility regex dependency missing from manifest')
+    selection = audit_selection(cases, out)
+    freeze = json.loads((out/'freeze.json').read_text())
+    require(freeze['plan_sha256'] == ph and freeze['no_generation_dispatched'] is True, 'Freeze receipt differs')
+    require(selection['unix'] <= plan['created_unix'] <= freeze['unix'], 'Selection/plan/freeze chronology')
+    inventory = json.loads((out/'input_inventory.json').read_text())
+    imap = {i['sample_id']: i for i in inventory['cases']}
+    require(set(imap) == set(cases), 'Inventory cohort differs')
+    by_key = {(r['sample_id'], r['arm']): r for r in requests}
+    source_status, manual_total = Counter(), 0
+    for sid, case in cases.items():
+        packet = json.loads(Path(case['packet']).read_text())
+        annotation_path, review_path = art/'annotations'/f'{sid}.json', art/'source_reviews'/f'{sid}.json'
+        annotation, review = json.loads(annotation_path.read_text()), json.loads(review_path.read_text())
+        require(review['annotation_sha256'] == sha(annotation_path), 'Independent review is stale')
+        require(annotation['sample_id'] == review['sample_id'] == packet['sample_id'] == sid, 'Source identity')
+        require(review['status'] in ('approved', 'reject'), 'Review status')
+        require(annotation['status'] in ('certified', 'unknown'), 'Annotation status')
+        for record in (annotation, review):
+            if record.get('finished_unix') is not None:
+                require(record['finished_unix'] <= freeze['unix'], 'Source annotation/review after freeze')
+        nodes, edges = source_nodes_edges(sid, packet, annotation, review)
+        manual_total += sum(len(o.get('manual_nodes', [])) for o in annotation.get('objects', [])) if nodes else 0
+        status = 'certified' if nodes else 'unknown'
+        source_status[status] += 1
+        require(imap[sid]['source']['status'] == status, 'Source status differs')
+        require(packet['question'] == case['input']['question'] and packet['pdf_sha256'] == case['pdf_sha256'], 'Packet question/PDF')
+        hashes = [sha(p['image']) for p in packet['pages']]
+        require(hashes == [p['image_sha256'] for p in packet['pages']], 'Original source PNG changed')
+        original = by_key[sid, 'A']; base = original['payload']['messages'][0]['content'][0]['text']
+        require(graph_and_base(base)[0] is None, 'Baseline unexpectedly contains graph')
+        for arm in plan['arms']:
+            request = by_key[sid, arm]; payload, info = request['payload'], request['info']
+            graph, normalized = graph_and_base(payload['messages'][0]['content'][0]['text'])
+            require(normalized == base, 'Arm modifies text beyond graph supplement')
+            require(payload['seed'] == case['seed'], 'Case seed differs')
+            require(payload['messages'][0]['content'][1:] == original['payload']['messages'][0]['content'][1:], 'Arm image content/order differs')
+            require(info['image_sha256'] == hashes and info['pages'] == case['pages'], 'Arm page/image hashes differ')
+            require(imap[sid]['payload_sha256'][arm] == digest(payload), 'Inventory payload SHA differs')
+            if arm == 'A' or not nodes:
+                require(graph is None, 'Empty/baseline graph differs')
+            else:
+                require(graph['nodes'] == nodes and info['node_payload_sha256'] == digest(nodes), 'B/G/C node provenance differs')
+                if arm == 'B': require(graph['relations'] == [], 'Node-only arm has relations')
+                if arm == 'C': require(graph['relations'] == edges, 'Certified source edges differ')
+                if arm == 'G': require(graph['relations'] == geometric_edges(nodes), 'Frozen geometric baseline differs')
+                ids = {n['id'] for n in nodes}
+                for edge in graph['relations']:
+                    require(edge['relation'] in RELATIONS and set(edge['labels']+edge['values']) <= ids, 'Foreign graph endpoint')
+            require(info['nodes'] == (len(nodes) if arm != 'A' else 0), 'Node count differs')
+    require(inventory['logical_requests'] == len(requests), 'Inventory logical count')
+    require(inventory['physical_payloads'] == len({digest(r['payload']) for r in requests}), 'Inventory physical count')
+    require(manual_total == inventory['annotation_manual_nodes'], 'Manual-node inventory count')
+    report = dict(status='PASS', plan_sha256=ph, logical_requests=len(requests), public_cases=len(cases),
+        fixed_public_sha_cohort_replayed=True, source_node_edge_provenance_replayed=True,
+        source_png_hashes_verified=True, identical_B_G_C_nodes=True, identical_base_text_images_and_settings=True,
+        independent_source_review_hashes_verified=True, source_status=dict(source_status), manual_nodes=manual_total,
+        historical_benchmark_exposure=True, new_model_calls=0, private_answers_parsed=False,
+        limitation='Public SHA replay and source-code inspection establish the recorded selection procedure; they do not establish a historically unseen benchmark or automatically verify semantic source annotations.')
+    return plan, ph, out, cases, requests, freeze, report
+
+
+def audit_completed(plan, ph, out, cases, requests, freeze, art):
+    starts, ends = runtime._generation_journal(out, ph)
+    generated = runtime._results(plan, out, ph, cases, requests, ends)
+    wanted = {(r['sample_id'], r['arm']): r for r in requests}
+    require(set(generated) == set(wanted) and len(generated) == 104, 'Incomplete 104 logical results')
+    expected_physical = {(r['sample_id'], digest(r['payload'])) for r in requests}
+    require({(s['sample_id'], s['payload_sha256']) for s in starts.values()} == expected_physical, 'Physical request coverage differs')
+    require(len(starts) == len(expected_physical) <= plan['max_generation_requests'], 'Duplicate/overbudget physical request')
+    usage, exposures = Counter(), 0
+    for rid, start in starts.items():
+        end = ends[rid]; request = wanted[start['sample_id'], start['arm']]
+        require(freeze['unix'] < start['unix'] <= end['unix'], 'Freeze did not precede request')
+        require(end['unix'] <= plan['service_deadline_unix'], 'Generation exceeded frozen service deadline')
+        require(start['pages'] == request['info']['pages'] and start['image_sha256'] == request['info']['image_sha256'], 'Physical image/page receipt')
+        body = standing.strict_json(gzip.decompress(standing.read_bytes(start['request'])))
+        require(body == request['payload'], 'Physical request differs from frozen payload')
+        response = standing.strict_json(gzip.decompress(standing.read_bytes(end['response'])))
+        require(response.get('usage') == end['usage'], 'Physical usage receipt differs')
+        exposures += len(start['pages'])
+        for key, value in (end.get('usage') or {}).items():
+            if type(value) == int: usage[key] += value
+    _, private_ph, truth, loaded = standing.load_inputs(out)
+    require(private_ph == ph and len(loaded) == 104 and set(truth) == set(cases), 'Private evaluator identity')
+    labels = rows(out/'judgments.jsonl')
+    label_map = {(r['sample_id'], r['arm']): r for r in labels}
+    require(len(labels) == len(label_map) == 104 and set(label_map) == set(generated), 'Incomplete logical labels')
+    journal = runtime.SingleAttemptJournal(plan, ph, art=art, out=out, min_interval=2)
+    require(len(journal.starts) <= plan['limits']['judge_http'], 'Judge budget exceeded')
+    require(all(len(attempts) == 1 for attempts in journal.by_label.values()), 'Unexpected judge retry')
+    for start in journal.starts.values():
+        require(freeze['unix'] < start['unix'], 'Judge dispatch preceded freeze')
+        end = journal.ends[start['request_id']]
+        require(end['unix'] <= plan.get('judge_deadline_unix', plan['deadline_unix']), 'Judge deadline exceeded')
+    with contextlib.redirect_stdout(io.StringIO()):
+        for key, label in label_map.items():
+            # validate_label invokes unchanged evaluator process_item with a
+            # local Replay.create that returns the original response bytes.
+            standing.validate_label(label, generated[key], truth[key[0]], ph, journal)
+    completion = json.loads((out/'generation_complete.json').read_text())
+    require(completion['plan_sha256'] == ph and completion['logical_count'] == 104, 'Generation completion receipt')
+    released = json.loads((art/'server_released.json').read_text())
+    require(released.get('ended_unix') is not None and released.get('elapsed_seconds', -1) >= 0, 'Service release receipt absent')
+    return dict(logical_results=104, logical_labels=104, physical_generation=len(starts),
+        physical_judge_requests=len(journal.starts), complete_request_response_hash_and_extraction_replay=True,
+        standing_process_item_full_recorded_response_replay=True, no_automatic_generation_or_judge_resends=True,
+        freeze_precedes_every_physical_request=True, service_released=True,
+        service_release_reason=released.get('release_reason'), service_seconds=released['elapsed_seconds'],
+        physical_generation_usage=dict(usage), physical_image_exposures=exposures,
+        private_answers_parsed=True, new_model_calls=0)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['prelaunch', 'complete'])
+    parser.add_argument('--plan', type=Path, default=OUT/'plan.json')
+    parser.add_argument('--art', type=Path, default=ART)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    def forbidden(*_a, **_kw):
+        raise RuntimeError('Network is disabled in the T056 CPU auditor')
+    with patch.object(socket.socket, 'connect', forbidden), patch.object(socket, 'create_connection', forbidden):
+        plan, ph, out, cases, requests, freeze, report = audit_inputs(args.plan, args.art)
+        if args.mode == 'complete':
+            report.update(audit_completed(plan, ph, out, cases, requests, freeze, args.art))
+        else:
+            require(not rows(out/'generation_requests.jsonl') and not rows(out/'judge_requests.jsonl'), 'Prelaunch audit called after dispatch')
+        report.update(mode=args.mode, unix=time.time(), auditor_sha256=sha(__file__))
+        target = args.output or out/('independent_completed_cpu_audit.json' if args.mode == 'complete' else 'independent_prelaunch_cpu_audit.json')
+        save(target, report)
+        print(json.dumps(report, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
