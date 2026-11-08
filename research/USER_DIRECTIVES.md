@@ -594,3 +594,8 @@ T056执行结算：24正式PDF四臂A13/B13/G12/C12，C−B1胜2负净−1；唯
 备选[InSight-doc](https://github.com/m-Just/InSight-doc)：作者Qwen3-VL-8B训练权重、SFT/RL数据及运行代码已发布，适合继承已训练zoom策略；先受限推理核验，不承诺当前单48GB完整复现作者长上下文/多卡训练，也不将其称同Qwen3.5-9B权重。DocLens保留为本地强对照；112/160仅属于历史开发集且高计算预算，不据此拆出未经消融的模块贡献。
 
 DocAtlas先修工程完整性再评估方法：本轮用原落盘响应纯CPU回放，定位vendored pageindex/page_index.py:1030/1076/1092/1117的list_index变量覆盖及错误目录回写，可重现12:9；原88次建树全部无图片，第3/16页Markdown只有图片路径，不能把这次故障归为9B能力不足。未修改源码或重跑；88调用仍为87已收/1unknown、QA0。代码修复和补齐视觉输入属于复现工作，不作为创新；其RL权重尚未定位，主表还使用强辅助模型。原T054失败/未知完整保留。
+
+
+## 2026-11-08：执行AgenticOCR优先方案
+
+用户原话：“去做一下”。执行T057：先获取作者已训练4B权重与真实MinerU2.5工具，固定2接口/24正式不同PDF，同top5比较原页读取A与提取证据B，保留同期DocLens完整方法L强对照。固定原9B回答器和standing gpt-6-luna；全部源/配置首调用前封存，真实工具内部HTTP逐笔计账、未知不转0。先接口再正式，基线结果与来源复核完成后才判断表格上下文改进，不预称原创/SOTA；这次不同时启动InSight-doc或恢复DocAtlas。默认仅GPU0，按提取/阅读阶段关闭自有服务，保留他人进程及旧冻结资产。用户scripts/t051_compare_doclens.py改动不触碰。见protocols/T057_agenticocr_pilot.md。
