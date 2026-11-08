@@ -21,7 +21,7 @@ def command(cfg):
            '--max-model-len', str(cfg['max_model_len']), '--gpu-memory-utilization', str(cfg['memory']),
            '--max-num-seqs', str(cfg['max_num_seqs']), '--max-num-batched-tokens', str(cfg['max_num_batched_tokens']),
            '--enforce-eager', '--trust-remote-code', '--mm-processor-cache-gb', '0',
-           '--limit-mm-per-prompt', json.dumps({'image': cfg['max_images']}, separators=(',', ':')),
+           '--limit-mm-per-prompt', json.dumps({'image': cfg['max_images'], 'video': 0}, separators=(',', ':')),
            '--dtype', 'bfloat16', '--safetensors-load-strategy', 'prefetch']
     if cfg.get('logits_processor'):
         cmd.extend(['--logits-processors', cfg['logits_processor']])

@@ -46,6 +46,9 @@ def run(plan_path=PLAN):
         pending = set(roles)
         while pending:
             guard()
+            for role, owner in owners.items():
+                if (ART/'services'/role/'server_released.json').exists() or owner.poll() is not None:
+                    raise Abort('Service exited before staged handoff: '+role)
             for role in list(pending):
                 d = ART/'services'/role
                 if (d/'server_released.json').exists() or owners[role].poll() is not None:
@@ -68,6 +71,7 @@ def run(plan_path=PLAN):
             if release.get('released') is not True or release.get('cleanup_pending_pids'):
                 raise Abort('Owned service still has pending cleanup: '+role)
             owners[role].wait(timeout=10)
+            owners.pop(role)
 
     def work(mode, split='interface', arms=None, python=None):
         nonlocal worker
@@ -91,8 +95,10 @@ def run(plan_path=PLAN):
         capacity = memory_feasible(snapshot(),cfg['gpu'],combined,4096)
         save(OUT/'combined_service_preflight.json',dict(plan_sha256=ph,capacity=capacity,unix=time.time()))
         if not capacity['feasible']: raise Abort('Insufficient combined extractor/OCR GPU capacity')
-        for role in ('extractor','mineru'): launch_role(role)
-        wait_ready(['extractor','mineru'])
+        # vLLM profiles whole-device free-memory changes. Keep each model's
+        # initial load/profile separate so its peer remains a stable resident.
+        launch_role('mineru');wait_ready(['mineru'])
+        launch_role('extractor');wait_ready(['extractor'])
         work('extract','interface');work('extract','formal')
         save(OUT/'extraction_complete.json',dict(plan_sha256=ph,unix=time.time()))
         finish_roles(['extractor','mineru'])

@@ -294,6 +294,77 @@ class StartupRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'identity/config|cleanup not confirmed'):
                 self.run_audit()
 
+    def add_second_archive(self):
+        directory = self.out/'startup_attempts/attempt1'
+        directory.mkdir(parents=True)
+        initial_path = directory/'plan.json'
+        audit.save(initial_path, self.plan)
+        initial_sha = audit.sha(initial_path)
+        service_dir = self.art/'startup_attempts/attempt1/services'
+        archive = dict(experiment='T057', initial_plan_sha256=initial_sha, archived_unix=65.,
+                       failure_class='startup_kv_profile_failure', inactive_observed_processes=10,
+                       initial_services_path=str(service_dir), zero_scientific_requests=True,
+                       zero_judge_requests=True, original_deadline_unix=100., extraction_phase_deadline_unix=50.,
+                       redirects={str(self.out/'plan.json'): dict(path=str(initial_path), sha256=initial_sha)})
+        for i, role in enumerate(('extractor', 'mineru')):
+            role_dir = service_dir/role
+            role_dir.mkdir(parents=True)
+            leader = 200 + i*10
+            record = dict(role=role, config=self.plan['services'][role], plan_sha256=initial_sha,
+                          pid=leader, proc_start_ticks=1, started_unix=40. + 2*i)
+            released = dict(record, launched=True, released=True, cleanup_pending_pids=[],
+                            ended_unix=50. + 10*i, release_reason='startup_failed',
+                            observed_owned_processes={str(leader+j): j+1 for j in range(5)})
+            for name, value in [('server.json', record), ('server_released.json', released)]:
+                path = role_dir/name
+                audit.save(path, value)
+                archive['redirects'][str(self.art/'services'/role/name)] = dict(path=str(path), sha256=audit.sha(path))
+        archive_path = directory/'archive.json'
+        audit.save(archive_path, archive)
+        self.plan['created_unix'] = 66.
+        self.plan['recovery']['additional_startup_failures'] = [dict(
+            kind='explicit_zero_question_profile_recovery', initial_plan_path=str(initial_path),
+            initial_plan_sha256=initial_sha, archive_path=str(archive_path), archive_sha256=audit.sha(archive_path),
+            initial_services_path=str(service_dir), inactive_observed_processes=10,
+            scientific_requests_before_recovery=0, judge_requests_before_recovery=0,
+            original_extraction_phase_deadline_unix=50.)]
+
+    def test_two_failed_startups_keep_zero_predictions_and_seven_owner_union(self):
+        self.add_second_archive()
+        first = self.run_audit()
+        additional = audit.additional_startup_audits(self.plan, self.out, self.art)
+        self.assertEqual(len(additional), 1)
+        self.assertEqual(additional[0]['inactive_observed_processes'], 10)
+        self.assertEqual(first['prediction_rows'] + additional[0]['prediction_rows'], 0)
+        primary = audit.owner_cost({role: dict(gpu=0, started_unix=a, ended_unix=b, owner_seconds=b-a)
+                    for role, a, b in [('extractor', 70., 85.), ('mineru', 72., 88.), ('reader', 90., 100.)]}, 'primary')
+        overall = audit.overall_service_cost(primary, first, additional)
+        self.assertEqual(len(overall['owners']), 7)
+        self.assertEqual(overall['summed_gpu_owner_union_seconds'], 68.)
+        self.assertEqual(overall['summed_model_owner_seconds'], 97.)
+        self.assertEqual(overall['gpu_owner_interval_unions'], {'0': [[10., 30.], [40., 60.], [70., 88.], [90., 100.]]})
+
+    def test_additional_failure_cannot_change_original_anchor_deadline_or_claim_zero_http(self):
+        self.add_second_archive()
+        original = copy.deepcopy(self.plan)
+        for mutate in (lambda p: p['recovery'].update(initial_plan_sha256='wrong-origin'),
+                       lambda p: p['recovery']['additional_startup_failures'][0].update(scientific_requests_before_recovery=1),
+                       lambda p: p['recovery']['additional_startup_failures'][0].update(original_extraction_phase_deadline_unix=51.),
+                       lambda p: p['services']['mineru'].update(cuda_home='/different-toolkit')):
+            self.plan = copy.deepcopy(original)
+            mutate(self.plan)
+            with self.assertRaisesRegex(ValueError, 'anchor|zero-question|parameters'):
+                audit.additional_startup_audits(self.plan, self.out, self.art)
+
+    def test_additional_failure_cannot_be_counted_twice_or_hide_remaining_worker(self):
+        self.add_second_archive()
+        with patch.object(audit, 'owned_process_alive', side_effect=lambda pid, ticks: int(pid) == 214):
+            with self.assertRaisesRegex(ValueError, 'still alive'):
+                audit.additional_startup_audits(self.plan, self.out, self.art)
+        self.plan['recovery']['additional_startup_failures'] *= 2
+        with self.assertRaisesRegex(ValueError, 'Unregistered additional'):
+            audit.additional_startup_audits(self.plan, self.out, self.art)
+
 
 if __name__ == '__main__':
     unittest.main()

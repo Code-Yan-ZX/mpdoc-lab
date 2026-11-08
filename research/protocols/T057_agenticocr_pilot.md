@@ -112,3 +112,19 @@ FlashInfer workspace在T057自有目录，保留原FlashInfer sampler和作者no
 保留原8h研究绝对期限，并将X/MinerU阶段截止固定为首轮首owner起4h，恢复不重置该期限；
 恢复的单次启动等待仍最多3600s，并受原阶段与研究截止共同限制。
 新plan只更新已披露环境/成本实现的源码SHA和恢复记录，首个科学请求前另行独审与推送。
+
+## 2026-11-08 第二轮零问题profile恢复
+
+环境恢复轮越过原sampling JIT故障，MinerU在KV分配前报告available=-8.4GiB并停止。
+两服务released=true，10个登记子进程退出；仍0科学/裁判请求，无方法得分。
+该轮plan5899047b及53份原件/source snapshot、费用保存在startup_attempts/attempt1。
+源码核查表明当前vLLM使用整卡free-memory变化统计本服务non-KV成本，且假设其它进程占用不变；
+同时加载的4B可污染该统计，但日志不足以定量分解-8.4GiB的全部来源。
+另外未指定video上限时默认999，原MinerU实际预热1个14336-token video；本工作全部为PDF静态页图。
+
+登记本次一次受限profile恢复：先MinerU完成profile/ready，再启动4B并等ready，之后原提取/阅读流程不变。
+三个服务均显式video:0；原image上限32/1/256、图像处理像素、图像真实payload、完整MM image profiling、
+context长度、权重、temperature、.42/.14/.54及调用预算全部保持。
+不通过跳过MM profiling或降低图像分辨率取得启动成功，也不事前保证单独启动必定可行。
+原环境修复及已通过编译模块继续使用，两次启动失败均单列成本并参与同卡墙钟并集。
+原研究03:32:50及提取阶段00:20:36绝对截止不重置；此时仍无科学请求，首调用前重新冻结与独审。

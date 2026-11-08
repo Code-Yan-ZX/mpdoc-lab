@@ -164,24 +164,39 @@ def owner_cost(owners, scope):
                 interpretation='Owner wall intervals include startup/checks and release. Union avoids same-GPU double counting; this is not measured GPU utilization or kernel time.')
 
 
-def startup_recovery_audit(plan, out, art):
-    """Verify the one archived, zero-question environment failure, without old-input replay."""
-    recovery = plan.get('recovery')
+def startup_recovery_audit(plan, out, art, *, additional=None):
+    """Verify an archived zero-question startup failure, without old-input replay."""
+    recovery = plan.get('recovery') if additional is None else additional
     if recovery is None:
         return None
-    require(recovery['kind'] == 'explicit_one_startup_environment_recovery', 'Unknown recovery kind')
+    anchor = plan['recovery']
+    require(anchor['kind'] == 'explicit_one_startup_environment_recovery', 'Unknown recovery kind')
     archive_path, initial_path = Path(recovery['archive_path']), Path(recovery['initial_plan_path'])
     require(sha(archive_path) == recovery['archive_sha256'], 'Startup archive SHA differs')
     require(sha(initial_path) == recovery['initial_plan_sha256'], 'Initial plan SHA differs')
     archive, initial = read_json(archive_path), read_json(initial_path)
-    require(initial.get('recovery') is None and archive['experiment'] == initial['experiment'] == 'T057'
+    require(archive['experiment'] == initial['experiment'] == 'T057'
             and archive['initial_plan_sha256'] == recovery['initial_plan_sha256'], 'Initial recovery identity differs')
+    if additional is None:
+        require(initial.get('recovery') is None, 'Original plan must precede every recovery')
+    else:
+        require(recovery['kind'] == 'explicit_zero_question_profile_recovery'
+                and recovery['scientific_requests_before_recovery'] == 0
+                and recovery['judge_requests_before_recovery'] == 0
+                and recovery['original_extraction_phase_deadline_unix'] == anchor['original_extraction_phase_deadline_unix'],
+                'Additional recovery kind, zero-question status, or deadline differs')
+        previous = initial.get('recovery', {})
+        anchor_keys = ('kind', 'initial_plan_path', 'initial_plan_sha256', 'archive_path', 'archive_sha256',
+                       'initial_services_path', 'original_extraction_phase_deadline_unix',
+                       'absolute_research_deadline_not_reset')
+        require(all(previous.get(k) == anchor[k] for k in anchor_keys)
+                and not previous.get('additional_startup_failures'), 'Additional startup lost original recovery anchor')
     directory = Path(recovery['initial_services_path'])
     require(str(directory) == archive['initial_services_path'] and initial_path.parent == archive_path.parent,
             'Startup archive paths differ')
     require(archive.get('zero_scientific_requests') is True and archive.get('zero_judge_requests') is True
-            and recovery['scientific_requests_before_recovery'] == 0
-            and recovery['judge_requests_before_recovery'] == 0, 'Recovery was not zero-question startup')
+            and anchor['scientific_requests_before_recovery'] == 0
+            and anchor['judge_requests_before_recovery'] == 0, 'Recovery was not zero-question startup')
     forbidden = ('generation_requests.jsonl', 'generation_budget.json', 'extractions.jsonl',
                  'judgments.jsonl', 'judge_requests.jsonl', 'judge_budget.json', 'arms')
     require(not any((initial_path.parent / name).exists() for name in forbidden),
@@ -200,21 +215,23 @@ def startup_recovery_audit(plan, out, art):
     exempt = {'created_unix', 'services', 'manifest', 'recovery'}
     require({k: v for k, v in plan.items() if k not in exempt}
             == {k: v for k, v in initial.items() if k not in exempt}, 'Recovery changed scientific plan or deadline')
-    changes = recovery['source_changes']
-    require(set(changes) <= initial['manifest'].keys(), 'Recovery source delta adds an unregistered original')
-    for path, before in initial['manifest'].items():
-        change = changes.get(path, dict(before=before, after=before))
-        require(change['before'] == before and plan['manifest'].get(path) == change['after'],
-                'Recovery source delta does not match frozen manifests')
+    if additional is None:
+        changes = recovery['source_changes']
+        require(set(changes) <= initial['manifest'].keys(), 'Recovery source delta adds an unregistered original')
+        for path, before in initial['manifest'].items():
+            change = changes.get(path, dict(before=before, after=before))
+            require(change['before'] == before and plan['manifest'].get(path) == change['after'],
+                    'Recovery source delta does not match frozen manifests')
     require(plan['deadline_unix'] == archive['original_deadline_unix'] == initial['deadline_unix']
-            and recovery['absolute_research_deadline_not_reset'] is True, 'Research deadline was reset')
-    phase_end = recovery['original_extraction_phase_deadline_unix']
+            and anchor['absolute_research_deadline_not_reset'] is True, 'Research deadline was reset')
+    phase_end = anchor['original_extraction_phase_deadline_unix']
     require(phase_end == archive['extraction_phase_deadline_unix'], 'Extraction phase deadline was reset')
     require(set(plan['services']) == set(initial['services']) == {'extractor', 'mineru', 'reader'},
             'Recovery changed service roles')
     for role, cfg in plan['services'].items():
-        require({k: v for k, v in cfg.items() if k not in
-                 ('cuda_home', 'flashinfer_workspace_base', 'phase_deadline_unix')} == initial['services'][role],
+        comparison = cfg if additional is not None else {k: v for k, v in cfg.items() if k not in
+                     ('cuda_home', 'flashinfer_workspace_base', 'phase_deadline_unix')}
+        require(comparison == initial['services'][role],
                 'Recovery changed model/service parameters')
         if role in ('extractor', 'mineru'):
             require(cfg.get('phase_deadline_unix') == phase_end, 'Recovery service deadline was reset')
@@ -253,11 +270,18 @@ def startup_recovery_audit(plan, out, art):
                             release_reason=released['release_reason'], release_sha256=sha(release_path),
                             pid=released['pid'], proc_start_ticks=released['proc_start_ticks'],
                             inactive_observed_processes=len(observed))
-    require(len(processes) == 13, 'Initial startup must account for all 13 observed process identities')
-    require(min(r['started_unix'] for r in owners.values()) + initial['service_seconds'] == phase_end,
-            'Extraction phase deadline no longer derives from initial startup')
-    cost = owner_cost(owners, 'Initial failed startup only: two owners; zero ready/scientific/judge requests')
-    cost.update(status='PASS', failure_class='startup_environment_failure', method_failure=False,
+    expected_processes = 13 if additional is None else 10
+    require(len(processes) == expected_processes,
+            f'Initial startup must account for all {expected_processes} observed process identities')
+    if additional is None:
+        require(min(r['started_unix'] for r in owners.values()) + initial['service_seconds'] == phase_end,
+                'Extraction phase deadline no longer derives from initial startup')
+    else:
+        require(recovery['inactive_observed_processes'] == archive['inactive_observed_processes'] == 10,
+                'Additional startup process inventory differs')
+    cost = owner_cost(owners, ('Initial' if additional is None else 'Additional')
+                      + ' failed startup only: two owners; zero ready/scientific/judge requests')
+    cost.update(status='PASS', failure_class=archive.get('failure_class', 'startup_environment_failure'), method_failure=False,
                 prediction_rows=0, scientific_requests=0, judge_requests=0, ready_services=0,
                 inactive_observed_processes=len(processes), initial_plan_sha256=recovery['initial_plan_sha256'],
                 archive_sha256=recovery['archive_sha256'], archived_unix=archive['archived_unix'],
@@ -266,12 +290,26 @@ def startup_recovery_audit(plan, out, art):
     return cost
 
 
-def overall_service_cost(primary, initial):
+def additional_startup_audits(plan, out, art):
+    failures = plan.get('recovery', {}).get('additional_startup_failures', [])
+    require(isinstance(failures, list) and len(failures) <= 1, 'Unregistered additional startup attempts')
+    if failures:
+        require(failures[0]['initial_plan_sha256'] != plan['recovery']['initial_plan_sha256']
+                and failures[0]['archive_path'] != plan['recovery']['archive_path'], 'Duplicate startup archive')
+    return [startup_recovery_audit(plan, out, art, additional=record) for record in failures]
+
+
+def overall_service_cost(primary, initial, additional=()):
     owners = {'primary/' + role: owner for role, owner in primary['owners'].items()}
-    if initial is not None:
-        require(min(r['started_unix'] for r in primary['owners'].values()) >= initial['archived_unix'],
+    failures = ([] if initial is None else [initial]) + list(additional)
+    for i, failure in enumerate(failures):
+        require(min(r['started_unix'] for r in primary['owners'].values()) >= failure['archived_unix'],
                 'Recovered owner predates initial startup archive/release')
-        owners.update({'initial_failed_startup/' + role: owner for role, owner in initial['owners'].items()})
+        if i:
+            require(min(r['started_unix'] for r in failure['owners'].values()) >= failures[i-1]['archived_unix'],
+                    'Additional startup predates previous archive/release')
+        prefix = 'initial_failed_startup/' if i == 0 else f'additional_failed_startup_{i}/'
+        owners.update({prefix + role: owner for role, owner in failure['owners'].items()})
     return owner_cost(owners, 'All registered service owners, including initial failed startup if present')
 
 
@@ -313,6 +351,9 @@ def service_audit(plan, ph, out, art):
         intervals[str(cfg['gpu'])].append((ready['started_unix'], released['ended_unix']))
         identities[role] = identity
     require(set(owners) == {'extractor', 'mineru', 'reader'}, 'Expected three owned model roles')
+    if plan.get('recovery', {}).get('additional_startup_failures'):
+        require(owners['mineru']['ready_unix'] <= owners['extractor']['started_unix'],
+                'Recovered extractor started before MinerU readiness')
     require(owners['reader']['started_unix'] >= max(owners[r]['ended_unix'] for r in ('extractor', 'mineru')),
             'Reader owner overlaps extraction phase release')
     unions = {gpu: merged_intervals(value) for gpu, value in intervals.items()}
@@ -628,7 +669,8 @@ def analyze(plan_path=PLAN, art=ART):
     cases = indexed(public_cases(plan), lambda c: c['sample_id'], 'Duplicate public case')
     identities, services = service_audit(plan, ph, out, art)
     initial_services = startup_recovery_audit(plan, out, art)
-    overall_services = overall_service_cost(services, initial_services)
+    additional_services = additional_startup_audits(plan, out, art)
+    overall_services = overall_service_cost(services, initial_services, additional_services)
     records = generation_audit(plan, ph, cases, out, identities, services)
     extractions, contexts, parse_status = extraction_audit(plan, ph, cases, out, art, records)
     generated = result_audit(plan, ph, cases, out, records, extractions)
@@ -678,7 +720,8 @@ def analyze(plan_path=PLAN, art=ART):
                 B_end_to_end_by_split={s: cost_group([r for r in all_records if r['split'] == s and r['arm'] in ('X', 'B')])
                                        for s in ('interface', 'formal')},
                 judge=cost_group(judge_records), services=services,
-                initial_failed_startup_services=initial_services, overall_services=overall_services,
+                initial_failed_startup_services=initial_services, additional_failed_startup_services=additional_services,
+                overall_services=overall_services,
                 preparation_receipts=preparation,
                 preparation_timing_note='Recorded component timing only. Parallel downloads and source preparation are not summed as GPU time; unrecorded total preparation duration is unknown.',
                 extraction=dict(pages=sum(len(r['page_results']) for r in extractions.values()),
@@ -693,7 +736,8 @@ def analyze(plan_path=PLAN, art=ART):
                    out/'judge_requests.jsonl', out/'judge_budget.json', Path(__file__)]
     proof_paths += [out/'arms'/a/name for a in plan['arms'] for name in ('results.jsonl', 'samples.jsonl')]
     if initial_services is not None:
-        proof_paths += [Path(plan['recovery'][name]) for name in ('archive_path', 'initial_plan_path')]
+        for recovery in [plan['recovery']] + plan['recovery'].get('additional_startup_failures', []):
+            proof_paths += [Path(recovery[name]) for name in ('archive_path', 'initial_plan_path')]
     proof = {str(p.resolve()): sha(p) for p in proof_paths}
     save(out/'paired.json', dict(experiment='T057', plan_sha256=ph, cases=paired))
     save(out/'summary.json', summary)
@@ -704,7 +748,8 @@ def analyze(plan_path=PLAN, art=ART):
          unknown_generation_outcomes=0, released_owned_services=3, source_manifest_verified=True,
          released_owned_services_scope='Current plan primary services',
          released_initial_startup_services=2 if initial_services is not None else 0,
-         released_owned_services_all_attempts=5 if initial_services is not None else 3,
+         released_additional_startup_services=2 * len(additional_services),
+         released_owned_services_all_attempts=(5 if initial_services is not None else 3) + 2 * len(additional_services),
          zero_question_startup_recovery_verified=initial_services is not None,
          derived_inputs_contexts_assets_verified=True, every_result_request_referenced=True,
          standing_label_replay='Exact frozen evaluator + validate_label + SingleAttemptJournal; original HTTP response replay only',
