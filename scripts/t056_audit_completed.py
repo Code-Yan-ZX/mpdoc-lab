@@ -293,6 +293,44 @@ def audit_service_attempts(plan, ph, out, art, generation_starts, judge_starts):
                 first_attempt_zero_scientific_requests_verified=seal_path.exists())
 
 
+def audit_usage(receipts):
+    """Account for every reported usage leaf without converting nulls to zero."""
+    totals, fields = Counter(), {}
+    unknown = incomplete = 0
+    canonical = []
+    core = ('prompt_tokens', 'completion_tokens', 'total_tokens')
+    for request_id, usage, unknown_flag in receipts:
+        require(unknown_flag is (not isinstance(usage, dict)), 'Usage availability flag differs from response')
+        canonical.append([request_id, usage, unknown_flag])
+        if not isinstance(usage, dict):
+            unknown += 1; incomplete += 1
+            continue
+        if not all(type(usage.get(k)) is int for k in core):
+            incomplete += 1
+        else:
+            require(usage['total_tokens'] == usage['prompt_tokens'] + usage['completion_tokens'],
+                    'Reported total tokens differ from prompt plus completion')
+        def visit(value, path):
+            if isinstance(value, dict):
+                if not value:
+                    fields.setdefault(path, Counter())['empty_object'] += 1
+                for key, item in value.items(): visit(item, path+'.'+key if path else key)
+                return
+            kind = 'null' if value is None else type(value).__name__
+            fields.setdefault(path, Counter())[kind] += 1
+            if value is not None and 'tokens' in path.rsplit('.', 1)[-1]:
+                require(type(value) is int and value >= 0, 'Invalid token count at '+path)
+            if type(value) is int:
+                totals[path] += value
+        visit(usage, '')
+    coverage = {path: dict(observations=dict(counts), absent_requests=len(receipts)-sum(counts.values()))
+                for path, counts in sorted(fields.items())}
+    return dict(physical_requests=len(receipts), unknown_usage_requests=unknown,
+                incomplete_standard_usage_requests=incomplete,
+                all_numeric_field_totals=dict(sorted(totals.items())), field_coverage=coverage,
+                exact_usage_receipts_sha256=digest(canonical), null_or_absent_fields_imputed_as_zero=False)
+
+
 def audit_completed(plan, ph, out, cases, requests, freeze, art):
     starts, ends = runtime._generation_journal(out, ph)
     generated = runtime._results(plan, out, ph, cases, requests, ends)
@@ -301,7 +339,7 @@ def audit_completed(plan, ph, out, cases, requests, freeze, art):
     expected_physical = {(r['sample_id'], digest(r['payload'])) for r in requests}
     require({(s['sample_id'], s['payload_sha256']) for s in starts.values()} == expected_physical, 'Physical request coverage differs')
     require(len(starts) == len(expected_physical) <= plan['max_generation_requests'], 'Duplicate/overbudget physical request')
-    usage, exposures = Counter(), 0
+    usage, exposures, generation_usage_receipts = Counter(), 0, []
     for rid, start in starts.items():
         end = ends[rid]; request = wanted[start['sample_id'], start['arm']]
         require(freeze['unix'] < start['unix'] <= end['unix'], 'Freeze did not precede request')
@@ -311,6 +349,7 @@ def audit_completed(plan, ph, out, cases, requests, freeze, art):
         require(body == request['payload'], 'Physical request differs from frozen payload')
         response = standing.strict_json(gzip.decompress(standing.read_bytes(end['response'])))
         require(response.get('usage') == end['usage'], 'Physical usage receipt differs')
+        generation_usage_receipts.append((rid, response.get('usage'), end['unknown_usage']))
         exposures += len(start['pages'])
         for key, value in (end.get('usage') or {}).items():
             if type(value) == int: usage[key] += value
@@ -322,10 +361,14 @@ def audit_completed(plan, ph, out, cases, requests, freeze, art):
     journal = runtime.SingleAttemptJournal(plan, ph, art=art, out=out, min_interval=2)
     require(len(journal.starts) <= plan['limits']['judge_http'], 'Judge budget exceeded')
     require(all(len(attempts) == 1 for attempts in journal.by_label.values()), 'Unexpected judge retry')
+    judge_usage_receipts = []
     for start in journal.starts.values():
         require(freeze['unix'] < start['unix'], 'Judge dispatch preceded freeze')
         end = journal.ends[start['request_id']]
         require(end['unix'] <= plan.get('judge_deadline_unix', plan['deadline_unix']), 'Judge deadline exceeded')
+        body = standing.inspect_response(standing.read_bytes(end['response']), end['status_code'])['body']
+        require(body.get('usage') == end['usage'], 'Judge usage receipt differs from raw response')
+        judge_usage_receipts.append((start['request_id'], body.get('usage'), end['unknown_usage']))
     with contextlib.redirect_stdout(io.StringIO()):
         for key, label in label_map.items():
             # validate_label invokes unchanged evaluator process_item with a
@@ -333,12 +376,37 @@ def audit_completed(plan, ph, out, cases, requests, freeze, art):
             standing.validate_label(label, generated[key], truth[key[0]], ph, journal)
     completion = json.loads((out/'generation_complete.json').read_text())
     require(completion['plan_sha256'] == ph and completion['logical_count'] == 104, 'Generation completion receipt')
+    workflow_completion = json.loads((out/'workflow_complete.json').read_text())
+    require(workflow_completion['plan_sha256'] == ph and workflow_completion['generation_count'] == 104
+            and workflow_completion['judgment_count'] == 104, 'Workflow completion receipt differs')
+    generation_usage_audit, judge_usage_audit = audit_usage(generation_usage_receipts), audit_usage(judge_usage_receipts)
+    accounting_receipts_verified = []
+    released_service = json.loads((art/'server_released.json').read_text())
+    for name in ('runtime_accounting.json', 'cost_closeout.json'):
+        account_path = out/name
+        if account_path.exists():
+            accounting = json.loads(account_path.read_text())
+            require(accounting['plan_sha256'] == ph, 'Foreign token accounting receipt')
+            require(accounting['service'] == released_service, 'Accounting service release snapshot differs: '+name)
+            accounting_receipts_verified.append(name)
+            for prefix, detailed in [('generation', generation_usage_audit), ('judge', judge_usage_audit)]:
+                require(accounting[prefix]['pending'] == accounting[prefix]['unresolved'] == 0,
+                        'Final accounting contains pending/unresolved requests: '+name+'/'+prefix)
+                known = {k: v for k, v in detailed['all_numeric_field_totals'].items()
+                         if k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
+                require(accounting[prefix]['physical_requests'] == detailed['physical_requests']
+                        and accounting[prefix]['known_usage'] == known
+                        and accounting[prefix]['unknown_usage_requests'] == detailed['unknown_usage_requests'],
+                        'Physical token accounting differs: '+name+'/'+prefix)
     service = audit_service_attempts(plan, ph, out, art, starts, journal.starts)
     return dict(service, logical_results=104, logical_labels=104, physical_generation=len(starts),
         physical_judge_requests=len(journal.starts), complete_request_response_hash_and_extraction_replay=True,
         standing_process_item_full_recorded_response_replay=True, no_automatic_generation_or_judge_resends=True,
         freeze_precedes_every_physical_request=True,
         physical_generation_usage=dict(usage), physical_image_exposures=exposures,
+        full_generation_usage_audit=generation_usage_audit, full_judge_usage_audit=judge_usage_audit,
+        all_recorded_usage_fields_verified=True,
+        accounting_receipts_with_exact_release_and_token_match=accounting_receipts_verified,
         private_answers_parsed=True, new_model_calls=0)
 
 
