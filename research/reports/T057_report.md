@@ -1,73 +1,76 @@
-# T057 — 作者训练AgenticOCR提取器的本地受控小试
+# T057 — 作者训练 AgenticOCR＋动态 OCR 的受控小试
 
-- Status: RUNNING；提取与A/B全部完成，DocLens正式运行中，尚未判分。
-- 当前冻结plan SHA：`c3d9e8d6c29bdb92698b0df99c9a9a6192181b56bfd4a899c89e74c5fedbc960`。
-- 默认单GPU0；原研究截止2026-11-09 03:32:50 CST，提取阶段截止00:20:36 CST，不因恢复重置。
+- Status: DONE；按既有 standing 标签完成，1 处来源与标注的冲突需另行核查。
+- 生成时冻结代码 commit `6cca16bf21684e80fbf9e3cbc9e8c9c70f9f380c`；plan SHA256 `c3d9e8d6c29bdb92698b0df99c9a9a6192181b56bfd4a899c89e74c5fedbc960`。
+- 单 GPU0，三服务分阶段释放；包含两次失败启动的同卡 owner 墙钟并集 13,480.860 秒（3小时44分40.860秒），不是 GPU kernel 时间或独占显卡时间。
 
 ## SUMMARY
 
-检验作者训练后的AgenticOCR-4B＋真实MinerU动态裁图识别，在同一原Qwen3.5-9B回答器上，
-是否优于同top5原页＋完整本页原生文字/缓存MinerU文字的直接读取；另保留同期DocLens完整方法强对照。
-纯ID SHA选定2接口和24正式、每题不同物理PDF，不按旧预测或分数换题。
-全部为历史曝光开发集，未训练自研模块；不是原论文完整系统复现、独立泛化或SOTA证据。
+以作者训练的 AgenticOCR-4B、真实 MinerU 2.5 动态工具和原始 Qwen3.5-9B 作 B；与同一原9B、相同 ColQwen top5 原页＋缓存文字的 A 比较，并保留完整 DocLens L 同期方法对照。固定2接口＋24正式题，每道正式题来自不同PDF。
+
+standing `gpt-6-luna`、原评估器及 `add_notanswerable=True` 下，A 13/24、B 9/24、L 18/24；B−A 为0胜4负、20平，未达事先登记的“净增至少2题”进一步投入信号。L使用不同页池与更多计算，不能将其优势视作等预算单模块因果效应。4处分歧中的一题存在**原PDF与参考答案直接冲突**，所有 standing 分数仍原样保留，不按人工复核改分。
+
+这是历史曝光开发集上的24题实验，不是独立泛化或新SOTA；也不是作者原top30/reranker/邻页扩展及原主reader的完整系统复现。本轮没有训练新模块。
 
 ## RESULTS
 
-正式准确率尚未产生。分母固定24；A/B各26份逻辑结果（含2接口）已完成；L接口2份完成、正式运行中。全部完成后用standing判分。
+| 指标 | 结果 | 分母或说明 | 来源及复算 |
+|---|---:|---|---|
+| A 直接读取 | 13（54.17%） | 24不同PDF | `summary.json`；`/home/yzx/doct/artifacts/T057/venv/bin/python scripts/t057_analyze.py analyze` |
+| B 训练提取器＋动态OCR＋同9B | 9（37.50%） | 24不同PDF；包含1条终答格式失败 | 同上 |
+| L DocLens＋同9B | 18（75.00%） | 24不同PDF；不同页池及计算量 | 同上 |
+| B−A | 0胜、4负、20平，净−4（−16.67个百分点） | 按PDF配对bootstrap 95%区间 `[−33.33, −4.17]`百分点，2万次，seed 20261108；这是相对现有standing标签、包含标签冲突的区间 | 同上及 `paired.json` |
+| L−A | 6胜、1负、17平，净+5（+20.83个百分点） | 同法95%区间 `[0, 41.67]`；方法级对照，页池/预算不同 | 同上 |
+| 执行完整性 | 78/78逻辑回答、78/78标签；生成822请求/裁判50请求均已收200，无未知 | 50真实裁判、27同题同答缓存、1已知格式失败；接口全部6/6有效 | `completed_cpu_audit.json`、`generation_requests.jsonl`、`judge_requests.jsonl` |
 
-三臂接口门6/6格式成功；正式A24题格式成功，B23题成功＋1题`missing_terminal`（mmlb-0785，已收200/stop，原输出保留，不重采样）。此处仍不是正确率。
-
-提取阶段检查点：2接口＋24正式、共130页全部成功，无解析默认空列表、失败页或未完成页。
-正式120页中52页为合法空证据，接口10页中2页为空；此处不推断答题正确性。
-684个物理HTTP全部已收200：提取器263次；MinerU421次（作者循环工具2次，最终证据OCR419次）。
-接口技术门PASS；4B/MinerU均released=true且全部18个登记进程身份已退出。
-直接来源：`extractions.jsonl`、`extractor_smoke_gate.json`、`generation_requests.jsonl`及ART服务release记录。
-接口技术门不使用答案正确率。
+原始预测和标签分别在 `arms/{A,B,L}/results.jsonl` 与 `judgments.jsonl`。上述复算是CPU离线重放，不重新请求模型或裁判；审计完成后还核对了 summary/paired/cost 三份输出哈希。`completed_cpu_audit.json` 状态 PASS，覆盖全部822生成请求与50裁判请求、所有服务/失败启动、实际输入和源资产；生成和裁判 usage 均完整。首请求前58项CPU测试及最终分析相关19项聚焦测试均通过。
 
 ## EXECUTION AND COST
 
-初次启动与环境恢复均在ready前中止，两次皆0模型HTTP/0判分/0预测，不作为方法执行失败或准确率0。
+下面仅统计**正式24题**已收物理HTTP及服务返回 token；B 端到端含4B提取＋MinerU＋9B回答。不同模型的token口径和计算成本不同，计数不能直接当作等价 FLOPs。HTTP耗时为请求耗时之和，排除模型启动、非HTTP预处理和缓存生成，不是严格独占GPU基准。
 
-| 已完成启动诊断 | 同卡owner墙钟并集（秒） | 登记且已退出进程身份 |
-|---|---:|---:|
-| attempt0：错误CUDA_HOME使FlashInfer找不到nvcc | 603.378249 | 13 |
-| attempt1：KV profile得到−8.4GiB | 397.986362 | 10 |
-| 两次合计 | 1001.364611 | 23 |
+| 阶段 | HTTP请求 | 返回候选 | prompt / completion / total tokens | HTTP秒 |
+|---|---:|---:|---:|---:|
+| A | 24 | 24 | 232,469 / 351 / 232,820 | 79.657 |
+| B 的提取和OCR X | 627 | 627 | 651,334 / 54,627 / 705,961 | 1,643.001 |
+| B 的9B回答 | 24 | 24 | 110,615 / 1,677 / 112,292 | 114.846 |
+| B 端到端 X＋回答 | 651 | 651 | 761,949 / 56,304 / 818,253 | 1,757.847 |
+| L DocLens | 79 | 464 | 1,531,396 / 290,073 / 1,821,469 | 6,348.145 |
 
-以上是含初始化、校验与释放的owner墙钟，不是GPU kernel时间。
-CPU编译预检三轮子进程elapsed合计383.361秒、首始末终跨度461.601秒；不计GPU服务时间。
-初次debug设置错误及短release窗口超时均保留，最终CUDA12.9/O3 sampling编译和动态加载PASS，
-torch CUDA未初始化、0 GPU kernel调用；不能代替GPU实际接口验证。
+读取 `cost_closeout.json` 的 `by_split_and_arm.formal` 和 `B_end_to_end_by_split.formal` 可复算。正式X中 247次4B、380次MinerU；后者含1次作者循环工具请求和379次最终证据重识别。接口还有16次4B、1次作者循环和40次最终证据OCR。全轮130页提取成功、解析默认空0；正式120页有52页返回合法显式空证据，不等同于已证明这52页均无答案。
 
-统计命令：结清后运行`/home/yzx/doct/artifacts/T057/venv/bin/python scripts/t057_analyze.py analyze`。
-逐启动成本可由`startup_recovery_audit`、`additional_startup_audits`和原归档release记录CPU重算；
-完整来源见`research/results/T057/startup_attempts/attempt0/archive.json`及`attempt1/archive.json`。
-全部未来真实请求/usage/未知和图像暴露将按原始wire结算。
+额外成本诊断：L正式464个返回候选中9个达到长度上限，分布于5题、7个HTTP请求；这7个请求合计4,582.262秒，占L正式HTTP耗时的72.18%。候选截断不等于整题失败，L全部24个正式终答格式有效；该现象也不能单独证明早停不损害正确率。复算：`/home/yzx/doct/artifacts/T057/venv/bin/python scripts/t057_candidate_cost.py`，输出 `candidate_cost_diagnostic.json`。
+
+首次启动 CUDA_HOME 路径错误、第二次 KV profile 显存估算失败，均在 ready 前中止，0科学请求/预测/裁判，分别增加603.378和397.986秒同卡 owner 墙钟并集，不能记方法失败。原日志、source snapshot 和53/54个归档路径的SHA逐一核对；共23个登记身份均退出。CPU sampling 编译预检合计383.361秒进程elapsed，未初始化GPU，详细结果见 `preparation/compiler`。成功运行的当前三个服务 owner 墙钟并集12,479.496秒；前两失败加上成功运行共13,480.860秒。缓存OCR、历史检索/摘要准备、研究代理token、API费用及用电费用未知，未填0。
 
 ## DEVIATIONS
 
-固定top5隔离提取作用，未执行作者top30/reranker/邻页扩展；reader采用原9B，非论文主reader。
-A/B共享候选池及官方全页面积编码，B可按作者逻辑省略空证据页；不称实际输入页数相同或等token成本。
-L保留完整导航/定位/8答案采样/裁决，页池与计算量不同。
-
-启动环境修复仅对自有child指定完整CUDA12.9和独立FlashInfer workspace，保留原sampler/no-repeat处理器。
-其后针对显存profile登记串行启动（MinerU ready后才加载4B），三个服务显式video:0。
-全部实际请求仅含PDF静态图像；image数量/分辨率、上下文、显存比例、权重、生成参数及预算不变。
-保留MM图像预热，未通过跳过图像profile启动。两次旧plan、源码和raw均逐字节归档。
+- 相对论文完整方法，A/B固定相同top5，而非作者top30、重排和邻页扩展；回答器采用原9B而非原论文主reader。A用完整本页原生PDF文字＋历史MinerU页文字；B用作者训练4B、最终裁片/真实OCR/comments及有证据页的全页图，允许省略空证据页。两者输入内容、计算及token并不相同。
+- L保留本地既有DocLens导航/定位/8候选/裁决适配及其既有页号修复，页池和计算量与A/B不同；同一9B不意味着同输入预算。独立Python进程避免官方包同名导入冲突。
+- 全页图按作者最大像素面积1024²/BICUBIC/PNG；最终证据的15% padding是白边，不是扩大原图取景。`pN.png` 命名使作者 `page_N` 正则落入相同后备排序，实际沿检索顺序而非物理页号重排，物理页另行绑定。
+- 为保留原4B/工具实现，使用指定CUDA12.9、独立FlashInfer workspace、保留作者自定义no-repeat处理器；后续先MinerU ready再加载4B，并对三个服务显式 `video:0`。实际均为图像请求，image上限/尺寸/上下文/显存预算及采样不变，不跳过图像profile。先后两轮0问题启动的原方案、源码、日志和成本完整归档。
+- 作者默认网络重试未沿用：收到400/格式/本题预算已知失败按登记规则保留；429/5xx/传输或usage未知立即中止、不自动重发、不填0。语义上空证据的作者原有限重试保留并计账。只对自有API进程设置已记录的I/O优先级。
+- 准备时首次schema探测曾误打印一个历史接口样本旧标签字段；随后按固定ID SHA与现成去标签公开投影选择本轮样本，未以答案、旧分数或标注证据页挑题。所有题目本来属于历史曝光开发集。
 
 ## ANOMALIES
 
-attempt0根因：继承CUDA_HOME为冒号列表，实际nvcc路径不存在。
-attempt1已越过编译，KV初始化失败；源码证明整卡free-memory变化会进入本服务profile，
-同时未关闭的视频默认上限触发14336-token video预热。日志不足以定量归因全部负值。
-两次所有登记进程均释放，无接口题或方法得分。
+1. `mmlb-0785` 的B原回答列出与A同样的三个地名，但缺约定终答标签；HTTP 200、finish stop，`missing_terminal`，按预先规则计已知执行失败0，不重采、不人工补分。
+2. `mmlb-0381` 问整个课程的测验数。原PDF第10页明确出现 `Quiz #7`，standing参考为6、参考页15/16；L查看了第10页并答7，按原标签记0。这是需要数据集作者或独立标注核实的来源冲突，不在本轮改分。A/B共享top5没有第10页；B还把含 `Quiz #2/#4` 的第15页判为显式空而过滤。不能简单把该题得失完全归于某种算法。
+3. `mmlb-0135` 的第13页证据裁片为 `Requires improvement`，4B comments 却写 `CQC Logo`；B最终错误声称第2页左上有logo。两个冲突同时存在，但前者未被最终答案选入，不能断言它导致后者。
+4. `mmlb-0751` 中第15页 ECU 图和局部裁片均送入B，实际图可见7条输出；B答8且未展示计数过程，无法判断具体内部错误。四个分歧均已检查原页、B实际上下文与输出，详见 `source_review.md` 和 `source_review_provenance.json`；这是单人来源复核，不是额外判分。
+5. 固定训练checkpoint与本次PDF是否重合仍未知。对作者公开SFT/RL两个固定版本的22,969张图像元数据、映射路径及本轮260个已封存页面图像SHA做精确比较均无命中，但重渲染/改名无法排除，且原路径到PDF身份、公开数据版本到checkpoint实际训练消费均未证实。见 `training_overlap_metadata_followup.md`。
 
 ## OWN ANALYSIS
 
-接口和正式提取已完成；等待原9B三臂回答及standing标签，不从初始化失败或提取终止状态推断准确率。
-新模块或表格上下文改进须等全部B−A分歧来源复核后再判断。
-固定权重的训练PDF重合尚未完成核验，不能宣称无泄漏；见`training_overlap_review.md`。
+同页池下本版B比直接读取少4个standing正确，且涉及额外4B和动态OCR，未达到登记的继续扩大本版提取方案的信号。该结论只覆盖本地固定top5、原9B和当前适配；不能据此否定作者完整系统或所有视觉提取方法。L在本样本更强，但其完整页池/计算不同；参考答案冲突进一步限制对小样本差距的解释。
+
+有两个可检验的问题，而不是已经证明的原创模块：
+
+1. **证据完整性**：对“整个/全部/数多少/列出所有”的问题，保留候选事实及页/区域来源，检查重复、序号缺口和未覆盖的页面；发现缺口后回查被过滤页或扩大检索池。缺号只是触发核查，不能自动补造。`mmlb-0381` 提供一例：B丢了第15页且真正第7项在top5以外；该例的参考标签又有问题，不能把它当自动胜例。与原DocLens、完整页输入、普通扩页/检索和等预算计算比较，另行冻结独立文档及经源核对的标签。
+2. **长尾计算**：在DocLens原导航/采样上评估结构化终止或预算分配，减少达到16,384上限的少数长候选占满8路批次的时间，将节省预算分配给证据核查；必须同时对比固定输出上限和普通自适应采样，在相同硬件/生成预算下看准确率及漏证风险。已有[答案收敛早停研究](https://arxiv.org/abs/2506.02536)及[自适应停止研究](https://arxiv.org/abs/2510.10103)，因此仅做早停或调整候选数不能宣称原创；本轮没有实施该模块。
+
+此外，[InSight-doc](https://github.com/m-Just/InSight-doc)已公开作者训练权重及zoom工具循环，是下一项可验证的完整强方法；其论文结果主要对比自己的Qwen3-VL-8B底座，不是已证明超过本地DocLens。作者示例采用多卡与长上下文，单48GB可运行范围及与原9B对照的公平性须单独验证，不能冒充同权重消融。ViSAR已在T053全1091题跑过且当前适配弱于固定top10，不列为未试新方法。
 
 ## QUESTIONS
 
-无；继续按冻结方案执行。
+无阻塞。`mmlb-0381` 的参考答案与原PDF范围冲突需独立标注或向数据集作者核实；本报告不自行改原标注/裁判分数。

@@ -1,0 +1,110 @@
+{
+  "experiment": "T057",
+  "status": "DONE",
+  "plan_sha256": "c3d9e8d6c29bdb92698b0df99c9a9a6192181b56bfd4a899c89e74c5fedbc960",
+  "formal_n": 24,
+  "standing_scores": {
+    "A": 13,
+    "B": 9,
+    "L": 18
+  },
+  "B_minus_A": {
+    "comparison_scope": "same fixed top5; extra extractor compute",
+    "delta_percentage_points": -16.666666666666664,
+    "independent_pdf_clusters": 24,
+    "losses": [
+      "mmlb-0381",
+      "mmlb-0751",
+      "mmlb-0785",
+      "mmlb-0135"
+    ],
+    "n": 24,
+    "net_correct": -4,
+    "pdf_paired_bootstrap_95ci_pp": [
+      -33.33333333333333,
+      -4.166666666666666
+    ],
+    "ties": 20,
+    "wins": []
+  },
+  "L_minus_A": {
+    "comparison_scope": "different page pool and compute; method comparison only",
+    "delta_percentage_points": 20.833333333333336,
+    "independent_pdf_clusters": 24,
+    "losses": [
+      "mmlb-0381"
+    ],
+    "n": 24,
+    "net_correct": 5,
+    "pdf_paired_bootstrap_95ci_pp": [
+      0.0,
+      41.66666666666667
+    ],
+    "ties": 17,
+    "wins": [
+      "mmlb-0844",
+      "mmlb-1074",
+      "mmlb-0049",
+      "mmlb-0630",
+      "mmlb-0304",
+      "mmlb-0208"
+    ]
+  },
+  "investment_gate": {
+    "rule": "B-A net >=2 is only a further-investment signal, not significance",
+    "met": false,
+    "decision": "Do not expand this exact fixed-top5 AgenticOCR adaptation based on this pilot"
+  },
+  "source_review": {
+    "formal_disagreements": 4,
+    "reviewed": 4,
+    "manual_accuracy_regrading": false,
+    "source_reference_conflict": [
+      "mmlb-0381"
+    ],
+    "reproducible_provenance_sha256": "d263a308488a9283ce268ad47c5fb8dfc21e6fdb0b5b109addad29f40cc827df",
+    "single_source_reviewer": true
+  },
+  "execution": {
+    "logical_results": 78,
+    "logical_labels": 78,
+    "generation_http": 822,
+    "judge_http": 50,
+    "unknown_generation": 0,
+    "B_known_terminal_failures": 1,
+    "owned_services_released": 7
+  },
+  "candidate_tail": {
+    "formal_requests_with_truncated_candidates": 7,
+    "formal_samples_affected": 5,
+    "formal_truncated_candidates": 9,
+    "request_time_fraction": 0.7218270209076774,
+    "sample_level_failure_implied": false
+  },
+  "limitations": [
+    "24 historically exposed development PDFs",
+    "one source/reference conflict preserved without score changes",
+    "L uses different page pool and compute",
+    "training PDF overlap with fixed extractor checkpoint unknown",
+    "historical OCR/retrieval costs unknown"
+  ],
+  "research_next": [
+    "Validate author-trained InSight-doc tool loop under actual single-GPU resources as a separate system comparison",
+    "Investigate provenance-aware completeness checks for exhaustive questions on separate source-validated documents",
+    "Investigate candidate-budget allocation against fixed-cap and adaptive baselines; no module tested here"
+  ],
+  "original_repro_commands": [
+    "/home/yzx/doct/artifacts/T057/venv/bin/python scripts/t057_analyze.py analyze",
+    "/home/yzx/doct/artifacts/T057/venv/bin/python scripts/t057_source_provenance.py",
+    "/home/yzx/doct/artifacts/T057/venv/bin/python scripts/t057_candidate_cost.py"
+  ],
+  "proof": {
+    "summary.json": "5e1edd168bfb9d4c441c052dfaa969d0825a44396f8efe95b41f64ab49d52ed6",
+    "paired.json": "374a6c380588436c6696e8ccfbf7cfb2af88e8488db62ce1e874e554d0f50796",
+    "cost_closeout.json": "f4445be371e89bf1aef0346d7371d8f84bcc9b9e7793771c4b6136a2cce7f747",
+    "completed_cpu_audit.json": "73cbfa4dbf393453fc3c83f70e22fb0311411c69419522733683f8b1a79190d3",
+    "source_review_provenance.json": "d263a308488a9283ce268ad47c5fb8dfc21e6fdb0b5b109addad29f40cc827df",
+    "candidate_cost_diagnostic.json": "b8522739302f71e624ab0239c64af96054654ea31ce941971bb988f4c3fe4e54"
+  },
+  "created_unix": 1794219758.1744323
+}
