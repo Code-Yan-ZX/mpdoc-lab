@@ -1,4 +1,5 @@
 """Mechanical checks for T057's post-hoc source observations; no model or judge calls."""
+import base64
 import gzip
 import hashlib
 import json
@@ -18,6 +19,7 @@ assert losses == sorted(['mmlb-0381', 'mmlb-0751', 'mmlb-0785', 'mmlb-0135'])
 cases = {x['sample_id']: x for x in rows(ART / 'public_cases.jsonl')}
 starts = [x for x in rows(OUT / 'generation_requests.jsonl') if x['event'] == 'start']
 results = {a: {x['sample_id']: x for x in rows(OUT / 'arms' / a / 'results.jsonl')} for a in ('A', 'B', 'L')}
+reviewed_images = {'mmlb-0381': [3, 11, 24], 'mmlb-0751': [3, 6], 'mmlb-0135': [11, 19, 22, 32, 35]}
 proof = {}
 for sid in losses:
     packet = read(cases[sid]['packet_path'])
@@ -31,7 +33,17 @@ for sid in losses:
                       fixed_pages=cases[sid]['pages'], B_evidence_pages=context['evidence_pages'],
                       B_context_path=str(context_path), B_context_sha256=sha(context_path),
                       B_wire_request_path=start['request']['path'], B_wire_request_sha256=sha(start['request']['path']),
-                      B_wire_context_exact=True, referenced_page_images=[])
+                      B_wire_context_exact=True, referenced_page_images=[], reviewed_actual_images=[])
+    for index in reviewed_images.get(sid, []):
+        url = context['content'][index]['image_url']['url']
+        mime, encoded = url.split(',', 1)
+        assert mime in ('data:image/png;base64', 'data:image/jpeg;base64')
+        image_bytes = base64.b64decode(encoded, validate=True)
+        image_path = ART / 'source_review_T057' / f'{sid}-context-{index}{".png" if "png" in mime else ".jpg"}'
+        image_path.parent.mkdir(exist_ok=True)
+        if not image_path.exists(): image_path.write_bytes(image_bytes)
+        assert image_path.read_bytes() == image_bytes
+        proof[sid]['reviewed_actual_images'].append(dict(content_index=index, path=str(image_path), sha256=sha(image_path)))
     for pg in packet['pages']:
         if (sid, pg['page']) in {('mmlb-0381', 15), ('mmlb-0751', 15), ('mmlb-0135', 2), ('mmlb-0135', 13)}:
             assert sha(pg['image']) == pg['image_sha256']
@@ -54,6 +66,7 @@ parts = next(m['content'] for m in request['messages'] if isinstance(m.get('cont
 pos = next(i for i, x in enumerate(parts) if x.get('type') == 'text' and '---- Screenshot of page 10 ----' in x.get('text', ''))
 assert parts[pos+1]['type'] == 'image_url'
 p10 = Path('/home/yzx/doct/artifacts/DocLens/data/MMLongBenchDoc/documents/f8d3a162ab9507e021d83dd109118b60/10.jpeg')
+assert read(OUT/'plan.json')['manifest'][str(p10)] == sha(p10)
 proof[sid]['document_scope_conflict'] = dict(p15_native_sha256=sha(p15['native_text']['path']),
     B_text_quiz_identifiers=nums, original_pdf_page_10_contains='Quiz #7', original_pdf_page_10_text_sha256=hashlib.sha256(page10.encode()).hexdigest(),
     original_pdf_page_10_image_path=str(p10), original_pdf_page_10_image_sha256=sha(p10),
