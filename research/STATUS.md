@@ -1,5 +1,7 @@
 # STATUS
 
+**当前分析（2026-11-09）：** T058按用户直接指令开展跨方法互补、逐例来源和跨领域文献审计。只复用已有结果/standing标签并检查原始来源，暂不新增GPU、QA、裁判或训练；事后oracle组合只作互补空间，不报成可部署准确率。160题完整方法对齐及T057全部6个DocLens错例并行检查，产物落results/T058，报告完成后结算。
+
 **当前结算（2026-11-09）：** T057三臂24个不同PDF正式题及2接口全部完成，原9B/standing gpt-6-luna：A13/B9/L18，各/24；B−A 0胜4负、对原标签的95%配对区间[−33.33,−4.17]pp，未达继续扩本版投入门。822生成/50裁判请求全收、78结果/标签齐、B1缺终答，7个服务owner均释放；完整CPU复算和4处分歧来源复核PASS。mmlb-0381参考6但原PDF第10页有Quiz#7，原分数不改；开发集/训练重合未知，非SOTA。见reports/T057_report.md。
 
 **当前结算（2026-11-08）：** T056全部完成：固定24正式PDF＋2接口，原9B/standing gpt-6-luna；A13/B13/G12/C12（各/24），C−B1胜2负净−1，CI[−16.67,+8.33]pp。唯一胜例为范围拒答，全部3处分歧双审未见数值绑定修复，未达事前投入门，停止本版关系输入配方，不训练/扩量。104结果与标签、98真实生成/49裁判全部结清，无未知；完整wire/standing/冻结源及两次启动成本独审PASS。自有GPU0/8056已释放，两次owner累计3231.588秒（含首次零QA冷盘等待）；oracle小试非SOTA，见reports/T056_report.md及results/T056/decision.json。
@@ -29,6 +31,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T058 | 跨方法错例、互补与跨领域研究机会审计（user-directed） | T049,T051,T053,T057 | RUNNING | 无GPU | CPU/来源/文献分析；旧standing分不变，区分事后oracle与实际融合，不改既有冻结实验。 |
 | T057 | 作者AgenticOCR训练权重＋同9B读取受控小试（user-directed） | T049,T056 | DONE | 已释放 | 24不同PDF A13/B9/L18；B−A 0胜4负，B1缺终答，1题原文与标签冲突不改分；822生成/50裁判、78标签及7个owner已结清，CPU和分歧来源审核完成，开发集非SOTA。 |
 | T056 | 视觉条件与数值对应关系机制小试（user-directed） | T034,T055 | DONE | 已释放 | A13/B13/G12/C12（各/24），C−B1胜2负净−1，唯一胜为拒答、观察绑定修复0，停止本配方不训练/扩量。104结果及标签全结清，98生成/49裁判，无未知；完整独审及3分歧双审通过，两次owner3231.588秒。oracle非已训练方法，见T056_report.md。 |
 | T055 | 跨页联合收益评分开发小试（user-directed） | T053 | DONE | 已释放 | 40训练/24留出＋2接口；J4/R5/C6/I6/U7/V7（各/24），当前增益头不扩量。462生成/220真实裁判/448标签结清，1漏标签按0，无未知；全CPU核对PASS。历史曝光多页小试非SOTA，见T055_report.md。 |
