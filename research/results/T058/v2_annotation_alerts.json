@@ -1,0 +1,206 @@
+{
+  "dispute_type_counts": {
+    "ambiguous_question": 3,
+    "corpus_defect": 3,
+    "incomplete_answer": 2,
+    "should_be_answerable": 2,
+    "wrong_answer": 4
+  },
+  "doclens_standing_failures_with_match": 11,
+  "limits": [
+    "Third-party revision, not original dataset authors official erratum or independent gold labels.",
+    "Exact doc_id plus original question only; unmatched cases are not certified clean.",
+    "Matches are audit leads, not proof that a scored-wrong output is source-correct.",
+    "No standing scores, reference answers, denominators or evaluation code changed.",
+    "Does not cover additional local PDF resource anomalies such as mi_phone.pdf."
+  ],
+  "match_count": 14,
+  "matched_cases": [
+    {
+      "corrections": [
+        {
+          "dispute_type": "ambiguous_question",
+          "manual_question": "What is the residential capacity of Staten Island by square feet in 2003? Give me an integer.",
+          "note": "The question's date range points at a different column from the one the answer comes from. Table A on PDF p. 8 is titled 'Residential Development Capacity and the Impact of Rezonings, by Borough (2003-2007)' and has four columns: 'Residential Capacity, by Sq Ft (2003)' = 435,000,000 for Staten Island, '% Land Area Rezoned' = 22.9%, 'Change in Residential Capacity, by Sq Ft (as of 2007)' = 5,980,000, and '% Capacity Change' = 1.4%. The recorded answer is the first column, which is labelled 2003 alone; 'from 2003 to 2007' is the range in the table's title and reads most naturally as the change column, which is what a strong system answered. QUESTION REWRITTEN IN V2 to name the column's own year. Answer unchanged at 435,000,000."
+        }
+      ],
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "doclens_original_score": 1,
+      "question": "What is the residential capacity of Staten Island from 2003 to 2007? Give me an integer.",
+      "sample_id": "mmlb-0243"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "incomplete_answer",
+          "manual_question": null,
+          "note": "The corpus keys this shape two different ways and this brochure contradicts itself. Of the 299 'how many' questions, 11 are keyed 0 for a thing that is simply absent -- cats, tigers, airplanes, blue arrows, GPT-4o, words starting with 'X' -- while a few of the same shape are keyed Not answerable. Inside this one brochure, 'How many dogs and cats are there in page 17?' is keyed ['0','0'] and 'How many people with scarf are there in Page 5?' is keyed 2, yet the sunglasses twin is Not answerable. Rendering the spread (PDF p. 4 = printed pp. 4-5) shows two photographs with people clearly present, one headscarf in each, and nobody in sunglasses -- so 0 is a true count of a page that exists, not a guess about a missing page. Rather than delete the negative sample by flipping the key to 0, the key is widened to accept the refusal and the count alike. evidence_pages set to [4], the spread carrying printed page 5. NOT extended to the other 'how many' rows keyed Not answerable: those fail for different reasons -- page ranges outside the document (Pages 200-205, 400-640), entities the document never covers (Boeing, Airbus, Shopee, HAQ Executive Leadership, PWC Technic), or deliberate terminology twins (EFI for ECU, NTUSU for NUSSU, generation for correction)."
+        }
+      ],
+      "doc_id": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+      "doclens_original_score": 1,
+      "question": "How many people with sun glassess are there in  Page 5?",
+      "sample_id": "mmlb-0329"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "wrong_answer",
+          "manual_question": null,
+          "note": "Two programme names are transcribed wrongly in the key. PDF p. 5 (printed p. 6) lists six Masters programmes by Coursework under 'Disciplinary Content' and the 'Duration and Mode of Study' table on the facing page gives their full-time durations: MA (Applied Linguistics) 1-2, MA (Humanities Education) 1-3, MSc (Exercise & Sport Studies) 1-3, MSc (Life Sciences) 1-3, MSc (Mathematics for Educators) 1-3, MSc (Science of Learning) 1-2. The four that reach three years are therefore correct in the key, but the brochure spells them 'MSc (Life Sciences)' and 'MSc (Mathematics for Educators)', not 'MSc (Life Science)' and 'MSc (Mathematics for Education)'. A strong system reproduced the brochure's own titles, with the full keep/drop table, and was marked wrong for 'different programme titles'. Corrected to the document's spelling; the membership of the set is unchanged."
+        }
+      ],
+      "doc_id": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+      "doclens_original_score": 0,
+      "question": "Which programme by coursework with disciplinary content allows to have the maximum of 3 years full-time duration? Write down the answer with alphabetical order. ",
+      "sample_id": "mmlb-0335"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "wrong_answer",
+          "manual_question": null,
+          "note": "Right figures, unit conversion off by a factor of 100. Both statements are headed 'Rupees in lacs'. The profit and loss account (PDF p. 19, printed p. 31) gives income for the year ended 31.3.2003 as Sales 107,734.16 + Other income 1,904.75 = 109,638.91, and the balance sheet (PDF p. 18, printed p. 30) gives shareholders' funds as Share capital 1,039.88 + Reserves and surplus 24,926.26 = 25,966.14, so the gap is 83,672.77 lacs. The question asks for the answer in rupees, and one lac is 100,000, so that is 8,367,277,000. The recorded 83,672,770 is 83,672.77 x 1,000 -- the lac treated as a thousand. The significant digits match exactly, so this is purely the conversion, not a misread of the statements."
+        }
+      ],
+      "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+      "doclens_original_score": 0,
+      "question": "For the year ended March 31,2003, how much less were the shareholders' funds compared to the income in rupees?",
+      "sample_id": "mmlb-0380"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "wrong_answer",
+          "manual_question": null,
+          "note": "The recorded 6 is the number of quizzes on the two quarter-summary pages, not in the course. The syllabus body assigns one quiz per pair of units: Quiz #1 on PDF p. 3 (Units 1 & 2), #2 on p. 4, #3 on p. 6, #4 on p. 7, #5 on p. 8, #6 on p. 9 and #7 on p. 10 (Units 13 & 14) -- seven across the fourteen units. The recorded evidence_pages [15, 16] are the QUARTER summary pages, and those recap only Quiz #1 through #6; Quiz #7 is missing from the summary. The question asks for the entire course, so the answer is 7. A strong system enumerated all seven with their pages. Corrected to 7, and evidence_pages moved to the pages that actually assign the quizzes."
+        }
+      ],
+      "doc_id": "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "doclens_original_score": 0,
+      "question": "How many quizzes are there in the entire course?",
+      "sample_id": "mmlb-0381"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "wrong_answer",
+          "manual_question": null,
+          "note": "The paper states the layer counts directly and they give 12, not 36. PDF p. 10 describes the model used throughout the ablations as 'ResNet-50-based DETR model with 6 encoder, 6 decoder layers and width 256', and Fig. 10 on PDF p. 22 shows the encoder block containing exactly one 'Multi-Head Self-Attention' box and the decoder block containing one 'Multi-Head Self-Attention' box plus one 'Multi-Head Attention' box, the latter being encoder-decoder cross-attention rather than self-attention. So the default structure has 6 + 6 = 12 multi-head self-attention layers, which is what a strong system answered. No reading of the paper or the figure yields 36. Corrected to 12."
+        }
+      ],
+      "doc_id": "2005.12872v3.pdf",
+      "doclens_original_score": 0,
+      "question": "How many multi-head self-attention layers does DETR's default structure have?",
+      "sample_id": "mmlb-0550"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "should_be_answerable",
+          "manual_question": null,
+          "note": "Recorded during the first review pass, before this file began capturing per-entry reasoning. The change was checked against the cited pages at the time, but the derivation was not written down and is not reconstructed here. Treat it as verified but undocumented: the evidence pages are given, and anyone can re-check it against the document."
+        }
+      ],
+      "doc_id": "owners-manual-2170416.pdf",
+      "doclens_original_score": 0,
+      "question": "In the two styles shown in the \"Parts and Features\" section, are both styles have the orange in the picture?",
+      "sample_id": "mmlb-0665"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "incomplete_answer",
+          "manual_question": null,
+          "note": "Answer key widened to accept the empty-set form of the same refusal (final wording accepts 0 as well). The reference was exactly 'Not answerable', and the judge treats any committed value as an answer, so a response reporting that the set the question asks for is empty -- 'none', 'no such area', 'there are none' -- was scored wrong even though it conveys exactly what the key means. These are 'which item' questions, and 'there is no such item' is the refusal in the form the question invites. Widening the key rather than loosening the judge keeps the change local and auditable, and it does not blunt the deliberate positive/negative pair this question belongs to: a system that names an item still fails. The casting stages are enumerated in the deck and the twin question, 'which stages require a heater', is answered 'Stage 5'. No stage mentions a cooler, so the document supports the empty answer. A system that substituted the heater answer would still say 'Stage 5' and would still be wrong. NOT applied to the sibling item 'Which license codes are needed to install Windows 10 in Mainland China?' (t480_ug_en.pdf): PDF p. 80 does list a code for Mainland China, 'SC', under the heading 'country or region codes', and the twin question asks for exactly that. There, 'no license codes are needed' contradicts the document, so that key stays 'Not answerable'."
+        }
+      ],
+      "doc_id": "formwork-150318073913-conversion-gate01_95.pdf",
+      "doclens_original_score": 0,
+      "question": "Which stages of casting a tunnel framework require a cooler?",
+      "sample_id": "mmlb-0723"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "corpus_defect",
+          "manual_question": null,
+          "note": "The file shipped under this name is not the document the questions describe. It is byte-identical to digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf (both MD5 78c9f0fcfda44cc70a11fd204a65c25c, 196 slides, 15,398,470 bytes) -- Martin Walsh's 'Making Sense of Data' digital-measurement deck. Nothing about emission sources, global challenges, combustion products, PM health effects or greenhouse-gas shares appears anywhere in it, so none of the 10 questions written against this document can be answered from the corpus as distributed. The upstream packaging appears to have copied the wrong PDF; the real emission-sources deck is absent. Evidence that this is a packaging fault rather than a hard document: the same PDF under its correct filename scores 8/9 on its own 9 questions, while these 10 score 2/10. Marked corpus_defect and excluded from scoring rather than corrected, since no answer key can be recovered without the missing source file."
+        }
+      ],
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "doclens_original_score": 1,
+      "question": "What are the ten concrect consequences of global challenges?",
+      "sample_id": "mmlb-0847"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "corpus_defect",
+          "manual_question": null,
+          "note": "The file shipped under this name is not the document the questions describe. It is byte-identical to digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf (both MD5 78c9f0fcfda44cc70a11fd204a65c25c, 196 slides, 15,398,470 bytes) -- Martin Walsh's 'Making Sense of Data' digital-measurement deck. Nothing about emission sources, global challenges, combustion products, PM health effects or greenhouse-gas shares appears anywhere in it, so none of the 10 questions written against this document can be answered from the corpus as distributed. The upstream packaging appears to have copied the wrong PDF; the real emission-sources deck is absent. Evidence that this is a packaging fault rather than a hard document: the same PDF under its correct filename scores 8/9 on its own 9 questions, while these 10 score 2/10. Marked corpus_defect and excluded from scoring rather than corrected, since no answer key can be recovered without the missing source file."
+        }
+      ],
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "doclens_original_score": 0,
+      "question": "List all the PM health effects that increse by more than 35% in India and Thailand.",
+      "sample_id": "mmlb-0852"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "corpus_defect",
+          "manual_question": null,
+          "note": "The file shipped under this name is not the document the questions describe. It is byte-identical to digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf (both MD5 78c9f0fcfda44cc70a11fd204a65c25c, 196 slides, 15,398,470 bytes) -- Martin Walsh's 'Making Sense of Data' digital-measurement deck. Nothing about emission sources, global challenges, combustion products, PM health effects or greenhouse-gas shares appears anywhere in it, so none of the 10 questions written against this document can be answered from the corpus as distributed. The upstream packaging appears to have copied the wrong PDF; the real emission-sources deck is absent. Evidence that this is a packaging fault rather than a hard document: the same PDF under its correct filename scores 8/9 on its own 9 questions, while these 10 score 2/10. Marked corpus_defect and excluded from scoring rather than corrected, since no answer key can be recovered without the missing source file."
+        }
+      ],
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "doclens_original_score": 0,
+      "question": "One kind of gas is the siginificant contributor to climate change. What are the top 3 countries that produces this gas most?",
+      "sample_id": "mmlb-0854"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "should_be_answerable",
+          "manual_question": null,
+          "note": "The report answers this directly and in the opposite direction. p10: 'the share of Democrats who support automatic voter registration has ticked up slightly -- from 78% in 2018 to 82% today' (today = the April 5-11, 2021 survey). The claim states a decrease, so the answer is No. The October 2018 baseline is the report's own: p6 writes 'said this in October 2018 (68% today vs. 53% then)' and then 'a declining share of Republicans ... (38% today vs. 49% in 2018)' in the same paragraph, using the two phrasings for the same wave -- so the question's 'Compared to October 2018' matches the document's frame and the month is not a mismatch. The decline over this period is among Republicans, not Democrats. Labelling this Not answerable is also stricter than the corpus applies elsewhere: the neighbouring qknorm pair answers 'no' for llama-1, whose property the document lets you refute, and reserves Not answerable for llama-3, which the document never mentions."
+        }
+      ],
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "doclens_original_score": 0,
+      "question": "Compared to October 2018,  the proportion of Democrats who support automatically registering all eligible citizens to vote decreases.",
+      "sample_id": "mmlb-0923"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "ambiguous_question",
+          "manual_question": "what is total debt to total assets for costco in FY 2021, taking total debt as long-term debt including its current portion as reported on the balance sheet, plus all lease liabilities?",
+          "note": "The recorded answers across this filing's ratio questions are internally consistent, but they rest on a convention the question never states, and the filing itself supports more than one reading. 0.192 = 11,407 / 59,268. Excluding leases the ratio is about 0.126, which a strong system gave. QUESTION REWRITTEN IN V2 to state the inclusion. Answer unchanged. TIGHTENED FURTHER: the first V2 rewrite said 'all debt', which literally covers the $41 of short-term borrowings disclosed in Note 5 (PDF p. 51) but carried in no separate balance-sheet line; including it gives 11,448 rather than 11,407, and a strong system did exactly that and said so. The wording now names the balance-sheet lines instead."
+        }
+      ],
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "doclens_original_score": 0,
+      "question": "what is total debt to total assets  for costco in FY 2021?\n\n",
+      "sample_id": "mmlb-1023"
+    },
+    {
+      "corrections": [
+        {
+          "dispute_type": "ambiguous_question",
+          "manual_question": "what is invested capital of Best Buy for the fiscal year ending January 28, 2023, defined as total assets less cash and cash equivalents? Answer in million.",
+          "note": "The recorded answers across this filing's ratio questions are internally consistent, but they rest on a convention the question never states, and the filing itself supports more than one reading. 13,929 = total assets 15,803 less cash and cash equivalents 1,874, both on the balance sheet, PDF p. 39. Invested capital is more commonly built up as debt plus equity, which here gives 6,773 -- the figure a strong system offered as its alternative -- so the recorded answer is unreachable without knowing which definition is meant. QUESTION REWRITTEN IN V2 to state the definition. Answer unchanged."
+        }
+      ],
+      "doc_id": "BESTBUY_2023_10K.pdf",
+      "doclens_original_score": 0,
+      "question": "what is invested capital  of Best Buy for for the fiscal year ending January 28, 2023? Answer in million.",
+      "sample_id": "mmlb-1086"
+    }
+  ],
+  "source_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc-V2/data/corrections/corrections.json",
+  "source_repository": "https://github.com/VectifyAI/MMLongBench-Doc-V2",
+  "source_sha256": "ebd4584d96d6833749f7b8c5474a403c269a2888caf6df56d57fc7f3b34446df",
+  "status": "descriptive_exact_identity_join_no_regrading"
+}

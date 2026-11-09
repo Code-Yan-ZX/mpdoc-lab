@@ -1,0 +1,211 @@
+{
+  "all_methods_oracle": {
+    "arms": [
+      "A",
+      "B",
+      "L"
+    ],
+    "hindsight_oracle_incorrect_ids": [
+      "mmlb-0940",
+      "mmlb-0548",
+      "mmlb-0994",
+      "mmlb-0495",
+      "mmlb-0898"
+    ],
+    "hindsight_oracle_union": 19,
+    "n": 24
+  },
+  "arms": {
+    "A": {
+      "correct": 13,
+      "execution_status": {
+        "success": 24
+      },
+      "known_execution_failures": 0
+    },
+    "B": {
+      "correct": 9,
+      "execution_status": {
+        "failed": 1,
+        "success": 23
+      },
+      "known_execution_failures": 1
+    },
+    "L": {
+      "correct": 18,
+      "execution_status": {
+        "success": 24
+      },
+      "known_execution_failures": 0
+    }
+  },
+  "exact_identical_answer_label_conflicts": [],
+  "limits": [
+    "Formal 24 distinct PDFs in T057 only; do not pool with the 160 or 1091 cohorts.",
+    "A/B share top5, L uses a larger/different candidate pool and more sampling.",
+    "The only A-correct/L-wrong item mmlb-0381 has documented source-reference conflict and V2 correction to seven quizzes. Standing labels are unchanged.",
+    "No uniquely useful AgenticOCR B correct label beyond A/L was observed in this cohort."
+  ],
+  "n": 24,
+  "pairs": [
+    {
+      "a": "A",
+      "a_correct": 13,
+      "b": "B",
+      "b_correct": 9,
+      "b_losses": 4,
+      "b_wins": 0,
+      "both_correct": 9,
+      "both_incorrect": 11,
+      "discordance_by_execution": {
+        "b_losses": {
+          "a_failure0_b_failure0": {
+            "n": 3,
+            "sample_ids": [
+              "mmlb-0381",
+              "mmlb-0751",
+              "mmlb-0135"
+            ]
+          },
+          "a_failure0_b_failure1": {
+            "n": 1,
+            "sample_ids": [
+              "mmlb-0785"
+            ]
+          }
+        },
+        "b_wins": {}
+      },
+      "hindsight_oracle_union": 13,
+      "hindsight_union_gain_over_stronger": 0,
+      "loss_ids": [
+        "mmlb-0381",
+        "mmlb-0751",
+        "mmlb-0785",
+        "mmlb-0135"
+      ],
+      "n": 24,
+      "win_ids": []
+    },
+    {
+      "a": "A",
+      "a_correct": 13,
+      "b": "L",
+      "b_correct": 18,
+      "b_losses": 1,
+      "b_wins": 6,
+      "both_correct": 12,
+      "both_incorrect": 5,
+      "discordance_by_execution": {
+        "b_losses": {
+          "a_failure0_b_failure0": {
+            "n": 1,
+            "sample_ids": [
+              "mmlb-0381"
+            ]
+          }
+        },
+        "b_wins": {
+          "a_failure0_b_failure0": {
+            "n": 6,
+            "sample_ids": [
+              "mmlb-0844",
+              "mmlb-1074",
+              "mmlb-0049",
+              "mmlb-0630",
+              "mmlb-0304",
+              "mmlb-0208"
+            ]
+          }
+        }
+      },
+      "hindsight_oracle_union": 19,
+      "hindsight_union_gain_over_stronger": 1,
+      "loss_ids": [
+        "mmlb-0381"
+      ],
+      "n": 24,
+      "win_ids": [
+        "mmlb-0844",
+        "mmlb-1074",
+        "mmlb-0049",
+        "mmlb-0630",
+        "mmlb-0304",
+        "mmlb-0208"
+      ]
+    },
+    {
+      "a": "B",
+      "a_correct": 9,
+      "b": "L",
+      "b_correct": 18,
+      "b_losses": 0,
+      "b_wins": 9,
+      "both_correct": 9,
+      "both_incorrect": 6,
+      "discordance_by_execution": {
+        "b_losses": {},
+        "b_wins": {
+          "a_failure0_b_failure0": {
+            "n": 8,
+            "sample_ids": [
+              "mmlb-0844",
+              "mmlb-0751",
+              "mmlb-1074",
+              "mmlb-0049",
+              "mmlb-0630",
+              "mmlb-0304",
+              "mmlb-0135",
+              "mmlb-0208"
+            ]
+          },
+          "a_failure1_b_failure0": {
+            "n": 1,
+            "sample_ids": [
+              "mmlb-0785"
+            ]
+          }
+        }
+      },
+      "hindsight_oracle_union": 18,
+      "hindsight_union_gain_over_stronger": 0,
+      "loss_ids": [],
+      "n": 24,
+      "win_ids": [
+        "mmlb-0844",
+        "mmlb-0751",
+        "mmlb-1074",
+        "mmlb-0049",
+        "mmlb-0785",
+        "mmlb-0630",
+        "mmlb-0304",
+        "mmlb-0135",
+        "mmlb-0208"
+      ]
+    }
+  ],
+  "physical_pdf_clusters": 24,
+  "recorded_judge_contracts": [
+    {
+      "add_notanswerable": true,
+      "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+      "max_tokens": 512,
+      "model": "gpt-6-luna",
+      "temperature": 0
+    }
+  ],
+  "unique_correct_to_one_method": {
+    "A": [
+      "mmlb-0381"
+    ],
+    "B": [],
+    "L": [
+      "mmlb-0844",
+      "mmlb-1074",
+      "mmlb-0049",
+      "mmlb-0630",
+      "mmlb-0304",
+      "mmlb-0208"
+    ]
+  }
+}

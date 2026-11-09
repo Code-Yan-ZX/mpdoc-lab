@@ -1,0 +1,82 @@
+{
+  "accessed_date": "2026-11-09",
+  "scope": "Research-only primary-source and public-code inspection; no new model generation, judging, training, or GPU jobs",
+  "code_pin_method": "Read-only git ls-remote, followed by web open of listed immutable raw files",
+  "sources": [
+    {
+      "title": "Think, Then Verify: A Hypothesis–Verification Multi-Agent Framework for Long Video Understanding",
+      "paper": "https://arxiv.org/html/2603.04977v1",
+      "version": "2603.04977v1",
+      "repository": "https://github.com/Haorane/VideoHV-Agent",
+      "commit": "ddc160bd05e2d64922ca717d1834500fa7d8f492",
+      "checked_files": ["VideoHV-Agent/README.md", "VideoHV-Agent/video_hv/verifier.py", "VideoHV-Agent/video_hv/vision_tools.py"],
+      "transfer": "Candidate-discriminating visual observations after DocLens sampling",
+      "limits": ["Original experiments use GPT-4o and multiple-choice video QA", "Caption tool is registered; detection and tracking bodies in verifier are placeholders", "Local 9B PDF adapter has not been implemented or tested", "Generic hypothesis verification is prior art"]
+    },
+    {
+      "title": "Statistical stopping criteria for automated screening in systematic reviews",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700715/",
+      "year": 2020,
+      "repository": "https://github.com/mcallaghan/buscarpy",
+      "commit": "90c131883e510f3ec231f7dc93558221fa7c019c",
+      "checked_files": ["README.md"],
+      "transfer": "Random audit of previously unreviewed PDF ranges as a stopping control",
+      "limits": ["Page or region relevance errors invalidate direct transfer of review-label assumptions", "Target recall is not exact-set answer correctness", "Only repository README and original paper were checked; core package execution was not tested"]
+    },
+    {
+      "title": "Using Chao's Estimator as a Stopping Criterion for Technology-Assisted Review",
+      "paper": "https://arxiv.org/html/2404.01176",
+      "version": "2404.01176 author HTML accessed 2026-11-09",
+      "repository": "https://github.com/mpbron/allib-chao-experiments",
+      "commit": "d3cd004aa4d452ff66a28fbf8ed053da3f820275",
+      "checked_files": ["README.md", "requirements.txt"],
+      "dependency_pin": "python-allib==0.5.1; rpy2",
+      "transfer": "Unseen-item estimation from distinct retrieval-channel discovery histories",
+      "limits": ["Original stopping triggers only after more than 100 reviewed documents", "Chao lower-bound and Poisson/committee assumptions do not certify all PDF items found", "Repeated same-model samples are not independent capture channels", "No package or R dependency was installed"]
+    },
+    {
+      "title": "Decision-Theoretic Stopping Rules for Document Screening",
+      "paper": "https://arxiv.org/html/2606.07071v1",
+      "version": "2606.07071v1",
+      "code_status": "No author implementation verified in this search; linked BM25 and trec_eval are dependencies, not this algorithm",
+      "transfer": "Question-operator-dependent stopping according to whether missing information can change the final answer",
+      "limits": ["Calibrated beliefs and cost/payoff structure not established for local 9B DocQA", "Author utility results are not DocQA accuracy evidence"]
+    },
+    {
+      "title": "Completeness of Queries over Incomplete Databases",
+      "paper": "https://www.vldb.org/pvldb/vol4/p749-razniewski.pdf",
+      "version": "PVLDB 4(11), 2011, pages 749–760",
+      "code_status": "No directly reusable author PDF implementation verified",
+      "transfer": "Separate source-range completeness assertions from query-answer completeness",
+      "limits": ["Trusted completeness metadata in formal databases is not automatically available from model-read PDF pages", "Scanning every page does not certify complete visual extraction"]
+    },
+    {
+      "title": "Socrates-RAG: Premise-Directed Inquiry against Coordinated Evidence Poisoning",
+      "paper": "https://arxiv.org/html/2609.35773v1",
+      "version": "2609.35773v1",
+      "date_caution": "HTML header date appears inconsistent with identifier month; use version identifier, not search-snippet date",
+      "code_status": "No official release URL verified; release checklist is not code availability",
+      "transfer": "Near prior art for selecting unresolved premises that discriminate competing answers",
+      "limits": ["Controlled text-retrieval poisoning study", "Not natural PDF QA or a proven local 9B gain", "Do not confuse similarly named Socratic-RAG packages with this paper"]
+    },
+    {
+      "title": "Copies or Sources? Measuring How LLM Aggregators Count Restated Evidence in Multi-Agent Systems",
+      "paper": "https://arxiv.org/html/2610.06192v1",
+      "version": "2610.06192v1, 2026-10-05",
+      "code_status": "No official implementation verified",
+      "transfer": "Necessary prior art and control for counting evidence roots rather than candidate restatements",
+      "limits": ["Honest explicit provenance in controlled logs", "Does not prove same-page independent visual readings contain no additional information"]
+    },
+    {
+      "title": "Copies Are Not Confirmations: How News Duplication Fools LLM Judges and Continual Learners",
+      "paper": "https://arxiv.org/abs/2611.09203v1",
+      "version": "2611.09203v1, 2026-11-06",
+      "repository": "https://github.com/Metalesaek/copies-experiment",
+      "commit": "657314b750e1c0ed47c286621ed029019f4a1066",
+      "checked_files": ["README.md", "check_copies.py"],
+      "license": "MIT as stated in author repository",
+      "transfer": "News-copy deduplication as a source-dependence baseline",
+      "limits": ["Text shingle/MinHash duplicate detection is not a visual fact verifier", "Provenance prompts and chain counts alone are not universally reliable", "No external model calls or corpus downloads were executed"]
+    }
+  ]
+}

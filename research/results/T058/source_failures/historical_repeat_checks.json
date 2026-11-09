@@ -1,0 +1,438 @@
+{
+  "status": "PASS",
+  "selection": "Two assigned historical160 B traces0495/0898; distinct from T057 L runs",
+  "generation_calls": 0,
+  "judge_calls": 0,
+  "standing_scores_changed": false,
+  "new_source_accuracy_grades": false,
+  "prior_source_audit_sha256": "7d25718cd648c390c576f81285166d44cf62d31d96e8c8a7e889899b50cdffe4",
+  "source_reuse": "Only same PDF identity and already inspected image facts; historical candidates, selected pages and adjudicator read afresh.",
+  "cases": [
+    {
+      "sample_id": "mmlb-0495",
+      "doc_id": "q1-2023-bilibili-inc-investor-presentation.pdf",
+      "question": "How many times does mobile phone appear on pages 16 and 18?",
+      "historical_method": "T048 B_doclens on original160 cohort",
+      "standing_score": 0,
+      "standing_prediction": "5",
+      "standing_reference": "6",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0495.json",
+      "trace_sha256": "79c8027c73e74098e41f481108ad9d5196af7e5a9e5c10b59551da3e2af7318a",
+      "generation_source": "new_http",
+      "historical_request_ids": [
+        "2d707f338c25413bb2e0653cd3e289a6",
+        "816f27a165a247a5a974fe4284ec7c00",
+        "078577d4493d4cd0b84f09211088725b"
+      ],
+      "selected_pages": [
+        1,
+        2,
+        16,
+        18
+      ],
+      "sampler_pages": [
+        1,
+        2,
+        16,
+        18
+      ],
+      "stage_calls": [
+        {
+          "attempts": 1,
+          "candidate_num": 8,
+          "image_count": 27,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "stage": "PageNavigator",
+          "stage_id": "doclens/000/PageNavigator",
+          "temperature": 0.7
+        },
+        {
+          "attempts": 1,
+          "candidate_num": 8,
+          "image_count": 12,
+          "pages": [
+            1,
+            2,
+            16,
+            18
+          ],
+          "stage": "AnswerSampler",
+          "stage_id": "doclens/001/AnswerSampler",
+          "temperature": 0.7
+        },
+        {
+          "attempts": 1,
+          "candidate_num": 1,
+          "image_count": 0,
+          "pages": [
+            16
+          ],
+          "stage": "Adjudicator",
+          "stage_id": "doclens/002/Adjudicator",
+          "temperature": 0
+        }
+      ],
+      "nav_candidates": [
+        {
+          "candidate": 1,
+          "pages": "[16, 18]",
+          "prediction": "The phrase 'mobile phone' appears 2 times on pages 16 and 18 combined. It appears once on page 16 ('fan base of mobile phone apps') and once on page 18 ('mobile phone apps')."
+        },
+        {
+          "candidate": 2,
+          "pages": "[16, 18]",
+          "prediction": "0"
+        },
+        {
+          "candidate": 3,
+          "pages": "[16, 18]",
+          "prediction": "0"
+        },
+        {
+          "candidate": 4,
+          "pages": "[16, 18]",
+          "prediction": "0"
+        },
+        {
+          "candidate": 5,
+          "pages": "[16, 18]",
+          "prediction": "2"
+        },
+        {
+          "candidate": 6,
+          "pages": "[16, 18]",
+          "prediction": "0"
+        },
+        {
+          "candidate": 7,
+          "pages": "[1, 2, 16, 18]",
+          "prediction": "0"
+        },
+        {
+          "candidate": 8,
+          "pages": "[16, 18]",
+          "prediction": "0"
+        }
+      ],
+      "answer_candidates": [
+        {
+          "candidate": 1,
+          "prediction": "5",
+          "analysis": "To answer the question, I examined the provided images for pages 16 and 18 to count the instances of mobile phones.\n\nOn page 16, titled 'Value-Added Services: Multi-Faceted Commercialization', there are two distinct mobile phone images displayed:\n1. On the left side, a phone showing the 'Premium membership' page (continous 包月 options).\n2. In the center, a phone showing the 'Live broadcasting' interface.\nThis gives a total of 2 phones on page 16.\n\nOn page 18, titled 'Advertising: Bilibili Is Becoming a Go-To Platform for Advertisers', there are three distinct mobile phone images displayed:\n1. On the left, a phone showing the Bilibili app interface with a Pepsi ad.\n2. In the middle, a phone showing 'Customized and innovative native ads' (showing a KFC ad).\n3. On the right, two phones are shown stacked vertically: a smaller one on top showing a game app store page (Genshin Impact) and a larger one behind it showing a short video feed. These two phones are distinct entities.\nThis gives a total of 3 phones on page 18.\n\nSumming the counts from both pages: 2 (from page 16) + 3 (from page 18) = 5."
+        },
+        {
+          "candidate": 2,
+          "prediction": "6",
+          "analysis": "The question asks for the number of times a mobile phone appears on pages 16 and 18. On page 16, the visual content features three distinct smartphones representing Premium membership, Live broadcasting, and the Maoer (audio drama) platform. On page 18, the visual content also features three smartphones representing N-reach brand ads, Customized native ads, and Performance-based ads. Therefore, the count is 3 on page 16 plus 3 on page 18, totaling 6."
+        },
+        {
+          "candidate": 3,
+          "prediction": "4",
+          "analysis": "To answer the question, I examined the provided images for pages 16 and 18 to count the occurrences of a mobile phone.\n\n1. On page 16 (Screenshot of page 16), there are two distinct depictions of mobile phones:\n   - One on the left side, displaying the 'Premium membership' screen.\n   - One in the center, displaying a 'Live broadcasting' interface.\n   This gives a total of 2 mobile phones on page 16.\n\n2. On page 18 (Screenshot of page 18), there are two distinct depictions of mobile phones:\n   - One in the middle-left, showing a feed of videos.\n   - One on the right side, showing a feed of videos (overlapping visual elements).\n   This gives a total of 2 mobile phones on page 18.\n\n3. Summing the counts from both pages: 2 (from page 16) + 2 (from page 18) = 4."
+        },
+        {
+          "candidate": 4,
+          "prediction": "6",
+          "analysis": "To answer the question, I examined the provided images for pages 16 and 18. On page 16, the slide titled 'Value-Added Services: Multi-Faceted Commercialization' displays three distinct images of mobile phones illustrating 'Premium membership', 'Live broadcasting', and the 'Maoer' platform. On page 18, the slide titled 'Advertising: Bilibili Is Becoming a Go-To Platform for Advertisers' displays three distinct images of mobile phones illustrating 'N-reach brand ads', 'Customized and innovative native ads', and 'Performance-based ads'. Counting the visible mobile phone images on each page gives a total of 6."
+        },
+        {
+          "candidate": 5,
+          "prediction": "6",
+          "analysis": "I examined the provided images for Page 16 (Screenshot of page 16) and Page 18 (Screenshot of page 18) to count the occurrences of mobile phones.\n\nOn Page 16:\n1. There is a smartphone displaying the 'Premium membership' offer on the left side.\n2. There is a smartphone displaying the 'Live broadcasting' interface in the center.\nIn total, there are 2 mobile phones on Page 16.\n\nOn Page 18:\n1. There is a TV screen on the left showing an advertisement (not a mobile phone).\n2. There is a smartphone displaying the Bilibili app's main feed next to the TV.\n3. There is another smartphone displaying a social media feed (native ad) in the center.\n4. There are two smartphones on the right side; one displaying a game character and the other displaying a video feed.\nIn total, there are 4 mobile phones on Page 18.\n\nSumming the counts from both pages: 2 (from Page 16) + 4 (from Page 18) = 6."
+        },
+        {
+          "candidate": 6,
+          "prediction": "5",
+          "analysis": "To answer the question, I examined the provided images for pages 16 and 18 to count the occurrences of mobile phones.\n\nOn Page 16 (Title: 'Value-Added Services: Multi-Faceted Commercialization'), there are two distinct mobile phone images displayed:\n1. On the left side, a phone screen showing a 'Premium membership' promotion with prices like ¥15, ¥45, and ¥148.\n2. In the center, a phone screen showing a live broadcast interface with a virtual idol performance.\n\nOn Page 18 (Title: 'Advertising: Bilibili Is Becoming a Go-To Platform for Advertisers'), there are three distinct mobile phone images displayed:\n1. A phone screen on the left showing the web interface of Bilibili with a Pepsi ad.\n2. A phone screen in the center-left showing 'Customized and innovative native ads' (specifically a KFC ad).\n3. A phone screen on the right showing a game download page for 'Genshin Impact' (or similar game context).\n\nCounting the occurrences: 2 on Page 16 + 3 on Page 18 = 5 total."
+        },
+        {
+          "candidate": 7,
+          "prediction": "6",
+          "analysis": "The question asks for the total count of mobile phone images on pages 16 and 18.\n\n1.  **Page 16 Analysis**: The image shows a slide titled 'Value-Added Services: Multi-Faceted Commercialization'. Looking at the visual content, there are two distinct smartphones illustrated:\n    *   One on the left displaying a 'Premium membership' screen with a TV-headed character.\n    *   One in the center displaying a 'Live broadcasting' screen.\n    *   The icons on the right (Bilibili Comic, Maoer) are square app icons, not mobile phones.\n    *   Count for Page 16: 2.\n\n2.  **Page 18 Analysis**: The image shows a slide titled 'Advertising: Bilibili Is Becoming a Go-To Platform for Advertisers'. The visual content includes:\n    *   One smartphone on the left displaying a Pepsi ad.\n    *   Three smartphones on the right side of the slide:\n        *   One showing a 'native ad' (chicken nuggets).\n        *   One showing a 'performance-based ad' (Genshin Impact).\n        *   One partially visible behind the performance-based ad, showing a red background with anime characters.\n    *   Count for Page 18: 4.\n\n3.  **Total Count**: Summing the counts from both pages: 2 (from page 16) + 4 (from page 18) = 6."
+        },
+        {
+          "candidate": 8,
+          "prediction": "5",
+          "analysis": "1.  **Analyze Page 16**: I examined the image labeled 'Screenshot of page 16'. The slide title is 'Value-Added Services: Multi-Faceted Commercialization'. The visual layout prominently features two smartphone devices in the center of the slide. One shows a 'Premium membership' advertisement screen, and the other displays a 'Live broadcasting' screen. There are also app icons on the right, but they are not mobile phone images. Therefore, there are 2 mobile phone appearances on page 16.\n\n2.  **Analyze Page 18**: I examined the image labeled 'Screenshot of page 18'. The slide title is 'Advertising: Bilibili Is Becoming a Go-To Platform for Advertisers'. The visual layout features three distinct mobile phone devices. The leftmost phone shows 'N-reach brand ads' (Pepsi). The middle phone shows 'Customized and innovative native ads' (KFC and user posts). The rightmost phone shows 'Performance-based ads' with a game interface. Therefore, there are 3 mobile phone appearances on page 18.\n\n3.  **Calculate Total**: Adding the counts from both pages: 2 (from page 16) + 3 (from page 18) = 5."
+        }
+      ],
+      "adjudicator_analysis": "The question asks for the count of mobile phones on pages 16 and 18. \n\n**Page 16 Analysis**: Multiple agents (1, 3, 5, 6, 7, 8) consistently identify exactly two mobile phone images on page 16: one on the left showing 'Premium membership' and one in the center showing 'Live broadcasting'. Agents 2 and 4 incorrectly count three, likely misidentifying app icons or other graphical elements as phones. The consensus of 2 is reliable.\n\n**Page 18 Analysis**: This is the critical differentiator. \n- Agents 1, 6, and 8 count 3 phones. They identify: 1) Left (Pepsi ad), 2) Center (KFC/Native ad), and 3) Right (Genshin Impact/Game). \n- Agents 2, 4, 5, and 7 count 4 or 6 total (implying 4 on page 18). They argue there is an additional phone behind the Genshin Impact phone or misidentify a TV screen as a phone.\n\n**Faithfulness Check**: The prompt instructions explicitly warn against hallucinating content or twisting the question to be answerable when the document doesn't support it. \n- Agents claiming 4 phones on page 18 (Agents 2, 4, 5, 7) describe a 'phone partially visible behind' or a 'TV screen' as a phone. In standard slide layouts for such presentations, a 'stacked' visual often depicts a single device showing a layered interface or a specific ad format, rather than two distinct physical devices unless clearly separated. \n- Agents 1, 6, and 8 describe the right-side visual as a single entity (a phone showing a game download page or video feed). This is the most faithful interpretation of a single illustrative graphic. \n- Agents 5 and 7 make specific errors: Agent 5 identifies a 'TV screen' as a phone (incorrect) and counts 4 phones. Agent 7 claims there are 3 phones on the right side of page 18 (one native, one performance, one behind), totaling 4. This 'phone behind' is likely a hallucination of a background element or a misinterpretation of a single complex graphic.\n\n**Conclusion**: The most faithful and consistent interpretation of the visual evidence, avoiding the hallucination of extra devices, is 2 phones on page 16 and 3 phones on page 18. This leads to a total of 5. Agents 1, 6, and 8 provide this correct count. Agents 2, 4, 5, and 7 overcount due to misinterpretation of the graphics on page 18.",
+      "final_answer": "5",
+      "same_pdf_sha256_as_prior_T057_source_audit": "6371f5760d51eef3ff66d6c4217ed8d3613e30cc59800c262511bc641db8d8c5",
+      "inherited_source_images": [
+        {
+          "page": 16,
+          "source_image_path": "/home/yzx/doct/artifacts/DocLens/data/MMLongBenchDoc/documents/q1-2023-bilibili-inc-investor-presentation/16.jpeg",
+          "prior_source_image_sha256": "5733e99c162bb3562f76f8e8dc91a30a5717d12a17d800aae8f2c88f2b4e7f50",
+          "same_path_as_prior_source_audit": true,
+          "image_hash_not_recomputed_this_repeat_check": true
+        },
+        {
+          "page": 18,
+          "source_image_path": "/home/yzx/doct/artifacts/DocLens/data/MMLongBenchDoc/documents/q1-2023-bilibili-inc-investor-presentation/18.jpeg",
+          "prior_source_image_sha256": "d959409331b93c80a3befd5cbf93e27dfb57f0d5214664307f92aae18f823b4d",
+          "same_path_as_prior_source_audit": true,
+          "image_hash_not_recomputed_this_repeat_check": true
+        }
+      ],
+      "prior_T057_sampler_pages": [
+        16,
+        18
+      ],
+      "prior_T057_predictions": [
+        "6",
+        "5",
+        "5",
+        "7",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "prior_T057_final": "5",
+      "source_facts_reused_from": "research/results/T058/source_failures/review.md",
+      "evidence_scope": "New read of historical trace; source observations and old source/wire audits inherited. No new full wire/image/hash replay.",
+      "observation": {
+        "facts": "Original source p16 has2 phones; p18 has4 including two overlapping on right. Historical candidates5 and7 explicitly enumerate2+4=6.",
+        "difference_from_T057": "Historical predictions5/6/4/6/6/5/6/5 give6 four votes and5 three; T057 predictions6/5/5/7/5/5/5/5 give5 six votes. Both finals5.",
+        "reasoning_detail": "Historical candidates2 and4 also answer6 but via unsupported3+3. Adjudicator rejects the2+4 support by assuming stacked design usually one device; falsely attributes counting the TV to candidate5, whose text explicitly excludes TV.",
+        "unknown": "No intervention shows that restoring pixels or changing verifier selects correctly. This historical run cannot be described as majority5 beating minority6."
+      }
+    },
+    {
+      "sample_id": "mmlb-0898",
+      "doc_id": "mi_phone.pdf",
+      "question": "What are the last four example websites in the figure of Page 29",
+      "historical_method": "T048 B_doclens on original160 cohort",
+      "standing_score": 0,
+      "standing_prediction": "Not answerable",
+      "standing_reference": "['Vimeo', 'Linkedin', 'Google+', 'Wikipedia']",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/B_doclens/mmlb-0898.json",
+      "trace_sha256": "e534f237db4cd1a703be4770a34aafa086da31416e932a13153875949ac9775b",
+      "generation_source": "reference_reuse",
+      "historical_request_ids": [
+        "05f6b5653e96496ab96317fa2063f491",
+        "f469957db69b449ba9495766bdc283de",
+        "8dab245a2bd9486a9fef25515a2c26a4"
+      ],
+      "selected_pages": [
+        25,
+        29
+      ],
+      "sampler_pages": [
+        25,
+        29
+      ],
+      "stage_calls": [
+        {
+          "attempts": 1,
+          "candidate_num": 8,
+          "image_count": 30,
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "stage": "PageNavigator",
+          "stage_id": "doclens/000/PageNavigator",
+          "temperature": 0.7
+        },
+        {
+          "attempts": 1,
+          "candidate_num": 8,
+          "image_count": 5,
+          "pages": [
+            25,
+            29
+          ],
+          "stage": "AnswerSampler",
+          "stage_id": "doclens/001/AnswerSampler",
+          "temperature": 0.7
+        },
+        {
+          "attempts": 1,
+          "candidate_num": 1,
+          "image_count": 0,
+          "pages": [],
+          "stage": "Adjudicator",
+          "stage_id": "doclens/002/Adjudicator",
+          "temperature": 0
+        }
+      ],
+      "nav_candidates": [
+        {
+          "candidate": 1,
+          "pages": "[]",
+          "prediction": "The provided document does not contain the page with printed page number 29 listing example websites. Page 29 in the document contains three images of people and events but no text or list of websites."
+        },
+        {
+          "candidate": 2,
+          "pages": "[]",
+          "prediction": "The requested information about the last four example websites is not available on the page with the printed page number 29, as the page contains only image placeholders and no text."
+        },
+        {
+          "candidate": 3,
+          "pages": "[25]",
+          "prediction": "www.nyu.edu/steinhardt, www.nyu.edu/nyad, www.nyu.edu/nyu-tandon, www.nyu.edu/poly"
+        },
+        {
+          "candidate": 4,
+          "pages": "[29]",
+          "prediction": "The provided image for page 29 does not contain any example websites. The page features a collage of four photographs (a person with a cup, a band, two women, and a group of students) but lacks any text or figures listing websites."
+        },
+        {
+          "candidate": 5,
+          "pages": "[29]",
+          "prediction": "There are no example websites in the figure on page 29. The page contains only four photographs of people and events: a person wearing an NYU shirt, a band performing on stage, a person blowing a bubble with gum, and a group of people posing for a photo."
+        },
+        {
+          "candidate": 6,
+          "pages": "[]",
+          "prediction": "The provided document does not contain a figure on page 29 or any other page that lists example websites."
+        },
+        {
+          "candidate": 7,
+          "pages": "[29]",
+          "prediction": "There are no example websites listed on the page with the printed page number 29. The page contains a collage of images but no text or figure listing websites."
+        },
+        {
+          "candidate": 8,
+          "pages": "[]",
+          "prediction": "The figure on page 29 does not contain any websites."
+        }
+      ],
+      "answer_candidates": [
+        {
+          "candidate": 1,
+          "prediction": "Not answerable",
+          "analysis": "The user is asking for the 'last four example websites' from a figure on page 29. I have examined the provided content for page 29. The page consists of a collage of four images: a close-up of a person wearing an 'NYU' shirt, a band performing on stage, two women laughing, and a group of people standing in a street. None of these images display any text, lists, or figures containing website URLs or example websites. Therefore, the requested information is not present in the provided document pages."
+        },
+        {
+          "candidate": 2,
+          "prediction": "Not answerable",
+          "analysis": "I examined page 29, which contains a collage of four images. These images depict a person wearing an 'NYU' shirt, a band performing on stage, two women (one blowing a bubble wand), and a group of young adults posing for a photo outdoors. The content of these images is purely visual and narrative, showcasing campus life and events. There are no website URLs, links, or any textual references to websites present on this page or in the zoomed-in figures."
+        },
+        {
+          "candidate": 3,
+          "prediction": "Not answerable",
+          "analysis": "The user is asking for the names of the last four example websites shown in a figure on the page with the printed page number 29. I reviewed the provided images for page 29. The page contains a collage of four distinct images: a person wearing an 'NYU' shirt, a band performing on stage, two women, and a group of students. However, after carefully examining all images and zoomed-in figures on this page, there is no figure containing a list or grid of example websites. The content consists entirely of photographs of people and events."
+        },
+        {
+          "candidate": 4,
+          "prediction": "Not answerable",
+          "analysis": "I examined page 29, which contains a collage of four images: a person in an NYU shirt, a band performing on stage, two women laughing (one blowing a bubble), and a group of women posing outdoors. None of these images are websites, nor are they arranged in a list of examples. The question asks for 'example websites,' but the visual content on this page does not contain any websites."
+        },
+        {
+          "candidate": 5,
+          "prediction": "Not answerable",
+          "analysis": "The user is asking for the last four example websites shown in a figure on page 29. Upon reviewing the provided images and markdown text for page 29, the content consists of a collage of five photographs. These images depict a person in an 'NYU' sweatshirt, a band performing on stage, two young women blowing bubbles, and a large group of people posing outdoors. There are no figures containing lists of websites on this page, nor is there any textual information about example websites. Therefore, the information required to answer the question is not present in the provided document."
+        },
+        {
+          "candidate": 6,
+          "prediction": "Not answerable",
+          "analysis": "I examined the provided pages, specifically page 29. The page displays a collage of four images: a person in an NYU shirt, a band performing on stage, two women blowing bubbles, and a large group of people posing outdoors. None of these images contain a list of websites. Furthermore, there is no textual content on page 29 that lists example websites. The user's request for 'the last four example websites' cannot be fulfilled with the provided information."
+        },
+        {
+          "candidate": 7,
+          "prediction": "Not answerable",
+          "analysis": "I examined the provided images for the page with the printed page number 29. This page contains a collage of four distinct photos: a person wearing a shirt with 'NYU' on it, a band performing on stage, two women smiling (one blowing a bubble), and a large group of people posing for a photo. I searched for any text, website URLs, or figures that might list example websites. However, the page consists entirely of these photographs and contains no text or figures listing website addresses. Therefore, the information requested is not present in the provided document pages."
+        },
+        {
+          "candidate": 8,
+          "prediction": "Not answerable",
+          "analysis": "The user is asking for the content of the last four example websites shown in the figure on page 29. I have examined the provided image of page 29. The page displays a collage of four distinct photos: a close-up of a shirt with 'NYU', a band performing on stage, two women, and a group of people outdoors. None of these images, nor any accompanying text on the page, contain websites or URLs. Therefore, the information requested is not present in the document."
+        }
+      ],
+      "adjudicator_analysis": "All eight agents correctly identified that the provided content for page 29 consists solely of a collage of four photographs (depicting an NYU shirt, a band, two women, and a group of people) and contains no text, lists, or figures related to websites. The question specifically asks for 'example websites' from a figure on this page. Since the visual evidence on page 29 does not include any websites, it is factually impossible to answer the question based on the provided document. All agents reached the correct conclusion of 'Not answerable' by accurately describing the visual content and noting the absence of the requested information. There is no disagreement among the agents, and no hallucinated answers were provided.",
+      "final_answer": "Not answerable",
+      "same_pdf_sha256_as_prior_T057_source_audit": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+      "inherited_source_images": [
+        {
+          "page": 29,
+          "source_image_path": "/home/yzx/doct/artifacts/DocLens/data/MMLongBenchDoc/documents/mi_phone/29.jpeg",
+          "prior_source_image_sha256": "991a8ed6292625a2d3c4f30dcf788386da1193a0f151f986a121b8b04912630a",
+          "same_path_as_prior_source_audit": true,
+          "image_hash_not_recomputed_this_repeat_check": true
+        }
+      ],
+      "prior_T057_sampler_pages": [
+        1,
+        29
+      ],
+      "prior_T057_predictions": [
+        "Not answerable",
+        "Not answerable",
+        "Not answerable",
+        "Not answerable",
+        "Not answerable",
+        "Not answerable",
+        "Not answerable",
+        "Not answerable"
+      ],
+      "prior_T057_final": "Not answerable",
+      "source_facts_reused_from": "research/results/T058/source_failures/review.md",
+      "evidence_scope": "New read of historical trace; source observations and old source/wire audits inherited. No new full wire/image/hash replay.",
+      "observation": {
+        "facts": "Historical sampler receives25/29, all8 candidates describe NYU photos on29 and refuse; finalNA.",
+        "difference_from_T057": "T057 sampler pages1/29; same finalNA and shared mislabeled original PDF. Historical navigator candidate3 fabricatesNYU URLs but final sampler does not retain them.",
+        "resource_alert": "T022 established localmi_phone.pdf is byte-identical toNYU_graduate.pdf and differs from retained HF pointer metadata. Resource identity anomaly; not clean method failure.",
+        "unknown": "Original intendedmi_phone source is not recovered/replaced; no original prediction or standing label changed."
+      }
+    }
+  ]
+}

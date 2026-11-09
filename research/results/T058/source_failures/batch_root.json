@@ -1,0 +1,328 @@
+{
+  "status": "nine_case_localized_source_trace_review_no_regrading",
+  "cases": [
+    {
+      "sample_id": "mmlb-0069",
+      "question": "In figure 4, which nodes are retrieved by RAPTOR for both questions?",
+      "doc_id": "2401.18059v1.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2401.18059v1.pdf",
+      "pdf_sha256_inherited": "01319e2e6e6ecfd504ee1bbda41d023f9e060bd3505ab3c161baa1d6d696cf75",
+      "selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "prediction": "None",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0069.json",
+      "trace_sha256": "5891a0d5c884fdb7c4127bbb029e11b571d30166864a8081333334a574e29543",
+      "standing_score": 0,
+      "source_pages_checked": [
+        2,
+        7
+      ],
+      "source_observation": "PDF物理p7 Figure4图例区分RAPTOR的橙/紫边框与DPR箭头；16、19、25节点均有橙紫双边框。裁决引用的11/15与16/17/18/19集合未忠实反映双边框。导航/QA记录含全部23页，但未对每张实际wire图重验。",
+      "narrow_diagnosis": "视觉标记/图例与集合交集读取；最终裁决又选择了空交集解释。不能仅靠最终选错断言一个已完整正确候选被丢弃。",
+      "limits": "Figure4在原PDF物理p7，一些候选自报p8；不要把候选页号当真实来源索引。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/2401.18059v1.pdf.p7.png",
+          "sha256": "6aa0ad54ba39f0074637cc072e6a78f04993fd17c22ad8f49f5e7b160983fa95"
+        }
+      ],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0073",
+      "question": "In Figure 1's demonstration, what are the color of the nodes that appear in all three clusters?",
+      "doc_id": "2401.18059v1.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2401.18059v1.pdf",
+      "pdf_sha256_inherited": "01319e2e6e6ecfd504ee1bbda41d023f9e060bd3505ab3c161baa1d6d696cf75",
+      "selected_pages": [
+        2
+      ],
+      "prediction": "There are no nodes that appear in all three clusters.",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0073.json",
+      "trace_sha256": "e0c128027d328039898d943c44719f4e5013ba3d3eec14476b76f0b27e8d42a3",
+      "standing_score": 0,
+      "source_pages_checked": [
+        2
+      ],
+      "source_observation": "p2三组可见节点标签为{3,5}、{1,4,5}、{2,3}，没有一个节点同时属于三组。模型最终回答没有共同节点；原参考为Not answerable。",
+      "narrow_diagnosis": "空集合/错误前提与NA响应口径问题；不能据原0分就称模型未看清图。",
+      "limits": "不更改standing分，也不将人工集合检查作为新的QA判分。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/2401.18059v1.pdf.p2.png",
+          "sha256": "bb4244d5d1b5ba7ae43da332c2f3ee6b775631a13c42f27d22a078535b8b6c35"
+        }
+      ],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0282",
+      "question": "How many numbers with purple color are mentioned in the example figure of question-guidue reasoning?",
+      "doc_id": "2310.07609v1.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2310.07609v1.pdf",
+      "pdf_sha256_inherited": "d42888b4f18c3838dddf1d72e977fb500fea77354246b2f8d1c0a62f92b46bd2",
+      "selected_pages": [
+        1
+      ],
+      "prediction": "0",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0282.json",
+      "trace_sha256": "e51f982704a0d343bafab75f51a329d716cc297d2c15adf916f478025dfb001c",
+      "standing_score": 0,
+      "source_pages_checked": [
+        1
+      ],
+      "source_observation": "p1 question-guided figure的数值2,212和1,000呈蓝色，页内并未观察到题目要求的紫色数值。8候选在0/2/3间分歧，裁决答0；原参考为Not answerable。",
+      "narrow_diagnosis": "颜色核查及不存在对象的0/NA口径；不是已证漏检某个紫色数值。",
+      "limits": "只检查目标图及可见页面，不把不存在紫色与无能力确定混为一谈。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/2310.07609v1.pdf.p1.png",
+          "sha256": "626f54fc924a3a3cddb973d571e4107137aa5d4f49d3f5ef9388dee5ae0db898"
+        }
+      ],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0297",
+      "question": "How many green and grey rectangles in the first figure of the paper? Please list the numbers in the list format by descending order. e.g., [\"2\",\"1\"]",
+      "doc_id": "2305.13186v3.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2305.13186v3.pdf",
+      "pdf_sha256_inherited": "84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac",
+      "selected_pages": [
+        2
+      ],
+      "prediction": "[\"6\", \"5\"]",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0297.json",
+      "trace_sha256": "b75f120d1771caa0e55ea21706d670c08e763f92ce9d689edb868bd0d3492222",
+      "standing_score": 0,
+      "source_pages_checked": [
+        2
+      ],
+      "source_observation": "p2 Figure1有绿色表格、不同颜色的claim框、灰色数值/知识框及绿色Fact checker框；裁决把灰色数值框和closed-domain背景都描述为绿色，并扩充计数。第8候选字面给出与原参考相同的[3,1]，最终选[6,5]。",
+      "narrow_diagnosis": "局部颜色/矩形计数及无源裁决误叙述；有原参考匹配候选被舍弃的轨迹证据。",
+      "limits": "表格header/body和嵌套框的计数粒度仍可能歧义；本次不认证原参考是唯一合法计数，不另打准确率。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/2305.13186v3.pdf.p2.png",
+          "sha256": "323c3376d2cd9f0b5f3ff8ba6e4ac8480089283b4da8dc76945fd452fef09f36"
+        }
+      ],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "question": "How many figures are there in the Appendix in the paper? Please write down the answer into int format.",
+      "doc_id": "2305.13186v3.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2305.13186v3.pdf",
+      "pdf_sha256_inherited": "84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac",
+      "selected_pages": [
+        3,
+        7,
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "prediction": "4",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/B_doclens/mmlb-0304.json",
+      "trace_sha256": "ca0667bf21eb17222ff5d2e239992c01535231bf882d6789183754371a42e99b",
+      "standing_score": 0,
+      "source_pages_checked": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "source_observation": "PDF p13开始A节，p14继续E/F/G，正文p8还明确称Appendix F/G；末尾Figure5至14的实际caption分布p15/16/17/22-27，十个编号。第4/5候选给10，裁决却称E-G为主文而只数A-D的Figure5-8，答4。记录QA页包含全部这些caption页。",
+      "narrow_diagnosis": "附录边界/章节范围被裁决错误缩小；不是从候选记录看不到后六个图。",
+      "limits": "caption和章节native文字与p14原图已查；不是对37个实际图片块全做字节审计。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/2305.13186v3.pdf.p14.png",
+          "sha256": "f71075212cd8cd7d6d52859cb2364a65f531abbc5eb6f6c6dd70726570b89e03"
+        }
+      ],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0852",
+      "question": "List all the PM health effects that increse by more than 35% in India and Thailand.",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "pdf_sha256_inherited": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+      "selected_pages": [],
+      "prediction": "",
+      "execution_status": "failed",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/B_doclens/mmlb-0852.json",
+      "trace_sha256": "2ece95a571575dbd9bbfe95590479b89d7260c330b694c4204508f6a061d2467",
+      "standing_score": 0,
+      "source_pages_checked": [
+        1
+      ],
+      "source_observation": "保留trace明确HTTP400 At most256 images。既有T045诊断已重建196整页+169crop=365图，导航全空触发原生全页fallback。T022另记录dr-vorappt源身份异常，V2也列corpus_defect。",
+      "narrow_diagnosis": "已知图像上限工程失败，叠加文件身份异常；没有可供评估阅读能力的成功AnswerSampler输出。",
+      "limits": "本次复用既有925图检查而非重做全部wire/PDF审计；不将实际400解释为模型推理错误。",
+      "source_images_viewed": [],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0892",
+      "question": "According to the overview section, list the buttons of Mi phones",
+      "doc_id": "mi_phone.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/mi_phone.pdf",
+      "pdf_sha256_inherited": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+      "selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "prediction": "Not answerable",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T045/traces/B_doclens/mmlb-0892.json",
+      "trace_sha256": "2a46de14c30a33dae032ad7effa4f1aff16fd43e3037ac1fe802375ae7a8ef37",
+      "standing_score": 0,
+      "source_pages_checked": [
+        1
+      ],
+      "source_observation": "当前mi_phone.pdf native首页为GUIDE TO FIRST-YEAR LIVING，30页均为NYU住宿材料。8候选一致指出NYU与手机按钮无关并拒答；T022先前已认证mi_phone与NYU_graduate文件相同的本地资源异常。",
+      "narrow_diagnosis": "源文件身份异常；不能把没有Mi手机内容的输入归为算法未找出按钮。",
+      "limits": "本次不修源/重跑/改分；来源身份需在未来实验中先解决并保留旧实验版本。",
+      "source_images_viewed": [],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0923",
+      "question": "Compared to October 2018,  the proportion of Democrats who support automatically registering all eligible citizens to vote decreases.",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/PP_2021.04.22_voting-access_REPORT.pdf",
+      "pdf_sha256_inherited": "192f585da0105856e0b56f286049fa5a23ae36b81bf54ae87ed2bb08b6f9778f",
+      "selected_pages": [
+        4,
+        5,
+        6,
+        10,
+        11
+      ],
+      "prediction": "False",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0923.json",
+      "trace_sha256": "6828c12da94bd87948c4e96d57ed8e4bb8b2c2a7226e62a4d4a2f06116734c06",
+      "standing_score": 0,
+      "source_pages_checked": [
+        10
+      ],
+      "source_observation": "p10正文和图均写民主党支持率78%(2018)→82%(2021)，与问题所断言的decreases相反。8候选答False，参考却是NA；第三方V2也记录should_be_answerable。",
+      "narrow_diagnosis": "反驳错误前提与基准NA之间的响应/标注语义边界；没有本例读数方向错误的来源证据。",
+      "limits": "第三方修订仅是复核线索，不替代standing evaluator或原分。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/PP_2021.04.22_voting-access_REPORT.pdf.p10.png",
+          "sha256": "9b86f032b7d9d30642b28a803466db20038d251a2c1f3f7be9a6421446994569"
+        }
+      ],
+      "new_judgment": null
+    },
+    {
+      "sample_id": "mmlb-0978",
+      "question": "There are four different rungs for the ladder of causation",
+      "doc_id": "2312.04350v3.pdf",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2312.04350v3.pdf",
+      "pdf_sha256_inherited": "6020ba90c4f16fb632cae4f698e565b25f713a58f13ebbdbd330ca5943b2fc24",
+      "selected_pages": [
+        1,
+        3,
+        23
+      ],
+      "prediction": "False",
+      "execution_status": "success",
+      "trace_path": "/home/yzx/doct/artifacts/T048/traces/B_doclens/mmlb-0978.json",
+      "trace_sha256": "3a4c18efb46ef8def0b17eceed9e98744f94ba5e607462666c944492738ddf99",
+      "standing_score": 0,
+      "source_pages_checked": [
+        3
+      ],
+      "source_observation": "p3显式写three distinct rungs并列Seeing/Doing/Imagining；p23 Figure7 caption也写three。问题断言four，7候选False/1候选No，原参考NA。",
+      "narrow_diagnosis": "错误前提应反驳还是拒答的任务约定；不能称模型没有读懂three。",
+      "limits": "不把来源反驳直接改成新正确分，原NA标签保留。",
+      "source_images_viewed": [
+        {
+          "path": "/home/yzx/doct/artifacts/T058/source_root/2312.04350v3.pdf.p3.png",
+          "sha256": "6ce68911b6227fb1955fc0673f092bd7ffcc1d913498b7f1e320b5091e748e64"
+        }
+      ],
+      "new_judgment": null
+    }
+  ],
+  "model_calls": 0,
+  "judge_calls": 0,
+  "limits": "Localized source observations and inherited integrity receipts; not independent full-document causal certification."
+}

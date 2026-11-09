@@ -1,0 +1,94 @@
+{
+  "T057": {
+    "distinct_pdf": true,
+    "n": 24,
+    "plan_path": "research/results/T057/plan.json"
+  },
+  "formal160": {
+    "T051_service_configuration_difference": "gpu-memory-utilization 0.54 versus original 0.70; new service process",
+    "context_tokens": {
+      "T045": 131072,
+      "T051": 131072
+    },
+    "controls": "All nine outputs matched by sample ID, PDF SHA, split, final prediction and recorded standing-judge contract.",
+    "n": 160,
+    "pdf_clusters": 69,
+    "plan_paths": [
+      "research/results/T045/plan.json",
+      "research/results/T051/plan.json"
+    ]
+  },
+  "full1091": {
+    "T029_config": {
+      "artifact_dir": "/home/yzx/doct/artifacts/T029",
+      "candidate_cache_paths_by_level": {
+        "0": "/home/yzx/doct/mpdoc-lab/research/results/T029/official_actual_candidates.json",
+        "1": "/home/yzx/doct/mpdoc-lab/research/results/T029/local_actual_candidates.json"
+      },
+      "canonical_png": true,
+      "context": 131072,
+      "docmemo_resources": "/home/yzx/doct/mpdoc-lab/research/results/T029/docmemo_resources.json",
+      "docmemo_source": "/home/yzx/doct/artifacts/DocMemo",
+      "endpoints_by_gpu": {
+        "1": "http://127.0.0.1:8051/v1",
+        "2": "http://127.0.0.1:8052/v1"
+      },
+      "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21",
+      "image_policy": "Lossless canonical RGB PNG; preserve decoded pixels and geometry, record original/canonical/pixel hashes; no cross-replica or cross-GPU response reuse",
+      "judge": {
+        "add_notanswerable": true,
+        "max_tokens": 512,
+        "model": "gpt-6-luna",
+        "temperature": 0
+      },
+      "max_call_retries": 1,
+      "max_iter": 2,
+      "max_new_judge_requests": 32000,
+      "max_physical_calls": 40000,
+      "max_rounds": 2,
+      "max_tokens": 16384,
+      "model": "docmemo-model",
+      "native_thinking": false,
+      "new_judge_limit": 32000,
+      "qa_prompt": "prompts/doc_qa_prompt.txt",
+      "repeats": [
+        1,
+        2,
+        3
+      ],
+      "retrieval_prompt": "prompts/page_retrieval_prompt.txt",
+      "seed_base": 20261029,
+      "seed_stride": 0,
+      "single_gpu_seconds": 172800,
+      "summary_dirs_by_level": {
+        "0": "/home/yzx/doct/artifacts/SimpleDoc/outputs/qwen35_9b/summaries",
+        "1": "/home/yzx/doct/artifacts/mmlb/qwen35_9b/summaries"
+      },
+      "workers_per_gpu": 4
+    },
+    "T053_generation": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "n": 1,
+      "repetition_penalty": 1.05,
+      "stream": false,
+      "temperature": 0.1,
+      "top_p": 0.001
+    },
+    "T053_service_identity": {
+      "pid": 815890,
+      "proc_start_ticks": 388420795,
+      "service_ready_sha256": "4ca471f519a3ef809573452eed5f8c16f79056aa134a5e2bfd453b216376c104"
+    },
+    "n": 1091,
+    "pdf_clusters": 132,
+    "published_final_T029_audit_passed": true,
+    "source_identity": "Exact question/doc_id matching plus T029 resource-manifest PDF SHA equals T053 public/result SHA."
+  },
+  "limitations": "Recorded identities and prior audit receipts were checked; large images/PDF/wire bytes were not redundantly reread.",
+  "model_and_judge": "Qwen3.5-9B and standing gpt-6-luna / unchanged evaluator; inherited labels",
+  "no_models_or_APIs": true,
+  "no_new_accuracy_judgments": true,
+  "no_raw_reference_answers_exported": true
+}

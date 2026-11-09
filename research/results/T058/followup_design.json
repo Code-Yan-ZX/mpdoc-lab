@@ -1,0 +1,45 @@
+{
+  "status": "design_only_not_frozen_or_executed",
+  "model": "original Qwen3.5-9B BF16",
+  "base_method": "DocLens local adaptation; first fix and explicitly account for engineering failures",
+  "research_question": "Can source-grounded, query-dependent checking distinguish a witnessed fact from unobserved scope and improve final decisions under matched visual and model budgets?",
+  "candidate_modules": [
+    "Select a local source observation that can resolve competing factual claims, with physical page/region provenance.",
+    "Track question-relevant scope that remains unchecked; do not treat missing observations as contradiction or completeness."
+  ],
+  "required_controls": [
+    "Original text-only adjudication",
+    "Direct source-image adjudication",
+    "Ordinary source reread or additional retrieval under the same total model/visual budget",
+    "VideoHV-style hypothesis verification adaptation",
+    "For all/count/list: full-scope low-resolution scan, ordinary enumeration, and random remaining-scope audit"
+  ],
+  "necessary_budget_accounting": [
+    "All inherited navigation/sampling calls and candidates",
+    "New planning, verification, OCR and final decision calls",
+    "Actual image area, tokens, generated candidates, failures and latency, not HTTP count alone"
+  ],
+  "selection_rule_constraints": [
+    "Trigger using question and observable candidate/source states, never ground truth or old score.",
+    "Retain agreement and ordinary protection cases; agreement does not certify correctness.",
+    "Separate PDF/content near-duplicates across train/calibration/confirmation.",
+    "Historical160/1091 are development data; a new PDF set is needed for a generalization claim."
+  ],
+  "mechanism_controls": [
+    "Hold source fixed while duplicating or reordering candidate reports.",
+    "Change or remove a verified disputed source region and check if the decision follows actual evidence.",
+    "Do not certify full visual recall merely because all pages were visited."
+  ],
+  "novelty_limits": [
+    "Hypothesis verification, condition checking, provenance deduplication and statistical stopping all have close prior art.",
+    "A prompt, a new name or giving the adjudicator images alone is not established algorithmic novelty.",
+    "T055/T056/T051 negative recipes are not silently restarted."
+  ],
+  "evaluation": "Unchanged standing gpt-6-luna evaluator with explicit add_notanswerable; source audits are not grades.",
+  "scientific_budget_and_deadline": null,
+  "dataset_or_thresholds_frozen": false,
+  "new_QA_calls": 0,
+  "new_judge_calls": 0,
+  "new_training_runs": 0,
+  "GPU_services_started": 0
+}
