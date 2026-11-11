@@ -145,6 +145,18 @@ def do_audit():
     rindex=index(jsonl(OUT/'results.jsonl'),lambda r:(r['sample_id'],r['arm']))
     lindex=index(jsonl(OUT/'judgments.jsonl'),lambda r:(r['sample_id'],r['arm']))
     if set(rindex)!=expected or set(lindex)!=expected:raise Incomplete('Missing or extra result/label identities')
+    gate=load(OUT/'interface_gate.json')
+    need(gate.get('plan_sha256')==ph and gate.get('passed') is True and gate.get('judge_scores_read') is False
+         and gate.get('physical_http_received')==10 and gate.get('required')==5,'Interface gate identity or scope differs')
+    checks=gate.get('checks'); need(isinstance(checks,list) and len(checks)==6,'Incomplete interface gate checks')
+    want_interface={(sid,arm) for sid in plan['samples']['interface'] for arm in ('B','C','D')}
+    need({(x.get('sample_id'),x.get('arm')) for x in checks}==want_interface,'Interface gate case identities differ')
+    for check in checks:
+        result=rindex[check['sample_id'],check['arm']]
+        need(check.get('status')==result.get('execution_status') and check.get('final_request_id')==result.get('final_request_id'),
+             'Interface gate result differs')
+    need(gate.get('valid_final')==sum(x.get('status')=='success' for x in checks) and gate['valid_final']>=5,
+         'Interface gate threshold differs')
     gs,ge=pair_journal(OUT/'generation_requests.jsonl',ph)
     if len(gs)!=130: raise Incomplete('Expected 130 settled generation calls')
     bystage=index(gs.values(),lambda s:(s['sample_id'],s['arm'],s['stage']))
