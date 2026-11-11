@@ -79,7 +79,9 @@ def main():
             state.update(owner_exit_code=owner.poll(),owner_stopped_unix=time.time());save(state)
     if error is not None: return 1
     released=ART/'services/reader/server_released.json'
-    if owner is None or owner.poll() is None or not released.is_file():
+    release = json.loads(released.read_text()) if released.is_file() else {}
+    if (owner is None or owner.poll() is None or release.get('released') is not True
+            or release.get('plan_sha256') != ph):
         state.update(stage='release_unconfirmed',error={'message':'Owned server release not confirmed'});save(state);return 1
     try:
         run_command('judge',[PY,'-m','src.t059.judge','--plan',str(PLAN),'--reference',
