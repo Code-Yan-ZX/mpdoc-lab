@@ -61,6 +61,9 @@ def analyze():
                 'prompt JSON rather than prior vLLM grammar-constrained output',
                 '10 simultaneous hypotheses; report all without selecting the best as confirmed',
                 'baseline adapters have different call counts; use matched intervention controls for attribution'])
+    if plan.get('diagnostic_parent_closeout_path'):
+        from pathlib import Path
+        summary['prior_technical_attempts']=json.loads(Path(plan['diagnostic_parent_closeout_path']).read_text())
     case_strata={}
     for c in cases:
         t=truth[c['sample_id']]['input']
@@ -118,6 +121,7 @@ def analyze():
         '', '所有样本均为已历史曝光的MMLongBench开发数据。没有以旧正确性选题；十项探索同时报告，未进行外部确认。',
         '机器迁移使原Python环境与评测凭据缺失；本批使用新建隔离环境与Transformers SDPA，和旧vLLM性能/格式有差异。',
         '原T060因按48GB卡等待实际24GB资源而到期，无GPU QA/训练；本轮不覆盖或重命名其结果。',
+        'T061首版本9次HTTP400、0正式结果，两个服务均释放；R2仅修复多模态消息格式/HTTP错误分类及启动代理，算法/提示/成员不变。首版本成本和原wire保留，见results/T061/diagnostic_closeout.json；本表R2结果位于results/T061_r2。',
         '程序引用匹配只证明字面出现，不能证明语义、完整枚举或条件适用。计数和计算的错误会按原裁判保留。'])
     (ROOT/'research/reports/T061_report.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps(dict(complete=summary['complete'],results=len(results),labels=len(labels))))

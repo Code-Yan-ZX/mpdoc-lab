@@ -14,6 +14,33 @@ import time
 import uuid
 
 
+def normalize_messages(messages):
+    """Normalize every role to the content-block protocol the processor expects."""
+    from PIL import Image
+    result = []
+    for msg in messages:
+        content = msg.get('content', '')
+        if isinstance(content, str):
+            result.append({'role':msg['role'], 'content':[{'type':'text','text':content}]})
+            continue
+        parts = []
+        for part in content:
+            kind = part.get('type')
+            if kind == 'text':
+                parts.append({'type':'text','text':part['text']})
+            elif kind == 'image_url':
+                url = part['image_url']['url']
+                if not url.startswith('data:image/') or ';base64,' not in url:
+                    raise ValueError('Only inline base64 document images are accepted')
+                data = base64.b64decode(url.split(';base64,', 1)[1], validate=True)
+                image = Image.open(io.BytesIO(data)).convert('RGB')
+                parts.append({'type':'image','image':image})
+            else:
+                raise ValueError('Unsupported content type: '+str(kind))
+        result.append({'role':msg['role'],'content':parts})
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', required=True)
@@ -23,7 +50,6 @@ def main():
     args = parser.parse_args()
     import torch
     from fastapi import FastAPI, HTTPException
-    from PIL import Image
     import transformers
     from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
     import uvicorn
@@ -47,27 +73,6 @@ def main():
         return {'object':'list','data':[{'id':args.model_alias,'object':'model',
             'root':args.model,'max_model_len':args.max_model_len,'backend':'transformers_sdpa'}]}
 
-    def convert(messages):
-        result = []
-        for msg in messages:
-            content = msg.get('content', '')
-            if isinstance(content, str):
-                result.append({'role':msg['role'],'content':content}); continue
-            parts = []
-            for part in content:
-                kind = part.get('type')
-                if kind == 'text': parts.append({'type':'text','text':part['text']})
-                elif kind == 'image_url':
-                    url = part['image_url']['url']
-                    if not url.startswith('data:image/') or ';base64,' not in url:
-                        raise ValueError('Only inline base64 document images are accepted')
-                    data = base64.b64decode(url.split(';base64,', 1)[1], validate=True)
-                    image = Image.open(io.BytesIO(data)).convert('RGB')
-                    parts.append({'type':'image','image':image})
-                else: raise ValueError('Unsupported content type: '+str(kind))
-            result.append({'role':msg['role'],'content':parts})
-        return result
-
     @app.post('/v1/chat/completions')
     def completion(body: dict):
         if body.get('model') != args.model_alias:
@@ -77,7 +82,7 @@ def main():
         with lock:
             try:
                 started = time.monotonic()
-                messages = convert(body['messages'])
+                messages = normalize_messages(body['messages'])
                 inputs = processor.apply_chat_template(messages, tokenize=True,
                     add_generation_prompt=True, return_dict=True, return_tensors='pt',
                     enable_thinking=False)

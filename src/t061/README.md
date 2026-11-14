@@ -16,13 +16,19 @@ Paths:
 
 - `research/protocols/T061_ten_ideas.md`: hypotheses, source attribution,
   budget/control identities, preregistered selection and limitations.
-- `research/results/T061/controller_state.json`: actual running stage.
-- `research/results/T061/results.jsonl`: per-case answers and logical usage.
-- `research/results/T061/generation_requests.jsonl`: physical HTTP ledger.
-- `research/results/T061/summary.json`: mechanically recomputable results.
+- `research/results/T061_r2/controller_state.json`: actual running stage.
+- `research/results/T061_r2/results.jsonl`: per-case answers and logical usage.
+- `research/results/T061_r2/generation_requests.jsonl`: physical HTTP ledger.
+- `research/results/T061_r2/summary.json`: mechanically recomputable results.
 - `research/reports/T061_report.md`: generated score/status table.
-- `artifacts/T061`: environment, source PDF renders/crops, raw request/response
+- `artifacts/T061_r2`: source PDF renders/crops, raw request/response
   gzip files, model verification and private evaluation truth.
+
+The environment remains in `artifacts/T061/env`. Original `T061` outputs are
+preserved diagnostics: nine HTTP400 interface requests, zero formal results,
+and two released service owners. R2 fixes message content normalization and
+local proxy handling; all 26 public cases are byte-for-byte equal as objects,
+and algorithm prompts and seed remain unchanged.
 
 The default judge credential path is `artifacts/secrets/gpt41_key`; an existing
 file can instead be selected with `T061_JUDGE_KEY_FILE`. Never commit credentials.

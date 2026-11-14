@@ -98,8 +98,12 @@ def freeze():
     verification=ART/'model_verification.json'
     if not verification.is_file():raise FileNotFoundError('Model migration SHA verification must precede freeze')
     manifest[str(verification)]=sha(verification)
+    prior_closeout=ROOT/'research/results/T061/diagnostic_closeout.json'
+    manifest[str(prior_closeout)]=sha(prior_closeout)
     now=time.time()
-    save(PLAN,dict(experiment='T061',schema=1,seed=SEED,created_unix=now,deadline_unix=now+24*3600,
+    save(PLAN,dict(experiment='T061',revision=2,diagnostic_parent_plan_sha256='378de9deaddd3c8bd877f8938a247a4cbd5616e49c2e2a888c3d291329bf3568',
+        diagnostic_parent_closeout_path=str(prior_closeout),
+        schema=1,seed=SEED,created_unix=now,deadline_unix=now+24*3600,
         judge_deadline_unix=now+24*3600,service_seconds=20*3600,startup_seconds=1800,
         public_cases_path=str(ART/'public_cases.jsonl'),truth_path=str(ART/'private/truth.jsonl'),
         manifest=manifest,private_manifest=selection['private_manifest'],pairs=PAIRS,

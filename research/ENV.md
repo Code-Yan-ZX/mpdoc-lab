@@ -1,5 +1,26 @@
 # ENV.md — Server reference (filled by T000, 2026-09-28)
 
+## Current migrated host (T061, 2026-11-13; supersedes old hardware/environment entries)
+
+- Workspace `/home/yzx/doct/mpdoc-lab` links to `/DataDisk2/yzx/doct/mpdoc-lab`;
+  artifacts similarly link to `/DataDisk2/yzx/doct/artifacts`.
+- Actual GPUs: **4 × RTX 4090, 24564 MiB each**, driver 535.261.
+  GPU0/3 were idle; unrelated workloads occupy about16GB on GPU1/2.
+- Old T057/mpdoc virtualenvs and `artifacts/secrets` were **not migrated**.
+  Do not rerun old 48GB resource queues on this host: their thresholds cannot fit.
+- T061 isolated Python: `/home/yzx/doct/artifacts/T061/env/bin/python`, Python3.12;
+  Transformers5.3.0 and Torch2.5.1 CUDA12.1, single-GPU SDPA inference.
+  Its finite owner binds GPU0/localhost8061; `src.t061.runtime status` reads ownership.
+- Model Qwen3.5-9B: all17 files/4 weight shards matched the original SHA inventory;
+  verification receipt: `artifacts/T061/model_verification.json`.
+- Root disk has only~4GB free. Place package cache, TMPDIR, environments and raw
+  artifacts under DataDisk2; T061 package logs and cache are experiment-owned.
+- Existing original PDFs, summaries, ColQwen candidate caches and some author
+  repositories are readable. DocAtlas/DocPilot author checkouts are absent;
+  distinguish local protocol adapters from full official reproductions.
+- Standing judge remains gpt-6-luna. Recover the prior credential file locally
+  or set `T061_JUDGE_KEY_FILE`; do not replace the judge or print credentials.
+
 > ⚠️ T000 found that the legacy project's datasets, caches and weights are **NOT on this
 > server** (see `research/reports/T000_report.md`). DATA_ROOT / OLD_REPO below are therefore
 > UNRESOLVED — the brain must decide where to source data before releasing data-dependent tasks.

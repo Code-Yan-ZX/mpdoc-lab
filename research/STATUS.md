@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-13）：** T061根据新直接用户指令实现十项继承式创新及各自对照，5个明确标注偏离的本地基线，共25条件；2接口+24不同PDF（numeric/set/general各8）已按问题/哈希选定，全部为历史开发数据。原24GB迁移机缺Python与评测密钥，新建隔离Transformers SDPA环境；模型17文件SHA已核实。实际启动与结算见results/T061/controller_state.json，统一入口scripts/t061_launch.sh；无裁判凭据时生成继续、准确率不冒填。官方DocAtlas-harness未迁入，本地协议条件不可当其官方成绩。
+**当前执行（2026-11-13）：** T061根据新直接用户指令实现十项继承式创新及各自对照，5个明确标注偏离的本地基线，共25条件；2接口+24不同PDF（numeric/set/general各8）已按问题/哈希选定，全部为历史开发数据。迁移机新建隔离Transformers SDPA环境；模型17文件SHA已核实。首接口9个HTTP400/0正式，已保留原记录并修复多模态消息格式/启动代理；53测试通过，R2与原26个case全等，R2计划4bb26f8d...已重新冻结并实际启动tmux:t061_batch。实际进度见results/T061_r2/controller_state.json，统一入口scripts/t061_launch.sh；无裁判凭据时生成继续、准确率不冒填。官方DocAtlas-harness未迁入，本地协议条件不可当其官方成绩。
 
 **迁移复查（2026-11-13）：** T060旧controller已因GPU资源队列截止退出（needs_attention），没有QA/LoRA GPU结果。实际机器4×24GB，旧方案按48GB卡要求33580/36864MiB，不能直接重启其旧队列；以下11-11 RUNNING记录为历史。
 

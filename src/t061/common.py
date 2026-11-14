@@ -10,8 +10,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ART = Path('/home/yzx/doct/artifacts/T061')
-OUT = ROOT / 'research/results/T061'
+ART = Path('/home/yzx/doct/artifacts/T061_r2')
+OUT = ROOT / 'research/results/T061_r2'
 PLAN = OUT / 'plan.json'
 MODEL = '/home/yzx/doct/artifacts/models/Qwen3.5-9B'
 PYTHON = '/home/yzx/doct/artifacts/T061/env/bin/python'

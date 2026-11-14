@@ -46,6 +46,8 @@ def run(split):
                 append(OUT/'results.jsonl',result)
                 print(key, result['execution_status'],len(scoped.calls),flush=True)
                 if not known: raise UnknownOutcome('Stop on unknown physical generation; manual reconciliation required')
+                if result.get('error',{}).get('type')=='HTTPFailure':
+                    raise RuntimeError('Stop on structural HTTP backend failure; preserve diagnostic, do not score whole arms as zero')
     finally: api.close()
     if split=='smoke':
         results=[r for r in rows(OUT/'results.jsonl') if r['split']=='smoke']

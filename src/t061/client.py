@@ -16,6 +16,14 @@ class UnknownOutcome(RuntimeError):
     """A physical HTTP request has an unknown outcome; do not silently resend."""
 
 
+class HTTPFailure(RuntimeError):
+    """A received HTTP failure is structural and retains its logical call metadata."""
+    def __init__(self, status_code, response):
+        self.status_code = status_code
+        self.response = response
+        super().__init__(f'Generation HTTP {status_code}; request_id={response["request_id"]}; inspect durable response')
+
+
 class API:
     def __init__(self, plan, plan_hash):
         import httpx
@@ -104,6 +112,8 @@ class API:
                 response=json.loads(gzip.decompress(Path(end['response_path']).read_bytes()))
                 if digest(response)!=end['response_sha256']:
                     raise ValueError('Cached response changed')
+                if end.get('status_code',200)>=400:
+                    raise HTTPFailure(end['status_code'], self.unpack(response,old,True,pages,inventory))
                 return self.unpack(response,old,True,pages,inventory)
             if len(self.starts)>=self.plan['limits']['generation_http'] or time.time()>=self.plan['deadline_unix']:
                 raise RuntimeError('Generation request/deadline budget exhausted')
@@ -144,6 +154,8 @@ class API:
                    seconds=time.monotonic()-begun,unix=time.time())
         with self.lock:
             append(OUT/'generation_requests.jsonl',event);self.ends[rid]=event
+        if raw.status_code>=400:
+            raise HTTPFailure(raw.status_code, self.unpack(body,rid,False,pages,inventory))
         return self.unpack(body,rid,False,pages,inventory)
 
     @staticmethod
@@ -174,6 +186,13 @@ class ScopedAPI:
             raise RuntimeError('Per-arm physical/logical call budget exhausted')
         try:
             response=self.parent.ask(case,stage,prompt,pages,images,max_tokens,temperature)
+        except HTTPFailure as exc:
+            response = exc.response
+            self.calls.append(dict(stage=stage,request_id=response['request_id'],cached=response['cached'],
+                pages=list(pages),images=response['images'],usage=response['usage'],
+                usage_valid=response['usage_valid'],outcome='received',finish_reason='http_error',
+                status_code=exc.status_code))
+            raise
         except UnknownOutcome:
             matches=[rid for rid,event in self.parent.starts.items()
                      if event.get('sample_id')==case['sample_id'] and event.get('stage')==stage]
