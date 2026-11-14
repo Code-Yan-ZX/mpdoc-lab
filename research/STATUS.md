@@ -1,5 +1,9 @@
 # STATUS
 
+**当前执行（2026-11-13）：** T061根据新直接用户指令实现十项继承式创新及各自对照，5个明确标注偏离的本地基线，共25条件；2接口+24不同PDF（numeric/set/general各8）已按问题/哈希选定，全部为历史开发数据。原24GB迁移机缺Python与评测密钥，新建隔离Transformers SDPA环境；模型17文件SHA已核实。实际启动与结算见results/T061/controller_state.json，统一入口scripts/t061_launch.sh；无裁判凭据时生成继续、准确率不冒填。官方DocAtlas-harness未迁入，本地协议条件不可当其官方成绩。
+
+**迁移复查（2026-11-13）：** T060旧controller已因GPU资源队列截止退出（needs_attention），没有QA/LoRA GPU结果。实际机器4×24GB，旧方案按48GB卡要求33580/36864MiB，不能直接重启其旧队列；以下11-11 RUNNING记录为历史。
+
 **当前执行（2026-11-11）：** T060八方向已完成独立原型与匹配对照、90PDF盲选分割和CPU训练数据准备；统一脚本scripts/t060_launch.sh将自动完成真实smoke、64步双条件LoRA、40开发PDF推理、standing判分和报告。训练/校准与自然留出分离，旧结果不作本批选样依据；非SOTA确认。
 
 **当前结算（2026-11-11）：** T059全部完成：2接口＋24正式开发PDF，历史DocLens A18、直接看全部原整页B19、普通单页回查C16、争议单页回查D15（各/24）；D−C 3胜4负净−1，PDF配对bootstrap 95%区间[−25,+16.67]pp，未达事前投入门。新终答失败B1/C3/D5，D中4截断、1答案数组不符合规定解析类型；130生成、12新裁判及其余缓存/预设零全结清。独立来源/wire/评分/释放审计PASS，GPU1已释放；样本历史曝光、预算与输出上限存在差异，非独立验证/SOTA。逐题复核和限制见reports/T059_report.md、results/T059。
@@ -35,7 +39,8 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T060 | 八文献方向独立实现与统一批量执行（user-directed） | T059,文献设计 | RUNNING | 1推理/2训练 | 已实际启动tmux:t060_batch，66 CPU测试通过、plan封存、两选择头已训；当前GPU1/2各空闲20311MiB，资源队列等待33580/36864MiB且稳定60秒后自动smoke/训练/推理/评估。40开发PDF，暂无新模型成绩；总截止2026-11-12T17:51:40.030950+08:00。 |
+| T061 | 十项继承式创新实现与配对开发小试（user-directed） | T058,T059,T060审计 | RUNNING | 0 | 25条件已实现，2接口+24正式不同PDF，CPU机制检查与隔离环境修复；统一启动脚本与有限服务owner，原gpt-6-luna评测待迁移凭据。DocAtlas/DocPilot本地适配边界明确，非官方排名。 |
+| T060 | 八文献方向独立实现与统一批量执行（user-directed） | T059,文献设计 | BLOCKED | — | 11-13迁移复查：controller已资源队列到期退出needs_attention；新机器24GB卡无法满足33580/36864MiB旧门，0GPU QA/LoRA。CPU产物保留，旧RUNNING为历史，不冒充方法负结果。 |
 | T059 | DocLens候选争议的来源回查受控小试（user-directed） | T057,T058 | DONE | 已释放 | 24正式 A18/B19/C16/D15，D−C 3胜4负净−1，未达预设门；B/C/D终答失败1/3/5；130生成、12新裁判全结清，来源/wire/评分/释放独审PASS，开发集非SOTA。见T059_report.md。
 | T058 | 跨方法错例、互补与跨领域研究机会审计（user-directed） | T049,T051,T053,T057 | DONE | 无GPU | 160/1091互补独立重计PASS，历史B48错例全有局部来源/轨迹诊断，另审T057六例。125/134/811仅事后候选并集，真实融合103/108；原分不改。两跨领域方向及设计落盘，0新QA/裁判/训练。 |
 | T057 | 作者AgenticOCR训练权重＋同9B读取受控小试（user-directed） | T049,T056 | DONE | 已释放 | 24不同PDF A13/B9/L18；B−A 0胜4负，B1缺终答，1题原文与标签冲突不改分；822生成/50裁判、78标签及7个owner已结清，CPU和分歧来源审核完成，开发集非SOTA。 |
