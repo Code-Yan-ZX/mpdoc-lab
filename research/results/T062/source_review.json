@@ -1,0 +1,1196 @@
+{
+  "schema": 1,
+  "experiment": "T062",
+  "review_date_client": "2026-11-18",
+  "type": "independent_offline_smoke_source_mechanism_review",
+  "status": "COMPLETE_FOR_TWO_SMOKE_CASES_ONLY",
+  "scope": "Reviewed both smoke plans, all 32 physical generation response/request wires, all six result ledgers, and all 12 unique actual supplied page images. Independently checked embedded image hashes and rerendered the corresponding original physical PDF pages. No private truth or judge labels read; no model API, GPU action, prompt/source change or rerun.",
+  "standing_score_policy": "This is descriptive source/mechanism review. It neither assigns new correctness scores nor alters standing labels.",
+  "frozen_input_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t062/explore.py": "7ab961bac23a95e7b1907724e9cf95b88555152ba410fbc9834f414c7b6644e2",
+    "/home/yzx/doct/mpdoc-lab/research/results/T062/plan.json": "0f30cd27f11bddea3c1b07c1b9f347ed709741bb0853fd4f3cac485de8a64ae0",
+    "/home/yzx/doct/artifacts/T062/public_cases.jsonl": "41975dff2a87574af46e9e9692e8d3616915230147bfbb6e86dfd6950fd74b9e"
+  },
+  "artifact_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T062/results.jsonl": "d8efcce5509f78e9eaa983a2967ff0231299e1b99fd4d8780d7659a8d61bce82",
+    "/home/yzx/doct/mpdoc-lab/research/results/T062/generation_requests.jsonl": "096ba8b7e010836164e6c23353f5ecfffc5dac0d856d6fa861ad628b8dea791b",
+    "/home/yzx/doct/mpdoc-lab/research/results/T062/smoke_gate.json": "4a4c4a0cdc5018abfd8ff1736f698e80cd3c83f78a1f45088412dd638de0cd85"
+  },
+  "execution_facts": {
+    "smoke_results": 6,
+    "formal_results": 0,
+    "physical_generation_requests": 32,
+    "physical_observation_responses": 26,
+    "observation_status_counts": {
+      "unknown": 26
+    },
+    "logical_observation_calls": 30,
+    "plans_each_have_one_relation": true,
+    "all_ledgers_empty": true,
+    "all_final_state_unknown": true,
+    "all_early_merge_false": true,
+    "all_final_answers_not_answerable": true,
+    "gate": {
+      "all_known": true,
+      "anchored_records": 0,
+      "expected": 6,
+      "generated": 6,
+      "pass": false,
+      "valid_per_arm": {
+        "dedup": 2,
+        "dynamic": 2,
+        "static": 2
+      },
+      "valid_plans": true
+    }
+  },
+  "central_finding": "The interface exposed a state-representation bottleneck before any formal effectiveness comparison. In mmlb-0304, a raw response contains a source-matched local Figure13/Figure14-to-AppendixG clue while reporting the final-count relation unknown; the implementation drops the whole record. Other actual appendix pages contain local figure/section facts but produce no local inventory. Zero anchored records therefore cannot be read as zero information in the input or zero local information in model output.",
+  "causal_limits": [
+    "All plans have a single final-count relation and no source-anchored updates. Static and dynamic target the same relation and select the same pages; their final requests exactly replay existing identical-payload responses. The intended dynamic state adaptation and early merge never activate.",
+    "The source anchor gate is not the immediate reason for the absence of accepted supported facts: all 26 physical observation records are unknown. One page-number-as-string record per static/dynamic mmlb-0304 result is structurally rejected, but it is also unknown and would not provide a supported fact.",
+    "Unknown records, including legitimate navigation clues, are discarded; unresolved free text and raw quoted leads do not alter ranker queries. This is an observable implementation fact, not a reconstruction of the model hidden reasoning.",
+    "Both cases have scope_required=true and more than five pages; full-document early merge is impossible within this reading cap even if local evidence were accumulated. No early-stop reliability claim is tested.",
+    "Keeping partial facts alone would still require object identity, duplicate/reference handling, scope coverage and fresh controlled evaluation. No revised prompt or algorithm has been tested.",
+    "Two deliberately reused interface cases cannot establish method accuracy, comparative benefit, SOTA, or general failure of the user hypothesis."
+  ],
+  "case_reviews": [
+    {
+      "sample_id": "mmlb-0304",
+      "question": "How many figures are there in the Appendix in the paper? Please write down the answer into int format.",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/2305.13186v3.pdf",
+      "pdf_sha256": "84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac",
+      "shared_plan": {
+        "guarantee": false,
+        "provenance": "question_only_model_plan",
+        "relations": [
+          {
+            "attribute": "number of figures",
+            "id": "r1",
+            "query": "Appendix figures count",
+            "scope": "document-wide",
+            "subject": "Appendix"
+          }
+        ],
+        "scope_required": true,
+        "valid": true
+      },
+      "actual_page_sets": {
+        "dedup": [
+          5,
+          2,
+          13,
+          8,
+          1
+        ],
+        "static": [
+          5,
+          2,
+          14,
+          8,
+          10
+        ],
+        "dynamic": [
+          5,
+          2,
+          14,
+          8,
+          10
+        ]
+      },
+      "raw_explicit_local_clue": {
+        "page": 8,
+        "request_ids": [
+          10,
+          20,
+          31
+        ],
+        "verbatim_raw_quote": "examples of program errors can be found in Figure 13 and Figure 14 in Appendix G.",
+        "raw_status": "unknown",
+        "literal_native_match": true,
+        "image_observation": "The supplied original page explicitly locates Figure 13 and Figure 14 in Appendix G. The same page also refers to Figures 11 and 12 of Appendix F.",
+        "ledger_result": "accept_observations discards valid-page unknown status before testing quote anchoring; no clue enters the shared observations."
+      },
+      "other_read_source_regions": [
+        {
+          "page": 13,
+          "arms": [
+            "dedup"
+          ],
+          "source_observation": "The actual appendix page has headings A and B and describes Figure 5 under A.2, then Figures 6, 7 and 8 under B.2/B.3/B.4. It also contains a generic earlier Figure 7 example, which must not become a separate counted object.",
+          "model_response": "request 8 declares unknown with a generated statement that no number-of-figures information is provided. It does not enumerate local figure identities or section membership.",
+          "interpretation": "Visible local figure references and inclusion/section relations were not represented. This does not establish that the model recognized them internally."
+        },
+        {
+          "page": 14,
+          "arms": [
+            "static",
+            "dynamic"
+          ],
+          "source_observation": "The actual appendix page has E with Figure 9 and Figure 10, F with Figure 11 and Figure 12, and G with Figure 13 and Figure 14.",
+          "model_response": "requests 17 and 28 declare unknown with a generated absence-of-total-count sentence.",
+          "interpretation": "The page need not explicitly state the final count to provide partial object/section facts. Such facts were not elicited or accumulated."
+        },
+        {
+          "page": 2,
+          "arms": [
+            "dedup",
+            "static",
+            "dynamic"
+          ],
+          "source_observation": "The footnote says detailed criteria are given in Appendix A.1.",
+          "model_response": "requests 6/16/26 quote this source text but keep total-count relation unknown.",
+          "interpretation": "A literal navigation lead is available and dropped; it is not a figure-count witness."
+        },
+        {
+          "page": 5,
+          "arms": [
+            "dedup",
+            "static",
+            "dynamic"
+          ],
+          "source_observation": "The source points to additional examples of refuted claims in Appendix E.",
+          "model_response": "request 3 emits a visually faithful sentence as unknown.",
+          "interpretation": "The native extraction splits examples as ex- plus newline amples, so the current whitespace-only literal guard would not match this otherwise visible quote. This counterfactual guard limitation did not cause an actual supported-record rejection here."
+        },
+        {
+          "pages": [
+            1,
+            10
+          ],
+          "source_observation": "Read page 1 is paper title/abstract/introduction; page 10 is end matter/references. These pages do not supply an appendix figure inventory.",
+          "interpretation": "Not every unknown observation is lost useful counting evidence."
+        }
+      ],
+      "diagnosis": "Supported as an implementation-level bottleneck: the single relation asks for the final total and has no schema or update rule for local figure identity, section membership, candidate-object set, duplicate references, scope boundaries or next-location leads. The raw page-8 quote proves the model emitted useful local information without knowing the total. The ledger discards it and the fixed relation query is never revised. This cannot establish the unique cause of failure or that a redesigned representation would answer correctly.",
+      "not_established": [
+        "Full unique appendix figure inventory from the actual supplied page subset",
+        "A correct final count inferred from largest figure number",
+        "A causal gain from retaining the clue",
+        "General model inability or general failure of dynamic exploration"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "question": "How many sampled questions illustrated in this slide?",
+      "pdf_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "pdf_sha256": "68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863",
+      "shared_plan": {
+        "guarantee": false,
+        "provenance": "question_only_model_plan",
+        "relations": [
+          {
+            "attribute": "count of sampled questions",
+            "id": "r1",
+            "query": "How many sampled questions illustrated in this slide?",
+            "scope": "current presentation",
+            "subject": "slide"
+          }
+        ],
+        "scope_required": true,
+        "valid": true
+      },
+      "actual_page_sets": {
+        "dedup": [
+          18,
+          8,
+          3,
+          25,
+          24
+        ],
+        "static": [
+          18,
+          25,
+          8,
+          3,
+          24
+        ],
+        "dynamic": [
+          18,
+          25,
+          8,
+          3,
+          24
+        ]
+      },
+      "source_observations": [
+        {
+          "page": 18,
+          "observed": "Example Learning Strategy diagram, Knowledge Check, Strong/Improvement Area and resources; no concrete sample exam question on the supplied page."
+        },
+        {
+          "page": 8,
+          "observed": "Exam Topics and Sample Questions section title; it marks a relevant section, not a sample question or count."
+        },
+        {
+          "page": 3,
+          "observed": "Presentation agenda includes Exam Topics and Sample Questions; not a sample-question example."
+        },
+        {
+          "page": 25,
+          "observed": "FAQ about certification after Next-Gen Recruiter rollout and continuing relevance of exam questions; not a sample-question example."
+        },
+        {
+          "page": 24,
+          "observed": "Frequently Asked Questions section divider; not a sample-question example."
+        }
+      ],
+      "native_text": "All 35 pages have empty prepared native text. Visible image text is present, so empty native does not mean source absence. Any supported visual-text quote would be unanchorable under this frozen gate.",
+      "actual_rejection_distinction": "All 13 physical page-observation responses for this case have status unknown, not supported. None was rejected by the literal quote validator; do not claim the native-text gate directly rejected useful supported observations in this run.",
+      "navigation_lead": "Original public summaries for pages 10-13 describe concrete puzzle/multiple-choice questions, but none of those pages was read. These summaries are navigation hints only; this review did not render or certify unread pages.",
+      "diagnosis": "The final-count-only plan and lack of partial object/section state also apply, but the actual five-page selection does not contain concrete sample-question examples to accumulate. The observed outcome mixes selection coverage, a dropped section-title navigation lead, scope ambiguity in current presentation, and an unsupported pure-visual anchoring interface. It cannot isolate final-count representation as the sole failure."
+    }
+  ],
+  "provenance_checks": {
+    "all_32_request_file_hashes_and_payload_digests_match": true,
+    "all_32_response_digests_match": true,
+    "all_32_responses_finish_stop": true,
+    "all_embedded_image_bytes_match_recorded_wire_hashes": true,
+    "unique_actual_images": 12,
+    "all_12_saved_images_match_original_pdf_rerender_bytes": true,
+    "visual_reviewed_unique_images": 12,
+    "reviewer_count": 1,
+    "full_pdf_semantic_annotation": false
+  },
+  "actual_images": [
+    {
+      "sample_id": "mmlb-0152",
+      "page": 3,
+      "height": 1008,
+      "path": "/home/yzx/doct/artifacts/T062/images/68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863/p0003.png",
+      "pixels": 1354752,
+      "source_sha256": "64c03615e0e521ff57e69ad76294806baac21aa7f7aaa148a25ee679a7027a44",
+      "width": 1344,
+      "wire_sha256": "64c03615e0e521ff57e69ad76294806baac21aa7f7aaa148a25ee679a7027a44",
+      "original_pdf_rerender_png_sha256": "64c03615e0e521ff57e69ad76294806baac21aa7f7aaa148a25ee679a7027a44",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "page": 8,
+      "height": 1008,
+      "path": "/home/yzx/doct/artifacts/T062/images/68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863/p0008.png",
+      "pixels": 1354752,
+      "source_sha256": "ca986101b0fbc432a97125a93898c7ad5a7ce2d0abc5319a5ab9e301a0abd7bf",
+      "width": 1344,
+      "wire_sha256": "ca986101b0fbc432a97125a93898c7ad5a7ce2d0abc5319a5ab9e301a0abd7bf",
+      "original_pdf_rerender_png_sha256": "ca986101b0fbc432a97125a93898c7ad5a7ce2d0abc5319a5ab9e301a0abd7bf",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "page": 18,
+      "height": 1008,
+      "path": "/home/yzx/doct/artifacts/T062/images/68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863/p0018.png",
+      "pixels": 1354752,
+      "source_sha256": "dd9c0c6a869bbd12dfdf939807cbfbd1dabad634501962c6ddd1f6106ddab3a5",
+      "width": 1344,
+      "wire_sha256": "dd9c0c6a869bbd12dfdf939807cbfbd1dabad634501962c6ddd1f6106ddab3a5",
+      "original_pdf_rerender_png_sha256": "dd9c0c6a869bbd12dfdf939807cbfbd1dabad634501962c6ddd1f6106ddab3a5",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "page": 24,
+      "height": 1008,
+      "path": "/home/yzx/doct/artifacts/T062/images/68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863/p0024.png",
+      "pixels": 1354752,
+      "source_sha256": "0efd44d0fe668173d875213743c2fc068d6b5a9a97bf4fc8ddd8b8f38687bca7",
+      "width": 1344,
+      "wire_sha256": "0efd44d0fe668173d875213743c2fc068d6b5a9a97bf4fc8ddd8b8f38687bca7",
+      "original_pdf_rerender_png_sha256": "0efd44d0fe668173d875213743c2fc068d6b5a9a97bf4fc8ddd8b8f38687bca7",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "page": 25,
+      "height": 1008,
+      "path": "/home/yzx/doct/artifacts/T062/images/68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863/p0025.png",
+      "pixels": 1354752,
+      "source_sha256": "efe01a8a0ed7bdaa2de7702b1fe029df4291316fdcc66c9fae44b47d7eabbe7a",
+      "width": 1344,
+      "wire_sha256": "efe01a8a0ed7bdaa2de7702b1fe029df4291316fdcc66c9fae44b47d7eabbe7a",
+      "original_pdf_rerender_png_sha256": "efe01a8a0ed7bdaa2de7702b1fe029df4291316fdcc66c9fae44b47d7eabbe7a",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 1,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0001.png",
+      "pixels": 1278144,
+      "source_sha256": "9d636559df64e067d1fa4000115d2075ae4e7d9095dbd11b56636d147f7f1ae4",
+      "width": 951,
+      "wire_sha256": "9d636559df64e067d1fa4000115d2075ae4e7d9095dbd11b56636d147f7f1ae4",
+      "original_pdf_rerender_png_sha256": "9d636559df64e067d1fa4000115d2075ae4e7d9095dbd11b56636d147f7f1ae4",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 2,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0002.png",
+      "pixels": 1278144,
+      "source_sha256": "762563426f880c64ecfbc6f51602b4869b0ece365e789cf6b711e644be65e27f",
+      "width": 951,
+      "wire_sha256": "762563426f880c64ecfbc6f51602b4869b0ece365e789cf6b711e644be65e27f",
+      "original_pdf_rerender_png_sha256": "762563426f880c64ecfbc6f51602b4869b0ece365e789cf6b711e644be65e27f",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 5,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0005.png",
+      "pixels": 1278144,
+      "source_sha256": "85f9c0fcbb78da65c0a5e2280bf3c4be6d8e5fac55abab33d4270d48b4f6bee5",
+      "width": 951,
+      "wire_sha256": "85f9c0fcbb78da65c0a5e2280bf3c4be6d8e5fac55abab33d4270d48b4f6bee5",
+      "original_pdf_rerender_png_sha256": "85f9c0fcbb78da65c0a5e2280bf3c4be6d8e5fac55abab33d4270d48b4f6bee5",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 8,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0008.png",
+      "pixels": 1278144,
+      "source_sha256": "6e314467266839e11817f781f0a4beefca2596dce5e5e4ccee2b56cdb1c70159",
+      "width": 951,
+      "wire_sha256": "6e314467266839e11817f781f0a4beefca2596dce5e5e4ccee2b56cdb1c70159",
+      "original_pdf_rerender_png_sha256": "6e314467266839e11817f781f0a4beefca2596dce5e5e4ccee2b56cdb1c70159",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 10,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0010.png",
+      "pixels": 1278144,
+      "source_sha256": "c86bf5c4800514a3f6fc80774d5b04df1601faa6c0bd1aeff125f051762db5f5",
+      "width": 951,
+      "wire_sha256": "c86bf5c4800514a3f6fc80774d5b04df1601faa6c0bd1aeff125f051762db5f5",
+      "original_pdf_rerender_png_sha256": "c86bf5c4800514a3f6fc80774d5b04df1601faa6c0bd1aeff125f051762db5f5",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 13,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0013.png",
+      "pixels": 1278144,
+      "source_sha256": "ca76c152b248f55450fda3e8b989808a6121b2470c4708776fbd7a764915e7d5",
+      "width": 951,
+      "wire_sha256": "ca76c152b248f55450fda3e8b989808a6121b2470c4708776fbd7a764915e7d5",
+      "original_pdf_rerender_png_sha256": "ca76c152b248f55450fda3e8b989808a6121b2470c4708776fbd7a764915e7d5",
+      "original_pdf_rerender_matches_saved_png": true
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "page": 14,
+      "height": 1344,
+      "path": "/home/yzx/doct/artifacts/T062/images/84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac/p0014.png",
+      "pixels": 1278144,
+      "source_sha256": "47badf8d708c152e30ed126ed8fceb1bd9fd5200133ef5e8430475c64f9b93c4",
+      "width": 951,
+      "wire_sha256": "47badf8d708c152e30ed126ed8fceb1bd9fd5200133ef5e8430475c64f9b93c4",
+      "original_pdf_rerender_png_sha256": "47badf8d708c152e30ed126ed8fceb1bd9fd5200133ef5e8430475c64f9b93c4",
+      "original_pdf_rerender_matches_saved_png": true
+    }
+  ],
+  "physical_request_index": [
+    {
+      "request_id": 1,
+      "sample_id": "mmlb-0304",
+      "stage": "shared_plan",
+      "pages": [],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000001.request.json.gz",
+      "request_sha256": "d131f690b77f4b37baf10c62e55ee275314cf191eeb6dd610e3c6666739c9a01",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000001.response.json.gz",
+      "response_sha256": "7f04d81174b59d8a36e2669298707495459c12c38dd309c980a05f95367b3833"
+    },
+    {
+      "request_id": 2,
+      "sample_id": "mmlb-0152",
+      "stage": "shared_plan",
+      "pages": [],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000002.request.json.gz",
+      "request_sha256": "6477897e20c7c060f535c6f1ef1cea6445b36f4689ab661b4486db0e4435aa6e",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000002.response.json.gz",
+      "response_sha256": "939d7a0a91dfd43e024c902dbe97c84a8a7c8b80bdde739e8b9b03cb31fd3d2b"
+    },
+    {
+      "request_id": 3,
+      "sample_id": "mmlb-0304",
+      "stage": "shared_read",
+      "pages": [
+        5
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000003.request.json.gz",
+      "request_sha256": "fee5e43ce6c48992a3128025783a06c016ecd73df8b05131afbbc435cf68c7d5",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000003.response.json.gz",
+      "response_sha256": "704770790d025eb01ca4da0196d5f532d2900567df3ba6d53dd46b31f373d540"
+    },
+    {
+      "request_id": 4,
+      "sample_id": "mmlb-0152",
+      "stage": "shared_read",
+      "pages": [
+        18
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000004.request.json.gz",
+      "request_sha256": "141c5174f488c86fc1b40cc310e76dce37fe7278c2305191666cb23922a25eaa",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000004.response.json.gz",
+      "response_sha256": "cca395c3489ce8e0aa068eec0ebf5b42318eb3706cd3e2069b16fb799d0abb8c"
+    },
+    {
+      "request_id": 5,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round0_branch0",
+      "pages": [
+        8
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000005.request.json.gz",
+      "request_sha256": "be8577dade5e5620107408b49a6b4ede4a55a451e33024a6d2637a95134c2e74",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000005.response.json.gz",
+      "response_sha256": "447e281fe7838b336f5d43fe33c99d83ad1e927ebf37d2e9d1679c740f8b8b50"
+    },
+    {
+      "request_id": 6,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round0_branch0",
+      "pages": [
+        2
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000006.request.json.gz",
+      "request_sha256": "e92254a5490812efa02334e6892d89779c8c23bef781f60c9fd9b1f715211561",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000006.response.json.gz",
+      "response_sha256": "bd3aee82916cf05c3b1d82779c8a907c623525a989d884f17b6954c40c33b4f5"
+    },
+    {
+      "request_id": 7,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round0_branch1",
+      "pages": [
+        3
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000007.request.json.gz",
+      "request_sha256": "c8afcd88c378e6af1c4002060d3823df2ec279560f713f63ccbf37a49ca07276",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000007.response.json.gz",
+      "response_sha256": "2df9673f6be220c84ed0d0de6fbc79454246c11afb01847419045823462bd5b5"
+    },
+    {
+      "request_id": 8,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round0_branch1",
+      "pages": [
+        13
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000008.request.json.gz",
+      "request_sha256": "4eb3dfe76ce80d52c2145d959fb03021af336b9dc6cd658338612b9a326eb5f3",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000008.response.json.gz",
+      "response_sha256": "936323ee039313c60cbcb793722ac17fd848d73dc95c4afd1cbf145973cc38e0"
+    },
+    {
+      "request_id": 9,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round1_branch0",
+      "pages": [
+        25
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000009.request.json.gz",
+      "request_sha256": "23f6ac3616347c06d5295e8a678172992582b375a13b0043bbadebffa2c130f9",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000009.response.json.gz",
+      "response_sha256": "b837b1a4ceb92af813fc1697234ec88ef6de6c1a7321430367ca3b9e5b10d97e"
+    },
+    {
+      "request_id": 10,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round1_branch0",
+      "pages": [
+        8
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000010.request.json.gz",
+      "request_sha256": "b955b90b971258a39f27645976711899880a57789c9946d0ac9001e5829d73b0",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000010.response.json.gz",
+      "response_sha256": "823023fdbcf18663032d25056dae4d6f33a8ce8effb2a4bc9f3f521072eca587"
+    },
+    {
+      "request_id": 11,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round1_branch1",
+      "pages": [
+        24
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000011.request.json.gz",
+      "request_sha256": "ad0ad073306464c02ed2fd4b7f3a5b4793fbbe81d265bbff47da07e6f66b2717",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000011.response.json.gz",
+      "response_sha256": "cb7be0379758f24d4a16d8e9ab1b2173e4f291e10c21c5222b0714235cb3dc6d"
+    },
+    {
+      "request_id": 12,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round1_branch1",
+      "pages": [
+        1
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000012.request.json.gz",
+      "request_sha256": "fe8a94bcc577e2528956b855714be87ff0a50f4500d288f049243f2dec9216c5",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000012.response.json.gz",
+      "response_sha256": "957fedc8c137cd257b1f0dc73d8af342649125636fdda941a5015d18cf1c1cab"
+    },
+    {
+      "request_id": 13,
+      "sample_id": "mmlb-0152",
+      "stage": "final_27bc398e1bfcda33",
+      "pages": [
+        18,
+        8,
+        3,
+        25,
+        24
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000013.request.json.gz",
+      "request_sha256": "82de6ef4e12e6d49c4cabe473f628c25dcc637c55256e7bcd15a3392a95ca795",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000013.response.json.gz",
+      "response_sha256": "02adcc7cec7b5e5c1ad86ca9971fffc99e5135cc5fcce6fab2d5e8057e0b492a"
+    },
+    {
+      "request_id": 14,
+      "sample_id": "mmlb-0304",
+      "stage": "final_6980fd36e572febf",
+      "pages": [
+        5,
+        2,
+        13,
+        8,
+        1
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000014.request.json.gz",
+      "request_sha256": "e53d2dcad014a48d3cc605d31f90c0c9bc917ea702d553a3dcedac92c7dd461f",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000014.response.json.gz",
+      "response_sha256": "e36ff08cee6abc95bbebf93f04905d096d1ad20611f2c16806979a28ce0f5049"
+    },
+    {
+      "request_id": 15,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round0_branch0",
+      "pages": [
+        25
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000015.request.json.gz",
+      "request_sha256": "6533b331d1bf7c9b56a53f2110fdb2623e57b9957a546e2aa1f1113fa6fc3432",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000015.response.json.gz",
+      "response_sha256": "90e74c136231d652ece2cfb66924523364bdb43a799900590df5e5b05bd7e17d"
+    },
+    {
+      "request_id": 16,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round0_branch0",
+      "pages": [
+        2
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000016.request.json.gz",
+      "request_sha256": "2124523cd8fe1b19df4e1e5f666d294bff0b0d64905708d9fe7afc7f20800663",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000016.response.json.gz",
+      "response_sha256": "568bbbe043aa19eef16f036926aeecf3fbdd8db5be70a382cc670060d57717e5"
+    },
+    {
+      "request_id": 17,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round0_branch1",
+      "pages": [
+        14
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000017.request.json.gz",
+      "request_sha256": "f3689ecbe71e644ec2987ffac17b773d1e453fe7e8a54e1c98827074295d5be9",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000017.response.json.gz",
+      "response_sha256": "86cdf0d5533006de9735e883f0f45a048dc8e32568bf190653a906b74fbbcd76"
+    },
+    {
+      "request_id": 18,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round0_branch1",
+      "pages": [
+        8
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000018.request.json.gz",
+      "request_sha256": "87abf9a2b34c11785d35872d136c8b51a37a09a01f4c8ab33091f14fb856ea29",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000018.response.json.gz",
+      "response_sha256": "9936267ad412d062d840c9b373f4a6383ec4b5d8f80889d8fee4510f954e3c72"
+    },
+    {
+      "request_id": 19,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round1_branch0",
+      "pages": [
+        3
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000019.request.json.gz",
+      "request_sha256": "0ec5b853bb3d970ddd86bf9684e9b543db410c0f519403753a9a04db942d1fe4",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000019.response.json.gz",
+      "response_sha256": "1531f8c68dbfd45a111c822e4c96dcc3179f3754d1018296552289b3322a86e2"
+    },
+    {
+      "request_id": 20,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round1_branch0",
+      "pages": [
+        8
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000020.request.json.gz",
+      "request_sha256": "70c74bb6af94a6eef26dce85423909cab38ab8fea8b2563fdea4e18d398224b9",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000020.response.json.gz",
+      "response_sha256": "ea5f9f6a4723e07cbe67bd9ce1ee9bcdbbe24bd2eb8238a7449e22a63b6a8c22"
+    },
+    {
+      "request_id": 21,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round1_branch1",
+      "pages": [
+        24
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000021.request.json.gz",
+      "request_sha256": "cc860103be525623488d16c77982b88954cdff6a8e44b89ff3bae5c90d1fa2d0",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000021.response.json.gz",
+      "response_sha256": "7b6dd46f83a4575b0cf169d03627e42cdd92a26ff6409c1682143d72191f60e7"
+    },
+    {
+      "request_id": 22,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round1_branch1",
+      "pages": [
+        10
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000022.request.json.gz",
+      "request_sha256": "b87cefe38e86efc9e32e8ec5abcf018c3ed4ea09baf77dd9fc8ec1d375e48a6c",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000022.response.json.gz",
+      "response_sha256": "7526aaf93c23650779268255e0c5238188f45f9f3ad0531b5dd106ca102f15b3"
+    },
+    {
+      "request_id": 23,
+      "sample_id": "mmlb-0152",
+      "stage": "final_31f05dbc127d85ab",
+      "pages": [
+        18,
+        25,
+        8,
+        3,
+        24
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000023.request.json.gz",
+      "request_sha256": "06a7b0c288589f3813612c6f3eb674db88a875835e71e06deae551824a99bc3a",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000023.response.json.gz",
+      "response_sha256": "1d3120f413c48a3e0eef11d8146dca141aeabaa4a2587c9b61d67c5394b942e8"
+    },
+    {
+      "request_id": 24,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round0_branch0",
+      "pages": [
+        25
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000024.request.json.gz",
+      "request_sha256": "57b9236f8405a804830d265560274f3d30dc2aaaadc7d862aed5877b54f7437d",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000024.response.json.gz",
+      "response_sha256": "6497fc7908a4219219b312f5cc20bbe2d55c8ed4b67d72851ad7ce38640e8371"
+    },
+    {
+      "request_id": 25,
+      "sample_id": "mmlb-0304",
+      "stage": "final_495a007ea0977467",
+      "pages": [
+        5,
+        2,
+        14,
+        8,
+        10
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000025.request.json.gz",
+      "request_sha256": "413b0cb07418158af99636eaf16e1043e91401f836074cf8093d66ebb9699a02",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000025.response.json.gz",
+      "response_sha256": "7cced523eb532b8a97ef3c9427b4972c54b6349c7a438dfd032559dca84f2144"
+    },
+    {
+      "request_id": 26,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round0_branch0",
+      "pages": [
+        2
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000026.request.json.gz",
+      "request_sha256": "697151fb8be620ae8119f422e907d90926d810e38d12669f4bcc177f99fe1272",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000026.response.json.gz",
+      "response_sha256": "f0879991d36da6fbd59e9e296c13992b275b92230ad7e82e072c97fb9b21ae1b"
+    },
+    {
+      "request_id": 27,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round0_branch1",
+      "pages": [
+        8
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000027.request.json.gz",
+      "request_sha256": "a5403678e4bbbec345b962b1e8c38ec81cbefa0fc2d4df4fb1dd540404bf287f",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000027.response.json.gz",
+      "response_sha256": "fc1ac57f8d61bae7ed404855f96e5a7ad518112f45de7f24faf6cc7040a8ba1a"
+    },
+    {
+      "request_id": 28,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round0_branch1",
+      "pages": [
+        14
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000028.request.json.gz",
+      "request_sha256": "c24fbe097c06bbdd263437fdc3880b058bc47c99ca171da2ecdb907440ed3601",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000028.response.json.gz",
+      "response_sha256": "859d51273097492dceca07fdcb2923b9f4b12f684725a6c58c13dd1f5c02d57a"
+    },
+    {
+      "request_id": 29,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round1_branch0",
+      "pages": [
+        3
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000029.request.json.gz",
+      "request_sha256": "181e62a267a37dc5d0bfcd471fb6386da6f6ead4b5d4aa5d4377eb5f72028037",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000029.response.json.gz",
+      "response_sha256": "90f368943afff4b9f78cd29fcdfa5479197e2ad16fae913e494857f23aab1b43"
+    },
+    {
+      "request_id": 30,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round1_branch1",
+      "pages": [
+        24
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000030.request.json.gz",
+      "request_sha256": "63cbcf3a08968538712309a10f5819cdd96536703979565d14d48622fae3f584",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000030.response.json.gz",
+      "response_sha256": "0a3832893f86c53b5adfbde762435a80773b5af725502949c413a16be9a0b583"
+    },
+    {
+      "request_id": 31,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round1_branch0",
+      "pages": [
+        8
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000031.request.json.gz",
+      "request_sha256": "edd4c512869bca64e3c26cdc764b8b7fe7d6a6a4a3ee3433ca85078b88c48815",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000031.response.json.gz",
+      "response_sha256": "f42f1bf43ba44844a0b6bcb8a1e03bec1902f5e1c314fb906b7cb3e0d23824d4"
+    },
+    {
+      "request_id": 32,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round1_branch1",
+      "pages": [
+        10
+      ],
+      "request_path": "/home/yzx/doct/artifacts/T062/wire/000032.request.json.gz",
+      "request_sha256": "32d2e2d11f2431667e7f35610397e8c8314c53a4157577d9a908591df846e952",
+      "response_path": "/home/yzx/doct/artifacts/T062/wire/000032.response.json.gz",
+      "response_sha256": "d1f7c4b103759a9c9480e1971c95bbe44af142382937bf331851e2bcb54e6acb"
+    }
+  ],
+  "physical_observation_records": [
+    {
+      "request_id": 3,
+      "sample_id": "mmlb-0304",
+      "stage": "shared_read",
+      "actual_page": 5,
+      "observation": {
+        "relation_id": "r1",
+        "page": 5,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Additional examples of refuted claims are in Appendix E."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "704770790d025eb01ca4da0196d5f532d2900567df3ba6d53dd46b31f373d540"
+    },
+    {
+      "request_id": 4,
+      "sample_id": "mmlb-0152",
+      "stage": "shared_read",
+      "actual_page": 18,
+      "observation": {
+        "relation_id": "r1",
+        "page": 18,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": ""
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "cca395c3489ce8e0aa068eec0ebf5b42318eb3706cd3e2069b16fb799d0abb8c"
+    },
+    {
+      "request_id": 5,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round0_branch0",
+      "actual_page": 8,
+      "observation": {
+        "relation_id": "r1",
+        "page": 8,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Exam Topics and Sample Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "447e281fe7838b336f5d43fe33c99d83ad1e927ebf37d2e9d1679c740f8b8b50"
+    },
+    {
+      "request_id": 6,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round0_branch0",
+      "actual_page": 2,
+      "observation": {
+        "relation_id": "r1",
+        "page": 2,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Detailed criteria are given in Appendix A.1"
+      },
+      "quote_is_normalized_native_substring": true,
+      "response_sha256": "bd3aee82916cf05c3b1d82779c8a907c623525a989d884f17b6954c40c33b4f5"
+    },
+    {
+      "request_id": 7,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round0_branch1",
+      "actual_page": 3,
+      "observation": {
+        "relation_id": "r1",
+        "page": 3,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Exam Topics and Sample Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "2df9673f6be220c84ed0d0de6fbc79454246c11afb01847419045823462bd5b5"
+    },
+    {
+      "request_id": 8,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round0_branch1",
+      "actual_page": 13,
+      "observation": {
+        "relation_id": "r1",
+        "page": 13,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "No information on the number of figures in the Appendix is provided on this page."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "936323ee039313c60cbcb793722ac17fd848d73dc95c4afd1cbf145973cc38e0"
+    },
+    {
+      "request_id": 9,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round1_branch0",
+      "actual_page": 25,
+      "observation": {
+        "relation_id": "r1",
+        "page": 25,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Most of the existing certification exam questions will remain relevant in the next generation of Recruiter."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "b837b1a4ceb92af813fc1697234ec88ef6de6c1a7321430367ca3b9e5b10d97e"
+    },
+    {
+      "request_id": 10,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round1_branch0",
+      "actual_page": 8,
+      "observation": {
+        "relation_id": "r1",
+        "page": 8,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "examples of program errors can be found in Figure 13 and Figure 14 in Appendix G."
+      },
+      "quote_is_normalized_native_substring": true,
+      "response_sha256": "823023fdbcf18663032d25056dae4d6f33a8ce8effb2a4bc9f3f521072eca587"
+    },
+    {
+      "request_id": 11,
+      "sample_id": "mmlb-0152",
+      "stage": "dedup_round1_branch1",
+      "actual_page": 24,
+      "observation": {
+        "relation_id": "r1",
+        "page": 24,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Frequently Asked Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "cb7be0379758f24d4a16d8e9ab1b2173e4f291e10c21c5222b0714235cb3dc6d"
+    },
+    {
+      "request_id": 12,
+      "sample_id": "mmlb-0304",
+      "stage": "dedup_round1_branch1",
+      "actual_page": 1,
+      "observation": {
+        "relation_id": "r1",
+        "page": 1,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "The Appendix is not visible on this page."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "957fedc8c137cd257b1f0dc73d8af342649125636fdda941a5015d18cf1c1cab"
+    },
+    {
+      "request_id": 15,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round0_branch0",
+      "actual_page": 25,
+      "observation": {
+        "relation_id": "r1",
+        "page": 25,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Most of the existing certification exam questions will remain relevant in the next generation of Recruiter."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "90e74c136231d652ece2cfb66924523364bdb43a799900590df5e5b05bd7e17d"
+    },
+    {
+      "request_id": 16,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round0_branch0",
+      "actual_page": 2,
+      "observation": {
+        "relation_id": "r1",
+        "page": 2,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Detailed criteria are given in Appendix A.1"
+      },
+      "quote_is_normalized_native_substring": true,
+      "response_sha256": "568bbbe043aa19eef16f036926aeecf3fbdd8db5be70a382cc670060d57717e5"
+    },
+    {
+      "request_id": 17,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round0_branch1",
+      "actual_page": 14,
+      "observation": {
+        "relation_id": "r1",
+        "page": 14,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "The physical page does not contain information about the number of figures in the Appendix."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "86cdf0d5533006de9735e883f0f45a048dc8e32568bf190653a906b74fbbcd76"
+    },
+    {
+      "request_id": 18,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round0_branch1",
+      "actual_page": 8,
+      "observation": {
+        "relation_id": "r1",
+        "page": 8,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Exam Topics and Sample Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "9936267ad412d062d840c9b373f4a6383ec4b5d8f80889d8fee4510f954e3c72"
+    },
+    {
+      "request_id": 19,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round1_branch0",
+      "actual_page": 3,
+      "observation": {
+        "relation_id": "r1",
+        "page": 3,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Exam Topics and Sample Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "1531f8c68dbfd45a111c822e4c96dcc3179f3754d1018296552289b3322a86e2"
+    },
+    {
+      "request_id": 20,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round1_branch0",
+      "actual_page": 8,
+      "observation": {
+        "relation_id": "r1",
+        "page": 8,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "examples of program errors can be found in Figure 13 and Figure 14 in Appendix G."
+      },
+      "quote_is_normalized_native_substring": true,
+      "response_sha256": "ea5f9f6a4723e07cbe67bd9ce1ee9bcdbbe24bd2eb8238a7449e22a63b6a8c22"
+    },
+    {
+      "request_id": 21,
+      "sample_id": "mmlb-0152",
+      "stage": "static_round1_branch1",
+      "actual_page": 24,
+      "observation": {
+        "relation_id": "r1",
+        "page": 24,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Frequently Asked Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "7b6dd46f83a4575b0cf169d03627e42cdd92a26ff6409c1682143d72191f60e7"
+    },
+    {
+      "request_id": 22,
+      "sample_id": "mmlb-0304",
+      "stage": "static_round1_branch1",
+      "actual_page": 10,
+      "observation": {
+        "relation_id": "r1",
+        "page": "10",
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "No mention of an Appendix or figures in the Appendix"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "7526aaf93c23650779268255e0c5238188f45f9f3ad0531b5dd106ca102f15b3"
+    },
+    {
+      "request_id": 24,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round0_branch0",
+      "actual_page": 25,
+      "observation": {
+        "relation_id": "r1",
+        "page": 25,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Most of the existing certification exam questions will remain relevant in the next generation of Recruiter."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "6497fc7908a4219219b312f5cc20bbe2d55c8ed4b67d72851ad7ce38640e8371"
+    },
+    {
+      "request_id": 26,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round0_branch0",
+      "actual_page": 2,
+      "observation": {
+        "relation_id": "r1",
+        "page": 2,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Detailed criteria are given in Appendix A.1"
+      },
+      "quote_is_normalized_native_substring": true,
+      "response_sha256": "f0879991d36da6fbd59e9e296c13992b275b92230ad7e82e072c97fb9b21ae1b"
+    },
+    {
+      "request_id": 27,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round0_branch1",
+      "actual_page": 8,
+      "observation": {
+        "relation_id": "r1",
+        "page": 8,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Exam Topics and Sample Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "fc1ac57f8d61bae7ed404855f96e5a7ad518112f45de7f24faf6cc7040a8ba1a"
+    },
+    {
+      "request_id": 28,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round0_branch1",
+      "actual_page": 14,
+      "observation": {
+        "relation_id": "r1",
+        "page": 14,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "The physical page does not contain information about the number of figures in the Appendix."
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "859d51273097492dceca07fdcb2923b9f4b12f684725a6c58c13dd1f5c02d57a"
+    },
+    {
+      "request_id": 29,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round1_branch0",
+      "actual_page": 3,
+      "observation": {
+        "relation_id": "r1",
+        "page": 3,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Exam Topics and Sample Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "90f368943afff4b9f78cd29fcdfa5479197e2ad16fae913e494857f23aab1b43"
+    },
+    {
+      "request_id": 30,
+      "sample_id": "mmlb-0152",
+      "stage": "dynamic_round1_branch1",
+      "actual_page": 24,
+      "observation": {
+        "relation_id": "r1",
+        "page": 24,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "Frequently Asked Questions"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "0a3832893f86c53b5adfbde762435a80773b5af725502949c413a16be9a0b583"
+    },
+    {
+      "request_id": 31,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round1_branch0",
+      "actual_page": 8,
+      "observation": {
+        "relation_id": "r1",
+        "page": 8,
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "examples of program errors can be found in Figure 13 and Figure 14 in Appendix G."
+      },
+      "quote_is_normalized_native_substring": true,
+      "response_sha256": "f42f1bf43ba44844a0b6bcb8a1e03bec1902f5e1c314fb906b7cb3e0d23824d4"
+    },
+    {
+      "request_id": 32,
+      "sample_id": "mmlb-0304",
+      "stage": "dynamic_round1_branch1",
+      "actual_page": 10,
+      "observation": {
+        "relation_id": "r1",
+        "page": "10",
+        "status": "unknown",
+        "value": "unknown",
+        "quote": "No mention of an Appendix or figures in the Appendix"
+      },
+      "quote_is_normalized_native_substring": false,
+      "response_sha256": "d1f7c4b103759a9c9480e1971c95bbe44af142382937bf331851e2bcb54e6acb"
+    }
+  ],
+  "next_step_boundary": "Stop and preserve this frozen interface run. Any local-object/section/operand state redesign or relaxed visual anchoring is a separately frozen experiment; this review authorizes no rerun or expansion.",
+  "new_model_calls": 0,
+  "gpu_actions": 0,
+  "private_truth_read": false,
+  "judge_labels_read": false,
+  "source_or_plan_mutations": false
+}
