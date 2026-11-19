@@ -646,3 +646,6 @@ T062执行结算：按预注册接口门停止；6有效终答均拒答、standi
 用户原话：“那可以去尝试了呢。我们要不要先复现一些论文呢 如果他们有开源的话”
 
 执行T063：核实作者论文/仓库/权重与可运行入口，先做官方InSight-doc训练8B对原Qwen3-VL-8B的同一作者放大Agent核心小规模复现，2接口后12正式开发PDF，全部物理页200DPI、原初始缩放/工具/提示，单卡原生vLLM替代Ray并公开环境/上下文差异。PEAR另做CPU路由组件验证，缺失官方data模块不算完整QA复现；TierMem等开源核查留档。原9B底座/standing gpt-6-luna/evaluation保持，冻结后真实执行，全部wire/失败/成本留存，有限owner释放，不训练/不扩1091。协议见protocols/T063_open_source_reproduction.md。
+
+
+T063执行结算：官方InSight-doc固定源码/8B权重已真实跑通；2接口＋12正式不同开发PDF、相同作者zoom核心、standing gpt-6-luna：原8B4/12、训练8B6/12，3胜1负净+2（+16.67pp；95%配对区间[-16.67,+50]pp）。正式输入输出token下降21.59%、生成52→48、相同原页同框重复19→0；三胜含两拒答/一数值绑定，负例为电话范围关系，不能归给新互补探索或等变约束。两原模型轮次耗尽在训练版仍0。118生成/26裁判/28标签全结清，1054唯一PNG与90crop/原wire/standing/成本及四owner退出独审PASS，GPU0释放。PEAR另14400评分重标CPU检查通过，但有限候选不保证精确等变，官方QA入口缺data故不报告完整问答复现。保留作者config/processor差异、一次JSON tuple/list校验器修正及完整失败记录；128K/单卡/依赖/裁判差异公开，旧9B/evaluation未改，不训练/不扩1091。详见reports/T063_report.md与results/T063。

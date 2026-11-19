@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "experiment": "T063",
+  "type": "independent_final_offline_execution_audit",
+  "reviewed_utc": "2026-11-19T07:47:03.302867+00:00",
+  "plan_sha256": "1a11da8f0b2561bcf1423c054944773744b2b4deae451a113acbbfb0a97402f6",
+  "passed": true,
+  "checks": [
+    {
+      "name": "all28_unique_results_and_standing_labels",
+      "passed": true
+    },
+    {
+      "name": "native118_starts_ends_unique_contiguous_all_received",
+      "passed": true
+    },
+    {
+      "name": "one_attempt_per_pair_without_replay",
+      "passed": true
+    },
+    {
+      "name": "frozen_case_and_phase_order",
+      "passed": true
+    },
+    {
+      "name": "all118_raw_native_token_sampling_usage_and_image_references_match",
+      "passed": true,
+      "source_expanded_prompt_matches": 118,
+      "physical_image_exposures": 4630
+    },
+    {
+      "name": "all28_public_inputs_order_response_budgets_and_original_crop_pixels_match",
+      "passed": true,
+      "initial_pages_checked": 494,
+      "crops": 90,
+      "recursive_crops": 5,
+      "unique_lossless_pngs_verified": 1054,
+      "descriptor_reference_checks": 16659
+    },
+    {
+      "name": "26_unique_nonretrying_standing_requests_all_received",
+      "passed": true
+    },
+    {
+      "name": "standing_exact_request_and_raw_label_replay_26_plus_two_known_overlays",
+      "passed": true,
+      "offline_evaluator_replays": 26,
+      "known_failure_overlays": [
+        {
+          "sample_id": "mmlb-0688",
+          "arm": "base",
+          "reason": "last assistant contains tool call at turn cap",
+          "last_termination": "max_assistant_turns"
+        },
+        {
+          "sample_id": "mmlb-0022",
+          "arm": "base",
+          "reason": "last assistant contains tool call at turn cap",
+          "last_termination": "max_assistant_turns"
+        }
+      ],
+      "online_calls": 0
+    },
+    {
+      "name": "standing_counts_paired_outcomes_costs_and_bootstrap_equal_summary",
+      "passed": true,
+      "standing_scores": {
+        "smoke": {
+          "correct": {
+            "base": 1,
+            "insight": 1
+          },
+          "cases_per_arm": 2,
+          "wins": 0,
+          "losses": 0,
+          "ties": 2
+        },
+        "formal": {
+          "correct": {
+            "base": 4,
+            "insight": 6
+          },
+          "cases_per_arm": 12,
+          "wins": 3,
+          "losses": 1,
+          "ties": 8,
+          "bootstrap_95ci_pp": [
+            -16.666666666666664,
+            50.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "four_owners_exited_all_observed_ticks_and_sessions_dead",
+      "passed": true,
+      "still_live_pids": [],
+      "remaining_sessions": [],
+      "recorded_post_phase_gpu_idle": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "owner_seconds": 1485.5384691590443,
+      "workflow_wall_seconds": 1587.6055562496185,
+      "direct_gpu_query_performed": false
+    },
+    {
+      "name": "old9b_baseline_and_standing_evaluator_unchanged",
+      "passed": true,
+      "baseline_sha256": "b810c0ea9bab7a1c7a09e981bd5929bb6c753bb98c97fecd784373665a7d1ae8",
+      "evaluator_sha256": "f1e11bc772ae031dbdef20325904b2442527747671d247dd9b532e909cd7ce21"
+    },
+    {
+      "name": "1814_nonweight_frozen_files_still_unchanged",
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "name": "mechanical_audit_complete_matches_summary_status",
+      "passed": true
+    }
+  ],
+  "standing_counts": {
+    "smoke": {
+      "correct": {
+        "base": 1,
+        "insight": 1
+      },
+      "cases_per_arm": 2,
+      "wins": 0,
+      "losses": 0,
+      "ties": 2
+    },
+    "formal": {
+      "correct": {
+        "base": 4,
+        "insight": 6
+      },
+      "cases_per_arm": 12,
+      "wins": 3,
+      "losses": 1,
+      "ties": 8,
+      "bootstrap_95ci_pp": [
+        -16.666666666666664,
+        50.0
+      ]
+    }
+  },
+  "generation_cost": {
+    "requests": 118,
+    "prompt_tokens": 1154688,
+    "completion_tokens": 15699,
+    "image_exposures": 4630,
+    "submitted_ids": 141373,
+    "request_seconds": 514.8029463579878
+  },
+  "cost_by_split_arm": {
+    "smoke_base": {
+      "requests": 5,
+      "prompt_tokens": 36870,
+      "completion_tokens": 1230,
+      "images": 149,
+      "request_seconds": 39.76797964703292,
+      "submitted_ids": 5567
+    },
+    "smoke_insight": {
+      "requests": 13,
+      "prompt_tokens": 114442,
+      "completion_tokens": 1312,
+      "images": 443,
+      "request_seconds": 42.37984573002905,
+      "submitted_ids": 14876
+    },
+    "formal_base": {
+      "requests": 52,
+      "prompt_tokens": 561594,
+      "completion_tokens": 8171,
+      "images": 2233,
+      "request_seconds": 260.74732293281704,
+      "submitted_ids": 69830
+    },
+    "formal_insight": {
+      "requests": 48,
+      "prompt_tokens": 441782,
+      "completion_tokens": 4986,
+      "images": 1805,
+      "request_seconds": 171.90779804810882,
+      "submitted_ids": 51100
+    }
+  },
+  "judge_cost": {
+    "physical_requests": 26,
+    "prompt_tokens": 5771,
+    "completion_tokens": 908
+  },
+  "owner_wall_seconds": 1485.5384691590443,
+  "workflow_wall_seconds": 1587.6055562496185,
+  "case_contracts": [
+    {
+      "sample_id": "mmlb-0304",
+      "arm": "base",
+      "split": "smoke",
+      "requests": 4,
+      "crops": 3,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "arm": "base",
+      "split": "smoke",
+      "requests": 1,
+      "crops": 0,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0304",
+      "arm": "insight",
+      "split": "smoke",
+      "requests": 6,
+      "crops": 5,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0152",
+      "arm": "insight",
+      "split": "smoke",
+      "requests": 7,
+      "crops": 6,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0749",
+      "arm": "base",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0458",
+      "arm": "base",
+      "split": "formal",
+      "requests": 1,
+      "crops": 0,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0618",
+      "arm": "base",
+      "split": "formal",
+      "requests": 3,
+      "crops": 2,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0921",
+      "arm": "base",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-1035",
+      "arm": "base",
+      "split": "formal",
+      "requests": 8,
+      "crops": 7,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0333",
+      "arm": "base",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0638",
+      "arm": "base",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0157",
+      "arm": "base",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0804",
+      "arm": "base",
+      "split": "formal",
+      "requests": 3,
+      "crops": 2,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0688",
+      "arm": "base",
+      "split": "formal",
+      "requests": 11,
+      "crops": 10,
+      "recursive_crops": 0,
+      "status": "failed"
+    },
+    {
+      "sample_id": "mmlb-0022",
+      "arm": "base",
+      "split": "formal",
+      "requests": 11,
+      "crops": 10,
+      "recursive_crops": 0,
+      "status": "failed"
+    },
+    {
+      "sample_id": "mmlb-0606",
+      "arm": "base",
+      "split": "formal",
+      "requests": 5,
+      "crops": 4,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0749",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0458",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 5,
+      "crops": 4,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0618",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 5,
+      "crops": 4,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0921",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 2,
+      "crops": 1,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-1035",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 3,
+      "crops": 2,
+      "recursive_crops": 1,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0333",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 4,
+      "crops": 3,
+      "recursive_crops": 2,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0638",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 4,
+      "crops": 3,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0157",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 3,
+      "crops": 2,
+      "recursive_crops": 1,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0804",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 5,
+      "crops": 4,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0688",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 3,
+      "crops": 2,
+      "recursive_crops": 0,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0022",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 7,
+      "crops": 6,
+      "recursive_crops": 1,
+      "status": "success"
+    },
+    {
+      "sample_id": "mmlb-0606",
+      "arm": "insight",
+      "split": "formal",
+      "requests": 5,
+      "crops": 4,
+      "recursive_crops": 0,
+      "status": "success"
+    }
+  ],
+  "image_audit": {
+    "unique_pngs": 1054,
+    "physical_descriptor_reference_checks": 16659,
+    "physical_image_exposures": 4630,
+    "initial_pages_reconstructed": 494,
+    "crops_reconstructed": 90,
+    "recursive_crops": 5,
+    "note": "Every reference spec is checked against verified immutable PNG bytes and decoded geometry; decoding and expected initial pixels cached by unique SHA/page. Model-facing initial resampling and high-resolution original crop pixels are reconstructed independently."
+  },
+  "artifact_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/plan.json": "1a11da8f0b2561bcf1423c054944773744b2b4deae451a113acbbfb0a97402f6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/results.jsonl": "dd1249ad71274d5c6e894372fc36a3793fafd4e7689e846702abcea8e5c1c1a7",
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/generation_requests.jsonl": "fdec8487c17513ce13f520183a714aaf41f6f629a9492194c0b405ed4c54110e",
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/judgments.jsonl": "40809dc6526d88dbc1679997eec9752c12b3710ac07ee00da3952834b2f82a44",
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/judge_requests.jsonl": "063cd3719b8f63edf3cabfb8c9ffb8ab26315f79b0716eab43a4bf557d3ab9f6",
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/phase_receipts.jsonl": "aed227e9980d8a4bb5d4c4ffe1ba83c7e8e7e85d44c2e78b4a78ccfe8bd34eec",
+    "/home/yzx/doct/mpdoc-lab/research/results/T063/summary.json": "1e09bde75e053c7dd26e1abc7e48dd38e6cd6e4bb3a172ebbb8e87c16f2ed957"
+  },
+  "audit_script_sha256": "df4cc5a934a51aa0d4753b87bc7a6a74dab9d70d4591b0d9b4c9685150311427",
+  "model_requests": 0,
+  "api_requests": 0,
+  "gpu_actions": 0,
+  "auditor_corrections": [
+    {
+      "issue": "Initial reconstruction assumed factor32; first audit stopped at model-facing initial pixel comparison.",
+      "resolution": "Read the frozen author helper: patch16*merge2 is passed as image_patch_size=32; frozen qwen fetch_image multiplies merge2 again, making factor64. Reconstructed using this original behavior. No author/runtime/experiment file changed.",
+      "experimental_failure": false
+    },
+    {
+      "issue": "Exact bootstrap-float equality differed at approximately1e-14 because the independent audit calculated sum/n*100 and original summary used100*sum/n.",
+      "resolution": "Compare numerically equivalent CI endpoints with1e-12 tolerance. Counts, seed,10000 paired draws and substantive interval remain identical.",
+      "experimental_failure": false
+    }
+  ],
+  "limitations": [
+    "Uses original standing scores only, including two predeclared known-execution-failure zero overlays; no independent regrading.",
+    "Post-phase GPU idle evidence is read from original owner receipts; no new GPU query is made. Live /proc PID/tick/session checks were independently repeated.",
+    "No large weight payload rehash; retained preflight acquisition/freeze validation.",
+    "Structural crop and pixel provenance does not establish semantic evidence or causal benefit. This small historical checkpoint comparison does not test zoom versus no-zoom or complementary exploration."
+  ]
+}
