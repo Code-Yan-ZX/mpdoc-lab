@@ -68,7 +68,17 @@ def main():
     image_trained = trained_runner.processor.image_processor.to_dict()
     processor_diffs = differences(image_base, image_trained)
     metadata_keys = {'/_processor_class', '/name_or_path', '/_name_or_path'}
-    functional_processor_diffs = [d for d in processor_diffs if d['path'] not in metadata_keys]
+    tensor_path = ART/'processor_tensor_equivalence.json'
+    tensor_check = json.loads(tensor_path.read_text())
+    tensor_check_ok = (tensor_check['status']=='PASS' and tensor_check['total_pages']==494
+        and len(tensor_check['cases'])==14 and tensor_check['model_requests']==0
+        and tensor_check['gpu_queries']==0
+        and tensor_check['public_cases_sha256']==sha(ART/'public_cases.jsonl')
+        and tensor_check['base_image_processor']==image_base
+        and tensor_check['trained_image_processor']==image_trained)
+    empirical_default_keys = {'/data_format', '/default_to_square'} if tensor_check_ok else set()
+    functional_processor_diffs = [d for d in processor_diffs
+        if d['path'] not in metadata_keys|empirical_default_keys]
     tokenizer_equal = vocab_base == vocab_trained
     templates_equal = base_runner.tokenizer.chat_template == trained_runner.tokenizer.chat_template
     added_equal = base_runner.tokenizer.get_added_vocab() == trained_runner.tokenizer.get_added_vocab()
@@ -135,13 +145,18 @@ def main():
         git_blob = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
         non_lfs_checks.append(dict(file=spec['rfilename'], expected_git_blob=spec['blobId'],
             actual_git_blob=git_blob, passed=git_blob==spec['blobId'] and len(data)==spec['size']))
-    metadata_ok = len(non_lfs_checks)==14 and all(c['passed'] for c in non_lfs_checks)
-    lfs_receipt_ok = sum(bool(r.get('expected_lfs_sha256')) for r in acquisition['files'])==4
-    lfs_receipt_ok &= all(not r.get('expected_lfs_sha256')
-        or r['expected_lfs_sha256']==r['sha256'] for r in acquisition['files'])
+    metadata_ok = len(non_lfs_checks)==13 and all(c['passed'] for c in non_lfs_checks)
+    lfs_specs = {s['rfilename']:s['lfs']['sha256'] for s in metadata['siblings']
+                 if '/' not in s['rfilename'] and s.get('lfs')}
+    acquired = {Path(r['path']).name:r for r in acquisition['files']}
+    # tokenizer.json is also a released LFS object, in addition to four weights.
+    lfs_receipt_ok = len(lfs_specs)==5 and all(name in acquired
+        and acquired[name]['expected_lfs_sha256']==expected
+        and acquired[name]['sha256']==expected for name,expected in lfs_specs.items())
     passed = (not unpermitted_config and not functional_processor_diffs
         and tokenizer_equal and templates_equal and added_equal and processor_templates_equal
-        and both_encodings_pass and weights_bf16 and acquisition_ok and metadata_ok and lfs_receipt_ok)
+        and both_encodings_pass and weights_bf16 and acquisition_ok and metadata_ok
+        and lfs_receipt_ok and tensor_check_ok)
     receipt = dict(status='PASS' if passed else 'FAILED', gpu_queries=0, model_requests=0,
         base_model_path=str(base), trained_model_path=str(trained),
         config_byte_identical=sha(base/'config.json')==sha(trained/'config.json'),
@@ -157,6 +172,9 @@ def main():
             chat_template_identical=processor_templates_equal,
             image_processor_differences=processor_diffs,
             functional_image_processor_differences=functional_processor_diffs,
+            empirical_default_serialization_differences=[d for d in processor_diffs if d['path'] in empirical_default_keys],
+            all_494_pages_and_3_synthetic_shapes_tensors_identical=tensor_check_ok,
+            tensor_comparison_receipt=dict(path=str(tensor_path),sha256=sha(tensor_path)),
             base_image_processor=image_base, trained_image_processor=image_trained),
         generation_config_differences=differences(
             json.loads((base/'generation_config.json').read_text()),
@@ -166,10 +184,12 @@ def main():
         token_range_base=[min(c['base_source_tokens'] for c in comparisons),max(c['base_source_tokens'] for c in comparisons)],
         token_range_trained=[min(c['trained_source_tokens'] for c in comparisons),max(c['trained_source_tokens'] for c in comparisons)],
         checkpoint_tensor_dtype_counts=dict(dtype_counts), checkpoint_parameters=parameters,
-        non_lfs_metadata_git_blob_checks=non_lfs_checks, all_14_non_lfs_metadata_blobs_match=metadata_ok,
-        all_4_lfs_receipt_sha256_match=lfs_receipt_ok,
+        non_lfs_metadata_git_blob_checks=non_lfs_checks, all_13_non_lfs_metadata_blobs_match=metadata_ok,
+        all_5_lfs_receipt_sha256_match=lfs_receipt_ok, lfs_object_count=len(lfs_specs),
+        lfs_objects=lfs_specs,
         source_receipts={str(ART/n):sha(ART/n) for n in
-            ['author_encoding_check_base.json','author_encoding_check_insight.json','model_acquisition.json']},
+            ['author_encoding_check_base.json','author_encoding_check_insight.json',
+             'processor_tensor_equivalence.json','model_acquisition.json']},
         acquisition_status=acquisition['status'], acquisition_revision=acquisition['revision'])
     output=Path(args.output)
     output.write_text(json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2)+'\n')

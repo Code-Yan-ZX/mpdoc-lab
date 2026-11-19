@@ -56,7 +56,7 @@ def main():
                         token_ids=[41,42],finish_reason='stop',stop_reason=None,
                         cumulative_logprob=None,logprobs=None)
                     return [types.SimpleNamespace(request_id='CPU_NATIVE_1',prompt=None,
-                        prompt_token_ids=backend_ids,finished=True,metrics=None,
+                        prompt_token_ids=source_ids,finished=True,metrics=None,
                         outputs=[completion],num_cached_tokens=0)]
             backend = GoodLLM()
             good.generate(llm=backend,prompt_ids=backend_ids,source_prompt_ids=source_ids,
@@ -75,8 +75,11 @@ def main():
                   backend.prompts[0]['multi_modal_data']['image'] is images
                   and backend.params.kwargs=={'max_tokens':10,'temperature':.7,'seed':63019})
             check('received_request_has_known_usage',good.known()
-                  and events[1]['usage']=={'prompt_tokens':3,'completion_tokens':2}
+                  and events[1]['usage']=={'prompt_tokens':5,'completion_tokens':2}
                   and events[1]['unknown_usage'] is False)
+            check('expanded_native_prompt_matches_author_source_token_for_token',
+                  response['prompt_token_ids']==source_ids
+                  and events[1]['backend_expanded_prompt_matches_source'] is True)
             try:
                 j.Journal(plan,'CPU_PLAN','base',case1,out=out,art=art)
             except RuntimeError:
@@ -123,6 +126,54 @@ def main():
                 rejected=False
             check('global_physical_cap_prevents_new_call',rejected and failing.calls==1
                   and len(j.rows(out/'generation_requests.jsonl'))==4)
+
+            # A received response with non-equivalent multimodal re-expansion
+            # remains received/known, but cannot enter the author controller.
+            mismatch_out=base/'mismatch_journal'; mismatch_out.mkdir()
+            mismatch=j.Journal(plan,'CPU_MISMATCH_PLAN','base',case1,
+                               out=mismatch_out,art=base/'mismatch_art')
+            class MismatchedLLM:
+                calls=0
+                def generate(self,*args,**kwargs):
+                    self.calls+=1
+                    completion=types.SimpleNamespace(index=0,text='CPU_MISMATCH',
+                        token_ids=[51],finish_reason='stop',stop_reason=None,
+                        cumulative_logprob=None,logprobs=None)
+                    return [types.SimpleNamespace(request_id='CPU_NATIVE_MISMATCH',prompt=None,
+                        prompt_token_ids=backend_ids,finished=True,metrics=None,
+                        outputs=[completion],num_cached_tokens=0)]
+            mismatched_backend=MismatchedLLM()
+            try:
+                mismatch.generate(llm=mismatched_backend,prompt_ids=backend_ids,
+                    source_prompt_ids=source_ids,sampling_params={'max_tokens':1},
+                    images=['CPU_IMAGE_1'],videos=None,request_id='CPU_AUTHOR_MISMATCH',
+                    messages=[],tools=[])
+            except RuntimeError as exc:
+                mismatch_error=str(exc)
+            else:
+                mismatch_error=''
+            mismatch_events=j.rows(mismatch_out/'generation_requests.jsonl')
+            mismatch_wire=json.loads(gzip.decompress(j.read_blob(mismatch_events[-1]['response'])))
+            check('mismatched_expansion_rejected_after_received_wire_saved',
+                  'expanded prompt differs' in mismatch_error
+                  and mismatched_backend.calls==1 and len(mismatch_events)==2
+                  and mismatch_wire['prompt_token_ids']==backend_ids
+                  and mismatch_wire['output']['token_ids']==[51]
+                  and mismatch_wire['backend_request_id']=='CPU_NATIVE_MISMATCH')
+            check('mismatched_received_expansion_is_known_not_unknown',
+                  mismatch.known() is True and mismatch_events[-1]['outcome']=='received'
+                  and mismatch_events[-1]['unknown_usage'] is False
+                  and mismatch_events[-1]['backend_expanded_prompt_matches_source'] is False
+                  and mismatch_events[-1]['usage']=={'prompt_tokens':3,'completion_tokens':1})
+            try:
+                j.Journal(plan,'CPU_MISMATCH_PLAN','base',case1,
+                          out=mismatch_out,art=base/'mismatch_art')
+            except RuntimeError:
+                rejected=True
+            else:
+                rejected=False
+            check('mismatched_received_case_cannot_replay',rejected
+                  and mismatched_backend.calls==1)
 
             image=Image.new('RGB',(17,19),(3,7,11))
             descriptor=j.serial(image,image_root=base/'images')
@@ -176,6 +227,7 @@ def main():
     report=dict(schema=1,experiment='T063',type='independent_journal_and_gate_cpu_audit',
         checks=checks,passed=all(c['passed'] for c in checks),model_requests=0,gpu_actions=0,
         synthetic_successful_llm_calls=1,synthetic_failed_llm_calls=1,
+        synthetic_received_but_non_equivalent_backend_calls=1,
         script_sha256=j.sha(__file__),source_sha256={str(p):j.sha(p) for p in files},
         scope='Temporary isolated files under result directory, fake vLLM SamplingParams and backend; real study/workflow phases and GPU owner termination are not executed. No private labels opened.',
         limitations=['Does not test real CUDA/vLLM behavior or power-loss filesystem guarantees.',

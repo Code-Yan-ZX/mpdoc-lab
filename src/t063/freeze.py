@@ -51,6 +51,10 @@ def freeze():
             or identity.get('tokenizer', {}).get('full_vocab_identical') is not True
             or identity.get('tokenizer', {}).get('chat_template_identical') is not True):
         raise RuntimeError('Author/base processor identity is not fully verified')
+    tensor_identity = json.loads((ART / 'processor_tensor_equivalence.json').read_text())
+    if (tensor_identity.get('status') != 'PASS' or tensor_identity.get('total_pages') != 494
+            or tensor_identity.get('public_cases_sha256') != sha(selected['public_cases_path'])):
+        raise RuntimeError('Actual full-cohort processor tensors are not verified equivalent')
     manifest = dict(selected['public_manifest'])
     model_records = {}
     for arm, model_path in [('base', BASE_MODEL), ('insight', TRAINED_MODEL)]:
@@ -89,7 +93,10 @@ def freeze():
         ROOT / 'research/baselines/sd_docmemo_summary_v1.json',
         ART / 'model_metadata.json', ART / 'model_acquisition.json',
         ART / 'author_encoding_check_base.json', ART / 'author_encoding_check_insight.json',
-        ART / 'author_cpu_transport_check.json', ART / 'model_processor_identity.json']
+        ART / 'author_cpu_transport_check.json', ART / 'model_processor_identity.json',
+        ART / 'processor_tensor_equivalence.json',
+        ART / 'model_acquisition_events.jsonl', ART / 'model_metadata_prefetch.json']
+    paths += list((ART / 'logs').glob('*.log'))  # CPU/acquisition logs only, before GPU phases exist.
     paths += [p for p in (ART / 'deps').rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc']
     paths += [p for p in OUT.iterdir() if p.suffix in ('.py', '.json')]
     for p in paths:

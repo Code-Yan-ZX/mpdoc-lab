@@ -135,7 +135,9 @@ class Journal:
             end.update(outcome='received',
                        response=blob(base.with_suffix('.response.json.gz'), gzip.compress(encoded(raw), mtime=0)),
                        usage=dict(prompt_tokens=len(output.prompt_token_ids or []),
-                                  completion_tokens=len(completion.token_ids)), unknown_usage=False)
+                                  completion_tokens=len(completion.token_ids)), unknown_usage=False,
+                       backend_expanded_prompt_matches_source=(list(output.prompt_token_ids or []) == source_prompt_ids)
+                           if source_prompt_ids is not None else None)
         except Exception as exc:
             end.update(outcome='unknown_or_failed', error_type=type(exc).__name__,
                        error_message=str(exc), usage=None, unknown_usage=True)
@@ -147,6 +149,8 @@ class Journal:
         self.ends[rid] = end
         if error is not None:
             raise RuntimeError('Native generation unresolved; no automatic retry') from error
+        if end.get('backend_expanded_prompt_matches_source') is False:
+            raise RuntimeError('Native backend expanded prompt differs from exact author processor IDs')
         return output
 
     def known(self):

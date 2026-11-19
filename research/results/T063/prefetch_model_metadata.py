@@ -18,6 +18,9 @@ def main():
     events = [json.loads(l) for l in acq.EVENTS.read_text().splitlines() if l.strip()]
     initial = next(e for e in events if e['kind']=='selection')
     acq.DEADLINE = initial['deadline_unix']
+    # Initial routes have already been tried and logged. A working current
+    # environment proxy supplies small files after the mirror returned 503.
+    acq.ROUTES = [('proxy_current7897', 'https://huggingface.co', 'http://127.0.0.1:7897')]
     metadata = json.loads((acq.ART/'model_metadata.json').read_text())
     specs = [s for s in metadata['siblings'] if '/' not in s['rfilename']
         and not s['rfilename'].endswith('.safetensors')

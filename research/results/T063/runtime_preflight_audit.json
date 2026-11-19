@@ -315,10 +315,10 @@
       ]
     }
   ],
-  "script_sha256": "3abc1eec8af49ad7a7a3d554ca9c89382c3f49932e8603655e95faa8b9ae7346",
+  "script_sha256": "0e2416c363ab05e20bde7b70be826b4f32cbbb608ad7f4e1d7c1733f916e9762",
   "source_sha256": {
     "/home/yzx/doct/mpdoc-lab/src/t063/official_runtime.py": "5482c17c19ca9e6ab3a2a5862e204da93e85963a09a79e111c996c8a4b893209",
-    "/home/yzx/doct/mpdoc-lab/src/t063/journal.py": "f817d46b9dd78ec404d14ed78739917361f943dcf38c0b4490a5a17a9b041f53",
+    "/home/yzx/doct/mpdoc-lab/src/t063/journal.py": "a77221dd51aba983220ee09521401943f7b205c6f0b23a03ebba8832cbbecba0",
     "/home/yzx/doct/mpdoc-lab/src/t063/prepare.py": "c88fefb0bcf2dce0d4760e49e958273cfc50e6af8dc1012db6f7af04883e52b7",
     "/home/yzx/doct/mpdoc-lab/src/t063/common.py": "906baa34dda02fe13d8c5e26d5c80a075c725054f3404955fc4431a8c6fb8573",
     "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc/verl/verl/utils/dataset/rl_dataset.py": "db02d3fd2beeddbf62939e71588475f09b0036e7c89e7f8bcb7770771e346135",
@@ -389,6 +389,7 @@
     "images": "Author build_presented_prompt owns .25 initial rescale and context-triggered shrink. Source pages remain 200dpi originals. Author crop tool transforms presented coordinates to high-resolution original coordinates; original and nested pixel contracts independently tested in author_core_cpu_audit.json.",
     "budget": "Author handle_generating_state clamps new tokens by cumulative response_mask and expanded source-prompt context, not collapsed backend length. Author handle_processing_tools_state adds mask-0 tool suffixes to this same aggregate. Limits 10 user/11 assistant turns, one parallel tool, 16384 aggregate response tokens retained.",
     "transport": "Only Ray endpoint replaced with native single-process vLLM token-in/token-out. Original VERL multimodal-placeholder collapse is extracted verbatim by AST. Both pre-collapse and actual backend IDs are recorded; generated native IDs are passed back without text retokenization.",
+    "native_expansion_contract": "Journal requires native output.prompt_token_ids to exactly equal expanded source_prompt_ids. A mismatch is saved as a received response with known usage and backend_expanded_prompt_matches_source=false, then rejected before controller continuation; it cannot automatically replay. Synthetic match/mismatch paths are exercised in journal_cpu_audit.json; real backend equivalence must still pass GPU smoke.",
     "ledger": "Journal writes durable start before llm.generate; failed/unknown requests consume the physical cap, have unknown_usage=true and cannot automatically retry/replay. Each native completion has lossless request/images/response token records. journal_cpu_audit.json independently exercises the actual Journal and gate with CPU backend stubs.",
     "labels": "Preparation selects and renders public-only cohort before truth copy. Runtime arun_case passes only question_id as extra_info. No judge/truth reader appears in adapter. No private truth contents were opened by this audit.",
     "execution_overlay": "Study success requires nonempty last assistant content, no critical_failure/response_truncated and no literal tool_call marker. A known failure is scored zero independently of semantic QA correctness; unknown execution retains null. This conservative overlay differs from direct author-paper answer evaluation and must be counted separately."
