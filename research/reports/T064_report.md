@@ -1,8 +1,8 @@
 # T064 Report — 官方 InSight-doc 全量受控复现
 
-- Status: RUNNING（全部 CPU 准备完成；配置冻结与资源队列待启动）
-- Commit of code used: 冻结后记录于 results/T064/plan.json
-- GPUs used / wall time: 默认一张；0/1/2 首个持续空闲且满足显存预算者；尚未声称模型已运行
+- Status: RUNNING（后台已启动，GPU0真实接口检查中；尚无全量准确率）
+- Commit of code used: `6d2b6898299afa772ffa45356bfff71d15a03a87`；plan SHA `e877cd62aa2235d631118f6aaceec57cce1b32742300f2980a05968bd96ca050`
+- GPUs used / wall time: 单 GPU；首个 owner 使用 GPU0，PID314540、独立 session；具体耗时以 owner_receipts 与最终报告为准
 
 ## SUMMARY
 
@@ -22,7 +22,7 @@
 
 ## ANOMALIES
 
-本地 `mi_phone.pdf` 与 NYU 住宿手册相同，字节数和 SHA 与官方 HF 文件元数据不符，涉及 9 题。已获取作者固定 GitHub 版本的正确 37 页手册，并同时验证官方 LFS SHA256 和 Git blob SHA1，只在 T064 独立路径保存；两组共同纠正，历史数据与得分不改。其他 134 个文档名的本地字节均与固定作者 GitHub 完全一致。来源审计见 `research/results/T064/source_asset_audit.json`，决定见 `source_decision.json`。12 PDF / 98 页的原生渲染 warning 保留，实际渲染失败为零。当前 GPU 均有他人进程，按资源队列等待，不释放他人任务。
+本地 `mi_phone.pdf` 与 NYU 住宿手册相同，字节数和 SHA 与官方 HF 文件元数据不符，涉及 9 题。已获取作者固定 GitHub 版本的正确 37 页手册，并同时验证官方 LFS SHA256 和 Git blob SHA1，只在 T064 独立路径保存；两组共同纠正，历史数据与得分不改。其他 134 个文档名的本地字节均与固定作者 GitHub 完全一致。来源审计见 `research/results/T064/source_asset_audit.json`，决定见 `source_decision.json`。12 PDF / 98 页的原生渲染 warning 保留，实际渲染失败为零。初始三张 GPU 均忙；队列已在 GPU0 持续满足资源条件后取得它并启动真实接口。GPU1/2 的他人任务不受影响。
 
 ## OWN ANALYSIS
 
@@ -31,3 +31,5 @@
 ## QUESTIONS
 
 无；全量执行已由用户授权。
+
+派发记录：持久会话 `tmux:t064_full`，controller PID303741。计划、启动凭证与实时状态见 [plan](/home/yzx/doct/mpdoc-lab/research/results/T064/plan.json)、[dispatch](/home/yzx/doct/mpdoc-lab/research/results/T064/dispatch_receipt.json)、[controller](/home/yzx/doct/mpdoc-lab/research/results/T064/controller_state.json)。三题/组技术接口通过后自动继续全部正式、standing评估和结果提交，不需要再次确认。
