@@ -1,0 +1,29 @@
+{
+  "attempt1_failed_artifacts": [
+    {
+      "path": "/home/yzx/doct/artifacts/T063/model_processor_identity_attempt1_failed.json",
+      "sha256": "5c008d7d61d8746cb33f716eb2c0be37e1a0049f73071ab88c58bf3c69a0feaa"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T063/logs/model_processor_identity_attempt1_failed.log",
+      "sha256": "d25944cf6ef95ec832a42ee8c2de4b476f094d4360741a1591052a006b2a0d55"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T063/model_processor_identity_check_attempt1_failed.py",
+      "sha256": "b02b4cbde5aed709d65936650dc2d76ebdce719d2c275defb8bc7137dd242a82"
+    }
+  ],
+  "author_source_modified": false,
+  "corrected_script": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T063/model_processor_identity_check.py",
+    "sha256": "ba534b0a58c5c5ac814c09bfc2ef40191462c2486022546d00f24e36f04b908e"
+  },
+  "final_receipt": {
+    "path": "/home/yzx/doct/artifacts/T063/model_processor_identity.json",
+    "sha256": "ed76041c9c693589fe2ed4ff76cda9d33ee8accc88236f55ed7cbc93c110fb6c",
+    "status": "PASS"
+  },
+  "new_gpu_actions": 0,
+  "new_model_requests": 0,
+  "reason": "Exact live processor dictionaries contain tuples that JSON serializes as lists; direct live==deserialized comparison falsely failed despite identical JSON configuration and all actual tensor checks passing. Compare the complete canonical JSON representation without dropping keys."
+}

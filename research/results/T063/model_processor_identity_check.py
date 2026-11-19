@@ -74,8 +74,10 @@ def main():
         and len(tensor_check['cases'])==14 and tensor_check['model_requests']==0
         and tensor_check['gpu_queries']==0
         and tensor_check['public_cases_sha256']==sha(ART/'public_cases.jsonl')
-        and tensor_check['base_image_processor']==image_base
-        and tensor_check['trained_image_processor']==image_trained)
+        # JSON receipts represent tuple-valued processor attributes as lists.
+        # Compare all keys/values in the same lossless JSON representation.
+        and canonical_sha(tensor_check['base_image_processor'])==canonical_sha(image_base)
+        and canonical_sha(tensor_check['trained_image_processor'])==canonical_sha(image_trained))
     empirical_default_keys = {'/data_format', '/default_to_square'} if tensor_check_ok else set()
     functional_processor_diffs = [d for d in processor_diffs
         if d['path'] not in metadata_keys|empirical_default_keys]
@@ -136,6 +138,12 @@ def main():
     acquisition = json.loads((ART/'model_acquisition.json').read_text())
     acquisition_ok = acquisition['status']=='PASS' and len(acquisition['files'])==18
     metadata = json.loads((ART/'model_metadata.json').read_text())
+    primary_check_path = Path(__file__).parent/'model_metadata_primary_check.json'
+    primary_check = json.loads(primary_check_path.read_text())
+    primary_ok = (primary_check['status']=='PASS'
+        and primary_check['all_18_file_metadata_identical']
+        and primary_check['mirror_metadata_sha256']==sha(ART/'model_metadata.json')
+        and primary_check['revision']==acquisition['revision'])
     non_lfs_checks = []
     for spec in metadata['siblings']:
         if '/' in spec['rfilename'] or spec.get('lfs'):
@@ -156,7 +164,7 @@ def main():
     passed = (not unpermitted_config and not functional_processor_diffs
         and tokenizer_equal and templates_equal and added_equal and processor_templates_equal
         and both_encodings_pass and weights_bf16 and acquisition_ok and metadata_ok
-        and lfs_receipt_ok and tensor_check_ok)
+        and lfs_receipt_ok and tensor_check_ok and primary_ok)
     receipt = dict(status='PASS' if passed else 'FAILED', gpu_queries=0, model_requests=0,
         base_model_path=str(base), trained_model_path=str(trained),
         config_byte_identical=sha(base/'config.json')==sha(trained/'config.json'),
@@ -191,6 +199,8 @@ def main():
             ['author_encoding_check_base.json','author_encoding_check_insight.json',
              'processor_tensor_equivalence.json','model_acquisition.json']},
         acquisition_status=acquisition['status'], acquisition_revision=acquisition['revision'])
+    receipt['official_hf_metadata_independent_check'] = dict(
+        passed=primary_ok, path=str(primary_check_path),sha256=sha(primary_check_path))
     output=Path(args.output)
     output.write_text(json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2)+'\n')
     print(json.dumps(dict(status=receipt['status'], output=str(output), tokenizer_equal=tokenizer_equal,
