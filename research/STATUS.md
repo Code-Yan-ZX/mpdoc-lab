@@ -1,5 +1,7 @@
 # STATUS
 
+**当前执行（2026-11-19，T063）：** 用户授权先复现有开源的Agent论文。官方源码/权重审计后，准备InSight-doc8B对原Qwen3-VL-8B同作者放大取证核心，2接口＋12正式不同开发PDF，全页200DPI，先冻结再单卡执行；原生token级vLLM替代Ray，资源/版本差异单列。PEAR CPU路由组件另验证，官方缺data不报告完整QA；旧9B和standing评估不改。结果待执行，见protocols/T063_open_source_reproduction.md。
+
 **当前结算（2026-11-18，T062）：** 互补探索原型按预注册接口门停止。2接口/三臂6输出均有效，但两题均只有最终数量关系，26真实观察全部unknown，局部Figure→Appendix线索未进入账本，动态与固定选页相同；正式0/16、效果NOT_EVALUATED。32生成/2裁判、6标签全部结清，独立来源与raw/成本/旧基线/owner释放审计通过。局部事实累积及范围关系修订仅设计，详见reports/T062_report.md。
 
 **当前执行（2026-11-11）：** T060八方向已完成独立原型与匹配对照、90PDF盲选分割和CPU训练数据准备；统一脚本scripts/t060_launch.sh将自动完成真实smoke、64步双条件LoRA、40开发PDF推理、standing判分和报告。训练/校准与自然留出分离，旧结果不作本批选样依据；非SOTA确认。
@@ -37,6 +39,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T063 | 官方开源文档Agent与路由组件复现（user-directed） | T029,T062 | RUNNING | 待冻结后GPU0 | InSight-doc8B对原Qwen3-VL-8B同作者核心，2接口后12正式开发PDF；PEAR另CPU组件。全页200DPI和原代码/权重/成本冻结中，不改9B底座或standing，非原论文全表复现。 |
 | T062 | 未确认关系驱动互补探索开发小试（user-directed） | T029,T060 | DONE | 已释放 | 按接口门停止：2接口×3臂全valid但锚点0，26实际观察均unknown、动态/固定选页相同，正式0/16、效果NOT_EVALUATED。32生成/2裁判及6标签结清，来源和独立raw/成本/基线/释放审计PASS；下一版局部关系累积仅design_only。 |
 | T060 | 八文献方向独立实现与统一批量执行（user-directed） | T059,文献设计 | RUNNING | 1推理/2训练 | 已实际启动tmux:t060_batch，66 CPU测试通过、plan封存、两选择头已训；当前GPU1/2各空闲20311MiB，资源队列等待33580/36864MiB且稳定60秒后自动smoke/训练/推理/评估。40开发PDF，暂无新模型成绩；总截止2026-11-12T17:51:40.030950+08:00。 |
 | T059 | DocLens候选争议的来源回查受控小试（user-directed） | T057,T058 | DONE | 已释放 | 24正式 A18/B19/C16/D15，D−C 3胜4负净−1，未达预设门；B/C/D终答失败1/3/5；130生成、12新裁判全结清，来源/wire/评分/释放独审PASS，开发集非SOTA。见T059_report.md。
