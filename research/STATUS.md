@@ -1,5 +1,7 @@
 # STATUS
 
+**当前执行（2026-11-19，T064）：** 用户已授权直接下发1091题全量。比较同作者InSight-doc核心的原8B与作者训练8B，非我们的创新验证；完整两组各1091题，3接口题/组含468页长文档且计入正式分母。正在做源文件纠正、全页CPU准备和冻结，单GPU有限资源队列，自动续正式/standing判分/保存逐题失败；真实状态见results/T064/controller_state.json，报告reports/T064_report.md。
+
 **当前结算（2026-11-19，T063）：** 官方InSight-doc小规模复现完成：同作者放大Agent核心、原Qwen3-VL-8B对训练8B，2接口后12正式开发PDF为4/12→6/12，3胜1负净+2（+16.67pp；PDF配对95%区间[-16.67,+50]pp）。正式tokens569765→446768（-21.59%），生成52→48、完全重复原框19→0。三胜含两拒答/一原表数值，负例为公司电话范围关系；两基础模型轮次耗尽在训练版仍0，不贡献增分。118生成/26真实裁判/28标签全结清，1054唯一PNG/90裁剪/standing原响应/冻结源与owner独审PASS，GPU0自有进程已释放。PEAR另14400评分重标CPU验证，完整QA入口缺data不报成绩。非原论文全表复现、非9B新策略增益，未扩1091；见reports/T063_report.md。
 
 **当前结算（2026-11-18，T062）：** 互补探索原型按预注册接口门停止。2接口/三臂6输出均有效，但两题均只有最终数量关系，26真实观察全部unknown，局部Figure→Appendix线索未进入账本，动态与固定选页相同；正式0/16、效果NOT_EVALUATED。32生成/2裁判、6标签全部结清，独立来源与raw/成本/旧基线/owner释放审计通过。局部事实累积及范围关系修订仅设计，详见reports/T062_report.md。
@@ -39,6 +41,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T064 | 官方InSight-doc全1091题受控复现（user-directed） | T063,T053 | RUNNING | 单GPU资源队列 | 用户明确授权直接全量；原8B对作者训练8B，同作者core，每组1091题，最长468页纳入接口门计入分母。源纠正/CPU准备/冻结后持久排队及执行，创新效能尚未验证，见T064_report.md。 |
 | T063 | 官方开源文档Agent与路由组件复现（user-directed） | T029,T062 | DONE | GPU0已释放 | 官方InSight-doc8B同核心对原8B，正式4/12→6/12（3胜1负，CI跨0），tokens-21.59%；118生成/26裁判/28标签结清。raw图/评分/成本/进程独审PASS；PEAR仅CPU组件，非原文全表或9B改进，不扩1091。 |
 | T062 | 未确认关系驱动互补探索开发小试（user-directed） | T029,T060 | DONE | 已释放 | 按接口门停止：2接口×3臂全valid但锚点0，26实际观察均unknown、动态/固定选页相同，正式0/16、效果NOT_EVALUATED。32生成/2裁判及6标签结清，来源和独立raw/成本/基线/释放审计PASS；下一版局部关系累积仅design_only。 |
 | T060 | 八文献方向独立实现与统一批量执行（user-directed） | T059,文献设计 | RUNNING | 1推理/2训练 | 已实际启动tmux:t060_batch，66 CPU测试通过、plan封存、两选择头已训；当前GPU1/2各空闲20311MiB，资源队列等待33580/36864MiB且稳定60秒后自动smoke/训练/推理/评估。40开发PDF，暂无新模型成绩；总截止2026-11-12T17:51:40.030950+08:00。 |
