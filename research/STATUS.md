@@ -1,6 +1,6 @@
 # STATUS
 
-**当前执行（2026-11-19，T064）：** 全1091题×两组官方checkpoint复现已真实派发，源文件/6289页与7955项公共文件冻结（plan e877cd62aa2235d631118f6aaceec57cce1b32742300f2980a05968bd96ca050）。tmux:t064_full持久控制器已取得GPU0，先执行含468页文档的三题/组真实接口，计入正式分母；两组通过后自动跑其余题并standing判分。此刻尚无全量准确率，创新效能未验证；实时状态见results/T064/controller_state.json，报告reports/T064_report.md。
+**当前执行（2026-11-19，T064，17:39快照）：** 两组各3题真实接口已完成并通过（含468页）；合计6/2182个终态输出，21/21 native均received且原输入ID/哈希/usage核验一致，无未知。原8B长题达到11轮仍tool_call，已知失败保留；作者8B正常终答，尚未判正确性。两个owner均退出释放；17:14起后续full因三卡他用持续排队，controller正常，实时以results/T064/controller_state.json为准。无全量准确率或创新效能结论。
 
 **当前结算（2026-11-19，T063）：** 官方InSight-doc小规模复现完成：同作者放大Agent核心、原Qwen3-VL-8B对训练8B，2接口后12正式开发PDF为4/12→6/12，3胜1负净+2（+16.67pp；PDF配对95%区间[-16.67,+50]pp）。正式tokens569765→446768（-21.59%），生成52→48、完全重复原框19→0。三胜含两拒答/一原表数值，负例为公司电话范围关系；两基础模型轮次耗尽在训练版仍0，不贡献增分。118生成/26真实裁判/28标签全结清，1054唯一PNG/90裁剪/standing原响应/冻结源与owner独审PASS，GPU0自有进程已释放。PEAR另14400评分重标CPU验证，完整QA入口缺data不报成绩。非原论文全表复现、非9B新策略增益，未扩1091；见reports/T063_report.md。
 
@@ -41,7 +41,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T064 | 官方InSight-doc全1091题受控复现（user-directed） | T063,T053 | RUNNING | GPU0真实接口 | 1091×2全量已派发tmux:t064_full，配置/源/全部页已冻结，2×3真实接口含468页且计入分母，通过后自动正式/standing裁判/结算。当前无全量准确率，创新效能尚未验证，实时controller_state.json。 |
+| T064 | 官方InSight-doc全1091题受控复现（user-directed） | T063,T053 | RUNNING | 等待单GPU | 17:39快照：两组接口门PASS，6/2182输出、21native全received；base1轮次耗尽终答失败保留，insight全正常，0未知。17:14起base/full资源排队；程序正常，尚无判分/全量准确率。实时controller_state.json。 |
 | T063 | 官方开源文档Agent与路由组件复现（user-directed） | T029,T062 | DONE | GPU0已释放 | 官方InSight-doc8B同核心对原8B，正式4/12→6/12（3胜1负，CI跨0），tokens-21.59%；118生成/26裁判/28标签结清。raw图/评分/成本/进程独审PASS；PEAR仅CPU组件，非原文全表或9B改进，不扩1091。 |
 | T062 | 未确认关系驱动互补探索开发小试（user-directed） | T029,T060 | DONE | 已释放 | 按接口门停止：2接口×3臂全valid但锚点0，26实际观察均unknown、动态/固定选页相同，正式0/16、效果NOT_EVALUATED。32生成/2裁判及6标签结清，来源和独立raw/成本/基线/释放审计PASS；下一版局部关系累积仅design_only。 |
 | T060 | 八文献方向独立实现与统一批量执行（user-directed） | T059,文献设计 | RUNNING | 1推理/2训练 | 已实际启动tmux:t060_batch，66 CPU测试通过、plan封存、两选择头已训；当前GPU1/2各空闲20311MiB，资源队列等待33580/36864MiB且稳定60秒后自动smoke/训练/推理/评估。40开发PDF，暂无新模型成绩；总截止2026-11-12T17:51:40.030950+08:00。 |

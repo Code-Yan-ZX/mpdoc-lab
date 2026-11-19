@@ -1,8 +1,8 @@
 # T064 Report — 官方 InSight-doc 全量受控复现
 
-- Status: RUNNING（后台已启动，GPU0真实接口检查中；尚无全量准确率）
+- Status: RUNNING（17:39快照：两组接口门已通过，后续全量等待空闲GPU；尚未判分）
 - Commit of code used: `6d2b6898299afa772ffa45356bfff71d15a03a87`；plan SHA `e877cd62aa2235d631118f6aaceec57cce1b32742300f2980a05968bd96ca050`
-- GPUs used / wall time: 单 GPU；首个 owner 使用 GPU0，PID314540、独立 session；具体耗时以 owner_receipts 与最终报告为准
+- GPUs used / wall time: 两个接口 owner 均使用GPU0，exit0且完整释放，合计1270.449秒；后续正式阶段自17:14起排队。实时状态以controller_state.json为准。
 
 ## SUMMARY
 
@@ -11,6 +11,8 @@
 全部题保留，200 DPI 全物理页；接口检查含最长 468 页 PDF，三题/组计入正式分母且不重跑。真实 GPU 任务只在源文件校正、CPU 输入检查及配置冻结后启动；没有空闲 GPU 则有限排队。自动控制器在接口门通过后继续正式、释放自有进程、调用 standing 裁判并更新本报告。
 
 ## RESULTS
+
+进度快照（2026-11-19 17:39，Asia/Shanghai）：两组各3题技术接口通过，含468页长文档，合计6/2182终态。21/21 native均received，原始请求/响应哈希、expanded IDs、usage、终态投影和15个crop来源边界均经独立核验，无pending/unknown。原8B长题因max_assistant_turns=11后仍tool_call而为已知终答失败；最后仍余6166上下文tokens，非OOM/传输/上下文耗尽。作者8B同题2轮1crop正常终答，尚未评正确性。两组其余题尚未执行；17:14起base/full等待GPU，三卡均有他人任务，后台控制器正常并将自动续跑。裁判尚未开始，不报告完整或局部准确率。证据：[进度快照](/home/yzx/doct/mpdoc-lab/research/results/T064/progress_20261119T173947.json)。
 
 尚无本轮全量准确率。完整输入为 1,091 题、135 文档名、133 个独立 PDF、6,289 页，零渲染失败；6,566 项公共/私有输入清单 SHA 已验证。两模型的三题 CPU 编码均通过且 token ID 摘要相同，468 页文档初始输入 122,987 tokens、上下文余 8,085；实际生成仍按作者代码限制至剩余上下文，尚未证明真实 GPU 长文档接口通过。来源及 CPU 准备收据位于 `/home/yzx/doct/artifacts/T064`，机械恢复检查保存在 `research/results/T064`。
 
