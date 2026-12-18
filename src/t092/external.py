@@ -14,12 +14,13 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     for name, loader in (("budget", external.load_budget), ("missing", external.load_missing)):
         docs = loader()
-        rows = [study.repair(doc) for doc in docs]
-        common.write_rows(args.out / f"{name}_repairs.jsonl", rows)
-        common.write_json(args.out / f"{name}_summary.json", study.summarize(rows))
-        summary = study.summarize(rows)
-        print(name, summary["base_strict"], summary["repaired_strict"],
-              summary["wins"], summary["losses"], summary["triggered"])
+        for variant, config in (("exact", {}), ("tokens", {"tokens": True})):
+            rows = [study.repair(doc, config) for doc in docs]
+            common.write_rows(args.out / f"{name}_{variant}_repairs.jsonl", rows)
+            common.write_json(args.out / f"{name}_{variant}_summary.json", study.summarize(rows))
+            summary = study.summarize(rows)
+            print(name, variant, summary["base_strict"], summary["repaired_strict"],
+                  summary["wins"], summary["losses"], summary["triggered"])
 
 
 if __name__ == "__main__":

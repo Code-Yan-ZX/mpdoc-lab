@@ -17,7 +17,31 @@ from src.t091 import common, identify
 
 OUT = Path("research/results/T092")
 DEFAULT = {"triggers": ("abstain", "page_gap"), "delta": 24, "search_back": 1,
-           "expand": True, "search": True, "tokens": False}
+           "expand": True, "search": True, "tokens": False, "group_search": True}
+
+
+def _group_rects(rects, gap=8.0):
+    """Merge wrapped/rotated literal matches that belong to one header cell."""
+    groups = []
+    for rect in sorted(rects, key=lambda item: (item.y0, item.x0)):
+        placed = False
+        for group in groups:
+            last = group[-1]
+            overlap = max(0.0, min(last.x1, rect.x1) - max(last.x0, rect.x0))
+            vertical = max(0.0, max(last.y0, rect.y0) - min(last.y1, rect.y1))
+            if overlap > 0.2 * min(last.width, rect.width) and vertical <= gap:
+                group.append(rect)
+                placed = True
+                break
+        if not placed:
+            groups.append([rect])
+    output = []
+    for group in groups:
+        box = pymupdf.Rect(group[0])
+        for rect in group[1:]:
+            box |= rect
+        output.append(box)
+    return output
 
 
 def _rate(numerator, denominator):
@@ -69,7 +93,7 @@ def _expand(document, doc, delta):
     return output
 
 
-def _search(document, doc, pages, tokens=False):
+def _search(document, doc, pages, tokens=False, group_search=True):
     output, scanned = [], 0
     part_bbox = list(doc["case"]["target_part"]["bbox"])
     for page_no in pages:
@@ -84,6 +108,9 @@ def _search(document, doc, pages, tokens=False):
                 for token in role.split():
                     if len(token) >= 3:
                         rects += page.search_for(token)
+            if group_search:
+                grouped = _group_rects(rects)
+                rects = grouped or rects
             for match, rect in enumerate(rects):
                 cells.append({"id": f"SRCH-{page_no}-{index}-{match}", "text": role, "box": list(rect)})
         if not cells:
@@ -124,7 +151,7 @@ def repair(doc, config=None):
             if config["expand"]:
                 expanded = _expand(document, doc, config["delta"])
             if config["search"] and pages:
-                searched, scanned = _search(document, doc, pages, config["tokens"])
+                searched, scanned = _search(document, doc, pages, config["tokens"], config["group_search"])
         added = expanded + searched
     rewritten = views + added
     repaired_prediction, repaired_result = _prediction(doc, rewritten)
@@ -253,6 +280,9 @@ def ablate(output, docs):
     for name, config in configs.items():
         rows = [repair(doc, config) for doc in docs]
         result[name] = summarize(rows)
+        if name == "tokens":
+            common.write_rows(output / "token_repairs.jsonl", rows)
+            common.write_json(output / "token_summary.json", result[name])
     common.write_json(output / "ablations.json", result)
     return result
 
