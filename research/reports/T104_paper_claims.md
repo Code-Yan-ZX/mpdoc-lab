@@ -57,6 +57,15 @@ Evidence:
   (`fin_auto_dev_gpt6luna.jsonl`, `fin_template_holdout_gpt6luna.jsonl`, `fin_base*_gpt6luna.jsonl`).
 - PubTables-QA: top-2 column obligation 19/23 (82.6%) on the full 362-document set vs VLM
   1/20 (5%) (`pubtables_top2_full.json`, `pubtables_vlm.jsonl`).
+- PubTables-QA operation-family hierarchy (full 362 documents):
+  | operation | accuracy | n | mechanism |
+  |---|---:|---:|---|
+  | column order statistics (max/second, max/min, ratios) | 79.2% | 53 | column grounding reliable, robust to parser noise |
+  | row-cell difference/ratio (closed-vocabulary row IDs) | 35% | 20 | rows fragmented; all-cell labels worse (25%), free-text 20% |
+  | exact column sum, no closure | 20% | 20 | missing rows / wrong columns produce confident errors |
+  | exact column sum, closed | 100% precision | 4 answered | identity + scope + per-column agreement; 20% coverage |
+  This hierarchy is itself a mechanism result: column-level obligations are tractable now;
+  row grounding and grid closure are the frontier.
 
 ## Claim 5 — Closure is sound but coverage-limited
 
@@ -96,10 +105,13 @@ These are reported as boundaries, not hidden.
 
 ## Next experiments
 
-1. Scale top-2 and sums to all matching questions in the 2,086-question set.
+1. Scale order statistics to all matching questions in the 2,086-question set and report
+   confidence intervals by document cluster.
 2. Add cell lookup by row+column (two-cell difference/ratio) with row-label grounding.
 3. Add filtered aggregate (filter column/value + target column) with closure.
 4. Strengthen grid completeness: per-column bbox token counts, missing-row detection, and
    re-acquisition (higher-resolution re-parse) when closure fails.
 5. Learn the operation/template selector and grounder with execution feedback; the current
    LLM compiler needs no training but a learned compiler is the path to generality.
+6. Paper: write the claim-evidence chain (this file), with the controlled certificate,
+   financial compiler, PubTables order statistics, and the operation-family boundary.
