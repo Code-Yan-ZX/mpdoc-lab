@@ -78,6 +78,19 @@ same schema reaches 20/21: the schema is the lever.
   is too far. On 564 documents, triggered acquisition gains +16/0 at 1,350 added words;
   untriggered acquisition gains +16/15 at 25,330 words.
 
+## Instantiation C — PubTables-QA cross-page column obligations
+
+- Templates: top-2 difference/ratio over a named column; column sum; filtered aggregate
+  (planned).
+- Acquisition: the table's continuation pages (gold pages in the pilot).
+- Parsing: POTATR cell grid per page; header cells carry column indices.
+- Grounding: the named column is selected from each page's header list by closed-vocabulary
+  LLM choice; column indices are re-grounded per page because they shift.
+- Closure: for order statistics (max/second-max), no completeness check is needed; for sums,
+  the grid must be closed. Cell-level and parser-agreement certificates are implemented; a
+  per-column bbox-restricted token/grid agreement is the current check.
+- Result: top-2 8/11 (72.7%) vs 5% for the VLM; sums 4/12 exact after per-page alignment.
+
 ## Verifiability criterion and boundary
 
 A question is in scope when its missing evidence can be named as a typed artifact:
