@@ -19,9 +19,9 @@ Column headers (index -> labels):
 Rows (id -> label):
 {rows}
 
-Choose the column and the two row ids the question compares.
-Return only JSON: {{"column": <index>, "row_a": <id>, "row_b": <id>,
-"op": "diff"|"ratio"}}"""
+Choose the column (return its exact header text) and the two row ids the question
+compares. Return only JSON: {{"column_name": "<exact header>", "row_a": <id>,
+"row_b": <id>, "op": "diff"|"ratio"}}"""
 STOP=set("the a an of in on for to and or is are was were what which how many much according table column row value values total all".split())
 def toks(s): return {w for w in re.findall(r"[a-z0-9]+",s.lower()) if len(w)>1 and w not in STOP}
 def match_row(target, row_texts):
@@ -90,18 +90,40 @@ def main():
         if m:
             try: sch=json.loads(m.group(0))
             except Exception: sch=None
-        ci=sch.get('column') if sch else None
+        cname=str(sch.get('column_name','')) if sch else ''
         def to_key(v):
             try: return row_ids.get(int(v))
             except Exception: return None
         ra=to_key(sch.get('row_a')) if sch else None
         rb=to_key(sch.get('row_b')) if sch else None
         op=sch.get('op') if sch else None
+        def col_index(page, name):
+            best=(0,None)
+            for ci,labels in headers.items():
+                for lab in labels:
+                    if name and (name.lower() in lab.lower() or lab.lower() in name.lower()):
+                        sc=len(set(re.findall(r"[a-z0-9]+",name.lower())) & set(re.findall(r"[a-z0-9]+",lab.lower())))
+                        if sc>best[0]: best=(sc,ci)
+            return best[1]
+        def value_for(key, name):
+            page, ri = key
+            ci = col_index(page, name)
+            if ci is None: return None
+            v=(row_vals.get(key) or {}).get(ci)
+            if v: return v[0]
+            # recover from another row with a similar label
+            target=row_texts.get(key,''); tt=toks(target)
+            best=(0.0,None)
+            for k2,txt in row_texts.items():
+                if k2==key: continue
+                nt=toks(txt); ov=len(tt&nt)/max(1,len(tt)) if tt else 0
+                v2=(row_vals.get(k2) or {}).get(col_index(k2[0],name) or -1)
+                if ov>best[0] and v2: best=(ov,v2[0])
+            return best[1] if best[0]>=0.8 else None
         value=None
-        if ci is not None and ra and rb:
-            va=(row_vals.get(ra) or {}).get(ci); vb=(row_vals.get(rb) or {}).get(ci)
-            if va and vb:
-                a,b=va[0],vb[0]
+        if ra and rb:
+            a=value_for(ra,cname); b=value_for(rb,cname)
+            if a is not None and b is not None:
                 if op=='ratio': value=a/b if b else None
                 else: value=a-b
         out.append({'qid':x['qid'],'doc_id':x['doc_id'],'question':x['question'],'answer':x['answer'],
