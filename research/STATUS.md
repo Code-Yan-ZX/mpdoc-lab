@@ -91,6 +91,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T096 | 行覆盖修复与端到端结果（user-directed长期Goal） | T095 | DONE | 无GPU | 8 篇无自动行全部找回（精确7/词级1），7 篇页匹配、7 篇修复严格；已有104篇不变。端到端全证据97/112，行修复→列头修复 **106/112（94.64%）**，零额外破坏；条件参考行上界108。唯一未恢复 PMC10503534 为行/列映射；剩余5篇为值/列错误。行规则在8篇fresh上设计，探索性。见 reports/T096_report.md。 |
 | T095 | fresh 机制检查、自动行端到端与论文大纲（user-directed长期Goal） | T094 | DONE | 无GPU | 112 篇 fresh：角色顺序等变 111/112；列头文字可交换 108 篇中 92 篇物理值交换（85.2%）。端到端：弱前端 auto-row 38→81/112（43胜0负，51触发）；完整前端 auto-row 97→99/112（2胜0负，8篇无自动行）；条件参考行 105→108。行定位是端到端主缺口。建立 paper/outline.md。见 reports/T095_report.md。 |
 | T094 | val-split 扩大确认与合并 fresh 结果（user-directed长期Goal） | T093 | DONE | 无GPU | 官方 val split 新建 73 篇（47重印/26缺头），排除全部历史 ID，条件参考行、规则冻结。val 精确修复 70→71（1胜0负，+1.37pp CI[0,4.11]）；test39+val73 合并 105→108（3胜0负，+2.68pp CI[0,6.25]），与 train +2.88pp 一致。证书停止合并 103（0胜2负），词回退 107（3胜1负），均降级为消融/风险。PyMuPDF lines/text 43/14 对全证据105/修复108。见 reports/T094_report.md。 |
 | T093 | 新 test-split 原件上的冻结确认（user-directed长期Goal） | T092 | DONE | 无GPU | 官方 test split 新建 39 篇合格队列（26 重印/13 缺头），条件参考行、T090 前处理、规则冻结。精确修复 35→37（2胜0负，+5.13pp，CI[0,12.82]），仅 4 触发、新增285词；证书停止 34（0胜1负），词回退 36（2胜1负）均未确认。次级 T083 16 篇 15→15 无触发。合计55篇 50→52。剩余失败为数值/列映射，非列头覆盖。见 reports/T093_report.md。 |
