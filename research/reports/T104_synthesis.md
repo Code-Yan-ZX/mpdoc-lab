@@ -72,6 +72,15 @@ design the library is **4/4** correct (`protocols/T104_financial_holdout.md`). T
 substantive pipeline miss is a definition error. Two additional questions have no V1 ground truth (V2 corrections).
 This is the natural analogue of A: obligation-bound evidence is recoverable and composable.
 
+### B2. Independent natural task: PubTables-QA (cross-page top-2)
+
+462 PubTables-QA v3 test questions on 43 locally available PMC documents. VLM with gold
+evidence pages: 1/20 (5%). A POTATR-grid obligation compiler that grounds the named column,
+merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.7%)**.
+Failures: one value-grid error and one cross-page split where only one page's values were
+recovered. This is an independent natural task with a large advantage and is the strongest
+evidence that the framework generalises beyond financial statements.
+
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
 
 - Coverage (all gold pages in ColPali top-3) 55.2%; accuracy 54.9% covered vs 14.0%

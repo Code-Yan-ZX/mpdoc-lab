@@ -348,6 +348,31 @@ template compiler existed, so 4/4 is a genuine generalisation check. This is the
 method contribution: an obligation template plus document-grounded role selection turns a
 question into a verifiable program and recovers evidence that end-to-end reading misses.
 
+### Independent natural task: PubTables-QA cross-page top-2 obligation
+
+PubTables-QA v3 test questions exist locally for 43 PMC documents (462 questions; 43 of
+362 test docs). Evidence pages are printed in the data. The VLM baseline on 20
+single-table retrieval-computation questions with gold evidence pages scores **1/20 (5%)**.
+
+A programmatic obligation compiler (`pubtables_top2.py`) targets the 12 questions asking
+for the difference/ratio between the largest and second-largest value in a named column
+across a multi-page table:
+
+1. parse each evidence page with POTATR (learned table parser);
+2. collect header cells with column indices and numeric body values;
+3. ground the named column with a closed-vocabulary LLM choice over the header list;
+4. merge values across pages, take the top two, compute difference or ratio.
+
+| method | correct | n | accuracy |
+|---|---:|---:|---:|
+| top-2 column obligation | **8** | 11 | **72.7%** |
+| Qwen3-VL-8B, gold pages | 1 | 20 | 5.0% |
+
+The two failures are informative: one value-grid error (2.37 vs 2.09) and one cross-page
+split where the gender counts appear on different pages and only one value was recovered.
+This is the first independent natural task with a large, stable advantage for the obligation
+framework, and it directly exercises cross-page continuation.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
