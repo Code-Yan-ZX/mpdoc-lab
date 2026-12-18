@@ -13,6 +13,7 @@ from src.t091 import common
 
 ANNOTATIONS = Path("/DataDisk2/yzx/doct/artifacts/T079/corpus/pubtablesv2/Full Documents/test/tables")
 PDFS = Path("/DataDisk2/yzx/doct/artifacts/T093/pdfs")
+SPLIT_ROOT = Path("/DataDisk2/yzx/doct/artifacts/T079/corpus/pubtablesv2/Full Documents")
 T083 = Path("/DataDisk2/yzx/doct/artifacts/T083/scope_full_reference.jsonl")
 OUT = Path("research/results/T093_fresh")
 
@@ -26,20 +27,22 @@ def excluded_ids():
         Path("research/results/T089/cohort_remainder/cohort_input.jsonl"),
         Path("research/results/T090/upstream_budget_validation/cohort_input.jsonl"),
         Path("research/results/T090/transfer_missing/cohort_input.jsonl"),
+        Path("research/results/T093_fresh/cohort_input.jsonl"),
+        Path("research/results/T093/cohort_input.jsonl"),
     ):
         if path.exists():
             ids |= {row["id"] for row in common.read_rows(path)}
     return ids
 
 
-def build(limit=None):
+def build(limit=None, split="test", pdfs=PDFS, annotations=ANNOTATIONS):
     excluded = excluded_ids()
     public, reference, audit = [], [], []
-    for annotation in sorted(ANNOTATIONS.glob("*_tables.json")):
+    for annotation in sorted(annotations.glob("*_tables.json")):
         ident = annotation.stem.replace("_tables", "")
         if ident in excluded:
             continue
-        pdf_path = PDFS / f"{ident}.pdf"
+        pdf_path = pdfs / f"{ident}.pdf"
         if not pdf_path.exists():
             continue
         try:
@@ -64,7 +67,7 @@ def build(limit=None):
         public_case, gold = admitted
         binary, first_page = pdf_identity(pdf_path)
         public.append({"id": ident, "pdf": str(pdf_path), "pdf_sha256": binary} | public_case)
-        reference.append({"id": ident, "first_page_sha256": first_page, "annotation_split": "test",
+        reference.append({"id": ident, "first_page_sha256": first_page, "annotation_split": split,
                           "annotation_path": str(annotation), "annotation_sha256": source.digest(annotation),
                           "source_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{ident}/"} | gold)
         audit.append({"id": ident, "status": "admitted", "stratum": gold["stratum"],
@@ -78,9 +81,12 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, default=OUT)
     cli.add_argument("--limit", type=int, default=None)
+    cli.add_argument("--split", default="test")
+    cli.add_argument("--pdfs", type=Path, default=PDFS)
     args = cli.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    public, reference, audit = build(args.limit)
+    annotations = SPLIT_ROOT / args.split / "tables"
+    public, reference, audit = build(args.limit, args.split, args.pdfs, annotations)
     common.write_rows(args.out / "cohort_input.jsonl", public)
     common.write_rows(args.out / "cohort_reference.jsonl", reference)
     common.write_json(args.out / "cohort_audit.json", {
