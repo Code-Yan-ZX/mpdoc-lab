@@ -87,10 +87,11 @@ needing a complete column therefore require a grid-completeness certificate; rob
 statistics do not. Numeric pilots are scored deterministically, with the standing judge as a
 secondary check.
 This is the table analogue of the evidence-completeness thesis and the next method step.
-A per-column bbox-restricted agreement check (numeric tokens in the column's x-range vs
-values assigned to it) answers 4/12 with **4/4 precision**, abstaining on the 8 incomplete
-grids; without it the same 12 give 4 correct and 4 wrong. This is the independent-task
-analogue of the cross-page certificate: closure converts wrong sums into sound abstentions.
+A per-column bbox-restricted agreement check answers 4/12 with 4/4 precision on a
+12-question pilot, but the 20-question run gives 11 answered / 4 correct (36.4% precision):
+seven grids pass count agreement yet sum the wrong column or row scope. Count agreement is
+necessary but not sufficient; column identity and row scope must also be verified. The
+12-question 4/4 was a small-sample artefact, recorded as such.
 
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
 

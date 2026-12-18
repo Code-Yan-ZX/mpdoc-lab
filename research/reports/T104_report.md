@@ -393,9 +393,14 @@ grounded column's x-range vs values assigned to that column) is the working sign
 | per-column agreement closure | 4 | 4 | 8 | **100%** |
 
 The four near-miss grids are now abstained (their page-5 column has 2-3 token/value
-disagreements), while the four exact tables pass with zero disagreements. This is the
-independent-task analogue of the cross-page certificate: closure converts wrong sums into
-sound abstentions. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
+disagreements), while the four exact tables pass with zero disagreements.
+
+**The larger 20-question run falsifies the precision claim.** With 20 sums: 11 answered,
+4 correct (precision 36.4%), 9 abstained. Seven grids pass count agreement but sum the
+wrong column or the wrong row scope (e.g. 58 vs 82, 4,172 vs 4,338, 3,286,336 vs 1,445).
+Count agreement is necessary but not sufficient: the certificate must also verify **column
+identity** (the chosen header matches the named column) and **row scope** (the question's
+subset). The 4/4 precision on the 12-question pilot was a small-sample artefact. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
 max(1e-6, 1e-4|gold|)); the standing judge is reported alongside but flips on exact values
 (e.g. 646.06 and 360) because of answer formatting. This is the table analogue of the paper's central claim and defines the next
 experiment: align columns by header per page, detect continuation, and only aggregate when
