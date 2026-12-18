@@ -319,6 +319,14 @@ company-independent formula. No per-question formula is written.
 | LLM free-form compile + repair | 8 | — | 8/21 (38.1%) |
 | VLM on gold evidence pages | 2 | — | 2/21 (9.5%) |
 
+**Schema ablation (decisive):** give the same VLM the same statement pages and the exact
+operand labels, but let it read each value; the executor computes. `fin_vlm_extract.py`
+scores **20/21 (95.2%)**, identical to the compiler. The end-to-end VLM with gold pages
+scores 9.5%. Therefore the missing ingredient is the *obligation schema* — which operands,
+which statement pages, and what computation — not perception or retrieval. Free-form LLM
+compilation fails (8/21) because it produces the wrong schema; the constrained compiler
+produces the right one.
+
 Grounding is also automatic: `fin_ground_llm.py` asks the model to pick each role's exact
 line item from the statement's own candidate list, with no hand-written synonyms, and also
 reaches **20/21 (95.2%)**, failing only the same advertising definition. The compiler

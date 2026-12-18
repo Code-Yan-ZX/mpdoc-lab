@@ -62,8 +62,10 @@ used. 21 questions across 8 companies; exact ground-truth strings resolved befor
 | Qwen3-VL-8B on gold evidence pages | 2 | 21 | 9.5% |
 
 The gold-page arm isolates the mechanism: even with the correct pages the VLM reaches only
-9.5%, so the gain requires decomposing the formula and composing operands programmatically,
-not merely finding pages. A pre-registered held-out set of four questions (Amazon, Best Buy ×2, Netflix) not used to
+9.5%. Giving the same VLM the exact operand labels and pages, then computing, raises it to
+20/21 (95.2%) — identical to the compiler. The obligation schema, not perception or
+retrieval, is the missing ingredient; free-form compilation fails because the schema is
+wrong. A pre-registered held-out set of four questions (Amazon, Best Buy ×2, Netflix) not used to
 design the library is **4/4** correct (`protocols/T104_financial_holdout.md`). The one
 substantive pipeline miss is a definition error. Two additional questions have no V1 ground truth (V2 corrections).
 This is the natural analogue of A: obligation-bound evidence is recoverable and composable.
