@@ -90,6 +90,41 @@ Evaluation command: `python -m src.t104.eval_plans`. Full numbers pending planne
 completion; partial (n≈70 per arm) showed enumerate gains for both rewrites
 (cov@5 0.60 raw vs 0.80 generic / 0.75 typed) and no gain for count (0.37 vs 0.32).
 
+### Typed closure vs holistic sufficiency (dev, 40 questions, k=3/6)
+
+Command: `python -m src.t104.closure_probe`. Ground truth for completeness: all gold pages
+observed. H = holistic "is the evidence sufficient"; T = typed artifacts (citation support
+for lookup; enumerated members + explicit scope-continuation for count/enumerate).
+
+| task | signal | n | accuracy | precision(complete) | recall(complete) |
+|---|---|---:|---:|---:|---:|
+| enumerate | T | 14 | **1.00** | 1.00 | 1.00 |
+| enumerate | H | 16 | 0.50 | 0.50 | 0.50 |
+| lookup | H | 32 | 0.72 | **1.00** | 0.53 |
+| lookup | T | 30 | 0.70 | 0.68 | 0.94 |
+| count | H | 32 | 0.53 | 0.25 | 0.08 |
+| count | T | 28 | 0.50 | 0.43 | 0.23 |
+
+The best closure operator is type-dependent: enumeration-plus-scope is exact for
+enumerate; citation support is sound but conservative for lookup; neither is reliable for
+visual counting. The typed probe's own `answer` field is not a usable answer channel
+(count 6%, enumerate 14%, lookup 37.5% at k=3), so the policy must pair closure signals
+with a separate concise answer call.
+
+### Local counting decomposition (dev count, gold pages, gpt-6-luna)
+
+Command: `python -m src.t104.local_count`; per-page "count only this page's contribution",
+sum programmatically, versus one global count over the same pages.
+
+| method | accuracy | n |
+|---|---:|---:|
+| per-page local count + sum | **37.5%** | 16 |
+| one global count | 31.2% | 16 |
+| earlier SET-prompt oracle count | 33.3% | 24 |
+
+A small positive signal (+6.3 pp on 16 questions), not yet significant; it motivates a
+larger count-only test.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
