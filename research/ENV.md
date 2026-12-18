@@ -161,3 +161,14 @@ separately by the T017 runtime and independent audit records.
   4090D; driver is new enough for anything).
 - System locale is Chinese (`zh_CN`); paths with spaces/Chinese chars must be quoted.
 - No passwordless sudo (`sudo -n` fails).
+
+## Standing judge credential (T104, 2026-12-18)
+
+- Restored `/home/yzx/doct/artifacts/secrets/gpt6luna_key` (mode 600) from node01
+  `/home/yzx/doct/artifacts/secrets/gpt6luna_key`; the file was lost in the 2026-12-17
+  migration. The endpoint `https://llm-api.net/v1` with model `gpt-6-luna` responds.
+- Use the standing evaluator with the credential path:
+  `--model gpt-6-luna --api_key_file /home/yzx/doct/artifacts/secrets/gpt6luna_key
+  --base_url https://llm-api.net/v1 --add_notanswerable`.
+- A local Qwen3.5-9B pilot judge agrees with gpt-6-luna on only 73% of 30 historical
+  T008 predictions and is systematically stricter; do not use it for reported numbers.

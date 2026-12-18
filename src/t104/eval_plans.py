@@ -52,10 +52,10 @@ def main():
         ranks["Q"] = bm25_rank(q, pages)
         for arm in ["generic", "typed"]:
             rec = plans.get((key[0], key[1], arm))
-            queries = [q]
-            if rec and rec.get("parsed"):
-                qs = rec["parsed"].get("queries") or []
-                queries += [str(x) for x in qs if isinstance(x, str) and x.strip()]
+            if not rec or not rec.get("parsed"):
+                continue
+            queries = [q] + [str(x) for x in (rec["parsed"].get("queries") or [])
+                             if isinstance(x, str) and x.strip()]
             ranks[arm] = rrf([bm25_rank(x, pages) for x in queries])
         cr = col.get(key)
         if cr is not None:

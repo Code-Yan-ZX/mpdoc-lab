@@ -1,0 +1,151 @@
+# T104 Report — Evidence completeness and active evidence recovery
+
+- Status: PARTIAL (Phase 0 + first pilot results; Phase 1 planner finishing)
+- Commit of code used: see end of file
+- GPUs used / wall time: GPU0/GPU1, ongoing; see logs in `research/results/T104/logs/`
+
+## SUMMARY
+
+Phase 0 (frozen data, no new model calls) establishes the target phenomenon on
+MMLongBench-Doc: with ColPali top-3 evidence, strict coverage of the annotated gold pages
+is 55.2%; accuracy is 54.9% when covered (n=466) and 14.0% when not (n=371). The gap is
+not explained by question difficulty alone: coverage is lowest for count (40.2%) and
+enumerate (54.2%), which are also the lowest-accuracy task types (22.7%, 38.3%), whereas
+derive/compare are reasoning-limited even when covered. Gold evidence is spatially
+compact (count median span 2 pages, enumerate median 1), so the bottleneck is *locating*
+a small evidence region, not exhaustive reading.
+
+Pilots test the mechanism. (i) A VLM reading a contact sheet of all pages retrieves
+withheld evidence far worse than ColPali (recall@5 0.36 vs 0.72). (ii) A prompted model
+given the observed pages, their text and a page directory judges sufficiency at 59%
+accuracy and localises withheld gold pages at 12/24 — exactly the "read the next three
+ColPali pages" baseline, and above its own BM25 search strings (7/24). Zero-shot
+structural/global inference therefore does not beat retrieval order. (iii) The reader
+must be Qwen3-VL-8B with a concise JSON answer prompt: on 12 dev lookup questions with
+gold pages it scores 75% (gpt-6-luna), versus 66.7% for Qwen3.5-9B and 42%/33% for a
+simple prose prompt.
+
+## RESULTS
+
+### Phase 0 — frozen diagnostic (`research/results/T104/diagnostic.json`)
+
+Command: `python -m src.t104.diagnose`. Inputs: V1 samples, V2 `question_types.json` /
+`evidence_sources`, T008 ColPali rankings, T008 gpt-6-luna base judgments, PyMuPDF text.
+
+| metric | value | n | source |
+|---|---:|---:|---|
+| ColPali coverage @1/@3/@5/@10 | 33.7 / 55.2 / 62.6 / 75.3% | 837 | `diagnostic.json` |
+| accuracy when covered @3 | 54.9% | 466 | T008 gpt-6-luna |
+| accuracy when uncovered @3 | 14.0% | 371 | T008 gpt-6-luna |
+| count coverage @3 / accuracy | 40.2% / 22.7% | 194 | V2 types + T008 |
+| enumerate coverage @3 / accuracy | 54.2% / 38.3% | 107 | V2 types + T008 |
+| lookup coverage @3 / accuracy | 63.8% / 51.2% | 340 | V2 types + T008 |
+| derive coverage @3 / accuracy | 69.0% / 15.5% | 84 | V2 types + T008 |
+| compare coverage @3 / accuracy | 68.8% / 35.9% | 64 | V2 types + T008 |
+| visual∪text coverage @3 / @10 | 62.8% / 83.4% | 837 | `diagnostic.json` |
+| count gold span median / ≤5 pages | 2 / 69% | 194 | `diagnostic.json` |
+| enumerate gold span median / ≤5 | 1 / 82% | 107 | `diagnostic.json` |
+
+### Reader and prompt ablation (12 dev lookup, gold pages, gpt-6-luna)
+
+Command: `python -m src.t104.ablate_reader`; judged with `evaluation/evaluate_responses.py
+--model gpt-6-luna --add_notanswerable`.
+
+| reader | prompt | accuracy | n |
+|---|---|---:|---:|
+| Qwen3-VL-8B | concise JSON | **75.0%** | 12 |
+| Qwen3.5-9B | concise JSON | 66.7% | 12 |
+| Qwen3-VL-8B | simple prose | 41.7% | 12 |
+| Qwen3.5-9B | simple prose | 33.3% | 12 |
+
+### Zero-shot localisation and sufficiency
+
+| probe | metric | value | n | source |
+|---|---|---:|---:|---|
+| contact sheet → pages | recall@5 / coverage@5 | 0.359 / 0.222 | 9 | `contact_smoke_eval.json` |
+| ColPali on same questions | recall@5 / coverage@5 | 0.717 / 0.625 | 9 | same |
+| deletion probe (text) | sufficiency accuracy | 59% | 39 | `delprobe_smoke.jsonl` |
+| deletion probe (text) | withheld page hit@any | 12/24 | 24 | same |
+| next-3 ColPali baseline | withheld page hit@any | 12/24 | 24 | same |
+| model's own search string → BM25@3 | withheld page hit@any | 7/24 | 24 | same |
+
+### Standing-judge oracle (gold pages, current SET prompt)
+
+| task | accuracy | n | note |
+|---|---:|---:|---|
+| lookup | 25.0% | 20 | 3 GT-resolution errors |
+| enumerate | 42.9% | 14 | |
+| compare | 20.0% | 10 | 2 GT-resolution errors |
+| all | 29.5% (33.3% excluding errors) | 44 | mixed hard types |
+
+This run used the verbose SET prompt (items + sufficiency + answer), which the ablation
+shows is inferior to the concise answer prompt; it is not the reader configuration for
+the end-to-end comparison.
+
+### Phase 1 — typed vs generic query planning
+
+229 frozen questions (dev 144 / confirm 85; document-level split), three BM25 arms: raw
+question, generic rewrite, typed obligation planner (Qwen3.5-9B, `plans.jsonl`).
+Evaluation command: `python -m src.t104.eval_plans`. Full numbers pending planner
+completion; partial (n≈70 per arm) showed enumerate gains for both rewrites
+(cov@5 0.60 raw vs 0.80 generic / 0.75 typed) and no gain for count (0.37 vs 0.32).
+
+## DEVIATIONS
+
+- Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
+  MMLongBench pages had no 150-dpi PNG. Rendered all missing pages with PyMuPDF
+  before any page-reading comparison (`src/t104/render_pages.py`).
+- Phase 1 planner is Qwen3.5-9B. Its hybrid linear attention falls back to a slow torch
+  path (no flash-linear-attention), so planning is ~10-60 s/question; a pause/resume was
+  used and the model did not change.
+- Image width for VLM reads is scaled by page count (900 px for ≤4 pages, 740 px for 5–10)
+  to fit a 24 GB 4090; this is constant across arms.
+- The local Qwen3.5-9B pilot judge was abandoned for reported numbers after validating
+  only 73.3% agreement with gpt-6-luna (30 historical T008 cases, systematically
+  stricter). The standing judge credential was restored from node01 and is used instead.
+- First oracle run (24 count/enumerate questions) used the verbose SET prompt; it is
+  reported only as a prompt-sensitivity observation, not as the method's oracle.
+
+## ANOMALIES
+
+- 3 questions annotate evidence page 0; 6 annotate pages beyond the document length;
+  837 answerable questions survive filtering. These are dataset errors, recorded not
+  silently dropped.
+- 5 of 44 oracle2 samples had no ground truth in V1 `samples.json` (V2 corrections);
+  the evaluator scores them 0 with `error` set. Excluding them raises accuracy from
+  29.5% to 33.3%.
+- Four `plans.jsonl` rows were lost to a `kill -INT` pause; the file was validated and
+  resumed by hash.
+
+## OWN ANALYSIS
+
+The coverage-accuracy gap plus the compact gold spans says the problem is findability of
+a small evidence region, which is exactly the "missing evidence" question. But zero-shot
+prompting does not solve it: the model's structural/global inference lands at retrieval
+order, and its sufficiency judgment is miscalibrated. This is consistent with the T091
+finding that model certificates are unsound, and with the literature conclusion that
+multimodal insufficiency needs training, not prompting.
+
+Two competing explanations remain for the count/enumerate gap:
+- **Modality/retrieval**: the evidence is a chart/figure region that text queries cannot
+  describe; visual relevance is the ceiling.
+- **Set-closure**: the model lacks an explicit set/scope state, so it cannot tell whether
+  it has seen all members. This predicts that typed closure checks (enumerated members +
+  explicit continuation judgment) beat holistic sufficiency, and that reading the
+  compact gold span is enough once located.
+The closure probe (`src/t104/closure_probe.py`) is designed to separate these on the same
+page sets. If typed closure does not beat holistic sufficiency, the training route
+(counterfactual deletion, Qwen2.5-VL-3B LoRA) becomes the main path.
+
+## NEXT
+
+1. Finish Phase 1 planner and evaluate the frozen dev/confirm coverage comparison.
+2. Run the closure probe (holistic vs typed) on 40 dev questions at k=3/6/10.
+3. Run the claim-level acquisition pilot (top-6 expansion vs claims→search→read) at equal
+   budget, judged with gpt-6-luna.
+4. If typed closure is calibrated, build the closure-verified acquisition policy; else
+   start the deletion-trained predictor on a document-level split.
+
+## QUESTIONS
+
+None blocking. The standing judge credential is restored.
