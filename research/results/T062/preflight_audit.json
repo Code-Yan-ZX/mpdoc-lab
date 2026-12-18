@@ -1,0 +1,212 @@
+{
+  "audit_kind": "independent_cpu_preflight",
+  "audit_unix": 1794993812.8547401,
+  "blocking_findings": [],
+  "checks": [
+    {
+      "actual_entries": 43,
+      "expected_entries": 43,
+      "mismatches": [],
+      "name": "frozen_public_manifest",
+      "passed": true
+    },
+    {
+      "name": "plan_identity",
+      "passed": true,
+      "sha256": "0f30cd27f11bddea3c1b07c1b9f347ed709741bb0853fd4f3cac485de8a64ae0"
+    },
+    {
+      "name": "t062_source_coverage",
+      "passed": true,
+      "source_count": 12,
+      "unfrozen_sources": []
+    },
+    {
+      "actual_members": [
+        "mmlb-0304",
+        "mmlb-0152",
+        "mmlb-0618",
+        "mmlb-0503",
+        "mmlb-0839",
+        "mmlb-0498",
+        "mmlb-0318",
+        "mmlb-0184",
+        "mmlb-0414",
+        "mmlb-0889",
+        "mmlb-0705",
+        "mmlb-0688",
+        "mmlb-0961",
+        "mmlb-0324",
+        "mmlb-0032",
+        "mmlb-0087",
+        "mmlb-0157",
+        "mmlb-0663"
+      ],
+      "expected_members": [
+        "mmlb-0304",
+        "mmlb-0152",
+        "mmlb-0618",
+        "mmlb-0503",
+        "mmlb-0839",
+        "mmlb-0498",
+        "mmlb-0318",
+        "mmlb-0184",
+        "mmlb-0414",
+        "mmlb-0889",
+        "mmlb-0705",
+        "mmlb-0688",
+        "mmlb-0961",
+        "mmlb-0324",
+        "mmlb-0032",
+        "mmlb-0087",
+        "mmlb-0157",
+        "mmlb-0663"
+      ],
+      "inputs": [
+        "source public PDF hash",
+        "sample ID",
+        "question text",
+        "split",
+        "fixed seed"
+      ],
+      "name": "independent_score_blind_selection",
+      "passed": true,
+      "seed": 20261118062
+    },
+    {
+      "counts": {
+        "formal": 16,
+        "smoke": 2
+      },
+      "formal_strata": {
+        "other": 8,
+        "relation": 8
+      },
+      "name": "fixed_cohort_shape",
+      "passed": true,
+      "unique_pdfs": 18
+    },
+    {
+      "added_fields": [
+        "native_text",
+        "native_text_source",
+        "relation_stratum"
+      ],
+      "failed_members": [],
+      "name": "public_record_provenance",
+      "passed": true
+    },
+    {
+      "forbidden_field_violations": [],
+      "name": "no_private_fields_in_public_cases",
+      "passed": true,
+      "truth_contents_read": false
+    },
+    {
+      "name": "public_assets_bound",
+      "passed": true
+    },
+    {
+      "errors": [],
+      "name": "public_page_index_bounds",
+      "passed": true,
+      "total_pages": 916
+    },
+    {
+      "image_instances_max_per_arm_case": 10,
+      "judge_request_cap": 100,
+      "judgments_max": 54,
+      "logical_calls_max_per_arm_case": 7,
+      "name": "frozen_budgets",
+      "passed": true,
+      "physical_generation_cap": 500,
+      "physical_generation_worst_case_without_retry": 306,
+      "request_images_max": 5
+    },
+    {
+      "generation_seconds": 14400.0,
+      "judge_seconds": 18000.0,
+      "name": "finite_deadlines",
+      "passed": true,
+      "service_seconds": 7200,
+      "startup_seconds": 1800
+    },
+    {
+      "name": "local_endpoint_and_service_contract",
+      "passed": true
+    },
+    {
+      "name": "stage_release_and_deadline_guards",
+      "passed": true
+    },
+    {
+      "name": "generation_information_boundary_source_review",
+      "passed": true,
+      "review": "Manual review: planner gets question only; page retrieval uses question/relations plus shared summaries/native text; observations use supplied page and ledger. Private truth used only after public selection for identity copying and in separate judge."
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "src.t062.test_explore",
+        "-v"
+      ],
+      "name": "cpu_unit_tests",
+      "output": "test_conflict_reopens (src.t062.test_explore.Guards) ... ok\ntest_dynamic_reassigns_then_merges (src.t062.test_explore.Guards) ... ok\ntest_invalid_plan_never_closes (src.t062.test_explore.Guards) ... ok\ntest_literal_quote_for_wrong_subject_or_value_cannot_merge (src.t062.test_explore.Guards) ... ok\ntest_scope_and_missing_relation_prevent_stop (src.t062.test_explore.Guards) ... ok\ntest_static_covers_all_relations_without_feedback_reallocation (src.t062.test_explore.Guards) ... ok\ntest_wrong_source_and_nonliteral_rejected (src.t062.test_explore.Guards) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nOK\n",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "empty_by_split": {
+        "formal": 5,
+        "smoke": 1
+      },
+      "empty_native_pdf": [
+        "mmlb-0152",
+        "mmlb-0618",
+        "mmlb-0839",
+        "mmlb-0414",
+        "mmlb-0961",
+        "mmlb-0157"
+      ],
+      "name": "native_text_inventory",
+      "native_characters": 1139477,
+      "passed": true
+    },
+    {
+      "created_unix": 1794993694.5154047,
+      "first_start_unix": null,
+      "name": "freeze_precedes_generation",
+      "passed": true,
+      "physical_starts_seen": 0
+    }
+  ],
+  "errata": [
+    {
+      "correction": "6个PDF原生文本为空，其中1个smoke、5个formal",
+      "effect": "Text-only count erratum; selected members, algorithm, budgets, source hashes and plan remain unchanged.",
+      "frozen_text": "6个正式PDF原生文本为空",
+      "location": "frozen protocol: 固定样本和信息/三组和真实动作"
+    }
+  ],
+  "experiment": "T062",
+  "limitations": [
+    "Literal quote and lexical binding checks are conservative heuristics, not semantic entailment proof; early merges require post-hoc source review.",
+    "All selected PDFs have more than five pages; broad count/exhaustiveness guard prevents early merge under the five-page read cap.",
+    "Physical token aggregation needs post-run validation that all usage triples are nonnegative integers and total=prompt+completion; logical cost already respects usage_valid.",
+    "Preparation full extraction elapsed time was not recorded; preparation_inventory elapsed_seconds=null is retained.",
+    "This audit hashes the 43 public/frozen manifest entries only; private truth contents, model API, live GPU state, and model weight bytes were not accessed."
+  ],
+  "observed_start_state": {
+    "experiment": "T062",
+    "owner_pid": 3000014,
+    "pid": 3000012,
+    "plan_sha256": "0f30cd27f11bddea3c1b07c1b9f347ed709741bb0853fd4f3cac485de8a64ae0",
+    "stages": [],
+    "started_unix": 1794993695.0440505,
+    "status": "running"
+  },
+  "plan_sha256": "0f30cd27f11bddea3c1b07c1b9f347ed709741bb0853fd4f3cac485de8a64ae0",
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "DESIGN_ONLY_NOT_RUN",
+  "reason": "The interface planner represented the unknown final count, while the state reducer discarded partial observations marked unknown. Dynamic and static read trajectories consequently matched.",
+  "changes_to_test_in_a_new_registration": [
+    "Represent observed facts independently of whether the full question is answerable: object existence, object-to-section membership, subject/year/value binding, and scope boundaries.",
+    "Retain partial observations with physical page and region provenance. Unknown final answer must not erase known local relationships.",
+    "Let new facts and unresolved pointers change subsequent queries and branch assignments, with equal-cost ordinary feedback exploration as the control.",
+    "Treat scoped single-image counting and document-wide enumeration separately. Only the latter requires an exhaustive range argument.",
+    "Audit grounding in visual PDFs without assuming native text exists. Model-reported citations remain provisional until independently checked."
+  ],
+  "observed_example": {
+    "sample_id": "mmlb-0304",
+    "physical_page": 8,
+    "partial_relationship": "Figure 13 and Figure 14 are referenced as being in Appendix G.",
+    "not_established": "The total number of Appendix figures."
+  },
+  "constraints": "Preserve this attempt and all actual costs. No claim of improvement, no prompt retries within the frozen T062 trial, no automatic full benchmark."
+}

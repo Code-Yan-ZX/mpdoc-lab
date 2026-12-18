@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "experiment": "T063",
+  "type": "independent_journal_and_gate_cpu_audit",
+  "checks": [
+    {
+      "name": "start_durable_before_backend_call",
+      "passed": true
+    },
+    {
+      "name": "raw_source_backend_and_completion_ids_retained",
+      "passed": true
+    },
+    {
+      "name": "physical_and_native_backend_request_ids_both_retained",
+      "passed": true
+    },
+    {
+      "name": "same_images_and_sampling_reach_backend",
+      "passed": true
+    },
+    {
+      "name": "received_request_has_known_usage",
+      "passed": true
+    },
+    {
+      "name": "expanded_native_prompt_matches_author_source_token_for_token",
+      "passed": true
+    },
+    {
+      "name": "received_case_cannot_automatically_replay",
+      "passed": true
+    },
+    {
+      "name": "failed_physical_request_consumed_once_without_retry",
+      "passed": true
+    },
+    {
+      "name": "unknown_case_cannot_automatically_replay",
+      "passed": true
+    },
+    {
+      "name": "global_physical_cap_prevents_new_call",
+      "passed": true
+    },
+    {
+      "name": "mismatched_expansion_rejected_after_received_wire_saved",
+      "passed": true
+    },
+    {
+      "name": "mismatched_received_expansion_is_known_not_unknown",
+      "passed": true
+    },
+    {
+      "name": "mismatched_received_case_cannot_replay",
+      "passed": true
+    },
+    {
+      "name": "images_snapshotted_losslessly",
+      "passed": true
+    },
+    {
+      "name": "gate_does_not_test_semantic_answer_correctness",
+      "passed": true
+    },
+    {
+      "name": "gate_rejects_unknown_generation",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "model_requests": 0,
+  "gpu_actions": 0,
+  "synthetic_successful_llm_calls": 1,
+  "synthetic_failed_llm_calls": 1,
+  "synthetic_received_but_non_equivalent_backend_calls": 1,
+  "script_sha256": "0db3030ca18cbc6a8fe1a402d024b734581c6e35a8768a04d76812c01a8e6b8e",
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t063/journal.py": "a77221dd51aba983220ee09521401943f7b205c6f0b23a03ebba8832cbbecba0",
+    "/home/yzx/doct/mpdoc-lab/src/t063/study.py": "7f79eac857202ba09a37339796b3f505c3159b014728cbd4656b8768212c88f7",
+    "/home/yzx/doct/mpdoc-lab/src/t063/workflow.py": "70f3dccbd892976eb89953b13ab5119c1054233196aff51bdf792a620e2ca491"
+  },
+  "scope": "Temporary isolated files under result directory, fake vLLM SamplingParams and backend; real study/workflow phases and GPU owner termination are not executed. No private labels opened.",
+  "limitations": [
+    "Does not test real CUDA/vLLM behavior or power-loss filesystem guarantees.",
+    "GPU process ownership/release is a source review only; audit report records the exact reviewed source hashes."
+  ]
+}

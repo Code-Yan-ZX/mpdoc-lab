@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "experiment": "T064",
+  "reviewed_utc": "2026-11-19T08:29:54.533628+00:00",
+  "status": "PASS_OFFICIAL_CORRECTION_AVAILABLE",
+  "conclusions": {
+    "official_intended_asset": "Author GitHub bytes exactly match fixed HF LFS SHA256 and Git blob SHA1; intended source is a Mi phone guide, not NYU.",
+    "local_asset": "The old local mi_phone file is byte-identical to NYU_graduate and does not match the official mi_phone LFS identity.",
+    "reproduced_transport": "This audit independently downloaded the same wrong NYU bytes from hf-mirror fixed-revision resolve, while its raw fixed LFS pointer still declares the correct Mi phone identity.",
+    "attribution_limit": "Current evidence establishes an upstream mirror/resolve serving inconsistency and rules out treating NYU as the official intended mi_phone asset. The original local download route/cause cannot be reconstructed conclusively; official HF origin resolve was unreachable directly, so this is not proof every HF origin route serves wrong bytes.",
+    "all_names": "135 named PDFs were independently compared by Git blob SHA1 and byte size to the complete, nontruncated pinned author GitHub tree.134 local assets match; only mi_phone differs. Its independent corrected copy matches both GitHub blob and fixed HF LFS. Effective source manifest will have133 physical PDF hashes."
+  },
+  "hf": {
+    "repository": "yubo2333/MMLongBench-Doc",
+    "fixed_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "current_metadata_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "metadata_transport": "hf-mirror.com (explicit mirror, raw preserved)",
+    "mi_phone_metadata": {
+      "rfilename": "documents/mi_phone.pdf",
+      "blobId": "cb1186685f47414fc08e39dbe0b61d26680e50b6",
+      "size": 24877442,
+      "lfs": {
+        "sha256": "c5feec13dc1033920affd4fb6dff558d265f917fd19aaa21fe39ce15b31a1712",
+        "size": 24877442,
+        "pointerSize": 133
+      }
+    },
+    "nyu_metadata": {
+      "rfilename": "documents/NYU_graduate.pdf",
+      "blobId": "008c91b25649715a4a507148129c05eb97176ba1",
+      "size": 31841340,
+      "lfs": {
+        "sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+        "size": 31841340,
+        "pointerSize": 133
+      }
+    },
+    "fixed_pointer": {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_fixed_pointer_mirror.raw",
+      "bytes": 133,
+      "sha256": "d4e21d042d2d07c3dabde6fcd9c99fcdeee0ec00c48e16d0442244c9a2bc5de7"
+    },
+    "wrong_resolve_response": {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_fixed_resolve_mirror.download",
+      "bytes": 31841340,
+      "sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b"
+    },
+    "official_history_url": "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/commits/main",
+    "official_discussion_urls": [
+      "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/discussions/3",
+      "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/discussions/4"
+    ]
+  },
+  "github": {
+    "repository": "https://github.com/mayubo2333/MMLongBench-Doc",
+    "commit": "d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384",
+    "path": "data/documents/mi_phone.pdf",
+    "git_blob_sha1": "0322b63e1aa0b578b27a9746f2bb0eb86da733d5",
+    "metadata": {
+      "name": "mi_phone.pdf",
+      "path": "data/documents/mi_phone.pdf",
+      "sha": "0322b63e1aa0b578b27a9746f2bb0eb86da733d5",
+      "size": 24877442,
+      "url": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/contents/data/documents/mi_phone.pdf?ref=d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384",
+      "html_url": "https://github.com/mayubo2333/MMLongBench-Doc/blob/d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384/data/documents/mi_phone.pdf",
+      "git_url": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/git/blobs/0322b63e1aa0b578b27a9746f2bb0eb86da733d5",
+      "download_url": "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384/data/documents/mi_phone.pdf",
+      "type": "file",
+      "content": "",
+      "encoding": "none",
+      "_links": {
+        "self": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/contents/data/documents/mi_phone.pdf?ref=d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384",
+        "git": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/git/blobs/0322b63e1aa0b578b27a9746f2bb0eb86da733d5",
+        "html": "https://github.com/mayubo2333/MMLongBench-Doc/blob/d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384/data/documents/mi_phone.pdf"
+      }
+    },
+    "authenticated_against_fixed_hf_lfs": true,
+    "download_method": "24 exact HTTP206 ranges at pinned author commit, assembled and checked against both full-file SHA256 and Git blob SHA1"
+  },
+  "old_local": {
+    "path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/mi_phone.pdf",
+    "bytes": 31841340,
+    "sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+    "n_pages": 30,
+    "first_page_native_text": "GUIDE TO \n FIRST-YEAR \n LIVING\nwww.nyu.edu/living-on\n2022–2023\n",
+    "equals_nyu_sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b"
+  },
+  "correction": {
+    "path": "/home/yzx/doct/artifacts/T064/source_corrections/mi_phone.pdf",
+    "bytes": 24877442,
+    "sha256": "c5feec13dc1033920affd4fb6dff558d265f917fd19aaa21fe39ce15b31a1712",
+    "n_pages": 37,
+    "git_blob_sha1": "0322b63e1aa0b578b27a9746f2bb0eb86da733d5",
+    "first_pages_native_text": {
+      "1": "Mi Phone User Guide\nXiaomi Communications Co., Ltd. \nDownloaded from www.Manualslib.com manuals search engine \n",
+      "2": "Welcome\nMi phone is powerful smart phone brand presented by Xiaomi Inc.\nPlease visit www.mi.com to learn more features about Mi phone and purchase acces-\nsories.\nTo know more features about MIUI, please visit www.miui.com\nThis user guide may differ from actual phone due to software update.  Please refer to your \nactual phone accordingly.\nThis revision is updated on 12th May, 2016\nXiaomi Communications Co., Ltd. \nDownloaded from www.Manualslib.com manuals search engine \n",
+      "4": "Chapter 1: Overview \nOverview\nThank you for choosing Mi Phone! This user guide will help you with Mi Phone basics and \nadvance functions. For more information, please visit our ofﬁcial website: www.mi.com\n*Picture shown above may differ from each model. Please refer to your actual phone accordingly.\nXiaomi Communications Co., Ltd. \n!1\nDownloaded from www.Manualslib.com manuals search engine \n",
+      "5": "Buttons\nInstalling the SIM or USIM card\nFor phones with non-removable batteries:\n1. Take the ejection pin out from print bundleҔ\n2. Insert the ejection pin into the hole on/beside the tray to loosen the tray and pull out the \ntray from the slot gentlyҔ\n3. Place the SIM or USIM card on the tray properlyҔ \n4. Insert the tray back into the tray slot.\nFor phones with removable batteries:\n1. Remove the back cover and the batteryҔ\n2. Insert the SIM or USIM into the slot with metal contacts facing downҔ\n3. Insert the battery and close the back cover. \nNames\nFunctions\nPower Button\nLong press this button to turn the device on or off. \nVolume Buttons\nAdjust the sound volume. Press this button when there is \nan incoming call to switch to silent mode. \nMenu Button + Volume Down Button\nCapture Screenshot.\nXiaomi Communications Co., Ltd. \n!2\nDownloaded from www.Manualslib.com manuals search engine \n",
+      "29": "Entertainment\nListening to Music\nMusic app supports playing local music. It supports to play music in different modes ac-\ncording to song titles, singers, albums, and playlists. It also features a warm-hearted \nsleeping mode.\nMy Music\nView/manage local song, categorised music within favourite list;\nSync music list to cloud by login Xiaomi account.\nPlay music\nInterface of playing music.\nDisplay album cover/lyric of current playing song, swipe left to switch to lyric interface, \nswipe right to current play list page;\nTap song album cover to call out advance functions: controller of song playing order, Milian \netc.\nXiaomi Communications Co., Ltd. \n!26\nDownloaded from www.Manualslib.com manuals search engine \n"
+    }
+  },
+  "affected_sample_ids": [
+    "mmlb-0890",
+    "mmlb-0891",
+    "mmlb-0892",
+    "mmlb-0893",
+    "mmlb-0894",
+    "mmlb-0895",
+    "mmlb-0896",
+    "mmlb-0897",
+    "mmlb-0898"
+  ],
+  "affected_questions": 9,
+  "proposed_new_unique_pdf_count": 133,
+  "secondary_pointer_anomaly": {
+    "doc_ids": [
+      "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf"
+    ],
+    "metadata": [
+      {
+        "rfilename": "documents/digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+        "blobId": "ffce3c66ba49f0fb4247cae577dbeafd3e6193e6",
+        "size": 15398470,
+        "lfs": {
+          "sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+          "size": 15398470,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "documents/dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+        "blobId": "3dfdd0ed3d3de668d39e6ca95929193e5831160b",
+        "size": 11191551,
+        "lfs": {
+          "sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+          "size": 11191551,
+          "pointerSize": 133
+        }
+      }
+    ],
+    "interpretation": "Both names are byte-identical to their respective pinned author GitHub blobs, which intentionally/releasedly share the same blob and15398470-byte size. HF declares this same LFS hash with contradictory sizes. Local remapping error is not supported for this pair; retain the author-released inputs and document the dataset anomaly. No alternative correction is authenticated.",
+    "author_github_identity": [
+      {
+        "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+        "local_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+        "local_bytes": 15398470,
+        "local_git_blob_sha1": "8d875010469e2c0ba6349122597cfd9ed537cb5e",
+        "official": {
+          "path": "data/documents/digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d875010469e2c0ba6349122597cfd9ed537cb5e",
+          "size": 15398470,
+          "url": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/git/blobs/8d875010469e2c0ba6349122597cfd9ed537cb5e"
+        },
+        "matches": true
+      },
+      {
+        "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+        "local_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+        "local_bytes": 15398470,
+        "local_git_blob_sha1": "8d875010469e2c0ba6349122597cfd9ed537cb5e",
+        "official": {
+          "path": "data/documents/dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d875010469e2c0ba6349122597cfd9ed537cb5e",
+          "size": 15398470,
+          "url": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/git/blobs/8d875010469e2c0ba6349122597cfd9ed537cb5e"
+        },
+        "matches": true
+      }
+    ]
+  },
+  "raw_evidence": [
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_blob_raw.receipt.json",
+      "bytes": 1915,
+      "sha256": "5881c6ea75d9653c0c2af7daa7bb1db1fb0ffc2d82d11d81cca1635572a5cc82"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_fixed_mi_phone_metadata.raw",
+      "bytes": 1117,
+      "sha256": "a1ee6dcaab25494d3c231060dd8f667cf9be9b83242f9ec6193c939ebf462890"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_fixed_mi_phone_metadata.receipt.json",
+      "bytes": 1908,
+      "sha256": "0a54835f8c840b23212371a6d5a2b209838e933360ea029bf3f0328ff2763cc3"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_fixed_mi_phone_verified.pdf",
+      "bytes": 24877442,
+      "sha256": "c5feec13dc1033920affd4fb6dff558d265f917fd19aaa21fe39ce15b31a1712"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_main_commit.direct.json",
+      "bytes": 7565,
+      "sha256": "d546a0322ba8aca028c4976ded89e6a026cd83134e6f0e5c276a1dc127e735be"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_main_commit.direct.receipt.json",
+      "bytes": 1820,
+      "sha256": "f21e82b31f0ec5c5fb1ff1b5bec72f957e52c14d2b6f39a2bd59e56e960f4f9e"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_mi_phone_metadata.direct.json",
+      "bytes": 937,
+      "sha256": "5d9f05361d3e9ed3349d9f779b70635ff6d5cb46572c5d0ec48c8ee2e6c7f47d"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_mi_phone_metadata.direct.receipt.json",
+      "bytes": 1799,
+      "sha256": "4e9c73d06afb3bcaa5e993763dcbcc021ec6d683a74b38d7225db68e5b4e51c2"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_range_probe.bin",
+      "bytes": 1048576,
+      "sha256": "f4bdf0ed8e0382448138e25cbf43596ae481457c5c306b09e91dfbd06e8715c9"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_ranges_receipt.json",
+      "bytes": 9434,
+      "sha256": "c7340871bacb52fe5857478bce75457c21ea377527e7d4259642f5c70dd39e44"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_repo_metadata.direct.json",
+      "bytes": 5707,
+      "sha256": "2b15214fa7ea2547dc5ea2e507db19abb5ba915dd76456cc7c05864fcc34fc40"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_repo_metadata.direct.receipt.json",
+      "bytes": 1807,
+      "sha256": "5031fe3a3613270adfbce00f2c96059a88993f426f0773d599be1649c901275f"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_fixed_pointer_mirror.raw",
+      "bytes": 133,
+      "sha256": "d4e21d042d2d07c3dabde6fcd9c99fcdeee0ec00c48e16d0442244c9a2bc5de7"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_fixed_pointer_mirror.receipt.json",
+      "bytes": 2374,
+      "sha256": "c0fab2b20314e80a779743ac2cc9233c1421b5801bac7f52000d00bb6485270d"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_fixed_resolve_mirror.receipt.json",
+      "bytes": 1433,
+      "sha256": "b6dba0224ae38d212e8ff0f6ea8dd3361c9893fbad244f24fb86039fe048baff"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_main_metadata_mirror.raw",
+      "bytes": 31821,
+      "sha256": "557d4b6e02e195f6313dbda29c077f63791adeb449004acbacc42a66cdd83fd9"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_main_metadata_mirror.receipt.json",
+      "bytes": 1680,
+      "sha256": "a60edee3c56166c93880a3a59c0444c28514cd1a9f320f39ab5f47e79cb0166c"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/local_github_blob_inventory.json",
+      "bytes": 36571,
+      "sha256": "cf1aedde66a1acac11e975406ec9d6411c4a318ca3761471b761f760dabb9e57"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/hf_fixed_resolve_mirror.download",
+      "bytes": 31841340,
+      "sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_recursive_tree.raw.json",
+      "bytes": 41571,
+      "sha256": "5c8332e1598e9739c5a01218785378355a9ebe1626ed3b155e229b82b1f601d4"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_recursive_tree.receipt.json",
+      "bytes": 1849,
+      "sha256": "6246806bbacb656795df74abd01c87a4d267fd002b99be448433f8d63b5e7e2b"
+    },
+    {
+      "path": "/home/yzx/doct/artifacts/T064/source_audit/github_all_pdf_identity_audit.json",
+      "bytes": 90986,
+      "sha256": "4cb779076332059681ae3196027c4c20e657327a10c157081b004a8f86ff253a"
+    }
+  ],
+  "decision_authority": "Root must approve the correction before T064 freeze; this audit does not mutate the dataset or approve its own override.",
+  "old_T053_T063_data_modified": false,
+  "new_model_calls": 0,
+  "new_judge_requests": 0,
+  "new_gpu_work": 0,
+  "all_135_author_github_asset_audit": {
+    "commit": "d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384",
+    "official_pdf_names": 135,
+    "dataset_names": 135,
+    "matched": 134,
+    "mismatches": [
+      {
+        "doc_id": "mi_phone.pdf",
+        "local_path": "/home/yzx/doct/artifacts/datasets/MMLongBench-Doc/documents/mi_phone.pdf",
+        "local_bytes": 31841340,
+        "local_git_blob_sha1": "f52f371b1aeafeaf7f127af439abd16fb7febd33",
+        "official": {
+          "path": "data/documents/mi_phone.pdf",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0322b63e1aa0b578b27a9746f2bb0eb86da733d5",
+          "size": 24877442,
+          "url": "https://api.github.com/repos/mayubo2333/MMLongBench-Doc/git/blobs/0322b63e1aa0b578b27a9746f2bb0eb86da733d5"
+        },
+        "matches": false
+      }
+    ],
+    "full_record_path": "/home/yzx/doct/artifacts/T064/source_audit/github_all_pdf_identity_audit.json",
+    "full_record_sha256": "4cb779076332059681ae3196027c4c20e657327a10c157081b004a8f86ff253a",
+    "corrected_asset_matches": true,
+    "remaining_known_author_asset_mismatches_after_override": []
+  }
+}

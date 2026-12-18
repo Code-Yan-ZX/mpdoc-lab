@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "experiment": "T063",
+  "type": "independent_owned_session_cpu_audit",
+  "passed": true,
+  "checks": [
+    {
+      "name": "same_group_leader_exited_before_release",
+      "passed": true
+    },
+    {
+      "name": "same_group_missed_child_found_after_leader_exit",
+      "passed": true,
+      "leader_pid": 96863,
+      "child_pid": 96866,
+      "child_pgrp": 96863,
+      "child_session": 96863
+    },
+    {
+      "name": "same_group_process_group_identity",
+      "passed": true
+    },
+    {
+      "name": "same_group_term_ignoring_child_released",
+      "passed": true,
+      "release_seconds": 3.8658996988087893,
+      "remaining": {}
+    },
+    {
+      "name": "same_group_unrelated_owned_test_session_untouched",
+      "passed": true
+    },
+    {
+      "name": "same_group_child_killed_and_reaped",
+      "passed": true,
+      "termination_signal": 9
+    },
+    {
+      "name": "separate_leader_exited_before_release",
+      "passed": true
+    },
+    {
+      "name": "separate_missed_child_found_after_leader_exit",
+      "passed": true,
+      "leader_pid": 96957,
+      "child_pid": 96958,
+      "child_pgrp": 96958,
+      "child_session": 96957
+    },
+    {
+      "name": "separate_process_group_identity",
+      "passed": true
+    },
+    {
+      "name": "separate_term_ignoring_child_released",
+      "passed": true,
+      "release_seconds": 3.8315838323906064,
+      "remaining": {}
+    },
+    {
+      "name": "separate_unrelated_owned_test_session_untouched",
+      "passed": true
+    },
+    {
+      "name": "separate_child_killed_and_reaped",
+      "passed": true,
+      "termination_signal": 9
+    }
+  ],
+  "executions": [
+    {
+      "mode": "same_group",
+      "leader_pid": 96863,
+      "leader_start_ticks": 509377772,
+      "child": {
+        "pid": 96866,
+        "pgrp": 96863,
+        "session": 96863,
+        "ticks": 509377775
+      },
+      "release_seconds": 3.8658996988087893
+    },
+    {
+      "mode": "separate",
+      "leader_pid": 96957,
+      "leader_start_ticks": 509378187,
+      "child": {
+        "pid": 96958,
+        "pgrp": 96958,
+        "session": 96957,
+        "ticks": 509378190
+      },
+      "release_seconds": 3.8315838323906064
+    }
+  ],
+  "workflow_sha256": "70f3dccbd892976eb89953b13ab5119c1054233196aff51bdf792a620e2ca491",
+  "script_sha256": "158c3b0a15d14e20aefc7aab986a28d43a05be3acd9774f8295a32de2d2004d3",
+  "scope": "Only newly spawned synthetic CPU processes under two fresh sessions and one unrelated synthetic session. Tested fast-exited leader, ignored TERM, separate same-session process group, KILL/reaping, unrelated session preservation.",
+  "model_requests": 0,
+  "gpu_actions": 0,
+  "api_requests": 0,
+  "limitations": [
+    "Does not execute a real vLLM/GPU worker; deliberately detached descendants creating a different session need the separately observed PID-tree audit."
+  ]
+}

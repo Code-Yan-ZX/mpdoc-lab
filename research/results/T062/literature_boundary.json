@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "experiment": "T062",
+  "review_type": "independent_pre_result_literature_and_mechanism_boundary",
+  "review_date_client": "2026-11-18",
+  "scope": "Read frozen protocol/source and public cases only; no private truth, outputs, judgments, model API or GPU used. This is a review boundary, not a change to the frozen protocol.",
+  "reviewed_files_sha256": {
+    "/home/yzx/doct/mpdoc-lab/research/protocols/T062_complementary_exploration.md": "c495f9266fec64962e4e1165625e3b03a31a0a6fe9a458c5acd5ad029af6ab8c",
+    "/home/yzx/doct/mpdoc-lab/src/t062/explore.py": "7ab961bac23a95e7b1907724e9cf95b88555152ba410fbc9834f414c7b6644e2",
+    "/home/yzx/doct/mpdoc-lab/research/results/T062/plan.json": "0f30cd27f11bddea3c1b07c1b9f347ed709741bb0853fd4f3cac485de8a64ae0",
+    "/home/yzx/doct/artifacts/T062/public_cases.jsonl": "41975dff2a87574af46e9e9692e8d3616915230147bfbb6e86dfd6950fd74b9e"
+  },
+  "literature": [
+    {
+      "name": "Graph of Thoughts",
+      "first_submission": "2023-08-18",
+      "venue": "AAAI 2024",
+      "url": "https://arxiv.org/abs/2308.09687",
+      "primary_source_checked": true,
+      "overlap": "Arbitrary information-dependency graphs, combination of intermediate thoughts, and feedback transformations already precede T062.",
+      "boundary": "Branching and merging alone are not a new contribution."
+    },
+    {
+      "name": "Adaptive Graph of Thoughts",
+      "first_submission": "2025-02-07",
+      "url": "https://arxiv.org/html/2502.05078v1",
+      "primary_source_checked": true,
+      "overlap": "Task-state-dependent graph generation, LLM complexity checks, recursive subproblem expansion, and self-termination.",
+      "boundary": "T062 relation-state scheduling should be compared with general adaptive decomposition; complexity is not certified source correspondence."
+    },
+    {
+      "name": "SIGHT: Reinforcement Learning with Self-Evidence and Information-Gain Diverse Branching for Search Agent",
+      "first_submission": "2026-02-12",
+      "url": "https://arxiv.org/html/2602.11551v1",
+      "primary_source_checked": true,
+      "overlap": "Retrieval redundancy and low signal-to-noise motivate evidence distillation and information-gain-guided deduplication, reflection, and adaptive branching.",
+      "boundary": "Redundancy-aware adaptive exploration is prior art. No explicit merge mechanism was found in the checked paper; do not attribute one. T062 lexical anchor counts are not SIGHT information gain."
+    },
+    {
+      "name": "Scaling Retrieval-Augmented Reasoning with Parallel Search and Explicit Merging (MultiSearch)",
+      "first_submission": "2026-05-13",
+      "url": "https://arxiv.org/html/2605.13534v1",
+      "primary_source_checked": true,
+      "overlap": "Three parallel queries per search step, removal of repetitive/irrelevant documents, explicit evidence merging, repeated until the agent considers information sufficient; RL rewards target query and merging behavior.",
+      "boundary": "Parallel complementary retrieval and explicit merging are direct prior art. The paper acknowledges relatively fixed query-generation strategies; T062 physical-PDF relation scheduling is a testable specialization, not established novelty."
+    }
+  ],
+  "novelty_statement": "State-driven exploration, deduplication, and merging have close precedents. The proposed physical-source-constrained, unresolved-correspondence scheduler is a hypothesis to test; this bounded search does not establish novelty or effectiveness.",
+  "public_cohort_limits": {
+    "formal_n": 16,
+    "historical_exposure": true,
+    "empty_native_all_ids": [
+      "mmlb-0152",
+      "mmlb-0618",
+      "mmlb-0839",
+      "mmlb-0414",
+      "mmlb-0961",
+      "mmlb-0157"
+    ],
+    "empty_native_formal_ids": [
+      "mmlb-0618",
+      "mmlb-0839",
+      "mmlb-0414",
+      "mmlb-0961",
+      "mmlb-0157"
+    ],
+    "protocol_count_correction": "Protocol says six formal PDFs have empty native text. Public preparation inventory has six total including smoke mmlb-0152, therefore five formal. Preserve frozen protocol and report this descriptive correction separately.",
+    "sparse_native_case": {
+      "sample_id": "mmlb-0318",
+      "nonempty_native_pages": 1,
+      "document_pages": 54
+    },
+    "scope_regex_formal_ids": [
+      "mmlb-0618",
+      "mmlb-0498",
+      "mmlb-0318",
+      "mmlb-0414",
+      "mmlb-0705",
+      "mmlb-0688",
+      "mmlb-0032",
+      "mmlb-0087",
+      "mmlb-0157",
+      "mmlb-0663"
+    ],
+    "scope_budget_limit": "All selected PDFs contain more than five pages. The ten formal questions matched by needs_scope cannot satisfy the frozen full-document gate under the five-distinct-page reading cap. This includes numeric/dimension questions whose wording is broader than true completeness needs; it is a conservative implementation restriction.",
+    "formal_potential_early_merge_ids": [
+      "mmlb-0503",
+      "mmlb-0184",
+      "mmlb-0889",
+      "mmlb-0324"
+    ],
+    "potential_early_merge_caveat": "These four merely have nonempty native text and no forced scope regex. Actual valid planning, exhaustive=false and merge-safe source anchors are still required; no result has been examined."
+  },
+  "mechanism_review_rubric": [
+    {
+      "id": "source_identity",
+      "check": "Bind every audited observation to the actual read physical page, PDF SHA, image/request receipt and native quote. A quote passing the normalized substring test is a source anchor only.",
+      "do_not_claim": "Entailment, correct visual reading, factual independence, or complete scope from literal matching."
+    },
+    {
+      "id": "semantic_binding",
+      "check": "Inspect the original region for subject, attribute, competing labels/values, unit, year, inclusion scope and supported/refuted polarity. Verify any calculation uses the matched operands.",
+      "do_not_claim": "The merge guard checks only some subject/attribute token overlap, value substring and years; it does not prove full subject-attribute-scope binding."
+    },
+    {
+      "id": "unread_and_visual",
+      "check": "Record whether the needed relation is purely visual or lies on an empty/sparse-native page. These relations cannot be accepted by the literal-native gate, even when the image contains useful evidence.",
+      "do_not_claim": "No native quote means no document evidence. A zero anchor density on these cases does not refute useful dynamic exploration."
+    },
+    {
+      "id": "planning_coverage",
+      "check": "Compare the at-most-four question-only relations with the actual information requirements before calling all relations closed. Flag omitted operands, definitions or membership/comparison requirements.",
+      "do_not_claim": "The scheduler can add missing relations dynamically; frozen code only reschedules the initial relation list."
+    },
+    {
+      "id": "conflict_and_unknown",
+      "check": "Keep explicit disagreement, semantic-equivalent value strings and unsupported mappings separate. Check whether a source refutation is relevant to the same condition. The free-text unresolved field is not part of the closure gate.",
+      "do_not_claim": "Anchored means confirmed; exact normalized value agreement is semantic consistency."
+    },
+    {
+      "id": "early_merge",
+      "check": "Review every dynamic early_merge against the exact pre-merge ledger and full source scope. Record premature closure, missing relation, false lexical binding, and whether saved reads could contain required contrary evidence.",
+      "do_not_claim": "All pages visited proves visual recall or completeness; code eligibility is a certified safe stop."
+    },
+    {
+      "id": "scoring_discordance",
+      "check": "For all dynamic/control score differences, describe the actual selected pages and observations, then classify source-supported relation completion, answer/NA convention, range change, parser failure or unresolved cause. Preserve standing scores.",
+      "do_not_claim": "Final answer correctness reveals the unique internal reasoning mechanism or permits manual score replacement."
+    },
+    {
+      "id": "intervention_and_cost",
+      "check": "Dynamic jointly changes relation scheduling and early merge. Compare both controls, include shared prefix logically per arm, actual calls/tokens/image pixels, failures, and unknown preparation time. Within-case paths execute sequentially.",
+      "do_not_claim": "Isolated causal effect of early stopping, parallel-path latency speedup, equal actual cost from common caps, or zero preparation cost."
+    },
+    {
+      "id": "information_metric",
+      "check": "Report final distinct anchored relations per reading call as the frozen lexical-anchor density proxy. Distinguish repeated observations, novel source atoms and independently source-reviewed useful relation completions.",
+      "do_not_claim": "Certified new information, entropy reduction, semantic evidence gain, or independence from page diversity."
+    }
+  ],
+  "planned_post_result_review": "All dynamic early merges and all score discordances against dedup/static; source observations and limitations separate from unchanged standing labels.",
+  "new_model_calls": 0,
+  "gpu_actions": 0,
+  "private_truth_read": false,
+  "frozen_source_or_plan_edits": false
+}

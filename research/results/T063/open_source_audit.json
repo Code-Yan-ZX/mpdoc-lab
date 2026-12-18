@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "experiment": "T063",
+  "review_date_client": "2026-11-19",
+  "scope": "Public implementation/reproduction feasibility audit. CPU-only; no model API, GPU, model inference, training, private truth, or standing labels. No author source edited.",
+  "selected": "InSight-doc official core and 8B checkpoint comparison; runtime/data/model audits separate.",
+  "methods": {
+    "InSight-doc": {
+      "path": "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc",
+      "remote": "https://github.com/m-Just/InSight-doc.git",
+      "commit": "25c630fc1f73eca54fec0b25d0c95b48edbfd822",
+      "commit_time": "2026-09-01T23:24:43+08:00",
+      "tracked_files": 79,
+      "license": "Apache-2.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "entrypoints": {
+        "scripts/evaluate_insight_doc.sh": {
+          "exists": true,
+          "sha256": "cb41f420511da02e3535acd89acd914b50b16a95a7d765071ab906af566bab0e"
+        },
+        "insight_agent_core/standalone.py": {
+          "exists": true,
+          "sha256": "deedf395ea8937cb92a1c3a34c958d71d3fc2ff43d9306e849caa82a5258bb7f"
+        },
+        "insight_agent_core/insight_qwen_agent.py": {
+          "exists": true,
+          "sha256": "1af17f00882436e55a2be1fd840235b8c54907ef6806041914a6811e3ae0b1cd"
+        },
+        "insight_agent_core/configs/insight_qwen_agent_core_zoom_factor2_area3500_rescale025.yaml": {
+          "exists": true,
+          "sha256": "bcde6ae236a317192d29fd35ec0f336929e9adb72d93cebe749697afbf658ad8"
+        }
+      },
+      "tracked_source_changed": false,
+      "paper": "https://arxiv.org/abs/2608.10628",
+      "source_release_confirmed": true,
+      "checkpoint": "https://huggingface.co/InSight-doc/InSight-doc-8B",
+      "feasibility": "SELECTED_FOR_T063: official token-level core, image zoom tool and released 8B checkpoint are available; model download, local adapter compatibility and actual generation are audited separately.",
+      "comparison_boundary": "Author InSight-doc-8B versus Qwen3-VL-8B-Instruct under the same author core; this is an 8B checkpoint comparison and not an unchanged Qwen3.5-9B backbone ablation. No full paper benchmark reproduction or SOTA claim follows from a small development cohort."
+    },
+    "PEAR": {
+      "path": "/home/yzx/doct/artifacts/literature/T063_audit/PEAR",
+      "remote": "https://github.com/EVIEHub/PEAR.git",
+      "commit": "e0f9a87ee3c91d9b06d89ccb02dfa8632f4292e6",
+      "commit_time": "2026-05-26T17:08:36+01:00",
+      "tracked_files": 51,
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "entrypoints": {
+        "main.py": {
+          "exists": true,
+          "sha256": "3f6b410f3a8a4d1dfb4c69afd3e94f8e0f9aa68a4f50f8cf24e8b640733e88e3"
+        },
+        "core/topology.py": {
+          "exists": true,
+          "sha256": "3da9e6abe2d2451eec9d51ed50a5352859043e72a4a65ab50b3270f11a156608"
+        },
+        "runner/experiment.py": {
+          "exists": true,
+          "sha256": "1dfd0d59aa013a3422e993e06cb13a7e33ef67a72d582d9242b0ca86021fb996"
+        },
+        "data/tasks.py": {
+          "exists": false,
+          "sha256": null
+        },
+        "data/loaders.py": {
+          "exists": false,
+          "sha256": null
+        }
+      },
+      "tracked_source_changed": false,
+      "paper": "https://arxiv.org/html/2606.20621v2",
+      "source_release_confirmed": true,
+      "canonical_help_probe": {
+        "command": [
+          "/home/yzx/doct/artifacts/T057/venv/bin/python",
+          "-B",
+          "main.py",
+          "--help"
+        ],
+        "cuda_visible_devices": "",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/home/yzx/doct/artifacts/literature/T063_audit/PEAR/main.py\", line 35, in <module>\n    from runner.experiment import ExperimentConfig, run_experiment\n  File \"/home/yzx/doct/artifacts/literature/T063_audit/PEAR/runner/__init__.py\", line 3, in <module>\n    from runner.experiment import (\n  File \"/home/yzx/doct/artifacts/literature/T063_audit/PEAR/runner/experiment.py\", line 26, in <module>\n    from data.tasks import Task, load_task\nModuleNotFoundError: No module named 'data'\n"
+      },
+      "data_history": "",
+      "feasibility": "PARTIAL_OFFICIAL_CODE: pure router runs on CPU; canonical CLI fails before model construction because the public repository lacks data.tasks and benchmark files.",
+      "qwen_transfer": "Text-only OpenAI-compatible backend could use a local Qwen endpoint after an explicitly recorded task/data adapter. No image or document-tool interface is supplied. This would be a modified reproduction, not an untouched upstream run.",
+      "mathematical_boundary": {
+        "source": "/home/yzx/doct/artifacts/literature/T063_audit/PEAR/core/topology.py",
+        "source_sha256": "3da9e6abe2d2451eec9d51ed50a5352859043e72a4a65ab50b3270f11a156608",
+        "topology_doctests": {
+          "attempted": 2,
+          "failed": 0
+        },
+        "score_relabeling": {
+          "candidate_relabeling_pairs": 14400,
+          "max_abs_error": 1.1102230246251565e-16,
+          "passed": true
+        },
+        "finite_candidate_counterexample": {
+          "n": 3,
+          "base": "star",
+          "candidates": 1,
+          "symmetric_state": {
+            "answers": {
+              "1": "A",
+              "2": "A",
+              "3": "A"
+            },
+            "confidences": {
+              "1": 3.0,
+              "2": 3.0,
+              "3": 3.0
+            },
+            "influence": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "selected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "expected_after_swap_1_2": [
+            [
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "exact_equivariance": false
+        },
+        "default_mc_analytic_boundary": "For 100 candidates with a fixed identity plus 99 uniform samples and equal-score symmetric states, base star hub probability is .34, other hubs .33. This is a distribution calculation, not a model experiment.",
+        "interpretation": "The official score is label-compatible in this exhaustive check. The finite MC candidate construction is not exactly closed under relabeling; the paper theorem does not unconditionally certify the released sampler.",
+        "paper_performance_reproduced": false
+      }
+    },
+    "Theory of Scene": {
+      "paper": "https://arxiv.org/html/2609.32939v1",
+      "author_page": "https://liangqiy.com/",
+      "status": "UNCONFIRMED_PUBLIC_IMPLEMENTATION",
+      "checks": "Paper links and author publication listing examined on 2026-11-19; no corresponding code link found. Other author projects have explicit Code links. Bounded exact-title and DivvyBench searches found no verified author repository.",
+      "commit": null,
+      "license": null,
+      "entrypoint": null,
+      "mechanism": "Public roles plus role gating and task coupling decide exclusive, joint or sequential work. Recreating its prompts is an independent reimplementation, not official-source reproduction."
+    },
+    "ASEN": {
+      "path": "/home/yzx/doct/artifacts/literature/T063_audit/ASEN",
+      "remote": "https://github.com/amgoel21/perm_equivariance_graph_formulation.git",
+      "commit": "840198286cffb10dc4758a431494a0de2e525d01",
+      "commit_time": "2026-03-31T11:46:00-07:00",
+      "tracked_files": 215,
+      "license": "NO_EXPLICIT_LICENSE_FOUND_IN_TRACKED_TREE",
+      "license_files": [],
+      "entrypoints": {
+        "SyntheticTaskSeq/equiv_experiments.py": {
+          "exists": true,
+          "sha256": "64106e3c6e0ddd72c563d787a290cb8eda700981c8c4cd807cada94e42b1d9d9"
+        },
+        "SyntheticTaskSeq/inv_regression.py": {
+          "exists": true,
+          "sha256": "c006401488bb8145b6ee5a7b99e05002f7586ef35ac1de3b8aee4d1d182bdc59"
+        },
+        "SyntheticTaskSeq/models/Multi_GAT.py": {
+          "exists": true,
+          "sha256": "049a3f46c27a216c680d425d16cd9fb0c7c737ba103ce4136dc57c86794af6fa"
+        }
+      },
+      "tracked_source_changed": false,
+      "paper": "https://arxiv.org/html/2603.19486v1",
+      "accepted_primary_source": "https://openreview.net/pdf/06a8d84d449f865b14fa714d92297fb9a0eab802.pdf",
+      "source_release_confirmed": true,
+      "canonical_help_probe": {
+        "command": [
+          "/home/yzx/doct/artifacts/T057/venv/bin/python",
+          "-B",
+          "SyntheticTaskSeq/equiv_experiments.py",
+          "--help"
+        ],
+        "cuda_visible_devices": "",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/home/yzx/doct/artifacts/literature/T063_audit/ASEN/SyntheticTaskSeq/equiv_experiments.py\", line 7, in <module>\n    from models.Multi_GAT import MultiGraphGATv2Model_inv,MultiGraphGATv2Model_equiv\n  File \"/home/yzx/doct/artifacts/literature/T063_audit/ASEN/SyntheticTaskSeq/models/Multi_GAT.py\", line 5, in <module>\n    from torch_geometric.nn import GATv2Conv\nModuleNotFoundError: No module named 'torch_geometric'\n"
+      },
+      "feasibility": "PUBLIC_TRAINING_SOURCE: current environment lacks torch_geometric; classification training also contains unconditional torch.cuda.synchronize despite a CPU device fallback. No training or pretrained-model quality reproduced.",
+      "mathematical_boundary": "True subgroup-equivariant GNN construction: base network is permutation equivariant; auxiliary edge-orbit structure breaks excess symmetry. The practical 2-closure may preserve too much symmetry.",
+      "qwen_transfer": "Not a document agent and does not reuse Qwen weights or prompts. A new GNN controller would be an adaptation, not a direct Qwen/Agent reproduction."
+    },
+    "TierMem": {
+      "path": "/home/yzx/doct/artifacts/literature/T063_audit/Tiermem",
+      "remote": "https://github.com/FreedomIntelligence/Tiermem.git",
+      "commit": "d0d3896e917117ba0fcc1501e2b2dae891d2a2e3",
+      "commit_time": "2026-10-25T19:53:15+08:00",
+      "tracked_files": 250,
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "entrypoints": {
+        "test_TierMem_locomo_multi.py": {
+          "exists": true,
+          "sha256": "592086e03740e08f205b164b95cefe4de7139a1da8bd59346fdf50cf25fcec38"
+        },
+        "src/memory/linked_view_system.py": {
+          "exists": true,
+          "sha256": "f1c5f3063c62874271c2f4a783f9826a475213b075ed1725f2db20c31e803ed0"
+        }
+      },
+      "tracked_source_changed": false,
+      "status": "SOURCE_CONFIRMED_BUT_NOT_LOCALLY_EXECUTED",
+      "checkpoint": "https://huggingface.co/FreedomIntelligence/TierMem",
+      "delegated_model_metadata": {
+        "revision": "246c1908564885ec660b79ff94c2290fbc39afb3",
+        "license": "CC-BY-4.0",
+        "architecture": "Qwen3ForCausalLM",
+        "hidden_size": 1024,
+        "layers": 28,
+        "training_rlhf_type": "grpo",
+        "weight_head_status": 200,
+        "weight_bytes": 1192135096,
+        "weights_downloaded_by_runner": false
+      },
+      "feasibility": "Runner found missing qdrant-client/tantivy/fastembed/json-repair/sentence-transformers and absent default data/locomo/locomo10.json. Default embedding uses text-embedding-3-small; one Qwen generation endpoint does not provide that embedding service.",
+      "fallback_boundary": "Runner source review found LLM initialization falling back to FakeLLM, mem0 initialization falling back to in-memory storage, and observe automatic retries. These need explicit prevention/accounting before any genuine reproduction.",
+      "qwen_transfer": "Memory system with external embedding/storage dependencies and a small trained model, not a direct document visual perception baseline."
+    },
+    "CGDP": {
+      "paper": "https://arxiv.org/html/2605.07042v1",
+      "status": "UNCONFIRMED_PUBLIC_IMPLEMENTATION",
+      "checks": "Runner audit read the official 25-page PDF and hyperlinks, inspected the 32 public repositories of author Chinmaya-Kausik and exact-title repository search; no verified CGDP/PBAI experimental repository found. Appendix prompts or a src/orchestrator textual mention are not a code release.",
+      "commit": null,
+      "license": null,
+      "entrypoint": null
+    },
+    "MARDoc": {
+      "paper": "https://arxiv.org/abs/2606.05749",
+      "status": "UNCONFIRMED_PUBLIC_IMPLEMENTATION",
+      "checks": "Runner audit examined the official 19-page PDF and exact searches; no verified author source or weights link.",
+      "commit": null,
+      "license": null,
+      "entrypoint": null
+    },
+    "GRAM": {
+      "paper": "https://aclanthology.org/2026.findings-emnlp.1183/",
+      "status": "UNCONFIRMED_PUBLIC_IMPLEMENTATION",
+      "checks": "Runner audit examined the official 23-page PDF; no verified author source/weights. Original GRPO training uses sub-4B models; role prompts on 9B are not a reproduction of trained GRAM.",
+      "commit": null,
+      "license": null,
+      "entrypoint": null
+    }
+  },
+  "delegated_provenance": "CGDP/MARDoc/GRAM/TierMem paper/network details were supplied by /root/runner_feasibility after read-only primary-source audit; this script independently verifies cloned Tiermem repository identity/entrypoints, not those remote searches.",
+  "reproducibility": {
+    "script": "/home/yzx/doct/mpdoc-lab/research/results/T063/open_source_audit.py",
+    "script_sha256": "e55b59b9d4ca737adc28c31068fcd564e9d5a8284a55b4f0d954010e8e30b9c2",
+    "command": "python3 research/results/T063/open_source_audit.py",
+    "network_requests_by_script": 0,
+    "model_calls": 0,
+    "gpu_actions": 0
+  },
+  "conclusion": "A paper mechanism, a public code release, an executable core, and reproduced benchmark quality are separate claims. PEAR is partial and its finite sampler has a theorem boundary; ToS/CGDP/MARDoc/GRAM public implementations are unconfirmed; ASEN is a separate GNN training method without a located explicit license; InSight-doc is the concrete selected official-code experiment, subject to separate preflight."
+}

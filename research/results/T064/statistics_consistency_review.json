@@ -1,0 +1,44 @@
+{
+  "experiment": "T064",
+  "status": "PASS",
+  "checks": [
+    "No generated/label rows still has1091 per arm and no point estimate",
+    "One null label prevents both arm points and paired conclusions",
+    "Fully settled synthetic1091 pairs produce exact fixed-denominator points",
+    "Two unequal PDF clusters bootstrap together, yielding[-100,100] rather than iid question interval",
+    "Missing measured token cost retains null total and explicit known subtotal",
+    "Judge accepts synthetic unknown null and rejects converting it to zero",
+    "Final analyze rejects boolean execution-failure scores",
+    "Stratum inventory SHA is checked against frozen private_manifest without opening truth"
+  ],
+  "model_calls": 0,
+  "judge_calls": 0,
+  "gpu_calls": 0,
+  "real_private_truth_read": false,
+  "unix": 1795078010.5476763,
+  "source_sha256": {
+    "/home/yzx/doct/mpdoc-lab/src/t064/workflow.py": "c13cf1cc37db3f8252db2d9a428728e60cfbeb8d550a1760d377fabf2fdd555b",
+    "/home/yzx/doct/mpdoc-lab/src/t064/watchdog.py": "405679085d00182ed4841a23dabf85c80d5c36637af530ec317ad5bef138490b",
+    "/home/yzx/doct/mpdoc-lab/src/t064/freeze.py": "929b521964820fb8ae90fa3c1f42b804d20b59159d40f6a05b49fe1d9126f0c8",
+    "/home/yzx/doct/mpdoc-lab/src/t064/judge.py": "e48440191e4394ef35510d8431401483648c641f23fa1fae5751f265ebeb2349",
+    "/home/yzx/doct/mpdoc-lab/src/t064/analyze.py": "a8a2ef3084486a0d8f6e262ea7184eedb257b6bf6edb6bf5f0fe7f3bab633920"
+  },
+  "final_source_stable_confirmation": "Owning agent confirmed judge/analyze stable before freeze.",
+  "independent_fixture_reference": {
+    "path": "/home/yzx/doct/mpdoc-lab/research/results/T064/judge_analyze_cpu_check.json",
+    "sha256": "789787fc9e02560d5f48ed0706c7530c1e6a990aeb4f82c2a23a338e9fb4b843",
+    "status": "PASS"
+  },
+  "final_settlement_input_review": {
+    "status": "PASS",
+    "scope": "Only post-completion settlement hook, immutable preflight bindings, official135 source reconciliation and scoped closeout configuration changed; judge/analyze/worker semantics unchanged.",
+    "checks": [
+      "Closeout is invoked after judge/analyze/workflow_complete/state and catches exceptions into closeout_error",
+      "Freeze binds preflight receipts and requires reconciled official135 source identities",
+      "Auto checkpoint/push is explicitly scoped in frozen closeout configuration"
+    ],
+    "model_calls": 0,
+    "judge_calls": 0,
+    "gpu_calls": 0
+  }
+}

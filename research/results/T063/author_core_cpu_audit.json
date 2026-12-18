@@ -1,0 +1,113 @@
+{
+  "experiment": "T063",
+  "type": "independent_author_core_cpu_contract_audit",
+  "commit": "25c630fc1f73eca54fec0b25d0c95b48edbfd822",
+  "author_source_sha256": {
+    "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc/insight_agent_core/insight_qwen_agent.py": "1af17f00882436e55a2be1fd840235b8c54907ef6806041914a6811e3ae0b1cd",
+    "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc/insight_agent_core/images.py": "d852a621d7da4c6f826b405e5e4f32230fbcb54f802e43db25df2031069c0d90",
+    "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc/insight_agent_core/runtime.py": "b82f9a932103a20569e0d4a80c1a042bb5ee42da410794208158e16dfc3dbbbc",
+    "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc/insight_agent_core/standalone.py": "deedf395ea8937cb92a1c3a34c958d71d3fc2ff43d9306e849caa82a5258bb7f",
+    "/home/yzx/doct/artifacts/literature/T063_audit/InSight-doc/insight_agent_core/configs/insight_qwen_agent_core_zoom_factor2_area3500_rescale025.yaml": "bcde6ae236a317192d29fd35ec0f336929e9adb72d93cebe749697afbf658ad8"
+  },
+  "checks": [
+    {
+      "name": "initial_rescale_025",
+      "passed": true,
+      "rescale": 0.25
+    },
+    {
+      "name": "all_images_preserved_in_order",
+      "passed": true
+    },
+    {
+      "name": "initial_dimensions",
+      "passed": true,
+      "actual": [
+        [
+          500,
+          300
+        ],
+        [
+          200,
+          400
+        ]
+      ]
+    },
+    {
+      "name": "physical_order_and_question_retained",
+      "passed": true,
+      "actual": [
+        "Image 0:",
+        "\n---\n",
+        "Image 1:",
+        "QUESTION_SENTINEL"
+      ]
+    },
+    {
+      "name": "crop_from_original_geometry",
+      "passed": true,
+      "actual": [
+        500,
+        240,
+        1500,
+        960
+      ]
+    },
+    {
+      "name": "crop_display_factor_two",
+      "passed": true,
+      "actual": [
+        500,
+        360
+      ]
+    },
+    {
+      "name": "crop_pixels_from_high_resolution_original",
+      "passed": true
+    },
+    {
+      "name": "crop_provenance",
+      "passed": true
+    },
+    {
+      "name": "nested_crop_maps_to_same_original",
+      "passed": true,
+      "actual": [
+        500,
+        240,
+        1500,
+        600
+      ]
+    },
+    {
+      "name": "nested_display_factor_two",
+      "passed": true,
+      "actual": [
+        1000,
+        360
+      ]
+    },
+    {
+      "name": "nested_pixels_not_recycled_low_resolution_crop",
+      "passed": true
+    },
+    {
+      "name": "invalid_index_yields_tool_error_without_image",
+      "passed": true
+    },
+    {
+      "name": "context_new_token_cap",
+      "passed": true
+    },
+    {
+      "name": "context_overflow_detected",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "script_sha256": "cd2dc447820f85235da8a1b294266911715d0b3fb31c7efdf532013eddcc2925",
+  "scope": "Unmodified official image presentation, source-coordinate crop translation, nested crop provenance and budget helper execution. No model/processor/tokenizer/API/GPU or private data. Local official_runtime adapter is checked separately.",
+  "scientific_effectiveness": "NOT_EVALUATED",
+  "model_calls": 0,
+  "gpu_actions": 0
+}
