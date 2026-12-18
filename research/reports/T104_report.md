@@ -243,6 +243,12 @@ triggered because it breaks 2 missing-header cases; the trigger's value replicat
 
 ### Natural positive result: obligation-driven financial-ratio acquisition
 
+**Held-out confirmation (pre-registered):** four questions not used to design the library
+(Amazon interest/average LT debt, Best Buy after-tax ROE, Best Buy capitalization ratio,
+Netflix EBITDA margin) were mapped from the question text before running; all **4/4** are
+correct under the standing judge (`research/protocols/T104_financial_holdout.md`,
+`research/results/T104/fin_holdout_gpt6luna.jsonl`).
+
 Questions whose missing evidence is bound by an accounting identity (a formula over named
 line items and fiscal years) are structurally checkable, unlike semantic relevance. On 13
 MMLongBench financial-ratio questions across NIKE, NETFLIX, ACTIVISION, AMAZON and 3M:
