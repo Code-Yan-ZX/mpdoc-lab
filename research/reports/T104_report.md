@@ -380,7 +380,8 @@ values agree), so the unique order-statistic set is **30 questions at 23/30 (76.
 A paired VLM baseline on 28 of these questions with gold pages scores **1/28 (3.6%)**.
 
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
-ratio between row A and row B in column X" score **7/20 (35%)** when the model chooses row
+ratio between row A and row B in column X" score **7/20 (35%)** (paired VLM on 17 of them:
+**1/17, 5.9%**) when the model chooses row
 IDs from the full row list (closed vocabulary) and labels are the left two columns; free-text
 row matching was 4/20, and building labels from all non-numeric cells was worse (5/20,
 because group/unit text adds noise). Column
@@ -424,6 +425,8 @@ scope and the per-column token/grid agreement gives:
 | no closure | 20 | 4 | 0 | 20.0% |
 | identity + scope | 6 | 4 | 14 | 66.7% |
 | identity + scope + agreement | 4 | 4 | 16 | **100%** |
+
+Paired VLM on 18 of the same sum questions: **0/18 (0%)**.
 
 The policy is sound but conservative: it answers the same four tables that pass every
 check and abstains on all 16 others, including the seven wrong-column sums and the four
