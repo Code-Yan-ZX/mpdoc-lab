@@ -377,32 +377,36 @@ question into a verifiable program and recovers evidence that end-to-end reading
 
 ## OWN ANALYSIS
 
-The coverage-accuracy gap plus the compact gold spans says the problem is findability of
-a small evidence region, which is exactly the "missing evidence" question. But zero-shot
-prompting does not solve it: the model's structural/global inference lands at retrieval
-order, and its sufficiency judgment is miscalibrated. This is consistent with the T091
-finding that model certificates are unsound, and with the literature conclusion that
-multimodal insufficiency needs training, not prompting.
+The experiments resolve the phase's hypotheses:
 
-Two competing explanations remain for the count/enumerate gap:
-- **Modality/retrieval**: the evidence is a chart/figure region that text queries cannot
-  describe; visual relevance is the ceiling.
-- **Set-closure**: the model lacks an explicit set/scope state, so it cannot tell whether
-  it has seen all members. This predicts that typed closure checks (enumerated members +
-  explicit continuation judgment) beat holistic sufficiency, and that reading the
-  compact gold span is enough once located.
-The closure probe (`src/t104/closure_probe.py`) is designed to separate these on the same
-page sets. If typed closure does not beat holistic sufficiency, the training route
-(counterfactual deletion, Qwen2.5-VL-3B LoRA) becomes the main path.
+- **H1 (typed obligations)**: partially supported only where the obligation is verifiable.
+  The financial obligation schema raises end-to-end accuracy from 1-2/15 (VLM) to 24/25
+  (compiler), and the schema ablation (VLM + labels = 20/21 vs VLM + gold pages = 2/21)
+  shows the schema is the missing ingredient. Generic typed closure on natural QA did not
+  replicate on the confirm pool (enumerate T: 1.00 dev → 0.41 confirm).
+- **H2 (structural localisation)**: supported in the controlled table setting
+  (certificate-triggered +16/0 at 1,350 words vs always +16/15 at 25,330) but weak in
+  natural docs (adjacency +1.3 pp).
+- **H3 (complementary relevance)**: not supported; hybrid retrieval is 63.0% cov@5 but does
+  not move end-to-end accuracy (25% vs 25%), and k=2 beats k=3/6.
+- **H4 (training)**: a deletion-trained 3B localiser failed (hit@3 19.1% vs next-3 43.6%,
+  near random 17.0%); no evidence for this route at the tested scale.
+
+The surviving thesis is narrow and positive: **recoverability is determined by verifiable
+obligations, and the obligation schema, not retrieval or perception, is the lever.**
+Untriggered acquisition is non-monotonic; triggered acquisition is sound and cheap.
 
 ## NEXT
 
-1. Finish Phase 1 planner and evaluate the frozen dev/confirm coverage comparison.
-2. Run the closure probe (holistic vs typed) on 40 dev questions at k=3/6/10.
-3. Run the claim-level acquisition pilot (top-6 expansion vs claims→search→read) at equal
-   budget, judged with gpt-6-luna.
-4. If typed closure is calibrated, build the closure-verified acquisition policy; else
-   start the deletion-trained predictor on a document-level split.
+1. Extend the template library to the remaining clear financial questions and to a second
+   financial dataset; keep the pre-registration practice.
+2. Table extension: a stronger parser (POTATR/MinerU) is required; PyMuPDF recovers an
+   answer-bearing table on only ~17% of sampled MMLongBench table questions.
+3. Learn the compiler (template selection + grounding) with execution feedback if a larger
+   labelled set is built; the current LLM compiler already needs no training.
+4. Paper: obligation-bound recoverability, OCTA, controlled certificate, financial
+   compiler, and the negative boundary. See `research/reports/T104_synthesis.md` and
+   `T104_method_spec.md`.
 
 ## QUESTIONS
 
