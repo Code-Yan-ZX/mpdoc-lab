@@ -319,6 +319,11 @@ company-independent formula. No per-question formula is written.
 | LLM free-form compile + repair | 8 | — | 8/21 (38.1%) |
 | VLM on gold evidence pages | 2 | — | 2/21 (9.5%) |
 
+Grounding is also automatic: `fin_ground_llm.py` asks the model to pick each role's exact
+line item from the statement's own candidate list, with no hand-written synonyms, and also
+reaches **20/21 (95.2%)**, failing only the same advertising definition. The compiler
+therefore needs only reusable templates plus role descriptions.
+
 The only template miss is the same definition error (Netflix "advertising expense" vs the
 "Marketing" line), not a grounding failure. The held-out set was pre-registered before the
 template compiler existed, so 4/4 is a genuine generalisation check. This is the central

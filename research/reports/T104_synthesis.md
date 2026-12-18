@@ -21,8 +21,9 @@ verification and a deletion-trained predictor all fail to beat the retrieval ord
 **Method result (new, 2026-12-18):** a reusable obligation-template compiler with
 document-grounded role selection answers 20/21 development financial questions and 4/4
 pre-registered held-out questions (24/25, 96%), matching a hand-written formula library
-with no per-question formulas. A free-form LLM compiler reaches 8/21; the constrained,
-closed-vocabulary compiler is the working design. It also explains the non-monotonicity of context:
+with no per-question formulas. Closed-vocabulary role selection by the model (no hand-written synonyms) also reaches
+20/21. A free-form LLM compiler reaches 8/21; the constrained, closed-vocabulary compiler
+is the working design. It also explains the non-monotonicity of context:
 untriggered acquisition adds distractors and breaks correct answers.
 
 ## Evidence
