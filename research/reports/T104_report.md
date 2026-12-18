@@ -144,6 +144,52 @@ construction, not only location. The gold-page ceilings are higher (lookup 75% o
 enumerate 42.9% on 14, count 33.3% on 24), so both acquisition and construction have
 headroom.
 
+### Page-budget ablation: more is worse (dev, 40 questions, gpt-6-luna)
+
+| pages (ColPali top-k) | all | lookup | count | enumerate |
+|---|---:|---:|---:|---:|
+| k=1 | 20.0% | 25.0% | 12.5% | 25.0% |
+| k=2 | **30.0%** | **44.0%** | **18.8%** | 25.0% |
+| k=3 | 25.0% | 37.5% | 12.5% | 25.0% |
+| k=6 | 25.0% | 37.5% | 12.5% | 25.0% |
+
+Two pages are the best fixed budget; adding relevance-ranked pages hurts. Three
+minimal-diverse variants (ColPali top-1 + BM25 top-1, RRF top-2, ColPali top-2) are
+identical at 30.0% — they select the same pages. This is a distractor effect, not a
+coverage gain.
+
+### Deletion-trained completion model (document-level split)
+
+Data: 1,854 training variants from 83 docs (967 insufficient / 887 sufficient), LoRA on
+Qwen2.5-VL-3B, 2 epochs, final loss 0.164. Input: question + observed page text + a
+120-character page directory. Target: sufficient bit, missing pages, missing type.
+
+| split | method | hit@1 | hit@3 | recall@3 | sufficiency acc |
+|---|---|---:|---:|---:|---:|
+| dev | model | 0.111 | 0.148 | 0.110 | 0.59 |
+| dev | next-3 ColPali | 0.167 | 0.426 | 0.310 | — |
+| dev | BM25 question@3 | 0.315 | 0.537 | 0.388 | — |
+| dev | random 3 | 0.074 | 0.241 | 0.140 | — |
+| test | model | 0.160 | 0.191 | 0.133 | 0.676 |
+| test | next-3 ColPali | 0.181 | 0.436 | 0.328 | — |
+| test | BM25 question@3 | 0.202 | 0.351 | 0.274 | — |
+| test | random 3 | 0.064 | 0.170 | 0.098 | — |
+
+The deletion-trained model is only marginally above random and far below retrieval.
+Inspection shows it defaults to "sufficient" and, when it does predict, emits the page
+next to an observed page rather than the withheld page. Counterfactual deletion did not
+teach usable localisation at this scale.
+
+### Other construction pilots (dev, gpt-6-luna)
+
+| pilot | result |
+|---|---|
+| per-page local count + sum vs global (16 count, gold pages) | 37.5% vs 31.2% |
+| per-page set extraction + merge vs global (8 enumerate, gold pages) | 50% vs 50% |
+| select-then-answer pruning (8 enumerate) | 25% (no gain) |
+| hybrid BM25∪ColPali top-6 vs ColPali top-6 | 25% vs 25% |
+| BM25 top-6 | 22.5% |
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
