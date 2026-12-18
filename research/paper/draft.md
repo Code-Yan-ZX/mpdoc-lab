@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Document question answering systems increasingly return an answer together with the page or region that supports it. For tables that continue across a page break, however, the evidence is a *correspondence*: a queried column role must be linked to a header on an earlier page and to a numeric cell on the continuation page. We formalize this as a role-level provenance problem and introduce a benchmark of 564 verified cross-page table documents (452 train, 112 fresh test/val) scored by two ordered values, two header source boxes, and two value source boxes. We distinguish answer, source, and correspondence identifiability. On 452 documents, correspondence is non-unique in 251 cases, yet a geometric binder is correct in 97.2% of them—observed ambiguity is largely benign. All 21 residual failures have the correct evidence *outside the candidate set*: the bottleneck is coverage, not ranking. A closed-world score-margin certificate is therefore unsound; it confidently certifies 12 failures whose correct evidence was never observed. We propose two-level coverage repair: recover a missing target row by literal row-label search, and recover missing header evidence by expanding the crop, searching the nearest unobserved page for the queried role, merging wrapped header fragments, and rebinding. On fresh documents the header repair improves strict joint accuracy from 105/112 to 108/112 (three wins, zero losses); with automatic row localization and row repair, end-to-end accuracy reaches 106/112 (94.6%). A PyMuPDF table finder reaches 43/112. The effect is consistent but moderate (+2.7–2.9 pp); we report certificate-based early stopping and token fallback as cost/risk trade-offs, not free improvements, and identify row selection, numeric candidate extraction, and column projection as the remaining boundary.
+Document question answering systems increasingly return an answer together with the page or region that supports it. For tables that continue across a page break, however, the evidence is a *correspondence*: a queried column role must be linked to a header on an earlier page and to a numeric cell on the continuation page. We formalize this as a role-level provenance problem and introduce a benchmark of 564 evaluation documents (452 train, 112 fresh test/val) from verified cross-page tables scored by two ordered values, two header source boxes, and two value source boxes. We distinguish answer, value-source, header-source, and full-correspondence identifiability. On 452 documents, full correspondence is unique in only 110 cases; the 324 ambiguous cases are 99.4% correct, versus 99.1% for unique cases—observed ambiguity is benign. The 18 no-candidate cases are 0% correct, and all 21 residual failures have the correct evidence *outside the candidate set*. Injecting gold header edges fixes 13/21 failures (all 7 repeated-header cases); gold values add one, leaving 7 row/column failures. A closed-world score-margin certificate is therefore unsound: 13/443 certified bindings are wrong, 12 because the correct evidence was never observed and one because of early stopping. We propose two-level coverage repair: recover a missing target row by literal row-label search, and recover missing header evidence by expanding the crop, searching the nearest unobserved page for the queried role, merging wrapped header fragments, and rebinding. On fresh documents the header repair improves strict joint accuracy from 105/112 to 108/112 (three wins, zero losses; exact sign test p = 0.25); with automatic row localization and row repair, end-to-end accuracy reaches 106/112 (94.6%, exploratory). A strong POTATR parser reaches 102/112; a PyMuPDF table finder reaches 43/112. The effect is consistent but moderate (+2.7–2.9 pp); we report certificate-based early stopping and token fallback as cost/risk trade-offs, not free improvements, and identify row selection, numeric candidate extraction, and column projection as the remaining boundary. The four-box interface is rare in natural benchmarks (2 of 2,086 PubTables-QA questions); it measures a failure mode that answer-only and table-level metrics cannot see.
 
 ## 1. Introduction
 
@@ -12,15 +12,15 @@ Consider a clinical table that starts on page 7 and continues on page 8. Page 8 
 
 This paper studies that correspondence. We make four moves.
 
-First, we define a strict role-level metric: two ordered values, two header source boxes, and two value source boxes, all at IoU ≥ 0.5. We build a benchmark of 564 verified documents from PubTables-v2 full-document PDFs, with 452 train-split documents and 112 fresh test/val documents that did not inform method design. The benchmark includes missing-header continuations, repeated-header continuations, and controlled stress variants.
+First, we define a strict role-level metric: two ordered values, two header source boxes, and two value source boxes, all at IoU ≥ 0.5. We build a benchmark of 564 evaluation documents from PubTables-v2 full-document PDFs, with 452 train-split documents and 112 fresh test/val documents that did not inform method design. The benchmark includes missing-header continuations, repeated-header continuations, and controlled stress variants.
 
-Second, we separate three identifiability levels—answer, source, correspondence—and measure them. The surprising result is that observed ambiguity is not the main problem. Under the full evidence set, 251/452 documents admit more than one correspondence consistent with a simple geometric observation model, yet the binder is correct in 97.2% of them, essentially the same as the 97.4% for unique cases. The scoring prior resolves ambiguity well. The 21 residual failures are different: in every one, the correct binding is not in the candidate set at all (`gold_pairs=0`). Nine have no observed candidate; twelve have plausible but wrong candidates. A score-margin certificate certifies those twelve with high confidence. Observed-only identifiability is thus unsound when the candidate generator is incomplete.
+Second, we separate four identifiability levels—answer, value source, header source, and full correspondence—and measure them. The surprising result is that observed ambiguity is not the main problem. Under the full evidence set at a 0.15 column-distance tolerance, full correspondence is unique in only 110/452 documents; the 324 ambiguous documents are 99.4% correct, essentially the same as the 99.1% for unique cases. The scoring prior resolves ambiguity well, and the pattern holds at 0.05 and 0.30 tolerances and with or without the row-order prior. The 21 residual failures are different: in every one, the correct binding is not in the candidate set at all (`gold_pairs=0`). Nine have no observed candidate; twelve have plausible but wrong candidates. Injecting gold header edges fixes 13/21, and gold numeric cells add one more, directly separating coverage from ranking. A score-margin certificate certifies the wrong candidates with high confidence; observed-only identifiability is thus unsound when the candidate generator is incomplete.
 
-Third, we exploit the diagnosis. If the problem is coverage, the remedy is to read the missing evidence, not to re-rank. We propose two-level coverage repair. At the row level, when the front end produces no target row, we recover it by literal row-label search with a left-column filter and a token fallback. At the header level, when the binder abstains or its source is at least two pages away, we expand the readable crop upward by 24 pt, search the nearest unobserved preceding page for the literal role, merge multiple matches that belong to one wrapped or rotated header cell, and rebind once. The method is training-free, changes no thresholds or scores, and reads only triggered documents. On 452 train documents it improves strict accuracy from 431 to 444 (13 wins, 0 losses). On 112 fresh documents with a reference row it improves 105 to 108 (3 wins, 0 losses). End-to-end with automatic row localization, it improves 97 to 106/112; row repair finds 8/8 missing rows and 7 become strict.
+Third, we exploit the diagnosis. If the problem is coverage, the remedy is to read the missing evidence, not to re-rank. We propose two-level coverage repair. At the row level, when the front end produces no target row, we recover it by literal row-label search with a left-column filter and a token fallback. At the header level, when the binder abstains or its source is at least two pages away, we expand the readable crop upward by 24 pt, search the nearest unobserved preceding page for the literal role, merge multiple matches that belong to one wrapped or rotated header cell, and rebind once. The method has no learned parameters; its thresholds are fixed on train, it changes no scores, and it reads only triggered documents. On 452 train documents it improves strict accuracy from 431 to 444 (13 wins, 0 losses). On 112 fresh documents with a reference row it improves 105 to 108 (3 wins, 0 losses). End-to-end with automatic row localization, it improves 97 to 106/112; row repair finds 8/8 missing rows and 7 become strict.
 
 Fourth, we report the boundary honestly. Certificate-triggered early stopping saves about 60% of header words but loses two fresh documents; token-level fallback recovers two extra cases but loses one. Neither is a free improvement. After two-level repair, the remaining six end-to-end failures are row selection (2), long-role header parsing (2), numeric candidate extraction (1), and column projection (1). The coverage mechanism has done its work; the next bottleneck is value/column extraction.
 
-Our contributions are: (i) a role-level cross-page provenance benchmark and four-box metric; (ii) a measurement showing observed ambiguity is benign and coverage is the residual bottleneck; (iii) a two-level, training-free coverage repair method with consistent non-destructive gains on unseen splits and an end-to-end result within two documents of the reference-row upper bound; (iv) an analysis of why closed-world provenance certificates are unsound, plus cost/risk curves for early stopping and token fallback.
+Our contributions are: (i) a role-level cross-page provenance benchmark and four-box metric; (ii) a measurement showing observed ambiguity is benign and coverage is the residual bottleneck; (iii) a two-level, no-learned-parameter coverage repair method with consistent non-destructive gains on unseen splits and an end-to-end result within two documents of the reference-row upper bound; (iv) an analysis of why closed-world provenance certificates are unsound, plus cost/risk curves for early stopping and token fallback.
 
 ## 2. Task and benchmark
 
@@ -35,11 +35,11 @@ A document contains a table that starts on page \(s\) and continues on page \(t>
 | Train | PubTables-v2 train projections | 452 | 150 | 302 | development + train evaluation |
 | Test | PubTables-v2 test, new IDs | 39 | 13 | 26 | frozen confirmation |
 | Val | PubTables-v2 val, new IDs | 73 | 26 | 47 | frozen confirmation |
-| External | T090 budget/missing templates | 12 | 9 | 3 | cross-template sanity |
+| External | T090 budget/missing templates | 12 | 9 | 3 | self-selected sanity check (not benchmark) |
 
 Test and val exclude every ID used in T083/T089/T090/T092. The official table annotations were downloaded from the PubTables-v2 archive and hash-checked; PDFs were downloaded from PMC OA. Full construction and audit commands are in the T093/T094 reports.
 
-The train and fresh sets have zero overlap by document ID, PDF SHA-256, and first-page SHA-256. The train set contains 456 verified documents, of which 452 have an automatic target row and enter the main experiments; the fresh set contains 112 (39 test, 73 val). The sets use 421 and 102 distinct role pairs, respectively; 46/912 train values and 11/224 fresh values are percentages. All 39 fresh missing-header documents have null target headers, and every reference has exactly two expected values and two source headers. A native-text check finds matching words in 224/224 expected-value boxes and non-empty text in 224/224 source-header boxes. This audit is in `research/results/T099/benchmark_audit.json`.
+The train and fresh sets have zero overlap by document ID, PDF SHA-256, and first-page SHA-256. The train set contains 456 verified documents, of which 452 have an automatic target row and enter the main experiments (the other four are reported separately); the fresh set contains 112 (39 test, 73 val), all reference-row conditioned for the main table. The headline "564" is 452 train + 112 fresh evaluation documents, not 456 + 112 all-document total. The sets use 421 and 102 distinct role pairs, respectively; 46/912 train values and 11/224 fresh values are percentages. All 39 fresh missing-header documents have null target headers, and every reference has exactly two expected values and two source headers. A native-text check finds matching words in 224/224 expected-value boxes and non-empty text in 224/224 source-header boxes. This audit is in `research/results/T099/benchmark_audit.json`.
 
 ### 2.3 Observation model and cost
 
@@ -51,25 +51,22 @@ We use three controlled variants. (i) **Masking**: hide local repeated headers o
 
 ## 3. Identifiability framework
 
-### 3.1 Three levels
+### 3.1 Four levels
 
 Let \(O\) be the set of read evidence regions. A binding \(h=(e_1,e_2)\) assigns each role a header cell and a numeric cell. Let \(H(O)\) be the bindings consistent with \(O\) under the observation model (literal role match, normalized column distance ≤ 0.15, table-number compatibility, and row-order precedence).
 
 - **Answer identifiable**: all \(h\in H(O)\) give the same ordered value tuple.
-- **Source identifiable**: all \(h\in H(O)\) give the same two value boxes.
-- **Correspondence identifiable**: all \(h\in H(O)\) give the same role→(header,value) map.
+- **Value-source identifiable**: all \(h\in H(O)\) give the same two numeric-cell boxes.
+- **Header-source identifiable**: all \(h\in H(O)\) give the same two header-cell boxes.
+- **Correspondence identifiable**: all \(h\in H(O)\) give the same role→(header, value) map.
 
-For two distinct ordered values, answer identifiability and correspondence identifiability coincide; the interesting separation arises when values are equal or only one role is queried. In our natural corpus the two target values are never equal, so answer-without-source is empty. The separation is real but rare; we construct it in stress tests and leave a systematic equal-value benchmark to future work.
+For distinct ordered values and a unique header per role, answer and correspondence identifiability coincide. With duplicate or repeated headers—the 302 repeated-header documents—they do not: the value may be determined while the header source is not. In our natural corpus the two target values are never equal, so answer-without-value-source is empty; header-source and correspondence, however, differ sharply (189 vs 110 unique documents). The equal-value separation is real but rare; we leave a systematic equal-value benchmark to future work.
 
 ### 3.2 Closed-world certificates are unsound
 
 A practical certificate uses the observed candidate set: certify if \(H(O)\) is a singleton or the score margin exceeds \(\tau\). This is sound only if the candidate generator is complete—if every possible evidence location is represented in \(O\). Real front ends are incomplete: headers may lie outside the crop, on an unread page, or in a wrapped/rotated cell. The correct binding can then be absent from \(H(O)\), and the remaining candidates can look perfectly coherent.
 
-**Proposition 1 (observed-only certificates are unsound under incomplete coverage).** Suppose the candidate generator is incomplete: there exist two documents \(D,D'\) with the same observation set \(O\) but different true bindings \(h\neq h'\), where \(h\) is supported by an unobserved region of \(D\) and \(h'\) by an unobserved region of \(D'\). Then no certificate that is a function of \(O\) alone can be sound for both documents.
-
-*Proof sketch.* A certificate \(c(O)\) sees the same input for \(D\) and \(D'\). If it certifies, it certifies both; at least one of \(h,h'\) is then a false certification. The only way to avoid this is to ensure that the observation set distinguishes the documents—i.e., to read the relevant unobserved region. \(\square\)
-
-The train data instantiate the premise. All 21 residual failures have `gold_pairs=0`, i.e., the correct binding is not in the candidate set even after reading every detected region. Nine have no candidate and are correctly left uncertified; twelve have a coherent wrong candidate and are certified with margin up to 1.0. The empirical certificate risk is 12/443 = 2.7%. No observed-only certificate can remove this risk without a coverage model.
+**Remark (why observed-only certificates are unsound).** A certificate that is a function of \(O\) alone cannot distinguish two documents with the same \(O\) but different true bindings, one of which is supported only by an unobserved region. This is close to definitional; its content is empirical. All 21 train residual failures have `gold_pairs=0`: the correct binding is not in the candidate set even after reading every detected region. Nine have no candidate and are correctly left uncertified; twelve have a coherent wrong candidate and are certified with margin up to 1.0. The empirical certificate risk is **13/443 = 2.93%**: twelve coverage failures plus one early-stopping ranking loss (PMC10591230). No observed-only certificate can remove the twelve without a coverage model.
 
 A coverage-aware certificate adds an explicit term. Let \(U\) be unread regions and let \(A_U\) be the event that some \(u\in U\) supports a binding different from the chosen one. If the certificate requires \(P(A_U\mid O)<\delta\) in addition to observed uniqueness/score separation, its error is at most \(\delta\) plus the observed ranking error. The practical difficulty is estimating \(P(A_U\mid O)\); our repair actions are a deterministic proxy that reads the most likely supporting regions until the binder is stable.
 
@@ -79,27 +76,35 @@ Let \(U\) be unread regions that could contain evidence. A coverage-aware certif
 
 ### 3.4 Acquisition objective
 
-Choosing the next region to read is a sequential experimental design problem. Under conditional independence of region observations given the binding, expected information gain is submodular, so a greedy policy that picks the region with maximal expected entropy reduction per word has a \(1-1/e\) approximation guarantee.
-
-**Proposition 2 (greedy acquisition guarantee, sketch).** Let \(f(S)=H(h)-H(h\mid O_S)\) be the expected entropy reduction from reading regions \(S\). If region observations are conditionally independent given \(h\), then \(f\) is monotone and submodular. Greedy selection under a cardinality (or budget) constraint therefore attains at least \(1-1/e\) of the optimal entropy reduction. \(\square\)
-
-The independence assumption is strong; correlated headers and repeated tables violate it. We therefore use the guarantee as an organizing principle, not a measured property. Our method is a deterministic, training-free approximation: read in provenance order; trigger repair when the binder abstains or the source is far; expand and search the nearest unobserved page; stop when the candidate set is unique or the margin is high. We do not claim optimality; we report the cost/risk frontier.
+Choosing the next region to read is a sequential experimental design problem. Expected entropy reduction is a useful organizing objective, but a formal submodularity guarantee requires conditional independence of region observations, which correlated headers and repeated tables violate. We therefore use VOI as motivation, not as a measured property, and do not claim an approximation guarantee. Our method has **no learned parameters**, but it does have hand-set thresholds (24 pt expansion, 8 pt match grouping, left-40% row filter, 0.15 column distance, margin τ = 0.05), all fixed on train. It reads in provenance order; triggers repair when the binder abstains or the source is far; expands and searches the nearest unobserved page; and stops when the candidate set is unique or the margin is high. We report the cost/risk frontier rather than optimality.
 
 ## 4. Measurement
 
 ### 4.1 Observed ambiguity is benign
 
-| Observation level | Correspondence unique | Multi | None | Strict rate (unique) | Strict rate (multi) |
-|---|---:|---:|---:|---:|---:|
-| Local headers only | 93 | 176 | 183 | 98.9% | 100% |
-| Upstream only | 186 | 213 | 53 | 98.9% | 99.5% |
-| All headers | 192 | 251 | 9 | 97.4% | 97.2% |
+| Observation level (0.15, row prior) | Unique | Multi | None | Strict rate (unique / multi / none) |
+|---|---:|---:|---:|---|
+| Answer | 192 | 242 | 18 | 99.0% / 99.6% / 0% |
+| Value source | 192 | 242 | 18 | 99.0% / 99.6% / 0% |
+| Header source | 189 | 245 | 18 | 98.9% / 99.6% / 0% |
+| Full correspondence | 110 | 324 | 18 | 99.1% / 99.4% / 0% |
 
-The full-evidence binder is 431/452 strict. Non-unique cases are not more error-prone than unique ones. The geometric score (literal match, column distance, same-page bonus, row-order prior) resolves ambiguity effectively. Treating ambiguity-set size as uncertainty would overstate risk.
+| Full correspondence | Unique | Multi | None | Strict (unique / multi / none) |
+|---|---:|---:|---:|---|
+| tolerance 0.05, row prior | 147 | 238 | 67 | 98.6% / 100% / 71.6%* |
+| tolerance 0.15, row prior | 110 | 324 | 18 | 99.1% / 99.4% / 0% |
+| tolerance 0.30, row prior | 39 | 397 | 16 | 97.4% / 99.0% / 0% |
+| tolerance 0.15, no row prior | 96 | 347 | 9 | 96.9% / 97.4% / 0% |
+
+\* The 0.05 "none" group is defined at 0.05 while the baseline binder uses 0.15; the 71.6% is a threshold artifact, not a contradiction.
+
+The full-evidence binder is 431/452 strict. Non-unique cases are not more error-prone than unique ones; at 0.15 the multi group is 99.4% versus 99.1% for unique. The geometric score (literal match, column distance, same-page bonus, row-order prior) resolves ambiguity effectively, and the pattern is stable across tolerances and with/without the row prior. Treating ambiguity-set size as uncertainty would overstate risk. The only class with 0% strict is the no-candidate class.
 
 ### 4.2 Residual failures are coverage
 
-All 21 full-evidence failures have `gold_pairs=0`: 9 have no candidate edge and 12 have a coherent but wrong candidate. Value-only and heading-only counts show two distinct error types: one document has correct values but a wrong header source; another has correct headers but a wrong value. The dominant failure is not ranking, and it is not the "correct answer, wrong table" pattern either: most failures have both value and source missing. The provenance metric remains necessary because it can detect the rare wrong-source case and because box-level source errors (multi-line header fragments) would be invisible to value-only scoring.
+All 21 full-evidence failures have `gold_pairs=0`: 9 have no candidate edge and 12 have a coherent but wrong candidate. To test whether this is coverage or ranking, we inject the reference header edges (text and boxes) into the candidate set and rebind with the same binder. Gold headers alone fix **13/21** failures; all 7 repeated-header failures are fixed. Adding gold numeric cells fixes one more (PMC11870438); seven remain even with both. Thus at least 13/21 are header-coverage failures, not ranking failures, and the repeated-header stratum is entirely coverage. The seven remaining are row/column/numeric errors (wrong row, column projection, table attribution).
+
+This also corrects two prevalence impressions. First, value-only and heading-only counts show one document with correct values but a wrong header source, and one with correct headers but a wrong value; the dominant failure is that both are missing. The "correct answer, wrong table" pattern is real but rare (1/452 under full evidence). Second, five T092 residual "value-right/source-wrong" cases are multi-line header box fragments, not wrong columns; merging matches repairs four. The provenance metric remains necessary because it detects the rare wrong-source case and because box-level source errors are invisible to value-only scoring, but the paper does not claim that wrong-source is the dominant failure.
 
 ### 4.3 Box fragments masquerade as binding errors
 
@@ -107,7 +112,7 @@ Five residual failures have the correct column but a header box that covers only
 
 ### 4.4 Certificate calibration
 
-Score margin is informative but not sufficient. Margin 0 gives 0% strict; margin > 0.05 gives 86–100%. However, the twelve coverage failures have margins up to 1.0 because their wrong candidates are internally coherent. The certificate's coverage is 98.0%, its risk 2.7%, and all nine uncertified cases are failures. A selective system can abstain on the nine, but cannot detect the twelve without a coverage term.
+Score margin is informative but not sufficient. Margin 0 gives 0% strict; margin > 0.05 gives 86–100%. However, the twelve coverage failures have margins up to 1.0 because their wrong candidates are internally coherent. The certificate's coverage is 98.0%, its risk is **13/443 = 2.93%** (twelve coverage failures plus one early-stopping ranking loss, PMC10591230), and all nine uncertified cases are failures. A selective system can abstain on the nine, but cannot detect the twelve without a coverage term.
 
 ## 5. Two-level coverage repair
 
@@ -121,7 +126,7 @@ On the 112 fresh documents, 8 have no automatic row. Row repair finds 8/8 rows, 
 
 Trigger when the row-order binder leaves a role without an edge, or when the selected source page is at least two pages before the row. Expand each readable crop upward by 24 pt, clamped to the page/table/row. Search the nearest unobserved preceding page for the literal role. Group multiple matches that vertically overlap or are separated by at most 8 pt into one header cell; this repairs wrapped and rotated headers. Merge original and new views, rebind once with the same binder.
 
-On train, header repair improves 431→444 (13 wins, 0 losses) with 910 added header words, 3.2% of the full-evidence word count. On fresh reference-row documents, 105→108 (3 wins, 0 losses) with 440 added words. End-to-end with row repair, 97→106/112.
+On train, header repair improves 431→444 (13 wins, 0 losses; exact sign test p = 0.000244; 21 triggers, precision 61.9%; 910 added header words, 3.2% of the full-evidence word count, 70 words per win). On fresh reference-row documents, 105→108 (3 wins, 0 losses; exact sign test p = 0.25; 7 triggers, precision 42.9%; 440 added words, 146.7 words per win). Train is in-sample—thresholds and actions were designed on it—so the fresh result is the only independent estimate. End-to-end with row repair, 97→106/112; row repair was designed on the same eight no-row documents, so this number is exploratory.
 
 ### 5.3 Ablations
 
@@ -135,17 +140,17 @@ On train, header repair improves 431→444 (13 wins, 0 losses) with 910 added he
 | Page-gap trigger only | 433 | 2 | 0 | 479 |
 | Token fallback | 446 | 15 | 0 | 957 |
 
-The two actions are complementary: expansion repairs headers just above the crop; search repairs headers on unread pages; match grouping repairs multi-line boxes. Page-gap alone contributes two wins. Token fallback adds two wins on train but loses one fresh document, so it is reported as an ablation, not a default.
+The two actions are complementary: expansion repairs headers just above the crop; search repairs headers on unread pages; match grouping repairs multi-line boxes. Page-gap alone contributes two wins. Token fallback adds two wins on train but loses one fresh document, so it is reported as an ablation, not a default. The train repair triggers 21 documents and wins 13 (precision 61.9%); fresh triggers 7 and wins 3 (42.9%). The cost per fresh win is 146.7 header words; the cost per train win is 70. These precision and cost-per-win numbers are the relevant deployment quantities, not the aggregate word ratio.
 
 ### 5.4 Cost and risk
 
-| Policy | Train strict | Train words | Fresh strict | Fresh losses |
-|---|---:|---:|---:|---:|
-| Full evidence | 431 | 63.0/doc | 105/112 | — |
-| Certificate stop | 430 | 18.8/doc | 103/112 | 2 |
-| Exact repair | 444 | +910 total | 108/112 | 0 |
+| Policy | Train strict | Train words | Fresh strict | Fresh losses | Exact sign test (fresh) |
+|---|---:|---:|---:|---:|---:|
+| Full evidence | 431 | 63.0/doc | 105/112 | — | — |
+| Certificate stop | 430 | 18.8/doc | 103/112 | 2 | p = 0.5 |
+| Exact repair | 444 | +910 total | 108/112 | 0 | p = 0.25 |
 
-Certificate stopping saves about 60–70% of header words but loses two fresh documents. It is a genuine cost/accuracy trade-off. Exact repair is the only policy that is non-destructive on both fresh cohorts.
+Certificate stopping saves about 60–70% of header words but loses two fresh documents. It is a genuine cost/accuracy trade-off, not a non-inferiority result. Exact repair is the only policy that is non-destructive on both fresh cohorts, but its fresh effect is not statistically significant at n = 112 (p = 0.25); the interval and sign test are reported together.
 
 ### 5.5 Mechanism checks
 
@@ -162,7 +167,7 @@ Role-order equivariance holds in 111/112 fresh documents. Swapping the two liter
 | Val 73 | 70 | 69 | 51 | 65 | **71** | 71 |
 | Fresh 112 | 105 | 103 | 80 | 99 | **108** | 107 |
 
-Train and fresh effects agree: +2.88 pp and +2.68 pp. The combined fresh interval is [0.00, +6.25] pp; the lower bound is zero, so we claim direction and consistency, not significance. PyMuPDF `lines` finds 43/112 strict, `text` 14/112; same-window native reading finds 100/112.
+Fixed 1/Fixed 2 read the top 1/2 table parts in the frozen T090 rank order (target part first, then table match, page distance). The train row is **in-sample**: thresholds, triggers, and actions were designed on it, so the train/fresh agreement (+2.88 pp and +2.68 pp) is consistency, not independent replication. Exact sign tests: train repair p = 0.000244; fresh repair p = 0.25; val p = 1.0; test p = 0.5. The combined fresh interval is [0.00, +6.25] pp; the lower bound is zero, so we claim direction and consistency, not significance. PyMuPDF `lines` finds 43/112 strict, `text` 14/112; same-window native reading finds 100/112 (native views within the same page window, no upstream reflow).
 
 A learned parser baseline is stronger. POTATR v1.1-Pub (28.9M parameters, official page inference at 100 DPI, native word unions, same row placement and geometric binder) reaches **102/112 (91.07%)** strict, with 103/112 values and 102/112 four-box, on the same reference row and page window. It is far above PyMuPDF, but still below full native evidence (105/112) and two-level repair (108/112): +3 and +6 documents, respectively. The result rules out the explanation that a strong parser makes coverage/binding trivial; POTATR recovers table structure but still lacks an explicit role→previous-page-header correspondence. At the stratum level POTATR is 34/39 on missing-header and 68/73 on repeated-header, close to native full evidence on missing headers (35/39) but below it on repeated headers (70/73).
 
@@ -174,13 +179,13 @@ A learned parser baseline is stronger. POTATR v1.1-Pub (28.9M parameters, offici
 | Auto-row + header repair | 99/112 | +2, 0 losses |
 | + row repair | **106/112** | 8/8 rows found, 7 strict; reference-row upper bound 108 |
 
-The weak T087 header front end (raw views only) gives 38/112 full and 81/112 after repair, with 43 wins, 0 losses and 51 triggers. This shows the repair layer can compensate for severe under-reading, but it also shows that a weak front end is not a substitute for full header acquisition.
+The weak T087 header front end (raw views only) gives 38/112 full and 81/112 after repair, with 43 wins, 0 losses and 51 triggers. This shows the repair layer can compensate for severe under-reading, but it also shows that a weak front end is not a substitute for full header acquisition. The row-repair step was designed on the same eight no-row documents it is evaluated on, so 106/112 is exploratory; a leave-one-out or new no-row sample is needed before claiming the end-to-end number as confirmatory.
 
 ### 6.3 External and template checks
 
 The 12 external T090 templates go from 5/12 to 9/12 exact repair (5/12 to 10/12 with token fallback), with zero losses. The sample is small and self-selected, but the direction matches the fresh cohorts.
 
-A natural-question audit of PubTables-QA v3 quantifies the interface gap. The benchmark has 2,086 questions over 362 documents, including 224 "Cross-page Continuation" questions and 26 header-carryover cases. Manual audit of the 26 (T090) finds only two human-written items that annotate the same continuation row's two values and the previous-page header boxes (both from PMC10768938 Table 2); the others are table-level aggregation/counting or lack role-level boxes. The four-box interface therefore covers a small but important slice of natural table questions: it measures a failure mode that answer-only and table-level metrics cannot see, rather than most of the benchmark.
+A natural-question audit of PubTables-QA v3 quantifies the interface gap (T097). The benchmark has 2,086 questions over 362 documents, including 224 "Cross-page Continuation" questions; 26 of those 224 are marked header-carryover. Manual audit of the 26 (T090) finds only two human-written items that annotate the same continuation row's two values and the previous-page header boxes (both from PMC10768938 Table 2); the others are table-level aggregation/counting or lack role-level boxes. The four-box interface therefore covers a small but important slice of natural table questions: it measures a failure mode that answer-only and table-level metrics cannot see, rather than most of the benchmark.
 
 ### 6.4 Remaining failures
 
@@ -188,7 +193,7 @@ After two-level repair, six end-to-end documents fail: two have the wrong row (t
 
 ## 7. Related work
 
-**Cross-page table QA and parsing.** PubTables-QA provides page-level evidence for multi-page table questions, with only 26 cross-page header-carryover items and no role-level boxes. PubTables-v2, MPDocBench-Parse, LingDT-VL-OCR, and OvisOCR3 score table structure, merging, or TEDS/GriTS; they do not score ordered role→header→value links. POTATR is a strong page parser but cannot express cross-page header correspondence.
+**Cross-page table QA and parsing.** PubTables-QA provides page-level evidence for multi-page table questions, with only 26 cross-page header-carryover items and no role-level boxes. PubTables-v2, MPDocBench-Parse, LingDT-VL-OCR, and OvisOCR3 score table structure, merging, or TEDS/GriTS; they do not score ordered role→header→value links. POTATR is a strong page parser but cannot express cross-page header correspondence. Our POTATR comparison runs its official page inference with our row placement and geometric binder, so it measures parser quality plus the shared binding layer, not an end-to-end parser or agent; running the repair layer on POTATR outputs is a useful missing ablation.
 
 **Evidence attribution.** DocAttriBench and CiteVQA score element-level answer attribution and expose reliability gaps hidden by answer-only metrics. Their evidence is an unordered set of layout elements; our object is two ordered role-conditioned links across a page break. ExtractBench jointly scores value and source at word/page granularity, not four boxes.
 
@@ -203,12 +208,14 @@ After two-level repair, six end-to-end documents fail: two have the wrong row (t
 - The fresh sample is 112 documents; the combined interval lower bound is zero. The effect is consistent but moderate.
 - POTATR is the only learned parser baseline re-run on the fresh 112; OvisOCR3 was not re-run (weights unavailable locally). POTATR is strong (102/112) but does not express role→previous-page-header links.
 - The benchmark is scientific PMC tables; generalization to financial, legal, and form-like documents is untested.
-- IoU 0.5 penalizes multi-line header fragments; we repair some and report the rest, but the metric choice matters.
+- IoU 0.5 penalizes multi-line header fragments; we repair some and report the rest, but the metric choice matters. We have not run IoU 0.3/0.7 sensitivity.
 - Row repair was designed on 8 fresh no-row documents; confirmation on a new split is needed.
+- Gold boxes come from PubTables-v2 cell annotations plus projection and physical verification; we have a native-text check (224/224 value boxes, 224/224 header boxes non-empty) but not a two-annotator IAA study or adjudication. The fresh cohorts are filtered convenience samples (T093: 90 projected → 60 downloaded → 39 admitted; T094: 92 → 90 → 73), so stratum proportions are not population estimates.
+- No VLM/agentic grounding baseline was run; POTATR is a parser plus our binder, not an end-to-end document agent.
 
 ## 9. Conclusion
 
-Cross-page table provenance is limited less by ambiguity among observed candidates than by whether the decisive evidence was read at all. Observed ambiguity is common but benign under a geometric binder; residual failures are coverage gaps, and observed-only certificates are unsound on them. Two-level coverage repair—recover the row, then recover the header—is training-free, non-destructive, and consistently improves strict four-box accuracy by about 2.7–2.9 pp on unseen splits; end-to-end it reaches 106/112, within two documents of the reference-row upper bound. The remaining failures are value, column, and row-selection errors. We hope the benchmark and the coverage framing move document provenance evaluation from answer-only metrics to evidence that is actually there.
+Cross-page table provenance is limited less by ambiguity among observed candidates than by whether the decisive evidence was read at all. Observed ambiguity is common but benign under a geometric binder; residual failures are coverage gaps, and observed-only certificates are unsound on them. Two-level coverage repair—recover the row, then recover the header—has no learned parameters, is non-destructive, and consistently improves strict four-box accuracy by about 2.7–2.9 pp on unseen splits; end-to-end it reaches 106/112, within two documents of the reference-row upper bound. The remaining failures are value, column, and row-selection errors. We hope the benchmark and the coverage framing move document provenance evaluation from answer-only metrics to evidence that is actually there.
 
 ## References (working list; author lists and exact venues TODO)
 
@@ -237,9 +244,10 @@ Cross-page table provenance is limited less by ambiguity among observed candidat
 
 ## TODO before submission
 
-1. POTATR four-box baseline on the fresh 112. (Done: 102/112; OvisOCR3 still missing.)
+1. POTATR four-box baseline on the fresh 112. (Done: 102/112; OvisOCR3 still missing. Add a repair-on-POTATR-outputs ablation.)
 2. Natural-question interface on PubTables-QA v3's 26 cross-page items and MMLongBench-Doc table/numeric questions. (Audit done: 2/26 have role-level two-value boxes; still need an end-to-end natural-question run and MMLongBench-Doc audit.)
-3. Confirmation of row repair on a new split/templates.
+3. Confirmation of row repair on a new split/templates, or a leave-one-out design on the eight no-row documents.
 4. Value/column repair for the final six end-to-end failures.
-5. Formal proposition/proof sketch for coverage-certificate unsoundness and greedy VOI.
-6. Human audit of a sample of fresh annotations and failure cases.
+5. Two-annotator human audit (≈60 documents: 20 missing-header, 20 repeated, 20 failures), Cohen's κ, and IoU 0.3/0.5/0.7 sensitivity. Native-text check is done (224/224), IAA is not.
+6. VLM/agentic grounding baseline on a 50-document subset.
+7. Exact McNemar/sign tests are in the text; add a single table of all paired tests and cost-per-win.

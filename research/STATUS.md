@@ -91,6 +91,8 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T101 | 金标边注入：覆盖还是排序（user-directed长期Goal） | T100 | DONE | 无GPU | 21 train 失败：仅加金标列头修复13/21（重印7/7），仅数值1（PMC11870438），两者14/21；剩余7为错行/列投影/表归属。直接支持覆盖而非排序。见 reports/T101_report.md。 |
+| T100 | 可辨识性测量更正（保留全部列头边）（user-directed长期Goal） | T091 | DONE | 无GPU | 0.15/行前：完整对应唯一110/452（旧192），多解324，无候选18；严格率唯一99.1%/多解99.4%/无候选0%。阈值0.05/0.30 与无行前先验结论一致。证书风险更正13/443=2.93%（12覆盖+1早停）。T091 old numbers superseded。见 reports/T100_report.md。 |
 | T099 | 基准重叠与标注一致性审计（user-directed长期Goal） | T098 | DONE | 无GPU | train456（452有行）vs fresh112（39 test+73 val）：ID/PDF SHA/首面 SHA 零重叠；角色对421/102；期望值912/224，百分比46/11；fresh缺头39件target_headers全空。支持文档级独立与四框完整；不声称模板/出版方独立。见 reports/T099_report.md。 |
 | T098 | POTATR 学习式解析器基线（fresh 112）（user-directed长期Goal） | T097 | DONE | 无GPU（CPU 614.5s） | 官方 POTATR v1.1-Pub、参考行、同页窗/绑定：严格 102/112（91.07%），双值103、四框102、parsed row 105；缺头34/39、重印68/73。同分母原生全证据105、精确修复108、PyMuPDF lines 43。POTATR 强于 PyMuPDF 但仍低于原生/修复，支持「强解析器不消除角色级跨页对应」。见 reports/T098_report.md。 |
 | T097 | 自然问句覆盖审计与论文初稿（user-directed长期Goal） | T096 | DONE | 无GPU | PubTables-QA v3 2,086题/362篇：224道跨页续接、26道header carryover、仅2道（PMC10768938 T2）为角色级两值四框接口。初稿 paper/draft.md 完成，定位为「新基准/测量＋覆盖机制＋中等效应方法」；POTATR/Ovis fresh基线、行修复新split确认、值/列修复、形式化为TODO。见 reports/T097_report.md。 |
