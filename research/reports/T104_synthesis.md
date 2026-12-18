@@ -81,9 +81,11 @@ Failures: one value-grid error and one cross-page split where only one page's va
 recovered. This is an independent natural task with a large advantage and is the strongest
 evidence that the framework generalises beyond financial statements.
 
-Column-sum questions (12) are 0/12 exact despite four near-misses within 1% of gold: POTATR
-column indices shift across pages and some rows/pages are missed. Operations needing a
-complete column require a grid-completeness certificate; robust order statistics do not.
+Column-sum questions (12) are 0/12 exact with a global column index but 4/12 after per-page
+header alignment; the remaining four are within 1% of gold (missing cells). Operations
+needing a complete column therefore require a grid-completeness certificate; robust order
+statistics do not. Numeric pilots are scored deterministically, with the standing judge as a
+secondary check.
 This is the table analogue of the evidence-completeness thesis and the next method step.
 
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
