@@ -90,26 +90,29 @@ Evaluation command: `python -m src.t104.eval_plans`. Full numbers pending planne
 completion; partial (n≈70 per arm) showed enumerate gains for both rewrites
 (cov@5 0.60 raw vs 0.80 generic / 0.75 typed) and no gain for count (0.37 vs 0.32).
 
-### Typed closure vs holistic sufficiency (dev, 40 questions, k=3/6)
+### Closure signals: dev vs held-out confirm (k=3/6)
 
-Command: `python -m src.t104.closure_probe`. Ground truth for completeness: all gold pages
-observed. H = holistic "is the evidence sufficient"; T = typed artifacts (citation support
-for lookup; enumerated members + explicit scope-continuation for count/enumerate).
+Command: `python -m src.t104.closure_probe [confirm]`. Dev n=40, confirm n=70
+(document-level split). Ground truth for completeness: all gold pages observed. H =
+holistic "is the evidence sufficient"; T = typed artifacts (citation support; enumerated
+members + explicit scope-continuation).
 
-| task | signal | n | accuracy | precision(complete) | recall(complete) |
+| task | signal | dev acc | confirm acc | confirm precision | confirm recall |
 |---|---|---:|---:|---:|---:|
-| enumerate | T | 14 | **1.00** | 1.00 | 1.00 |
-| enumerate | H | 16 | 0.50 | 0.50 | 0.50 |
-| lookup | H | 32 | 0.72 | **1.00** | 0.53 |
-| lookup | T | 30 | 0.70 | 0.68 | 0.94 |
-| count | H | 32 | 0.53 | 0.25 | 0.08 |
-| count | T | 28 | 0.50 | 0.43 | 0.23 |
+| lookup | H | 0.72 | **0.77** | **0.85** | 0.78 |
+| lookup | T | 0.70 | 0.71 | 0.69 | 1.00 |
+| enumerate | H | 0.50 | **0.62** | **1.00** | 0.50 |
+| enumerate | T | **1.00** | 0.41 | 0.64 | 0.43 |
+| count | H | 0.53 | **0.65** | 0.64 | 0.47 |
+| count | T | 0.50 | 0.54 | 0.39 | 0.58 |
 
-The best closure operator is type-dependent: enumeration-plus-scope is exact for
-enumerate; citation support is sound but conservative for lookup; neither is reliable for
-visual counting. The typed probe's own `answer` field is not a usable answer channel
-(count 6%, enumerate 14%, lookup 37.5% at k=3), so the policy must pair closure signals
-with a separate concise answer call.
+**The dev typed-closure advantage did not replicate.** The 8-question dev enumerate
+result (precision/recall 1.00) falls to 0.64/0.43 on 29 confirm questions. Holistic
+sufficiency is the more stable signal on this pool and is sound for lookup (precision
+0.85). Closure prompting on natural general QA is therefore pool-dependent and cannot be
+claimed as a stable method; the reliable contribution is the verifiable domain/structural
+obligation (templates, certificates). This is recorded as a falsified hypothesis, not a
+result.
 
 ### Local counting decomposition (dev count, gold pages, gpt-6-luna)
 

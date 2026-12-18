@@ -95,16 +95,20 @@ This is the natural analogue of A: obligation-bound evidence is recoverable and 
 Conclusion for C: general semantic missingness is not recoverable with these devices; the
 reader itself caps at ~50% on hard lookup questions even with gold pages.
 
-### D. Typed closure calibration (dev, 40 questions, k=3/6)
+### D. Closure signals: dev vs confirm (typed advantage falsified)
 
-| type | best signal | precision | recall | note |
-|---|---|---:|---:|---|
-| enumerate | typed members + scope | 1.00 | 1.00 | n=14 |
-| lookup | holistic sufficiency | 1.00 | 0.53 | sound, conservative |
-| lookup | typed citation support | 0.68 | 0.94 | unsound false completes |
-| count | either | ≤0.43 | ≤0.23 | visual counting defeats both |
+H = holistic sufficiency; T = typed artifacts. Dev n=40; confirm n=70.
 
-The right closure operator is type-dependent. Closure is not a scalar.
+| task | H dev / confirm | T dev / confirm |
+|---|---|---|
+| lookup | 0.72 / **0.77** (prec 0.85) | 0.70 / 0.71 |
+| enumerate | 0.50 / **0.62** (prec 1.00) | **1.00 / 0.41** |
+| count | 0.53 / **0.65** | 0.50 / 0.54 |
+
+The typed-closure advantage on 8 dev enumerate questions did not replicate. Holistic
+sufficiency is the more stable signal on the confirm pool and is sound for lookup. Generic
+closure prompting on natural documents is therefore pool-dependent; the stable methods are
+the verifiable structural/domain obligations (cross-page certificate, formula templates).
 
 ## Method sketch — Obligation Certificate and Targeted Acquisition (OCTA)
 
