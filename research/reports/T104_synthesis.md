@@ -1,0 +1,159 @@
+# T104 synthesis — What makes missing evidence recoverable?
+
+2026-12-18. Status: interim research memo for the new long-term Goal. Supersedes the
+"where is the missing page" framing with the evidence below.
+
+## The question
+
+In a partially observable long document, when can a reader know that decisive evidence is
+missing, and what acquisition action actually recovers it?
+
+## The answer that survived the experiments
+
+**Recoverability is determined by whether the observed evidence exposes a *verifiable
+obligation*, not by semantic relevance.** When missing evidence is bound by an obligation
+that can be checked against artifacts already in hand — a table body without its header,
+an accounting identity with an absent operand, a set with an open scope — the gap is
+detectable, localisable, and cheap to close. When missingness is only "a relevant page was
+not retrieved", relevance expansion, query planning, global visual screening, per-page
+verification and a deletion-trained predictor all fail to beat the retrieval order.
+
+This is a scientific claim with two supporting arms (controlled + natural positive) and a
+boundary arm (natural general QA). It also explains the non-monotonicity of context:
+untriggered acquisition adds distractors and breaks correct answers.
+
+## Evidence
+
+### A. Controlled: cross-page tables (564 documents)
+
+T092/T093/T094 views and binding are frozen; T104 adds an `always` arm applying the same
+expand-24pt + previous-page role search to every document.
+
+| arm | train 452 | fresh 112 | combined | wins / losses | added words |
+|---|---:|---:|---:|---:|---:|
+| never | 431 | 105 | 536/564 | — | 0 |
+| certificate-triggered | 444 | 108 | **552/564** | **16 / 0** | 1,350 |
+| always acquire | 431 | 106 | 537/564 | 16 / 15 | 25,330 |
+
+The same operator without a trigger fixes 16 and breaks 15 at ~19x the read cost. The
+trigger is the structural certificate (row binding lacks a role; source page too far). This
+is the cleanest demonstration that *when* to acquire matters more than *what* operator is
+used.
+
+### B. Natural positive: financial-ratio questions (17 questions, 6 companies)
+
+Formula obligations (accounting identities) are verifiable: each operand is a named line
+item in a named statement for a named fiscal year. The pipeline locates the statement page
+by its title, parses the native text, and computes the ratio. No gold answer or page is
+used.
+
+| method | correct | n | accuracy |
+|---|---:|---:|---:|
+| obligation pipeline | 14 | 15 | **93.3%** |
+| Qwen3-VL-8B, ColPali top-2 | 1 | 15 | 6.7% |
+| Qwen3-VL-8B, ColPali top-6 | 2 | 15 | 13.3% |
+
+The one substantive miss is a definition error (Netflix "advertising expense" ≠ the
+"Marketing" line). Two additional questions have no V1 ground truth (V2 corrections).
+This is the natural analogue of A: obligation-bound evidence is recoverable and composable.
+
+### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
+
+- Coverage (all gold pages in ColPali top-3) 55.2%; accuracy 54.9% covered vs 14.0%
+  uncovered.
+- Task types: count 40.2% coverage / 22.7% accuracy; enumerate 54.2/38.3; lookup
+  63.8/51.2; derive 69.0/15.5; compare 68.8/35.9. Derive/compare are reasoning-limited.
+- Page budget: k=2 30.0% > k=3 25.0% = k=6 25.0% (lookup 44.0% vs 37.5%). More retrieved
+  pages hurt.
+- Typed vs generic query planning: cov@5 53.7 / 57.6 vs raw 55.0; ColPali 62.1; hybrid
+  63.0. Query wording is not the lever.
+- Contact-sheet VLM screening: recall@5 0.36 vs ColPali 0.72.
+- Zero-shot deletion probe: withheld-page hit 12/24, exactly next-3 ColPali; own search
+  strings 7/24; sufficiency accuracy 59%.
+- Deletion-trained Qwen2.5-VL-3B LoRA (83 docs): test hit@3 19.1% vs next-3 43.6%, BM25
+  35.1%, random 17.0%; sufficiency 67.6%. It learned a "next page" prior and defaults to
+  sufficient.
+- Map-reduce per-page support: 31.2% vs joint top-2 44.0%. Per-page verification loses
+  correct answers.
+- Full-text QA (14k tokens): 27.5%, same ceiling.
+
+Conclusion for C: general semantic missingness is not recoverable with these devices; the
+reader itself caps at ~50% on hard lookup questions even with gold pages.
+
+### D. Typed closure calibration (dev, 40 questions, k=3/6)
+
+| type | best signal | precision | recall | note |
+|---|---|---:|---:|---|
+| enumerate | typed members + scope | 1.00 | 1.00 | n=14 |
+| lookup | holistic sufficiency | 1.00 | 0.53 | sound, conservative |
+| lookup | typed citation support | 0.68 | 0.94 | unsound false completes |
+| count | either | ≤0.43 | ≤0.23 | visual counting defeats both |
+
+The right closure operator is type-dependent. Closure is not a scalar.
+
+## Method sketch — Obligation Certificate and Targeted Acquisition (OCTA)
+
+1. **Type and decompose.** From the question derive obligations: set membership + scope
+   (count/enumerate), named operands + operation (derive/compare; formulas when available),
+   continuation/header role binding (tables), or a single supporting span (lookup).
+2. **Check closure against observed artifacts.** For each obligation ask a verifiable
+   question: are all set members enumerated and is the scope closed? are all operands
+   present with matching year/unit? is every value bound to a header role? is the answer
+   supported by a cited span?
+3. **Acquire the satisfier, not "more pages".** The unmet obligation names the target:
+   the statement page for an operand, the previous page for a continuation header, the
+   scope pages for a set, a literal anchor for a citation.
+4. **Compose.** When the obligation is numeric/set-structured, compute programmatically
+   from extracted artifacts; otherwise answer from the focused, closed evidence set.
+5. **Stop/abstain.** Stop only when closure holds; if the satisfier is not found within
+   budget, abstain rather than answer from an open set.
+
+## Positioning
+
+Closest work and the delta:
+
+- **RINSE (2609.37469)** detects a scalar evidence gap before generation; no location, no
+  type, no action. OCTA outputs typed unmet obligations and a target.
+- **RBA (2609.37491)** removes support and trains abstention; no localisation, no document
+  structure, no acquisition.
+- **PubTables-v2 (2512.10888)** learns cross-page continuation for parsing; we use the
+  obligation to decide reading and binding, and show untriggered acquisition is harmful.
+- **LAD-RAG / MoLoRAG / G²-Reader** use structure as an index; we use structure as a
+  *diagnostic* of missingness and as a stopping certificate.
+- **Evidence-graph boundary cut (2610.24030)** predicts trust from a cut over retrieved
+  candidates and explicitly disclaims real-world missingness; our certificate is grounded
+  in document/domain obligations and drives acquisition.
+- **Coverage-aware context construction (2610.40314)** covers sub-questions for text RAG;
+  ours is document-native, typed, and includes a recoverability boundary.
+
+## Limitations
+
+- The financial pipeline uses a hand-specified formula library covering 17 of 48 MMLongBench
+  ratio questions; formula extraction from the question is not yet learned.
+- Natural general-QA results come from one reader (Qwen3-VL-8B) at ~50% gold-page accuracy;
+  a stronger reader could change the boundary, though full-text and resolution controls
+  suggest it is not only a rendering issue.
+- Small natural panels (15-40 questions). Confirm-pool and cross-dataset replication are
+  pending.
+- The controlled certificate is rule-based; its trigger precision/recall are measured, but
+  a learned trigger is future work.
+
+## Next experiments (priority order)
+
+1. Expand the financial obligation library to ≥30 questions / ≥8 companies, including
+   BESTBUY and ADOBE; report formula coverage and definition errors separately.
+2. Fair strong baseline: a tool-using VLM agent given the same retrieved pages and a
+   calculator, plus a VLM given gold pages, to separate acquisition from composition.
+3. Confirm the typed-closure calibration on the held-out confirm pool (85 questions).
+4. Learn the obligation parser: question → {type, operands, scope, formula template};
+   this is the natural learned component and converts the framework into a method.
+5. Cross-dataset check: PubTables-QA / LongDocURL financial and table subsets.
+
+## Paper sketch
+
+Title: *Recovering Missing Evidence in Long Documents: Obligations, Not Relevance.*
+
+Contributions: (1) the recoverability thesis and its boundary; (2) the OCTA framework and
+certificate; (3) controlled evidence that untriggered acquisition is non-monotonic and
+triggered acquisition dominates at ~5% of the read cost; (4) a natural financial-ratio
+result (93% vs 7-13%) and a rigorous negative boundary on general long-document QA.
