@@ -16,11 +16,11 @@ PROMPT="""A multi-page table answers this question:
 
 Column headers (index -> labels):
 {headers}
-Row labels seen on the first page:
+Rows (id -> label):
 {rows}
 
-Identify the column and the two row labels the question compares. Copy row labels exactly.
-Return only JSON: {{"column": <index>, "row_a": "<label>", "row_b": "<label>",
+Choose the column and the two row ids the question compares.
+Return only JSON: {{"column": <index>, "row_a": <id>, "row_b": <id>,
 "op": "diff"|"ratio"}}"""
 STOP=set("the a an of in on for to and or is are was were what which how many much according table column row value values total all".split())
 def toks(s): return {w for w in re.findall(r"[a-z0-9]+",s.lower()) if len(w)>1 and w not in STOP}
@@ -80,8 +80,9 @@ def main():
             per_page.append(p)
         doc.close()
         hlist=[{'index':ci,'labels':list(dict.fromkeys(v))} for ci,v in sorted(headers.items())]
-        first_rows=list(dict.fromkeys(row_texts.values()))[:40]
-        msg=lp.apply_chat_template([{'role':'user','content':[{'type':'text','text':PROMPT.format(q=x['question'],headers=json.dumps(hlist,ensure_ascii=False),rows=json.dumps(first_rows,ensure_ascii=False))}]}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
+        row_ids={i:key for i,key in enumerate(row_texts)}
+        row_list=[{'id':i,'label':row_texts[key][:80]} for i,key in row_ids.items()]
+        msg=lp.apply_chat_template([{'role':'user','content':[{'type':'text','text':PROMPT.format(q=x['question'],headers=json.dumps(hlist,ensure_ascii=False),rows=json.dumps(row_list,ensure_ascii=False))}]}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
         inp=lp(text=msg,return_tensors='pt').to('cuda:0')
         with torch.no_grad(): o=lm.generate(**inp,max_new_tokens=80,do_sample=False)
         raw=lp.tokenizer.decode(o[0][inp['input_ids'].shape[1]:],skip_special_tokens=True)
@@ -90,8 +91,11 @@ def main():
             try: sch=json.loads(m.group(0))
             except Exception: sch=None
         ci=sch.get('column') if sch else None
-        ra=match_row(sch.get('row_a',''),row_texts) if sch else None
-        rb=match_row(sch.get('row_b',''),row_texts) if sch else None
+        def to_key(v):
+            try: return row_ids.get(int(v))
+            except Exception: return None
+        ra=to_key(sch.get('row_a')) if sch else None
+        rb=to_key(sch.get('row_b')) if sch else None
         op=sch.get('op') if sch else None
         value=None
         if ci is not None and ra and rb:

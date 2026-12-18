@@ -81,8 +81,9 @@ merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.
 PDFs downloaded from PMC OA). Generalising to all extreme-value operations (max−second,
 max−min, and ratios) adds 30 questions at 23/30 (76.7%); the combined robust
 order-statistic family is **42/53 (79.2%)** versus 5% for the VLM. Row-level cell
-operations ("row A vs row B in column X") are only 4/20: column grounding works, row-label
-grounding does not. The operation-family hierarchy is order statistics > row-cell ≈ sums.
+operations ("row A vs row B in column X") reach 7/20 with closed-vocabulary row-ID
+selection (4/20 with free-text matching): column grounding works, row grounding is the
+bottleneck. The operation-family hierarchy is order statistics > row-cell ≈ sums.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest
 evidence that the framework generalises beyond financial statements.

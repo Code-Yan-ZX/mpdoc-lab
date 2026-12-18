@@ -379,11 +379,12 @@ questions at **23/30 (76.7%)**. Combined robust order-statistic obligations on t
 benchmark: **42/53 (79.2%)** versus 1/20 (5%) for the VLM.
 
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
-ratio between row A and row B in column X" score only **4/20 (20%)**: column grounding is
-fine, but row labels are fragmented across cells/pages and the matcher often finds no
-unique row (9 nulls) or the wrong cell. The operation-family hierarchy on this benchmark is
-therefore: column order statistics 79.2% > row-cell 20% ≈ exact column sums 20% (with a
-sound 100%-precision closed subset). This is the first independent
+ratio between row A and row B in column X" score **7/20 (35%)** when the model chooses row
+IDs from the full row list (closed vocabulary); free-text row matching was 4/20. Column
+grounding is reliable, but rows are fragmented across cells/pages and the model still picks
+the wrong row or cell in about half the cases. The operation-family hierarchy on this
+benchmark is therefore: column order statistics 79.2% > row-cell 35% > exact column sums
+20% (with a sound 100%-precision closed subset). This is the first independent
 natural task with a large, stable advantage for the obligation framework, and it directly
 exercises cross-page continuation.
 
