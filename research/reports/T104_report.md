@@ -428,6 +428,13 @@ scope and the per-column token/grid agreement gives:
 
 Paired VLM on 18 of the same sum questions: **0/18 (0%)**.
 
+**Re-acquisition at higher resolution does not close the gap.** Re-parsing the eight
+incomplete grids at 200 dpi (POTATR) recovers a few cells (e.g. 80 -> 92 values on
+PMC11275359; 553.7 -> 24.8 on PMC10768938) but no sum becomes exact, and the four
+PMC10920352 near-misses are essentially unchanged (+1 to +3 values). The missing evidence is
+structural (missing rows/cells or many-to-many column assignment), not a resolution artifact:
+the acquisition operator must match the type of missingness.
+
 The policy is sound but conservative: it answers the same four tables that pass every
 check and abstains on all 16 others, including the seven wrong-column sums and the four
 near-misses. This is the same precision/coverage trade-off as the controlled certificate. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
