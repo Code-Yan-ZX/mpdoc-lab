@@ -125,6 +125,25 @@ sum programmatically, versus one global count over the same pages.
 A small positive signal (+6.3 pp on 16 questions), not yet significant; it motivates a
 larger count-only test.
 
+### Fixed-budget reading does not help (dev, 40 questions, gpt-6-luna)
+
+Same reader/prompt, only the page set varies:
+
+| arm | pages | accuracy | count | enumerate | lookup |
+|---|---:|---:|---:|---:|---:|
+| ColPali top-3 | 3 | 25.0% | 12.5% | 25.0% | 37.5% |
+| ColPali top-6 | 6 | 25.0% | 12.5% | 25.0% | 37.5% |
+| BM25 top-6 | 6 | 22.5% | 6.2% | 25.0% | 37.5% |
+| hybrid BM25∪ColPali top-6 | 6 | 25.0% | 6.2% | 37.5% | 37.5% |
+
+Reading three more relevance-ranked pages changes no answer, and hybrid retrieval does
+not move lookup. Coverage on this sample does predict lookup accuracy (covered top-3
+8 questions, 50%; uncovered 8, 25%), but enumerate accuracy is 25% whether covered or
+not, and count is 0–20% regardless of coverage: for these types the failure is answer
+construction, not only location. The gold-page ceilings are higher (lookup 75% on 12,
+enumerate 42.9% on 14, count 33.3% on 24), so both acquisition and construction have
+headroom.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
