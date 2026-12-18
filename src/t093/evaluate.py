@@ -23,6 +23,8 @@ def load_documents(path=OUT):
         ident = observation["id"]
         reference = references[ident]
         case = observation["case"]
+        if not case.get("row") or not case.get("target_part"):
+            continue
         views = observation["views"]
         groups = defaultdict(list)
         for view in views:

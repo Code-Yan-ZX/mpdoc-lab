@@ -35,6 +35,8 @@ In cross-page continued tables, whether a queried role can be bound to a physica
 | Table finders are far below native/repair | PyMuPDF lines 43/112, text 14/112; native 100/112 | confirmed on fresh |
 | Certificate-stop + token fallback are risky | fresh: cert 103/112 (0W2L), token 107/112 (3W1L) | confirmed as ablation |
 | Remaining errors are row/column/numeric | train 6, fresh 4; no header-coverage residual | confirmed by audit |
+| Repair helps under deployment noise | auto-row weak front end: 38→81/112 (43W0L); auto-row full front end: 97→99/112 (2W0L); 8 docs no auto row | confirmed, 112 |
+| Row localization is the next bottleneck | auto-row 99/112 vs reference-row 108/112; 8 no-row, a few wrong rows | confirmed, 112 |
 | Multi-line header boxes inflate strict errors | T092: 4/5 value-right/source-wrong fixed by same-column match grouping | confirmed |
 
 ## Paper structure
