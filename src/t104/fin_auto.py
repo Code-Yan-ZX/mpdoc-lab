@@ -15,7 +15,7 @@ Question: {q}
 Return only JSON: {{"template": "<name>"}}"""
 STMT={'inv':'balance','ar':'balance','ap':'balance','cash':'balance','sti':'balance','ca':'balance','cl':'balance','assets':'balance','equity':'balance','ppe':'balance','ltd':'balance','cur_ltd':'balance','cfo':'cashflow','da':'cashflow','capex':'cashflow'}
 def main():
-    cases=json.load(open(ROOT/'fin_template_holdout.json'))
+    cases=json.load(open(sys.argv[1] if len(sys.argv)>1 else ROOT/'fin_template_holdout.json'))
     from transformers import AutoModelForImageTextToText, AutoProcessor
     m=AutoModelForImageTextToText.from_pretrained(MODEL,torch_dtype=torch.bfloat16,device_map='cuda:0')
     p=AutoProcessor.from_pretrained(MODEL)
@@ -46,6 +46,18 @@ def main():
                 try: lab=json.loads(mm.group(0)).get('label')
                 except Exception: lab=None
             nums,_=block_numbers(r['doc_id'],pg,lab) if (pg and lab) else ([],None)
+            if not nums:
+                toks=[w for w in RDESC.get(base,base).replace('/',' ').replace(',',' ').split()
+                      if len(w)>4 and w not in ('total','current','income','expense','other')]
+                best=(0,None,None)
+                for p2,t2 in __import__('src.t104.fin_statements',fromlist=['TEXT']).TEXT[r['doc_id']].items():
+                    for it in line_items(r['doc_id'],p2):
+                        ni=it.lower(); hits=sum(1 for w in toks if w in ni)
+                        if hits>=2:
+                            sc=hits*10+(50 if str(year) in t2[:1200] else 0)+min(len(re.findall(r"\d[\d,]{2,}",t2)),40)
+                            if sc>best[0]: best=(sc,it,p2)
+                if best[1]:
+                    lab,pg=best[1],best[2]; nums,_=block_numbers(r['doc_id'],pg,lab)
             idx=year_order(r['doc_id'],pg,year+off) if pg else 0
             env[name]=nums[idx] if len(nums)>idx else None
         val=None
@@ -54,5 +66,5 @@ def main():
             except Exception: val=None
         out.append({'doc_id':r['doc_id'],'question':q,'selected':sel,'value':val,'env':env})
         print(q[:40],sel,val,flush=True)
-    json.dump(out,open(ROOT/'fin_auto.json','w'),indent=1)
+    json.dump(out,open(ROOT/(sys.argv[2] if len(sys.argv)>2 else 'fin_auto.json'),'w'),indent=1)
 if __name__=='__main__': main()
