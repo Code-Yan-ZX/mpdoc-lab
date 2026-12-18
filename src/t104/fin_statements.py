@@ -100,6 +100,9 @@ def ratio_formula(kind):
         "roa": lambda v: v["ni"] / v["assets"],
         "roe": lambda v: v["ni"] / v["eq"],
         "capex": lambda v: abs(v["capex"]),
+        "effective_tax": lambda v: abs(v["tax"]) / v["pretax"],
+        "cash_to_liabilities": lambda v: v["cash"] / (v["assets"] - v["eq"]),
+        "ocf_to_cl": lambda v: v["cfo"] / v["cl"],
     }[kind]
 
 
@@ -119,6 +122,9 @@ CASES = [
     ("AMAZON_2017_10K.pdf", "what is Amazon's FY2017 return on asset ? round your answer to three decimal", 2017, "roa", [("ni", "CONSOLIDATED STATEMENTS OF OPERATIONS", "Net income", 0), ("assets", "CONSOLIDATED BALANCE SHEETS", "Total assets", 0)]),
     ("AMAZON_2017_10K.pdf", "what is Amazon's FY2017 return on equity? round your answer to three decimal", 2017, "roe", [("ni", "CONSOLIDATED STATEMENTS OF OPERATIONS", "Net income", 0), ("eq", "CONSOLIDATED BALANCE SHEETS", "Total stockholders", 0)]),
     ("3M_2018_10K.pdf", "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?", 2018, "capex", [("capex", "ANCHOR:Cash Flows from Investing Activities", "Purchases of property, plant and equipment (PP&E)", 0)]),
+    ("AMAZON_2017_10K.pdf", "what is Amazon's FY2017 effective tax rate? round your answer to three decimal", 2017, "effective_tax", [("tax", "CONSOLIDATED STATEMENTS OF OPERATIONS", "Provision for income taxes", 0), ("pretax", "CONSOLIDATED STATEMENTS OF OPERATIONS", "Income before income taxes", 0)]),
+    ("AMAZON_2017_10K.pdf", "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal", 2017, "cash_to_liabilities", [("cash", "CONSOLIDATED BALANCE SHEETS", "Cash and cash equivalents", 0), ("assets", "CONSOLIDATED BALANCE SHEETS", "Total assets", 0), ("eq", "CONSOLIDATED BALANCE SHEETS", "Total stockholders", 0)]),
+    ("COSTCO_2021_10K.pdf", "what is Operating cash flow to Current Liabilitiesfor COSTCO in FY2021? Round your answer to three decimal places.", 2021, "ocf_to_cl", [("cfo", "CONSOLIDATED STATEMENTS OF CASH FLOWS", "Net cash provided by operating activities", 0), ("cl", "CONSOLIDATED BALANCE SHEETS", "Total current liabilities", 0)]),
 ]
 
 
