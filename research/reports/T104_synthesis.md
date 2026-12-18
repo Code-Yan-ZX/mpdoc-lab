@@ -18,8 +18,11 @@ detectable, localisable, and cheap to close. When missingness is only "a relevan
 not retrieved", relevance expansion, query planning, global visual screening, per-page
 verification and a deletion-trained predictor all fail to beat the retrieval order.
 
-This is a scientific claim with two supporting arms (controlled + natural positive) and a
-boundary arm (natural general QA). It also explains the non-monotonicity of context:
+**Method result (new, 2026-12-18):** a reusable obligation-template compiler with
+document-grounded role selection answers 20/21 development financial questions and 4/4
+pre-registered held-out questions (24/25, 96%), matching a hand-written formula library
+with no per-question formulas. A free-form LLM compiler reaches 8/21; the constrained,
+closed-vocabulary compiler is the working design. It also explains the non-monotonicity of context:
 untriggered acquisition adds distractors and breaks correct answers.
 
 ## Evidence
@@ -49,7 +52,9 @@ used. 21 questions across 8 companies; exact ground-truth strings resolved befor
 
 | method | correct | n | accuracy |
 |---|---:|---:|---:|
-| obligation pipeline, all | 20 | 21 | **95.2%** |
+| template compiler + grounding (dev) | 20 | 21 | **95.2%** |
+| template compiler + grounding (held-out) | 4 | 4 | **100%** |
+| obligation pipeline, hand library, all | 20 | 21 | 95.2% |
 | obligation pipeline, paired 15 | 14 | 15 | 93.3% |
 | Qwen3-VL-8B, ColPali top-2, paired 15 | 1 | 15 | 6.7% |
 | Qwen3-VL-8B, ColPali top-6, paired 15 | 2 | 15 | 13.3% |

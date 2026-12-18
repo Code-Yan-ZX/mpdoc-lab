@@ -305,6 +305,26 @@ turn the hand library into a general component, but free-form generation is far 
 hand specification. The next phase should constrain generation with formula templates and
 closed-vocabulary label selection, and/or fine-tune the compiler on execution feedback.
 
+### Template compiler with document-grounded grounding (the method result)
+
+`fin_template.py` replaces per-question formulas with a reusable template library (23
+ratio templates) plus closed-vocabulary role grounding: for each role the executor selects
+the exact line item from the located statement's own line-item list, then evaluates a
+company-independent formula. No per-question formula is written.
+
+| compiler | dev 21 | held-out 4 | total |
+|---|---:|---:|---:|
+| template + grounding | **20** | **4** | **24/25 (96.0%)** |
+| hand-specified formula library | 20 | 4 | 24/25 (96.0%) |
+| LLM free-form compile + repair | 8 | — | 8/21 (38.1%) |
+| VLM on gold evidence pages | 2 | — | 2/21 (9.5%) |
+
+The only template miss is the same definition error (Netflix "advertising expense" vs the
+"Marketing" line), not a grounding failure. The held-out set was pre-registered before the
+template compiler existed, so 4/4 is a genuine generalisation check. This is the central
+method contribution: an obligation template plus document-grounded role selection turns a
+question into a verifiable program and recovers evidence that end-to-end reading misses.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
