@@ -105,7 +105,8 @@ node01 工作区里有一份**未跟踪**的 T061 实现（`src/t061/`、`script
    恢复本机 T061 版本。
 
 因此当前仓库的 T061 代码/报告/结果仍是本机 2026-11-13 版本，node01 的 T061 版本在
-`artifacts/T061_node01/code/`，两者未混在一起。
+`artifacts/T061_node01/code/`，两者未混在一起。恢复后 `git diff HEAD` 对这四个路径为空，
+`import src.t061.common` 正常；完整 unittest 套件在 180 s 超时内未跑完，未作为迁移验证结论。
 
 历史任务 artifacts（本机原本没有）因磁盘不足**未迁入**，远端仍保留，主要有：
 `T029_r2` 34 GB、`hf_cache` 16.5 GB、`T021` 10.8 GB、`T037` 9.0 GB、`T053` 8.3 GB、
