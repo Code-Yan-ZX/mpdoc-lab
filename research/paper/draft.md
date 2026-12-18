@@ -152,6 +152,8 @@ Role-order equivariance holds in 111/112 fresh documents. Swapping the two liter
 
 Train and fresh effects agree: +2.88 pp and +2.68 pp. The combined fresh interval is [0.00, +6.25] pp; the lower bound is zero, so we claim direction and consistency, not significance. PyMuPDF `lines` finds 43/112 strict, `text` 14/112; same-window native reading finds 100/112.
 
+A learned parser baseline is stronger. POTATR v1.1-Pub (28.9M parameters, official page inference at 100 DPI, native word unions, same row placement and geometric binder) reaches **102/112 (91.07%)** strict, with 103/112 values and 102/112 four-box, on the same reference row and page window. It is far above PyMuPDF, but still below full native evidence (105/112) and two-level repair (108/112): +3 and +6 documents, respectively. The result rules out the explanation that a strong parser makes coverage/binding trivial; POTATR recovers table structure but still lacks an explicit role→previous-page-header correspondence. At the stratum level POTATR is 34/39 on missing-header and 68/73 on repeated-header, close to native full evidence on missing headers (35/39) but below it on repeated headers (70/73).
+
 ### 6.2 End-to-end
 
 | Stage | Strict | Notes |
@@ -187,7 +189,7 @@ After two-level repair, six end-to-end documents fail: two have the wrong row (t
 - Fresh results are conditional on the reference row for the main table; the end-to-end section uses automatic rows but only on the 112 fresh documents.
 - Role text is literal; natural paraphrases and derived roles are untested. The T090 natural audit found only 4/37 comparison questions that met the interface, and PubTables-QA v3 has only 2/26 header-carryover items with role-level two-value boxes (2/2,086 questions overall). The benchmark measures a rare but important failure mode, not the majority of natural table QA.
 - The fresh sample is 112 documents; the combined interval lower bound is zero. The effect is consistent but moderate.
-- No learned parser baseline (POTATR/Ovis) was re-run on the fresh 112; PyMuPDF is a weak baseline. This is a TODO before submission.
+- POTATR is the only learned parser baseline re-run on the fresh 112; OvisOCR3 was not re-run (weights unavailable locally). POTATR is strong (102/112) but does not express role→previous-page-header links.
 - The benchmark is scientific PMC tables; generalization to financial, legal, and form-like documents is untested.
 - IoU 0.5 penalizes multi-line header fragments; we repair some and report the rest, but the metric choice matters.
 - Row repair was designed on 8 fresh no-row documents; confirmation on a new split is needed.
@@ -198,7 +200,7 @@ Cross-page table provenance is limited less by ambiguity among observed candidat
 
 ## TODO before submission
 
-1. POTATR and OvisOCR3 four-box baselines on the fresh 112.
+1. POTATR four-box baseline on the fresh 112. (Done: 102/112; OvisOCR3 still missing.)
 2. Natural-question interface on PubTables-QA v3's 26 cross-page items and MMLongBench-Doc table/numeric questions. (Audit done: 2/26 have role-level two-value boxes; still need an end-to-end natural-question run and MMLongBench-Doc audit.)
 3. Confirmation of row repair on a new split/templates.
 4. Value/column repair for the final six end-to-end failures.
