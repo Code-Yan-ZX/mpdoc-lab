@@ -1,5 +1,20 @@
 # ENV.md — Server reference (filled by T000, 2026-09-28)
 
+## node01 migration (2026-12-17)
+
+- Source host `yzx@58.198.176.189` (`node01`, Ubuntu 22.04 / glibc 2.35, 3×RTX 4090 D 48 GB).
+  Details and exact deltas: `reports/2026-12-17_node01_migration.md`.
+- Merged node01 `codex/t060-eight-ideas-batch` through `cdccbbba` (T062–T090) into the local
+  branch; merge commit `2827f8e2`. Local T061 commits are preserved in history.
+- Node01 `artifacts/{models,datasets,data}` inventories are byte-identical to local (312 and
+  557 files); not retransferred.
+- **Environment copy is not portable:** `artifacts/envs/mpdoc` copied from node01 cannot run
+  here — its Python needs GLIBC 2.28, this host has 2.27 (Ubuntu 18.04). Rebuild environments
+  locally; the working T061 env remains `artifacts/T061/env`.
+- `/DataDisk2` has only ~4 GB free after this migration. Large assets still only on node01:
+  `T063/models` (17 GB), `T079/corpus` (2.3 GB), `T083/OvisOCR3` (1.7 GB), `envs/docmemo`
+  (6 GB), `envs/mineru` (7 GB), and historical task artifacts (T017–T059, incl. `T029_r2` 34 GB).
+
 ## Current migrated host (T061, 2026-11-13; supersedes old hardware/environment entries)
 
 - Workspace `/home/yzx/doct/mpdoc-lab` links to `/DataDisk2/yzx/doct/mpdoc-lab`;
