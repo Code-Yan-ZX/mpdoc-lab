@@ -79,8 +79,9 @@ evidence pages: 1/20 (5%). A POTATR-grid obligation compiler that grounds the na
 merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.7%)** on a
 43-document pilot and **19/23 (82.6%)** on the full 362-document set (all remaining PMC
 PDFs downloaded from PMC OA). Generalising to all extreme-value operations (max−second,
-max−min, and ratios) adds 30 questions at 23/30 (76.7%); the combined robust
-order-statistic family is **42/53 (79.2%)** versus 5% for the VLM. Row-level cell
+max−min, and ratios) adds 30 questions at 23/30 (76.7%); the unique order-statistic
+family is **23/30 (76.7%)** (the top-2 questions are a subset; duplicate values agree), and
+a paired VLM baseline on 28 of them scores **1/28 (3.6%)**. Row-level cell
 operations ("row A vs row B in column X") reach 7/20 with closed-vocabulary row-ID
 selection and left-column labels (4/20 free-text matching; 5/20 with all-cell labels):
 column grounding works, row grounding is the bottleneck. The operation-family hierarchy is order statistics > row-cell ≈ sums.

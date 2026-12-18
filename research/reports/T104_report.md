@@ -375,8 +375,9 @@ Scaled to the full 362-document PubTables-QA set (all 319 remaining PMC PDFs dow
 from PMC OA), the same template answers **19/23 (82.6%)**; the four misses are one
 value-grid error and three cross-page/split-table cases. Generalising the template to all
 extreme-value operations (largest−second, largest−smallest, and their ratios) adds 30
-questions at **23/30 (76.7%)**. Combined robust order-statistic obligations on the full
-benchmark: **42/53 (79.2%)** versus 1/20 (5%) for the VLM.
+questions at **23/30 (76.7%)**. The 23 top-2 questions are a subset of the 30-question extremes family (all duplicate
+values agree), so the unique order-statistic set is **30 questions at 23/30 (76.7%)**.
+A paired VLM baseline on 28 of these questions with gold pages scores **1/28 (3.6%)**.
 
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
 ratio between row A and row B in column X" score **7/20 (35%)** when the model chooses row

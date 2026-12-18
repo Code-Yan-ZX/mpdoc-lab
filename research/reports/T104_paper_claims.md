@@ -55,12 +55,13 @@ controlled testbed.
 Evidence:
 - Financial: 24/25 (96%) vs VLM top-2/top-6 6.7%/13.3% and gold-page VLM 9.5%
   (`fin_auto_dev_gpt6luna.jsonl`, `fin_template_holdout_gpt6luna.jsonl`, `fin_base*_gpt6luna.jsonl`).
-- PubTables-QA: top-2 column obligation 19/23 (82.6%) on the full 362-document set vs VLM
-  1/20 (5%) (`pubtables_top2_full.json`, `pubtables_vlm.jsonl`).
+- PubTables-QA: order-statistic family 23/30 (76.7%) on the full 362-document set (top-2
+  is a subset; unique union), paired VLM on gold pages 1/28 (3.6%)
+  (`pubtables_top2_full.json`, `pubtables_extremes.json`, `pubtables_vlm_paired.jsonl`).
 - PubTables-QA operation-family hierarchy (full 362 documents):
   | operation | accuracy | n | mechanism |
   |---|---:|---:|---|
-  | column order statistics (max/second, max/min, ratios) | 79.2% | 53 | column grounding reliable, robust to parser noise |
+  | column order statistics (max/second, max/min, ratios) | 76.7% | 30 unique | column grounding reliable, robust to parser noise; paired VLM 3.6% |
   | row-cell difference/ratio (closed-vocabulary row IDs) | 35% | 20 | rows fragmented; all-cell labels worse (25%), free-text 20% |
   | exact column sum, no closure | 20% | 20 | missing rows / wrong columns produce confident errors |
   | exact column sum, closed | 100% precision | 4 answered | identity + scope + per-column agreement; 20% coverage |
