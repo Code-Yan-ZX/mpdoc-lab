@@ -380,7 +380,9 @@ benchmark: **42/53 (79.2%)** versus 1/20 (5%) for the VLM.
 
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
 ratio between row A and row B in column X" score **7/20 (35%)** when the model chooses row
-IDs from the full row list (closed vocabulary); free-text row matching was 4/20. Column
+IDs from the full row list (closed vocabulary) and labels are the left two columns; free-text
+row matching was 4/20, and building labels from all non-numeric cells was worse (5/20,
+because group/unit text adds noise). Column
 grounding is reliable, but rows are fragmented across cells/pages and the model still picks
 the wrong row or cell in about half the cases. The operation-family hierarchy on this
 benchmark is therefore: column order statistics 79.2% > row-cell 35% > exact column sums
