@@ -207,6 +207,26 @@ localisation, or resolution does not move it. The limiting factors are (i) locat
 decisive pages beyond relevance rank and (ii) reader competence on hard financial/table
 questions; neither is solved by the inference-side devices tested here.
 
+### Controlled cross-page tables: certificate-triggered vs always-acquire (452 docs)
+
+Command: `python -m src.t104.controlled_acquire`; reuses T092's frozen views/binding/repair
+operators and adds an `always` trigger that performs the same expand-24pt + previous-page
+role search on every document.
+
+| arm | strict | wins | losses | added words | scanned words |
+|---|---:|---:|---:|---:|---:|
+| never (observed only) | 431/452 | — | — | 0 | 0 |
+| certificate-triggered (T092) | **444/452** | **13** | **0** | 910 | 9,354 |
+| always acquire | 431/452 | 13 | 13 | 19,446 | 208,705 |
+
+This is the clearest mechanism result in T104. The same acquisition operator, applied
+without an unmet-obligation trigger, fixes 13 cases and breaks 13 at 20x the read cost;
+triggered by the structural certificate it gains all 13 with no losses at 5% of the words.
+Losses concentrate in missing-header documents (10/13), where an extra header row competes
+with the true one. Untriggered acquisition is therefore non-monotonic, exactly as seen in
+the natural page-budget ablation (k=2 > k=3/6). Evidence completeness is not "read more";
+it is "read when an obligation is unmet".
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
