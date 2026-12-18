@@ -327,6 +327,12 @@ which statement pages, and what computation — not perception or retrieval. Fre
 compilation fails (8/21) because it produces the wrong schema; the constrained compiler
 produces the right one.
 
+Template selection is automatic too: `fin_select_llm.py` chooses among the 25 template
+descriptions with the model; after alias normalisation it is correct on **21/21** questions
+(the three surface differences are name aliases such as `working_capital` vs
+`sales_to_working_capital`). The compiler therefore needs a template library and role
+descriptions, with the model selecting and grounding them.
+
 Grounding is also automatic: `fin_ground_llm.py` asks the model to pick each role's exact
 line item from the statement's own candidate list, with no hand-written synonyms, and also
 reaches **20/21 (95.2%)**, failing only the same advertising definition. The compiler
