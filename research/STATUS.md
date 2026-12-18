@@ -91,6 +91,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T103 | 四框 IoU 阈值敏感性（user-directed长期Goal） | T100 | DONE | 无GPU | T092 train token 预测在 IoU 0.3/0.5/0.7 下 base/repair = 431/446、431/446、430/445，均15胜0负；结论不依赖0.5。fresh 未重评（未存坐标）。见 reports/T103_report.md。 |
 | T101 | 金标边注入：覆盖还是排序（user-directed长期Goal） | T100 | DONE | 无GPU | 21 train 失败：仅加金标列头修复13/21（重印7/7），仅数值1（PMC11870438），两者14/21；剩余7为错行/列投影/表归属。直接支持覆盖而非排序。见 reports/T101_report.md。 |
 | T100 | 可辨识性测量更正（保留全部列头边）（user-directed长期Goal） | T091 | DONE | 无GPU | 0.15/行前：完整对应唯一110/452（旧192），多解324，无候选18；严格率唯一99.1%/多解99.4%/无候选0%。阈值0.05/0.30 与无行前先验结论一致。证书风险更正13/443=2.93%（12覆盖+1早停）。T091 old numbers superseded。见 reports/T100_report.md。 |
 | T099 | 基准重叠与标注一致性审计（user-directed长期Goal） | T098 | DONE | 无GPU | train456（452有行）vs fresh112（39 test+73 val）：ID/PDF SHA/首面 SHA 零重叠；角色对421/102；期望值912/224，百分比46/11；fresh缺头39件target_headers全空。支持文档级独立与四框完整；不声称模板/出版方独立。见 reports/T099_report.md。 |
