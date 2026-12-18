@@ -12,15 +12,20 @@
 
 命令：`python -m src.t103.iou_sensitivity`。来源 `research/results/T103/iou_sensitivity.json`。
 
-| IoU | base | repair | 胜 | 负 |
-|---:|---:|---:|---:|---:|
-| 0.3 | 431 | 446 | 15 | 0 |
-| 0.5 | 431 | 446 | 15 | 0 |
-| 0.7 | 430 | 445 | 15 | 0 |
+| 队列 / IoU | base | repair | 胜 | 负 |
+|---|---:|---:|---:|---:|
+| train 0.3 | 431 | 446 | 15 | 0 |
+| train 0.5 | 431 | 446 | 15 | 0 |
+| train 0.7 | 430 | 445 | 15 | 0 |
+| fresh 0.3 | 105 | 108 | 3 | 0 |
+| fresh 0.5 | 105 | 108 | 3 | 0 |
+| fresh 0.7 | 105 | 108 | 3 | 0 |
+
+fresh 由 `src/t103/fresh_iou.py` 重跑冻结修复并重评分；三个阈值完全一致。
 
 ## DEVIATIONS
 
-- 只重评 train 452；fresh 112 的逐样本预测未保存四框坐标，未重评。fresh 的效应只有 3 胜，单阈值敏感性的不确定性更大。
+- train 452 用 T092 已保存的预测重评；fresh 112 用冻结修复重跑并重评（`fresh_iou.py`），两队列都覆盖 0.3/0.5/0.7。
 - 评分函数复制 `reader._strict_result` 的四框逻辑，只把 IoU 阈值参数化；数值仍用 `binding.exact_value`，页仍要求相同。
 
 ## ANOMALIES

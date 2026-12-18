@@ -110,7 +110,7 @@ This also corrects two prevalence impressions. First, value-only and heading-onl
 
 Five residual failures have the correct column but a header box that covers only one line of a multi-line or rotated header. IoU with the full annotated header falls below 0.5, so the strict metric calls them wrong. Merging multiple literal matches that belong to one header cell repairs four of the five. This is a metric/reader interaction that any four-box benchmark must report separately from wrong-column errors.
 
-The conclusions do not depend on the 0.5 cutoff. Re-scoring the train predictions at IoU 0.3, 0.5, and 0.7 gives base/repair 431/446, 431/446, and 430/445, respectively, with 15 wins and 0 losses at every threshold (`research/results/T103/iou_sensitivity.json`).
+The conclusions do not depend on the 0.5 cutoff. Re-scoring the train predictions at IoU 0.3, 0.5, and 0.7 gives base/repair 431/446, 431/446, and 430/445, with 15 wins and 0 losses at every threshold. Re-running the frozen fresh repair at the same thresholds gives 105/108 with 3 wins and 0 losses at all three (`research/results/T103/`).
 
 ### 4.4 Certificate calibration
 
@@ -210,7 +210,7 @@ After two-level repair, six end-to-end documents fail: two have the wrong row (t
 - The fresh sample is 112 documents; the combined interval lower bound is zero. The effect is consistent but moderate.
 - POTATR is the only learned parser baseline re-run on the fresh 112; OvisOCR3 was not re-run (weights unavailable locally). POTATR is strong (102/112) but does not express role→previous-page-header links.
 - The benchmark is scientific PMC tables; generalization to financial, legal, and form-like documents is untested.
-- IoU 0.5 penalizes multi-line header fragments; we repair some and report the rest, but the metric choice matters. Train conclusions are stable at IoU 0.3/0.7 (431/446 and 430/445); fresh IoU sensitivity was not run, but the fresh effect is small enough that a threshold change could alter individual cases.
+- IoU 0.5 penalizes multi-line header fragments; we repair some and report the rest, but the metric choice matters. Train and fresh conclusions are stable at IoU 0.3/0.7 (train 431/446 and 430/445; fresh 105/108 at all three thresholds).
 - Row repair was designed on 8 fresh no-row documents; confirmation on a new split is needed.
 - Gold boxes come from PubTables-v2 cell annotations plus projection and physical verification; we have a native-text check (224/224 value boxes, 224/224 header boxes non-empty) but not a two-annotator IAA study or adjudication. The fresh cohorts are filtered convenience samples (T093: 90 projected → 60 downloaded → 39 admitted; T094: 92 → 90 → 73), so stratum proportions are not population estimates.
 - No VLM/agentic grounding baseline was run; POTATR is a parser plus our binder, not an end-to-end document agent.
