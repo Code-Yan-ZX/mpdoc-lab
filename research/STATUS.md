@@ -91,6 +91,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T097 | 自然问句覆盖审计与论文初稿（user-directed长期Goal） | T096 | DONE | 无GPU | PubTables-QA v3 2,086题/362篇：224道跨页续接、26道header carryover、仅2道（PMC10768938 T2）为角色级两值四框接口。初稿 paper/draft.md 完成，定位为「新基准/测量＋覆盖机制＋中等效应方法」；POTATR/Ovis fresh基线、行修复新split确认、值/列修复、形式化为TODO。见 reports/T097_report.md。 |
 | T096 | 行覆盖修复与端到端结果（user-directed长期Goal） | T095 | DONE | 无GPU | 8 篇无自动行全部找回（精确7/词级1），7 篇页匹配、7 篇修复严格；已有104篇不变。端到端全证据97/112，行修复→列头修复 **106/112（94.64%）**，零额外破坏；条件参考行上界108。唯一未恢复 PMC10503534 为行/列映射；剩余5篇为值/列错误。行规则在8篇fresh上设计，探索性。见 reports/T096_report.md。 |
 | T095 | fresh 机制检查、自动行端到端与论文大纲（user-directed长期Goal） | T094 | DONE | 无GPU | 112 篇 fresh：角色顺序等变 111/112；列头文字可交换 108 篇中 92 篇物理值交换（85.2%）。端到端：弱前端 auto-row 38→81/112（43胜0负，51触发）；完整前端 auto-row 97→99/112（2胜0负，8篇无自动行）；条件参考行 105→108。行定位是端到端主缺口。建立 paper/outline.md。见 reports/T095_report.md。 |
 | T094 | val-split 扩大确认与合并 fresh 结果（user-directed长期Goal） | T093 | DONE | 无GPU | 官方 val split 新建 73 篇（47重印/26缺头），排除全部历史 ID，条件参考行、规则冻结。val 精确修复 70→71（1胜0负，+1.37pp CI[0,4.11]）；test39+val73 合并 105→108（3胜0负，+2.68pp CI[0,6.25]），与 train +2.88pp 一致。证书停止合并 103（0胜2负），词回退 107（3胜1负），均降级为消融/风险。PyMuPDF lines/text 43/14 对全证据105/修复108。见 reports/T094_report.md。 |
