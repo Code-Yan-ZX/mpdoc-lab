@@ -91,6 +91,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T095 | fresh 机制检查与论文大纲（user-directed长期Goal） | T094 | DONE | 无GPU | 112 篇 fresh：角色顺序等变 111/112；列头文字可交换 108 篇中 92 篇物理值交换（85.2%），低于 train 受控 426/426。建立 paper/outline.md：定位为「新基准/测量＋覆盖机制＋中等效应方法」，方法 +2.7pp，不单独主张 SOTA。见 reports/T095_report.md。 |
 | T094 | val-split 扩大确认与合并 fresh 结果（user-directed长期Goal） | T093 | DONE | 无GPU | 官方 val split 新建 73 篇（47重印/26缺头），排除全部历史 ID，条件参考行、规则冻结。val 精确修复 70→71（1胜0负，+1.37pp CI[0,4.11]）；test39+val73 合并 105→108（3胜0负，+2.68pp CI[0,6.25]），与 train +2.88pp 一致。证书停止合并 103（0胜2负），词回退 107（3胜1负），均降级为消融/风险。PyMuPDF lines/text 43/14 对全证据105/修复108。见 reports/T094_report.md。 |
 | T093 | 新 test-split 原件上的冻结确认（user-directed长期Goal） | T092 | DONE | 无GPU | 官方 test split 新建 39 篇合格队列（26 重印/13 缺头），条件参考行、T090 前处理、规则冻结。精确修复 35→37（2胜0负，+5.13pp，CI[0,12.82]），仅 4 触发、新增285词；证书停止 34（0胜1负），词回退 36（2胜1负）均未确认。次级 T083 16 篇 15→15 无触发。合计55篇 50→52。剩余失败为数值/列映射，非列头覆盖。见 reports/T093_report.md。 |
 | T092 | 覆盖缺口的定向补读（user-directed长期Goal） | T091 | DONE | 无GPU | 触发=abstain 或来源页距目标≥2；动作=上扩24pt＋前1页角色字面搜索（同列命中合并）＋可选词回退；重绑定一次。452 篇精确 431→444（13胜0负，+2.88pp，CI[1.33,4.42]），词回退 446（15胜0负，+3.32pp，CI[1.77,5.09]）；触发21（18+3），新增标题词910/957（全证据3.2–3.4%），扫描9,354；重印组295→302全对，缺头组136→142/144；证书错误12→4。外部12篇精确5→9、词回退5→10（4–5胜0负，样本小）。剩余6全为缺头，已无值对源错；合并同列命中修复4篇框碎片。探索性/in-sample；确认性待T093新原件。见 reports/T092_report.md。 |
