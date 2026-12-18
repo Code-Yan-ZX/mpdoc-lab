@@ -150,7 +150,10 @@ Closest work and the delta:
 On the 859 answerable MMLongBench-Doc V2 questions: 107 are financial-report questions and
 36 are financial-ratio questions (4.2%); the 25-question compiler covers 25/36 of the ratio
 subset (69%) but only 2.9% of the benchmark. Table-evidence questions are 212 (24.7%) and
-are the natural next extension of the obligation library; figures/charts (294/172) are much
+are the natural next extension of the obligation library. A feasibility check on 40 sampled
+table questions with PyMuPDF `find_tables` found a multi-row table on 55% but the gold
+answer inside the extracted cells on only 17%, so the extension needs a stronger table
+parser (POTATR/MinerU) rather than a template change. Figures/charts (294/172) are much
 harder to make verifiable. The method is therefore a component with a precisely stated
 scope, not a general long-document QA solution.
 
