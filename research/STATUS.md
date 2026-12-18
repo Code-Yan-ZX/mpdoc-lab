@@ -83,7 +83,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
-| T091 | 跨页证据对应的可辨识性与证书触发获取（user-directed长期Goal） | T090 | RUNNING | 无GPU（离线观测） | 预注册 456 份续表上的可辨识性审计、证据消融、顺序读取与停止策略；主指标严格双值四框、错误来源率、边际标题词与证书覆盖率。不新增模型/裁判调用。见 protocols/T091_identifiability.md。 |
+| T091 | 跨页证据对应的可辨识性与证书触发获取（user-directed长期Goal） | T090 | DONE | 无GPU（离线观测） | 452 篇有自动行：全证据 431/452，证书触发 430/452，边际标题词 18.82 对 62.98（总词 8,508/28,466=29.9%），1 次损失，近 oracle 17.36 词。观测内多解 251 篇但严格率 97.2%，非瓶颈；21 篇全证据失败全部 gold_pairs=0（9 无候选、12 被证书自信判错），证书覆盖 98.0%、风险 2.93%。类型/百分号约束仅消解 3/251。结论：下一步做覆盖感知证书＋定向新证据，纯观测内歧义降为边界分析。见 reports/T091_report.md。 |
 | T064 | 官方InSight-doc全1091题受控复现（user-directed） | T063,T053 | RUNNING | GPU2正式推理 | 11/20 10:15：base584/1091、insight3/1091，共587/2182（26.9%）；base162执行失败（160轮次+2响应上限）、unknown0。2931 native已收到、1当时在途；无OOM/传输异常迹象。未判分，无准确率；后续自动续base再insight，见实时状态。 |
 | T063 | 官方开源文档Agent与路由组件复现（user-directed） | T029,T062 | DONE | GPU0已释放 | 官方InSight-doc8B同核心对原8B，正式4/12→6/12（3胜1负，CI跨0），tokens-21.59%；118生成/26裁判/28标签结清。raw图/评分/成本/进程独审PASS；PEAR仅CPU组件，非原文全表或9B改进，不扩1091。 |
 | T062 | 未确认关系驱动互补探索开发小试（user-directed） | T029,T060 | DONE | 已释放 | 按接口门停止：2接口×3臂全valid但锚点0，26实际观察均unknown、动态/固定选页相同，正式0/16、效果NOT_EVALUATED。32生成/2裁判及6标签结清，来源和独立raw/成本/基线/释放审计PASS；下一版局部关系累积仅design_only。 |
