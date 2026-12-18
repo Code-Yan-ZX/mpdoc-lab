@@ -91,6 +91,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T099 | 基准重叠与标注一致性审计（user-directed长期Goal） | T098 | DONE | 无GPU | train456（452有行）vs fresh112（39 test+73 val）：ID/PDF SHA/首面 SHA 零重叠；角色对421/102；期望值912/224，百分比46/11；fresh缺头39件target_headers全空。支持文档级独立与四框完整；不声称模板/出版方独立。见 reports/T099_report.md。 |
 | T098 | POTATR 学习式解析器基线（fresh 112）（user-directed长期Goal） | T097 | DONE | 无GPU（CPU 614.5s） | 官方 POTATR v1.1-Pub、参考行、同页窗/绑定：严格 102/112（91.07%），双值103、四框102、parsed row 105；缺头34/39、重印68/73。同分母原生全证据105、精确修复108、PyMuPDF lines 43。POTATR 强于 PyMuPDF 但仍低于原生/修复，支持「强解析器不消除角色级跨页对应」。见 reports/T098_report.md。 |
 | T097 | 自然问句覆盖审计与论文初稿（user-directed长期Goal） | T096 | DONE | 无GPU | PubTables-QA v3 2,086题/362篇：224道跨页续接、26道header carryover、仅2道（PMC10768938 T2）为角色级两值四框接口。初稿 paper/draft.md 完成，定位为「新基准/测量＋覆盖机制＋中等效应方法」；POTATR/Ovis fresh基线、行修复新split确认、值/列修复、形式化为TODO。见 reports/T097_report.md。 |
 | T096 | 行覆盖修复与端到端结果（user-directed长期Goal） | T095 | DONE | 无GPU | 8 篇无自动行全部找回（精确7/词级1），7 篇页匹配、7 篇修复严格；已有104篇不变。端到端全证据97/112，行修复→列头修复 **106/112（94.64%）**，零额外破坏；条件参考行上界108。唯一未恢复 PMC10503534 为行/列映射；剩余5篇为值/列错误。行规则在8篇fresh上设计，探索性。见 reports/T096_report.md。 |

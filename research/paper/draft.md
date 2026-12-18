@@ -39,6 +39,8 @@ A document contains a table that starts on page \(s\) and continues on page \(t>
 
 Test and val exclude every ID used in T083/T089/T090/T092. The official table annotations were downloaded from the PubTables-v2 archive and hash-checked; PDFs were downloaded from PMC OA. Full construction and audit commands are in the T093/T094 reports.
 
+The train and fresh sets have zero overlap by document ID, PDF SHA-256, and first-page SHA-256. The train set contains 456 verified documents, of which 452 have an automatic target row and enter the main experiments; the fresh set contains 112 (39 test, 73 val). The sets use 421 and 102 distinct role pairs, respectively; 46/912 train values and 11/224 fresh values are percentages. All 39 fresh missing-header documents have null target headers, and every reference has exactly two expected values and two source headers. This audit is in `research/results/T099/benchmark_audit.json`.
+
 ### 2.3 Observation model and cost
 
 The train observations use the T090 detector/structure front end and a multiline header reader. Fresh reference-row observations use the same front end around the reference row. The end-to-end experiment uses the T087 front end's automatic row and then either its raw header views (weak front end) or the full T090-style header acquisition around the automatic row. Cost is reported as marginal native header words; page-index scans are reported separately. Detection and page indexing are shared upstream costs.
