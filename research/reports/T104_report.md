@@ -241,6 +241,32 @@ Combined train+fresh (564 docs): triggered 552/564 (+16/0) vs always 537/564 (+1
 at 1,350 vs 25,330 added words. On the independent split, always-acquire is *worse* than
 triggered because it breaks 2 missing-header cases; the trigger's value replicates.
 
+### Natural positive result: obligation-driven financial-ratio acquisition
+
+Questions whose missing evidence is bound by an accounting identity (a formula over named
+line items and fiscal years) are structurally checkable, unlike semantic relevance. On 13
+MMLongBench financial-ratio questions across NIKE, NETFLIX, ACTIVISION, AMAZON and 3M:
+
+- `python -m src.t104.fin_statements`: a formula library maps the question to operand
+  obligations; the statement page is located by its title; operands are parsed from the
+  native statement text; the ratio is computed and rounded. No gold answer or gold page
+  is used.
+- VLM baseline (`python -m src.t104.fin_baseline`): the same Qwen3-VL-8B reader with
+  ColPali top-2 / top-6 pages and the concise answer prompt.
+
+| method | correct | judgeable | accuracy |
+|---|---:|---:|---:|
+| obligation pipeline | 11 | 12 | **91.7%** |
+| VLM top-2 | 1 | 20 | 5.0% |
+| VLM top-6 | 2 | 20 | 10.0% |
+
+The one pipeline miss is a definition error (Netflix "advertising expense" is not the
+"Marketing" line); two questions have no V1 ground truth (V2 corrections). The gap is not
+a reader-capability artifact: the baseline is the same reader used everywhere in T104.
+This is the natural analogue of the controlled certificate result: when the obligation is
+verifiable, targeted acquisition plus programmatic composition recovers evidence that
+end-to-end reading misses by ~80 points.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
