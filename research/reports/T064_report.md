@@ -1,39 +1,33 @@
-# T064 Report — 官方 InSight-doc 全量受控复现
-
-- Status: RUNNING（2026-11-20 10:15快照：GPU2正式推理，587/2182终态，尚未判分）
-- Commit of code used: `6d2b6898299afa772ffa45356bfff71d15a03a87`；plan SHA `e877cd62aa2235d631118f6aaceec57cce1b32742300f2980a05968bd96ca050`
-- GPUs used / wall time: 先前两个接口owner使用GPU0并已释放；当前003_base_full自2026-11-20 00:23:31使用GPU2持续运行，12小时有限owner按计划自动交接。实时状态以controller_state.json为准。
+# T064：官方 InSight-doc 全量受控复现
 
 ## SUMMARY
 
-用户已授权直接下发全量。目标是同一作者 Agent 核心中的原 Qwen3-VL-8B 与作者 InSight-doc-8B，完整 1,091 题各跑一遍。T063 的 4/12→6/12 是局部 checkpoint 复现结果，不包含我们的互补探索或等变约束，不能作为创新验证。
-
-全部题保留，200 DPI 全物理页；接口检查含最长 468 页 PDF，三题/组计入正式分母且不重跑。真实 GPU 任务只在源文件校正、CPU 输入检查及配置冻结后启动；没有空闲 GPU 则有限排队。自动控制器在接口门通过后继续正式、释放自有进程、调用 standing 裁判并更新本报告。
+状态 **INCOMPLETE**；2182/2182个终态结果，2182/2182个标签，完整计划每组1091题、133个物理PDF。
 
 ## RESULTS
 
-最新进度（2026-11-20 10:15，Asia/Shanghai）：总共587/2182个输出（26.9%）。原Qwen3-VL-8B已生成584/1091，422正常终答、162已知执行失败、0unknown；作者InSight-doc-8B已生成3/1091接口题，3正常终答。后者其余题在base完成后按原顺序执行。当前standing标签0，不报告准确率，422正常终答不能解读为422答对。失败中160达到11轮上限、2达到16384响应token上限；空终答0、error_type均null、initial fit均true。日志无OOM/传输/原生异常迹象，账本2932 start/2931 received+1正常在途，所有已终态调用均received，所有received的expanded-ID匹配标志为true；本次只对最早/最新失败raw artifact抽查，不宣称已逐一完整重放2931份原始wire。近一小时新增约53输出，未新增模型/裁判请求用于本次核查。证据：[10:15快照](/home/yzx/doct/mpdoc-lab/research/results/T064/progress_20261120T101503.json)，含结果/账本完整字节前缀SHA，后续追加后仍可复算。
+base: 已知正确326，已结清1089/1091，完整分母界限[0.29880843263061413, 0.3006416131989001]；准确率未报告；insight: 已知正确572，已结清1090/1091，完整分母界限[0.5242896425297892, 0.5252062328139322]；准确率未报告。未结清或未进入正式；仅报告完整1091分母差值界限[22.36480293308891, 22.639780018331805]pp，不以已完成子集冒充全量。
 
-进度快照（2026-11-19 17:39，Asia/Shanghai）：两组各3题技术接口通过，含468页长文档，合计6/2182终态。21/21 native均received，原始请求/响应哈希、expanded IDs、usage、终态投影和15个crop来源边界均经独立核验，无pending/unknown。原8B长题因max_assistant_turns=11后仍tool_call而为已知终答失败；最后仍余6166上下文tokens，非OOM/传输/上下文耗尽。作者8B同题2轮1crop正常终答，尚未评正确性。两组其余题尚未执行；17:14起base/full等待GPU，三卡均有他人任务，后台控制器正常并将自动续跑。裁判尚未开始，不报告完整或局部准确率。证据：[进度快照](/home/yzx/doct/mpdoc-lab/research/results/T064/progress_20261119T173947.json)。
-
-尚无本轮全量准确率。完整输入为 1,091 题、135 文档名、133 个独立 PDF、6,289 页，零渲染失败；6,566 项公共/私有输入清单 SHA 已验证。两模型的三题 CPU 编码均通过且 token ID 摘要相同，468 页文档初始输入 122,987 tokens、上下文余 8,085；实际生成仍按作者代码限制至剩余上下文，两组真实 GPU 长文档接口均已通过运行/来源契约检查；执行失败和语义判分仍分别记录。来源及 CPU 准备收据位于 `/home/yzx/doct/artifacts/T064`，机械恢复检查保存在 `research/results/T064`。
-
-查看 `research/results/T064/controller_state.json`、`results.jsonl`、`owner_receipts.jsonl` 和 `/home/yzx/doct/artifacts/T064/logs` 了解实际状态。最终由 `PYTHONPATH=/home/yzx/doct/artifacts/T063/deps:/home/yzx/doct/artifacts/T057/extractor_deps:. /home/yzx/doct/artifacts/T057/venv/bin/python -m src.t064.analyze` 从固定记录重算。
+已知执行失败（按冻结终答覆盖计0）：base 304、insight 2；unknown仍为null。技术接口题包括在1091中，不额外重跑。分组与14题T063暴露/1077题历史remainder诊断见summary.json，均非新独立测试。
 
 ## DEVIATIONS
 
-相对 T063：image cap 128→512 以容纳最长文档；vLLM 显存比例 0.85→0.80 给长文档激活留空间，两组一致。其余作者 runtime、采样、工具、上下文/响应预算及原样终答协议保持。相对作者原运行：单卡原生 vLLM 替 Ray、128K 替 256K、本地依赖和 standing 裁判差异继续披露。完整协议见 `research/protocols/T064_full_author_reproduction.md`。
+源纠正：{"mi_phone.pdf": {"n_pages": 37, "pdf_path": "/home/yzx/doct/artifacts/T064/source_corrections/mi_phone.pdf", "pdf_sha256": "c5feec13dc1033920affd4fb6dff558d265f917fd19aaa21fe39ce15b31a1712", "provenance": {"author_commit": "d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384", "bytes": 24877442, "full_135_identity_audit": "/home/yzx/doct/artifacts/T064/source_audit/github_all_pdf_identity_audit.json", "git_blob_sha1": "0322b63e1aa0b578b27a9746f2bb0eb86da733d5", "hf_lfs_sha256": "c5feec13dc1033920affd4fb6dff558d265f917fd19aaa21fe39ce15b31a1712", "hf_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86", "url": "https://github.com/mayubo2333/MMLongBench-Doc/blob/d73f0dc0be7e0a2ff6a403d5fe65fcd96461f384/data/documents/mi_phone.pdf"}, "reason": "official-source correction"}}。正确mi_phone仅用于T064，两组相同；旧T053/T063结果未改。与历史9B管线还存在模型、Agent、输入和来源差异，不能作单一因果比较。
+
+本轮native引擎图片上限512、GPU memory utilization .80；作者256K/Ray/原依赖和原论文评价器与本地128K/native vLLM/standing评价存在偏离。预检最长初始输入122987 token，131072上下文剩余8085 token，原作者clamp会相应限制响应；CPU完整页编码通过不表示468页已在GPU完成，实际执行状态以终态和native记录为准。
 
 ## ANOMALIES
 
-本地 `mi_phone.pdf` 与 NYU 住宿手册相同，字节数和 SHA 与官方 HF 文件元数据不符，涉及 9 题。已获取作者固定 GitHub 版本的正确 37 页手册，并同时验证官方 LFS SHA256 和 Git blob SHA1，只在 T064 独立路径保存；两组共同纠正，历史数据与得分不改。其他 134 个文档名的本地字节均与固定作者 GitHub 完全一致。来源审计见 `research/results/T064/source_asset_audit.json`，决定见 `source_decision.json`。12 PDF / 98 页的原生渲染 warning 保留，实际渲染失败为零。初始三张 GPU 均忙；队列已在 GPU0 持续满足资源条件后取得它并启动真实接口。GPU1/2 的他人任务不受影响。
+原生合同失败request IDs：[]。没有终态的计划身份仍计入1091完整分母；裁判或生成unknown保持null。
+
+Native物理调用9687次，received 9687；输入token {'total': 124349756, 'known_subtotal': 124349756, 'known': 9687, 'unknown': 0}，输出token {'total': 1309781, 'known_subtotal': 1309781, 'known': 9687, 'unknown': 0}。裁判物理调用1876次，未决0，失败/未知3。owner累计秒{'total': 94730.88564137556, 'known_subtotal': 94730.88564137556, 'known': 5, 'unknown': 0}；最终workflow wall秒None，当前观察elapsed秒249158.41459703445。生成请求时间、含模型加载的owner时间与wall分别记账；workflow_complete尚未存在时，wall为null，elapsed只是本次离线分析快照；未知usage不作0。
 
 ## OWN ANALYSIS
 
-这一轮为后续创新提供完整的官方 Agent 对照。即使作者权重全量领先，也不能归因给我们的互补探索、对称破缺或等变约束。全体题有历史曝光，训练重合未知，不称独立泛化或官方 SOTA；PDF 同源题按 SHA 簇统计。未结清的生成或裁判保留 null，仅给全分母上下界。
+这比较作者checkpoint与原8B在同一作者核心中的表现；没有加入或验证我们的互补探索、对称破缺或等变创新，没有zoom消融。数据全部历史曝光，训练重合未知，不主张独立泛化或外部SOTA。
 
 ## QUESTIONS
 
-无；全量执行已由用户授权。
+公开checkpoint的训练重合与新机制收益均未由此实验识别；本轮不自动扩展实验。
 
-派发记录：持久会话 `tmux:t064_full`，controller PID303741。计划、启动凭证与实时状态见 [plan](/home/yzx/doct/mpdoc-lab/research/results/T064/plan.json)、[dispatch](/home/yzx/doct/mpdoc-lab/research/results/T064/dispatch_receipt.json)、[controller](/home/yzx/doct/mpdoc-lab/research/results/T064/controller_state.json)。三题/组技术接口通过后自动继续全部正式、standing评估和结果提交，不需要再次确认。
+全部计数、分层、界限、配对CSV、原生/裁判wire与owner来源见[summary](/home/yzx/doct/mpdoc-lab/research/results/T064/summary.json)。冻结计划SHA `e877cd62aa2235d631118f6aaceec57cce1b32742300f2980a05968bd96ca050`。本报告由无模型/API/GPU调用的离线analyze生成。
