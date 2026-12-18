@@ -381,7 +381,11 @@ The remaining four are within 1% of the gold sum (5,958/6,153.9; 4,391/4,404; 4,
 between pages, some continuation pages/rows are missed, and repeated headers can add or drop
 values. An operation that requires a complete column (sum, count) is unsafe without a
 **grid-completeness certificate**; a robust order statistic (max/second-max) tolerates the
-same noise. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
+same noise. A first certificate (flag a body row that has numeric values elsewhere but no
+value in the target column, abstain if any) answers 8/12, of which 4 are correct; it
+abstains on 4 incomplete grids but fails to catch the four near-misses, because there the
+missing values are missing *rows*, not empty cells. A parser-agreement check (numeric tokens
+in the page text vs values assigned to the column) is the next required signal. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
 max(1e-6, 1e-4|gold|)); the standing judge is reported alongside but flips on exact values
 (e.g. 646.06 and 360) because of answer formatting. This is the table analogue of the paper's central claim and defines the next
 experiment: align columns by header per page, detect continuation, and only aggregate when
