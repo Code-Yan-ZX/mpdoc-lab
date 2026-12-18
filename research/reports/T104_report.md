@@ -384,8 +384,18 @@ values. An operation that requires a complete column (sum, count) is unsafe with
 same noise. A first certificate (flag a body row that has numeric values elsewhere but no
 value in the target column, abstain if any) answers 8/12, of which 4 are correct; it
 abstains on 4 incomplete grids but fails to catch the four near-misses, because there the
-missing values are missing *rows*, not empty cells. A parser-agreement check (numeric tokens
-in the page text vs values assigned to the column) is the next required signal. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
+missing values are missing *rows*, not empty cells. A per-column bbox-restricted agreement check (numeric tokens whose center lies in the
+grounded column's x-range vs values assigned to that column) is the working signal:
+
+| sum policy | answered | correct | abstained | precision on answered |
+|---|---:|---:|---:|---:|
+| per-page alignment, no closure | 12 | 4 | 0 | 33.3% |
+| per-column agreement closure | 4 | 4 | 8 | **100%** |
+
+The four near-miss grids are now abstained (their page-5 column has 2-3 token/value
+disagreements), while the four exact tables pass with zero disagreements. This is the
+independent-task analogue of the cross-page certificate: closure converts wrong sums into
+sound abstentions. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
 max(1e-6, 1e-4|gold|)); the standing judge is reported alongside but flips on exact values
 (e.g. 646.06 and 360) because of answer formatting. This is the table analogue of the paper's central claim and defines the next
 experiment: align columns by header per page, detect continuation, and only aggregate when

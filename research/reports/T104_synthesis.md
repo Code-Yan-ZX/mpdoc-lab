@@ -87,9 +87,10 @@ needing a complete column therefore require a grid-completeness certificate; rob
 statistics do not. Numeric pilots are scored deterministically, with the standing judge as a
 secondary check.
 This is the table analogue of the evidence-completeness thesis and the next method step.
-A first cell-level certificate abstains on 4/12 but misses the near-misses because the
-missing values are missing rows; a parser-agreement check (page numeric tokens vs grid
-values) is required.
+A per-column bbox-restricted agreement check (numeric tokens in the column's x-range vs
+values assigned to it) answers 4/12 with **4/4 precision**, abstaining on the 8 incomplete
+grids; without it the same 12 give 4 correct and 4 wrong. This is the independent-task
+analogue of the cross-page certificate: closure converts wrong sums into sound abstentions.
 
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
 
