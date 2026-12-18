@@ -279,6 +279,32 @@ This is the natural analogue of the controlled certificate result: when the obli
 verifiable, targeted acquisition plus programmatic composition recovers evidence that
 end-to-end reading misses by ~80 points.
 
+### Obligation compilation: from hand library to generated programs
+
+Can the per-question formula library be replaced by a model-generated obligation program?
+
+- `fin_compiler.py`: Qwen3.5-9B turns the question into `{formula, operands{name, statement,
+  label, year_offset}}`; a generic executor locates the statement, parses the named line,
+  and evaluates the formula. Zero-shot: only ~2/21 produce a correct value; schemas use
+  non-existent labels ("Cash and cash equivalents" vs Nike's "Cash and equivalents") or
+  undefined names.
+- `fin_repair.py`: after locating the statement pages, the executor extracts the actual
+  line items and asks the model to repair its program against that closed vocabulary.
+  Value produced on 16/21; judged correct on **8/21 (38.1%)**.
+- A second repair pass (`fin_repair2.py`) does not fix the residual undefined-name and
+  wrong-operand cases.
+
+| compiler | correct | n |
+|---|---:|---:|
+| hand-specified formula library | 20 | 21 |
+| LLM compile + document-grounded repair | 8 | 21 |
+| LLM compile, no repair | ~2 | 21 |
+
+This is the main open method problem: an obligation compiler with execution feedback could
+turn the hand library into a general component, but free-form generation is far below the
+hand specification. The next phase should constrain generation with formula templates and
+closed-vocabulary label selection, and/or fine-tune the compiler on execution feedback.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522

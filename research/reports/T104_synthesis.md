@@ -133,8 +133,9 @@ Closest work and the delta:
 
 ## Limitations
 
-- The financial pipeline uses a hand-specified formula library covering 17 of 48 MMLongBench
-  ratio questions; formula extraction from the question is not yet learned.
+- The financial pipeline uses a hand-specified formula library (20/21 correct). An LLM
+  compiler with document-grounded repair reaches 8/21; free-form obligation compilation is
+  the main open method problem.
 - Natural general-QA results come from one reader (Qwen3-VL-8B) at ~50% gold-page accuracy;
   a stronger reader could change the boundary, though full-text and resolution controls
   suggest it is not only a rendering issue.
@@ -150,8 +151,10 @@ Closest work and the delta:
 2. Fair strong baseline: a tool-using VLM agent given the same retrieved pages and a
    calculator, plus a VLM given gold pages, to separate acquisition from composition.
 3. Confirm the typed-closure calibration on the held-out confirm pool (85 questions).
-4. Learn the obligation parser: question → {type, operands, scope, formula template};
-   this is the natural learned component and converts the framework into a method.
+4. Learn the obligation compiler: question → template + closed-vocabulary labels, with
+   execution feedback; this is the natural learned component and converts the framework
+   into a general method. A template library (15 ratios) plus grounded label selection is
+   the immediate next experiment; SFT on execution feedback follows.
 5. Cross-dataset check: PubTables-QA / LongDocURL financial and table subsets.
 
 ## Paper sketch
