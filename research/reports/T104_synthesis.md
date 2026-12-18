@@ -53,9 +53,11 @@ used. 21 questions across 8 companies; exact ground-truth strings resolved befor
 | obligation pipeline, paired 15 | 14 | 15 | 93.3% |
 | Qwen3-VL-8B, ColPali top-2, paired 15 | 1 | 15 | 6.7% |
 | Qwen3-VL-8B, ColPali top-6, paired 15 | 2 | 15 | 13.3% |
+| Qwen3-VL-8B on gold evidence pages | 2 | 21 | 9.5% |
 
-The one substantive miss is a definition error (Netflix "advertising expense" ≠ the
-"Marketing" line). Two additional questions have no V1 ground truth (V2 corrections).
+The gold-page arm isolates the mechanism: even with the correct pages the VLM reaches only
+9.5%, so the gain requires decomposing the formula and composing operands programmatically,
+not merely finding pages. The one substantive pipeline miss is a definition error. Two additional questions have no V1 ground truth (V2 corrections).
 This is the natural analogue of A: obligation-bound evidence is recoverable and composable.
 
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)

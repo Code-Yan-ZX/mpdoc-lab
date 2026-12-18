@@ -264,6 +264,7 @@ matches strings exactly); all 21 are judgeable against V1.
 | obligation pipeline, paired 15 | 14 | 15 | 93.3% |
 | VLM top-2, paired 15 | 1 | 15 | 6.7% |
 | VLM top-6, paired 15 | 2 | 15 | 13.3% |
+| VLM on gold evidence pages | 2 | 21 | 9.5% |
 
 The one pipeline miss is a definition error (Netflix "advertising expense" is not the
 "Marketing" line); two questions have no V1 ground truth (V2 corrections). The gap is not
