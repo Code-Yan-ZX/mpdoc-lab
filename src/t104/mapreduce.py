@@ -11,7 +11,7 @@ Return only JSON: {{"found": true/false, "answer": <answer or null>, "quote": "s
 
 def main():
     sample=[json.loads(l) for l in open(ROOT/'phase1_sample.jsonl')]
-    cap={'lookup':16,'count':16,'enumerate':8}; seen={k:0 for k in cap}; sel=[]
+    cap={'lookup':16}; seen={k:0 for k in cap}; sel=[]
     col={(r['doc_id'],r['question']):r['pages_ranking'] for r in map(json.loads,open('research/results/T008/retrieved/base_shard0.jsonl'))}
     for s in sample:
         if s['split']!='dev' or s['task'] not in cap: continue
@@ -28,7 +28,7 @@ def main():
             if k not in rk: continue
             key=f"{s['doc_id']}|{s['question']}|mapred"
             if key in done: continue
-            pages=rk[k]
+            pages=rk[k][:4]
             per=[]
             for p in pages:
                 raw,par,_=vlm.gen(s['doc_id'],[p],PER.format(q=s['question']),max_new_tokens=80)

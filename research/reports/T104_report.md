@@ -190,6 +190,23 @@ teach usable localisation at this scale.
 | hybrid BM25∪ColPali top-6 vs ColPali top-6 | 25% vs 25% |
 | BM25 top-6 | 22.5% |
 
+### Per-page support verification and resolution (lookup, dev)
+
+- Map-reduce over ColPali top-4: first-supported answer 31.2% (16 lookup), majority 31.2%,
+  with 8/16 questions yielding no supported page; mean pages read 2.8. Joint top-2 reading
+  was 44.0%. Per-page support verification is too conservative and loses correct answers.
+- Full-resolution rereading of top-2 pages (1280/1500 px vs 900 px) changes nothing on the
+  same 14 questions (50.0% both). Failure is not an image-resolution artifact.
+
+### Where the natural-document study lands
+
+Across 40 dev questions the reader is stable at ~25-30% with retrieved pages, 44% on the
+best fixed lookup budget (k=2), and 75% on gold lookup pages. Changing retrieval views,
+query planning, global visual screening, per-page verification, deletion-trained
+localisation, or resolution does not move it. The limiting factors are (i) locating the
+decisive pages beyond relevance rank and (ii) reader competence on hard financial/table
+questions; neither is solved by the inference-side devices tested here.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
