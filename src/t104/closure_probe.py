@@ -75,10 +75,12 @@ def main():
     sample = [json.loads(l) for l in open(ROOT / "phase1_sample.jsonl")]
     col = {(r["doc_id"], r["question"]): r["pages_ranking"]
            for r in map(json.loads, open("research/results/T008/retrieved/base_shard0.jsonl"))}
-    cap = {"lookup": 16, "count": 16, "enumerate": 8}
+    split = sys.argv[1] if len(sys.argv) > 1 else "dev"
+    cap = {"lookup": 16, "count": 16, "enumerate": 8} if split == "dev" else \
+          {"lookup": 30, "count": 20, "enumerate": 20}
     picked, seen = [], {"lookup": 0, "count": 0, "enumerate": 0}
     for s in sample:
-        if s["split"] != "dev" or s["task"] not in cap:
+        if s["split"] != split or s["task"] not in cap:
             continue
         if not col.get((s["doc_id"], s["question"])):
             continue
@@ -86,7 +88,7 @@ def main():
             picked.append(s); seen[s["task"]] += 1
     print("picked", seen, flush=True)
     vlm = VLM()
-    out = ROOT / "closure_probe.jsonl"
+    out = ROOT / (f"closure_probe_{split}.jsonl" if split != "dev" else "closure_probe.jsonl")
     done = set()
     if out.exists():
         done = {json.loads(l)["key"] for l in out.open()}

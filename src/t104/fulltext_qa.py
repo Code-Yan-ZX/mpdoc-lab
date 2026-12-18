@@ -35,8 +35,8 @@ def main():
             doc='\n'.join(f'[page {i}]\n{text[s["doc_id"]][i]}' for i in sorted(text[s['doc_id']]))
             ids=p.tokenizer(doc,add_special_tokens=False).input_ids
             trunc=False
-            if len(ids)>26000:
-                doc=p.tokenizer.decode(ids[:26000]); trunc=True
+            if len(ids)>14000:
+                doc=p.tokenizer.decode(ids[:14000]); trunc=True
             prompt=PROMPT.format(text=doc,q=s['question'],fmt=s['fmt'])
             msg=p.apply_chat_template([{'role':'user','content':[{'type':'text','text':prompt}]}],
                                       tokenize=False,add_generation_prompt=True,enable_thinking=False)
@@ -47,7 +47,7 @@ def main():
             if mm:
                 try: par=json.loads(mm.group(0))
                 except Exception: par=None
-            rec={'key':key,'doc_id':s['doc_id'],'question':s['question'],'task':s['task'],'fmt':s['fmt'],'gold':s['gold'],'truncated':trunc,'tokens':min(len(ids),26000),'raw':raw,'parsed':par}
+            rec={'key':key,'doc_id':s['doc_id'],'question':s['question'],'task':s['task'],'fmt':s['fmt'],'gold':s['gold'],'truncated':trunc,'tokens':min(len(ids),14000),'raw':raw,'parsed':par}
             f.write(json.dumps(rec,ensure_ascii=False)+'\n'); f.flush()
             print(s['task'],trunc,(par or {}).get('answer'),flush=True)
 

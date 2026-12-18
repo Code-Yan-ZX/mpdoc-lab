@@ -58,8 +58,9 @@ def block_numbers(doc, page, label, limit=8):
     """Numbers that follow a label, one per line (PyMuPDF line layout)."""
     t = TEXT[doc][page]
     lines = [re.sub(r"\s+", " ", l).strip() for l in t.splitlines()]
+    lab = label.lower().replace("\u2019", "'").replace("\u2018", "'")
     for i, line in enumerate(lines):
-        if line.lower().startswith(label.lower()):
+        if line.lower().replace("\u2019", "'").replace("\u2018", "'").startswith(lab):
             nums, j = [], i + 1
             while j < len(lines) and len(nums) < limit:
                 cell = lines[j].replace("$", "").strip()
