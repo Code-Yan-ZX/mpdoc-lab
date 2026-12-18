@@ -386,8 +386,8 @@ row matching was 4/20, and building labels from all non-numeric cells was worse 
 because group/unit text adds noise). Column
 grounding is reliable, but rows are fragmented across cells/pages and the model still picks
 the wrong row or cell in about half the cases. The operation-family hierarchy on this
-benchmark is therefore: column order statistics 79.2% > row-cell 35% > exact column sums
-20% (with a sound 100%-precision closed subset). This is the first independent
+benchmark is therefore: column order statistics 76.7% (unique, paired VLM 3.6%) >
+row-cell 35% > exact column sums 20% (with a sound 100%-precision closed subset). This is the first independent
 natural task with a large, stable advantage for the obligation framework, and it directly
 exercises cross-page continuation.
 
