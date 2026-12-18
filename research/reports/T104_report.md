@@ -365,13 +365,17 @@ across a multi-page table:
 
 | method | correct | n | accuracy |
 |---|---:|---:|---:|
-| top-2 column obligation | **8** | 11 | **72.7%** |
+| top-2 column obligation, 43-doc pilot | 8 | 11 | 72.7% |
+| top-2 column obligation, full 362-doc set | **19** | 23 | **82.6%** |
 | Qwen3-VL-8B, gold pages | 1 | 20 | 5.0% |
 
 The two failures are informative: one value-grid error (2.37 vs 2.09) and one cross-page
 split where the gender counts appear on different pages and only one value was recovered.
-This is the first independent natural task with a large, stable advantage for the obligation
-framework, and it directly exercises cross-page continuation.
+Scaled to the full 362-document PubTables-QA set (all 319 remaining PMC PDFs downloaded
+from PMC OA), the same template answers **19/23 (82.6%)**; the four misses are one
+value-grid error and three cross-page/split-table cases. This is the first independent
+natural task with a large, stable advantage for the obligation framework, and it directly
+exercises cross-page continuation.
 
 **Column sums are the boundary.** Twelve "total of all values in column X" questions scored
 **0/12 exact with a global column index**, but **4/12 exact after per-page header alignment**

@@ -76,7 +76,9 @@ This is the natural analogue of A: obligation-bound evidence is recoverable and 
 
 462 PubTables-QA v3 test questions on 43 locally available PMC documents. VLM with gold
 evidence pages: 1/20 (5%). A POTATR-grid obligation compiler that grounds the named column,
-merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.7%)**.
+merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.7%)** on a
+43-document pilot and **19/23 (82.6%)** on the full 362-document set (all remaining PMC
+PDFs downloaded from PMC OA).
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest
 evidence that the framework generalises beyond financial statements.
