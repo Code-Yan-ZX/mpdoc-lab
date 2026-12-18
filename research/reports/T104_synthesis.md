@@ -81,6 +81,11 @@ Failures: one value-grid error and one cross-page split where only one page's va
 recovered. This is an independent natural task with a large advantage and is the strongest
 evidence that the framework generalises beyond financial statements.
 
+Column-sum questions (12) are 0/12 exact despite four near-misses within 1% of gold: POTATR
+column indices shift across pages and some rows/pages are missed. Operations needing a
+complete column require a grid-completeness certificate; robust order statistics do not.
+This is the table analogue of the evidence-completeness thesis and the next method step.
+
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
 
 - Coverage (all gold pages in ColPali top-3) 55.2%; accuracy 54.9% covered vs 14.0%

@@ -373,6 +373,16 @@ split where the gender counts appear on different pages and only one value was r
 This is the first independent natural task with a large, stable advantage for the obligation
 framework, and it directly exercises cross-page continuation.
 
+**Column sums are the boundary.** Twelve "total of all values in column X" questions scored
+**0/12 exact**, although four are within 1% of the gold sum (5,958/6,153.9; 4,391/4,404;
+4,048/4,084; 1,545/1,555). The failures are not arithmetic: POTATR column indices shift
+between pages, some continuation pages/rows are missed, and repeated headers can add or drop
+values. An operation that requires a complete column (sum, count) is unsafe without a
+**grid-completeness certificate**; a robust order statistic (max/second-max) tolerates the
+same noise. This is the table analogue of the paper's central claim and defines the next
+experiment: align columns by header per page, detect continuation, and only aggregate when
+the grid is closed.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
