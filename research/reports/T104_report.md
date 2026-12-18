@@ -227,6 +227,20 @@ with the true one. Untriggered acquisition is therefore non-monotonic, exactly a
 the natural page-budget ablation (k=2 > k=3/6). Evidence completeness is not "read more";
 it is "read when an obligation is unmet".
 
+### Fresh-split confirmation of the acquisition certificate (112 docs)
+
+Command: `python -m src.t104.controlled_acquire_fresh` (T093 39 + T094 73 documents).
+
+| arm | strict | wins | losses | added words | scanned words |
+|---|---:|---:|---:|---:|---:|
+| never | 105/112 | — | — | 0 | 0 |
+| certificate-triggered | **108/112** | 3 | 0 | 440 | 50,953 |
+| always acquire | 106/112 | 3 | 2 | 5,884 | 50,953 |
+
+Combined train+fresh (564 docs): triggered 552/564 (+16/0) vs always 537/564 (+16/15),
+at 1,350 vs 25,330 added words. On the independent split, always-acquire is *worse* than
+triggered because it breaks 2 missing-header cases; the trigger's value replicates.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
