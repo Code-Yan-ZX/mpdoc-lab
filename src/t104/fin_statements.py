@@ -103,6 +103,9 @@ def ratio_formula(kind):
         "effective_tax": lambda v: abs(v["tax"]) / v["pretax"],
         "cash_to_liabilities": lambda v: v["cash"] / (v["assets"] - v["eq"]),
         "ocf_to_cl": lambda v: v["cfo"] / v["cl"],
+        "gross_profit_to_assets": lambda v: v["gp"] / v["assets"],
+        "roce": lambda v: v["ebit"] / (v["assets"] - v["cl"]),
+        "ocf_ratio": lambda v: v["cfo"] / v["cl"],
     }[kind]
 
 
@@ -125,6 +128,10 @@ CASES = [
     ("AMAZON_2017_10K.pdf", "what is Amazon's FY2017 effective tax rate? round your answer to three decimal", 2017, "effective_tax", [("tax", "CONSOLIDATED STATEMENTS OF OPERATIONS", "Provision for income taxes", 0), ("pretax", "CONSOLIDATED STATEMENTS OF OPERATIONS", "Income before income taxes", 0)]),
     ("AMAZON_2017_10K.pdf", "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal", 2017, "cash_to_liabilities", [("cash", "CONSOLIDATED BALANCE SHEETS", "Cash and cash equivalents", 0), ("assets", "CONSOLIDATED BALANCE SHEETS", "Total assets", 0), ("eq", "CONSOLIDATED BALANCE SHEETS", "Total stockholders", 0)]),
     ("COSTCO_2021_10K.pdf", "what is Operating cash flow to Current Liabilitiesfor COSTCO in FY2021? Round your answer to three decimal places.", 2021, "ocf_to_cl", [("cfo", "CONSOLIDATED STATEMENTS OF CASH FLOWS", "Net cash provided by operating activities", 0), ("cl", "CONSOLIDATED BALANCE SHEETS", "Total current liabilities", 0)]),
+    ("BESTBUY_2023_10K.pdf", "What is effective tax ratio of Best Buy for for the fiscal year ending January 28, 2023?Answer in percentage t", 2023, "effective_tax", [("tax", "Consolidated Statements of Earnings", "Income tax expense", 0), ("pretax", "Consolidated Statements of Earnings", "Earnings before income tax expense", 0)]),
+    ("BESTBUY_2023_10K.pdf", "what is Gross Profit to Total Assets ratio for Best Buy for the fiscal year ending January 28, 2023? Round You", 2023, "gross_profit_to_assets", [("gp", "Consolidated Statements of Earnings", "Gross profit", 0), ("assets", "Consolidated Balance Sheets", "Total assets", 0)]),
+    ("BESTBUY_2023_10K.pdf", "what is Return on Capital Employed for the fiscal year ending January 28, 2023? round your answer to three dec", 2023, "roce", [("ebit", "Consolidated Statements of Earnings", "Operating income", 0), ("assets", "Consolidated Balance Sheets", "Total assets", 0), ("cl", "Consolidated Balance Sheets", "Total current liabilities", 0)]),
+    ("ADOBE_2015_10K.pdf", "what is the FY2015 operating cash flow ratio for Adobe?", 2015, "ocf_ratio", [("cfo", "CONSOLIDATED STATEMENTS OF CASH FLOWS", "Net cash provided by operating activities", 0), ("cl", "CONSOLIDATED BALANCE SHEETS", "Total current liabilities", 0)]),
 ]
 
 

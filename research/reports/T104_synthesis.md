@@ -45,13 +45,14 @@ used.
 Formula obligations (accounting identities) are verifiable: each operand is a named line
 item in a named statement for a named fiscal year. The pipeline locates the statement page
 by its title, parses the native text, and computes the ratio. No gold answer or page is
-used.
+used. 21 questions across 8 companies; exact ground-truth strings resolved before judging.
 
 | method | correct | n | accuracy |
 |---|---:|---:|---:|
-| obligation pipeline | 14 | 15 | **93.3%** |
-| Qwen3-VL-8B, ColPali top-2 | 1 | 15 | 6.7% |
-| Qwen3-VL-8B, ColPali top-6 | 2 | 15 | 13.3% |
+| obligation pipeline, all | 20 | 21 | **95.2%** |
+| obligation pipeline, paired 15 | 14 | 15 | 93.3% |
+| Qwen3-VL-8B, ColPali top-2, paired 15 | 1 | 15 | 6.7% |
+| Qwen3-VL-8B, ColPali top-6, paired 15 | 2 | 15 | 13.3% |
 
 The one substantive miss is a definition error (Netflix "advertising expense" ≠ the
 "Marketing" line). Two additional questions have no V1 ground truth (V2 corrections).

@@ -247,8 +247,9 @@ Questions whose missing evidence is bound by an accounting identity (a formula o
 line items and fiscal years) are structurally checkable, unlike semantic relevance. On 13
 MMLongBench financial-ratio questions across NIKE, NETFLIX, ACTIVISION, AMAZON and 3M:
 
-Expanded to 17 questions across NIKE, NETFLIX, ACTIVISION, AMAZON, COSTCO and 3M; 15
-have a V1 ground truth (two are V2 corrections) and are the common denominator below.
+Expanded to 21 questions across NIKE, NETFLIX, ACTIVISION, AMAZON, COSTCO, BESTBUY, ADOBE
+and 3M. Exact ground-truth question strings were resolved before judgement (the evaluator
+matches strings exactly); all 21 are judgeable against V1.
 
 - `python -m src.t104.fin_statements`: a formula library maps the question to operand
   obligations; the statement page is located by its title; operands are parsed from the
@@ -259,9 +260,10 @@ have a V1 ground truth (two are V2 corrections) and are the common denominator b
 
 | method | correct | judgeable | accuracy |
 |---|---:|---:|---:|
-| obligation pipeline | 14 | 15 | **93.3%** |
-| VLM top-2 | 1 | 15 | 6.7% |
-| VLM top-6 | 2 | 15 | 13.3% |
+| obligation pipeline, all questions | 20 | 21 | **95.2%** |
+| obligation pipeline, paired 15 | 14 | 15 | 93.3% |
+| VLM top-2, paired 15 | 1 | 15 | 6.7% |
+| VLM top-6, paired 15 | 2 | 15 | 13.3% |
 
 The one pipeline miss is a definition error (Netflix "advertising expense" is not the
 "Marketing" line); two questions have no V1 ground truth (V2 corrections). The gap is not
