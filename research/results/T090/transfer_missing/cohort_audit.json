@@ -1,0 +1,146 @@
+{
+  "protocol": "Purposive manually verified real-original transfer cohort, one role-lookup case per PDF. Includes a single genuine repeated-header control.",
+  "case_selection": "Public web search and PubTables-QA metadata identified possible continuations. The original rendered pages determined eligibility and native word positions supplied the coordinate boxes. Choose a same-row pair of unambiguous distinct ordinary numerical values with two physically localized role spans. No model predictions or scores informed selection. A physically absent role means no reprint in the relevant continued fragment; the same string may occur elsewhere on the page.",
+  "layout_scope": "Three distinguishable missing-header layouts from two producer families, plus one separate repeated-header layout. Psychiatria Polska covers two distinct table header/grid layouts within the same production template family. Cureus uses a new original from a publisher/layout family previously seen by the project; producer-held-out transfer is represented by one missing-header producer, not two. The control uses a different producer.",
+  "historical_overlap": {
+    "historical_ledger_sha256": "5a826adbd442eaf5b4b084dda358e77ad15971e6ddd18f7d13de689ffb99e2b6",
+    "extra_manifests": [
+      "research/results/T089/cohort_input.jsonl",
+      "research/results/T089/cohort_reference.jsonl",
+      "research/results/T089/cohort_remainder/cohort_input.jsonl",
+      "research/results/T089/cohort_remainder/cohort_reference.jsonl",
+      "research/results/T090/transfer_bls/cohort_input.jsonl",
+      "research/results/T090/transfer_bls/cohort_reference.jsonl"
+    ],
+    "identity_checks": "All accepted IDs, original PDF bytes and normalized first-page text fingerprints excluded from these prior records and checked for within-cohort duplication.",
+    "published_template_exposure": {
+      "criterion": "Cureus in native first-page text and a wkhtmltopdf PDF creator",
+      "T089_Cureus_count": 120,
+      "T089_Psychiatria_Polska_first_page_imprint_count": 0,
+      "T089_EconStor_first_page_imprint_count": 0,
+      "T089_n": 456
+    }
+  },
+  "qualified_cases": [
+    {
+      "id": "PP-PLENCEL",
+      "source_family": "Psychiatria Polska",
+      "template": "Psychiatria Polska/14-column grid with rotated test labels",
+      "source_url": "https://www.psychiatriapolska.pl/pdf-154033-86694?filename=Wplyw+treningu+uwaznosci.pdf",
+      "stratum": "missing_header",
+      "source_header_page_distance": 1,
+      "visual_eligibility": "Page 6 names Table 1 in prose just above the only grid and explicitly marks continuation below it. Page 7 opens with three same-position body rows and then notes. Both requested tests are printed vertically only in the preceding table header; mentions in prose are outside the fragment. STAI label includes the printed superscript a.",
+      "pdf_sha256": "8b8429bc2e672ffc8539ad98175101c0476996695b564cf1976e44d545ae9144",
+      "published_number": "Table 1",
+      "role_pages": [
+        6,
+        6
+      ],
+      "row_page": 7
+    },
+    {
+      "id": "PP-RADZIWILLOWICZ",
+      "source_family": "Psychiatria Polska",
+      "template": "Psychiatria Polska/6-column two-line grouped correlation header",
+      "source_url": "https://www.psychiatriapolska.pl/pdf-63802-81360?filename=Deliberate-self-injury-fu.pdf",
+      "stratum": "missing_header",
+      "source_header_page_distance": 1,
+      "visual_eligibility": "Page 5 Table 2 explicitly marks continuation; page 6 begins with only its last two body rows and the significance footnote. Table 3 below has its own Affect regulation heading, which cannot provide the Table 2 source. The target label wraps across two printed lines.",
+      "pdf_sha256": "29bd8a07a47d51fda85dbe865d5717c67d2f6e2008ccf52c5dd2fc77705e7b7b",
+      "published_number": "Table 2",
+      "role_pages": [
+        5,
+        5
+      ],
+      "row_page": 6
+    },
+    {
+      "id": "PMC11658854",
+      "source_family": "Cureus",
+      "template": "Cureus/wkhtmltopdf split at header-to-body boundary, grouped treatment headings",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11658854.1/PMC11658854.1.pdf",
+      "stratum": "missing_header",
+      "source_header_page_distance": 1,
+      "visual_eligibility": "Page 3 ends with Table 1 headings and no body. Page 4 starts directly with Age and contains the requested uninterrupted body row under the Overlap weighted group. Page 5 carries the last four Table 1 rows and the definitive Table 1 caption, followed by a distinct Table 3 with overlapping roles and the same row label. Role witnesses use the exact two printed lines of each unique overlap-weighted leaf including the hyphen. The group name distinguishes these leaves from the upstream unweighted headings with sample sizes.",
+      "pdf_sha256": "b98ae60bf5cf01d0abff3c7c363ad4a4873fcbf498c6d70247900f19453fd822",
+      "published_number": "Table 1",
+      "role_pages": [
+        3,
+        3
+      ],
+      "row_page": 4
+    },
+    {
+      "id": "ECONSTOR-856918350",
+      "source_family": "EconStor",
+      "template": "EconStor/LaTeX statistical table with standard errors on separate lines",
+      "source_url": "https://www.econstor.eu/bitstream/10419/130575/1/856918350.pdf",
+      "stratum": "repeated_header",
+      "source_header_page_distance": 1,
+      "visual_eligibility": "Page 31 explicitly continues Table 1 and reprints both roles. The same row label in a later separate table has a different table number. The two quantities here are the printed means above their parenthesized standard errors.",
+      "pdf_sha256": "778d222718843891383dcf33fd134f42b26f2863fd90ce0737e94961f14371cd",
+      "published_number": "Table 1",
+      "role_pages": [
+        30,
+        30
+      ],
+      "row_page": 31
+    }
+  ],
+  "source_screen_examples": [
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10556542.1/PMC10556542.1.pdf",
+      "disposition": "Excluded: already cached by T079; Table 3 physically lacks headers on continuation."
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10768938.1/PMC10768938.1.pdf",
+      "disposition": "Excluded: listed in T089 historical ID exclusions and cached by T079."
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11759003.1/PMC11759003.1.pdf",
+      "disposition": "Excluded: listed in T089 historical ID exclusions and cached by T083."
+    },
+    {
+      "url": "https://www.psychiatriapolska.pl/pdf-136472-88498?filename=88498.pdf",
+      "disposition": "Headless first continuation fragment. The candidate roles require specifying which of two duplicate Mean 1/Mean 2 groups applies and are outside the selected unique role-witness cases."
+    },
+    {
+      "url": "https://www.psychiatriapolska.pl/pdf-112004-81717?filename=Long_term+psychoeducation.pdf",
+      "disposition": "Headless compliance continuation. Every candidate body line uses a repeated BMI status and an enclosing multirow Visit group; no unique standalone row label selected."
+    },
+    {
+      "url": "https://www.adb.org/sites/default/files/publication/149729/ewp-418.pdf",
+      "disposition": "Appendix Table 3 visibly reprints both growth-rate columns on PDF page 38."
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/OPCD/Demographics/AboutSeattle/2016%20Unsubsidized%20Housing%20Monitoring%20Report%20Final%20OH%20OPCD.pdf",
+      "disposition": "Table 2 reprints the bedroom columns on the continuation, within a different property subtype."
+    },
+    {
+      "url": "https://openaccess.city.ac.uk/20235/1/paper%20Revenue%20Forecast%20published.pdf",
+      "disposition": "Table 2 continuation reprints the relevant Pearson correlations headers."
+    },
+    {
+      "url": "https://cdn.amegroups.cn/static/public/APC-25-2-Supplementary.pdf",
+      "disposition": "Supplementary Table S1 reprints both roles on the continuation."
+    },
+    {
+      "url": "https://supp.apa.org/psycarticles/supplemental/cou0000484/%5BSupplemental_cou0000484.pdf",
+      "disposition": "Supplementary Table S1 and S2 reprint B (SE) and 95% CI and repeat roles across side-by-side response panels."
+    },
+    {
+      "url": "https://tuprints.ulb.tu-darmstadt.de/server/api/core/bitstreams/c44c94d3-69bd-45a0-a419-423140a47b99/content",
+      "disposition": "Supplementary Table S1 reprints affinity headings on the continuation."
+    },
+    {
+      "url": "https://haas.berkeley.edu/wp-content/uploads/Conradetal_Apr2108.pdf",
+      "disposition": "Table 1 reprints the statistical roles above the later panels."
+    }
+  ],
+  "manifest_sha256": {
+    "cohort_input.jsonl": "5eb1c7215afdd8c33253fd850cbbe30fd5d85a1b8055de2c007e55f367e2b16a",
+    "cohort_reference.jsonl": "c2a2a6f6f00189cf06aad35424341b71a43a8fb796df6c513c6fd07df0ad0b5d"
+  },
+  "coordinates": "One-based physical PDF page index, native PyMuPDF point coordinates from top-left. A multiline header box is the tight union of its printed phrase line boxes. A printed numeric cell with terminal significance marks retains its whole native word box; the established digit parser normalizes the significance suffix.",
+  "limitations": "Convenience sample with no estimate of prevalence. Same-publisher layouts need clustered treatment. A public original may have appeared in unrelated datasets or model training even when it is absent from project history."
+}

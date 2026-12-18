@@ -1,0 +1,101 @@
+{
+  "selection": "Source-verified convenience holdout; one native numbered-table same-row lookup per PDF, no prediction or previous run outcomes used for eligibility. Require both requested leaf heads physically absent from the target fragment. Continuation can visibly repeat top-level grouping labels.",
+  "visual_checked": "Original PDF pages rendered and inspected for all four tabular continuations. Native PDF text and coordinates verified independently of experiment predictions.",
+  "coordinates": "One-based PDF page. PDF points with top-left origin. Each box is a union of actual native words in an independently checked physical text span.",
+  "independence": {
+    "history_sha256": "5a826adbd442eaf5b4b084dda358e77ad15971e6ddd18f7d13de689ffb99e2b6",
+    "inventory_sha256": "8b0f7166a50a7e0707998879ee95b1fb081ae0a4a1db0539b44a634ed688d098",
+    "additional_cohorts": [
+      "research/results/T089",
+      "research/results/T089/cohort_remainder",
+      "research/results/T090/transfer_bls",
+      "research/results/T090/transfer_missing",
+      "research/results/T090/transfer_missing/sec_unnumbered"
+    ],
+    "excluded_overlap": "All original IDs, byte hashes and first-page text hashes checked against previous experiments. Candidate accepted-manuscript DOI also checked for reuse. Publisher-style novelty applies relative to the four development PDFs, not to all 456 PubTables-v2 sources or model pretraining."
+  },
+  "cases": [
+    {
+      "id": "PMC11460665",
+      "source_family": "Acta Ortopédica Brasileira",
+      "template": "Acta Ortopédica Brasileira / full grid with nested distance headings and nearby same-role table",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11460665.1/PMC11460665.1.pdf",
+      "edition": "Final journal PDF",
+      "pdf_sha256": "f0f30211728a0ed9ffda7457a0e6a9ef8725528053cff8f19c1dc2ce102179c5",
+      "source_header_pages": [
+        3,
+        3
+      ],
+      "target_page": 4,
+      "source_to_target_gap": 1,
+      "visual_eligibility": "Page 3 Table 2 visibly continues at the top of page 4 as rows 26 onward with no headings. Row 32 is the last identified patient of this table. Table 3 begins below and separately prints Age and Incision Size (mm). The rightmost value 32 on the target line is an incision angle, distinct from the left row identifier."
+    },
+    {
+      "id": "PMC11250011",
+      "source_family": "Juntendo Medical Journal",
+      "template": "Juntendo Medical Journal / sparse rules and two-line unit-bearing headings",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11250011.1/PMC11250011.1.pdf",
+      "edition": "Final journal PDF",
+      "pdf_sha256": "825a8a653833dd61d3fd8a7c7ad9838b50eac43319d29443053878e69831952d",
+      "source_header_pages": [
+        5,
+        5
+      ],
+      "target_page": 6,
+      "source_to_target_gap": 1,
+      "visual_eligibility": "Table 1 on page 5 ends with entry 42. Page 6 begins with entry 43, continuing the same column layout on the same native horizontal alignment. There is no repeated label row in the continued fragment. The rightmost peptide count is distinct from the two requested quantities."
+    },
+    {
+      "id": "PMC11856260",
+      "source_family": "PLOS ONE",
+      "template": "PLOS ONE / multipage full grid with repeated groups and omitted leaf headings",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11856260.1/PMC11856260.1.pdf",
+      "edition": "Final journal PDF",
+      "pdf_sha256": "2a5bafc1044ab51d31f0f069e63fb9c13a4d11eb41ac5345b6f3d752cdb57e4a",
+      "source_header_pages": [
+        6,
+        6
+      ],
+      "target_page": 7,
+      "source_to_target_gap": 1,
+      "visual_eligibility": "Page 7 is explicitly labeled Table 4 (Continued). The Control and MS grouping line repeats, but the numeric 2N = 130 and OR leaf labels are absent from the grid. An external footnote defines the acronym OR after the fragment and is not a role witness. The native row identifier uses thin space about the tilde."
+    },
+    {
+      "id": "SREP-28720-ACCEPTED",
+      "source_family": "Scientific Reports",
+      "template": "Scientific Reports accepted manuscript / nested PSM groups and wrapped cohort sizes",
+      "source_url": "https://www.nature.com/articles/s41598-025-28720-0_reference.pdf",
+      "edition": "Publisher-hosted article-in-press accepted manuscript, DOI 10.1038/s41598-025-28720-0",
+      "pdf_sha256": "a3cb51310d7ea2725597685ee4c334dfd6b03f41f0cd039178e6f022edbdd6a3",
+      "source_header_pages": [
+        12,
+        12
+      ],
+      "target_page": 13,
+      "source_to_target_gap": 1,
+      "visual_eligibility": "Page 12 opens Table 1 at bottom and contains both two-line before-PSM leaf headings. Page 13 carries top body rows, a Table 1 (Continued) marker, and more rows including Junior nurse. No numeric role heading repeats anywhere in this continuation. The two similarly named After PSM headings have sizes 338 and 338. The final paginated journal layout differs and is not the tested PDF."
+    }
+  ],
+  "other_independently_screened_sources": [
+    {
+      "url": "https://texaspolitics.utexas.edu/sites/texaspolitics.utexas.edu/files/201306-crosstabs.pdf",
+      "reason": "Genuinely headless in continuing official cross-tabulations, omitted before prediction to keep the cohort to printed numbered tables."
+    },
+    {
+      "url": "https://repository.unhas.ac.id/id/eprint/39261/3/A011201029_skripsi_08-08-2024%20dp%28FILEminimizer%29.pdf",
+      "reason": "Genuinely headless body with values, from an official thesis appendix file without a printed number for the candidate data table. Outside numbered comparison."
+    },
+    {
+      "url": "https://www.nature.com/articles/s41598-022-09510-4.pdf",
+      "reason": "Primary PDF physically repeats role headings on the continuation. Screened from original native PDF."
+    },
+    {
+      "url": "https://norc.org/content/dam/norc-org/pdfs/4.%20Antoni%20Linkage_October2011.pdf",
+      "reason": "Statistical continuations repeat column-role headings."
+    }
+  ],
+  "manifest_sha256": {
+    "cohort_input.jsonl": "9186e6c599f52bfd7926af95df39187261d95df4fca7cc871f650a29ea78a93c",
+    "cohort_reference.jsonl": "7fef7219a2964b8ee57f2349e5979ad59d936d99a146aeb28becb429baf532f9"
+  }
+}

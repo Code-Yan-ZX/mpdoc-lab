@@ -1,0 +1,218 @@
+{
+  "checked_on": "2026-12-03",
+  "purpose": "Public related-work annotation and metric audit. No model outputs or same-window baseline runs.",
+  "release": {
+    "card": "https://huggingface.co/datasets/pubpub/pubtables-qa_v3",
+    "api": "https://huggingface.co/api/datasets/pubpub/pubtables-qa_v3",
+    "revision": "2a765839bbf0ee2b17729e55fd36881dc0247f2f",
+    "old_unversioned_repository_http_status": 401,
+    "input_files": {
+      "data/test.jsonl": {
+        "url": "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/data/test.jsonl",
+        "sha256": "8e18acb79fbb8135bbe0472ea51092652e21f349c2036a5c13566dbd106ddc93"
+      },
+      "metadata/annotations.jsonl": {
+        "url": "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/metadata/annotations.jsonl",
+        "sha256": "d7a8d639a3d0557df49b0139c4225e26c0102c520dc2f89d7090b789e503ce59"
+      },
+      "metadata/authorship.jsonl": {
+        "url": "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/metadata/authorship.jsonl",
+        "sha256": "9b6bfd41545790ae7e56ce4b3ac1ae86267675f1f0a82c61fe09aaea63392a34"
+      },
+      "README.md": {
+        "url": "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/README.md",
+        "sha256": "519559ff1717322604045976e4ae726c2cbfcb5d0b371f5b2f9dd1a2fafa50ab"
+      }
+    },
+    "source_documents": "PubTables-v2 test split, PMC Open Access",
+    "questions": 2086,
+    "documents": 362,
+    "authorship": {
+      "generated": 1120,
+      "human_written": 966
+    }
+  },
+  "probes": [
+    {
+      "filter": "data/test.jsonl case_name is cross_page_header_carryover",
+      "count": 26,
+      "documents": 23,
+      "authorship": {
+        "generated": 14,
+        "human_written": 12
+      },
+      "qids": [
+        "PMC10556542__table3__case_structure_alignment",
+        "PMC10556542_manual_5ed2b227",
+        "PMC10235831_manual_9a6bc8dd",
+        "PMC10768938_manual_97794ea0",
+        "PMC10164231_v5_64df6745",
+        "PMC10193889_v5_0557c46b",
+        "PMC10213586_v5_cd7eab99",
+        "PMC10218104_v5_ffb5163f",
+        "PMC10218104_v5_37475e31",
+        "PMC10307953_l2new_94d83a45",
+        "PMC10418911_v5_f9f00d92",
+        "PMC10432634_v5_ac4cb158",
+        "PMC10432634_v5_ac4cb158_alt2",
+        "PMC10455724_v5_10c2f339",
+        "PMC10458404_v5_018f5de9",
+        "PMC12277151_xp_b7a3b2f6_alt2",
+        "PMC11759003_hd_947981df",
+        "PMC11528462_manual_94050bf1",
+        "PMC11969042_manual_d0cde6ea",
+        "PMC10289277_manual_082a77d3",
+        "PMC10352789_manual_465d1ad8",
+        "PMC10742963_manual_3ad9a1a7",
+        "PMC11402483_manual_a21eab81",
+        "PMC11665973_manual_20b8e867",
+        "PMC11650049_manual_21aa9869",
+        "PMC10746726_manual_98ed4b97"
+      ]
+    },
+    {
+      "filter": "annotation.cell_values has exactly two entries with role == answer; both stripped value strings fullmatch the numeric pattern.",
+      "numeric_pattern": "^[+\\-−]?(?:\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)\\s*%?$",
+      "count": 45,
+      "qids": [
+        "PMC10682562__table1__summary_col6",
+        "PMC11547884__table2__agg_col3",
+        "PMC11669389__table1__ratio_col4",
+        "PMC10572221_manual_c64d2786",
+        "PMC11565214_manual_380cabf2",
+        "PMC10572221_manual_c5ee4a6e",
+        "PMC10572221_manual_ef297271",
+        "PMC10572221_manual_59d0f9d2",
+        "PMC10556542_manual_756d7baa",
+        "PMC10768938_manual_4fddc267",
+        "PMC11565214_manual_d09d2171",
+        "PMC10164231_manual_d2449b47",
+        "PMC10164231_manual_f8d72524",
+        "PMC10164231_manual_433f8a32",
+        "PMC10164231_manual_941aead1",
+        "PMC10905661_manual_8ff87d1a",
+        "PMC10905661_manual_f919b18d",
+        "PMC10454118_manual_95e09d3d",
+        "PMC10454118_manual_e882a2da",
+        "PMC10205023_manual_ad4de1f1",
+        "PMC10178809_manual_3d5c709f",
+        "PMC10178809_manual_24aea2c8",
+        "PMC10178809_manual_8fa49549",
+        "PMC10178809_manual_980ddcd5",
+        "PMC10661818_manual_2aae99fa",
+        "PMC10164231_v5_22fc896c",
+        "PMC10164231_v5_47b80b08",
+        "PMC10164231_v5_b455d75e",
+        "PMC10164231_v5_7c825099",
+        "PMC10178809_v5_620a6032",
+        "PMC10178809_v5_a506ad4a",
+        "PMC10178809_v5_8de84b93",
+        "PMC10203229_v5_1a031f4a",
+        "PMC10164231_manual_1c46cc99",
+        "PMC10164231_manual_7247aa58",
+        "PMC10164231_manual_e3eb7ea4",
+        "PMC10454118_manual_e3ae09dc",
+        "PMC10556542_manual_318d7eaf",
+        "PMC10768938_manual_1620c565",
+        "PMC10768938_manual_a672a11a",
+        "PMC10905661_manual_2e863fca",
+        "PMC11565214_manual_bdca3331",
+        "PMC11968497__table1__textclaim_1",
+        "PMC11119127__table2__table_text_joint",
+        "PMC11140013__table1__table_text_joint"
+      ]
+    },
+    {
+      "filter": "Within the two-numeric-answer subset, the two entries share non-null page_index, table_id, and row_idx, with unequal col_idx.",
+      "count": 5,
+      "qids": [
+        "PMC11565214_manual_380cabf2",
+        "PMC10661818_manual_2aae99fa",
+        "PMC10768938_manual_1620c565",
+        "PMC10768938_manual_a672a11a",
+        "PMC11140013__table1__table_text_joint"
+      ]
+    },
+    {
+      "filter": "Within the same-row subset, each answer has a cell with role header or anchor, non-null bbox, identical table_id and col_idx, strict earlier page_index, and lowercased stripped value equal to the answer column_header.",
+      "count": 2,
+      "qids": [
+        "PMC10768938_manual_1620c565",
+        "PMC10768938_manual_a672a11a"
+      ],
+      "notes": "Screens annotations for a close prior example. Does not establish the absence or prevalence of comparable examples under alternate annotation layouts."
+    }
+  ],
+  "closest_public_examples": [
+    {
+      "doc_id": "PMC10768938",
+      "table": 2,
+      "case_names": [
+        "multi_page_condition_then_lookup"
+      ],
+      "qids": [
+        "PMC10768938_manual_1620c565",
+        "PMC10768938_manual_a672a11a"
+      ],
+      "authorship": "human_written",
+      "header_page_one_based": 6,
+      "row_page_one_based": [
+        7,
+        8
+      ],
+      "box_roles": "Both earlier header/anchor boxes and both answer cells are annotated in image pixel coordinates.",
+      "physical_visual_check": "All three official page renders inspected. Both requested headers appear on physical page 6, and neither is printed on the respective T2 continuation fragment on pages 7 and 8.",
+      "physical_native_check": "Read native lines from the prior cached original, p6 headers, p7 Male 6 and 47, and p8 Mainly standing 2 and 55.",
+      "cached_original_pdf_sha256": "f41f4f26a91fd921696f7ae8080e85acc3438c8a00de4ddaf431932397e4f706",
+      "visual_sources": [
+        "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/images/PMC10768938/page_5.jpg",
+        "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/images/PMC10768938/page_6.jpg",
+        "https://huggingface.co/datasets/pubpub/pubtables-qa_v3/resolve/2a765839bbf0ee2b17729e55fd36881dc0247f2f/images/PMC10768938/page_7.jpg"
+      ]
+    },
+    {
+      "doc_id": "PMC10556542",
+      "table": 3,
+      "qid": "PMC10556542__table3__case_structure_alignment",
+      "case_name": "cross_page_header_carryover",
+      "authorship": "generated",
+      "box_roles": "Two later numeric cells are anchors supplied by the question. One earlier header is the answer and has a source box."
+    }
+  ],
+  "original_document_overlap": {
+    "checked_ids": {
+      "PMC10556542": true,
+      "PMC10768938": true,
+      "PMC11759003": true,
+      "PMC11658854": false
+    },
+    "history_manifest": "../artifacts/T089/cohort/history_exclusions.json",
+    "history_manifest_sha256": "5a826adbd442eaf5b4b084dda358e77ad15971e6ddd18f7d13de689ffb99e2b6"
+  },
+  "published_metric_scope": {
+    "title": "PubTables-QA: A Benchmark Toward Cross-Page Table Reasoning in Table Visual Question Answering",
+    "authors": [
+      "Jiin Han",
+      "Suyoung Bae",
+      "Yerim Choi",
+      "Sangyun Lee",
+      "Kyutae Kim",
+      "RyunHo Kim",
+      "Jee-Hyong Lee",
+      "Changkyu Choi",
+      "YunSeok Choi"
+    ],
+    "publication_status_verified": "KDD 2026 RespMultimodal workshop; workshop explicitly non-archival.",
+    "official_program": "https://respmultimodal2026.github.io/#papers",
+    "author_record": "https://www.mn.uio.no/ifi/english/people/aca/changkyc/",
+    "archive_landing_page": "https://hdl.handle.net/11250/5534467",
+    "author_record_report": "Earlier 2,106 questions, best answer accuracy 32.6%, and oracle page/table/cell evidence analysis. The current public release has 2,086 questions.",
+    "evaluation_scope_limit": "The accessible dataset card and author records do not describe a joint two-numeric-value and four-role-box score. No publicly accessible full evaluation text or source scorer was located during this audit, so absence of that metric in the full work remains unverified."
+  },
+  "toolkit_scope": {
+    "repository": "https://github.com/zgjdev/Cross-page-Table",
+    "cross_page_scorer": "https://github.com/zgjdev/Cross-page-Table/blob/main/src/cptla/evaluation/cross_page.py",
+    "repeated_header_baseline": "https://github.com/zgjdev/Cross-page-Table/blob/main/src/cptla/evaluation/simple_merge.py",
+    "verified_behavior": "Scorer matches logical HTML tables with GriTS and tracks source-page coverage at table granularity. Simple merger requires adjacent boundary tables, equal columns and exactly repeated headers; other model adapters are distinct."
+  }
+}
