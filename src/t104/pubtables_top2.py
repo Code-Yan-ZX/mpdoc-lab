@@ -46,11 +46,13 @@ def infer_page(model, args, doc, page_no):
 
 
 def num(s):
-    s = str(s).replace(",", "").replace("$", "").strip()
-    m = re.fullmatch(r"-?\d+(?:\.\d+)?%?", s)
+    t = str(s).replace(",", "").replace("$", "").strip()
+    if t in ("", "-", "–", "—", "NA", "N/A"):
+        return None
+    m = re.search(r"-?\d+(?:\.\d+)?", t)
     if not m:
         return None
-    return float(s.rstrip("%"))
+    return float(m.group(0))
 
 
 def main():

@@ -21,7 +21,7 @@ def main():
         if not re.search(r'all (numeric )?values|every value|column|under [A-Za-z]',ql): continue
         if not re.fullmatch(r'-?\d+(\.\d+)?',str(x['answer']).strip()): continue
         sel.append(x)
-    sel=sel[:12]
+    sel=sel[:20]
     from potatr import inference
     model,margs=inference.load_model([CONFIG],WEIGHTS,'cpu')
     from transformers import AutoModelForImageTextToText, AutoProcessor
@@ -89,5 +89,5 @@ def main():
         out.append({'qid':x['qid'],'doc_id':x['doc_id'],'question':x['question'],'answer':x['answer'],
                     'pages':pages,'per_page':per_page,'n_values':len(total),'complete':complete,'value':value})
         print(x['qid'],'complete',complete,'mismatch',[pp['mismatch'] for pp in per_page],'sum',value,'gold',x['answer'],flush=True)
-    json.dump(out,open(ROOT/'pubtables_sum_colcheck.json','w'),indent=1)
+    json.dump(out,open(ROOT/'pubtables_sum_colcheck20.json','w'),indent=1)
 if __name__=='__main__': main()
