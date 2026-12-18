@@ -13,6 +13,7 @@ from src.t045.analysis import PAIR_FIELDS, paired_comparisons
 from src.t048 import grade as old
 from src.t048.common import digest, rows, sha
 from src.t051 import analysis as new_analysis
+from src.t051 import grade as new_grade
 from src.t051.common import ARMS, OUT, load_frozen, save
 
 
@@ -37,7 +38,7 @@ def main():
     plan, ph, public = load_frozen()
     truths = old.index_cases(rows(plan['artifacts']['truth_cases']['path']), 'T051 truths')
     baselines = old.index_arms(rows(t049 / 'judgments.jsonl'), 'T049 labels')
-    newlabels = old.index_arms(rows(OUT / 'judgments.jsonl'), 'T051 labels')
+    newlabels = new_grade.index_arms(rows(OUT / 'judgments.jsonl'), 'T051 labels')
     cases = [case for case in public if case['split'] == 'formal']
     if len(cases) != 160:
         raise ValueError('Formal cohort is not 160')
