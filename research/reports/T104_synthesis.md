@@ -21,9 +21,10 @@ verification and a deletion-trained predictor all fail to beat the retrieval ord
 **Method result (new, 2026-12-18):** a reusable obligation-template compiler with
 document-grounded role selection answers 20/21 development financial questions and 4/4
 pre-registered held-out questions (24/25, 96%), matching a hand-written formula library
-with no per-question formulas. Template selection by the model is 21/21 (after alias normalisation) and closed-vocabulary
-role selection also reaches 20/21, so the compiler is fully automatic given the template
-library and role descriptions. A free-form LLM compiler reaches 8/21; the constrained, closed-vocabulary compiler
+with no per-question formulas. Template selection by the model is 21/21 (after alias normalisation), closed-vocabulary
+role selection is 20/21, and the fully automatic pipeline (`fin_auto.py`) is 4/4 on the
+pre-registered held-out questions. The compiler is automatic given the template library
+and role descriptions. A free-form LLM compiler reaches 8/21; the constrained, closed-vocabulary compiler
 is the working design. It also explains the non-monotonicity of context:
 untriggered acquisition adds distractors and breaks correct answers.
 

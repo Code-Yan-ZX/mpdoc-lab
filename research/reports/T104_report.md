@@ -314,7 +314,7 @@ company-independent formula. No per-question formula is written.
 
 | compiler | dev 21 | held-out 4 | total |
 |---|---:|---:|---:|
-| template + grounding | **20** | **4** | **24/25 (96.0%)** |
+| template + grounding, fully automatic | **20** | **4** | **24/25 (96.0%)** |
 | hand-specified formula library | 20 | 4 | 24/25 (96.0%) |
 | LLM free-form compile + repair | 8 | — | 8/21 (38.1%) |
 | VLM on gold evidence pages | 2 | — | 2/21 (9.5%) |
@@ -330,8 +330,9 @@ produces the right one.
 Template selection is automatic too: `fin_select_llm.py` chooses among the 25 template
 descriptions with the model; after alias normalisation it is correct on **21/21** questions
 (the three surface differences are name aliases such as `working_capital` vs
-`sales_to_working_capital`). The compiler therefore needs a template library and role
-descriptions, with the model selecting and grounding them.
+`sales_to_working_capital`). The compiler therefore needs a template library and role descriptions, with the model
+selecting and grounding them. The fully automatic pipeline (`fin_auto.py`) is 4/4 on the
+pre-registered held-out questions.
 
 Grounding is also automatic: `fin_ground_llm.py` asks the model to pick each role's exact
 line item from the statement's own candidate list, with no hand-written synonyms, and also
