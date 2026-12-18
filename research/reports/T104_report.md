@@ -373,7 +373,10 @@ The two failures are informative: one value-grid error (2.37 vs 2.09) and one cr
 split where the gender counts appear on different pages and only one value was recovered.
 Scaled to the full 362-document PubTables-QA set (all 319 remaining PMC PDFs downloaded
 from PMC OA), the same template answers **19/23 (82.6%)**; the four misses are one
-value-grid error and three cross-page/split-table cases. This is the first independent
+value-grid error and three cross-page/split-table cases. Generalising the template to all
+extreme-value operations (largest−second, largest−smallest, and their ratios) adds 30
+questions at **23/30 (76.7%)**. Combined robust order-statistic obligations on the full
+benchmark: **42/53 (79.2%)** versus 1/20 (5%) for the VLM. This is the first independent
 natural task with a large, stable advantage for the obligation framework, and it directly
 exercises cross-page continuation.
 

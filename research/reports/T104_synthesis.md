@@ -78,7 +78,9 @@ This is the natural analogue of A: obligation-bound evidence is recoverable and 
 evidence pages: 1/20 (5%). A POTATR-grid obligation compiler that grounds the named column,
 merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.7%)** on a
 43-document pilot and **19/23 (82.6%)** on the full 362-document set (all remaining PMC
-PDFs downloaded from PMC OA).
+PDFs downloaded from PMC OA). Generalising to all extreme-value operations (max−second,
+max−min, and ratios) adds 30 questions at 23/30 (76.7%); the combined robust
+order-statistic family is **42/53 (79.2%)** versus 5% for the VLM.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest
 evidence that the framework generalises beyond financial statements.
