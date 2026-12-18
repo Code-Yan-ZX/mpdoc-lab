@@ -376,7 +376,14 @@ from PMC OA), the same template answers **19/23 (82.6%)**; the four misses are o
 value-grid error and three cross-page/split-table cases. Generalising the template to all
 extreme-value operations (largest−second, largest−smallest, and their ratios) adds 30
 questions at **23/30 (76.7%)**. Combined robust order-statistic obligations on the full
-benchmark: **42/53 (79.2%)** versus 1/20 (5%) for the VLM. This is the first independent
+benchmark: **42/53 (79.2%)** versus 1/20 (5%) for the VLM.
+
+**Row-level cell operations are the next bottleneck.** Questions of the form "difference/
+ratio between row A and row B in column X" score only **4/20 (20%)**: column grounding is
+fine, but row labels are fragmented across cells/pages and the matcher often finds no
+unique row (9 nulls) or the wrong cell. The operation-family hierarchy on this benchmark is
+therefore: column order statistics 79.2% > row-cell 20% ≈ exact column sums 20% (with a
+sound 100%-precision closed subset). This is the first independent
 natural task with a large, stable advantage for the obligation framework, and it directly
 exercises cross-page continuation.
 

@@ -1,0 +1,107 @@
+"""Two-row cell obligations: difference/ratio between named rows in a column."""
+import json,re,sys
+from pathlib import Path
+import pymupdf,torch
+sys.path.insert(0,'.')
+sys.path.insert(0,'/DataDisk2/yzx/doct/artifacts/T090/potatr/vendor/src')
+from src.t104.pubtables_top2 import infer_page, num, CONFIG, WEIGHTS, LLM, ROOT
+ROOTS=[Path('/DataDisk2/yzx/doct/artifacts/T093/pdfs'),Path('/DataDisk2/yzx/doct/artifacts/T104/pubtables_pdfs')]
+def pdf_path(d):
+    for r in ROOTS:
+        p=r/(d+'.pdf')
+        if p.exists(): return p
+    return None
+PROMPT="""A multi-page table answers this question:
+{q}
+
+Column headers (index -> labels):
+{headers}
+Row labels seen on the first page:
+{rows}
+
+Identify the column and the two row labels the question compares. Copy row labels exactly.
+Return only JSON: {{"column": <index>, "row_a": "<label>", "row_b": "<label>",
+"op": "diff"|"ratio"}}"""
+STOP=set("the a an of in on for to and or is are was were what which how many much according table column row value values total all".split())
+def toks(s): return {w for w in re.findall(r"[a-z0-9]+",s.lower()) if len(w)>1 and w not in STOP}
+def match_row(target, row_texts):
+    tt=toks(target); best=(0,None)
+    for ri,txt in row_texts.items():
+        nt=toks(txt)
+        if not tt or not nt: continue
+        ov=len(tt&nt)/max(1,len(tt))
+        if ov>best[0]: best=(ov,ri)
+    return best[1] if best[0]>=0.5 else None
+def main():
+    Q=[json.loads(l) for l in open('research/results/T097/pubtables_qa_v3_test.jsonl')]
+    sel=[]
+    for x in Q:
+        ql=x['question'].lower()
+        if 'largest' in ql or 'smallest' in ql: continue
+        if not re.search(r'difference between|ratio of',ql): continue
+        if not re.fullmatch(r'-?\d+(\.\d+)?',str(x['answer']).strip()): continue
+        if pdf_path(x['doc_id']) is None: continue
+        sel.append(x)
+    print('questions',len(sel),flush=True)
+    sel=sel[:20]
+    from potatr import inference
+    model,margs=inference.load_model([CONFIG],WEIGHTS,'cpu')
+    from transformers import AutoModelForImageTextToText, AutoProcessor
+    lm=AutoModelForImageTextToText.from_pretrained(LLM,torch_dtype=torch.bfloat16,device_map='cuda:0')
+    lp=AutoProcessor.from_pretrained(LLM)
+    out=[]
+    for x in sel:
+        pages=[p for p in (x.get('evidence_pages_printed') or []) if isinstance(p,int)]
+        doc=pymupdf.open(pdf_path(x['doc_id']))
+        per_page=[]
+        headers={}; row_texts={}; row_vals={}
+        for p in pages:
+            if p<1 or p>len(doc): continue
+            headers_p={}; grid={}
+            for t in infer_page(model,margs,doc,p):
+                for c in t['cells']:
+                    txt=(c.get('cell_text') or '').strip(); cols=c.get('column_nums') or []; rows_=c.get('row_nums') or []
+                    if c.get('header') and cols:
+                        for ci in cols:
+                            if txt: headers_p.setdefault(ci,[]).append(txt)
+                    elif cols:
+                        for ri in rows_:
+                            grid.setdefault(ri,{}).setdefault(ci,[]).append(txt)
+            for ci,v in headers_p.items(): headers.setdefault(ci,[]).extend(v)
+            # row label = text of the leftmost two columns
+            for ri,cells in grid.items():
+                label=' '.join(' '.join(cells.get(c,[])) for c in sorted(cells)[:2]).strip()
+                if label: row_texts.setdefault((p,ri),label)
+                for ci in cells:
+                    if ci not in (sorted(cells)[:2]):
+                        for t in cells[ci]:
+                            v=num(t)
+                            if v is not None: row_vals.setdefault((p,ri),{}).setdefault(ci,[]).append(v)
+            per_page.append(p)
+        doc.close()
+        hlist=[{'index':ci,'labels':list(dict.fromkeys(v))} for ci,v in sorted(headers.items())]
+        first_rows=list(dict.fromkeys(row_texts.values()))[:40]
+        msg=lp.apply_chat_template([{'role':'user','content':[{'type':'text','text':PROMPT.format(q=x['question'],headers=json.dumps(hlist,ensure_ascii=False),rows=json.dumps(first_rows,ensure_ascii=False))}]}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
+        inp=lp(text=msg,return_tensors='pt').to('cuda:0')
+        with torch.no_grad(): o=lm.generate(**inp,max_new_tokens=80,do_sample=False)
+        raw=lp.tokenizer.decode(o[0][inp['input_ids'].shape[1]:],skip_special_tokens=True)
+        m=re.search(r'\{.*\}',raw,re.S); sch=None
+        if m:
+            try: sch=json.loads(m.group(0))
+            except Exception: sch=None
+        ci=sch.get('column') if sch else None
+        ra=match_row(sch.get('row_a',''),row_texts) if sch else None
+        rb=match_row(sch.get('row_b',''),row_texts) if sch else None
+        op=sch.get('op') if sch else None
+        value=None
+        if ci is not None and ra and rb:
+            va=(row_vals.get(ra) or {}).get(ci); vb=(row_vals.get(rb) or {}).get(ci)
+            if va and vb:
+                a,b=va[0],vb[0]
+                if op=='ratio': value=a/b if b else None
+                else: value=a-b
+        out.append({'qid':x['qid'],'doc_id':x['doc_id'],'question':x['question'],'answer':x['answer'],
+                    'pages':pages,'schema':sch,'row_a':ra,'row_b':rb,'column':ci,'value':value})
+        print(x['qid'],'col',ci,'rows',ra,rb,'->',value,'gold',x['answer'],flush=True)
+    json.dump(out,open(ROOT/'pubtables_cell.json','w'),indent=1)
+if __name__=='__main__': main()
