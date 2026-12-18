@@ -8,7 +8,7 @@ Document question answering systems increasingly return an answer together with 
 
 ## 1. Introduction
 
-Consider a clinical table that starts on page 7 and continues on page 8. Page 8 repeats no column headers. A question asks for the hazard ratio (HR) and standard error (SE) of a named row. A system can read the two numbers on page 8, yet to *attribute* them it must find the HR and SE headers on page 7 and establish which number belongs to which header. If it cites the HR header of a different table on page 9, the answer can be numerically correct while the evidence is wrong. Answer-only metrics cannot see this error.
+Consider a clinical table that starts on page 7 and continues on page 8. Page 8 repeats no column headers. A question asks for the hazard ratio (HR) and standard error (SE) of a named row. A system can read the two numbers on page 8, yet to *attribute* them it must find the HR and SE headers on page 7 and establish which number belongs to which header. If it cites the HR header of a different table on page 9, the answer can be numerically correct while the evidence is wrong. Answer-only metrics cannot see this error. In our corpus this exact pattern is rare: on full evidence, 432 documents have both values correct but only 431 are strict, so one document has correct values and a wrong source. The dominant failure is broader—the decisive evidence is absent, so both value and source are wrong. The four-box metric is still necessary to expose the provenance failure mode, and the coverage diagnosis explains why most failures happen.
 
 This paper studies that correspondence. We make four moves.
 
@@ -63,7 +63,13 @@ For two distinct ordered values, answer identifiability and correspondence ident
 
 A practical certificate uses the observed candidate set: certify if \(H(O)\) is a singleton or the score margin exceeds \(\tau\). This is sound only if the candidate generator is complete—if every possible evidence location is represented in \(O\). Real front ends are incomplete: headers may lie outside the crop, on an unread page, or in a wrapped/rotated cell. The correct binding can then be absent from \(H(O)\), and the remaining candidates can look perfectly coherent.
 
-The train data give a direct counterexample. All 21 residual failures have `gold_pairs=0`, i.e., the correct binding is not in the candidate set even after reading every detected region. Nine have no candidate and are correctly left uncertified; twelve have a coherent wrong candidate and are certified with margin up to 1.0. The empirical certificate risk is 12/443 = 2.7%. No observed-only certificate can remove this risk without a coverage model.
+**Proposition 1 (observed-only certificates are unsound under incomplete coverage).** Suppose the candidate generator is incomplete: there exist two documents \(D,D'\) with the same observation set \(O\) but different true bindings \(h\neq h'\), where \(h\) is supported by an unobserved region of \(D\) and \(h'\) by an unobserved region of \(D'\). Then no certificate that is a function of \(O\) alone can be sound for both documents.
+
+*Proof sketch.* A certificate \(c(O)\) sees the same input for \(D\) and \(D'\). If it certifies, it certifies both; at least one of \(h,h'\) is then a false certification. The only way to avoid this is to ensure that the observation set distinguishes the documents—i.e., to read the relevant unobserved region. \(\square\)
+
+The train data instantiate the premise. All 21 residual failures have `gold_pairs=0`, i.e., the correct binding is not in the candidate set even after reading every detected region. Nine have no candidate and are correctly left uncertified; twelve have a coherent wrong candidate and are certified with margin up to 1.0. The empirical certificate risk is 12/443 = 2.7%. No observed-only certificate can remove this risk without a coverage model.
+
+A coverage-aware certificate adds an explicit term. Let \(U\) be unread regions and let \(A_U\) be the event that some \(u\in U\) supports a binding different from the chosen one. If the certificate requires \(P(A_U\mid O)<\delta\) in addition to observed uniqueness/score separation, its error is at most \(\delta\) plus the observed ranking error. The practical difficulty is estimating \(P(A_U\mid O)\); our repair actions are a deterministic proxy that reads the most likely supporting regions until the binder is stable.
 
 ### 3.3 Coverage risk and minimal witness
 
@@ -71,7 +77,11 @@ Let \(U\) be unread regions that could contain evidence. A coverage-aware certif
 
 ### 3.4 Acquisition objective
 
-Choosing the next region to read is a sequential experimental design problem. Under conditional independence of region observations given the binding, expected information gain is submodular, so a greedy policy that picks the region with maximal expected entropy reduction per word has a \(1-1/e\) approximation guarantee. Our method is a deterministic, training-free approximation: read in provenance order; trigger repair when the binder abstains or the source is far; expand and search the nearest unobserved page; stop when the candidate set is unique or the margin is high. We do not claim optimality; we report the cost/risk frontier.
+Choosing the next region to read is a sequential experimental design problem. Under conditional independence of region observations given the binding, expected information gain is submodular, so a greedy policy that picks the region with maximal expected entropy reduction per word has a \(1-1/e\) approximation guarantee.
+
+**Proposition 2 (greedy acquisition guarantee, sketch).** Let \(f(S)=H(h)-H(h\mid O_S)\) be the expected entropy reduction from reading regions \(S\). If region observations are conditionally independent given \(h\), then \(f\) is monotone and submodular. Greedy selection under a cardinality (or budget) constraint therefore attains at least \(1-1/e\) of the optimal entropy reduction. \(\square\)
+
+The independence assumption is strong; correlated headers and repeated tables violate it. We therefore use the guarantee as an organizing principle, not a measured property. Our method is a deterministic, training-free approximation: read in provenance order; trigger repair when the binder abstains or the source is far; expand and search the nearest unobserved page; stop when the candidate set is unique or the margin is high. We do not claim optimality; we report the cost/risk frontier.
 
 ## 4. Measurement
 
@@ -87,7 +97,7 @@ The full-evidence binder is 431/452 strict. Non-unique cases are not more error-
 
 ### 4.2 Residual failures are coverage
 
-All 21 full-evidence failures have `gold_pairs=0`: 9 have no candidate edge and 12 have a coherent but wrong candidate. Value-only and heading-only counts show two distinct error types: one document has correct values but a wrong header source; another has correct headers but a wrong value. The dominant failure is not ranking.
+All 21 full-evidence failures have `gold_pairs=0`: 9 have no candidate edge and 12 have a coherent but wrong candidate. Value-only and heading-only counts show two distinct error types: one document has correct values but a wrong header source; another has correct headers but a wrong value. The dominant failure is not ranking, and it is not the "correct answer, wrong table" pattern either: most failures have both value and source missing. The provenance metric remains necessary because it can detect the rare wrong-source case and because box-level source errors (multi-line header fragments) would be invisible to value-only scoring.
 
 ### 4.3 Box fragments masquerade as binding errors
 
