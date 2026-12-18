@@ -39,7 +39,7 @@ A document contains a table that starts on page \(s\) and continues on page \(t>
 
 Test and val exclude every ID used in T083/T089/T090/T092. The official table annotations were downloaded from the PubTables-v2 archive and hash-checked; PDFs were downloaded from PMC OA. Full construction and audit commands are in the T093/T094 reports.
 
-The train and fresh sets have zero overlap by document ID, PDF SHA-256, and first-page SHA-256. The train set contains 456 verified documents, of which 452 have an automatic target row and enter the main experiments; the fresh set contains 112 (39 test, 73 val). The sets use 421 and 102 distinct role pairs, respectively; 46/912 train values and 11/224 fresh values are percentages. All 39 fresh missing-header documents have null target headers, and every reference has exactly two expected values and two source headers. This audit is in `research/results/T099/benchmark_audit.json`.
+The train and fresh sets have zero overlap by document ID, PDF SHA-256, and first-page SHA-256. The train set contains 456 verified documents, of which 452 have an automatic target row and enter the main experiments; the fresh set contains 112 (39 test, 73 val). The sets use 421 and 102 distinct role pairs, respectively; 46/912 train values and 11/224 fresh values are percentages. All 39 fresh missing-header documents have null target headers, and every reference has exactly two expected values and two source headers. A native-text check finds matching words in 224/224 expected-value boxes and non-empty text in 224/224 source-header boxes. This audit is in `research/results/T099/benchmark_audit.json`.
 
 ### 2.3 Observation model and cost
 
@@ -209,6 +209,31 @@ After two-level repair, six end-to-end documents fail: two have the wrong row (t
 ## 9. Conclusion
 
 Cross-page table provenance is limited less by ambiguity among observed candidates than by whether the decisive evidence was read at all. Observed ambiguity is common but benign under a geometric binder; residual failures are coverage gaps, and observed-only certificates are unsound on them. Two-level coverage repair—recover the row, then recover the header—is training-free, non-destructive, and consistently improves strict four-box accuracy by about 2.7–2.9 pp on unseen splits; end-to-end it reaches 106/112, within two documents of the reference-row upper bound. The remaining failures are value, column, and row-selection errors. We hope the benchmark and the coverage framing move document provenance evaluation from answer-only metrics to evidence that is actually there.
+
+## References (working list; author lists and exact venues TODO)
+
+1. PubTables-QA: A Benchmark Toward Cross-Page Table Reasoning in Table VQA. KDD 2026 workshop. https://huggingface.co/datasets/pubpub/pubtables-qa_v3
+2. PubTables-v2: A Large-Scale Dataset for Full-Page and Multi-Page Table Extraction. arXiv:2512.10888 (WACV 2027). https://arxiv.org/abs/2512.10888
+3. DocAttriBench: Benchmarking Document Answer Attribution. BMVC 2026. arXiv:2609.20574. https://arxiv.org/abs/2609.20574
+4. CiteVQA: Benchmarking Element-Level Citations for Document VQA. arXiv:2605.12882. https://arxiv.org/abs/2605.12882
+5. ActiveEvidence: Decision-Focused Evidence Graphs with Verifiable Acquisition Gaps. arXiv:2610.20532. https://arxiv.org/abs/2610.20532
+6. LingDT-VL-OCR / FinDocBench: Cross-Page Financial Document Parsing. arXiv:2603.11044. https://arxiv.org/abs/2603.11044
+7. OvisOCR3: Cross-Page Table Reconstruction with a 0.8B OCR Model. arXiv:2610.33066. https://arxiv.org/abs/2610.33066
+8. POTATR: Image-to-Graph Page Parsing. arXiv:2606.09788. https://arxiv.org/abs/2606.09788
+9. ExtractBench: Joint Value, Source, and Cost Evaluation for Document Extraction. arXiv:2607.29677. https://arxiv.org/abs/2607.29677
+10. MPDocBench-Parse: Multi-Page Document Parsing Benchmark. arXiv:2605.22100. https://arxiv.org/abs/2605.22100
+11. AWM: Answerable Working Memory for Long-Document QA. EMNLP 2026 Findings. arXiv:2608.25618. https://arxiv.org/abs/2608.25618
+12. Anchored Reasoning on Tables (V-tableR1). EMNLP 2026 Findings. https://aclanthology.org/2026.findings-emnlp.2306/
+13. DocSEAM: Bidirectional Cross-Page Attention for Document QA. arXiv:2611.34420. https://arxiv.org/abs/2611.34420
+14. FOVEA / The Perceptual Bandwidth Bottleneck. ICML 2026. arXiv:2605.01345. https://arxiv.org/abs/2605.01345
+15. InSight-doc: Agentic Long-Document Perception. EMNLP 2026 Findings. https://aclanthology.org/2026.findings-emnlp.1151/
+16. DocAtlas: Mutable-State Interaction for Long-Document QA. arXiv:2608.07527. https://arxiv.org/abs/2608.07527
+17. DocLens: Multi-Agent Coarse-to-Fine Evidence Localization. arXiv:2511.11552. https://arxiv.org/abs/2511.11552
+18. HyperDoc: Budget-Aware Evidence Selection over Document Hypergraphs. arXiv:2610.35542. https://arxiv.org/abs/2610.35542
+19. SymPE: Probabilistic Symmetry Breaking for Equivariant Networks. arXiv:2503.21985. https://arxiv.org/abs/2503.21985
+20. MMLongBench-Doc: Benchmarking Long-Context Document Understanding. NeurIPS 2024. https://arxiv.org/abs/2407.01523
+21. AWS Textract Multi-Page Table Handling (`LINK`). https://aws.amazon.com/blogs/machine-learning/postprocessing-with-amazon-textract-multi-page-table-handling/
+22. FinRule-Bench: Rule-Grounded Financial Statement Verification. arXiv:2603.11339. https://arxiv.org/abs/2603.11339
 
 ## TODO before submission
 
