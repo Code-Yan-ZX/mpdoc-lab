@@ -84,7 +84,7 @@ family is **23/30 (76.7%)** (the top-2 questions are a subset; duplicate values 
 a paired VLM baseline on 28 of them scores **1/28 (3.6%)**. Row-level cell
 operations ("row A vs row B in column X") reach 7/46 (15.2%) on the full candidate set (paired VLM 2/36, 5.6%); the first 20 were an
 easier subset (35%). This uses closed-vocabulary row-ID selection and left-column labels (4/20 free-text matching; 5/20
-with all-cell labels): column grounding works, row grounding is the bottleneck. Column sums
+with all-cell labels; 6/20 with a top-10 shortlist): column grounding works, row grounding is the bottleneck. Column sums
 are 4/20 (paired VLM 0/18) and 4/4 precision on the closed subset. The operation-family hierarchy is order statistics > row-cell ≈ sums.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest
