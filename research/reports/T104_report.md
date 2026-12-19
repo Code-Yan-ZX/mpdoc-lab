@@ -379,6 +379,14 @@ questions at **23/30 (76.7%)**. The 23 top-2 questions are a subset of the 30-qu
 values agree), so the unique order-statistic set is **30 questions at 23/30 (76.7%)**.
 A paired VLM baseline on 28 of these questions with gold pages scores **1/28 (3.6%)**.
 
+**Filtered aggregates are the coverage boundary.** A first filtered-aggregate compiler
+(LLM plan: filter column/value + target column + sum/average/count; per-page column
+grounding) answers only **2/80 (2.5%)**. The failures are semantic, not arithmetic: numeric
+conditions ("NoA of 10 or more", "below 60%") are parsed as equality, multi-column filters
+("ST, PY") are conflated, and row/column fragmentation persists. This is why the scope
+classifier abstains on subsets: extending the obligation library to conditions and ranges is
+the next method problem.
+
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
 ratio between row A and row B in column X" score **7/46 (15.2%)** on the full candidate set (the first 20, an easier
 subset, were 7/20 = 35%; paired VLM on the full set: **2/36, 5.6%**) when the model chooses row
