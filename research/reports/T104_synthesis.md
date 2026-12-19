@@ -214,9 +214,12 @@ induction and row grounding, not candidate selection.
 ### F. Learned operation selection (partial)
 
 On 1,104 synthetic T090 row/role questions, a 3B LoRA selects `{row, role_a, role_b, op}`
-at 52/52 on the first held-out test batch (full 469-question eval stopped for time). The
-synthetic schema (two roles in one row) does not match natural row-cell questions (two rows
-in one role), so transfer requires a redesigned row-cell data generator.
+at 52/52 on the first held-out test batch (full eval stopped). A unified row-cell generator
+from PubTables-QA gold cells (2,354 train / 433 test) gives **107/120 (89.2%)** held-out
+selection, but zero-shot transfer to the 46 natural gold-cell questions is **13/46
+(28.3%)**, below the prompted plan (15/46). Synthetic supervision works in-distribution but
+does not yet beat prompting on natural annotations; the transfer gap is the annotation/
+format convention.
 
 ## Limitations
 

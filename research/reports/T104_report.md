@@ -484,8 +484,13 @@ Qwen2.5-VL-3B LoRA to select `{row, role_a, role_b, op}` from the question and t
 lists of roles and row labels.
 
 On the first **52 held-out test questions** the selection is **52/52 (100%)**; the full
-469-question evaluation was stopped for time. The task is formulaic, but it shows that the
-operation-selection component is learnable from clean supervision.
+469-question evaluation was stopped for time. A unified row-cell schema (two rows in one
+column) built from the same gold cells gives 2,354 train / 433 test questions over 82/35
+documents; a 3B LoRA reaches **107/120 (89.2%)** held-out selection. Zero-shot transfer to
+the 46 natural gold-cell row-cell questions is **13/46 (28.3%)**, slightly below the
+prompted LLM plan (15/46): synthetic training works on its own distribution but does not
+yet beat prompting on natural annotations. The transfer gap is the annotation/format
+convention, not the selection task.
 
 **Transfer is blocked by a schema mismatch.** The synthetic schema compares two roles in
 one row (`row + role_a + role_b`), while the natural PubTables-QA row-cell questions compare
