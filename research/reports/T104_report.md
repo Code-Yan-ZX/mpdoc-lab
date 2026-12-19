@@ -443,6 +443,25 @@ max(1e-6, 1e-4|gold|)); the standing judge is reported alongside but flips on ex
 experiment: align columns by header per page, detect continuation, and only aggregate when
 the grid is closed.
 
+### Learned compiler pilot: line-item grounding
+
+Synthetic data: for each of 8 companies, line items on the income/balance/cash-flow
+statements produce questions ("what is the value of <item> for FY<year>?") with a shuffled
+12-candidate list; paraphrases (COGS, revenue, R&D, etc.) are included. Split by company:
+5 train (408 examples), 3 held-out (93 examples).
+
+| model | held-out accuracy |
+|---|---:|
+| Qwen2.5-VL-3B + LoRA (3 epochs, loss 0.0019) | **93/93 (100%)** |
+| Qwen3.5-9B zero-shot | **93/93 (100%)** |
+
+Closed-vocabulary line-item grounding is learnable by a small model, but the task is too
+easy to discriminate from the zero-shot LLM: verbatim and common-paraphrase labels are
+matched perfectly by both. The learned component therefore offers cost/speed, not accuracy.
+The open method problem is not line grounding but **template/operation induction** (free-form
+compilation 8/21 vs constrained 24/25) and **row grounding** (35%), which are program-
+synthesis and table-structure problems, not candidate selection.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522

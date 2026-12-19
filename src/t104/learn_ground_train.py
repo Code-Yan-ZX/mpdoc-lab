@@ -1,0 +1,64 @@
+"""LoRA training and evaluation for learned line-item grounding."""
+import json,os,re,sys
+from dataclasses import dataclass
+from pathlib import Path
+import torch
+ROOT=Path('research/results/T104'); MODEL='/home/yzx/doct/artifacts/models/Qwen2.5-VL-3B-Instruct'
+MAXLEN=1024
+def prompt(r):
+    cands='\n'.join(f'{i}: {c}' for i,c in enumerate(r['candidates']))
+    return (f"Question: {r['question']}\n\nCandidates:\n{cands}\n\n"
+            "Which candidate states the requested line item? Return only JSON {\"index\": <number>}.")
+class DS(torch.utils.data.Dataset):
+    def __init__(self,path): self.rows=[json.loads(l) for l in open(path)]
+    def __len__(self): return len(self.rows)
+    def __getitem__(self,i): return self.rows[i]
+@dataclass
+class Collator:
+    proc: object
+    def __call__(self,batch):
+        texts, prompts=[],[]
+        for r in batch:
+            target=json.dumps({'index':r['target']})
+            msgs=[{'role':'user','content':[{'type':'text','text':prompt(r)}]},
+                  {'role':'assistant','content':[{'type':'text','text':target}]}]
+            texts.append(self.proc.apply_chat_template(msgs,tokenize=False))
+            prompts.append(self.proc.apply_chat_template(msgs[:-1],tokenize=False,add_generation_prompt=True))
+        enc=self.proc(text=texts,return_tensors='pt',padding=True,truncation=True,max_length=MAXLEN)
+        pen=self.proc(text=prompts,return_tensors='pt',padding=True,truncation=True,max_length=MAXLEN)
+        labels=enc['input_ids'].clone()
+        for i in range(labels.shape[0]):
+            n=int(pen['attention_mask'][i].sum()); labels[i,:n]=-100
+        labels[enc['attention_mask']==0]=-100
+        return {'input_ids':enc['input_ids'],'attention_mask':enc['attention_mask'],'labels':labels}
+def main():
+    from transformers import AutoProcessor, AutoModelForImageTextToText, Trainer, TrainingArguments
+    from peft import LoraConfig, get_peft_model
+    proc=AutoProcessor.from_pretrained(MODEL)
+    model=AutoModelForImageTextToText.from_pretrained(MODEL,torch_dtype=torch.bfloat16,device_map='cuda:0')
+    model.gradient_checkpointing_enable(); model.enable_input_require_grads()
+    cfg=LoraConfig(r=16,lora_alpha=32,lora_dropout=0.05,bias='none',
+                   target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'],
+                   task_type='CAUSAL_LM')
+    model=get_peft_model(model,cfg); model.print_trainable_parameters()
+    train=DS(ROOT/'learn_ground_train.jsonl')
+    args=TrainingArguments(output_dir=str(ROOT/'learn_ground_ckpt'),per_device_train_batch_size=4,
+        gradient_accumulation_steps=2,num_train_epochs=3,learning_rate=1e-4,warmup_ratio=0.05,
+        logging_steps=20,save_strategy='no',bf16=True,gradient_checkpointing=True,report_to=[],
+        remove_unused_columns=False,max_grad_norm=1.0)
+    Trainer(model=model,args=args,train_dataset=train,data_collator=Collator(proc)).train()
+    model.eval()
+    out=ROOT/'learn_ground_test_pred.jsonl'; ok=n=0
+    with out.open('w') as f:
+        for r in (json.loads(l) for l in open(ROOT/'learn_ground_test.jsonl')):
+            text=proc.apply_chat_template([{'role':'user','content':[{'type':'text','text':prompt(r)}]}],tokenize=False,add_generation_prompt=True)
+            inp=proc(text=text,return_tensors='pt').to('cuda:0')
+            with torch.no_grad(): o=model.generate(**inp,max_new_tokens=16,do_sample=False)
+            raw=proc.tokenizer.decode(o[0][inp['input_ids'].shape[1]:],skip_special_tokens=True)
+            m=re.search(r'"index"\s*:\s*(\d+)',raw); pred=int(m.group(1)) if m else None
+            good=pred==r['target']; ok+=good; n+=1
+            f.write(json.dumps({'doc_id':r['doc_id'],'question':r['question'],'target':r['target'],
+                                'pred':pred,'correct':good,'raw':raw},ensure_ascii=False)+'\n')
+    print('test accuracy',ok,'/',n,round(ok/n,4))
+    model.save_pretrained(ROOT/'learn_ground_lora'); proc.save_pretrained(ROOT/'learn_ground_lora')
+if __name__=='__main__': main()

@@ -187,6 +187,13 @@ parser (POTATR/MinerU) rather than a template change. Figures/charts (294/172) a
 harder to make verifiable. The method is therefore a component with a precisely stated
 scope, not a general long-document QA solution.
 
+### E. Learned grounding pilot
+
+A Qwen2.5-VL-3B LoRA trained on 408 synthetic line-item questions (5 companies) reaches
+93/93 on 3 held-out companies, identical to the 9B zero-shot. Line-item grounding is
+learnable and cheap but not discriminative; the open method problem is template/operation
+induction and row grounding, not candidate selection.
+
 ## Limitations
 
 - The financial pipeline uses a hand-specified formula library (20/21 correct). An LLM
