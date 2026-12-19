@@ -380,15 +380,16 @@ values agree), so the unique order-statistic set is **30 questions at 23/30 (76.
 A paired VLM baseline on 28 of these questions with gold pages scores **1/28 (3.6%)**.
 
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
-ratio between row A and row B in column X" score **7/20 (35%)** (paired VLM on 17 of them:
-**1/17, 5.9%**) when the model chooses row
+ratio between row A and row B in column X" score **7/46 (15.2%)** on the full candidate set (the first 20, an easier
+subset, were 7/20 = 35%; paired VLM on the full set: **2/36, 5.6%**) when the model chooses row
 IDs from the full row list (closed vocabulary) and labels are the left two columns; free-text
 row matching was 4/20, and building labels from all non-numeric cells was worse (5/20,
 because group/unit text adds noise). Column
 grounding is reliable, but rows are fragmented across cells/pages and the model still picks
 the wrong row or cell in about half the cases. The operation-family hierarchy on this
 benchmark is therefore: column order statistics 76.7% (unique, paired VLM 3.6%) >
-row-cell 35% > exact column sums 20% (with a sound 100%-precision closed subset). This is the first independent
+exact column sums 20% ≈ row-cell 15.2% (paired VLM 5.6%), with a sound 100%-precision
+closed subset for sums. This is the first independent
 natural task with a large, stable advantage for the obligation framework, and it directly
 exercises cross-page continuation.
 

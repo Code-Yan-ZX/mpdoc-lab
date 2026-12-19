@@ -43,7 +43,7 @@ def main():
         if pdf_path(x['doc_id']) is None: continue
         sel.append(x)
     print('questions',len(sel),flush=True)
-    sel=sel[:20]
+    sel=sel[:80]
     from potatr import inference
     model,margs=inference.load_model([CONFIG],WEIGHTS,'cpu')
     from transformers import AutoModelForImageTextToText, AutoProcessor
@@ -129,5 +129,5 @@ def main():
         out.append({'qid':x['qid'],'doc_id':x['doc_id'],'question':x['question'],'answer':x['answer'],
                     'pages':pages,'schema':sch,'row_a':ra,'row_b':rb,'column':ci,'value':value})
         print(x['qid'],'col',ci,'rows',ra,rb,'->',value,'gold',x['answer'],flush=True)
-    json.dump(out,open(ROOT/'pubtables_cell.json','w'),indent=1)
+    json.dump(out,open(ROOT/'pubtables_cell_full.json','w'),indent=1)
 if __name__=='__main__': main()

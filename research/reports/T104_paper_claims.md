@@ -63,7 +63,7 @@ Evidence:
   | operation | accuracy | n | mechanism |
   |---|---:|---:|---|
   | column order statistics (max/second, max/min, ratios) | 76.7% | 30 unique | column grounding reliable, robust to parser noise; paired VLM 3.6% |
-  | row-cell difference/ratio (closed-vocabulary row IDs) | 35% | 20 | paired VLM 1/17 (5.9%); rows fragmented |
+  | row-cell difference/ratio (closed-vocabulary row IDs) | 15.2% | 46 | paired VLM 2/36 (5.6%); rows fragmented |
   | exact column sum, no closure | 20% | 20 | paired VLM 0/18; missing rows / wrong columns |
   | exact column sum, closed | 100% precision | 4 answered | identity + scope + per-column agreement; 20% coverage |
   This hierarchy is itself a mechanism result: column-level obligations are tractable now;

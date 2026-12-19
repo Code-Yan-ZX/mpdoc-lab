@@ -223,16 +223,17 @@ family is **23/30 (76.7%)**, versus a paired reader on the same questions at **1
 unique union is the honest denominator.
 
 **Operation-family hierarchy.** Row-level cell operations ("difference between row A and row
-B in column X") reach **7/20 (35%)** with closed-vocabulary row-ID selection and left-column
-labels (free-text matching 4/20; all-cell labels 5/20). Paired reader: 1/17 (5.9%). Exact
+B in column X") reach **7/46 (15.2%)** on the full candidate set (the first 20 were an easier subset at
+35%) with closed-vocabulary row-ID selection and left-column labels; paired reader 2/36
+(5.6%). Exact
 column sums reach **4/20 (20%)**, paired reader 0/18 (0%). A closure certificate over column
 identity, row scope, and per-column token/grid agreement makes the answered sum subset
 **4/4 (100% precision)** while abstaining on 16. Higher-resolution re-parsing (200 dpi)
 recovers a few cells but closes no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
-The hierarchy—column order statistics > row-level cells > complete-column sums—is itself a
-mechanism result: our obligations are strong where the document exposes a column-level,
+The hierarchy—column order statistics 76.7% > complete-column sums 20% ≈ row-level cells
+15.2%—is itself a mechanism result: our obligations are strong where the document exposes a column-level,
 noise-robust statistic; row structure and grid closure are the frontier.
 
 ## 8. Boundary: general semantic missingness
