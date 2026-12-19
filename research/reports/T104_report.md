@@ -489,7 +489,11 @@ column) built from the same gold cells gives 2,354 train / 433 test questions ov
 documents; a 3B LoRA reaches **107/120 (89.2%)** held-out selection. Zero-shot transfer to
 the 46 natural gold-cell row-cell questions is **13/46 (28.3%)**, slightly below the
 prompted LLM plan (15/46): synthetic training works on its own distribution but does not
-yet beat prompting on natural annotations. The transfer gap is the annotation/format
+yet beat prompting on natural annotations. Searching each natural gold grid for the
+operation that reproduces the gold answer finds only **20/46** questions with a unique
+row-pair/column match (16 train / 4 test by document), so in-domain fine-tuning is
+infeasible on this benchmark. The natural row-cell family is data-starved (~20 clean
+examples), not only format-shifted. The transfer gap is the annotation/format
 convention, not the selection task.
 
 **Transfer is blocked by a schema mismatch.** The synthetic schema compares two roles in

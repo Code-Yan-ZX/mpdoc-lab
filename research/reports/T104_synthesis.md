@@ -219,7 +219,9 @@ from PubTables-QA gold cells (2,354 train / 433 test) gives **107/120 (89.2%)** 
 selection, but zero-shot transfer to the 46 natural gold-cell questions is **13/46
 (28.3%)**, below the prompted plan (15/46). Synthetic supervision works in-distribution but
 does not yet beat prompting on natural annotations; the transfer gap is the annotation/
-format convention.
+format convention. Searching the gold grids for the operation that reproduces the answer
+finds only 20/46 clean natural examples (16 train / 4 test), so in-domain fine-tuning is
+infeasible: the family is data-starved, not only format-shifted.
 
 ## Limitations
 
