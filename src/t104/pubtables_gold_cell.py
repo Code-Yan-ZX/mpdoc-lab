@@ -44,11 +44,19 @@ def main():
             except Exception: plan=None
         value=None
         if plan:
-            col=str(plan.get('column','')).lower().strip(); ra=str(plan.get('row_a','')).lower().strip(); rb=str(plan.get('row_b','')).lower().strip()
-            a1=grid.get((ra,col)); b1=grid.get((rb,col))
-            if a1 is not None and b1 is not None:
-                value=(a1/b1 if b1 else None) if plan.get('op')=='ratio' else a1-b1
+            def match(name, choices):
+                tt=toks(name); best=(0.0,None)
+                for c in choices:
+                    nt=toks(c); ov=len(tt&nt)/max(1,len(tt)) if tt else 0
+                    if ov>best[0]: best=(ov,c)
+                return best[1] if best[0]>=0.5 else None
+            col=match(plan.get('column',''), headers)
+            ra=match(plan.get('row_a',''), labels); rb=match(plan.get('row_b',''), labels)
+            if col and ra and rb:
+                a1=grid.get((ra.lower().strip(),col.lower().strip())); b1=grid.get((rb.lower().strip(),col.lower().strip()))
+                if a1 is not None and b1 is not None:
+                    value=(a1/b1 if b1 else None) if plan.get('op')=='ratio' else a1-b1
         out.append({**r,'value':value,'stage':'gold_grid','plan':plan})
         print(r['qid'],'->',value,'gold',r['answer'],flush=True)
-    json.dump(out,open(ROOT/'pubtables_gold_cell.json','w'),indent=1,ensure_ascii=False)
+    json.dump(out,open(ROOT/'pubtables_gold_cell_fuzzy.json','w'),indent=1,ensure_ascii=False)
 if __name__=='__main__': main()

@@ -95,7 +95,7 @@ token version is too lossy and answers 0/20 row-cell questions (POTATR: 7/20). T
 row matching, not only transcription. The naive VLM-parser path is closed for row-cell operations. With gold annotated cells the
 same plan answers 15/46 (32.6%) versus 7/46 for POTATR: parsing accounts for ~8 questions,
 and the operation model (plan, label matching, annotation coverage) accounts for the rest.
-Both are bottlenecks. Column sums
+Fuzzy matching is worse (12/46), so exact labels are best. Both are bottlenecks. Column sums
 are 4/20 (paired VLM 0/18) and 4/4 precision on the closed subset. The operation-family hierarchy is order statistics > row-cell ≈ sums.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest

@@ -231,7 +231,8 @@ identity, row scope, and per-column token/grid agreement, with an improved LLM s
 answers 4/40 and is correct on all 4 (**100% precision, 10% coverage**), abstaining on 36. A VLM table-transcription alternative produces clean grids but both the low-budget (0/20)
 and full-budget (0/8) compilers fail on row-cell questions. With gold annotated cells the
 same plan answers 15/46 (32.6%) versus 7/46 for POTATR: parsing accounts for about eight
-questions and the operation model for the rest. Both are bottlenecks. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
+questions and the operation model for the rest; fuzzy label matching is worse (12/46), so
+exact labels are best. Both are bottlenecks. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
 no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
