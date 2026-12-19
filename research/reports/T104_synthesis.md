@@ -211,6 +211,13 @@ A Qwen2.5-VL-3B LoRA trained on 408 synthetic line-item questions (5 companies) 
 learnable and cheap but not discriminative; the open method problem is template/operation
 induction and row grounding, not candidate selection.
 
+### F. Learned operation selection (partial)
+
+On 1,104 synthetic T090 row/role questions, a 3B LoRA selects `{row, role_a, role_b, op}`
+at 52/52 on the first held-out test batch (full 469-question eval stopped for time). The
+synthetic schema (two roles in one row) does not match natural row-cell questions (two rows
+in one role), so transfer requires a redesigned row-cell data generator.
+
 ## Limitations
 
 - The financial pipeline uses a hand-specified formula library (20/21 correct). An LLM

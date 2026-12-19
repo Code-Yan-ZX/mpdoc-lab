@@ -475,6 +475,24 @@ The open method problem is not line grounding but **template/operation induction
 compilation 8/21 vs constrained 24/25) and **row grounding** (35%), which are program-
 synthesis and table-structure problems, not candidate selection.
 
+### Learned operation selection on synthetic clean structures (partial)
+
+T090 clean cross-page tables provide a row x role grid (two roles per document, one target
+row). We generated 1,573 synthetic questions (1,104 train / 469 test over 277/118
+documents) with four templates (lookup each role, difference, ratio) and trained a
+Qwen2.5-VL-3B LoRA to select `{row, role_a, role_b, op}` from the question and the closed
+lists of roles and row labels.
+
+On the first **52 held-out test questions** the selection is **52/52 (100%)**; the full
+469-question evaluation was stopped for time. The task is formulaic, but it shows that the
+operation-selection component is learnable from clean supervision.
+
+**Transfer is blocked by a schema mismatch.** The synthetic schema compares two roles in
+one row (`row + role_a + role_b`), while the natural PubTables-QA row-cell questions compare
+one role across two rows (`row_a + row_b + role`). A direct zero-shot transfer is therefore
+undefined; the next data design must generate row-cell questions from multi-row grids (or
+reformulate the operation schema) before transfer can be tested.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
