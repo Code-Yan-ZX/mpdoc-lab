@@ -1,6 +1,7 @@
 # Recovering Missing Evidence in Long Documents: Obligations, Not Relevance
 
-Draft 0.1 — 2026-12-19. Research draft, not for submission yet. All numbers point to
+Draft 0.2 — 2026-12-19. Research draft, not for submission yet; the empirical evidence is
+complete and the remaining gaps are data/infrastructure. All numbers point to
 committed per-sample results under `research/results/T104/`; commands are in
 `research/reports/T104_report.md`.
 
@@ -237,7 +238,13 @@ structures still require role resolution; an explicit orientation prompt raises 
 ceiling only from 15/46 to 16/46. Both the parser and the operation/role model are
 bottlenecks, and supervision is data-limited (about 50 genuine row-cell questions in the
 annotations), so a learned operation model needs synthetic generation from clean table
-structures. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
+structures. A 3B LoRA trained on 2,354 synthetic row-cell questions built from gold cells
+reaches **107/120 (89.2%)** held-out operation selection, but zero-shot transfer to the 46
+natural gold-cell questions is **13/46 (28.3%)**, below the prompted plan (15/46). Searching
+each natural gold grid for the operation that reproduces the answer finds only **20/46**
+clean examples (16 train / 4 test), so in-domain fine-tuning is infeasible: the family is
+data-starved as well as format-shifted. Higher-resolution re-parsing (200 dpi) recovers a
+few cells but closes
 no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
