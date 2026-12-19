@@ -232,8 +232,9 @@ identity, row scope, and per-column token/grid agreement makes the answered sum 
 recovers a few cells but closes no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
-Filtered/conditional aggregates are only 2/80 (2.5%): numeric conditions and multi-column
-filters are not captured, so the scope classifier abstains on them. The hierarchy—column
+Filtered/conditional aggregates are 2/80 (2.5%), and an explicit condition schema does not
+help (1/40): the failures are structural row/column extraction, so the scope classifier
+abstains on them. The hierarchy—column
 order statistics 76.7% > complete-column sums 20% ≈ row-level cells 15.2% > filtered
 aggregates 2.5%—is itself a mechanism result: our obligations are strong where the document exposes a column-level,
 noise-robust statistic; row structure and grid closure are the frontier.

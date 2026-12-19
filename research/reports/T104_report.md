@@ -381,11 +381,11 @@ A paired VLM baseline on 28 of these questions with gold pages scores **1/28 (3.
 
 **Filtered aggregates are the coverage boundary.** A first filtered-aggregate compiler
 (LLM plan: filter column/value + target column + sum/average/count; per-page column
-grounding) answers only **2/80 (2.5%)**. The failures are semantic, not arithmetic: numeric
-conditions ("NoA of 10 or more", "below 60%") are parsed as equality, multi-column filters
-("ST, PY") are conflated, and row/column fragmentation persists. This is why the scope
-classifier abstains on subsets: extending the obligation library to conditions and ranges is
-the next method problem.
+grounding) answers only **2/80 (2.5%)**. An explicit condition schema (eq/contains/ge/le/
+between + numeric threshold) does not help: **1/40 (2.5%)**. The failures are structural,
+not semantic—row/column fragmentation and value extraction dominate—so condition parsing
+alone cannot recover this family. This is why the scope classifier abstains on subsets;
+the next step is layout-aware table structure, not more condition templates.
 
 **Row-level cell operations are the next bottleneck.** Questions of the form "difference/
 ratio between row A and row B in column X" score **7/46 (15.2%)** on the full candidate set (the first 20, an easier

@@ -1,0 +1,594 @@
+[
+ {
+  "qid": "PMC10349269__table1__doc_diff",
+  "doc_id": "PMC10349269",
+  "question": "Across the tables listing included articles, compare the Year for Daci A, et al. (page 7) and for Yamarkurt P, et al. (page 8). What is the difference between these two years?",
+  "answer": "15",
+  "plan": {
+   "filter_column": "Year",
+   "condition": "eq",
+   "value": "2018",
+   "value2": null,
+   "target_column": "Year",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10443509__table3__doc_diff",
+  "doc_id": "PMC10443509",
+  "question": "Using the Sample size/characteristics column of the Appendix (C) data extraction table, compare the study by Chen et al., 2008 (page 13) and the study by Wang et al., 2019 (page 14). Taking each study's sample size as the number of patients given by its 'n=' figure (any additional control or healthy subjects listed after it are not counted), what is the difference between the two sample sizes?",
+  "answer": "23",
+  "plan": {
+   "filter_column": "Author, Year",
+   "condition": "contains",
+   "value": "Chen et al., 2008",
+   "target_column": "Sample size/ characteristics",
+   "aggregate": "sum"
+  },
+  "value": 51.0
+ },
+ {
+  "qid": "PMC10475076__table1__doc_diff",
+  "doc_id": "PMC10475076",
+  "question": "In Table 1, how many characteristics (row groups) include a response option whose label is exactly the single word \"Seldom\"?",
+  "answer": "6",
+  "plan": {
+   "filter_column": "Characteristics",
+   "condition": "contains",
+   "value": "Seldom",
+   "target_column": "n (%)",
+   "aggregate": "count"
+  },
+  "value": 7.0
+ },
+ {
+  "qid": "PMC10716415__table1__doc_diff",
+  "doc_id": "PMC10716415",
+  "question": "In Table 1, take the case with the youngest visit age and the case with the oldest visit age at first visit. What is the difference between their durations of follow-up, in months?",
+  "answer": "10",
+  "plan": {
+   "filter_column": "Variables",
+   "condition": "eq",
+   "value": "Age at first visit",
+   "target_column": "Variables",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10482468__table1__diff_col6",
+  "doc_id": "PMC10482468",
+  "question": "In Table 1, how many more female patients were in the FES 4mg/8mg arm of Ginsberg et al. (64) 2013 than in the FES 4mg/8mg arm of Kaplan et al. (48) 2011?",
+  "answer": "558",
+  "plan": {
+   "filter_column": "Study",
+   "condition": "contains",
+   "value": "Ginsberg et al. (64) 2013",
+   "target_column": "Sex",
+   "aggregate": "count",
+   "value2": null
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10463571__table1__diff_col3",
+  "doc_id": "PMC10463571",
+  "question": "In Table 1, counting across all symptom subgroups (Behavioral, Cognitive, Emotional and Physical), how many symptoms have an Other personnel (N = 91) percentage of at least 10%?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "Other personnel (N = 91)",
+   "condition": "ge",
+   "value": "10",
+   "value2": null,
+   "target_column": "Other personnel (N = 91)",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10258344__table2__diff_col3",
+  "doc_id": "PMC10258344",
+  "question": "In Table 2, how many GO terms have a P value below 5.00E-06?",
+  "answer": "21",
+  "plan": {
+   "filter_column": "P value",
+   "condition": "le",
+   "value": "5.00E-06",
+   "value2": null,
+   "target_column": "P value",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10690111__table2__diff_col6",
+  "doc_id": "PMC10690111",
+  "question": "Across the multi-page table, what is the difference between the Time from onset of Cushing's symptoms to perforation (months) reported for Ishinoda et al. [17] and for De Havenon et al. [7]?",
+  "answer": "3",
+  "plan": {
+   "filter_column": "Reference",
+   "condition": "contains",
+   "value": "Ishinoda et al. [17]",
+   "value2": null,
+   "target_column": "Time from onset of Cushing's symptoms to perforation (months)",
+   "aggregate": "average"
+  },
+  "value": 12.0
+ },
+ {
+  "qid": "PMC10572221__table2__diff_col7",
+  "doc_id": "PMC10572221",
+  "question": "In Table 2, for how many covariates is the CR p-value below 0.05 both in the univariate analysis and in the multivariate model before stepwise selection?",
+  "answer": "2",
+  "plan": {
+   "filter_column": "p-Value",
+   "condition": "le",
+   "value": "0.05",
+   "value2": null,
+   "target_column": "p-Value",
+   "aggregate": "count"
+  },
+  "value": 8.0
+ },
+ {
+  "qid": "PMC10682562__table1__diff_col4",
+  "doc_id": "PMC10682562",
+  "question": "What is the difference between the largest and second-largest values under Motility (%) in this multi-page table?",
+  "answer": "4",
+  "plan": {
+   "filter_column": "Motility (%)",
+   "condition": "ge",
+   "value": "52",
+   "value2": null,
+   "target_column": "Motility (%)",
+   "aggregate": "count"
+  },
+  "value": 11.0
+ },
+ {
+  "qid": "PMC10716415__table1__diff_col5",
+  "doc_id": "PMC10716415",
+  "question": "In Case 4, compare the UA (umol/L) values listed in the 'clinical features at first visit' section and in the 'Last follow-up' section of this multi-page table. What is the difference between the larger and the smaller of these two values?",
+  "answer": "72",
+  "plan": {
+   "filter_column": "Case 4",
+   "condition": "eq",
+   "value": "Case 4",
+   "target_column": "UA (umol/L)",
+   "aggregate": "average"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10379174__table3__ratio_col3",
+  "doc_id": "PMC10379174",
+  "question": "In Table 3, how many compounds have a retention time between 14 and 15 minutes?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "Retention Time (min)",
+   "condition": "between",
+   "value": "14",
+   "value2": "15",
+   "target_column": "Retention Time (min)",
+   "aggregate": "count"
+  },
+  "value": 4.0
+ },
+ {
+  "qid": "PMC10558802__table1__ratio_col4",
+  "doc_id": "PMC10558802",
+  "question": "In Table 1, how many proteins have an AveExpr. value below 10.00?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "AveExpr.",
+   "condition": "le",
+   "value": "10.00",
+   "value2": null,
+   "target_column": "AveExpr.",
+   "aggregate": "count"
+  },
+  "value": 3.0
+ },
+ {
+  "qid": "PMC10349269__table1__condition_lookup",
+  "doc_id": "PMC10349269",
+  "question": "In Table 2 (List of included articles), how many of the listed articles were published in 2016?",
+  "answer": "5",
+  "plan": {
+   "filter_column": "Year",
+   "condition": "eq",
+   "value": "2016",
+   "value2": null,
+   "target_column": "Year",
+   "aggregate": "count"
+  },
+  "value": 1.0
+ },
+ {
+  "qid": "PMC10556542__table4__filtered_agg_col2",
+  "doc_id": "PMC10556542",
+  "question": "Across the multi-page table of 'Pre- and post-operative IgE test, Phadiatop test, and CT scan results', what is the sum of IgE Pre-op (KU/L) values that are at least the column average?",
+  "answer": "3583",
+  "plan": {
+   "filter_column": "IgE Pre-op (KU/L)",
+   "condition": "ge",
+   "value": "10",
+   "value2": null,
+   "target_column": "IgE Pre-op (KU/L)",
+   "aggregate": "sum"
+  },
+  "value": 5480.3
+ },
+ {
+  "qid": "PMC10348889_manual_b2e8c1b6",
+  "doc_id": "PMC10348889",
+  "question": "In Table 1, each meeting date spans one or more rows of main issues. Across the whole table, how many meeting dates have more than one main issue listed under them?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "Date",
+   "condition": "contains",
+   "value": "multiple",
+   "target_column": "Main issues discussed by expert body",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10289277__table1__diff_col5",
+  "doc_id": "PMC10289277",
+  "question": "In Table 1, how many of the listed studies were published in 2014?",
+  "answer": "4",
+  "plan": {
+   "filter_column": "Year",
+   "condition": "eq",
+   "value": "2014",
+   "value2": null,
+   "target_column": "Year",
+   "aggregate": "count"
+  },
+  "value": 3.0
+ },
+ {
+  "qid": "PMC10352789__table1__trend_col9",
+  "doc_id": "PMC10352789",
+  "question": "In Table 1, how many of the medication rows have an hPDI P value below 0.05?",
+  "answer": "2",
+  "plan": {
+   "filter_column": "P value",
+   "condition": "le",
+   "value": 0.05,
+   "value2": null,
+   "target_column": "P value",
+   "aggregate": "count"
+  },
+  "value": 5.0
+ },
+ {
+  "qid": "PMC10512758__table2__trend_col10",
+  "doc_id": "PMC10512758",
+  "question": "In Table 2, how many variables have a P-value below 0.05?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "P-value",
+   "condition": "le",
+   "value": "0.05",
+   "value2": null,
+   "target_column": "P-value",
+   "aggregate": "count"
+  },
+  "value": 17.0
+ },
+ {
+  "qid": "PMC10682562__table1__trend_col7",
+  "doc_id": "PMC10682562",
+  "question": "In Table 1, how many of the listed samples (excluding the Average row) have a Total number of sperm below 1000 \u00d710^4/ml?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "Total number of sperm (\u00d7104/ml)",
+   "condition": "le",
+   "value": "1000",
+   "value2": null,
+   "target_column": "No.",
+   "aggregate": "count"
+  },
+  "value": 5.0
+ },
+ {
+  "qid": "PMC10394902__table1__trend_col1",
+  "doc_id": "PMC10394902",
+  "question": "Across both pages of Table 1, what is the sum of the Cluster level (k) values for the entries with a p-value (FWE) of .003?",
+  "answer": "109",
+  "plan": {
+   "filter_column": "p-value (FWE)",
+   "condition": "eq",
+   "value": ".003",
+   "value2": null,
+   "target_column": "Cluster level (k)",
+   "aggregate": "sum"
+  },
+  "value": 5147.0
+ },
+ {
+  "qid": "PMC10443509__table3__trend_col9",
+  "doc_id": "PMC10443509",
+  "question": "In the Appendix (C) data extraction table, what is the total number of participants (the n in the Sample size/characteristics column) across all studies with an Article quality rating of 2?",
+  "answer": "244",
+  "plan": {
+   "filter_column": "Article quality rating",
+   "condition": "eq",
+   "value": "2",
+   "value2": null,
+   "target_column": "Sample size/ characteristics",
+   "aggregate": "sum"
+  },
+  "value": 294.0
+ },
+ {
+  "qid": "PMC10512758__table2__trend_col8",
+  "doc_id": "PMC10512758",
+  "question": "In Table 2, how many subgroup rows have an Obese percentage of 25.0 or higher?",
+  "answer": "9",
+  "plan": {
+   "filter_column": "Percentage",
+   "condition": "ge",
+   "value": "25.0",
+   "value2": null,
+   "target_column": "Percentage",
+   "aggregate": "count"
+  },
+  "value": 36.0
+ },
+ {
+  "qid": "PMC10460241__table2__trend_col2",
+  "doc_id": "PMC10460241",
+  "question": "In Table 2, how many parameters have an FGF23 age 28-40 correlation coefficient below -0.8?",
+  "answer": "4",
+  "plan": {
+   "filter_column": "FGF23 age 28-40",
+   "condition": "le",
+   "value": "-0.8",
+   "value2": null,
+   "target_column": "FGF23 age 28-40",
+   "aggregate": "count"
+  },
+  "value": 1.0
+ },
+ {
+  "qid": "PMC10643335__table1__trend_col2",
+  "doc_id": "PMC10643335",
+  "question": "In Table 1, what is the difference in weeks between the gestation at presentation reported by Jang et al., 2016 [18] and that reported by Huang et al., 2021 [10]?",
+  "answer": "12",
+  "plan": {
+   "filter_column": "Author",
+   "condition": "contains",
+   "value": "Jang et al., 2016",
+   "target_column": "Gestation at presentation",
+   "aggregate": "average"
+  },
+  "value": 28.0
+ },
+ {
+  "qid": "PMC10352789__table1__trend_col5",
+  "doc_id": "PMC10352789",
+  "question": "In Table 1, how many of the medication rows have a PDI P value below 0.5?",
+  "answer": "4",
+  "plan": {
+   "filter_column": "P value",
+   "condition": "le",
+   "value": 0.5,
+   "value2": null,
+   "target_column": "PDI",
+   "aggregate": "count"
+  },
+  "value": 17.0
+ },
+ {
+  "qid": "PMC10690111__table2__outlier_col6",
+  "doc_id": "PMC10690111",
+  "question": "In Table 2, how many patients had a time from onset of Cushing's symptoms to perforation of less than 6 months?",
+  "answer": "13",
+  "plan": {
+   "filter_column": "Time from onset of Cushing's symptoms to perforation (months)",
+   "condition": "le",
+   "value": "6",
+   "value2": null,
+   "target_column": "Time from onset of Cushing's symptoms to perforation (months)",
+   "aggregate": "count"
+  },
+  "value": 13.0
+ },
+ {
+  "qid": "PMC10617980__table1__outlier_col5",
+  "doc_id": "PMC10617980",
+  "question": "In Table 1, how many more cadavers were included in the study by Burley et al. [10] than in the study by Sanchez et al. [29]?",
+  "answer": "13",
+  "plan": {
+   "filter_column": "Author",
+   "condition": "contains",
+   "value": "Burley",
+   "value2": "Sanchez",
+   "target_column": "Sample Size",
+   "aggregate": "sum",
+   "condition2": "contains",
+   "aggregate2": "sum",
+   "operation": "subtract"
+  },
+  "value": 217.0
+ },
+ {
+  "qid": "PMC10465451__table1__outlier_col3",
+  "doc_id": "PMC10465451",
+  "question": "In Table 1, how many more women had heart rate data available than had Glasgow coma scale data available?",
+  "answer": "1431",
+  "plan": {
+   "filter_column": "Women",
+   "condition": "eq",
+   "value": "Women",
+   "target_column": "Women",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC10710866__table1__outlier_col2",
+  "doc_id": "PMC10710866",
+  "question": "In Table 1, how many more studies were included in the meta-analysis by Squitti et al. (33) than in the meta-analysis by Gu et al. (57)?",
+  "answer": "35",
+  "plan": {
+   "filter_column": "Author",
+   "condition": "eq",
+   "value": "Squitti et al.",
+   "target_column": "Results",
+   "aggregate": "count"
+  },
+  "value": 1.0
+ },
+ {
+  "qid": "PMC10378803__table1__outlier_col4",
+  "doc_id": "PMC10378803",
+  "question": "In Table 1, how many GO terms and KEGG pathways have a Log P value below \u221220?",
+  "answer": "12",
+  "plan": {
+   "filter_column": "Log P",
+   "condition": "le",
+   "value": "-20",
+   "value2": null,
+   "target_column": "Category",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC11402483__table1__doc_agg",
+  "doc_id": "PMC11402483",
+  "question": "In Table 1, counting the variables on all of its pages, how many sociodemographic variables were not significantly associated with depression (p-value of 0.05 or higher)?",
+  "answer": "7",
+  "plan": {
+   "filter_column": "p-value",
+   "condition": "ge",
+   "value": "0.05",
+   "value2": null,
+   "target_column": "p-value",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC11779529__table1__doc_agg",
+  "doc_id": "PMC11779529",
+  "question": "In Table 1, for how many tests was the admission (day one) value below the lower limit of the test's reference range?",
+  "answer": "10",
+  "plan": {
+   "filter_column": "Monocytes (%)",
+   "condition": "le",
+   "value": "4.7",
+   "target_column": "Monocytes (%)",
+   "aggregate": "count"
+  },
+  "value": 2.0
+ },
+ {
+  "qid": "PMC12052142__table3__doc_agg",
+  "doc_id": "PMC12052142",
+  "question": "In Table 2, how many more participants work full-time than work in the Community healthcare sector?",
+  "answer": "13",
+  "plan": {
+   "filter_column": "Characteristic",
+   "condition": "eq",
+   "value": "Full-time",
+   "target_column": "N",
+   "aggregate": "sum"
+  },
+  "value": 75.0
+ },
+ {
+  "qid": "PMC10846565__table1__doc_diff",
+  "doc_id": "PMC10846565",
+  "question": "Across the multi-page study descriptor tables, what is the difference between the largest and smallest Sample size values reported?",
+  "answer": "310",
+  "plan": {
+   "filter_column": "Sample size",
+   "condition": "between",
+   "value": "10",
+   "value2": "100",
+   "target_column": "Sample size",
+   "aggregate": "count"
+  },
+  "value": 5.0
+ },
+ {
+  "qid": "PMC11140013__table1__doc_diff",
+  "doc_id": "PMC11140013",
+  "question": "In Table 1, how many of the top 100 cited articles about Peyronie's disease were published in 2013?",
+  "answer": "6",
+  "plan": {
+   "filter_column": "PY",
+   "condition": "eq",
+   "value": "2013",
+   "target_column": "#",
+   "aggregate": "count"
+  },
+  "value": 2.0
+ },
+ {
+  "qid": "PMC11301089__table1__doc_diff",
+  "doc_id": "PMC11301089",
+  "question": "Across all pages of Table 1, considering the Year column, what is the difference between the largest and smallest years reported?",
+  "answer": "23",
+  "plan": {
+   "filter_column": "Year",
+   "condition": "between",
+   "value": "1990",
+   "value2": "2024",
+   "target_column": "Year",
+   "aggregate": "count"
+  },
+  "value": null
+ },
+ {
+  "qid": "PMC11352343__table1__doc_diff",
+  "doc_id": "PMC11352343",
+  "question": "Across all parts of Table 1 in the document, considering the 'Year' column, what is the difference between the largest and smallest years listed?",
+  "answer": "121",
+  "plan": {
+   "filter_column": "Year",
+   "condition": "between",
+   "value": "1990",
+   "value2": "2024",
+   "target_column": "Year",
+   "aggregate": "count"
+  },
+  "value": 19.0
+ },
+ {
+  "qid": "PMC11352768__table1__doc_diff",
+  "doc_id": "PMC11352768",
+  "question": "Looking across the entire Table 1 in the document, what is the difference between the largest and smallest numbers listed in the Participants column for the included studies?",
+  "answer": "45150",
+  "plan": {
+   "filter_column": "Participants",
+   "condition": "between",
+   "value": "10",
+   "value2": "100",
+   "target_column": "Participants",
+   "aggregate": "count"
+  },
+  "value": 4.0
+ },
+ {
+  "qid": "PMC11426954__table1__doc_diff",
+  "doc_id": "PMC11426954",
+  "question": "Considering the Age and gender column across the whole document, what is the difference between the largest and smallest ages reported?",
+  "answer": "67",
+  "plan": {
+   "filter_column": "Age and gender",
+   "condition": "between",
+   "value": "14",
+   "value2": "15",
+   "target_column": "Age and gender",
+   "aggregate": "count"
+  },
+  "value": null
+ }
+]

@@ -81,9 +81,10 @@ merges values across pages, and computes the top-2 difference/ratio: **8/11 (72.
 PDFs downloaded from PMC OA). Generalising to all extreme-value operations (max−second,
 max−min, and ratios) adds 30 questions at 23/30 (76.7%); the unique order-statistic
 family is **23/30 (76.7%)** (the top-2 questions are a subset; duplicate values agree), and
-a paired VLM baseline on 28 of them scores **1/28 (3.6%)**. Filtered/conditional aggregates are only 2/80 (2.5%): numeric conditions and multi-column
-filters are not captured, so abstaining on them is correct and condition induction is the
-next method problem. Row-level cell operations ("row A vs row B in column X") reach 7/46 (15.2%) on the full candidate set (paired VLM 2/36, 5.6%); the first 20 were an
+a paired VLM baseline on 28 of them scores **1/28 (3.6%)**. Filtered/conditional aggregates are 2/80 (2.5%); an explicit condition schema (ge/le/
+between/contains) gives 1/40 (2.5%), so condition parsing alone does not help—table structure
+and row/column extraction are the bottleneck. Abstaining on them is correct; layout-aware
+parsing is the next method problem. Row-level cell operations ("row A vs row B in column X") reach 7/46 (15.2%) on the full candidate set (paired VLM 2/36, 5.6%); the first 20 were an
 easier subset (35%). This uses closed-vocabulary row-ID selection and left-column labels (4/20 free-text matching; 5/20
 with all-cell labels; 6/20 with a top-10 shortlist; 6/20 with automatic label-column
 detection): column grounding works, row grounding is the bottleneck. The failures are structural:
