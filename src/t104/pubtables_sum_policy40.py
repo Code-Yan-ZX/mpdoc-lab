@@ -13,6 +13,13 @@ Question: {q}
 
 Choose the column the question asks about and copy its exact header text.
 Return only JSON: {{"column": <index>, "name": "<exact header text>"}}"""
+SCOPE_PROMPT="""A question asks for a statistic (sum, total, average, count) over a table column.
+Does it refer to ALL values in that column, or only to a FILTERED SUBSET of rows?
+Return "all" for phrasings like "total of all values under X" or "sum of every value in the X column".
+Return "subset" for phrasings like "total of X for the entries whose Y is Z", "published in 2012",
+"among ...", "with ...", "that are ...", "below/above ...".
+Question: {q}
+Return only JSON: {{"scope": "all"|"subset"}}"""
 STOP=set("total value values n no all number column table the of in on for and or to a an is are what how many".split())
 def toks(s): return {w for w in re.findall(r"[a-z0-9]+",s.lower()) if len(w)>1 and w not in STOP}
 def numeric_token(t):
@@ -37,6 +44,18 @@ def main():
     out=[]
     for x in sel:
         q=x['question']; qlow=q.lower()
+        smsg=lp.apply_chat_template([{'role':'user','content':[{'type':'text','text':SCOPE_PROMPT.format(q=q)}]}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
+        sinp=lp(text=smsg,return_tensors='pt').to('cuda:0')
+        with torch.no_grad(): so=lm.generate(**sinp,max_new_tokens=16,do_sample=False)
+        sraw=lp.tokenizer.decode(so[0][sinp['input_ids'].shape[1]:],skip_special_tokens=True)
+        sm=re.search(r'"scope"\s*:\s*"([a-z]+)"',sraw)
+        scope_llm=sm.group(1) if sm else 'all'
+        if scope_llm!='all':
+            out.append({'qid':x['qid'],'doc_id':x['doc_id'],'question':q,'answer':x['answer'],
+                        'pages':x.get('evidence_pages_printed'),'scope_llm':scope_llm,'value':None,
+                        'identity':None,'scope_ok':False,'complete':False,'per_page':[]})
+            print(x['qid'],'scope',scope_llm,'-> abstain',flush=True)
+            continue
         scope_ok=not re.search(r'whose|where |within |section|marked|excluding|only ',qlow)
         pages=[p for p in (x.get('evidence_pages_printed') or []) if isinstance(p,int)]
         path=pdf_path(x['doc_id'])
@@ -56,7 +75,9 @@ def main():
                             if txt: heads.setdefault(ci,[]).append(txt)
                             hboxes.setdefault(ci,[]).append(pymupdf.Rect(c['bbox']))
                     elif cols:
-                        for ri in rws: grid.setdefault(ri,{}).setdefault(ci,[]).append(txt)
+                        for ri in rws:
+                            for ci in cols:
+                                grid.setdefault(ri,{}).setdefault(ci,[]).append(txt)
             hlist=[{'index':ci,'labels':list(dict.fromkeys(v))} for ci,v in sorted(heads.items())]
             msg=lp.apply_chat_template([{'role':'user','content':[{'type':'text','text':PROMPT.format(headers=json.dumps(hlist,ensure_ascii=False),q=q)}]}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
             inp=lp(text=msg,return_tensors='pt').to('cuda:0')
@@ -96,5 +117,5 @@ def main():
                     'per_page':per,'identity':identity,'scope_ok':scope_ok,'complete':complete,
                     'value':val})
         print(x['qid'],'id',identity,'scope',scope_ok,'complete',complete,'sum',val,'gold',x['answer'],flush=True)
-    json.dump(out,open(ROOT/'pubtables_sum_policy40.json','w'),indent=1)
+    json.dump(out,open(ROOT/'pubtables_sum_policy40_scope.json','w'),indent=1)
 if __name__=='__main__': main()
