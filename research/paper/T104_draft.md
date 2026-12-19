@@ -235,7 +235,9 @@ questions and the operation model for the rest; fuzzy label matching is worse (1
 exact labels are best. The annotation fields also mix header rows and label columns, so gold
 structures still require role resolution; an explicit orientation prompt raises the gold
 ceiling only from 15/46 to 16/46. Both the parser and the operation/role model are
-bottlenecks. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
+bottlenecks, and supervision is data-limited (about 50 genuine row-cell questions in the
+annotations), so a learned operation model needs synthetic generation from clean table
+structures. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
 no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 

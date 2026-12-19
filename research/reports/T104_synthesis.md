@@ -98,7 +98,10 @@ and the operation model (plan, label matching, annotation coverage) accounts for
 Fuzzy matching is worse (12/46), so exact labels are best. The annotation's used row/
 column fields mix header rows and label columns, so gold structures still require role
 resolution; both the parser and the operation/role model are bottlenecks. Explicit orientation
-resolution raises the gold ceiling only 15->16/46, so it is real but marginal. Column sums
+resolution raises the gold ceiling only 15->16/46, so it is real but marginal. Supervision
+is data-limited: only ~50 genuine row-cell questions exist in the annotations (32 train),
+with role-noisy used labels, so a learned operation model requires synthetic generation
+from clean structures or a larger annotated set. Column sums
 are 4/20 (paired VLM 0/18) and 4/4 precision on the closed subset. The operation-family hierarchy is order statistics > row-cell ≈ sums.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest

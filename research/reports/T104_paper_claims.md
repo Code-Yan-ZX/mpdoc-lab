@@ -63,7 +63,7 @@ Evidence:
   | operation | accuracy | n | mechanism |
   |---|---:|---:|---|
   | column order statistics (max/second, max/min, ratios) | 76.7% | 30 unique | column grounding reliable, robust to parser noise; paired VLM 3.6% |
-  | row-cell difference/ratio (closed-vocabulary row IDs) | 15.2% (POTATR) / 32.6% (gold exact) / 34.8% (gold + orientation) / 26.1% (gold fuzzy) | 46 | paired VLM 2/36 (5.6%); parser and operation/role model both limit; annotations mix row/column roles |
+  | row-cell difference/ratio (closed-vocabulary row IDs) | 15.2% (POTATR) / 32.6% (gold exact) / 34.8% (gold + orientation) / 26.1% (gold fuzzy) | 46 | paired VLM 2/36 (5.6%); parser and operation/role model both limit; annotations mix row/column roles; only ~50 row-cell questions (data-limited) |
   | exact column sum, no closure | 20% | 20 | paired VLM 0/18; missing rows / wrong columns |
   | filtered aggregate | 2.5% | 80 (1/40 with condition schema) | structural row/column extraction, not condition parsing |
   | exact column sum, closed | 100% precision | 4 answered / 40 | identity + improved LLM scope + per-column agreement; 10% coverage; filtered/grouped aggregates abstained |
