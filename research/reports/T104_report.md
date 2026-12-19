@@ -425,7 +425,8 @@ scope and the per-column token/grid agreement gives:
 |---|---:|---:|---:|---:|
 | no closure | 20 | 4 | 0 | 20.0% |
 | identity + scope | 6 | 4 | 14 | 66.7% |
-| identity + scope + agreement | 4 | 4 | 16 | **100%** |
+| identity + scope + agreement (20 questions) | 4 | 4 | 16 | **100%** |
+| identity + scope + agreement (40 questions) | 4 | 6 | 34 | 66.7% |
 
 Paired VLM on 18 of the same sum questions: **0/18 (0%)**.
 
@@ -436,9 +437,12 @@ PMC10920352 near-misses are essentially unchanged (+1 to +3 values). The missing
 structural (missing rows/cells or many-to-many column assignment), not a resolution artifact:
 the acquisition operator must match the type of missingness.
 
-The policy is sound but conservative: it answers the same four tables that pass every
-check and abstains on all 16 others, including the seven wrong-column sums and the four
-near-misses. This is the same precision/coverage trade-off as the controlled certificate. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
+On a larger 40-question run the policy answers 6 and is correct on 4 (66.7% precision, 15%
+coverage): the two errors are one wrong value/column (210.09 vs 98.13) and one
+**filtered-aggregate scope miss** (646.06 vs 336.76; the question filters rows but the scope
+regex did not catch it). The 20-question 4/4 was a small-sample result. The policy is still
+far more precise than unclosed sums (20%), but scope detection must recognize filtered
+aggregates. This is the same precision/coverage trade-off as the controlled certificate. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
 max(1e-6, 1e-4|gold|)); the standing judge is reported alongside but flips on exact values
 (e.g. 646.06 and 360) because of answer formatting. This is the table analogue of the paper's central claim and defines the next
 experiment: align columns by header per page, detect continuation, and only aggregate when

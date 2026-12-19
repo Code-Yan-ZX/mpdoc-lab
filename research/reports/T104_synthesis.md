@@ -100,10 +100,10 @@ statistics do not. Numeric pilots are scored deterministically, with the standin
 secondary check.
 This is the table analogue of the evidence-completeness thesis and the next method step.
 Count agreement alone is insufficient (20 sums: 11 answered, 4 correct). Adding column
-identity (chosen header tokens must appear in the question) and row-scope checks gives
-6 answered / 4 correct; adding the per-column token/grid agreement gives **4 answered,
-4 correct (100% precision), 16 abstained**. The policy is sound but conservative; coverage
-is the open limit. This mirrors the controlled certificate's precision/coverage trade-off.
+identity and row-scope checks gives 6 answered / 4 correct; adding per-column agreement
+gives 4/4 on 20 questions but only 4/6 (66.7% precision, 15% coverage) on 40, where a
+filtered-aggregate question escapes the scope regex. Closure improves precision over
+unclosed sums (20%) but is not yet sound; scope detection is the next fix. This mirrors the controlled certificate's precision/coverage trade-off.
 
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
 
