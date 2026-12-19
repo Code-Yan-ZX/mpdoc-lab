@@ -63,7 +63,7 @@ Evidence:
   | operation | accuracy | n | mechanism |
   |---|---:|---:|---|
   | column order statistics (max/second, max/min, ratios) | 76.7% | 30 unique | column grounding reliable, robust to parser noise; paired VLM 3.6% |
-  | row-cell difference/ratio (closed-vocabulary row IDs) | 15.2% | 46 | paired VLM 2/36 (5.6%); VLM-grid parser 0/20 (too lossy at low budget) |
+  | row-cell difference/ratio (closed-vocabulary row IDs) | 15.2% | 46 | paired VLM 2/36 (5.6%); VLM-grid parser 0/20 low-budget, 0/8 full-budget; downstream plan/matching fails |
   | exact column sum, no closure | 20% | 20 | paired VLM 0/18; missing rows / wrong columns |
   | filtered aggregate | 2.5% | 80 (1/40 with condition schema) | structural row/column extraction, not condition parsing |
   | exact column sum, closed | 100% precision | 4 answered / 40 | identity + improved LLM scope + per-column agreement; 10% coverage; filtered/grouped aggregates abstained |

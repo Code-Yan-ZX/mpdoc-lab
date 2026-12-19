@@ -91,9 +91,10 @@ detection): column grounding works, row grounding is the bottleneck. The failure
 transposed tables (entities as columns) and labels embedded in middle columns; layout-type
 detection and label-column identification are required. VLM table transcription yields
 clean grids at full budget but is too slow (~3-10 min/question); the optimized 900 px/700
-token version is too lossy and answers 0/20 row-cell questions (POTATR: 7/20). A dedicated
-optimized parser (MinerU or tuned VLM) is required; this is the next parser step, not a
-measured improvement. Column sums
+token version is too lossy and answers 0/20 row-cell questions (POTATR: 7/20). The full-budget version is also 0/8 on a subset, so the failure is downstream planning and
+row matching, not only transcription. The naive VLM-parser path is closed for row-cell
+operations; a dedicated parser plus a table-operation model (or gold structures) is a new
+project. Column sums
 are 4/20 (paired VLM 0/18) and 4/4 precision on the closed subset. The operation-family hierarchy is order statistics > row-cell ≈ sums.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest
