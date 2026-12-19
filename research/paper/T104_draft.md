@@ -229,9 +229,9 @@ B in column X") reach **7/46 (15.2%)** on the full candidate set (the first 20 w
 column sums reach **4/20 (20%)**, paired reader 0/18 (0%). A closure certificate over column
 identity, row scope, and per-column token/grid agreement, with an improved LLM scope prompt,
 answers 4/40 and is correct on all 4 (**100% precision, 10% coverage**), abstaining on 36. A VLM table-transcription alternative produces clean grids but both the low-budget (0/20)
-and full-budget (0/8) compilers fail on row-cell questions: the bottleneck is downstream
-operation planning and row matching, not only transcription. A dedicated table parser plus
-a table-operation model is required. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
+and full-budget (0/8) compilers fail on row-cell questions. With gold annotated cells the
+same plan answers 15/46 (32.6%) versus 7/46 for POTATR: parsing accounts for about eight
+questions and the operation model for the rest. Both are bottlenecks. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
 no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
