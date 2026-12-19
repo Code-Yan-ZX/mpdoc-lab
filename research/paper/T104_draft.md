@@ -228,8 +228,10 @@ B in column X") reach **7/46 (15.2%)** on the full candidate set (the first 20 w
 (5.6%). Exact
 column sums reach **4/20 (20%)**, paired reader 0/18 (0%). A closure certificate over column
 identity, row scope, and per-column token/grid agreement, with an improved LLM scope prompt,
-answers 4/40 and is correct on all 4 (**100% precision, 10% coverage**), abstaining on 36. Higher-resolution re-parsing (200 dpi)
-recovers a few cells but closes no sum: the missing evidence is structural, and the
+answers 4/40 and is correct on all 4 (**100% precision, 10% coverage**), abstaining on 36. A VLM table-transcription alternative is promising at full budget but too slow, and its
+optimized low-budget version is too lossy (0/20 row-cell questions); a dedicated table
+parser is required. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
+no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
 Filtered/conditional aggregates are 2/80 (2.5%), and an explicit condition schema does not

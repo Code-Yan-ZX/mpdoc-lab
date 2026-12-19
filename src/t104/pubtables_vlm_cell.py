@@ -18,7 +18,7 @@ Return JSON: {{"column": "<exact header>", "row_a": "<exact row label>", "row_b"
 STOP=set("the a an of in on for to and or is are was were what which how many much total all value values".split())
 def toks(s): return {w for w in re.findall(r"[a-z0-9]+",str(s).lower()) if len(w)>1 and w not in STOP}
 def main():
-    rows=json.load(open(ROOT/'pubtables_cell_full.json'))
+    rows=json.load(open(ROOT/'pubtables_cell_full.json'))[:20]
     print('questions',len(rows),flush=True)
     from transformers import AutoModelForImageTextToText, AutoProcessor
     m=AutoModelForImageTextToText.from_pretrained(MODEL,torch_dtype=torch.bfloat16,device_map='cuda:0')
@@ -30,10 +30,10 @@ def main():
         if key in cache: return cache[key]
         path=PNG/doc/f'page_{page:04d}.png'
         if not path.exists(): return None
-        img=resize(Image.open(path).convert('RGB'),1100)
+        img=resize(Image.open(path).convert('RGB'),900)
         msg=p.apply_chat_template([{'role':'user','content':[{'type':'image','image':img},{'type':'text','text':TRANSCRIBE}]}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
         inp=p(text=[msg],images=[img],return_tensors='pt').to('cuda:0')
-        with torch.no_grad(): o=m.generate(**inp,max_new_tokens=1500,do_sample=False)
+        with torch.no_grad(): o=m.generate(**inp,max_new_tokens=700,do_sample=False)
         raw=p.tokenizer.decode(o[0][inp['input_ids'].shape[1]:],skip_special_tokens=True)
         mm=re.search(r'\{.*\}',raw,re.S); parsed=None
         if mm:
@@ -87,5 +87,5 @@ def main():
                     value=(a/b if b else None) if plan.get('op')=='ratio' else a-b
         out.append({**r,'value':value,'stage':'vlm_grid','plan':plan,'headers':headers})
         print(r['qid'],'->',value,'gold',r['answer'],flush=True)
-    json.dump(out,open(ROOT/'pubtables_vlm_cell.json','w'),indent=1,ensure_ascii=False)
+    json.dump(out,open(ROOT/'pubtables_vlm_cell20.json','w'),indent=1,ensure_ascii=False)
 if __name__=='__main__': main()
