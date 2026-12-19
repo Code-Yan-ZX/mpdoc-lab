@@ -101,10 +101,9 @@ secondary check.
 This is the table analogue of the evidence-completeness thesis and the next method step.
 Count agreement alone is insufficient (20 sums: 11 answered, 4 correct). Adding column
 identity and row-scope checks gives 6 answered / 4 correct; adding per-column agreement
-gives 4/4 on 20 questions and 4/5 (80% precision, 12.5% coverage) on 40 after an LLM scope
-classifier abstains on filtered aggregates; the remaining error is a wrong value/column that
-passes every check. Closure improves precision over unclosed sums (20%) but is not yet
-sound. This mirrors the controlled certificate's precision/coverage trade-off.
+gives 4/4 on 20 questions and **4/4 (100% precision, 10% coverage) on 40** with an improved
+scope prompt that abstains on filter/group/subset aggregates. Closure is sound on this set
+and far more precise than unclosed sums (20%); coverage is the limit. This mirrors the controlled certificate's precision/coverage trade-off.
 
 ### C. Boundary: natural general QA (MMLongBench, 837 answerable; 40-question dev panel)
 

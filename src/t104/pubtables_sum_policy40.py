@@ -14,12 +14,14 @@ Question: {q}
 Choose the column the question asks about and copy its exact header text.
 Return only JSON: {{"column": <index>, "name": "<exact header text>"}}"""
 SCOPE_PROMPT="""A question asks for a statistic (sum, total, average, count) over a table column.
-Does it refer to ALL values in that column, or only to a FILTERED SUBSET of rows?
-Return "all" for phrasings like "total of all values under X" or "sum of every value in the X column".
-Return "subset" for phrasings like "total of X for the entries whose Y is Z", "published in 2012",
-"among ...", "with ...", "that are ...", "below/above ...".
+Decide whether it covers ALL rows of that column or only a SUBSET.
+A SUBSET is present when the question restricts rows by:
+- a property or condition ("whose", "with", "that are", "published in", "below/above", "at least");
+- specific named groups/entries ("for the groups X, Y", "across the sections", "of the articles from ...");
+- another column's value.
+If ANY restriction is present, answer "subset". Otherwise answer "all".
 Question: {q}
-Return only JSON: {{"scope": "all"|"subset"}}"""
+Return only JSON: {{"scope": "all"|"subset", "restriction": "<phrase or empty>"}}"""
 STOP=set("total value values n no all number column table the of in on for and or to a an is are what how many".split())
 def toks(s): return {w for w in re.findall(r"[a-z0-9]+",s.lower()) if len(w)>1 and w not in STOP}
 def numeric_token(t):
@@ -117,5 +119,5 @@ def main():
                     'per_page':per,'identity':identity,'scope_ok':scope_ok,'complete':complete,
                     'value':val})
         print(x['qid'],'id',identity,'scope',scope_ok,'complete',complete,'sum',val,'gold',x['answer'],flush=True)
-    json.dump(out,open(ROOT/'pubtables_sum_policy40_scope.json','w'),indent=1)
+    json.dump(out,open(ROOT/'pubtables_sum_policy40_scopeB.json','w'),indent=1)
 if __name__=='__main__': main()

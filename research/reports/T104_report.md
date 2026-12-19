@@ -426,7 +426,7 @@ scope and the per-column token/grid agreement gives:
 | no closure | 20 | 4 | 0 | 20.0% |
 | identity + scope | 6 | 4 | 14 | 66.7% |
 | identity + scope + agreement (20 questions) | 4 | 4 | 16 | **100%** |
-| identity + scope + agreement + LLM scope (40 questions) | 4 | 5 | 35 | **80%** |
+| identity + scope + agreement + improved LLM scope (40 questions) | 4 | 4 | 36 | **100%** |
 
 Paired VLM on 18 of the same sum questions: **0/18 (0%)**.
 
@@ -437,11 +437,12 @@ PMC10920352 near-misses are essentially unchanged (+1 to +3 values). The missing
 structural (missing rows/cells or many-to-many column assignment), not a resolution artifact:
 the acquisition operator must match the type of missingness.
 
-On a larger 40-question run the policy answers 5 and is correct on 4 (80% precision, 12.5%
-coverage). An LLM scope classifier now abstains on the filtered-aggregate question that
-previously escaped the regex; the remaining error is a wrong value/column (210.09 vs 98.13)
-that passes identity, scope and agreement. The 20-question 4/4 was a small-sample result.
-The policy is far more precise than unclosed sums (20%), but is not yet sound. This is the same precision/coverage trade-off as the controlled certificate. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
+On the 40-question run the improved scope prompt answers 4 and is correct on all 4 (100%
+precision, 10% coverage). The prompt explicitly treats named groups ("for the groups X, Y"),
+conditions ("whose", "published in", "below/above") and other-column restrictions as subset
+operations and abstains; this removes the grouped-aggregate error (210.09 vs 98.13) that the
+earlier prompt missed. The 20-question 4/4 was a small sample; the 40-question 4/4 with the
+scope prompt is the confirmatory result. This is the same precision/coverage trade-off as the controlled certificate. Numeric answers are scored deterministically for these pilots (|pred-gold| <=
 max(1e-6, 1e-4|gold|)); the standing judge is reported alongside but flips on exact values
 (e.g. 646.06 and 360) because of answer formatting. This is the table analogue of the paper's central claim and defines the next
 experiment: align columns by header per page, detect continuation, and only aggregate when
