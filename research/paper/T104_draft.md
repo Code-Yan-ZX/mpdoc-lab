@@ -209,8 +209,8 @@ Paired with the reader on the same 15 judgeable development questions: compiler 
 (93.3%), reader top-2 1/15 (6.7%), top-6 2/15 (13.3%). The **schema ablation** is decisive:
 the same reader on the same pages with the exact operand labels and computation reaches
 20/21 (95.2%). The missing ingredient is the obligation schema, not perception or retrieval.
-A pre-registered held-out set of four unseen questions is 4/4, and the fully automatic
-pipeline reproduces it.
+A pre-registered held-out set of four unseen questions is 4/4; the paired VLM on the same
+four questions with gold pages is 0/4.
 
 ## 7. Natural study 2: PubTables-QA
 

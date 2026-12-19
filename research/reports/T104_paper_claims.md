@@ -53,7 +53,8 @@ Evidence (`controlled_acquire.py`, `controlled_acquire_fresh.py`):
 controlled testbed.
 
 Evidence:
-- Financial: 24/25 (96%) vs VLM top-2/top-6 6.7%/13.3% and gold-page VLM 9.5%
+- Financial: 24/25 (96%) vs VLM top-2/top-6 6.7%/13.3%, gold-page VLM 9.5%, and on the
+  four pre-registered held-out questions 4/4 vs paired VLM 0/4
   (`fin_auto_dev_gpt6luna.jsonl`, `fin_template_holdout_gpt6luna.jsonl`, `fin_base*_gpt6luna.jsonl`).
 - PubTables-QA: order-statistic family 23/30 (76.7%) on the full 362-document set (top-2
   is a subset; unique union), paired VLM on gold pages 1/28 (3.6%)
