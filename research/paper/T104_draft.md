@@ -292,8 +292,18 @@ agreement) but not missing rows, so coverage, not precision, is the current limi
   operations). The compiler is automatic in selection and grounding, but not in library
   induction. A learned compiler is the main open method problem: free-form compilation is
   8/21, and constrained compilation is 24/25, so the constraint is doing the work.
-- Natural samples are modest (25 financial; 30 order-statistic; 20 row-cell; 20 sums). The
-  full 2,086-question benchmark is available and partially used; scaling is next.
+- Natural samples are modest (25 financial; 30 unique order-statistic; 46 row-cell; 40
+  sums; 80 filtered). The full 2,086-question benchmark is available and partially used;
+  scaling is next.
+- Row-cell operations are jointly limited by parsing and by the operation/role model. With
+  gold annotated cells the same plan reaches 15/46 (32.6%) versus 7/46 for POTATR; fuzzy
+  matching (12/46) and explicit orientation resolution (16/46) do not close the gap. The
+  annotations also mix row and column roles and contain only about 50 genuine row-cell
+  questions, so a learned operation model requires synthetic generation from clean table
+  structures or a larger annotated set.
+- Naive VLM table transcription is not a drop-in parser: full-budget transcription is
+  promising but costs minutes per page, and the low-budget version answers 0/20 row-cell
+  questions. A dedicated optimized parser (e.g. MinerU) is required.
 - PubTables pilots use gold evidence pages; the financial compiler locates statement pages
   by title, so acquisition is tested there but not at scale on tables.
 - The judge is noisy on exact numerics; deterministic scoring is primary for numeric tasks
