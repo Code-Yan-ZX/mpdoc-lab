@@ -26,7 +26,7 @@ from 9.5% to 95.2%, identifying the schema—not perception—as the lever. On P
 column order-statistic obligations answer 23/30 unique questions (76.7%) versus 3.6% for
 the paired reader; row-level and complete-column operations remain coverage-limited, and a
 closure certificate converts wrong sums into sound abstentions (100% precision on the
-answered subset). We argue that evidence completeness should be treated as a typed,
+answered subset at 10% coverage). We argue that evidence completeness should be treated as a typed,
 verifiable property of an evidence set, and that acquisition should be triggered by an
 unmet obligation rather than by relevance or confidence.
 
@@ -77,8 +77,8 @@ We evaluate the criterion in three settings chosen to separate mechanism from do
    Giving the reader the schema raises it to 20/21. The schema is the lever.
 3. **Independent PubTables-QA (362 documents).** Column order-statistic obligations answer
    23/30 unique questions (76.7%) versus 1/28 (3.6%) for the paired reader. Row-level cell
-   operations reach 7/20 (35% vs 5.9%), and complete-column sums are 4/20 (20% vs 0%), but a
-   closure certificate makes the answered sum subset 4/4 correct (100% precision).
+   operations reach 7/46 (15.2% vs 2/36, 5.6%), and complete-column sums are 4/20 (20% vs 0%);
+   a closure certificate answers 4/40 with 100% precision at 10% coverage.
 
 A fourth study marks the boundary. When missingness is only semantic—no typed artifact can
 name it—zero-shot localisation lands exactly at the next-ranked-page baseline (12/24), a
@@ -227,8 +227,8 @@ B in column X") reach **7/46 (15.2%)** on the full candidate set (the first 20 w
 35%) with closed-vocabulary row-ID selection and left-column labels; paired reader 2/36
 (5.6%). Exact
 column sums reach **4/20 (20%)**, paired reader 0/18 (0%). A closure certificate over column
-identity, row scope, and per-column token/grid agreement makes the answered sum subset
-**4/4 (100% precision)** while abstaining on 16. Higher-resolution re-parsing (200 dpi)
+identity, row scope, and per-column token/grid agreement, with an improved LLM scope prompt,
+answers 4/40 and is correct on all 4 (**100% precision, 10% coverage**), abstaining on 36. Higher-resolution re-parsing (200 dpi)
 recovers a few cells but closes no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.
 
