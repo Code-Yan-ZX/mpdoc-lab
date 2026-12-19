@@ -233,7 +233,8 @@ and full-budget (0/8) compilers fail on row-cell questions. With gold annotated 
 same plan answers 15/46 (32.6%) versus 7/46 for POTATR: parsing accounts for about eight
 questions and the operation model for the rest; fuzzy label matching is worse (12/46), so
 exact labels are best. The annotation fields also mix header rows and label columns, so gold
-structures still require role resolution. Both the parser and the operation/role model are
+structures still require role resolution; an explicit orientation prompt raises the gold
+ceiling only from 15/46 to 16/46. Both the parser and the operation/role model are
 bottlenecks. Higher-resolution re-parsing (200 dpi) recovers a few cells but closes
 no sum: the missing evidence is structural, and the
 acquisition operator must match the type of missingness.

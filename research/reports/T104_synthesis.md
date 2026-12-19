@@ -97,7 +97,8 @@ same plan answers 15/46 (32.6%) versus 7/46 for POTATR: parsing accounts for ~8 
 and the operation model (plan, label matching, annotation coverage) accounts for the rest.
 Fuzzy matching is worse (12/46), so exact labels are best. The annotation's used row/
 column fields mix header rows and label columns, so gold structures still require role
-resolution; both the parser and the operation/role model are bottlenecks. Column sums
+resolution; both the parser and the operation/role model are bottlenecks. Explicit orientation
+resolution raises the gold ceiling only 15->16/46, so it is real but marginal. Column sums
 are 4/20 (paired VLM 0/18) and 4/4 precision on the closed subset. The operation-family hierarchy is order statistics > row-cell ≈ sums.
 Failures: one value-grid error and one cross-page split where only one page's values were
 recovered. This is an independent natural task with a large advantage and is the strongest
