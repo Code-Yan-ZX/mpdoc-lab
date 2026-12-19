@@ -172,3 +172,19 @@ separately by the T017 runtime and independent audit records.
   --base_url https://llm-api.net/v1 --add_notanswerable`.
 - A local Qwen3.5-9B pilot judge agrees with gpt-6-luna on only 73% of 30 historical
   T008 predictions and is systematically stricter; do not use it for reported numbers.
+
+## T104 env state (2026-12-19)
+
+- Working env: `/home/yzx/doct/artifacts/T061/env` (Python 3.12, torch 2.5.1+cu121,
+  torchvision 0.20.1+cu121, transformers 5.3.0, huggingface_hub 1.3.0, peft 0.22.0).
+  `import torch, torchvision, transformers, peft` verified.
+- A `pip install mineru-vl-utils[transformers]` attempt upgraded torch to 2.6.0 and
+  huggingface_hub to 2.8.0, breaking torchvision/transformers. Restored:
+  `huggingface_hub==1.3.0` and `torch==2.5.1+cu121` (pytorch cu121 index); removed stale
+  `~orch` and `torch-2.6.0.dist-info`.
+- MinerU2.5 package is installed with `--no-deps` (`mineru_vl_utils` 2.1.0), but its
+  transformers extra requires torch>=2.6.0 and transformers>=5.10.1, which is incompatible
+  with this env. Running MinerU requires a **separate environment** (torch 2.6 +
+  transformers 5.10 + torchvision 0.21); do not upgrade the T061 env in place.
+- Disk: /DataDisk2 has ~25 GB free; a separate MinerU env (~8–10 GB) is feasible but must
+  be created deliberately.
