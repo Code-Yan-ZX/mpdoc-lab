@@ -127,6 +127,7 @@ If a task has an `*_AMENDMENT_brain.md` file, it overrides the original spec whe
 
 | id | title | depends_on | state | gpus | note |
 |---|---|---|---|---|---|
+| T105 | 证据影响力计算：不知内容时哪些证据会改变答案（user-directed长期Goal） | T104 | RUNNING | 无GPU（E1–E5完成） | 预注册 `protocols/T105_evidence_influence.md`。E1 受控删除（5,397 数值列，完美绑定）：答案改变率精确服从 `1-(1-r)^k`，k=lookup 1.00 / diff 2.00 / max 0.80 / sum 26.7；即完美绑定下行/单元格操作对值缺失最稳健，否定“值敏感性解释自然层级”。E1b 证书：sound 覆盖 .410；风险证书 δ=.2 覆盖 .502（风险 .026），order stats max .262→.710，sums 无增益（.265→.270）；op-blind 证书在 δ=.5 风险 .222，操作代数必需。E2 绑定（值完整）：词表唯一时绑定唯一率 1.000；隐藏行标签只摧毁 lookup/diff/ratio/compare（.02），max/sum 不变；diff 答案集 22.8→506.7。E4 获取：influence-greedy 对支持局部操作达 oracle（lookup .10 vs random .24；diff .19 vs .43），对 max 仅 .21 vs oracle .08（真最大值所在块 AUC .519），sums 闭合成本不可约。E5 区间：α=.1 总覆盖 .901，max 宽度 .18 scale、sum 宽度 1.14（sum 欠覆盖 .856）。结论：操作层级由「绑定成本×证书成本」解释；方法按影响可辨识性分四区。见 `reports/T105_report.md`。 |
 | T103 | 四框 IoU 阈值敏感性（user-directed长期Goal） | T100 | DONE | 无GPU | train token 在 IoU 0.3/0.5/0.7 下 base/repair = 431/446、431/446、430/445；fresh 重跑冻结修复均为 105/108；两队列均15/3胜0负，结论不依赖0.5。见 reports/T103_report.md。 |
 | T101 | 金标边注入：覆盖还是排序（user-directed长期Goal） | T100 | DONE | 无GPU | 21 train 失败：仅加金标列头修复13/21（重印7/7），仅数值1（PMC11870438），两者14/21；剩余7为错行/列投影/表归属。直接支持覆盖而非排序。见 reports/T101_report.md。 |
 | T100 | 可辨识性测量更正（保留全部列头边）（user-directed长期Goal） | T091 | DONE | 无GPU | 0.15/行前：完整对应唯一110/452（旧192），多解324，无候选18；严格率唯一99.1%/多解99.4%/无候选0%。阈值0.05/0.30 与无行前先验结论一致。证书风险更正13/443=2.93%（12覆盖+1早停）。T091 old numbers superseded。见 reports/T100_report.md。 |
