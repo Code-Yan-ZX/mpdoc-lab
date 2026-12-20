@@ -35,7 +35,7 @@ intervals cover 90.1% of numeric answers
 overall and, after conditioning on the observed missing count and fraction, 88–95% even at
 the highest deletion rate. The learned role model is not the natural bottleneck: on the 20
 row-cell questions with a clean gold operation it selects all roles in 13/20 exactly and
-15/20 tolerantly, and with a clean cell interface it reaches the 15/46 gold-cell ceiling;
+15/20 tolerantly, and with the gold cell annotation it reaches the 15/46 gold-cell ceiling;
 the parsed grid interface is what falls to 6/46.
 When missingness is only semantic, no tested device beats retrieval order; an answer-set
 stability test across k=1,2,3,6 also fails (stable answers are 30% correct, the same as
@@ -102,7 +102,7 @@ Contributions:
 4. Mechanism evidence that row-cell failures are binding failures, that unconditional
    acquisition harms through binding competition, that the pivotal block of an order
    statistic is only partially identifiable, and that a learned role model reaches the
-   gold-cell ceiling once the cell interface is clean.
+   gold-cell ceiling once given the gold cell annotation.
 5. Natural evidence on financial statements and PubTables-QA with document-clustered
    intervals and a transparent family-denominator audit, plus negative boundaries on general
    semantic missingness, answer-set stability, and algebraic constraints.
@@ -547,6 +547,9 @@ is not only a diagnostic.
 | E9 harm | `python -m src.t105.e9_harm --limit 4000 --max-tables 1400` | `e9_harm_summary.json` |
 | E13 constraints | `python -m src.t105.e13_structure` | `e13_structure.json` |
 | E14 stability | `python -m src.t105.e14_answer_stability` | `e14_answer_stability.json` |
+| E16 law boundary | `python -m src.t105.e16_law_falsification` | `e16_law_falsification.json` |
+| E17 sum scaling | `python -m src.t105.e17_sum_scale --parse`; `--force-llm` | `e17_sum_scale_summary.json` |
+| E19 native reader | `python -m src.t105.e19_native_cell` | `e19_native_cell_summary.json` |
 | natural stats/paired | `python -m src.t105.natural_stats`; `natural_paired`; `natural_denominators` | `natural_*.json` |
 
 Controlled: `research/results/T105/` (`e1_summary.json`, `e1_certificate.json`,
