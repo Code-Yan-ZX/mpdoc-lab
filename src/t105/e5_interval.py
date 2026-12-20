@@ -90,6 +90,9 @@ def collect(limit=None, min_values=8):
                             "miss": 1.0 - len(observed) / len(inst.values),
                             "obs": None, "gold": float(query.gold), "exact": 0,
                             "support_ok": all(r in observed for r in query.support),
+                            "scale": max(1.0, abs(float(query.gold))),
+                            "n_missing": len(inst.values) - len(observed),
+                            "n_full": len(inst.values),
                         })
                         continue
                     obs_vals = list(observed.values())
@@ -104,6 +107,8 @@ def collect(limit=None, min_values=8):
                         "exact": int(same_answer(answer, query.gold)),
                         "support_ok": all(r in observed for r in query.support),
                         "scale": scale,
+                        "n_missing": len(inst.values) - len(observed),
+                        "n_full": len(inst.values),
                     })
         if n_inst % 1000 == 0:
             print(f"interval instances={n_inst} elapsed={time.time()-started:.1f}s", flush=True)

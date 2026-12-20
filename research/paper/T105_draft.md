@@ -250,9 +250,10 @@ Split-conformal intervals at α=.1 cover 90.1% of 138,932 numeric answers overal
 one-sided intervals require every dev error to share a sign). Widths are operation-dependent:
 max/mean ~.17–.18 of the observed value scale, sums 1.14 (2.32 under the strict two-sided
 rule). Point exactness is .344; intervals turn the remainder into calibrated uncertainty.
-Coverage is not exchangeable across missingness rates: at r=.05–.1 it is .97–1.0, at r=.5 it
-is .63 for sums and .77 for max. A rate-conditional calibration is required before deploying
-intervals at high missingness.
+Coverage is not exchangeable across missingness rates: pooled intervals fall to .63 (sum)
+and .77 (max) at r=.5. Conditioning the quantile on the observed missing count and fraction
+(two-dimensional Mondrian) raises r=.5 coverage to .88–.95 for every operation, at the cost
+of wider max/mean intervals; sum and count intervals actually narrow.
 
 ### 5.6 Harm
 
@@ -305,7 +306,8 @@ and general-table sums still need closure or intervals.
 
 Limitations: controlled deletion is cell-level and the executor is perfect; natural
 missingness is page-level and parser-corrupted. Natural samples are modest (25 financial,
-30 order-statistic, 46 row-cell, 40 sums). E5 sum coverage is .856 vs .90. E7's AUC .649 is
+30 order-statistic, 46 row-cell, 40 sums). E5's pooled sum coverage is .894 under strict signs; the two-dimensional calibration is
+needed at high missingness. E7's AUC .649 is
 partial identifiability on synthetic deletion, not a guarantee. The compiler for arbitrary
 natural questions is still template-based. A direct end-to-end AIRA run on a natural
 benchmark and a learned counterfactual-influence model are the next steps.

@@ -74,13 +74,18 @@ lookup/diff/ratio 1.00, compare .28; unique row 0.00. Command:
 
 ## Claim 6 — Calibrated intervals replace abstention
 
-**Claim.** Split-conformal intervals conditioned on operation and missing fraction achieve
-~90% coverage for all numeric operations (overall .901, n=138,932). Width is
-operation-dependent: max/mean intervals are ~.17–.18 of the observed scale; sums are ~1.14.
-Point exactness is .344 overall; intervals turn the remaining answers into calibrated
-uncertainty. Sums under-cover by 4.4 points (.856), reported as a limitation.
+**Claim.** Split-conformal intervals conditioned on operation and missingness achieve ~90%
+coverage for all numeric operations. Pooled by operation: overall .901 (n=138,932),
+max .901, sum .894 under strict signs (sum .856 with the original one-sided rule). Coverage
+is rate-dependent (.63 sum / .77 max at r=.5). A two-dimensional Mondrian calibration on the
+observed missing count × missing fraction raises r=.5 coverage to .88–.95 for every
+operation and overall coverage to .909–.979; the cost is wider max/mean intervals (.184 →
+.354 for max), while sum/count intervals narrow. Point exactness is .344; intervals turn the
+remaining answers into calibrated uncertainty.
 
-Evidence: `e5_interval.json`. Command: `python -m src.t105.e5_interval`.
+Evidence: `e5_interval.json`, `e5_interval_strict.json`, `e5b_rate_calibration.json`.
+Commands: `python -m src.t105.e5_interval`; `python -m src.t105.e5_interval --strict-sign`;
+`python -m src.t105.e5b_rate_calibration`.
 
 ## Claim 7 — A binding policy decides what to acquire and when to stop
 

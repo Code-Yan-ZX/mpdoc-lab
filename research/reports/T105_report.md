@@ -294,10 +294,26 @@ operation except sums, which under-cover by 4.4 points (.856); this is flagged, 
 one-sided interval raises sum coverage to .894 and overall coverage to .906; the sum
 interval becomes two-sided and doubles in width (1.14 → 2.32 observed-scale units). Coverage
 is rate-dependent even after this fix: at r=.05–.1 it is .97–1.0, but at r=.5 it is .63 for
-sums and .77 for max. A calibration that conditions on the missing count/rate, rather than
-a coarse missing-fraction bin, is required before deploying intervals at high missingness.
-Command: `python -m src.t105.e5_interval --strict-sign --out
-research/results/T105/e5_interval_strict.json`.
+sums and .77 for max. Conditioning the conformal quantile on the **observed missing count and missing fraction**
+(a two-dimensional Mondrian calibration, with fallbacks) fixes this:
+
+| operation | pooled cov | 2-D cov | pooled width | 2-D width | r=.5 coverage pooled → 2-D |
+|---|---:|---:|---:|---:|---:|
+| max | .901 | .922 | .184 | .354 | .77 → .89 |
+| top2diff | .908 | .915 | .628 | .605 | .79 → .90 |
+| sum | .894 | .909 | 2.322 | 1.795 | .63 → .88 |
+| mean | .898 | .910 | .168 | .175 | .74 → .88 |
+| count | .921 | .979 | 17.0 | 9.64 | .76 → .95 |
+| filtered count | .923 | .957 | 8.0 | 4.97 | .78 → .91 |
+| filtered mean | .898 | .909 | .200 | .215 | .76 → .89 |
+
+Every operation now has ≥.88 coverage at every deletion rate. The cost is a wider interval
+for order statistics and means (max .184 → .354), while sums and counts become narrower
+because the 2-D bins avoid the conservative global quantile. Commands:
+`python -m src.t105.e5_interval --strict-sign --out
+research/results/T105/e5_interval_strict.json`;
+`python -m src.t105.e5b_rate_calibration`. Outputs: `e5_interval_strict.json`,
+`e5b_rate_calibration.json`.
 
 **Interpretation.** Calibrated intervals convert abstention into usable uncertainty: max
 answers are correct within a ~18%-of-scale interval for ~all cases, while sums remain wide
