@@ -127,7 +127,10 @@ unanimous 3-of-3 answers 12/46 at 83.3%. A learned certificate over agreement fe
 predicts correctness with leave-one-document-out AUC .8705 and reaches 84.6% at 28%
 coverage. Adding a higher-resolution 8B view (900 px) gives the best single reader (25/46,
 54.3%); 3-of-4 agreement answers 19/46 at 89.5% precision and 2-of-4 answers 36/46 at 72.2%.
-Evidence: `e24_consensus.json`, `e28_learned_certificate.json`, `e31_consensus4.json`. T104's 13/46 (28.3%) learned
+Evidence: `e24_consensus.json`, `e28_learned_certificate.json`,
+`e31_consensus4.json`. A sequential policy (two 3B views, then 8B-900 on disagreement, then
+8B-700 if still split) matches the all-four plurality (78.3% coverage, 72.2% precision) with
+3.09 instead of 4 views. Evidence: `e32_sequential.json`. T104's 13/46 (28.3%) learned
 transfer is value accuracy through the parsed grid, not selection accuracy: on the 20
 questions with a clean gold operation the learned model selects all roles exactly in 13/20
 (65%) and tolerantly in 15/20 (75%), and with the gold cell interface it reaches the 15/46

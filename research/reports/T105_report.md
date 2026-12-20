@@ -904,6 +904,27 @@ Command: `python -m src.t105.e21_vlm_images --crop-table --model Qwen3-VL-8B-Ins
 --max-width 900 --out e21_vlm_crop_8b900`; `python -m src.t105.e31_consensus4`. Outputs:
 `e21_vlm_crop_8b900.json`, `e31_consensus4.json`.
 
+### E32 — sequential, cost-aware view acquisition
+
+Views are acquired in a chosen order and the policy stops as soon as a unique majority
+agrees. `seq_a` starts with the two 3B views, adds 8B-900 on disagreement, and adds 8B-700 if
+still split.
+
+| policy | coverage | precision | mean views |
+|---|---:|---:|---:|
+| 3B full + 3B crop only | .370 | .765 | 2.00 |
+| **seq_a / seq_b** | **.783** | **.722** | **3.09** |
+| all 4 views, plurality (2-of-4) | .783 | .722 | 4.00 |
+| all 4 views, majority (3-of-4) | .413 | .895 | 4.00 |
+
+The sequential policy matches the all-four-view plurality exactly (78.3% coverage, 72.2%
+precision) while acquiring **3.09 instead of 4 views** (−23%). It answers after two views on
+the 17 agreeing questions, then spends views only on disagreement. This is a natural
+cost-aware acquisition rule: acquire more only when the current views disagree, and stop
+when a unique majority is reached.
+
+Command: `python -m src.t105.e32_sequential`. Output: `e32_sequential.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

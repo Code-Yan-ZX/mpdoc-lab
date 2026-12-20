@@ -537,6 +537,14 @@ crop at 900 px) is the best single reader (**25/46, 54.3%**). A 3-of-4 majority 
 **19/46 (41.3% coverage) at 89.5% precision**; 2-of-4 plurality answers 36/46 (78.3%) at
 72.2%. Acquiring the higher-resolution view expands the coverage–precision frontier.
 
+**Sequential, cost-aware acquisition (E32).** Views are acquired in order and the policy
+stops at a unique majority: start with the two 3B views, add 8B-900 on disagreement, add
+8B-700 if still split. This matches the all-four-view plurality exactly (78.3% coverage,
+72.2% precision) while acquiring **3.09 instead of 4 views** (−23%); it answers after two
+views on the 17 agreeing questions and spends views only on disagreement. This is the
+natural "what/how/when to acquire" rule: acquire more only when the current views disagree,
+and stop when a unique majority is reached.
+
 ![Four-view consensus](figures/fig8_consensus4.png)
 
 *Figure 8. Resolution-guided four-view frontier. The 3-of-4 rule gives the best precision at
