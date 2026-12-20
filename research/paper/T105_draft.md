@@ -298,6 +298,11 @@ identifiability explains whether the system can act on it. The two are independe
 operations are the least sensitive to value loss and the hardest in practice because binding
 is unidentifiable; sums are sensitive and unidentifiable, so only closure or intervals work.
 
+Algebraic constraints are domain-specific: on general tables a total row equals the sum of
+the other rows in only 2.0% of columns, and a %-headed column sums to a whole in 0.2%.
+Financial statements are the exception, which is why the financial instantiation is strong
+and general-table sums still need closure or intervals.
+
 Limitations: controlled deletion is cell-level and the executor is perfect; natural
 missingness is page-level and parser-corrupted. Natural samples are modest (25 financial,
 30 order-statistic, 46 row-cell, 40 sums). E5 sum coverage is .856 vs .90. E7's AUC .649 is

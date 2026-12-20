@@ -491,6 +491,24 @@ End-to-end row-cell needs better row-label extraction before the acquisition gai
 measured. Command: `python -m src.t105.e8_rowcell_binding`; grids in
 `research/results/T105/rowcell_grids/`.
 
+### E13 — algebraic constraints are domain-specific
+
+On 6,352 numeric column instances, a row labeled total/sum/overall exists in 14.5%, but it
+actually equals the sum of the other rows in only **2.0%**; a %-headed column sums to a
+whole (100 or 1) in **0.2%**; values are monotone in row order in **12.3%**. Where the total
+identity holds, the total row closes a sum exactly even with 50% of the other cells deleted
+(exact rate 1.0 over 640 masks); where a column is monotone, the endpoint gives the max
+(1.0 over 3,910 masks), but monotonicity is known from the full values, not from a sound
+observable certificate.
+
+The scope conclusion is that algebraic redundancy is **domain-specific**. Financial
+statements expose accounting identities; general scientific tables rarely do. This is why
+the financial instantiation (24/25) is strong while general-table sums need closure or
+intervals, and it warns against building the method around total/percentage constraints that
+appear in only 0.2–2% of general columns.
+
+Command: `python -m src.t105.e13_structure`. Output: `e13_structure.json`.
+
 ## 12. Synthesis — influence identifiability regimes
 
 | regime | operations | influence identifiable? | evidence | optimal action |
