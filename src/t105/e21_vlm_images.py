@@ -95,6 +95,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--crop-table", action="store_true")
+    parser.add_argument("--model", type=str, default=MODEL)
+    parser.add_argument("--max-width", type=int, default=0)
+    parser.add_argument("--out", type=str, default="e21_vlm_images")
     args = parser.parse_args()
     rows = json.load(open(ROOT / "pubtables_cell_full.json"))
     if args.limit:
@@ -102,8 +105,8 @@ def main():
     qmap = {json.loads(line)["qid"]: json.loads(line)
             for line in open("/DataDisk2/yzx/doct/artifacts/T104/pubtables_qa_v3/data/test.jsonl")}
     model = AutoModelForImageTextToText.from_pretrained(
-        MODEL, torch_dtype=torch.bfloat16, device_map="cuda:2")
-    processor = AutoProcessor.from_pretrained(MODEL)
+        args.model, torch_dtype=torch.bfloat16, device_map="cuda:2")
+    processor = AutoProcessor.from_pretrained(args.model)
     out = []
     started = time.time()
     for i, row in enumerate(rows):
@@ -121,6 +124,9 @@ def main():
             if args.crop_table:
                 page_index = int(re.search(r"page_(\d+)$", path.stem).group(1))
                 image = crop_table(image, row["qid"], page_index)
+            if args.max_width and image.width > args.max_width:
+                image = image.resize((args.max_width,
+                                      int(image.height * args.max_width / image.width)))
             images.append(image)
         content = [{"type": "image", "image": im} for im in images]
         content.append({"type": "text", "text": PROMPT.format(q=q["question"])})
@@ -160,8 +166,8 @@ def main():
         "correct": sum(1 for r in out if correct(r.get("value"), r.get("gold"))),
     }
     summary["accuracy"] = round(summary["correct"] / summary["n"], 4) if summary["n"] else None
-    (OUT / "e21_vlm_images.json").write_text(json.dumps(out, indent=1))
-    (OUT / "e21_vlm_images_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (OUT / f"{args.out}.json").write_text(json.dumps(out, indent=1))
+    (OUT / f"{args.out}_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2), "elapsed", round(time.time() - started, 1))
 
 

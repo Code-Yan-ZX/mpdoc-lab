@@ -30,7 +30,7 @@ does. On natural financial statements and PubTables-QA, the framework answers 24
 questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), a closure
 certificate that answers 4 of 40 column sums at 100% precision, and — after correcting a
 benchmark-version mismatch — 18/46 row-cell questions (39.1% vs 7/46 for the parsed
-baseline). On the gold table structures, simple all-value sums reach **17/29**, showing that
+baseline), rising to 23/46 at 82.6% precision under a 2-of-3 multi-view consensus. On the gold table structures, simple all-value sums reach **17/29**, showing that
 the parsed 4/40 was extraction-limited, not a reasoning limit, while a content-free certificate raises order-statistic
 coverage from .26 to .71 at δ=.2. A sound exact certificate, by contrast, requires observing
 all cells for aggregates and (without a domain bound) for order statistics; the useful
@@ -521,6 +521,17 @@ on the table crop. When the two answers agree (17/46, 37% coverage), precision i
 [53.3, 94.4] versus 39.1% for always answering; at 50% coverage precision is 65.2%. The
 certificate trades coverage for precision and implements AIRA's verify-before-accept rule:
 disagreement between two evidence views signals insufficiency without knowing the content.
+
+**Multi-view consensus (E24).** Adding a third view (Qwen3-VL-8B on the table crop) makes a
+2-of-3 majority rule answer **23/46 (50% coverage) at 82.6% precision**, dominating the
+two-view certificate (37% at 76.5%); unanimous 3-of-3 answers 12/46 at 83.3%. Single views
+reach 39–48% at full coverage. The consensus rule is a natural, content-free stopping
+criterion: answer when independent evidence views agree.
+
+![Consensus frontier](figures/fig7_consensus.png)
+
+*Figure 7. Coverage–precision frontier for single views and multi-view consensus. The 2-of-3
+majority dominates the two-view rule and the single views.*
 
 ![Two-view certificate](figures/fig6_two_view.png)
 

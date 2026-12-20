@@ -222,6 +222,39 @@ def fig_two_view():
     plt.close(fig)
 
 
+def fig_consensus():
+    data = load("e24_consensus.json")
+    points = [
+        ("3B full", data["single"]["3b_full"]["coverage"],
+         data["single"]["3b_full"]["precision"], LIGHT),
+        ("3B crop", data["single"]["3b_crop"]["coverage"],
+         data["single"]["3b_crop"]["precision"], "#84b9f3"),
+        ("8B crop", data["single"]["3b_crop_8b"]["coverage"],
+         data["single"]["3b_crop_8b"]["precision"], BLUE),
+        ("two-view", data["consensus"]["two_view_3b"]["coverage"],
+         data["consensus"]["two_view_3b"]["precision"], ORANGE),
+        ("2-of-3", data["consensus"]["majority_2"]["coverage"],
+         data["consensus"]["majority_2"]["precision"], AQUA),
+        ("3-of-3", data["consensus"]["unanimous_3"]["coverage"],
+         data["consensus"]["unanimous_3"]["precision"], "#008a17"),
+    ]
+    fig, ax = plt.subplots(figsize=(3.2, 2.1))
+    for label, x, y, color in points:
+        ax.plot([x], [y], "o", color=color, markersize=6,
+                markeredgecolor="white", markeredgewidth=1)
+        ax.annotate(label, (x, y), textcoords="offset points", xytext=(5, -3),
+                    fontsize=6, color=TEXT)
+    ax.set_xlabel("coverage")
+    ax.set_ylabel("precision")
+    ax.set_xlim(0.15, 1.08)
+    ax.set_ylim(0.33, 0.9)
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig7_consensus.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_law()
     fig_certificate()
@@ -229,4 +262,5 @@ if __name__ == "__main__":
     fig_interval()
     fig_rowcell_versions()
     fig_two_view()
+    fig_consensus()
     print("wrote figures to", OUT)

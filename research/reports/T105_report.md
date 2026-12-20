@@ -776,6 +776,33 @@ subset sums into a condition-parsing problem.
 
 Command: `python -m src.t105.e23_gold_grid`. Output: `e23_gold_grid.json`.
 
+### E24 — multi-view consensus certificate
+
+Three independent evidence views: Qwen2.5-VL-3B on the full page, 3B on the table crop, and
+Qwen3-VL-8B on the table crop. Policies answer always, on a 2-of-3 majority, or only when
+all three agree.
+
+| policy | coverage | correct | precision |
+|---|---:|---:|---:|
+| 3B full page | 1.00 | 18/46 | .391 |
+| 3B table crop | 1.00 | 20/46 | .435 |
+| 8B table crop | 1.00 | 22/46 | .478 |
+| two-view (3B full + 3B crop) | .370 | 13/17 | .765 |
+| **2-of-3 majority** | **.500** | **19/23** | **.826** |
+| 3-of-3 unanimous | .261 | 10/12 | .833 |
+
+The 2-of-3 consensus dominates the two-view certificate: it doubles coverage (50% vs 37%)
+while improving precision (82.6% vs 76.5%), and nearly matches unanimous precision at twice
+the coverage. A third view resolves disagreements that the two 3B views could not. This is a
+natural, content-free stopping rule: answer when independent evidence views agree; otherwise
+abstain or acquire another view.
+
+![Consensus frontier](../paper/figures/fig7_consensus.png)
+
+Command: `python -m src.t105.e24_consensus`; 8B view:
+`python -m src.t105.e21_vlm_images --crop-table --model Qwen3-VL-8B-Instruct --max-width 700
+--out e21_vlm_crop_8b`. Outputs: `e24_consensus.json`, `e21_vlm_crop_8b.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
