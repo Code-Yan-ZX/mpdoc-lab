@@ -457,14 +457,17 @@ role's candidate set, never append unbound pages/headers.
 
 On the 21 T104 financial cases, the 50 operands used by the formulas have a second
 occurrence elsewhere in the document for 29, a value-matching second occurrence for 22, and
-a unique matching occurrence for 12. Targeted re-acquisition can therefore recover at most
-44% of a missing operand; for the rest the correct action is abstention or an interval, not
-a search. A deletion pilot (E10) also shows that role-description grounding can pick a
-similar but wrong line item when the exact operand is removed; acquisition must verify the
-recovered label and value against the obligation before accepting it.
+a unique matching occurrence for 12. But a verified acquisition policy changes the picture.
+Requiring all observed occurrences to agree on one value recovers 10/50 and is wrong on 4;
+taking the first occurrence recovers 18/50 and is wrong on 11. Requiring the alternative to
+be on a page carrying the same statement title (income/balance/cash-flow) leaves 11
+candidates, recovers 5/50, and is wrong on 2. The natural conclusion is that re-acquisition
+of missing financial operands is limited and verification is necessary but not sufficient:
+the financial advantage (24/25) comes from targeted first-pass reading, not repair. For the
+remaining operands the correct action is abstention or an interval.
 
-Command: `python -m src.t105.e10b_fin_redundancy`. Output:
-`e10_fin_redundancy_summary.json`.
+Commands: `python -m src.t105.e10b_fin_redundancy`; `python -m src.t105.e11_fin_verified`.
+Outputs: `e10_fin_redundancy_summary.json`, `e11_fin_verified_summary.json`.
 
 ### E8 — natural row-cell pilot (boundary)
 
