@@ -690,6 +690,42 @@ Command: `python -m src.t105.e17_sum_scale --parse` then
 `python -m src.t105.e17_sum_scale --force-llm`. Outputs: `e17_sum_scale.json`,
 `e17_sum_scale_summary.json`, grids in `research/results/T105/sum_grids/`.
 
+### E21 — benchmark-version correction: the QA images, not the PMC PDFs
+
+The PubTables-QA annotations, the released page images (`images/{doc}/page_i.jpg`), and the
+question metadata are internally consistent. The PMC OA PDFs used by T104 are a different
+pagination/version: for PMC10349269 the "Daci" row is on image page 6 and annotation page 6,
+but on PDF page 5; the annotation bbox at page 6 lands on a different table in the PDF. This
+invalidates T104's parsed row-cell number (7/46) as a measure of the task.
+
+Running a schema-guided Qwen2.5-VL-3B on the **released QA images** (the question names the
+rows and column; the VLM extracts the two values; the operation is executed
+programmatically):
+
+| pipeline | evidence | correct / 46 | accuracy | 95% CI | vs POTATR (b/c, p) |
+|---|---|---:|---:|---|---|
+| T104 POTATR | PMC PDFs (wrong version) | 7 | .152 | [.000, .302] | — |
+| T104 gold cells | annotation values | 15 | .326 | [.167, .480] | 8/0, .0078 |
+| **E21 full page** | **released QA images** | **18** | **.391** | **[.255, .532]** | **14/3, .0127** |
+| E21 gold table crop | QA images + gold table bbox | 20 | .435 | [.262, .604] | 15/2, .0024 |
+
+The full-page QA-image pipeline is deployable and gives a paired +23.9 points over the
+T104 parsed baseline (14 wins / 3 losses, p=.013). The gold-table crop adds 2 questions and
+is not significantly better than full page (7/5, p=.774). The QA-image pipeline **exceeds the
+15/46 gold-cell annotation ceiling**, so that ceiling was annotation coverage, not a task
+limit: the VLM reads values outside the annotation's used-cell set.
+
+The schema is the lever: the VLM is asked only for the two named values (no arithmetic),
+and the difference/ratio is computed. This is AIRA's `R_support` instantiation on the
+correct evidence. It also supersedes the E8/E8c/E8d interface discussion: those results
+describe the wrong-PDF pipeline; the right fix is to use the benchmark's own images.
+
+![Row-cell versions](../paper/figures/fig5_rowcell_versions.png)
+
+Commands: `python -m src.t105.e21_vlm_images` (full page);
+`python -m src.t105.e21_vlm_images --crop-table`; `python -m src.t105.e21_analysis`.
+Outputs: `e21_vlm_fullpage.json`, `e21_vlm_crop.json`, `e21_analysis.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

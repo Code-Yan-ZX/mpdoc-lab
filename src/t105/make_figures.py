@@ -169,9 +169,36 @@ def fig_interval():
     plt.close(fig)
 
 
+def fig_rowcell_versions():
+    data = load("e21_analysis.json")["systems"]
+    order = [("potatr", "PMC PDF\nPOTATR", 7, LIGHT),
+             ("gold_cells", "gold cells\n(annotation)", 15, "#9dc8f7"),
+             ("fullpage", "QA images\nfull page", 18, BLUE),
+             ("crop", "QA images\n+ table crop", 20, ORANGE)]
+    fig, ax = plt.subplots(figsize=(3.4, 2.1))
+    for i, (key, label, correct, color) in enumerate(order):
+        entry = data[key]
+        acc = entry["accuracy"]
+        lo, hi = entry["ci95"]
+        ax.bar(i, acc, 0.6, color=color, edgecolor="white", linewidth=1)
+        ax.errorbar(i, acc, yerr=[[acc - lo], [hi - acc]], fmt="none",
+                    ecolor=GRAY, capsize=2, linewidth=0.8)
+        ax.text(i, hi + 0.02, f"{correct}/46", ha="center", fontsize=6, color=TEXT)
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([o[1] for o in order], fontsize=6.5)
+    ax.set_ylabel("accuracy")
+    ax.set_ylim(0, 0.72)
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig5_rowcell_versions.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_law()
     fig_certificate()
     fig_paired()
     fig_interval()
+    fig_rowcell_versions()
     print("wrote figures to", OUT)

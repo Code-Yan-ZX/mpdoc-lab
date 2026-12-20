@@ -108,8 +108,14 @@ raises success to .433/.558 at 3–4x cost. Evidence: `e20_capstone_summary.json
 **Claim.** The framework has large natural advantages where the support is verifiable:
 financial ratios 24/25 (96%) vs 7–13% for the reader; PubTables order statistics 23/30
 (76.7%) vs 3.6%; column sums with closure 4/4 answered at 100% precision (10% coverage).
-Row-cell remains 7/46 (POTATR) / 15/46 (gold cells), which T105 explains as a binding and
-cell-interface problem, not a value or role-selection problem. T104's 13/46 (28.3%) learned
+Row-cell: the parsed 7/46 (POTATR) is a **benchmark-version artifact**. The PubTables-QA
+annotations and released page images share one pagination; the PMC OA PDFs used by T104
+share another. On the released QA images, a schema-guided Qwen2.5-VL-3B extracts the two
+named values and the operation is computed: **18/46 full page (39.1%, CI [25.5,53.2])** and
+20/46 with the gold table crop; full page beats the parsed 7/46 by +23.9 points (14/3,
+p=.013) and exceeds the 15/46 gold-cell annotation ceiling. The gold-cell ceiling was
+annotation coverage, not a task limit. Evidence: `e21_analysis.json`,
+`e21_vlm_fullpage.json`, `e21_vlm_crop.json`. T104's 13/46 (28.3%) learned
 transfer is value accuracy through the parsed grid, not selection accuracy: on the 20
 questions with a clean gold operation the learned model selects all roles exactly in 13/20
 (65%) and tolerantly in 15/20 (75%), and with the gold cell interface it reaches the 15/46

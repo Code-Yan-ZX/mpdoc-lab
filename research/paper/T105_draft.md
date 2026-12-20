@@ -26,8 +26,10 @@ returns calibrated intervals for aggregates, and merges evidence only into named
 Binding-preserving merge is necessary: adding duplicate headers or row labels makes a
 unique answer ambiguous in 80–100% of cases, while adding uniquely named evidence never
 does. On natural financial statements and PubTables-QA, the framework answers 24/25 ratio
-questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and closed
-column sums at 100% precision on the 4 of 40 that pass closure, while a content-free certificate raises order-statistic
+questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), closed
+column sums at 100% precision on the 4 of 40 that pass closure, and — after correcting a
+benchmark-version mismatch — 18/46 row-cell questions (39.1% vs 7/46 for the parsed
+baseline), while a content-free certificate raises order-statistic
 coverage from .26 to .71 at δ=.2. A sound exact certificate, by contrast, requires observing
 all cells for aggregates and (without a domain bound) for order statistics; the useful
 coverage therefore comes from calibrated risk, intervals, or domain constraints. Calibrated
@@ -104,8 +106,9 @@ Contributions:
    statistic is only partially identifiable, and that a learned role model reaches the
    gold-cell ceiling once given the gold cell annotation.
 5. Natural evidence on financial statements and PubTables-QA with document-clustered
-   intervals and a transparent family-denominator audit, plus negative boundaries on general
-   semantic missingness, answer-set stability, and algebraic constraints.
+   intervals and a transparent family-denominator audit, including a benchmark-version
+   correction that turns the row-cell result from 7/46 to 18/46, plus negative boundaries on
+   general semantic missingness, answer-set stability, and algebraic constraints.
 
 ## 2. Related work
 
@@ -437,8 +440,9 @@ the reader on gold pages. Giving the reader the same operand labels and computat
 it to 95.2%: the schema, not perception, is the lever.
 
 **PubTables-QA (T104).** Column order statistics 23/30 (76.7%) versus 3.6% for the paired
-reader. Row-level cells 7/46 (POTATR) / 15/46 (gold cells); sums 4/20 exact, and a closure
-certificate answers 4/40 at 100% precision (10% coverage). The operation hierarchy is
+reader. Row-level cells: the parsed 7/46 is a benchmark-version artifact; the corrected
+result is below. Sums 4/20 exact, and a closure certificate answers 4/40 at 100% precision
+(10% coverage). The operation hierarchy is
 column order statistics > row-level cells ≈ complete-column sums > filtered aggregates.
 
 **Binding policy on 1,407 natural tables.** A header-first / labels-only-if-informative
@@ -460,18 +464,19 @@ closure certificate (4/40 at 100% precision) or an interval, not a raw sum. T104
 
 **Paired natural comparisons.** On the same questions, with document-clustered intervals
 and exact McNemar tests: order statistics +.786 (95% CI [.556, .941], 22/0, p<1e-4),
-financial ratios +.867 ([.600, 1.000], 13/0, p=.00024), row-cell +.353 ([-.071, .667],
-7/1, p=.070). The first two are paired-significant; the row-cell advantage is suggestive and
-interface-limited.
+financial ratios +.867 ([.600, 1.000], 13/0, p=.00024), row-cell (T104 vs VLM) +.353
+([-.071, .667], 7/1, p=.070), and row-cell (E21 QA images vs POTATR) +.239 (14/3, p=.013).
+The first, second and fourth are paired-significant.
 
 ![Natural paired results](figures/fig4_natural_paired.png)
 
 *Figure 4. Paired accuracy difference (method − VLM) with document-clustered 95% intervals.
-Order statistics and financial ratios are strongly positive; row-cell is suggestive.*
+Order statistics and financial ratios are strongly positive; the T104 row-cell comparison is
+suggestive, while the corrected QA-image comparison (E21) is significant.*
 
 **Natural result statistics.** Document-clustered 95% intervals are wide: order statistics
-.52–.92, top-2 subset .58–1.00, simple sums 0–.27, row-cell (POTATR) 0–.33, row-cell (gold
-cells) .15–.50. The natural results are supportive, not decisive; the controlled law and
+.52–.92, top-2 subset .58–1.00, simple sums 0–.27, row-cell (POTATR) 0–.30, row-cell (gold
+cells) .17–.48, row-cell (QA images) .26–.53. The natural results are supportive, not decisive; the controlled law and
 certificate frontier carry the mechanism claim.
 
 **Coverage of the natural families.** A regex taxonomy of the full 2,086-question set finds
@@ -482,19 +487,28 @@ questions. The clean simple-sum family (numeric answer, no condition, evidence p
 fully covered. The row-cell and filtered families remain selected subsets; their full-family
 scaling is future work.
 
-**Natural row-cell pilot (E8).** Re-parsing the 46 row-cell questions with POTATR and
-applying the binding certificate gives 15 answered / 6 correct, and 13 / 7 after
-acquisition, matching T104's 7/46 but not exceeding it; top-1 selection is unreliable
-because parsed row labels concatenate values and repeat. The clean natural-table binding
-result is E6 (1,407 tables, oracle-matching).
+**Natural row-cell: benchmark version and corrected result (E8/E21).** T104 parsed the PMC
+OA PDFs, but the PubTables-QA annotations and the released page images
+(`images/{doc}/page_i.jpg`) use a different pagination. For PMC10349269 the "Daci" row is on
+image page 6 and annotation page 6, but PDF page 5; the annotation bbox at page 6 lands on a
+different table in the PDF. The parsed 7/46 is therefore a **version artifact**, not a
+measure of the task.
 
-**Learned selection versus the cell interface (E8c/E8d).** T104's 28.3% transfer number is
-value accuracy through the parsed grid, not role selection. On the 20 questions with a clean
-gold operation, the learned model selects all roles exactly in 13/20 (65%) and tolerantly in
-15/20 (75%). With the gold `cell_values` interface it reaches 15/46 (the gold-cell ceiling);
-with the POTATR grid it reaches 6/46. The remaining natural row-cell gap is the cell
-interface, not the learned role model. The next requirement is a binding-preserving cell
-interface or a larger clean annotation, not more role training.
+On the released QA images, a schema-guided Qwen2.5-VL-3B extracts the two named values and
+the operation is executed programmatically: **18/46 full page (39.1%, CI [25.5, 53.2])** and
+**20/46 with the gold table crop (43.5%)**. Full page beats T104's POTATR 7/46 by +23.9
+points (14 wins / 3 losses, p=.013) and **exceeds the 15/46 gold-cell annotation ceiling**;
+that ceiling was annotation coverage, not a task limit, because the VLM reads values outside
+the annotation's used-cell set. The schema is the lever: the VLM supplies values, the program
+supplies the arithmetic. This is AIRA's `R_support` instantiation on the correct evidence.
+The learned role model still selects 13/20 exactly and 15/20 tolerantly on clean targets; the
+fix is the correct evidence images, not more role training.
+
+![Row-cell benchmark versions](figures/fig5_rowcell_versions.png)
+
+*Figure 5. Natural row-cell accuracy by evidence version. The PMC-PDF POTATR pipeline (7/46)
+is a version artifact; the released QA images with schema-guided extraction reach 18/46 full
+page and 20/46 with the gold table crop, above the 15/46 gold-cell annotation ceiling.*
 
 **Boundary (T104).** When missingness is only semantic, no tested device beats retrieval
 order: query planning, contact-sheet screening, per-page verification, a deletion-trained
