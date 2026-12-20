@@ -748,6 +748,34 @@ content, but disagreement between two evidence views signals insufficiency.
 
 Command: `python -m src.t105.e22_two_view`. Output: `e22_two_view.json`.
 
+### E23 — gold table structure re-evaluation of the natural families
+
+All 362 PubTables-QA documents have full PubTables-v2 `grid_con` tables locally. Selecting
+the question's column from the gold grid and computing the operation gives a
+table-structure ceiling with no PDF pagination or parser:
+
+| family | n | answered | correct | accuracy | precision |
+|---|---:|---:|---:|---:|---:|
+| order statistics | 30 | 27 | 24 | .800 | .889 |
+| simple sums (all values) | 29 | 17 | 17 | .586 | 1.000 |
+| subset/conditional sums | 11 | 11 | 0 | .000 | .000 |
+| all sums | 40 | 28 | 17 | .425 | .607 |
+
+The order-statistic result (24/30) is consistent with T104's 23/30, so that family is
+version-robust. The sum result is not: T104's 4/40 (10%) was parser/version-limited; with the
+gold structure, **simple all-value sums are 17/29 (58.6%, precision 1.0 on the answered
+set)**, while subset/conditional sums are 0/11 by construction (summing all values is the
+wrong operation). The remaining order-stat errors are column identity/format (3 unanswered
+header matches; 3 wrong: a specific-pair question, a duplicate column, and an "Age range"
+column whose values are ranges).
+
+Implication: the natural tasks are well-posed; the bottleneck is table structure, column
+identity, numeric formats and condition/scope — exactly the `R_mass`, `R_filter` and binding
+regimes. A parser that recovers the grid would turn the simple sums from 10% to ~59% and the
+subset sums into a condition-parsing problem.
+
+Command: `python -m src.t105.e23_gold_grid`. Output: `e23_gold_grid.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

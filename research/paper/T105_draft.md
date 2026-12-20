@@ -463,6 +463,14 @@ value extraction/closure, not selection. For complete-column sums the correct ou
 closure certificate (4/40 at 100% precision) or an interval, not a raw sum. T104's 40 covers
 77% of the clean family.
 
+**Gold table structure re-evaluation (E23).** All 362 PubTables-QA documents have full
+PubTables-v2 grids. Selecting the column from the gold grid and computing: order statistics
+24/30 (80%), consistent with T104's 23/30; **simple all-value sums 17/29 (58.6%)**, not
+T104's 4/40 (10%). The T104 sum number was parser/version-limited; the remaining errors are
+column identity (duplicate/composite headers), numeric ranges, and subset/conditional scopes
+(0/11). The natural tasks are well-posed; the bottleneck is table structure and column
+identity, i.e., the `R_mass`/`R_filter`/binding regimes.
+
 **Paired natural comparisons.** On the same questions, with document-clustered intervals
 and exact McNemar tests: order statistics +.786 (95% CI [.556, .941], 22/0, p<1e-4),
 financial ratios +.867 ([.600, 1.000], 13/0, p=.00024), row-cell (T104 vs VLM) +.353
