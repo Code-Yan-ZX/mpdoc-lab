@@ -526,12 +526,18 @@ disagreement between two evidence views signals insufficiency without knowing th
 2-of-3 majority rule answer **23/46 (50% coverage) at 82.6% precision**, dominating the
 two-view certificate (37% at 76.5%); unanimous 3-of-3 answers 12/46 at 83.3%. Single views
 reach 39–48% at full coverage. The consensus rule is a natural, content-free stopping
-criterion: answer when independent evidence views agree.
+criterion: answer when independent evidence views agree. A **learned sufficiency
+certificate** over the same agreement features (agreeing-view count, pairwise value
+distances, spread, image count) predicts correctness with leave-one-document-out **AUC
+.8705** and reaches 84.6% precision at 28% coverage, matching the hard 2-of-3 rule at 50%;
+the agreement signal is learnable without gold content.
 
 ![Consensus frontier](figures/fig7_consensus.png)
 
-*Figure 7. Coverage–precision frontier for single views and multi-view consensus. The 2-of-3
-majority dominates the two-view rule and the single views.*
+*Figure 7. Coverage–precision frontier for single views, multi-view consensus, and the
+learned sufficiency certificate. The 2-of-3 majority dominates the two-view rule and the
+single views; the learned certificate (AUC .87) gives a finer frontier (84.6% at 28%
+coverage).*
 
 ![Two-view certificate](figures/fig6_two_view.png)
 

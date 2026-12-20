@@ -821,6 +821,24 @@ the learned role model.
 Command: `python -m src.t105.e27_learned_schema`. Outputs: `e27_learned_schema.json`,
 `e27_learned_schema_summary.json`.
 
+### E28 — learned sufficiency certificate from view agreement
+
+A logistic model learns the probability that the consensus answer is correct from
+view-agreement features only (agreeing-view count, pairwise value distances, value spread,
+image count, magnitude). Leave-one-document-out predictions over the 46 questions give
+**AUC .8705**. The risk–coverage frontier is finer than the hard 2-of-3 rule:
+
+| coverage | .196 | .283 | .391 | .500 | .587 | .739 | 1.000 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| learned accuracy | .778 | **.846** | .833 | .826 | .704 | .588 | .457 |
+
+The hard 2-of-3 rule is .826 at .50 coverage. The learned certificate reaches .846 at 28%
+coverage and matches the hard rule at 50%; it provides a calibrated ranking of borderline
+cases rather than a fixed majority. This is a positive learned sufficiency component: the
+agreement signal is learnable without gold content.
+
+Command: `python -m src.t105.e28_learned_certificate`. Output: `e28_learned_certificate.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

@@ -244,10 +244,15 @@ def fig_consensus():
                 markeredgecolor="white", markeredgewidth=1)
         ax.annotate(label, (x, y), textcoords="offset points", xytext=(5, -3),
                     fontsize=6, color=TEXT)
+    learned = load("e28_learned_certificate.json")["curve"]
+    ax.plot([c["coverage"] for c in learned], [c["accuracy"] for c in learned],
+            color="#6a4ce2", linewidth=1.0, marker="^", markersize=3,
+            label="learned certificate")
     ax.set_xlabel("coverage")
     ax.set_ylabel("precision")
     ax.set_xlim(0.15, 1.08)
     ax.set_ylim(0.33, 0.9)
+    ax.legend(frameon=False, loc="lower left")
     style(ax)
     fig.tight_layout(pad=0.3)
     for ext in ("pdf", "png"):
