@@ -504,8 +504,11 @@ candidate set is large and the binding is not identifiable from the parse. This 
 parser/label-extraction boundary, not evidence that the binding policy is wrong: E6, on
 1,407 of the same natural tables with clean vocabulary, matches the oracle subset choice.
 End-to-end row-cell needs better row-label extraction before the acquisition gain can be
-measured. Command: `python -m src.t105.e8_rowcell_binding`; grids in
-`research/results/T105/rowcell_grids/`.
+measured. A follow-up (E8b) scores every column as a candidate row-label column by question
+coverage; the selected column changes in 16/36 non-empty grids, but gold-in-set stays 4/36
+and top-1 stays 0/36. The bottleneck is fragmented row/cell parsing, not the label column
+alone. Command: `python -m src.t105.e8_rowcell_binding`; grids in
+`research/results/T105/rowcell_grids/`; E8b in `e8b_label_column_summary.json`.
 
 ### E13 — algebraic constraints are domain-specific
 
