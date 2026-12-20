@@ -545,6 +545,13 @@ on a wrong answer in 5/20, so view agreement is a heuristic, not a sound certifi
 certificate needs the typed support (Propositions 3–4). This is the natural analogue of the
 controlled sensitivity law.
 
+**Learned necessary-evidence predictor (E34).** A model trained on synthetic question/cell
+pairs to predict whether a cell is in the operation's support—using only question text and
+table labels/positions, never the value—reaches AUC .9988 on held-out synthetic documents and
+**.8868 on the natural E33 support/control cells**. Necessary evidence is learnable; it is a
+ranking/verification signal rather than a replacement for the reader (E27). Together with the
+sufficiency certificate (E28, AUC .87), it covers the two learned halves of the certificate.
+
 **Sequential, cost-aware acquisition (E32).** Views are acquired in order and the policy
 stops at a unique majority: start with the two 3B views, add 8B-900 on disagreement, add
 8B-700 if still split. This matches the all-four-view plurality exactly (78.3% coverage,

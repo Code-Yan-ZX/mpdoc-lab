@@ -117,6 +117,11 @@ p=.013) and exceeds the 15/46 gold-cell annotation ceiling. The gold-cell ceilin
 annotation coverage, not a task limit. Evidence: `e21_analysis.json`,
 `e21_vlm_fullpage.json`, `e21_vlm_crop.json`.
 
+**Learned necessary evidence.** A content-free predictor over question + table labels
+separates support from other cells with AUC .9988 (synthetic held-out) and .8868 (natural E33
+support/control cells). It ranks/verifies evidence; it does not replace the reader (E27).
+Evidence: `e34_necessary_cells.json`.
+
 **Two-view certificate.** Running the reader on the full pages and the table crop, the two
 answers agree on 17/46; among agreeing answers precision is 76.5% [53.3,94.4] versus 39.1%
 for always answering. At 50% coverage precision is 65.2%. Evidence: `e22_two_view.json`.
