@@ -16,8 +16,9 @@ acquisition-optimal; order statistics are only partially identifiable; mass-depe
 operations have diffuse influence and require closure or calibrated intervals. The same
 distinction explains the natural operation hierarchy: row-cell operations have the smallest
 value-support but need three bindings, and on the correct benchmark images a schema-guided
-reader recovers 18/46, rising to 23/46 at 82.6% precision under a 2-of-3 view consensus,
-while a parsed pipeline on a mismatched PDF version recovers 7/46. We introduce AIRA, a
+reader recovers 18/46, rising to 23/46 at 82.6% precision under a 2-of-3 view consensus; a
+learned certificate over view agreement predicts sufficiency with AUC .87. A parsed pipeline
+on a mismatched PDF version recovers 7/46. We introduce AIRA, a
 regime-aware policy that acquires the named support, ranks order-statistic blocks, returns
 calibrated intervals for aggregates, and merges evidence only into named roles.
 Binding-preserving merge is necessary: duplicate headers or row labels make a unique answer
@@ -277,7 +278,11 @@ by +23.9 points (14/3, p=.013) and exceeds the 15/46 gold-cell annotation ceilin
 A **two-view certificate** (full page vs table crop) answers 17/46 at 76.5% precision
 ([53.3,94.4]) versus 39.1% for always answering. A **2-of-3 multi-view consensus** (3B full,
 3B crop, 8B crop) answers 23/46 (50% coverage) at 82.6% precision; unanimous 3-of-3 answers
-12/46 at 83.3%. The consensus rule is a natural, content-free stopping criterion.
+12/46 at 83.3%. A **learned sufficiency certificate** over the same agreement features
+(agreeing-view count, pairwise distances, spread, image count) predicts correctness with
+leave-one-document-out **AUC .8705** and reaches 84.6% precision at 28% coverage, matching
+the hard rule at 50% with a finer frontier. The consensus rule is a natural, content-free
+stopping criterion.
 
 **PubTables sums.** On the gold table structures, simple all-value sums are 17/29 (58.6%,
 precision 1.0 on the answered set); subset/conditional sums are 0/11 because summing all
@@ -341,7 +346,11 @@ financial and 23/30 order-stat results are OCTA/T104 pipelines; the AIRA-specifi
 evidence is the binding policy (E6), the QA-image row-cell pipeline (E21–E24), and the
 capstone. A deployable parser for order-stat/sum on the released images remains future work;
 the gold grid is the ceiling. The operation compiler is still template-based; free-form
-compilation is 8/21 in T104, and a learned router is supervision-limited.
+compilation is 8/21 in T104. A teacher-distilled operation router reaches 42% held-out; a
+rule-supervised router reaches 81.9% but is dominated by the `other` class; explicitly
+giving the learned role predictions to the reader is not better than the raw question
+(17/42 vs 21/42, p=.42). The learned-compiler route needs balanced operation supervision or
+execution feedback.
 
 ## 7. Conclusion
 
