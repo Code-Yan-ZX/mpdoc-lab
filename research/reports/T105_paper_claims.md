@@ -1,0 +1,145 @@
+# T105 paper claims and evidence map
+
+2026-12-20. Research record, not a polished manuscript. Each claim points to a committed
+result file and the command in `T105_report.md`.
+
+## Claim 1 — The sensitivity law
+
+**Claim.** Under perfect binding, the probability that an answer changes when each artifact
+is missing independently at rate `r` is `1-(1-r)^k`, where `k` is the operation's
+single-deletion influence cardinality. Support-local operations (lookup, difference, ratio,
+compare) have `k=1–2` and are the most robust to value loss; sum/mean/count have `k≈n` and
+are the least; order statistics have `k<1` (duplicates) and lie between.
+
+Evidence: `research/results/T105/e1_summary.json`, 5,397 instances / 984 documents / 12
+operations / 5 rates. Observed vs predicted at r=.2: lookup .198/.200, diff .356/.360, max
+.164/.159, top-2 .301/.296, sum .942/.942, count .960/.959. Command:
+`python -m src.t105.e1_sensitivity --min-values 8`.
+
+Why it matters: it falsifies the natural interpretation of T104's operation hierarchy.
+Row-cell operations have the *smallest* value-support, so value sensitivity cannot explain
+why they are the hardest; binding must.
+
+## Claim 2 — A content-free certificate is operation-specific
+
+**Claim.** The probability that missing evidence would change the answer is predictable from
+observed evidence for order statistics, but not for mass-dependent operations. A
+risk-controlled certificate raises coverage over the sound support certificate by 7–45
+points for max/argmax/top-2 at δ=.2, and by ~0 for sum/mean/count. An operation-blind
+certificate cannot hold the risk target.
+
+Evidence: `e1_certificate.json`. At δ=.2: max coverage .262→.710 (risk .073), argmax
+.267→.594 (.075), top-2 .258→.563 (.086); sum .265→.270 (.016). Op-blind at δ=.5: coverage
+.662 at risk .222; op-aware .576 at risk .082. Command:
+`python -m src.t105.e1_certificate`.
+
+## Claim 3 — The row-cell failure is binding, not value
+
+**Claim.** With values complete, hiding row labels collapses lookup/diff/ratio/compare
+binding uniqueness to .007–.020, while leaving max/top2/sum/mean/count unchanged. With a
+unique header and unique row labels, binding is unique for every operation (1.000). Row-cell
+operations need three bindings; order statistics need one.
+
+Evidence: `e2_summary.json`, 33,773 cases / 1,407 tables. Full-evidence answer-set sizes:
+diff 22.8, ratio 39.1; with row labels hidden: 506.7, 1004.8. Command:
+`python -m src.t105.e2_binding --limit 4000 --max-tables 1500`.
+
+## Claim 4 — Acquisition value is identifiable in regimes
+
+**Claim.**
+- Support-local: a content-free influence score reaches the oracle for acquisition
+  (lookup .10, diff .19, ratio .20, compare .19 cost-fraction; random .24/.43/.43/.42).
+- Order statistics: a within-table rank prior reduces cost from .20–.35 to .18–.29 against
+  an oracle of .08–.15; unconditional acquisition costs 1.0. The pivotal block is partially
+  identifiable (AUC .649 for a missing maximum).
+- Aggregates: every missing cell matters; no ordering reduces the closure cost (.99–1.00).
+- Regime-aware policy: macro cost .493 vs best single policy .508 (influence) and oracle
+  .440.
+
+Evidence: `e4_summary.json`, 1,201 instances × 2 seeds; `e7_block_predictability.json`,
+3,000 instances. Commands: `python -m src.t105.e4_acquisition --max-instances 1200
+--seeds 2`; `python -m src.t105.e7_block_predictability --max-instances 3000`.
+
+## Claim 5 — Binding competition explains the harm of unconditional acquisition
+
+**Claim.** Adding a duplicate binding artifact (same header or same row label) makes a
+previously unique correct answer non-unique in 80–100% of cases, while adding a uniquely
+named artifact (value-only control) never does. Gold is always retained; the harm is
+ambiguity, not deletion. This is the mechanism behind T104's 16 fixes / 15 breaks.
+
+Evidence: `e9_harm_summary.json`, 27,840 cases / 1,407 tables. Dup header harm: lookup 1.00,
+diff .92, ratio .94, max 1.00, top-2 .80, sum 1.00; unique header 0.00 everywhere. Dup row:
+lookup/diff/ratio 1.00, compare .28; unique row 0.00. Command:
+`python -m src.t105.e9_harm --limit 4000 --max-tables 1400`.
+
+## Claim 6 — Calibrated intervals replace abstention
+
+**Claim.** Split-conformal intervals conditioned on operation and missing fraction achieve
+~90% coverage for all numeric operations (overall .901, n=138,932). Width is
+operation-dependent: max/mean intervals are ~.17–.18 of the observed scale; sums are ~1.14.
+Point exactness is .344 overall; intervals turn the remaining answers into calibrated
+uncertainty. Sums under-cover by 4.4 points (.856), reported as a limitation.
+
+Evidence: `e5_interval.json`. Command: `python -m src.t105.e5_interval`.
+
+## Claim 7 — A binding policy decides what to acquire and when to stop
+
+**Claim.** On 1,407 natural tables, a header-first / labels-only-if-informative policy
+matches the oracle's success and near-oracle cost for every operation: 96–98% label
+acquisition for row-cell, 0% for order statistics/aggregates, saving ~27 binding units per
+case versus "both always" with no accuracy change.
+
+Evidence: `e6_summary.json`, 33,773 cases. Command:
+`python -m src.t105.e6_binding_policy --limit 4000 --max-tables 1500`.
+
+## Claim 8 — Natural evidence (inherited from T104)
+
+**Claim.** The framework has large natural advantages where the support is verifiable:
+financial ratios 24/25 (96%) vs 7–13% for the reader; PubTables order statistics 23/30
+(76.7%) vs 3.6%; column sums with closure 4/4 answered at 100% precision (10% coverage).
+Row-cell remains 7/46 (POTATR) / 15/46 (gold cells), which T105 explains as a binding
+problem, not a value problem.
+
+Evidence: `research/results/T104/*` and `T104_paper_claims.md`. T105 E8 (46 natural
+row-cell questions, POTATR re-parse) is a pilot; it is not a headline until the parse and
+binding policy are validated.
+
+## Threats to validity
+
+- Controlled deletion is uniform at the cell level; natural missingness is page/part-level
+  and parser-corrupted. E1–E9 isolate mechanisms, not end-to-end accuracy.
+- The executor is perfect; no reader error. The financial and PubTables natural results use
+  real readers/parsers, so they carry the end-to-end evidence.
+- E2/E6 use exact/alias matching, not an LLM binder. The natural binding result may be
+  optimistic or pessimistic depending on the binder; E8 is the pilot.
+- E5 sum coverage is .856 vs the .90 target; do not claim calibrated sums until fixed.
+- E7 AUC .649 is partial identifiability on synthetic deletion, not a guarantee on natural
+  order-statistic questions.
+- The template/operation compiler for arbitrary natural questions is still hand-designed
+  for financial ratios and table operations; free-form compilation is 8/21 in T104.
+
+## Paper sketch
+
+**Title.** What Would Change the Answer? Influence-Identifiable Evidence Acquisition for
+Long-Document Reasoning.
+
+**Contributions.**
+1. The answer-support / certificate-support distinction and the sensitivity law
+   `1-(1-r)^k`.
+2. The influence-identifiability regimes: support-local, order-statistic, mass-dependent,
+   support-uncertain, with a content-free certificate frontier.
+3. AIRA, a regime-aware acquisition and answering policy that outputs exact answers,
+   risk-controlled answers, calibrated intervals or abstentions, and a binding-preserving
+   merge.
+4. Mechanism evidence that row-cell failures are binding failures and that unconditional
+   acquisition harms through binding competition.
+5. Natural evidence on financial statements and PubTables-QA, plus the boundary on general
+   semantic missingness.
+
+**What is still missing for submission.**
+- E8 natural end-to-end row-cell result (or a stronger natural binding pilot).
+- Scale the order-statistic and sum results to all matching PubTables-QA questions with
+  document-clustered intervals.
+- A learned operation/obligation compiler (T104's open problem).
+- Fix the sum interval undercoverage.
+- A direct end-to-end AIRA run on a natural benchmark, not only controlled simulations.

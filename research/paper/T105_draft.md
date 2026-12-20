@@ -1,0 +1,313 @@
+# What Would Change the Answer? Influence-Identifiable Evidence Acquisition for Long-Document Reasoning
+
+Research draft 0.1 — 2026-12-20. Not for submission. Numbers point to committed results
+under `research/results/T104/` and `research/results/T105/`; commands are in
+`T105_report.md` and `T104_report.md`.
+
+## Abstract
+
+A long-document reader observes only part of a document. When decisive evidence is missing,
+current systems often answer confidently and wrongly; yet adding more evidence can also
+destroy answers that were already correct. We ask a narrower question than "is the context
+sufficient?": **which unobserved evidence could change the answer, and can a system know
+that without seeing its content?** We show that the answer is governed by two properties of
+the query, not by retrieval relevance. First, the *influence cardinality* `k` of the
+operation—the number of artifacts whose deletion changes the answer—predicts the
+answer-change probability under missing evidence as `1-(1-r)^k`; across 5,397 table columns
+and 12 operations this law holds within about one point. Second, influence must be
+*identifiable*: support-local operations name their support and are acquisition-optimal;
+order statistics have only partially identifiable influence (AUC .65 for the pivotal
+missing block); mass-dependent operations have diffuse influence and require closure or
+calibrated intervals. The same distinction explains the natural operation hierarchy:
+row-cell operations have the smallest value-support but fail because they need three
+bindings and row labels are missing, not because their values are fragile. We introduce
+AIRA, a regime-aware policy that acquires the named support, ranks order-statistic blocks,
+returns calibrated intervals for aggregates, and merges evidence only into named roles.
+Binding-preserving merge is necessary: adding duplicate headers or row labels makes a
+unique answer ambiguous in 80–100% of cases, while adding uniquely named evidence never
+does. On natural financial statements and PubTables-QA, the framework answers 24/25 ratio
+questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/4 closed
+column sums at 100% precision, while a content-free certificate raises order-statistic
+coverage from .26 to .71 at δ=.2 and calibrated intervals cover 90.1% of numeric answers.
+When missingness is only semantic, no tested device beats retrieval order; that boundary is
+reported, not hidden.
+
+## 1. Introduction
+
+Long-document question answering is usually framed as retrieval: embed the question, rank
+pages, read the top-k. This framing hides a precondition. An answer is determined only if
+the evidence that fixes it has been observed. When the decisive page is absent, the reader
+is not merely uncertain—it can produce a self-consistent, high-confidence wrong answer.
+Our measurements make the cost explicit: on 837 answerable MMLongBench-Doc questions, all
+annotated evidence pages are in ColPali's top-3 for 55.2% of questions, and accuracy is
+54.9% there versus 14.0% when they are not.
+
+The natural response is to acquire more evidence. It is unreliable. On cross-page tables,
+applying the same header-repair operator unconditionally fixes 16 documents and breaks 15
+at 25,330 added words; applying it only when a structural certificate fires fixes the same
+16 with no losses at 1,350 words. On a natural page budget, k=2 beats k=3 and k=6. Adding
+evidence is not monotone.
+
+Why? We argue that two independent properties of the query decide whether an unobserved
+artifact can change the answer. The first is **sensitivity**: for a deterministic operation
+`f` over a support `S`, deleting each artifact independently at rate `r` changes the answer
+with probability `1-(1-r)^k`, where `k` is the number of artifacts whose individual
+deletion changes the answer. Lookup and two-cell differences have `k=1–2`; order statistics
+have `k<1` because of duplicates; sums and counts have `k≈n`. This law, measured on 5,397
+numeric table columns, explains why operations differ under incomplete evidence—but it
+predicts that row-cell operations are the *most* robust, which is the opposite of what
+natural benchmarks show.
+
+The second property is **identifiability**: can the system name *which* unobserved artifact
+is in the certificate-support? Support-local queries name it (the two cells of a
+difference). Order statistics do not: the cell that would change the maximum is only
+partially predictable from observed structure (AUC .65 within table, chance across
+tables). Mass-dependent queries spread influence over the whole scope, so no subset except
+closure suffices. The natural hierarchy follows from the sum of a **binding cost** (how many
+roles must be bound, and how ambiguous the document's vocabulary is) and a **certificate
+cost** (how much evidence must be observed before the answer is determined). Row-cell
+operations need three bindings and fail when row labels are missing; order statistics need
+one column binding and are robust; sums need one binding but complete closure.
+
+This paper develops the theory, measures it, and turns it into a method. AIRA (Acquisition
+under Influence-identifiability Regimes) compiles a question into an operation over typed
+artifacts, enumerates consistent bindings, computes an answer set, and chooses among
+binding acquisition, support acquisition, rank-guided block acquisition, closure, and
+calibrated interval output. It never appends unbound evidence: acquisition may only extend
+a named role's candidate set. That constraint is not cosmetic—adding a duplicate header or
+row label makes a previously unique answer ambiguous in 80–100% of cases, while adding a
+uniquely named artifact never does.
+
+Contributions:
+
+1. The answer-support / certificate-support distinction, the sensitivity law
+   `1-(1-r)^k`, and the influence-identifiability regimes.
+2. A content-free certificate frontier: operation-aware risk control raises order-statistic
+   coverage from .26 to .71 at δ=.2 while correctly refusing to certify aggregates; an
+   operation-blind certificate cannot hold the risk target.
+3. AIRA, a regime-aware acquisition and answering policy with binding-preserving merge and
+   calibrated interval output.
+4. Mechanism evidence that row-cell failures are binding failures, that unconditional
+   acquisition harms through binding competition, and that the pivotal block of an order
+   statistic is only partially identifiable.
+5. Natural evidence on financial statements and PubTables-QA, and a controlled negative
+   boundary on general semantic missingness.
+
+## 2. Related work
+
+**Adaptive and active retrieval.** Self-RAG, FLARE, Adaptive-RAG, DRAGIN, SeaKR, Search-o1
+and RL browsing agents decide *when* to retrieve from confidence or a learned policy. They
+do not name *what* is absent, and their stopping rule is a scalar or a budget. Active feature
+acquisition (AFA) is the mature ML analogue—see the IJCAI 2026 survey (arXiv:2502.11067)—but
+it assumes features with known semantics and a learned predictive model. AIRA's features are
+typed document artifacts with provenance, and its answer is computed by an operation algebra
+that yields exact answers, intervals or abstentions.
+
+**Context sufficiency and abstention.** Sufficient Context (Joren et al., ICLR 2025)
+formalises answer-conditional sufficiency; RINSE detects an evidence gap before generation
+with generic signals; RBA removes support and trains abstention; AbstentionBench shows
+abstention is unsolved. These are scalar, often training-free gates; none outputs a typed
+missing artifact, a location, or an acquisition action. Our schema ablation in T104 shows
+the gap is not a scalar threshold but a missing program: the same reader on the same pages
+rises from 9.5% to 95.2% when given the operand labels and computation.
+
+**Structure-aware document systems.** ColPali/ColQwen, VisRAG, M3DocRAG, MoLoRAG, LAD-RAG,
+MLDocRAG, G²-Reader, DocSeeker, PARES and DocPilot use visual page embeddings, graphs,
+hierarchies or learned navigation. Structure is used as an index or a localisation aid for
+present evidence. We use structure as a diagnostic of absence and as a stopping certificate.
+The closest structural prior, the evidence-graph boundary cut, predicts trust from a cut
+over retrieved candidates and explicitly disclaims real-world missingness.
+
+**Calibrated QA.** Conformal QA work (e.g. CAS, EMNLP 2026; CURA, MICCAI 2026) calibrates
+model confidence or prediction sets. Our intervals are conditioned on the operation and the
+missing fraction; the operation-blind ablation shows why a single calibration is
+insufficient.
+
+**Table QA and cross-page structure.** PubTables-QA, PubTables-v2, POTATR, OvisOCR3,
+LingDT-VL-OCR and ExtractBench address table structure, continuation and cell grounding. We
+use them as the controlled environment and as natural tasks; the contribution is the
+acquisition decision, not a new parser.
+
+## 3. Theory
+
+### 3.1 Objects
+
+A question compiles to a deterministic program `y = f(x_S)` over a support `S` of typed
+artifacts (cells, headers, row labels, line items, spans). The reader observes `O`; `U =
+A \ O`.
+
+- **Answer-support** `S`: artifacts `f` reads.
+- **Certificate-support** `K`: artifacts whose values could change `y` if revealed.
+- **Influence cardinality** `k = |K \ O|`.
+- **Answer set** `Y(O) = { f(x_O, x_U) : x_U ∈ Ω }`.
+- **Sufficiency certificate**: `Y(O)` is a singleton, or the decision is invariant over it.
+- **Influence identifiability**: whether the system can name which unobserved artifact is in
+  `K`.
+
+### 3.2 The sensitivity law
+
+For independent deletion at rate `r` with perfect binding,
+`P(answer changes) = 1 - (1-r)^k`, where `k` is measured by single-deletion interventions.
+The law is exact for support-local and mass operations; order statistics have joint-duplicate
+deviations at large `r`. It separates operations by their algebra: lookup/difference/compare
+are robust, sums/counts fragile, order statistics intermediate.
+
+### 3.3 Identifiability regimes
+
+| regime | operations | influence identifiable? | action |
+|---|---|---|---|
+| support-local | lookup, diff, ratio, compare | yes (query names support) | acquire the named cells |
+| order-statistic | max, argmax, top-k | partial (AUC .65) | rank blocks; risk/interval |
+| mass-dependent | sum, mean, count | diffuse (all cells) | closure or interval |
+| support-uncertain | filtered | diffuse + unknown support | closure/interval/abstain |
+
+Binding is a separate axis: a query with `m` roles needs `m` bindings, and the document's
+vocabulary may be ambiguous. The natural hierarchy is the sum of binding and certificate
+costs.
+
+### 3.4 Harm
+
+Adding evidence can increase `|Y|` by introducing competing bindings. A duplicate header or
+row label preserves the gold answer but makes it non-unique; a uniform binder then errs with
+probability `(|Y|-1)/|Y|`. Value-only additions do not have this effect. Hence
+binding-preserving merge: acquisition extends a named role's candidate set, never appends
+unbound evidence.
+
+## 4. Method: AIRA
+
+```
+AIRA(q, D, O, delta, tol):
+  P ← compile(q, D)
+  B ← enumerate_bindings(P, O, D)
+  Y ← answer_set(P, B, O)
+  while budget and not certified(Y):
+      a* ← argmax_a influence(a, Y, O) / cost(a)
+      if influence(a*) <= 0: break
+      O ← merge_preserving_bindings(O, reveal(a*))
+      B ← enumerate_bindings(P, O, D); Y ← answer_set(P, B, O)
+  return decide(Y, delta, tol)
+```
+
+Influence:
+
+- binding action: exact `Δ|Y|` from partitioning `B`;
+- support action: `1[completes support]/cost`;
+- order action: `P(block contains a missing pivotal value)` from within-table rank of
+  observed block mean/max;
+- mass action: expected missing mass / cost;
+- interval action: expected width reduction / cost.
+
+Outputs: exact with a support certificate; risk-controlled answer at `δ`; conformal
+interval at tolerance `tol`; abstention when binding is not identifiable or no action has
+positive influence.
+
+The method's novelty over OCTA (T104) is that the acquisition decision is derived from the
+operation algebra and identifiability, not a hand-written obligation library, and that
+non-identifiable cases return calibrated uncertainty rather than a confident answer or a
+blanket abstention. Domain templates remain useful for compiling ambiguous natural
+questions (financial ratios, filtered aggregates).
+
+## 5. Controlled experiments
+
+### 5.1 Sensitivity law
+
+5,397 numeric columns from 4,977 PubTables-v2 tables in 1,813 documents; 12 operations;
+deletion rates .05–.5; five masks. Observed vs predicted at r=.2: lookup .198/.200, diff
+.356/.360, ratio .360/.360, compare .363/.360, max .164/.159, top-2 .301/.296, sum
+.942/.942, mean .933/.940, count .960/.959, filtered .778/.778. The law holds within ~1
+point.
+
+### 5.2 Certificates
+
+A per-operation risk model on observed features (missing fraction, n, max/min/mean/std, gap,
+support-missing) is fit on document-disjoint dev and Platt-calibrated. At δ=.2, coverage
+over the sound certificate: max .262→.710 (risk .073), argmax .267→.594 (.075), top-2
+.258→.563 (.086); sum .265→.270 (.016). An operation-blind model at δ=.5 reaches .662
+coverage at .222 risk; the operation-aware model reaches .576 at .082. Operation identity is
+necessary.
+
+### 5.3 Binding versus value
+
+With values complete, hiding row labels collapses lookup/diff/ratio/compare binding
+uniqueness to .007–.020 and leaves max/top2/sum/mean/count unchanged. With unique headers
+and row labels, binding is unique for every operation. Row-cell answer sets grow from 22.8
+(diff) / 39.1 (ratio) to 506.7 / 1004.8 when row labels are hidden. The row-cell failure is
+binding, not value sensitivity.
+
+### 5.4 Acquisition
+
+In a block-reveal simulation, a content-free influence score reaches the oracle for
+support-local queries (lookup .10, diff .19, ratio .20, compare .19 cost fraction; random
+.24/.43/.43/.42). A within-table rank prior reduces order-statistic cost to .18–.29 against
+an oracle of .08–.15; unconditional acquisition costs 1.0. Aggregates are irreducible
+(.99–1.00). The regime-aware policy has macro cost .493 versus .508 for the best single
+policy and .440 oracle. The pivotal missing block is predictable at AUC .649, so order-
+statistic acquisition is partially identifiable, not futile.
+
+### 5.5 Intervals
+
+Split-conformal intervals at α=.1 cover 90.1% of 138,932 numeric answers overall. Widths
+are operation-dependent: max/mean ~.17–.18 of the observed value scale, sums 1.14. Point
+exactness is .344; intervals turn the remainder into calibrated uncertainty. Sums under-cover
+by 4.4 points (.856); this is a limitation, not hidden.
+
+### 5.6 Harm
+
+Adding a duplicate header makes a unique answer ambiguous in 92–100% of cases (lookup 1.00,
+diff .92, ratio .94, max 1.00, top-2 .80, sum 1.00); a duplicate row label does the same for
+lookup/diff/ratio (1.00) and compare (.28). Uniquely named controls harm 0.00. Gold is
+retained; the harm is ambiguity. This is the mechanism behind T104's 16/15.
+
+## 6. Natural experiments
+
+**Financial statements (T104).** 25 ratio questions across 8 companies. A fully automatic
+obligation compiler answers 24/25 (96%) versus 7–13% for an end-to-end reader, and 9.5% for
+the reader on gold pages. Giving the reader the same operand labels and computation raises
+it to 95.2%: the schema, not perception, is the lever.
+
+**PubTables-QA (T104).** Column order statistics 23/30 (76.7%) versus 3.6% for the paired
+reader. Row-level cells 7/46 (POTATR) / 15/46 (gold cells); sums 4/20 exact, and a closure
+certificate answers 4/40 at 100% precision (10% coverage). The operation hierarchy is
+column order statistics > row-level cells ≈ complete-column sums > filtered aggregates.
+
+**Binding policy on 1,407 natural tables.** A header-first / labels-only-if-informative
+policy matches the oracle subset on every operation: 96–98% label acquisition for row-cell,
+0% for order statistics/aggregates, saving ~27 binding units per case versus "both always"
+with no accuracy change.
+
+**Boundary (T104).** When missingness is only semantic, no tested device beats retrieval
+order: query planning, contact-sheet screening, per-page verification, a deletion-trained
+localiser, and full-text QA all fail. Typed closure on natural general QA does not replicate
+(enumerate 1.00 dev → 0.41 confirm). The method's scope is typed, verifiable evidence.
+
+## 7. Discussion and limitations
+
+The theory says evidence completeness is a property of an evidence set relative to an
+operation, not a scalar confidence. Sensitivity explains how much an answer could change;
+identifiability explains whether the system can act on it. The two are independent: row-cell
+operations are the least sensitive to value loss and the hardest in practice because binding
+is unidentifiable; sums are sensitive and unidentifiable, so only closure or intervals work.
+
+Limitations: controlled deletion is cell-level and the executor is perfect; natural
+missingness is page-level and parser-corrupted. Natural samples are modest (25 financial,
+30 order-statistic, 46 row-cell, 40 sums). E5 sum coverage is .856 vs .90. E7's AUC .649 is
+partial identifiability on synthetic deletion, not a guarantee. The compiler for arbitrary
+natural questions is still template-based. A direct end-to-end AIRA run on a natural
+benchmark and a learned counterfactual-influence model are the next steps.
+
+## 8. Conclusion
+
+Ask not whether more context is sufficient, but which unobserved artifact would change the
+answer and whether that artifact is identifiable. The sensitivity law, the certificate
+frontier, the binding/value decomposition, and the harm mechanism give a single account of
+when missing evidence is recoverable, when acquisition helps, and when the right output is
+calibrated uncertainty. AIRA turns that account into a policy; the natural results show it
+is not only a diagnostic.
+
+## Appendix: reproducibility
+
+Controlled: `research/results/T105/` (`e1_summary.json`, `e1_certificate.json`,
+`e2_summary.json`, `e4_summary.json`, `e5_interval.json`, `e6_summary.json`,
+`e7_block_predictability.json`, `e9_harm_summary.json`). Natural: `research/results/T104/`.
+Commands are listed in `T105_report.md` and `T104_report.md`. All per-instance outputs are
+committed or gzip-compressed.
