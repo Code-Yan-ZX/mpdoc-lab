@@ -397,6 +397,22 @@ T104's operation hierarchy (order stats > row-cell ≈ sums > filtered) is the s
 two costs, and the two costs predict different interventions: binding acquisition for
 row-cell, closure/interval for sums, calibrated answering for order statistics.
 
+### Positioning
+
+Active feature acquisition (AFA) is a mature ML problem — see the IJCAI 2026 survey
+(arXiv:2502.11067) — but it assumes features with known semantics and a learned predictive
+model, and it optimizes a policy for classification/regression. AIRA differs in three ways:
+the "features" are typed document artifacts with provenance; the answer is computed by an
+operation algebra that yields exact answers, intervals or abstentions; and the acquisition
+decision is gated by *influence identifiability* rather than a learned value function.
+Conformal QA work (e.g. CAS, EMNLP 2026; CURA, MICCAI 2026) calibrates model confidence or
+prediction sets; E5 conditions the interval on the operation and the missing fraction, and
+E1b shows why an operation-blind calibration fails. The closest document-specific work
+remains Sufficient Context (ICLR 2025), RINSE (scalar gap detection) and RBA (deletion-
+trained abstention). None separates answer-support from certificate-support, none predicts
+*which* unobserved artifact matters, and none shows that the acquisition value is
+identifiable only in specific operation regimes.
+
 ## 11. Method sketch (next implementation)
 
 **AIRA — Acquisition under Influence-Identifiability Regimes.** Compile the question to an
@@ -439,8 +455,12 @@ blanket abstention.
   calibration are the likely causes. Do not claim calibrated sums until fixed.
 - E1's analytic prediction at high `r` for max/top-2 has joint-duplicate deviations; the
   law is exact for support-local and mass operations.
-- No natural benchmark result is claimed in this report. T104's natural results remain the
-  current natural evidence; T105's contribution so far is mechanism and a method design.
+- No natural benchmark result is claimed in this report yet. T104's natural results remain
+  the current natural evidence; T105's contribution so far is mechanism and a method
+  design. E8 (46 natural row-cell questions) is running.
+- E8 imports POTATR's vendored `grits`/`pylcs` stack. The vendored `_pylcs` extension is
+  cp310 and the T061 env is cp312; a shim supplies the unused `lcs_sequence_length` function
+  so inference can run. This is an environment shim, not a method change.
 
 ## 13. Next experiments
 
