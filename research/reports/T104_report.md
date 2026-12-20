@@ -502,6 +502,42 @@ one role across two rows (`row_a + row_b + role`). A direct zero-shot transfer i
 undefined; the next data design must generate row-cell questions from multi-row grids (or
 reformulate the operation schema) before transfer can be tested.
 
+### Project B — MinerU2.5 parser on the row-cell set (gate not met)
+
+The separate MinerU environment was built on `/DataDisk1` (see `research/ENV.md`): torch
+2.6.0+cu124, transformers 5.27.1, `mineru-vl-utils` 2.1.0; single-page transformers
+backend on GPU0. All 46 row-cell evidence pages (after 12 out-of-range annotation pages
+were skipped exactly as in the POTATR run) were rendered at 200 dpi and parsed in 47.5 min
+(62 s/page). MinerU's table HTML was converted to the same cell schema used for POTATR
+(header/column_nums/row_nums), with two adapter rules required by MinerU output: a
+repeated-subheader cycle realigns group headers when MinerU miscounts a colspan (it emitted
+`colspan="4"`/`colspan="2"` for a 3+3 table), and table kind ("Univariate"/"Multivariate")
+plus section ("Model before/after Stepwise Selection") prefixes are attached to row labels.
+
+Command: `CUDA_VISIBLE_DEVICES=0 /DataDisk2/yzx/doct/artifacts/T061/env/bin/python -m
+src.t104.pubtables_cell_mineru`; per-question output `research/results/T104/
+pubtables_cell_mineru.json`; comparison `mineru_rowcell_summary.json`.
+
+| parser | correct | n | answered | wall time/page |
+|---|---:|---:|---:|---:|
+| POTATR (existing) | 7 | 46 | 10 | 17.7–25.5 s (100 dpi, CPU) |
+| MinerU2.5 (200 dpi) | **10** | 46 | 18 | **62 s** |
+
+Paired: 3 wins, 0 losses. The wins are `PMC10572221__table2__diff_col5` (univariate 4.031
+vs after-stepwise 2.153 → 1.878, exact; POTATR had no value), and two
+`PMC10178809_manual_3952416b` variants. Failure decomposition of the MinerU arm: 20
+`rows=None`, of which 10 are questions whose annotated pages all exceed the PDF length and
+10 are selection failures on valid pages; 8 valid rows but no value in the grounded column;
+8 wrong values (2 of them correct magnitude with a reversed diff sign); 10 correct.
+
+**Gate.** The pre-registered Project B gate required +5 row-cell questions over POTATR at
+<=2x per-page cost. The observed gain is **+3 (7 → 10)** and the cost is **2.4–3.5x**.
+Both conditions fail, so POTATR remains the default parser; MinerU is retained as a
+high-quality fallback for tables whose multivariate/continuation section POTATR drops
+(the controlled example above). The parser is not the main row-cell bottleneck: 28 of 46
+questions still have no answer, and the gold-grid search shows the operation is ambiguous
+in most grids, so selection/role resolution remains the limiting component.
+
 ## DEVIATIONS
 
 - Page image cache from the MoLoRAG reproduction was incomplete: 1,450 of 6,522
@@ -517,6 +553,18 @@ reformulate the operation schema) before transfer can be tested.
   stricter). The standing judge credential was restored from node01 and is used instead.
 - First oracle run (24 count/enumerate questions) used the verbose SET prompt; it is
   reported only as a prompt-sensitivity observation, not as the method's oracle.
+- Project B MinerU arm uses a structure-labeling adapter (table-kind and
+  before/after-stepwise section prefixes) that the original POTATR row-cell pipeline did
+  not have; it is applied uniformly to all MinerU pages. Without this adapter the known
+  cross-page case is answered with the wrong section pair (6,9)/(7,17) unless the labels
+  disambiguate them. The reported +3 is therefore an end-to-end parser+adapter comparison,
+  not an isolated parser effect.
+- MinerU was run at 200 dpi, POTATR at 100 dpi (its original configuration). The cost
+  comparison is therefore not resolution-matched; at 150 dpi MinerU's smoke passed the same
+  table but per-page cost was not measured for the full set.
+- 12 annotated evidence-page references exceed the actual PDF length (e.g. page 1527 of a
+  16-page PDF) and were skipped for both parsers; those questions remain in the 46-question
+  denominator as unanswered dataset errors.
 
 ## ANOMALIES
 

@@ -188,3 +188,23 @@ separately by the T017 runtime and independent audit records.
   transformers 5.10 + torchvision 0.21); do not upgrade the T061 env in place.
 - Disk: /DataDisk2 has ~25 GB free; a separate MinerU env (~8–10 GB) is feasible but must
   be created deliberately.
+
+## MinerU env on /DataDisk1 (2026-12-20)
+
+- Built the separate env at `/DataDisk1/yzx/doct/artifacts/envs/mineru` (5.6 GB; verified):
+  Python 3.12.8, torch 2.6.0+cu124, torchvision 0.21.0+cu124, transformers 5.27.1,
+  huggingface_hub 2.8.0, `mineru-vl-utils` 2.1.0, kernels 0.19.3.
+  `torch.cuda.is_available()` is True on RTX 4090 (driver 535 runs the cu124 wheels via
+  CUDA minor-version compatibility); matmul verified.
+- Caches redirected to `/DataDisk1/yzx/`: `cache/pip`, `cache/hf`, `tmp`. Downloaded
+  wheels remain in `/DataDisk1/yzx/tmp/wheels` (~2.9 GB) and can be removed once the env is
+  frozen.
+- Network note: pip downloads from PyPI/Aliyun were slow and repeatedly truncated for
+  large wheels. Resumable `curl -C -` against
+  `https://mirrors.aliyun.com/pypi/packages/...` was fast (10 MB/s) and hashes matched
+  PyPI; use that for future large installs/torch upgrades.
+- Smoke: `CUDA_VISIBLE_DEVICES=0 /DataDisk1/yzx/doct/artifacts/envs/mineru/bin/python -m
+  src.t104.mineru_smoke <page.png>` on `PMC10572221` pages 6–7 (the failing row-cell
+  question `PMC10572221__table2__diff_col5`). MinerU extracted full Table 2 HTML:
+  univariate Volume CR HR 4.031 (p6) and multivariate-after-stepwise Volume CR HR 2.153
+  (p7); 4.031 − 2.153 = 1.878 = gold. POTATR had returned no value for this question.
