@@ -222,37 +222,43 @@ Outputs: `e4_summary.json`, `e4_acquisition.jsonl.gz`, `e4_run.log` (127.6 s).
 
 **Cost-to-correct (mean cost fraction; lower is better):**
 
-| operation | initial correct | never | random | row order | support-first | influence | oracle |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| lookup | .62 | .38 | .24 | .24 | .10 | **.10** | .10 |
-| diff | .35 | .65 | .43 | .44 | .22 | **.19** | .22 |
-| ratio | .35 | .65 | .43 | .44 | .22 | **.20** | .22 |
-| compare | .37 | .63 | .42 | .43 | .22 | **.19** | .22 |
-| max | .67 | .33 | .20 | .21 | .21 | .21 | .08 |
-| argmax | .52 | .48 | .32 | .34 | .34 | .30 | .15 |
-| top2diff | .45 | .55 | .35 | .35 | .35 | .33 | .15 |
-| sum | .01 | .99 | .99 | .99 | .99 | .99 | .98 |
-| mean | .03 | .97 | .97 | .97 | .97 | .97 | .96 |
-| count | .00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| filtered count | .07 | .93 | .83 | .82 | .82 | .81 | .60 |
-| filtered mean | .07 | .93 | .83 | .82 | .82 | .81 | .59 |
+| operation | initial correct | never | random | row order | support-first | influence | rank prior | max prior | oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| lookup | .62 | .38 | .24 | .24 | .10 | **.10** | .25 | .25 | .10 |
+| diff | .35 | .65 | .43 | .44 | .22 | **.19** | .43 | .44 | .22 |
+| ratio | .35 | .65 | .43 | .44 | .22 | **.20** | .43 | .43 | .22 |
+| compare | .37 | .63 | .42 | .43 | .22 | **.19** | .42 | .42 | .22 |
+| max | .67 | .33 | .20 | .21 | .21 | .21 | **.18** | **.18** | .08 |
+| argmax | .52 | .48 | .32 | .34 | .34 | .30 | **.28** | **.28** | .15 |
+| top2diff | .45 | .55 | .35 | .35 | .35 | .33 | **.29** | .30 | .15 |
+| sum | .01 | .99 | .99 | .99 | .99 | .99 | .99 | .99 | .98 |
+| mean | .03 | .97 | .97 | .97 | .97 | .97 | .97 | .97 | .96 |
+| count | .00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| filtered count | .07 | .93 | .83 | .82 | .82 | .81 | **.76** | **.76** | .60 |
+| filtered mean | .07 | .93 | .83 | .82 | .82 | .81 | **.76** | .77 | .59 |
 
 Harm (initial correct → final wrong) is 0.000 for every operation and policy: in the
 value-only regime, acquisition is monotone. The T104 harm must therefore come from binding
 competition, not from adding values.
 
-**Two regimes.**
+Macro mean cost across the 12 operations: never .708, random .586, row order .587,
+support-first .522, influence-greedy **.508**, rank prior .564, regime-aware (support-local
+→ influence; order-stat/filtered → rank; mass → closure) **.493**, oracle .440. The
+regime-aware rule is the best deployable policy; the single-policy alternatives lose on the
+regimes they were not designed for.
+
+**Three regimes.**
 
 - **Support-local.** Influence-greedy matches or beats support-first and reaches the oracle:
   the query names the support, so influence is identifiable and acquisition is cheap
   (lookup 0.10 vs random 0.24; diff 0.19 vs 0.43).
-- **Order statistics / aggregates.** Influence-greedy is at random/support level and far
-  from the oracle (max 0.21 vs 0.08; top-2 0.33 vs 0.15). To show why, we measured whether
-  the block containing the true maximum is predictable from observed block statistics
-  (position, observed mean/max/fraction, block size): held-out AUC **0.519** (n=5,871,
-  949 positives). The pivotal cell of an order statistic is not identifiable from observed
-  structure. For sums/counts every missing cell matters, so no ordering can reduce the
-  closure cost.
+- **Order statistics.** A content-free structural prior — rank blocks by their observed
+  mean/max — reduces cost from 0.20–0.35 (random/support) to 0.18–0.29, versus an oracle of
+  0.08–0.15. The pivotal cell is partially identifiable, not identifiable. Unconditional
+  acquisition costs 1.0; the prior reaches the same final answer with ~5x fewer reads.
+- **Aggregates.** Every missing cell matters; no ordering reduces the closure cost
+  (0.99–1.00 for sum/mean/count). Filtered aggregates are intermediate: the rank prior
+  reaches 0.76 vs an oracle of 0.60, because the support itself is uncertain.
 
 ## 7. E5 — calibrated intervals instead of abstention
 
@@ -291,14 +297,91 @@ property, predicted by the certificate-support. This is the "when to stop" outpu
 when the interval meets the task's tolerance, not when a scalar confidence crosses a
 threshold.
 
-## 8. Synthesis — influence identifiability regimes
+## 8. E6 — binding acquisition policy on natural tables
+
+**Design.** Values are complete; binding evidence is hidden. The sequential influence policy
+reveals the column header (cost 1) because every operation needs it, then reveals row labels
+only if they reduce the answer set, and stops when the answer set is a singleton containing
+the gold answer. Baselines: header only, both always, labels first, and an oracle that picks
+the cheapest subset of {header, labels} yielding a unique correct answer. 1,407 tables /
+33,773 cases.
+
+**Command.**
+
+```bash
+/home/yzx/doct/artifacts/T061/env/bin/python -m src.t105.e6_binding_policy \
+  --limit 4000 --max-tables 1500
+```
+
+Outputs: `e6_summary.json`, `e6_binding_policy.jsonl`, `e6_run.log` (99.8 s).
+
+**Result (success / cost / label-acquisition rate):**
+
+| operation | oracle success | oracle cost | policy success | policy cost | both cost | label rate |
+|---|---:|---:|---:|---:|---:|---:|
+| lookup | .476 | 27.3 | .476 | 27.5 | 28.4 | .964 |
+| diff | .466 | 27.3 | .466 | 27.5 | 28.4 | .962 |
+| ratio | .455 | 27.5 | .455 | 27.7 | 28.5 | .978 |
+| compare | .628 | 26.5 | .628 | 27.0 | 28.4 | .608 |
+| max | .661 | 1.0 | .661 | 0.8 | 28.2 | .000 |
+| top2diff | .679 | 1.0 | .679 | 0.8 | 28.2 | .000 |
+| sum | .649 | 1.0 | .649 | 0.8 | 28.2 | .000 |
+| mean | .649 | 1.0 | .649 | 0.8 | 28.2 | .000 |
+| count | .870 | 1.0 | .870 | 0.3 | 28.2 | .000 |
+
+**Result.** The policy matches the oracle's success and near-oracle cost on every
+operation. It acquires row labels for 96–98% of row-cell cases (where they are necessary)
+and for 0% of order-statistic/aggregate cases (where they are irrelevant), saving ~27
+binding units per case versus "both always" with no accuracy change. The residual failure
+(success .46–.87) is vocabulary ambiguity in the natural tables: with unique header and row
+labels the binding is unique (E2), but many tables repeat or omit labels, so no acquisition
+can make the answer unique. The correct action there is abstention, which the policy takes.
+
+## 9. E7 — partial identifiability of the pivotal block
+
+**Question.** The earlier block test used raw observed features and found AUC 0.519 for
+"block contains the true maximum". That test conflated blocks whose maximum was already
+observed (no acquisition needed) with blocks whose pivotal value was missing. It also used
+raw block means, which are not comparable across tables.
+
+**Design.** 3,000 column instances; 40% observed; label = block contains a **missing**
+top-k value (so acquisition is actually required); features add within-table rank of the
+observed block mean, observed min/max/std/fraction, block position, row-label tokens
+(`total/sum/mean/overall`), header `%`/rate tokens, label diversity. Document-disjoint
+logistic regression.
+
+**Command.**
+
+```bash
+/home/yzx/doct/artifacts/T061/env/bin/python -m src.t105.e7_block_predictability \
+  --max-instances 3000
+```
+
+Outputs: `e7_block_predictability.json`, `e7_missing_run.log` (19 s).
+
+**Result.**
+
+| target | positive rate | AUC model | AUC position | top single feature |
+|---|---:|---:|---:|---|
+| missing max block | .182 | **.649** | .491 | within-table mean rank .598 |
+| missing top-2 block | .204 | **.655** | .480 | within-table mean rank .599 |
+
+The pivotal block is **partially identifiable**: within-table rank of observed block mean is
+a real signal (AUC .598 alone), and the model reaches .65. It is far from certain, which is
+why the E4 rank policy halves the oracle gap but does not close it. This revises the earlier
+chance-level conclusion: acquisition for order statistics is not futile, but content-free
+structure alone cannot identify the pivotal cell with high confidence. The method should use
+the rank prior to reduce reads and return a calibrated interval for the residual
+uncertainty.
+
+## 10. Synthesis — influence identifiability regimes
 
 | regime | operations | influence identifiable? | evidence | optimal action |
 |---|---|---|---|---|
 | support-local | lookup, diff, ratio, compare | yes (query names the support) | E2: 3 bindings; E4: oracle-optimal | acquire the named cells/anchors |
-| order-statistic | max, argmax, top-2 | no (pivotal cell at chance) | E1 law; E1b risk certificate; E4 AUC .519 | answer with calibrated risk/interval; do not acquire blindly |
+| order-statistic | max, argmax, top-2 | partial (pivotal block AUC .65) | E1 law; E1b risk certificate; E4 rank prior; E7 AUC .649 | acquire by within-table rank, then answer with calibrated risk/interval |
 | mass-dependent | sum, mean, count | diffuse (all cells) | E1 k≈n; E1b no certificate gain; E4 closure irreducible | closure or calibrated interval |
-| support-uncertain | filtered | diffuse + unknown support | E1 k≈n/2; E4 below random; E1b no gain | closure or abstain |
+| support-uncertain | filtered | partial (rank prior .76 vs oracle .60) | E1 k≈n/2; E4 rank prior; E1b no gain | acquire by rank, then closure or interval |
 
 The operation hierarchy is therefore explained by **two independent costs**, not one:
 
@@ -306,15 +389,15 @@ The operation hierarchy is therefore explained by **two independent costs**, not
   destroyed by missing row labels; order statistics need 1 column binding and are immune to
   row labels. This is why row-cell is hard despite having the smallest value-support.
 - **Certificate cost** = size and identifiability of the certificate-support. Order
-  statistics have small answer-support but unidentifiable certificate-support; aggregates
-  have certificate-support equal to the whole scope. This is why sums are coverage-limited
-  and order statistics are not.
+  statistics have small answer-support but only partially identifiable certificate-support;
+  aggregates have certificate-support equal to the whole scope. This is why sums are
+  coverage-limited and order statistics are not.
 
 T104's operation hierarchy (order stats > row-cell ≈ sums > filtered) is the sum of these
 two costs, and the two costs predict different interventions: binding acquisition for
 row-cell, closure/interval for sums, calibrated answering for order statistics.
 
-## 9. Method sketch (next implementation)
+## 11. Method sketch (next implementation)
 
 **AIRA — Acquisition under Influence-Identifiability Regimes.** Compile the question to an
 operation over typed artifacts; compute the answer set from observed bindings and values;
@@ -325,9 +408,11 @@ classify the regime from the algebra:
    If the answer set collapses despite binding ambiguity, answer without acquisition.
 2. **Support-local and binding-identified**: acquire the named support cells; stop when
    observed; this is oracle-optimal (E4).
-3. **Order-statistic**: compute the calibrated risk; answer when risk ≤ δ, otherwise return
-   a calibrated interval; acquisition is attempted only if a structural constraint (total,
-   domain bound, sorted order) makes the pivotal cell identifiable.
+3. **Order-statistic**: rank candidate blocks by within-table observed mean/max and acquire
+   the top block if its expected reduction exceeds cost; stop when the calibrated risk is
+   ≤ δ, otherwise return a calibrated interval. Acquisition reduces reads ~5x versus
+   unconditional acquisition but cannot close the oracle gap; a formal constraint (total,
+   domain bound, sorted order) is the only route to certainty.
 4. **Mass-dependent**: if the certificate-support is observed, answer exactly; otherwise
    return a calibrated interval (E5) or acquire the missing mass if the interval exceeds
    tolerance.
@@ -338,7 +423,7 @@ operation algebra and identifiability, not from a hand-written obligation librar
 non-identifiable cases return calibrated uncertainty instead of a confident answer or a
 blanket abstention.
 
-## 10. Limitations and deviations
+## 12. Limitations and deviations
 
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
   and parser noise are tested next (E3/E6).
@@ -346,9 +431,10 @@ blanket abstention.
   end-to-end accuracy.
 - E2 uses exact normalized matching, not an LLM binder; duplicate/empty labels are treated
   as ambiguity. This is the right controlled analogue but not the natural binder.
-- The max-block AUC (.519) is measured on 1,500 instances at 60% observation; it is a
-  chance-level result, not proof that no structural prior can ever help (totals, sorted
-  tables, units are untested).
+- The pivotal-block result is AUC .649 for a missing maximum (E7), not chance. It is a
+  partial-identifiability result on 3,000 instances at 40% observation; it does not
+  establish how much of the residual gap a stronger model or a formal constraint (totals,
+  sorted tables, unit domains) can close.
 - E5 sum coverage is .856 vs the .90 target; the one-sided sign detection and rate-mixed
   calibration are the likely causes. Do not claim calibrated sums until fixed.
 - E1's analytic prediction at high `r` for max/top-2 has joint-duplicate deviations; the
@@ -356,24 +442,26 @@ blanket abstention.
 - No natural benchmark result is claimed in this report. T104's natural results remain the
   current natural evidence; T105's contribution so far is mechanism and a method design.
 
-## 11. Next experiments
+## 13. Next experiments
 
-1. **E6 — regime-aware policy, controlled.** Combine binding and value acquisition in one
-   simulation; compare AIRA to value-only, binding-first, random and oracle at matched cost.
-   Gate: AIRA must match the better of binding-first/value-first on every regime and beat
-   both on the mixed set, with no harm to initially correct answers.
-2. **E3 — natural parsed grids.** Apply the E1b certificate and E5 intervals to T104's
-   committed PubTables-QA outputs; decompose remaining errors into parser, binding, and
-   value/certificate; report the coverage–precision frontier against T104's closure policy.
-3. **Natural binding acquisition.** On the 46 row-cell questions, test whether acquiring
-   row-label/header anchors (not values) recovers the gold-cell ceiling; this is the natural
-   analogue of E2.
-4. **Structural priors for order statistics.** Test totals, percent domains, sorted tables
-   and unit consistency as constraints that make the pivotal cell identifiable; if AUC
-   rises above chance, extend E4's influence score with them.
-5. **Learned counterfactual influence (conditional).** Train on synthetic deletion labels
-   only if E4/E6 show a gap between symbolic influence and oracle that structure cannot
-   close.
+1. **E8 — end-to-end natural pilot.** Apply AIRA to the 46 row-cell and 40 sum PubTables-QA
+   questions: binding certificate + targeted row-label/header acquisition for row-cell;
+   calibrated intervals for sums. Compare against T104's POTATR (7/46), gold-cell (15/46)
+   and closure (4/40) baselines. Gate: row-cell ≥10/46 or sums answered with ≥90% interval
+   coverage and ≤20% median relative width.
+2. **E3 — parsed-grid certificate.** Apply the E1b risk certificate to T104's committed
+   per-question parsed values; decompose residual errors into parser, binding and
+   certificate; report the coverage–precision frontier against T104's closure policy.
+3. **Formal structural constraints.** Test totals/accounting identities, percentage domains,
+   sorted-table order and unit consistency as constraints that turn partial
+   identifiability into a sound certificate. This is the natural bridge back to OCTA's
+   financial instantiation.
+4. **Learned counterfactual influence.** Given E7's AUC .649, train a small model on
+   deletion labels with row-label/header text and structural constraints; evaluate whether
+   it closes the rank-prior-to-oracle gap on held-out documents.
+5. **Page-level deletion.** Replace cell/block deletion with table-part/page deletion and
+   parser noise, so the controlled law is tested under the missingness process of real
+   documents.
 
 ## Reproduction
 

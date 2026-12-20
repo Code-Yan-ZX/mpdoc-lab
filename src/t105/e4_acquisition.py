@@ -43,7 +43,7 @@ BLOCK = 4
 INITIAL_RATE = 0.4
 BUDGETS = (0.25, 0.5, 0.75, 1.0)
 POLICIES = ("never", "always", "random", "row_order", "support_first",
-            "influence_greedy", "oracle")
+            "influence_greedy", "rank_greedy", "max_greedy", "oracle")
 MC_SAMPLES = 20
 
 
@@ -142,6 +142,16 @@ def policy_block(policy, inst, query, observed, blocks, rng, history):
         scored = [(mc_influence(inst, query, observed, b, rng), b) for b in candidates]
         scored.sort(key=lambda item: (-item[0], item[1][0]))
         return scored[0][1]
+    if policy in ("rank_greedy", "max_greedy"):
+        # Content-free structural prior: blocks whose observed values are high are more
+        # likely to contain the pivotal value of an order statistic.
+        global_mean = float(np.mean(list(observed.values()))) if observed else 0.0
+        def stat(block):
+            ov = [observed[r] for r in block if r in observed]
+            if not ov:
+                return global_mean
+            return float(np.mean(ov)) if policy == "rank_greedy" else float(np.max(ov))
+        return max(candidates, key=lambda b: (stat(b), -b[0]))
     if policy == "oracle":
         # Prefer a block whose revelation makes the answer correct; then any block that
         # changes the answer; never reveal when the current answer is already correct.
