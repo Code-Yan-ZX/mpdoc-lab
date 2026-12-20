@@ -601,9 +601,11 @@ the learned role model.
 
 Binding-match confidence does not repair the parsed interface: thresholding the row-label
 and column-header match scores from .5 to .9 leaves precision at .43 (14 answered, 6
-correct). The parser selects wrong cells with high label scores. Structural verification
-(the gold cell annotation) or a better cell interface is required; a scalar match score is
-not a certificate.
+correct). The parser selects wrong cells with high label scores. A structural constraint —
+requiring the two named rows to share a label column and the value to come from a different,
+header-matched column (E8e) — gives 16 answered / 7 correct (precision .44), no better than
+the unconstrained interface. Structural verification (the gold cell annotation) or a better
+cell extractor is required; scalar or label-column heuristics are not a certificate.
 
 The natural row-cell ceiling is 15/46 for this candidate set because only 20/46 questions
 have a clean operation/cell annotation, and the annotation conventions (numeric row IDs,

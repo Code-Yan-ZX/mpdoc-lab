@@ -435,11 +435,12 @@ cells) .15–.50. The natural results are supportive, not decisive; the controll
 certificate frontier carry the mechanism claim.
 
 **Coverage of the natural families.** A regex taxonomy of the full 2,086-question set finds
-23 order-statistic questions (all in the T104 result), 8 order-range, 85 simple-sum
-questions (30 in the T104 sum file), 85 filtered-sum, 49 row-cell (38 in the file), 107
-mean/average and 20 count-row questions. The natural results are therefore selected subsets,
-not full families; the paper reports these denominators and treats full-family scaling as
-future work.
+23 order-statistic questions (all in the T104 result), 8 order-range, 85 simple-sum regex
+matches, 85 filtered-sum, 49 row-cell (38 in the file), 107 mean/average and 20 count-row
+questions. The clean simple-sum family (numeric answer, no condition, evidence pages) is
+**52**, of which T104 covers 40 (77%) and E17 scales all 52. The order-statistic family is
+fully covered. The row-cell and filtered families remain selected subsets; their full-family
+scaling is future work.
 
 **Natural row-cell pilot (E8).** Re-parsing the 46 row-cell questions with POTATR and
 applying the binding certificate gives 15 answered / 6 correct, and 13 / 7 after
@@ -473,13 +474,30 @@ the other rows in only 2.0% of columns, and a %-headed column sums to a whole in
 Financial statements are the exception, which is why the financial instantiation is strong
 and general-table sums still need closure or intervals.
 
-Limitations: controlled deletion is cell-level and the executor is perfect; natural
-missingness is page-level and parser-corrupted. Natural samples are modest (25 financial,
-30 order-statistic, 46 row-cell, 40 sums). E5's pooled sum coverage is .894 under strict signs; the two-dimensional calibration is
-needed at high missingness. E7's AUC .649 is
-partial identifiability on synthetic deletion, not a guarantee. The compiler for arbitrary
-natural questions is still template-based. A direct end-to-end AIRA run on a natural
-benchmark and a learned counterfactual-influence model are the next steps.
+**Threats to validity.**
+
+- *Controlled vs natural.* Controlled deletion is cell-level with a perfect executor;
+  natural missingness is page-level and parser-corrupted. The controlled results isolate
+  mechanism, not end-to-end accuracy.
+- *Natural denominators.* The order-statistic family is fully covered (23/23 regex matches);
+  the clean simple-sum family is 52 (40 in T104, 77%); row-cell and filtered families are
+  selected subsets. The natural samples are modest (25 financial, 30 order-statistic, 46
+  row-cell, 52 simple-sum) and their document-clustered intervals are wide.
+- *Natural results are framework instantiations.* The 24/25 financial and 23/30 order-stat
+  results are OCTA/T104 pipelines; the AIRA-specific natural evidence is the binding policy
+  on 1,407 tables (E6) and the gold-interface decomposition (E8d). A direct end-to-end AIRA
+  run on a natural benchmark remains future work.
+- *The row-cell interface.* The learned selection reaches the 15/46 gold-cell ceiling, but
+  the POTATR grid interface yields 6/46; the remaining gap is cell extraction, not the role
+  model. A scalar match score does not verify the interface.
+- *Selector deviation.* The full-family sum run used a Qwen2.5-VL-3B fallback because the 9B
+  bf16 loader OOMs and the installed bitsandbytes is too old for 8-bit; on the 11-question
+  overlap the 3B and 9B select the same column in 9/11.
+- *Calibration.* E5's pooled sum coverage is .894 under strict signs; the two-dimensional
+  calibration is needed at high missingness. E7's AUC .649 is partial identifiability on
+  synthetic deletion, not a guarantee.
+- *Compiler.* The operation/role compiler for arbitrary natural questions is still
+  template-based; free-form compilation is 8/21 in T104.
 
 ## 8. Conclusion
 
