@@ -331,6 +331,12 @@ The law holds within ~1 point for every operation and rate. The max/top-2 deviat
 `r` are joint-duplicate effects; mass operations match because the prediction averages
 `(1-r)^{k_i}` per instance.
 
+![Sensitivity law](figures/fig1_sensitivity_law.png)
+
+*Figure 1. Observed answer-change probability (blue) and the prediction `1-(1-r)^k` (gray
+dashed) for four operations. The two curves overlap because the law is exact under the
+premise; the k values differ by a factor of ~27.*
+
 ### 5.2 Certificates
 
 A per-operation risk model on observed features (missing fraction, n, max/min/mean/std, gap,
@@ -339,6 +345,12 @@ over the sound certificate: max .262→.710 (risk .073), argmax .267→.594 (.07
 .258→.563 (.086); sum .265→.270 (.016). An operation-blind model at δ=.5 reaches .662
 coverage at .222 risk; the operation-aware model reaches .576 at .082. Operation identity is
 necessary.
+
+![Certificate frontier](figures/fig2_certificate_frontier.png)
+
+*Figure 2. Coverage at δ=.2 for the sound certificate, the risk-controlled certificate, and
+the oracle, per operation. Risk control buys coverage only for order statistics; aggregates
+stay at the sound level.*
 
 ### 5.3 Binding versus value
 
@@ -368,6 +380,12 @@ Coverage is not exchangeable across missingness rates: pooled intervals fall to 
 and .77 (max) at r=.5. Conditioning the quantile on the observed missing count and fraction
 (two-dimensional Mondrian) raises r=.5 coverage to .88–.95 for every operation, at the cost
 of wider max/mean intervals; sum and count intervals actually narrow.
+
+![Interval coverage](figures/fig3_interval_coverage.png)
+
+*Figure 3. Empirical coverage by deletion rate for pooled and missingness-conditional
+intervals. The conditional calibration holds the 90% target at high missingness; the pooled
+interval under-covers.*
 
 ### 5.6 Harm
 
@@ -428,6 +446,11 @@ and exact McNemar tests: order statistics +.786 (95% CI [.556, .941], 22/0, p<1e
 financial ratios +.867 ([.600, 1.000], 13/0, p=.00024), row-cell +.353 ([-.071, .667],
 7/1, p=.070). The first two are paired-significant; the row-cell advantage is suggestive and
 interface-limited.
+
+![Natural paired results](figures/fig4_natural_paired.png)
+
+*Figure 4. Paired accuracy difference (method − VLM) with document-clustered 95% intervals.
+Order statistics and financial ratios are strongly positive; row-cell is suggestive.*
 
 **Natural result statistics.** Document-clustered 95% intervals are wide: order statistics
 .52–.92, top-2 subset .58–1.00, simple sums 0–.27, row-cell (POTATR) 0–.33, row-cell (gold

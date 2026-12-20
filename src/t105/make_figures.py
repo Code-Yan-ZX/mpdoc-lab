@@ -1,0 +1,177 @@
+"""T105 paper figures (print-friendly, colorblind-safe palette).
+
+Outputs PDF and PNG under research/paper/figures/.
+Data: committed T105 summary JSONs.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = Path("research/results/T105")
+OUT = Path("research/paper/figures")
+OUT.mkdir(parents=True, exist_ok=True)
+
+BLUE = "#257de0"
+ORANGE = "#f47230"
+AQUA = "#00b894"
+GRAY = "#666666"
+LIGHT = "#b8b8b8"
+GRID = "#e6e6e6"
+TEXT = "#191919"
+
+plt.rcParams.update({
+    "font.size": 8,
+    "axes.titlesize": 9,
+    "axes.labelsize": 8,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
+    "legend.fontsize": 7,
+    "axes.edgecolor": GRAY,
+    "axes.linewidth": 0.6,
+    "pgf.texsystem": "pdflatex",
+})
+
+
+def style(ax):
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(True, color=GRID, linewidth=0.5)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=2, width=0.5, color=GRAY)
+
+
+def load(name):
+    return json.load(open(ROOT / name))
+
+
+def fig_law():
+    data = load("e1_summary.json")
+    ops = [("lookup", "lookup"), ("diff", "difference"), ("max", "max"), ("sum", "sum")]
+    rates = [float(r) for r in data["rates"]]
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 1.9), sharey=True)
+    for ax, (op, title) in zip(axes, ops):
+        entry = data["by_operation"][op]
+        obs = [entry["rates"][str(r)]["change_rate"] for r in rates]
+        pred = [entry["rates"][str(r)].get("analytic_instance_mean",
+                                           entry["rates"][str(r)]["analytic_prediction"])
+                for r in rates]
+        ax.plot(rates, pred, color=GRAY, linewidth=1.2, linestyle="--", label="1-(1-r)^k")
+        ax.plot(rates, obs, color=BLUE, linewidth=1.2, marker="o", markersize=3.5,
+                label="observed")
+        ax.set_title(title)
+        ax.set_xlabel("deletion rate r")
+        ax.set_ylim(-0.02, 1.02)
+        ax.set_xlim(0, 0.52)
+        k = entry["influence"]["mean_critical"]
+        ax.text(0.03, 0.06, f"k={k:.2f}", transform=ax.transAxes, color=GRAY)
+        style(ax)
+    axes[0].set_ylabel("P(answer changes)")
+    axes[0].legend(frameon=False, loc="upper left")
+    fig.tight_layout(pad=0.4)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig1_sensitivity_law.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_certificate():
+    data = load("e1_certificate.json")
+    ops = [("max", "max"), ("argmax", "argmax"), ("top2diff", "top-2 diff"), ("sum", "sum")]
+    sound, risk, oracle, risk_at = [], [], [], []
+    for op, _ in ops:
+        entry = data["by_operation"][op]
+        sound.append(entry["baselines"]["sound"]["coverage"])
+        oracle.append(entry["baselines"]["oracle"]["coverage"])
+        point = next(c for c in entry["curve"] if abs(c["delta"] - 0.2) < 1e-9)
+        risk.append(point["coverage"])
+        risk_at.append(point["risk"])
+    x = np.arange(len(ops))
+    width = 0.26
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
+    ax.bar(x - width, sound, width, color=LIGHT, label="sound", edgecolor="white", linewidth=1)
+    ax.bar(x, risk, width, color=BLUE, label="risk @ δ=.2", edgecolor="white", linewidth=1)
+    ax.bar(x + width, oracle, width, color=AQUA, label="oracle", edgecolor="white", linewidth=1)
+    for i, (r, rr) in enumerate(zip(risk, risk_at)):
+        ax.text(i, r + 0.02, f"{r:.2f}\n({rr:.3f})", ha="center", va="bottom",
+                fontsize=6, color=TEXT)
+    ax.set_xticks(x)
+    ax.set_xticklabels([name for _, name in ops])
+    ax.set_ylabel("coverage")
+    ax.set_ylim(0, 1.0)
+    ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.16))
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig2_certificate_frontier.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_paired():
+    data = load("natural_paired.json")
+    labels = [("order_stat", "order stats"), ("financial_top2", "financial"),
+              ("row_cell", "row-cell")]
+    ys, diffs, los, his, ann = [], [], [], [], []
+    for i, (key, label) in enumerate(labels):
+        entry = data[key]
+        ys.append(i)
+        diffs.append(entry["diff"] * 100)
+        los.append(entry["diff_ci95"][0] * 100)
+        his.append(entry["diff_ci95"][1] * 100)
+        pval = entry["mcnemar_p"]
+        ann.append(f"n={entry['n']}, " + ("p<1e-4" if pval == 0 else f"p={pval:.3g}"))
+    fig, ax = plt.subplots(figsize=(3.4, 2.0))
+    ax.axvline(0, color=GRAY, linewidth=0.8)
+    for y, d, lo, hi, text in zip(ys, diffs, los, his, ann):
+        ax.plot([lo, hi], [y, y], color=LIGHT, linewidth=1.6, solid_capstyle="round")
+        ax.plot([d], [y], "o", color=BLUE, markersize=5)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([f"{label}\n({text})" for (_, label), text in zip(labels, ann)])
+    ax.set_xlabel("method - VLM accuracy (percentage points)")
+    ax.set_xlim(-25, 100)
+    ax.set_ylim(-0.6, len(ys) - 0.4)
+    ax.invert_yaxis()
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig4_natural_paired.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_interval():
+    pooled = load("e5_interval_strict.json")
+    binned = load("e5b_rate_calibration.json")
+    rates = [0.05, 0.1, 0.2, 0.35, 0.5]
+    fig, axes = plt.subplots(1, 2, figsize=(4.6, 2.0), sharey=True)
+    for ax, op, title in zip(axes, ("sum", "max"), ("sum", "max")):
+        p = [pooled["by_operation"][op]["0.1"]["pooled"]["by_rate_coverage"][str(r)]["coverage"]
+             for r in rates]
+        b = [binned["by_operation"][op]["binned"]["by_rate"][str(r)] for r in rates]
+        ax.axhline(0.9, color=GRAY, linewidth=0.9, linestyle=":")
+        ax.plot(rates, p, color=ORANGE, marker="s", markersize=3, linewidth=1.1,
+                label="pooled")
+        ax.plot(rates, b, color=BLUE, marker="o", markersize=3, linewidth=1.1,
+                label="missingness-conditional")
+        ax.set_title(title)
+        ax.set_xlabel("deletion rate r")
+        ax.set_ylim(0.5, 1.03)
+        ax.set_xlim(0, 0.52)
+        style(ax)
+    axes[0].set_ylabel("empirical coverage")
+    axes[0].legend(frameon=False, loc="lower left")
+    fig.tight_layout(pad=0.4)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig3_interval_coverage.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    fig_law()
+    fig_certificate()
+    fig_paired()
+    fig_interval()
+    print("wrote figures to", OUT)
