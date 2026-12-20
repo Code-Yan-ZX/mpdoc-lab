@@ -528,6 +528,21 @@ appear in only 0.2–2% of general columns.
 
 Command: `python -m src.t105.e13_structure`. Output: `e13_structure.json`.
 
+### Paired natural comparisons (document-clustered)
+
+Merging the method and VLM outputs on the same questions, with rounding-aware numeric
+scoring, document-clustered bootstrap intervals, and exact McNemar tests:
+
+| family | n | docs | method | VLM | diff | 95% CI | McNemar b/c | p |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| order statistics | 28 | 17 | .821 | .036 | +.786 | [.556, .941] | 22/0 | <1e-4 |
+| financial ratios | 15 | 6 | .933 | .067 | +.867 | [.600, 1.000] | 13/0 | .00024 |
+| row-cell | 17 | 10 | .412 | .059 | +.353 | [-.071, .667] | 7/1 | .070 |
+
+The order-statistic and financial advantages are large and paired-significant; the row-cell
+advantage is suggestive but not significant, consistent with the parser/interface boundary.
+Command: `python -m src.t105.natural_paired`. Output: `natural_paired.json`.
+
 ### Natural result statistics (document-clustered)
 
 The natural families are small and clustered by document. Recomputing the headline numbers

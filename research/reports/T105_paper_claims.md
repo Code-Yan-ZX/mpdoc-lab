@@ -109,7 +109,10 @@ questions with a clean gold operation the learned model selects all roles exactl
 (65%) and tolerantly in 15/20 (75%), and with the gold cell interface it reaches the 15/46
 gold-cell ceiling. The interface, not the learned role model, is the bottleneck (E8c/E8d).
 
-Evidence: `research/results/T104/*` and `T104_paper_claims.md`. T105 E8 (46 natural
+Paired comparisons with document-clustered intervals: order statistics +.786 [.556, .941]
+(22/0, p<1e-4), financial ratios +.867 [.600, 1.000] (13/0, p=.00024), row-cell +.353
+[-.071, .667] (7/1, p=.070). Evidence: `natural_paired.json`, `research/results/T104/*`,
+`T104_paper_claims.md`. T105 E8 (46 natural
 row-cell questions, POTATR re-parse) is a pilot; it is not a headline until the parse and
 binding policy are validated.
 

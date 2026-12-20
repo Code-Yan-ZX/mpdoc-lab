@@ -352,6 +352,12 @@ questions have the same answer at k=1,2,3,6; stable answers are 30% correct, the
 unstable answers at k=2. Reader agreement is not a sufficiency certificate; the certificate
 needs a typed artifact.
 
+**Paired natural comparisons.** On the same questions, with document-clustered intervals
+and exact McNemar tests: order statistics +.786 (95% CI [.556, .941], 22/0, p<1e-4),
+financial ratios +.867 ([.600, 1.000], 13/0, p=.00024), row-cell +.353 ([-.071, .667],
+7/1, p=.070). The first two are paired-significant; the row-cell advantage is suggestive and
+interface-limited.
+
 **Natural result statistics.** Document-clustered 95% intervals are wide: order statistics
 .52–.92, top-2 subset .58–1.00, simple sums 0–.27, row-cell (POTATR) 0–.33, row-cell (gold
 cells) .15–.50. The natural results are supportive, not decisive; the controlled law and
