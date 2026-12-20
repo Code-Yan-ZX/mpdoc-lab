@@ -607,6 +607,14 @@ header-matched column (E8e) — gives 16 answered / 7 correct (precision .44), n
 the unconstrained interface. Structural verification (the gold cell annotation) or a better
 cell extractor is required; scalar or label-column heuristics are not a certificate.
 
+A content-based native-text reader (E19) tests whether the page indices are the problem. They
+can be: PMC10349269's "Daci" row is on PDF page 5 while the annotation points to page 7.
+Searching every page for the row label and the header x-position fixes that question
+(diff 15) but fails generally — 9 answered / 1 correct over 46. The remaining failures are
+column-boundary and wrapped-row assignment, which need a table-structure model, not a text
+heuristic. The row-cell interface is a genuine open problem; the gold-cell ceiling remains
+15/46.
+
 The natural row-cell ceiling is 15/46 for this candidate set because only 20/46 questions
 have a clean operation/cell annotation, and the annotation conventions (numeric row IDs,
 composite headers, transposed tables) differ from the model's label vocabulary. This
