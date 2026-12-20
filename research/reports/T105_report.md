@@ -839,6 +839,28 @@ agreement signal is learnable without gold content.
 
 Command: `python -m src.t105.e28_learned_certificate`. Output: `e28_learned_certificate.json`.
 
+### E29 — deployable MinerU parser on the released QA images (order statistics)
+
+MinerU2.5-1.2B parsed the released QA page images for the 30 order-statistic questions into
+table HTML; the named column was selected and the operation computed. This is a deployable
+parser on the **correct** image version, not the gold grid.
+
+| pipeline | evidence | correct / 30 |
+|---|---|---:|
+| T104 POTATR | PMC PDFs | 23 |
+| gold grid (E23) | PubTables-v2 structure | 24 |
+| **MinerU** | **released QA images** | **21** (24 answered) |
+
+The deployable parser is 3 questions below the gold-grid ceiling; the remaining errors are
+column identity/format (a "Participants" column with no numeric cells, an "Age and gender"
+column whose values are composite, an "Age range" column, and a numeric header matched as a
+column), consistent with E23. The order-statistic family is therefore robust across
+parsers and versions; column identity is the residual bottleneck.
+
+Command: `python -m src.t105.e29_mineru_order --parse` then `python -m
+src.t105.e29_mineru_order`. Outputs: `e29_mineru_order.json`, grids in
+`research/results/T105/mineru_qa/`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
