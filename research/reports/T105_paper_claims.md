@@ -102,8 +102,12 @@ Evidence: `e6_summary.json`, 33,773 cases. Command:
 **Claim.** The framework has large natural advantages where the support is verifiable:
 financial ratios 24/25 (96%) vs 7–13% for the reader; PubTables order statistics 23/30
 (76.7%) vs 3.6%; column sums with closure 4/4 answered at 100% precision (10% coverage).
-Row-cell remains 7/46 (POTATR) / 15/46 (gold cells), which T105 explains as a binding
-problem, not a value problem.
+Row-cell remains 7/46 (POTATR) / 15/46 (gold cells), which T105 explains as a binding and
+cell-interface problem, not a value or role-selection problem. T104's 13/46 (28.3%) learned
+transfer is value accuracy through the parsed grid, not selection accuracy: on the 20
+questions with a clean gold operation the learned model selects all roles exactly in 13/20
+(65%) and tolerantly in 15/20 (75%), and with the gold cell interface it reaches the 15/46
+gold-cell ceiling. The interface, not the learned role model, is the bottleneck (E8c/E8d).
 
 Evidence: `research/results/T104/*` and `T104_paper_claims.md`. T105 E8 (46 natural
 row-cell questions, POTATR re-parse) is a pilot; it is not a headline until the parse and

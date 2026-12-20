@@ -547,6 +547,33 @@ claim; the natural results are supportive, not decisive. The paper must report t
 intervals, not only point estimates. Command: `python -m src.t105.natural_stats`. Output:
 `natural_stats.json`.
 
+### E8c/E8d — learned selection versus the cell interface (correction to T104)
+
+T104 reported the learned row/role model's natural transfer as 13/46 (28.3%). That number
+is the count of value-correct answers through the **parsed grid**, not the model's role
+selection accuracy. Decomposing the same predictions:
+
+| pipeline | cell interface | answered | correct |
+|---|---|---:|---:|
+| LLM plan (T104 baseline) | POTATR grid | 15 | 7 |
+| learned selection (T104 transfer) | POTATR grid | 14 | 6 |
+| learned selection | gold `cell_values` annotation | 20 | 15 |
+| LLM plan + gold cells (T104) | gold `cell_values` | 20 | 15 |
+
+On the 20 questions with a clean gold operation, the learned model's selection is **13/20
+exact (65%)** and **15/20 tolerant (75%)** across row_a, row_b, column and op. With the gold
+cell interface it reaches the same 15/46 gold-cell ceiling as the T104 pipeline; with the
+POTATR grid it falls to 6/46. The gap between 15/46 and 6/46 is the **cell interface**, not
+the learned role model.
+
+The natural row-cell ceiling is 15/46 for this candidate set because only 20/46 questions
+have a clean operation/cell annotation, and the annotation conventions (numeric row IDs,
+composite headers, transposed tables) differ from the model's label vocabulary. This
+reframes the learned-compiler route: the model is viable; the next requirement is a
+binding-preserving cell interface (or a larger clean annotation), not more role training.
+Commands: `python -m src.t105.e8c_learned_interface`; `python -m src.t105.e8d_gold_interface`.
+Outputs: `e8c_learned_interface_summary.json`, `e8d_gold_interface_summary.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

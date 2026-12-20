@@ -295,8 +295,15 @@ future work.
 applying the binding certificate gives 15 answered / 6 correct, and 13 / 7 after
 acquisition, matching T104's 7/46 but not exceeding it; top-1 selection is unreliable
 because parsed row labels concatenate values and repeat. The clean natural-table binding
-result is E6 (1,407 tables, oracle-matching); the end-to-end row-cell gain is blocked on
-row-label extraction.
+result is E6 (1,407 tables, oracle-matching).
+
+**Learned selection versus the cell interface (E8c/E8d).** T104's 28.3% transfer number is
+value accuracy through the parsed grid, not role selection. On the 20 questions with a clean
+gold operation, the learned model selects all roles exactly in 13/20 (65%) and tolerantly in
+15/20 (75%). With the gold `cell_values` interface it reaches 15/46 (the gold-cell ceiling);
+with the POTATR grid it reaches 6/46. The remaining natural row-cell gap is the cell
+interface, not the learned role model. The next requirement is a binding-preserving cell
+interface or a larger clean annotation, not more role training.
 
 **Boundary (T104).** When missingness is only semantic, no tested device beats retrieval
 order: query planning, contact-sheet screening, per-page verification, a deletion-trained
