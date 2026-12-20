@@ -880,6 +880,30 @@ Command: `python -m src.t105.e30_mineru_sum --parse` then `python -m
 src.t105.e30_mineru_sum`. Outputs: `e30_mineru_sum.json`, grids in
 `research/results/T105/mineru_sum_qa/`.
 
+### E31 — resolution-guided multi-view consensus (four views)
+
+A fourth view is acquired at higher resolution: Qwen3-VL-8B on the table crop at 900 px.
+The single-view and consensus results:
+
+| policy | coverage | correct | precision |
+|---|---:|---:|---:|
+| 3B full / 3B crop / 8B-700 / 8B-900 | 1.00 | 18 / 20 / 22 / 25 | .391 / .435 / .478 / .543 |
+| 2-of-3 (3B full + 3B crop + 8B-700) | .500 | 19/23 | .826 |
+| 2-of-4 plurality | .783 | 26/36 | .722 |
+| **3-of-4 majority** | **.413** | **17/19** | **.895** |
+| 4-of-4 unanimous | .239 | 9/11 | .818 |
+
+The higher-resolution view is the best single reader (25/46, 54.3%) and expands the
+coverage–precision frontier: 3-of-4 agreement reaches 89.5% precision at 41% coverage, while
+2-of-4 provides a high-coverage option (78% at 72.2%). This is a natural active-acquisition
+policy: acquire a higher-resolution view and answer only when independent views agree.
+
+![Four-view consensus](../paper/figures/fig8_consensus4.png)
+
+Command: `python -m src.t105.e21_vlm_images --crop-table --model Qwen3-VL-8B-Instruct
+--max-width 900 --out e21_vlm_crop_8b900`; `python -m src.t105.e31_consensus4`. Outputs:
+`e21_vlm_crop_8b900.json`, `e31_consensus4.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

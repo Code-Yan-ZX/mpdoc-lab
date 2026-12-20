@@ -532,6 +532,16 @@ distances, spread, image count) predicts correctness with leave-one-document-out
 .8705** and reaches 84.6% precision at 28% coverage, matching the hard 2-of-3 rule at 50%;
 the agreement signal is learnable without gold content.
 
+**Resolution-guided consensus (E31).** A fourth view at higher resolution (8B on the table
+crop at 900 px) is the best single reader (**25/46, 54.3%**). A 3-of-4 majority answers
+**19/46 (41.3% coverage) at 89.5% precision**; 2-of-4 plurality answers 36/46 (78.3%) at
+72.2%. Acquiring the higher-resolution view expands the coverage–precision frontier.
+
+![Four-view consensus](figures/fig8_consensus4.png)
+
+*Figure 8. Resolution-guided four-view frontier. The 3-of-4 rule gives the best precision at
+moderate coverage; 2-of-4 gives high coverage.*
+
 ![Consensus frontier](figures/fig7_consensus.png)
 
 *Figure 7. Coverage–precision frontier for single views, multi-view consensus, and the

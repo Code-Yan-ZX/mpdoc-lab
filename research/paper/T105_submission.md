@@ -280,7 +280,9 @@ by +23.9 points (14/3, p=.013) and exceeds the 15/46 gold-cell annotation ceilin
 A **two-view certificate** (full page vs table crop) answers 17/46 at 76.5% precision
 ([53.3,94.4]) versus 39.1% for always answering. A **2-of-3 multi-view consensus** (3B full,
 3B crop, 8B crop) answers 23/46 (50% coverage) at 82.6% precision; unanimous 3-of-3 answers
-12/46 at 83.3%. A **learned sufficiency certificate** over the same agreement features
+12/46 at 83.3%. A fourth, higher-resolution view (8B crop at 900 px) is the best single reader (25/46,
+54.3%); a 3-of-4 majority answers 19/46 at 89.5% precision, and 2-of-4 answers 36/46 at
+72.2%. A **learned sufficiency certificate** over the same agreement features
 (agreeing-view count, pairwise distances, spread, image count) predicts correctness with
 leave-one-document-out **AUC .8705** and reaches 84.6% precision at 28% coverage, matching
 the hard rule at 50% with a finer frontier. The consensus rule is a natural, content-free

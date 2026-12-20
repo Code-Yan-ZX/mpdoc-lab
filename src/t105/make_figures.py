@@ -260,6 +260,40 @@ def fig_consensus():
     plt.close(fig)
 
 
+def fig_consensus4():
+    data = load("e31_consensus4.json")
+    three = load("e24_consensus.json")
+    points = [
+        ("3B full", 1.0, data["single"]["3b_full"]["precision"], LIGHT),
+        ("3B crop", 1.0, data["single"]["3b_crop"]["precision"], "#84b9f3"),
+        ("8B-700", 1.0, data["single"]["8b_700"]["precision"], BLUE),
+        ("8B-900", 1.0, data["single"]["8b_900"]["precision"], ORANGE),
+        ("2-of-3", three["consensus"]["majority_2"]["coverage"],
+         three["consensus"]["majority_2"]["precision"], GRAY),
+        ("2-of-4", data["consensus"]["plurality_2of4"]["coverage"],
+         data["consensus"]["plurality_2of4"]["precision"], "#6a4ce2"),
+        ("3-of-4", data["consensus"]["majority_3of4"]["coverage"],
+         data["consensus"]["majority_3of4"]["precision"], "#ec4647"),
+        ("4-of-4", data["consensus"]["unanimous_4"]["coverage"],
+         data["consensus"]["unanimous_4"]["precision"], "#008a17"),
+    ]
+    fig, ax = plt.subplots(figsize=(3.2, 2.1))
+    for label, x, y, color in points:
+        ax.plot([x], [y], "o", color=color, markersize=6,
+                markeredgecolor="white", markeredgewidth=1)
+        ax.annotate(label, (x, y), textcoords="offset points", xytext=(5, -3),
+                    fontsize=6, color=TEXT)
+    ax.set_xlabel("coverage")
+    ax.set_ylabel("precision")
+    ax.set_xlim(0.15, 1.08)
+    ax.set_ylim(0.45, 0.95)
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig8_consensus4.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_law()
     fig_certificate()
@@ -268,4 +302,5 @@ if __name__ == "__main__":
     fig_rowcell_versions()
     fig_two_view()
     fig_consensus()
+    fig_consensus4()
     print("wrote figures to", OUT)

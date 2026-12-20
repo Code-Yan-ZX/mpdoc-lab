@@ -125,7 +125,9 @@ for always answering. At 50% coverage precision is 65.2%. Evidence: `e22_two_vie
 individually; a 2-of-3 majority answers 23/46 (50% coverage) at 82.6% precision, and
 unanimous 3-of-3 answers 12/46 at 83.3%. A learned certificate over agreement features
 predicts correctness with leave-one-document-out AUC .8705 and reaches 84.6% at 28%
-coverage. Evidence: `e24_consensus.json`, `e28_learned_certificate.json`. T104's 13/46 (28.3%) learned
+coverage. Adding a higher-resolution 8B view (900 px) gives the best single reader (25/46,
+54.3%); 3-of-4 agreement answers 19/46 at 89.5% precision and 2-of-4 answers 36/46 at 72.2%.
+Evidence: `e24_consensus.json`, `e28_learned_certificate.json`, `e31_consensus4.json`. T104's 13/46 (28.3%) learned
 transfer is value accuracy through the parsed grid, not selection accuracy: on the 20
 questions with a clean gold operation the learned model selects all roles exactly in 13/20
 (65%) and tolerantly in 15/20 (75%), and with the gold cell interface it reaches the 15/46
