@@ -90,6 +90,24 @@ than using the mean `k`. This is the quantitative version of "different operatio
 under incomplete evidence": they differ because their influence cardinality differs by a
 factor of ~35 (1–2 cells vs ~28 cells).
 
+**Boundary conditions (E16).** Enumerating all deletion subsets on synthetic columns
+shows when Proposition 1 is exact:
+
+| column | operation | k | r=.2 exact / law | r=.5 exact / law |
+|---|---|---:|---:|---:|
+| distinct positives | sum | 12 | .931/.931 | 1.000/1.000 |
+| zeros present | sum | 9 | .866/.866 | .998/.998 |
+| duplicate maximum (3 copies) | max | 0 (single) | .008/.000 | .125/.000 |
+| cancelling pairs | sum | 12 | .888/.931 | .962/1.000 |
+
+The law is exact when the premise holds (distinct/zero columns). For duplicate maxima the
+correct cardinality is the multiplicity `c`: `P = 1-(1-r)^c`, not the single-deletion `k=0`.
+For cancelling values the law is an upper bound: deleting a `+v` and a `-v` leaves the sum
+unchanged. These are the deviations seen in E1 at high `r`; they are algebraic, not
+statistical.
+
+Command: `python -m src.t105.e16_law_falsification`. Output: `e16_law_falsification.json`.
+
 **Implication.** Under perfect binding, row-cell operations are the *most* robust to value
 loss, not the least. The natural row-cell failure therefore cannot be a value-sensitivity
 phenomenon.

@@ -189,6 +189,13 @@ approximation that is empirically close at `r ≤ .35`. The law separates operat
 algebra: lookup/difference/compare are robust (`k=1–2`), sums/counts fragile (`k≈n`), order
 statistics intermediate (`k<2`).
 
+**Boundary conditions.** Exact enumeration on synthetic columns shows the premise's role.
+The law is exact for distinct and zero-containing columns. For duplicate maxima the correct
+cardinality is the multiplicity `c` (`P=1-(1-r)^c`), because max changes only when all
+copies are deleted; the single-deletion `k` is 0. For cancelling values the law is an upper
+bound (`P < 1-(1-r)^k`), because deleting `+v` and `-v` leaves the sum unchanged. The E1
+deviations at high `r` are these algebraic effects, not noise.
+
 **Proposition 3 (aggregate closure is unavoidable for sound exactness).** Let the operation
 be sum, mean or count over a scope of `n` artifacts with values in an unbounded domain
 (nonnegative for sums). If any artifact is unobserved, the answer set contains at least two
