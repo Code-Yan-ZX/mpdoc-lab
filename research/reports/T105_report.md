@@ -861,6 +861,25 @@ Command: `python -m src.t105.e29_mineru_order --parse` then `python -m
 src.t105.e29_mineru_order`. Outputs: `e29_mineru_order.json`, grids in
 `research/results/T105/mineru_qa/`.
 
+### E30 — deployable MinerU parser on the released QA images (sums)
+
+The same MinerU2.5 parse over the 40 sum questions' released QA images:
+
+| pipeline | evidence | simple sums | all sums |
+|---|---|---:|---:|
+| T104 parsed | PMC PDFs | — | 4/40 (.10) |
+| **MinerU** | **released QA images** | **10/29 (.345)** | **10/40 (.25)** |
+| gold grid (E23) | PubTables-v2 structure | 17/29 (.586) | 17/40 (.425) |
+
+Subset/conditional sums are 0/11 for MinerU, as expected: summing the whole column is the
+wrong operation. The deployable parser more than doubles the parsed sum number (4→10/40) but
+remains below the gold-grid ceiling; the residual gap is column identity (merged/duplicate
+headers, composite cells) and numeric formats.
+
+Command: `python -m src.t105.e30_mineru_sum --parse` then `python -m
+src.t105.e30_mineru_sum`. Outputs: `e30_mineru_sum.json`, grids in
+`research/results/T105/mineru_sum_qa/`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
