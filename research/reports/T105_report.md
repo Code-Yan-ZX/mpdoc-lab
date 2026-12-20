@@ -415,7 +415,20 @@ E2 shows duplicate binding evidence raises the answer set; E9 shows the causal s
 method consequence is the **binding-preserving merge**: acquisition may only extend a named
 role's candidate set, never append unbound pages/headers.
 
-## 11. Synthesis — influence identifiability regimes
+## 11. Natural acquisition capacity on financial statements (E10b)
+
+On the 21 T104 financial cases, the 50 operands used by the formulas have a second
+occurrence elsewhere in the document for 29, a value-matching second occurrence for 22, and
+a unique matching occurrence for 12. Targeted re-acquisition can therefore recover at most
+44% of a missing operand; for the rest the correct action is abstention or an interval, not
+a search. A deletion pilot (E10) also shows that role-description grounding can pick a
+similar but wrong line item when the exact operand is removed; acquisition must verify the
+recovered label and value against the obligation before accepting it.
+
+Command: `python -m src.t105.e10b_fin_redundancy`. Output:
+`e10_fin_redundancy_summary.json`.
+
+## 12. Synthesis — influence identifiability regimes
 
 | regime | operations | influence identifiable? | evidence | optimal action |
 |---|---|---|---|---|
@@ -454,7 +467,7 @@ trained abstention). None separates answer-support from certificate-support, non
 *which* unobserved artifact matters, and none shows that the acquisition value is
 identifiable only in specific operation regimes.
 
-## 12. Method sketch (next implementation)
+## 13. Method sketch (next implementation)
 
 **AIRA — Acquisition under Influence-Identifiability Regimes.** Compile the question to an
 operation over typed artifacts; compute the answer set from observed bindings and values;
@@ -480,7 +493,7 @@ operation algebra and identifiability, not from a hand-written obligation librar
 non-identifiable cases return calibrated uncertainty instead of a confident answer or a
 blanket abstention.
 
-## 13. Limitations and deviations
+## 14. Limitations and deviations
 
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
   and parser noise are tested next (E3/E6).
@@ -503,7 +516,7 @@ blanket abstention.
   cp310 and the T061 env is cp312; a shim supplies the unused `lcs_sequence_length` function
   so inference can run. This is an environment shim, not a method change.
 
-## 14. Next experiments
+## 15. Next experiments
 
 1. **E8 — end-to-end natural pilot.** Apply AIRA to the 46 row-cell and 40 sum PubTables-QA
    questions: binding certificate + targeted row-label/header acquisition for row-cell;
