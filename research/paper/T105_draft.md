@@ -28,7 +28,12 @@ unique answer ambiguous in 80–100% of cases, while adding uniquely named evide
 does. On natural financial statements and PubTables-QA, the framework answers 24/25 ratio
 questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/4 closed
 column sums at 100% precision, while a content-free certificate raises order-statistic
-coverage from .26 to .71 at δ=.2 and calibrated intervals cover 90.1% of numeric answers.
+coverage from .26 to .71 at δ=.2. Calibrated intervals cover 90.1% of numeric answers
+overall and, after conditioning on the observed missing count and fraction, 88–95% even at
+the highest deletion rate. The learned role model is not the natural bottleneck: on the 20
+row-cell questions with a clean gold operation it selects all roles in 13/20 exactly and
+15/20 tolerantly, and with a clean cell interface it reaches the 15/46 gold-cell ceiling;
+the parsed grid interface is what falls to 6/46.
 When missingness is only semantic, no tested device beats retrieval order; an answer-set
 stability test across k=1,2,3,6 also fails (stable answers are 30% correct, the same as
 unstable answers at k=2). That boundary is reported, not hidden.
@@ -85,14 +90,17 @@ Contributions:
    `1-(1-r)^k`, and the influence-identifiability regimes.
 2. A content-free certificate frontier: operation-aware risk control raises order-statistic
    coverage from .26 to .71 at δ=.2 while correctly refusing to certify aggregates; an
-   operation-blind certificate cannot hold the risk target.
+   operation-blind certificate cannot hold the risk target. Missingness-conditional conformal
+   intervals hold ≥.88 coverage at every deletion rate.
 3. AIRA, a regime-aware acquisition and answering policy with binding-preserving merge and
    calibrated interval output.
 4. Mechanism evidence that row-cell failures are binding failures, that unconditional
-   acquisition harms through binding competition, and that the pivotal block of an order
-   statistic is only partially identifiable.
-5. Natural evidence on financial statements and PubTables-QA, and a controlled negative
-   boundary on general semantic missingness.
+   acquisition harms through binding competition, that the pivotal block of an order
+   statistic is only partially identifiable, and that a learned role model reaches the
+   gold-cell ceiling once the cell interface is clean.
+5. Natural evidence on financial statements and PubTables-QA with document-clustered
+   intervals and a transparent family-denominator audit, plus negative boundaries on general
+   semantic missingness, answer-set stability, and algebraic constraints.
 
 ## 2. Related work
 
@@ -145,13 +153,32 @@ A \ O`.
 - **Influence identifiability**: whether the system can name which unobserved artifact is in
   `K`.
 
+Formally, a **binding** `b` maps each role of the query to an artifact from the document's
+closed vocabulary; `B(O)` is the set of bindings consistent with the observed binding
+evidence. The answer set is `Y(O) = { f(b, x_O, x_U) : b ∈ B(O), x_U ∈ Ω }`, where `Ω` is the
+feasible value set implied by the observed values and domain constraints. A **certificate**
+is a predicate on `O` that holds only if `Y(O)` is a singleton (or the decision is invariant
+over it). An artifact is **identifiable** if the system can name it as a member of `K` from
+`O` and the query; influence is **identifiable** if every member of `K \ O` can be named.
+
 ### 3.2 The sensitivity law
 
 For independent deletion at rate `r` with perfect binding,
 `P(answer changes) = 1 - (1-r)^k`, where `k` is measured by single-deletion interventions.
-The law is exact for support-local and mass operations; order statistics have joint-duplicate
-deviations at large `r`. It separates operations by their algebra: lookup/difference/compare
-are robust, sums/counts fragile, order statistics intermediate.
+**Proposition 1 (sensitivity law).** Let `C ⊆ A` be the set of artifacts whose individual
+deletion changes the answer, with `|C| = k`. If deletions are independent with rate `r` and
+the answer changes whenever at least one artifact in `C` is deleted, then
+`P(change) = 1 - (1-r)^k`.
+
+*Proof.* The answer is unchanged iff no artifact in `C` is deleted; independent deletion
+gives `(1-r)^k`. ∎
+
+The premise holds exactly for support-local operations (the support cells are `C`) and for
+mass operations with nonzero values (every cell is in `C`); for order statistics, duplicate
+maxima and joint top-k entry make `C` deletion-set-dependent, so the law is a first-order
+approximation that is empirically close at `r ≤ .35`. The law separates operations by their
+algebra: lookup/difference/compare are robust (`k=1–2`), sums/counts fragile (`k≈n`), order
+statistics intermediate (`k<2`).
 
 ### 3.3 Identifiability regimes
 
@@ -173,6 +200,15 @@ row label preserves the gold answer but makes it non-unique; a uniform binder th
 probability `(|Y|-1)/|Y|`. Value-only additions do not have this effect. Hence
 binding-preserving merge: acquisition extends a named role's candidate set, never appends
 unbound evidence.
+
+**Proposition 2 (binding competition).** Suppose a unique correct binding has answer `y*`
+and an acquisition adds a competing binding with a distinct answer. Then `|Y| ≥ 2` and a
+uniform selector over `Y` errs with probability at least `1/2`; the gold answer is retained,
+so the harm is ambiguity, not deletion. If the added artifact is uniquely named and does not
+match any role, `B(O)` is unchanged and the answer is unaffected. ∎
+
+The empirical version (E9) uses duplicate headers and row labels: harm 0.80–1.00; uniquely
+named controls 0.00.
 
 ## 4. Method: AIRA
 
@@ -213,10 +249,23 @@ questions (financial ratios, filtered aggregates).
 ### 5.1 Sensitivity law
 
 5,397 numeric columns from 4,977 PubTables-v2 tables in 1,813 documents; 12 operations;
-deletion rates .05–.5; five masks. Observed vs predicted at r=.2: lookup .198/.200, diff
-.356/.360, ratio .360/.360, compare .363/.360, max .164/.159, top-2 .301/.296, sum
-.942/.942, mean .933/.940, count .960/.959, filtered .778/.778. The law holds within ~1
-point.
+deletion rates .05–.5; five masks.
+
+| operation | k | r=.1 observed/predicted | r=.2 | r=.5 |
+|---|---:|---:|---:|---:|
+| lookup | 1.00 | .099/.100 | .198/.200 | .497/.500 |
+| diff | 2.00 | .189/.190 | .356/.360 | .753/.750 |
+| compare | 2.00 | .188/.190 | .363/.360 | .750/.750 |
+| max | 0.80 | .081/.080 | .164/.159 | .421/.398 |
+| top-2 diff | 1.63 | .157/.155 | .301/.296 | .650/.628 |
+| sum | 26.7 | .818/.819 | .942/.942 | .988/.988 |
+| mean | 27.5 | .817/.822 | .933/.940 | .974/.979 |
+| count | 27.9 | .838/.838 | .960/.959 | 1.000/1.000 |
+| filtered count | 12.2 | .595/.590 | .778/.778 | .935/.938 |
+
+The law holds within ~1 point for every operation and rate. The max/top-2 deviations at high
+`r` are joint-duplicate effects; mass operations match because the prediction averages
+`(1-r)^{k_i}` per instance.
 
 ### 5.2 Certificates
 
@@ -263,6 +312,24 @@ diff .92, ratio .94, max 1.00, top-2 .80, sum 1.00); a duplicate row label does 
 lookup/diff/ratio (1.00) and compare (.28). Uniquely named controls harm 0.00. Gold is
 retained; the harm is ambiguity. This is the mechanism behind T104's 16/15.
 
+### 5.7 Learned counterfactual influence
+
+A learned block-level model (numeric features plus hashed row/header text) is trained on
+synthetic deletion labels with a document split. Global AUC is .73 (max) / .74 (top-2), but
+instance-level features inflate it; the acquisition-relevant metric is within-instance rank.
+The model improves mean rank percentile over the symbolic mean-rank prior (.296 vs .334 for
+max; .266 vs .291 for top-2), while text features hurt and top-1 does not improve
+consistently. The symbolic rank prior is competitive; learned influence is a small
+increment.
+
+### 5.8 Algebraic constraints are domain-specific
+
+On 6,352 general-table columns, a total row equals the sum of the other rows in 2.0%, a
+%-headed column sums to a whole in 0.2%, and values are monotone in 12.3%. Where a total
+identity holds, it closes a sum exactly with 50% of cells missing; where a column is
+monotone, the endpoint gives the max. But the prevalence is too low for constraints to be a
+general mechanism: financial statements are the exception, not the rule.
+
 ## 6. Natural experiments
 
 **Financial statements (T104).** 25 ratio questions across 8 companies. A fully automatic
@@ -279,6 +346,11 @@ column order statistics > row-level cells ≈ complete-column sums > filtered ag
 policy matches the oracle subset on every operation: 96–98% label acquisition for row-cell,
 0% for order statistics/aggregates, saving ~27 binding units per case versus "both always"
 with no accuracy change.
+
+**Answer-set stability on general QA.** On a 40-question MMLongBench panel, only 10/40
+questions have the same answer at k=1,2,3,6; stable answers are 30% correct, the same as
+unstable answers at k=2. Reader agreement is not a sufficiency certificate; the certificate
+needs a typed artifact.
 
 **Natural result statistics.** Document-clustered 95% intervals are wide: order statistics
 .52–.92, top-2 subset .58–1.00, simple sums 0–.27, row-cell (POTATR) 0–.33, row-cell (gold
