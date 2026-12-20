@@ -839,8 +839,15 @@ the T104 synthetic 3B role model reaches 89.2% in-distribution and 75% tolerant 
 clean natural targets. A learned compiler needs stronger operation-level supervision (or
 execution feedback), not more of this teacher.
 
-Command: `python -m src.t105.e25_router --n 400 --label`. Outputs:
-`e25_teacher_labels.jsonl`, `e25_router.json`.
+A second router uses the **rule-derived taxonomy** over all 2,086 questions as supervision
+(1,477 train / 609 held-out, document split). It reaches **81.9%** overall, but 77% of the
+data is the `other` class; the operation classes remain data-limited (simple sum 21,
+filtered sum 15, row-cell 7 correct). Balanced operation supervision or execution feedback is
+required for a real learned compiler.
+
+Commands: `python -m src.t105.e25_router --n 400 --label`;
+`python -m src.t105.e26_router`. Outputs: `e25_teacher_labels.jsonl`, `e25_router.json`,
+`e26_router.json`.
 
 ## 12. Synthesis — influence identifiability regimes
 

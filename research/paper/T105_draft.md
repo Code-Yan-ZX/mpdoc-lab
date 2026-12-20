@@ -593,8 +593,9 @@ and general-table sums still need closure or intervals.
   synthetic deletion, not a guarantee.
 - *Compiler.* The operation/role compiler for arbitrary natural questions is still
   template-based; free-form compilation is 8/21 in T104. A learned operation router
-  distilled from 400 text-model labels reached only 42% on held-out documents (the teacher
-  labels collapse to "other"/"count"), so the learned-compiler route needs stronger
+  distilled from 400 text-model labels reached only 42% on held-out documents; a
+  rule-supervised router over all 2,086 questions reaches 81.9% but is dominated by the
+  `other` class (77% of the data), so the learned-compiler route needs balanced operation
   supervision or execution feedback. The T104 synthetic role model (89.2% in-distribution,
   75% tolerant natural selection) is the best learned component so far.
 
