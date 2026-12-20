@@ -803,6 +803,24 @@ Command: `python -m src.t105.e24_consensus`; 8B view:
 `python -m src.t105.e21_vlm_images --crop-table --model Qwen3-VL-8B-Instruct --max-width 700
 --out e21_vlm_crop_8b`. Outputs: `e24_consensus.json`, `e21_vlm_crop_8b.json`.
 
+### E27 — learned-schema-guided extraction (negative)
+
+The T104 3B role model predicts (row_a, row_b, column, op) for the 46 natural questions.
+E27 gives the 8B crop reader those predicted roles explicitly instead of the raw question.
+
+| pipeline (same 42 questions) | correct | accuracy |
+|---|---:|---:|
+| raw question, 8B crop | 21 | .500 |
+| learned schema, 8B crop | 17 | .405 |
+
+Paired: 5 wins / 9 losses for the learned schema, p=.424. The learned compiler does not add
+end-to-end value once the images are correct: its 75% selection is below the VLM's own
+question grounding, and explicit wrong roles hurt. The lever is the evidence interface, not
+the learned role model.
+
+Command: `python -m src.t105.e27_learned_schema`. Outputs: `e27_learned_schema.json`,
+`e27_learned_schema_summary.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

@@ -596,7 +596,9 @@ and general-table sums still need closure or intervals.
   distilled from 400 text-model labels reached only 42% on held-out documents; a
   rule-supervised router over all 2,086 questions reaches 81.9% but is dominated by the
   `other` class (77% of the data), so the learned-compiler route needs balanced operation
-  supervision or execution feedback. The T104 synthetic role model (89.2% in-distribution,
+  supervision or execution feedback. Explicitly giving the learned role model's predictions
+  to the 8B reader is not better than the raw question (17/42 vs 21/42, p=.42); once the
+  evidence images are correct, the VLM's own question grounding is competitive. The T104 synthetic role model (89.2% in-distribution,
   75% tolerant natural selection) is the best learned component so far.
 
 ## 8. Conclusion
