@@ -25,8 +25,9 @@ Binding-preserving merge is necessary: duplicate headers or row labels make a un
 ambiguous in 80–100% of cases, while uniquely named evidence never does. On natural
 financial statements and PubTables-QA, the framework answers 24/25 ratio questions (96% vs
 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/40 column sums at 100%
-precision under closure; on gold table structures simple all-value sums reach 17/29, showing
-that the parsed sum number was extraction-limited. When missingness is only semantic, no
+precision under closure; on gold table structures simple all-value sums reach 17/29, and a
+deployable MinerU parser on the released images reaches 10/29, showing that the parsed sum
+number was extraction-limited. When missingness is only semantic, no
 tested device beats retrieval order; answer-set stability also fails. These boundaries are
 reported, not hidden.
 
@@ -266,7 +267,8 @@ reader on 15 questions: compiler .933 vs .067, +.867 [.600,1.000], 13/0, p=.0002
 
 **PubTables order statistics.** Column order statistics 23/30 (76.7%) versus 3.6% for the
 paired reader; paired +.786 [.556,.941], 22/0, p<1e-4. On the gold table structures the same
-family is 24/30, confirming the result.
+family is 24/30; a deployable MinerU2.5 parser on the released QA images gives 21/30, three
+below the ceiling, with column identity/format as the residual error.
 
 **PubTables row-cell and a benchmark-version correction.** The PubTables-QA annotations and
 released page images share one pagination; the PMC OA PDFs used in earlier work share
@@ -286,7 +288,9 @@ stopping criterion.
 
 **PubTables sums.** On the gold table structures, simple all-value sums are 17/29 (58.6%,
 precision 1.0 on the answered set); subset/conditional sums are 0/11 because summing all
-values is the wrong operation. The earlier parsed 4/40 (10%) was extraction-limited. A
+values is the wrong operation. The earlier parsed 4/40 (10%) was extraction-limited; a deployable MinerU parser on the
+released QA images gives 10/29 simple sums (34.5%), more than doubling the parsed number but
+still below the gold ceiling. A
 closure certificate answers 4/40 at 100% precision (10% coverage) on the parsed grids.
 
 **Binding policy on 1,407 natural tables.** A header-first / labels-only-if-informative
