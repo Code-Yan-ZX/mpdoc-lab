@@ -528,6 +528,25 @@ appear in only 0.2–2% of general columns.
 
 Command: `python -m src.t105.e13_structure`. Output: `e13_structure.json`.
 
+### Natural result statistics (document-clustered)
+
+The natural families are small and clustered by document. Recomputing the headline numbers
+from the committed T104 per-question files with a document-level bootstrap:
+
+| family | n | correct | docs | rate | 95% CI |
+|---|---:|---:|---:|---:|---|
+| order statistics (extremes) | 30 | 23 | 19 | .767 | [.524, .923] |
+| order statistics (top-2 subset) | 23 | 19 | 14 | .826 | [.579, 1.000] |
+| simple column sums | 40 | 4 | 22 | .100 | [.000, .273] |
+| row-cell, POTATR | 46 | 7 | 25 | .152 | [.000, .326] |
+| row-cell, gold cells | 46 | 15 | 25 | .326 | [.152, .500] |
+
+The order-statistic advantage is large but its interval is wide; the sum result is only
+4/40 (4/6 among answered). The controlled law and certificate frontier carry the mechanism
+claim; the natural results are supportive, not decisive. The paper must report these
+intervals, not only point estimates. Command: `python -m src.t105.natural_stats`. Output:
+`natural_stats.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

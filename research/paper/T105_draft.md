@@ -279,6 +279,11 @@ policy matches the oracle subset on every operation: 96–98% label acquisition 
 0% for order statistics/aggregates, saving ~27 binding units per case versus "both always"
 with no accuracy change.
 
+**Natural result statistics.** Document-clustered 95% intervals are wide: order statistics
+.52–.92, top-2 subset .58–1.00, simple sums 0–.27, row-cell (POTATR) 0–.33, row-cell (gold
+cells) .15–.50. The natural results are supportive, not decisive; the controlled law and
+certificate frontier carry the mechanism claim.
+
 **Coverage of the natural families.** A regex taxonomy of the full 2,086-question set finds
 23 order-statistic questions (all in the T104 result), 8 order-range, 85 simple-sum
 questions (30 in the T104 sum file), 85 filtered-sum, 49 row-cell (38 in the file), 107
