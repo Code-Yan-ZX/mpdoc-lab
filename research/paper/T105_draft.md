@@ -279,6 +279,13 @@ policy matches the oracle subset on every operation: 96–98% label acquisition 
 0% for order statistics/aggregates, saving ~27 binding units per case versus "both always"
 with no accuracy change.
 
+**Coverage of the natural families.** A regex taxonomy of the full 2,086-question set finds
+23 order-statistic questions (all in the T104 result), 8 order-range, 85 simple-sum
+questions (30 in the T104 sum file), 85 filtered-sum, 49 row-cell (38 in the file), 107
+mean/average and 20 count-row questions. The natural results are therefore selected subsets,
+not full families; the paper reports these denominators and treats full-family scaling as
+future work.
+
 **Natural row-cell pilot (E8).** Re-parsing the 46 row-cell questions with POTATR and
 applying the binding certificate gives 15 answered / 6 correct, and 13 / 7 after
 acquisition, matching T104's 7/46 but not exceeding it; top-1 selection is unreliable

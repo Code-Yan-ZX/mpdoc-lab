@@ -528,6 +528,30 @@ appear in only 0.2–2% of general columns.
 
 Command: `python -m src.t105.e13_structure`. Output: `e13_structure.json`.
 
+### Coverage of the natural families (validity)
+
+A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
+documents) shows how much of each operation family the natural results cover:
+
+| family | regex questions | documents | in the T104 result file |
+|---|---:|---:|---:|
+| order statistics (largest vs second) | 23 | 14 | 23 |
+| order range (largest vs smallest) | 8 | 8 | in the 30-question extremes file |
+| simple column sums | 85 | 51 | 30 of 85 (file has 40) |
+| filtered/conditional sums | 85 | 52 | 2 of 85 (file has 40; different selection) |
+| row-cell difference/ratio | 49 | 30 | 38 of 49 (file has 46) |
+| mean/average | 107 | 41 | overlaps the filtered family |
+| count rows | 20 | 20 | — |
+
+The order-statistic family is fully covered; the sum and row-cell families are selected
+subsets (numeric answers + evidence pages + clean column). The regex counts are upper bounds
+on the clean operation, and the T104 candidate sets add filters, so the overlap is a lower
+bound on what the files contain. The paper must report these denominators and must not
+describe the 40 sums or 46 row-cell questions as the full family. Scaling the simple-sum and
+row-cell families is the next natural experiment.
+
+Command: `python -m src.t105.natural_denominators`. Output: `natural_denominators.json`.
+
 ## 12. Synthesis — influence identifiability regimes
 
 | regime | operations | influence identifiable? | evidence | optimal action |
