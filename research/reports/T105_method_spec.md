@@ -156,8 +156,9 @@ with distractor headers is the next test.
   re-calibrated on parsed grids (E3).
 - Mass operations with large missing mass produce wide intervals; no method can narrow them
   without reading the missing cells.
-- The harm mechanism (binding competition) is hypothesized from E2/E4/T104; a direct
-  distractor experiment is pending.
+- The harm mechanism is supported by E9: duplicate binding artifacts raise the answer set
+  (harm .80–1.00), while unique/value additions do not. This motivates the
+  binding-preserving merge. The natural analogue (T104 always arm) is consistent.
 
 ## Evidence map
 

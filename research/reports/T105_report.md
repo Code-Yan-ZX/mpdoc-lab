@@ -374,7 +374,48 @@ structure alone cannot identify the pivotal cell with high confidence. The metho
 the rank prior to reduce reads and return a calibrated interval for the residual
 uncertainty.
 
-## 10. Synthesis — influence identifiability regimes
+## 10. E9 — why unconditional acquisition harms: binding competition
+
+**Design.** Start from a table state whose full-evidence binding yields a unique correct
+answer. Add one artifact: a duplicate header (same header, different values), a uniquely
+named header, a duplicate row label, or a uniquely named row. Recompute the answer set over
+the consistent bindings. Harm = the answer is no longer a unique correct answer. 27,840
+cases over 1,407 tables.
+
+**Command.**
+
+```bash
+/home/yzx/doct/artifacts/T061/env/bin/python -m src.t105.e9_harm \
+  --limit 4000 --max-tables 1400
+```
+
+Outputs: `e9_harm_summary.json`, `e9_harm.jsonl.gz`, `e9_run.log` (2.7 s).
+
+**Result (harm rate):**
+
+| operation | duplicate header | unique header | duplicate row | unique row |
+|---|---:|---:|---:|---:|
+| lookup | 1.00 | .00 | 1.00 | .00 |
+| diff | .92 | .00 | 1.00 | .00 |
+| ratio | .94 | .00 | 1.00 | .00 |
+| compare | .00 | .00 | .28 | .00 |
+| max | 1.00 | .00 | — | — |
+| top2diff | .80 | .00 | — | — |
+| sum | 1.00 | .00 | — | — |
+
+Gold retention is 1.00 everywhere: the added artifact does not delete the correct answer,
+it makes the answer set ambiguous. A binder that selects one candidate then has a
+`(|Y|-1)/|Y|` chance of being wrong. Duplicate binding evidence is harmful; unique/value
+evidence is not. Compare is immune to header duplication because scaling both operands
+preserves the comparison, which is the expected algebraic exception.
+
+This is the mechanism behind T104's "16 fixes / 15 breaks": unconditional acquisition adds
+competing headers/rows, not just missing values. E4's value-only acquisition has zero harm;
+E2 shows duplicate binding evidence raises the answer set; E9 shows the causal step. The
+method consequence is the **binding-preserving merge**: acquisition may only extend a named
+role's candidate set, never append unbound pages/headers.
+
+## 11. Synthesis — influence identifiability regimes
 
 | regime | operations | influence identifiable? | evidence | optimal action |
 |---|---|---|---|---|
@@ -413,7 +454,7 @@ trained abstention). None separates answer-support from certificate-support, non
 *which* unobserved artifact matters, and none shows that the acquisition value is
 identifiable only in specific operation regimes.
 
-## 11. Method sketch (next implementation)
+## 12. Method sketch (next implementation)
 
 **AIRA — Acquisition under Influence-Identifiability Regimes.** Compile the question to an
 operation over typed artifacts; compute the answer set from observed bindings and values;
@@ -439,7 +480,7 @@ operation algebra and identifiability, not from a hand-written obligation librar
 non-identifiable cases return calibrated uncertainty instead of a confident answer or a
 blanket abstention.
 
-## 12. Limitations and deviations
+## 13. Limitations and deviations
 
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
   and parser noise are tested next (E3/E6).
@@ -462,7 +503,7 @@ blanket abstention.
   cp310 and the T061 env is cp312; a shim supplies the unused `lcs_sequence_length` function
   so inference can run. This is an environment shim, not a method change.
 
-## 13. Next experiments
+## 14. Next experiments
 
 1. **E8 — end-to-end natural pilot.** Apply AIRA to the 46 row-cell and 40 sum PubTables-QA
    questions: binding certificate + targeted row-label/header acquisition for row-cell;
