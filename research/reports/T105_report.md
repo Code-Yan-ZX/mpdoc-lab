@@ -566,6 +566,12 @@ cell interface it reaches the same 15/46 gold-cell ceiling as the T104 pipeline;
 POTATR grid it falls to 6/46. The gap between 15/46 and 6/46 is the **cell interface**, not
 the learned role model.
 
+Binding-match confidence does not repair the parsed interface: thresholding the row-label
+and column-header match scores from .5 to .9 leaves precision at .43 (14 answered, 6
+correct). The parser selects wrong cells with high label scores. Structural verification
+(the gold cell annotation) or a better cell interface is required; a scalar match score is
+not a certificate.
+
 The natural row-cell ceiling is 15/46 for this candidate set because only 20/46 questions
 have a clean operation/cell annotation, and the annotation conventions (numeric row IDs,
 composite headers, transposed tables) differ from the model's label vocabulary. This
@@ -573,6 +579,18 @@ reframes the learned-compiler route: the model is viable; the next requirement i
 binding-preserving cell interface (or a larger clean annotation), not more role training.
 Commands: `python -m src.t105.e8c_learned_interface`; `python -m src.t105.e8d_gold_interface`.
 Outputs: `e8c_learned_interface_summary.json`, `e8d_gold_interface_summary.json`.
+
+### E14 — answer-set stability is not a sufficiency signal on general QA
+
+The general-QA analogue of the influence certificate is: answer with k=1,2,3,6 retrieved
+pages; if all four answers agree, the answer set is invariant and the system may stop. On
+the 40-question MMLongBench dev panel, 10/40 questions are stable across all four budgets.
+Stable answers are correct 30% of the time; unstable answers are also 30% correct at k=2.
+Answer-set stability therefore does not certify an answer, consistent with T104's boundary
+that semantic missingness is not recoverable by acquisition. The certificate needs a typed
+artifact, not reader agreement.
+
+Command: `python -m src.t105.e14_answer_stability`. Output: `e14_answer_stability.json`.
 
 ### Coverage of the natural families (validity)
 

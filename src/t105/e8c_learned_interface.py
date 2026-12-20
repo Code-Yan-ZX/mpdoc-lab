@@ -63,7 +63,8 @@ def main():
                     op = pred.get("op") or "diff"
                     value = (va[0] / vb[0] if op == "ratio" and vb[0] else va[0] - vb[0])
                 detail = {"va": va[0] if va else None, "vb": vb[0] if vb else None,
-                          "ca": ca["ci"], "cb": cb["ci"]}
+                          "ca": ca["ci"], "cb": cb["ci"],
+                          "ca_score": ca["score"], "cb_score": cb["score"]}
         rows.append({
             "qid": item["qid"], "gold": item.get("gold"),
             "pred": pred, "value": value,

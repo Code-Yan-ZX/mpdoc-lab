@@ -29,8 +29,9 @@ does. On natural financial statements and PubTables-QA, the framework answers 24
 questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/4 closed
 column sums at 100% precision, while a content-free certificate raises order-statistic
 coverage from .26 to .71 at δ=.2 and calibrated intervals cover 90.1% of numeric answers.
-When missingness is only semantic, no tested device beats retrieval order; that boundary is
-reported, not hidden.
+When missingness is only semantic, no tested device beats retrieval order; an answer-set
+stability test across k=1,2,3,6 also fails (stable answers are 30% correct, the same as
+unstable answers at k=2). That boundary is reported, not hidden.
 
 ## 1. Introduction
 
