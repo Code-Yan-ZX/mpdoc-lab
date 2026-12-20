@@ -62,12 +62,19 @@ def parse_phase(limit=None):
                 continue
             image = Image.open(path).convert("RGB")
             result = client.two_step_extract(image)
-            blocks = getattr(result, "blocks", None) or []
+            blocks = (getattr(result, "blocks", None)
+                      or getattr(result, "layout_result", None) or result)
+            if not isinstance(blocks, (list, tuple)):
+                blocks = []
             serial = []
             for block in blocks:
-                content = getattr(block, "content", "") or getattr(block, "text", "")
-                serial.append({"type": getattr(block, "type", None),
-                               "content": str(content)})
+                if isinstance(block, dict):
+                    btype = block.get("type")
+                    content = block.get("content", "") or block.get("text", "")
+                else:
+                    btype = getattr(block, "type", None)
+                    content = getattr(block, "content", "") or getattr(block, "text", "")
+                serial.append({"type": btype, "content": str(content)})
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_text(json.dumps({"qid": item["qid"], "page": page,
                                          "blocks": serial}, ensure_ascii=False))
@@ -88,7 +95,9 @@ def eval_phase():
     out = []
     for item in rows:
         tables = []
-        for cache in sorted(CACHE.glob(f"{item['qid']}__*.json")):
+        caches = sorted(CACHE.glob(f"{item['qid']}__*.json"),
+                        key=lambda p: int(p.stem.split("__")[-1]))
+        for cache in caches:
             data = json.loads(cache.read_text())
             for block in data["blocks"]:
                 if block.get("type") == "table" and "<table" in block.get("content", ""):
@@ -97,25 +106,26 @@ def eval_phase():
             out.append({"qid": item["qid"], "gold": item["answer"], "value": None,
                         "reason": "no_table"})
             continue
-        header = tables[0]
-        best = (0.0, None)
-        for ci, cell in enumerate(header):
-            ht, qt = toks(cell), toks(item["question"])
-            if ht:
-                score = len(ht & qt) / len(ht)
-                if score > best[0]:
-                    best = (score, ci)
-        if best[1] is None or best[0] < 0.5:
+        best = (0.0, None, None)
+        for ri, row in enumerate(tables):
+            for ci, cell in enumerate(row):
+                ht, qt = toks(cell), toks(item["question"])
+                if ht:
+                    score = len(ht & qt) / len(ht)
+                    if score > best[0]:
+                        best = (score, ri, ci)
+        if best[2] is None or best[0] < 0.5:
             out.append({"qid": item["qid"], "gold": item["answer"], "value": None,
-                        "reason": "no_column", "header": header})
+                        "reason": "no_column"})
             continue
-        ci = best[1]
+        _, header_row, ci = best
         values = []
-        for row in tables[1:]:
-            if ci < len(row):
-                value = num(row[ci])
-                if value is not None:
-                    values.append(value)
+        for ri, row in enumerate(tables):
+            if ri == header_row or ci >= len(row):
+                continue
+            value = num(row[ci])
+            if value is not None:
+                values.append(value)
         op = item.get("op") or "max_minus_second"
         value = None
         ordered = sorted(values, reverse=True)
@@ -127,7 +137,7 @@ def eval_phase():
             elif op == "max_minus_min":
                 value = ordered[0] - ordered[-1]
         out.append({"qid": item["qid"], "gold": item["answer"], "value": value,
-                    "header": header[ci] if ci < len(header) else None,
+                    "header": tables[header_row][ci] if ci < len(tables[header_row]) else None,
                     "n_values": len(values), "op": op})
 
     def correct(value, gold):
