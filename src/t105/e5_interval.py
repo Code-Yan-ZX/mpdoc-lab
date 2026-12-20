@@ -126,8 +126,12 @@ def conformal_quantile(scores, alpha):
     return scores[max(0, k)]
 
 
-def signed_scores(items, alpha_unused=None):
-    """Return (sign, scores) where sign is +1/-1/0 for one/two-sided intervals."""
+def signed_scores(items, strict=False):
+    """Return (sign, scores) where sign is +1/-1/0 for one/two-sided intervals.
+
+    strict=True requires every dev error to share a sign before using a one-sided
+    interval; this avoids under-coverage from a small opposite-sign tail.
+    """
     errors = [it["gold"] - it["obs"] for it in items if it["obs"] is not None]
     if not errors:
         return 0, []
@@ -141,9 +145,11 @@ def signed_scores(items, alpha_unused=None):
             return max(0.0, -e) / denom
         return abs(e) / denom
 
-    if pos >= 0.95:
+    hi = 1.0 if strict else 0.95
+    lo = 0.0 if strict else 0.05
+    if pos >= hi:
         return 1, [score(it, 1) for it in items if it["obs"] is not None]
-    if pos <= 0.05:
+    if pos <= lo:
         return -1, [score(it, -1) for it in items if it["obs"] is not None]
     return 0, [score(it, 0) for it in items if it["obs"] is not None]
 
@@ -182,9 +188,19 @@ def evaluate_interval(items, sign, q):
         for t in TOLERANCES:
             if w_scale <= t:
                 tol_hits[t] += 1
+    by_rate = {}
+    for rate in sorted({it["rate"] for it in items if it["obs"] is not None}):
+        sub = [it for it in items if it["obs"] is not None and it["rate"] == rate]
+        if not sub:
+            continue
+        cov = sum(1 for it in sub
+                  if (lambda lh: lh[0] - 1e-9 <= it["gold"] <= lh[1] + 1e-9)(
+                      interval(it, sign, q)))
+        by_rate[str(rate)] = {"n": len(sub), "coverage": round(cov / len(sub), 4)}
     return {
         "n": n,
         "coverage": round(covered / n, 4) if n else None,
+        "by_rate_coverage": by_rate,
         "mean_rel_width": round(float(np.mean(widths_scale)), 4) if widths_scale else None,
         "mean_rel_width_gold": round(float(np.mean(widths_gold)), 4) if widths_gold else None,
         "usable_at_tol": {str(t): round(tol_hits[t] / n, 4) if n else None
@@ -192,7 +208,7 @@ def evaluate_interval(items, sign, q):
     }
 
 
-def run(limit=None, min_values=8):
+def run(limit=None, min_values=8, strict_sign=False, out=None):
     OUT.mkdir(parents=True, exist_ok=True)
     rows, n_inst, elapsed = collect(limit=limit, min_values=min_values)
     result = {"experiment": "T105 E5 calibrated intervals", "instances": n_inst,
@@ -211,7 +227,7 @@ def run(limit=None, min_values=8):
                  "abstain_sound": round(float(np.mean(
                      [it["miss"] == 0 and it["obs"] is not None for it in test])), 4)}
         for alpha in ALPHAS:
-            sign, scores = signed_scores(cal)
+            sign, scores = signed_scores(cal, strict=strict_sign)
             q = conformal_quantile(scores, alpha)
             pooled = evaluate_interval(test, sign, q) if q is not None else None
             # Mondrian by missing-fraction bin.
@@ -221,7 +237,7 @@ def run(limit=None, min_values=8):
                     cal_bins[miss_bin(it["miss"])].append(it)
             sign_bin, scores_bin = {}, {}
             for b, bitems in cal_bins.items():
-                sign_bin[b], scores_bin[b] = signed_scores(bitems)
+                sign_bin[b], scores_bin[b] = signed_scores(bitems, strict=strict_sign)
             m_cover = m_n = 0
             m_widths, m_widths_gold = [], []
             m_tol = {t: 0 for t in TOLERANCES}
@@ -278,7 +294,8 @@ def run(limit=None, min_values=8):
             "mean_rel_width": round(float(arr[:, 1].mean()), 4),
             "point_exact": round(float(np.mean([e for _, e in overall_point])), 4),
         }
-    (OUT / "e5_interval.json").write_text(json.dumps(result, indent=2) + "\n")
+    path = Path(out) if out else OUT / "e5_interval.json"
+    path.write_text(json.dumps(result, indent=2) + "\n")
     compact = {op: {"base_exact": v["base_exact"], "abstain": v["abstain_sound"],
                     "a.1": {"cov": v["0.1"]["pooled"]["coverage"],
                             "width": v["0.1"]["pooled"]["mean_rel_width"],
@@ -292,8 +309,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--min-values", type=int, default=8)
+    parser.add_argument("--strict-sign", action="store_true")
+    parser.add_argument("--out", type=str, default=None)
     args = parser.parse_args()
-    run(limit=args.limit, min_values=args.min_values)
+    run(limit=args.limit, min_values=args.min_values, strict_sign=args.strict_sign,
+        out=args.out)
 
 
 if __name__ == "__main__":

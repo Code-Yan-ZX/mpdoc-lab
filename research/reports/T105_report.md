@@ -290,6 +290,15 @@ Outputs: `e5_interval.json`, `e5_run.log` (29 s collection, 4.2 min wall).
 Overall coverage .901 (n=138,932), point exact .344. Coverage is calibrated for every
 operation except sums, which under-cover by 4.4 points (.856); this is flagged, not hidden.
 
+**Strict-sign sensitivity.** Requiring every dev error to share a sign before using a
+one-sided interval raises sum coverage to .894 and overall coverage to .906; the sum
+interval becomes two-sided and doubles in width (1.14 → 2.32 observed-scale units). Coverage
+is rate-dependent even after this fix: at r=.05–.1 it is .97–1.0, but at r=.5 it is .63 for
+sums and .77 for max. A calibration that conditions on the missing count/rate, rather than
+a coarse missing-fraction bin, is required before deploying intervals at high missingness.
+Command: `python -m src.t105.e5_interval --strict-sign --out
+research/results/T105/e5_interval_strict.json`.
+
 **Interpretation.** Calibrated intervals convert abstention into usable uncertainty: max
 answers are correct within a ~18%-of-scale interval for ~all cases, while sums remain wide
 because their missing mass is genuinely unknown. The interval width is an operation
@@ -374,6 +383,35 @@ structure alone cannot identify the pivotal cell with high confidence. The metho
 the rank prior to reduce reads and return a calibrated interval for the residual
 uncertainty.
 
+### E12 — learned counterfactual influence (follow-up to E7)
+
+**Design.** 3,000 column instances, 40% observed, label = block contains a missing top-k
+value. Features: E7's numeric block statistics plus `n_rows`, `n_cols`, global mean/std,
+and hashed tokens of the block's row labels and the column header. Document-disjoint
+logistic regression. The acquisition-relevant metric is the within-instance rank of the
+pivotal block, not global AUC (instance-level features can inflate AUC).
+
+**Command.**
+
+```bash
+/home/yzx/doct/artifacts/T061/env/bin/python -m src.t105.e12_learned_influence   --max-instances 3000
+```
+
+Output: `e12_learned_influence.json`, `e12_run.log` (87 s).
+
+**Result.**
+
+| target | AUC numeric | AUC + text | mean-rank AUC | model rank percentile | mean-rank percentile | model top-1 | mean-rank top-1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| missing max | .733 | .647 | .598 | .296 | .334 | .366 | .367 |
+| missing top-2 | .743 | .685 | .599 | .266 | .291 | .384 | .416 |
+
+The learned model improves mean within-table rank by ~10% relative over the symbolic
+mean-rank prior, but text features hurt and top-1 does not improve consistently. The
+symbolic rank prior is therefore competitive; a learned counterfactual-influence model is a
+small increment, not the main lever. The global AUC (~.74) overstates acquisition value
+because instance-level features separate tables rather than blocks.
+
 ## 10. E9 — why unconditional acquisition harms: binding competition
 
 **Design.** Start from a table state whose full-evidence binding yields a unique correct
@@ -427,6 +465,28 @@ recovered label and value against the obligation before accepting it.
 
 Command: `python -m src.t105.e10b_fin_redundancy`. Output:
 `e10_fin_redundancy_summary.json`.
+
+### E8 — natural row-cell pilot (boundary)
+
+The 46 PubTables-QA row-cell questions were re-parsed with POTATR (46/46 grids cached) and
+run through the binding certificate. Results:
+
+| stage | answered | correct | precision |
+|---|---:|---:|---:|
+| certificate | 15 | 6 | .40 |
+| acquisition | 13 | 7 | .54 |
+| top-1 (certificate) | 10 | 1 | .10 |
+| top-1 (acquisition) | 6 | 0 | .00 |
+
+The T104 baseline on the same questions is 15 answered / 7 correct. Acquisition matches the
+baseline's 7 correct but does not exceed it, and top-1 selection is unreliable. The parsed
+row labels concatenate values from the leftmost columns and repeat across rows, so the
+candidate set is large and the binding is not identifiable from the parse. This is a
+parser/label-extraction boundary, not evidence that the binding policy is wrong: E6, on
+1,407 of the same natural tables with clean vocabulary, matches the oracle subset choice.
+End-to-end row-cell needs better row-label extraction before the acquisition gain can be
+measured. Command: `python -m src.t105.e8_rowcell_binding`; grids in
+`research/results/T105/rowcell_grids/`.
 
 ## 12. Synthesis — influence identifiability regimes
 
@@ -509,9 +569,10 @@ blanket abstention.
   calibration are the likely causes. Do not claim calibrated sums until fixed.
 - E1's analytic prediction at high `r` for max/top-2 has joint-duplicate deviations; the
   law is exact for support-local and mass operations.
-- No natural benchmark result is claimed in this report yet. T104's natural results remain
-  the current natural evidence; T105's contribution so far is mechanism and a method
-  design. E8 (46 natural row-cell questions) is running.
+- Natural row-cell end-to-end is not yet a gain: E8 matches T104's 7/46 but does not exceed
+  it, because parsed row labels are noisy and repeated. The clean natural-table evidence is
+  E6; the end-to-end gain is blocked on row-label extraction, not on the acquisition policy.
+  T104's financial, order-statistic and sum results remain the natural method evidence.
 - E8 imports POTATR's vendored `grits`/`pylcs` stack. The vendored `_pylcs` extension is
   cp310 and the T061 env is cp312; a shim supplies the unused `lcs_sequence_length` function
   so inference can run. This is an environment shim, not a method change.

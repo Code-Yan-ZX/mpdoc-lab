@@ -246,10 +246,13 @@ statistic acquisition is partially identifiable, not futile.
 
 ### 5.5 Intervals
 
-Split-conformal intervals at α=.1 cover 90.1% of 138,932 numeric answers overall. Widths
-are operation-dependent: max/mean ~.17–.18 of the observed value scale, sums 1.14. Point
-exactness is .344; intervals turn the remainder into calibrated uncertainty. Sums under-cover
-by 4.4 points (.856); this is a limitation, not hidden.
+Split-conformal intervals at α=.1 cover 90.1% of 138,932 numeric answers overall (90.6% when
+one-sided intervals require every dev error to share a sign). Widths are operation-dependent:
+max/mean ~.17–.18 of the observed value scale, sums 1.14 (2.32 under the strict two-sided
+rule). Point exactness is .344; intervals turn the remainder into calibrated uncertainty.
+Coverage is not exchangeable across missingness rates: at r=.05–.1 it is .97–1.0, at r=.5 it
+is .63 for sums and .77 for max. A rate-conditional calibration is required before deploying
+intervals at high missingness.
 
 ### 5.6 Harm
 
@@ -274,6 +277,13 @@ column order statistics > row-level cells ≈ complete-column sums > filtered ag
 policy matches the oracle subset on every operation: 96–98% label acquisition for row-cell,
 0% for order statistics/aggregates, saving ~27 binding units per case versus "both always"
 with no accuracy change.
+
+**Natural row-cell pilot (E8).** Re-parsing the 46 row-cell questions with POTATR and
+applying the binding certificate gives 15 answered / 6 correct, and 13 / 7 after
+acquisition, matching T104's 7/46 but not exceeding it; top-1 selection is unreliable
+because parsed row labels concatenate values and repeat. The clean natural-table binding
+result is E6 (1,407 tables, oracle-matching); the end-to-end row-cell gain is blocked on
+row-label extraction.
 
 **Boundary (T104).** When missingness is only semantic, no tested device beats retrieval
 order: query planning, contact-sheet screening, per-page verification, a deletion-trained

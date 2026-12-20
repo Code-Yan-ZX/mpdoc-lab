@@ -57,6 +57,18 @@ def overlap(target, text):
     return len(tt & nt) / max(1, len(tt))
 
 
+def label_score(label, text):
+    """Fraction of the label's tokens present in text, with substring as a shortcut."""
+    n = str(label).lower().strip()
+    t = str(text).lower()
+    if n and (n in t or t in n):
+        return 1.0
+    lt, tt = toks(label), toks(text)
+    if not lt:
+        return 0.0
+    return len(lt & tt) / len(lt)
+
+
 def num(text):
     text = str(text).replace(",", "").replace("$", "").replace("%", "").strip()
     if not re.fullmatch(r"-?\d+(?:\.\d+)?", text):
@@ -125,7 +137,7 @@ def build_binding(per_page):
         for ri, cells in data["rows"].items():
             cols = sorted({ci for cell in cells for ci in cell["cols"]})
             left = " ".join(cell["text"] for cell in cells
-                            if cell["cols"] and min(cell["cols"]) in cols[:2]).strip()
+                            if cell["cols"] and min(cell["cols"]) == cols[0]).strip()
             key = (page, int(ri))
             if left:
                 row_texts[key] = left
@@ -143,7 +155,7 @@ def best_column(headers, page, name, borrowed=False):
     candidates = []
     for p in ([page] if not borrowed else [page, page - 1]):
         for ci, labels in headers.get(p, {}).items():
-            score = max((overlap(name, lab) for lab in labels), default=0.0)
+            score = max((label_score(lab, name) for lab in labels), default=0.0)
             if score >= 0.5:
                 candidates.append((score, p, ci))
     if not candidates:
@@ -157,6 +169,13 @@ def best_column(headers, page, name, borrowed=False):
 def row_candidates(row_texts, target, threshold=0.5):
     scored = [(key, overlap(target, text)) for key, text in row_texts.items()]
     scored = [(key, s) for key, s in scored if s >= threshold]
+    scored.sort(key=lambda x: -x[1])
+    return scored
+
+
+def question_row_candidates(row_texts, question, threshold=0.6):
+    scored = [(key, label_score(text, question)) for key, text in row_texts.items()]
+    scored = [(key, s) for key, s in scored if s >= threshold and toks(row_texts[key])]
     scored.sort(key=lambda x: -x[1])
     return scored
 
@@ -180,6 +199,11 @@ def resolve(question, per_page):
         stage["result"] = "no_plan_rows"
         return stage
 
+    plan_keys = {k for k in (ra_key, rb_key) if k is not None}
+
+    def rscore(key, base):
+        return 2.0 if key in plan_keys else base
+
     def evaluate(rows_a, rows_b, use_borrow, label):
         out = {"stage": label, "answers": [], "row_a_candidates": len(rows_a),
                "row_b_candidates": len(rows_b)}
@@ -199,24 +223,42 @@ def resolve(question, per_page):
                 value = (va[0] / vb[0] if op == "ratio" and vb[0] else va[0] - vb[0])
                 out["answers"].append({"column_a": ca["ci"], "column_b": cb["ci"],
                                        "row_a": list(key_a), "row_b": list(key_b),
-                                       "value": value})
+                                       "value": value,
+                                       "score": round(rscore(key_a, score_a)
+                                                      + rscore(key_b, score_b)
+                                                      + ca["score"] + cb["score"], 4)})
         out["n_answers"] = len(out["answers"])
         out["unique"] = len({round(a["value"], 9) for a in out["answers"]})
+        out["top1"] = None
+        if out["answers"]:
+            best = max(a["score"] for a in out["answers"])
+            top = [a for a in out["answers"] if a["score"] == best]
+            if len({round(a["value"], 9) for a in top}) == 1:
+                out["top1"] = top[0]
         return out
 
-    ra = row_candidates(row_texts, row_texts.get(ra_key, ""))
-    rb = row_candidates(row_texts, row_texts.get(rb_key, ""))
+    # Question-driven binding: rows whose first-column label is named in the question.
+    qrows = question_row_candidates(row_texts, question["question"])
+    if schema.get("op") in (None, "diff", "ratio") and len(qrows) >= 2:
+        ra, rb = qrows, qrows
+    else:
+        ra = row_candidates(row_texts, row_texts.get(ra_key, ""))
+        rb = row_candidates(row_texts, row_texts.get(rb_key, ""))
+    # Always include the plan's rows as candidates, with a strong prior.
+    if ra_key is not None and ra_key not in dict(ra):
+        ra = [(ra_key, 2.0)] + ra
+    if rb_key is not None and rb_key not in dict(rb):
+        rb = [(rb_key, 2.0)] + rb
+    stage["question_rows"] = [[list(k), round(v, 3)] for k, v in qrows[:10]]
     first = evaluate(ra, rb, False, "certificate")
     stage["certificate"] = first
 
     if first["n_answers"] == 0 or first["unique"] > 1:
         # Acquire row labels from any cell in the row, and borrow headers from page-1.
-        extra_a = [(key, overlap(row_texts.get(ra_key, ""), text))
+        extra_a = [(key, label_score(text, question["question"]))
                    for key, text in row_all_text.items()
-                   if overlap(row_texts.get(ra_key, ""), text) >= 0.5]
-        extra_b = [(key, overlap(row_texts.get(rb_key, ""), text))
-                   for key, text in row_all_text.items()
-                   if overlap(row_texts.get(rb_key, ""), text) >= 0.5]
+                   if label_score(text, question["question"]) >= 0.6]
+        extra_b = extra_a
         merged_a = dict(ra)
         merged_b = dict(rb)
         for key, score in extra_a:
@@ -248,6 +290,11 @@ def summarize(rows):
                                          for a in r[stage]["answers"])]
         out[stage] = {"answered": len(answered), "correct": len(ok),
                       "precision": round(len(ok) / len(answered), 4) if answered else None}
+    for stage in ("certificate", "acquired"):
+        sub = [r for r in rows if r.get(stage) and r[stage].get("top1")]
+        ok = [r for r in sub if correct(r[stage]["top1"]["value"], r["answer"])]
+        out[stage + "_top1"] = {"answered": len(sub), "correct": len(ok),
+                                "precision": round(len(ok) / len(sub), 4) if sub else None}
     out["certificate_unique_correct"] = sum(
         1 for r in rows if r.get("certificate") and r["certificate"]["unique"] == 1
         and any(correct(a["value"], r["answer"]) for a in r["certificate"]["answers"]))
