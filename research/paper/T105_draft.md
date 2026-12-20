@@ -109,18 +109,20 @@ Contributions:
 
 ## 2. Related work
 
-**Adaptive and active retrieval.** Self-RAG, FLARE, Adaptive-RAG, DRAGIN, SeaKR, Search-o1
-and RL browsing agents decide *when* to retrieve from confidence or a learned policy. They
+**Adaptive and active retrieval.** Self-RAG (Asai et al., ICLR 2024), FLARE (Jiang et al.,
+EMNLP 2023), Adaptive-RAG (Jeong et al., NAACL 2024), DRAGIN, SeaKR, Search-o1 and RL
+browsing agents decide *when* to retrieve from confidence or a learned policy. They
 do not name *what* is absent, and their stopping rule is a scalar or a budget. Active feature
-acquisition (AFA) is the mature ML analogue—see the IJCAI 2026 survey (arXiv:2502.11067)—but
-it assumes features with known semantics and a learned predictive model. AIRA's features are
+acquisition (AFA) is the mature ML analogue—see the IJCAI 2026 survey (arXiv:2502.11067;
+Aronsson et al.)—but it assumes features with known semantics and a learned predictive
+model. AIRA's features are
 typed document artifacts with provenance, and its answer is computed by an operation algebra
 that yields exact answers, intervals or abstentions.
 
 **Context sufficiency and abstention.** Sufficient Context (Joren et al., ICLR 2025)
-formalises answer-conditional sufficiency; RINSE detects an evidence gap before generation
-with generic signals; RBA removes support and trains abstention; AbstentionBench shows
-abstention is unsolved. These are scalar, often training-free gates; none outputs a typed
+formalises answer-conditional sufficiency; RINSE (2026) detects an evidence gap before
+generation with generic signals; RBA (2026) removes support and trains abstention;
+AbstentionBench (NeurIPS 2025) shows abstention is unsolved. These are scalar, often training-free gates; none outputs a typed
 missing artifact, a location, or an acquisition action. Our schema ablation in T104 shows
 the gap is not a scalar threshold but a missing program: the same reader on the same pages
 rises from 9.5% to 95.2% when given the operand labels and computation.
@@ -132,13 +134,15 @@ present evidence. We use structure as a diagnostic of absence and as a stopping 
 The closest structural prior, the evidence-graph boundary cut, predicts trust from a cut
 over retrieved candidates and explicitly disclaims real-world missingness.
 
-**Calibrated QA.** Conformal QA work (e.g. CAS, EMNLP 2026; CURA, MICCAI 2026) calibrates
+**Calibrated QA.** Conformal QA work (CAS, EMNLP 2026; CURA, MICCAI 2026) calibrates
 model confidence or prediction sets. Our intervals are conditioned on the operation and the
 missing fraction; the operation-blind ablation shows why a single calibration is
 insufficient.
 
-**Table QA and cross-page structure.** PubTables-QA, PubTables-v2, POTATR, OvisOCR3,
-LingDT-VL-OCR and ExtractBench address table structure, continuation and cell grounding. We
+**Table QA and cross-page structure.** PubTables-QA (KDD 2026 workshop), PubTables-v2
+(arXiv:2512.10888), POTATR (arXiv:2606.09788), OvisOCR3 (arXiv:2610.33066), LingDT-VL-OCR
+(arXiv:2603.11044) and ExtractBench (arXiv:2607.29677) address table structure, continuation
+and cell grounding. We
 use them as the controlled environment and as natural tasks; the contribution is the
 acquisition decision, not a new parser.
 
@@ -280,6 +284,20 @@ blanket abstention. Domain templates remain useful for compiling ambiguous natur
 questions (financial ratios, filtered aggregates).
 
 ## 5. Controlled experiments
+
+The evidence in one view:
+
+| claim | experiment | key number |
+|---|---|---|
+| sensitivity law | E1, 5,397 columns × 12 ops | `1-(1-r)^k` within ~1 point |
+| certificate frontier | E1b | order-stat coverage .26→.71 at δ=.2; aggregates .265→.270 |
+| operation identity is necessary | E1b ablation | op-blind at δ=.5: .662 coverage, .222 risk |
+| binding, not value, explains row-cell | E2 | row-label hiding: .47→.02 unique; max/sum unchanged |
+| acquisition is regime-specific | E4 | support-local oracle; order-stat .18–.29 vs 1.0; aggregates .99 |
+| harm is binding competition | E9 | duplicate .80–1.00; unique .00 |
+| calibrated intervals | E5b | 90.1% pooled; ≥.88 at every deletion rate |
+| learned influence is a small increment | E12 | rank percentile .296 vs .334 |
+| algebraic constraints are domain-specific | E13 | total identity 2.0%; percent whole 0.2% |
 
 ### 5.1 Sensitivity law
 
@@ -455,6 +473,22 @@ calibrated uncertainty. AIRA turns that account into a policy; the natural resul
 is not only a diagnostic.
 
 ## Appendix: reproducibility
+
+| result | command | file |
+|---|---|---|
+| E1 law | `python -m src.t105.e1_sensitivity --min-values 8` | `e1_summary.json` |
+| E1b certificates | `python -m src.t105.e1_certificate` | `e1_certificate.json` |
+| E2 binding | `python -m src.t105.e2_binding --limit 4000 --max-tables 1500` | `e2_summary.json` |
+| E4 acquisition | `python -m src.t105.e4_acquisition --max-instances 1200 --seeds 2` | `e4_summary.json` |
+| E5 intervals | `python -m src.t105.e5_interval` | `e5_interval.json` |
+| E5b calibration | `python -m src.t105.e5b_rate_calibration` | `e5b_rate_calibration.json` |
+| E6 binding policy | `python -m src.t105.e6_binding_policy --limit 4000 --max-tables 1500` | `e6_summary.json` |
+| E7/E12 order stat | `python -m src.t105.e7_block_predictability --max-instances 3000`; `e12_learned_influence` | `e7_*.json`, `e12_*.json` |
+| E8/E8c/E8d row-cell | `python -m src.t105.e8_rowcell_binding`; `e8c_learned_interface`; `e8d_gold_interface` | `e8*.json` |
+| E9 harm | `python -m src.t105.e9_harm --limit 4000 --max-tables 1400` | `e9_harm_summary.json` |
+| E13 constraints | `python -m src.t105.e13_structure` | `e13_structure.json` |
+| E14 stability | `python -m src.t105.e14_answer_stability` | `e14_answer_stability.json` |
+| natural stats/paired | `python -m src.t105.natural_stats`; `natural_paired`; `natural_denominators` | `natural_*.json` |
 
 Controlled: `research/results/T105/` (`e1_summary.json`, `e1_certificate.json`,
 `e2_summary.json`, `e4_summary.json`, `e5_interval.json`, `e6_summary.json`,
