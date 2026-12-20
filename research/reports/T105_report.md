@@ -827,6 +827,21 @@ row-cell families is the next natural experiment.
 
 Command: `python -m src.t105.natural_denominators`. Output: `natural_denominators.json`.
 
+### E25 — learned operation router (negative)
+
+A Qwen2.5-VL-3B text teacher labeled 400 PubTables-QA questions into 11 operation classes;
+a hashed n-gram Naive Bayes router was trained on 257 document-disjoint training questions
+and evaluated on 143 held-out questions. The teacher labels are dominated by `other` (136)
+and `count` (97); the router collapses to the majority class and reaches only **42.0%**
+accuracy (macro behavior: `other` recall 1.0 but precision .31; `filtered` recall .09). This
+is a teacher/supervision limitation, not evidence that operation induction is impossible:
+the T104 synthetic 3B role model reaches 89.2% in-distribution and 75% tolerant selection on
+clean natural targets. A learned compiler needs stronger operation-level supervision (or
+execution feedback), not more of this teacher.
+
+Command: `python -m src.t105.e25_router --n 400 --label`. Outputs:
+`e25_teacher_labels.jsonl`, `e25_router.json`.
+
 ## 12. Synthesis — influence identifiability regimes
 
 | regime | operations | influence identifiable? | evidence | optimal action |

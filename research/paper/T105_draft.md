@@ -590,7 +590,11 @@ and general-table sums still need closure or intervals.
   calibration is needed at high missingness. E7's AUC .649 is partial identifiability on
   synthetic deletion, not a guarantee.
 - *Compiler.* The operation/role compiler for arbitrary natural questions is still
-  template-based; free-form compilation is 8/21 in T104.
+  template-based; free-form compilation is 8/21 in T104. A learned operation router
+  distilled from 400 text-model labels reached only 42% on held-out documents (the teacher
+  labels collapse to "other"/"count"), so the learned-compiler route needs stronger
+  supervision or execution feedback. The T104 synthetic role model (89.2% in-distribution,
+  75% tolerant natural selection) is the best learned component so far.
 
 ## 8. Conclusion
 
