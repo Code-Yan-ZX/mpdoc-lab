@@ -708,8 +708,10 @@ blanket abstention.
   partial-identifiability result on 3,000 instances at 40% observation; it does not
   establish how much of the residual gap a stronger model or a formal constraint (totals,
   sorted tables, unit domains) can close.
-- E5 sum coverage is .856 vs the .90 target; the one-sided sign detection and rate-mixed
-  calibration are the likely causes. Do not claim calibrated sums until fixed.
+- E5's original pooled sum coverage is .856; strict-sign calibration raises it to .894 and
+  the two-dimensional missingness calibration to .909, with ≥.88 at every deletion rate.
+  The cost is wider max/mean intervals. Do not claim exact sums at high missingness;
+  intervals are the correct output.
 - E1's analytic prediction at high `r` for max/top-2 has joint-duplicate deviations; the
   law is exact for support-local and mass operations.
 - Natural row-cell end-to-end is not yet a gain: E8 matches T104's 7/46 but does not exceed
