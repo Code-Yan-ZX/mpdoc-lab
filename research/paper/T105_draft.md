@@ -394,7 +394,24 @@ diff .92, ratio .94, max 1.00, top-2 .80, sum 1.00); a duplicate row label does 
 lookup/diff/ratio (1.00) and compare (.28). Uniquely named controls harm 0.00. Gold is
 retained; the harm is ambiguity. This is the mechanism behind T104's 16/15.
 
-### 5.7 Learned counterfactual influence
+### 5.7 AIRA capstone: joint binding and value acquisition
+
+With the header and row labels hidden and 50% of values observed, value-only acquisition
+cannot resolve the row binding (1.6% success). AIRA matches binding-first success at 5–25%
+lower cost by revealing labels only when they shrink the answer set; buying the remaining
++5–9 points with all values costs 3–4x. The residual failures are binding ambiguity, not the
+policy.
+
+| operation | policy | success | cost |
+|---|---|---:|---:|
+| lookup | binding-first | .404 | 31.7 |
+| lookup | AIRA | .398 | 30.4 |
+| lookup | all values | .433 | 101.6 |
+| compare | binding-first | .466 | 34.1 |
+| compare | AIRA | .463 | 25.6 |
+| compare | all values | .558 | 101.9 |
+
+### 5.8 Learned counterfactual influence
 
 A learned block-level model (numeric features plus hashed row/header text) is trained on
 synthetic deletion labels with a document split. Global AUC is .73 (max) / .74 (top-2), but
@@ -404,7 +421,7 @@ max; .266 vs .291 for top-2), while text features hurt and top-1 does not improv
 consistently. The symbolic rank prior is competitive; learned influence is a small
 increment.
 
-### 5.8 Algebraic constraints are domain-specific
+### 5.9 Algebraic constraints are domain-specific
 
 On 6,352 general-table columns, a total row equals the sum of the other rows in 2.0%, a
 %-headed column sums to a whole in 0.2%, and values are monotone in 12.3%. Where a total

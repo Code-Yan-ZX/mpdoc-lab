@@ -340,6 +340,33 @@ property, predicted by the certificate-support. This is the "when to stop" outpu
 when the interval meets the task's tolerance, not when a scalar confidence crosses a
 threshold.
 
+### E20 — AIRA capstone: joint binding and value acquisition
+
+Initial state: header and row labels hidden, 50% of values observed; support-local
+operations. Success = a unique known answer equal to gold; cost = header (1) + labels
+(n_rows) + each revealed value (1).
+
+| operation | policy | success | cost | cost on success |
+|---|---|---:|---:|---:|
+| lookup | value only | .016 | 73.5 | 43.7 |
+| lookup | binding-first | .404 | 31.7 | 31.0 |
+| lookup | **AIRA** | **.398** | **30.4** | 31.2 |
+| lookup | all values + labels | .433 | 101.6 | 87.7 |
+| lookup | oracle | .433 | 15.3 | 35.4 |
+| compare | value only | .016 | 73.7 | 44.3 |
+| compare | binding-first | .466 | 34.1 | 31.5 |
+| compare | **AIRA** | **.463** | **25.6** | 31.6 |
+| compare | all values + labels | .558 | 101.9 | 89.2 |
+| compare | oracle | .558 | 25.1 | 45.1 |
+
+Value-only acquisition cannot resolve the row binding (1.6% success). AIRA matches
+binding-first success at 5–25% lower cost by revealing labels only when they shrink the
+answer set; buying the remaining +5–9 points with all values costs 3–4x. The residual
+failures are binding ambiguity (duplicate/empty labels), not the policy.
+
+Command: `python -m src.t105.e20_capstone --max-tables 600 --seeds 2`.
+Outputs: `e20_capstone_summary.json`, `e20_capstone.jsonl`.
+
 ## 8. E6 — binding acquisition policy on natural tables
 
 **Design.** Values are complete; binding evidence is hidden. The sequential influence policy

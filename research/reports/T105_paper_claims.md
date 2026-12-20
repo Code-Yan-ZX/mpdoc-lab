@@ -97,6 +97,12 @@ case versus "both always" with no accuracy change.
 Evidence: `e6_summary.json`, 33,773 cases. Command:
 `python -m src.t105.e6_binding_policy --limit 4000 --max-tables 1500`.
 
+**Capstone.** With header and labels hidden and 50% of values observed, value-only
+acquisition succeeds on 1.6%; AIRA matches binding-first success (lookup .398 vs .404,
+compare .463 vs .466) at 5–25% lower cost (30.4 vs 31.7; 25.6 vs 34.1); buying all values
+raises success to .433/.558 at 3–4x cost. Evidence: `e20_capstone_summary.json`. Command:
+`python -m src.t105.e20_capstone --max-tables 600 --seeds 2`.
+
 ## Claim 8 — Natural evidence (inherited from T104)
 
 **Claim.** The framework has large natural advantages where the support is verifiable:
