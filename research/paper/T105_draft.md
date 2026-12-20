@@ -19,8 +19,9 @@ and 12 operations this law holds within about one point. Second, influence must 
 order statistics have only partially identifiable influence (AUC .65 for the pivotal
 missing block); mass-dependent operations have diffuse influence and require closure or
 calibrated intervals. The same distinction explains the natural operation hierarchy:
-row-cell operations have the smallest value-support but fail because they need three
-bindings and row labels are missing, not because their values are fragile. We introduce
+row-cell operations have the smallest value-support but need three bindings; on the correct
+benchmark images a schema-guided reader recovers 18/46, while a parsed pipeline on a
+mismatched PDF version recovers 7/46. We introduce
 AIRA, a regime-aware policy that acquires the named support, ranks order-statistic blocks,
 returns calibrated intervals for aggregates, and merges evidence only into named roles.
 Binding-preserving merge is necessary: adding duplicate headers or row labels makes a
@@ -539,8 +540,13 @@ and general-table sums still need closure or intervals.
   row-cell, 52 simple-sum) and their document-clustered intervals are wide.
 - *Natural results are framework instantiations.* The 24/25 financial and 23/30 order-stat
   results are OCTA/T104 pipelines; the AIRA-specific natural evidence is the binding policy
-  on 1,407 tables (E6) and the gold-interface decomposition (E8d). A direct end-to-end AIRA
-  run on a natural benchmark remains future work.
+  on 1,407 tables (E6), the QA-image row-cell pipeline (E21), and the capstone.
+- *PubTables-QA version.* The annotations and released page images share one pagination; the
+  PMC OA PDFs used by T104 share another. The row-cell correction (E21) is decisive. The
+  T104 order-stat and sum numbers also used the PMC PDFs and may be version-affected; both
+  the method and its VLM baseline are on the same version, so the paired comparison is
+  internally fair, but the absolute numbers should be re-evaluated on the released images.
+  This is future work.
 - *The row-cell interface.* The learned selection reaches the 15/46 gold-cell ceiling, but
   the POTATR grid interface yields 6/46; the remaining gap is cell extraction, not the role
   model. A scalar match score does not verify the interface.
