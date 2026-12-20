@@ -28,7 +28,10 @@ unique answer ambiguous in 80–100% of cases, while adding uniquely named evide
 does. On natural financial statements and PubTables-QA, the framework answers 24/25 ratio
 questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/4 closed
 column sums at 100% precision, while a content-free certificate raises order-statistic
-coverage from .26 to .71 at δ=.2. Calibrated intervals cover 90.1% of numeric answers
+coverage from .26 to .71 at δ=.2. A sound exact certificate, by contrast, requires observing
+all cells for aggregates and (without a domain bound) for order statistics; the useful
+coverage therefore comes from calibrated risk, intervals, or domain constraints. Calibrated
+intervals cover 90.1% of numeric answers
 overall and, after conditioning on the observed missing count and fraction, 88–95% even at
 the highest deletion rate. The learned role model is not the natural bottleneck: on the 20
 row-cell questions with a clean gold operation it selects all roles in 13/20 exactly and
@@ -88,10 +91,12 @@ Contributions:
 
 1. The answer-support / certificate-support distinction, the sensitivity law
    `1-(1-r)^k`, and the influence-identifiability regimes.
-2. A content-free certificate frontier: operation-aware risk control raises order-statistic
-   coverage from .26 to .71 at δ=.2 while correctly refusing to certify aggregates; an
-   operation-blind certificate cannot hold the risk target. Missingness-conditional conformal
-   intervals hold ≥.88 coverage at every deletion rate.
+2. A content-free certificate frontier and its soundness limits: operation-aware risk
+   control raises order-statistic coverage from .26 to .71 at δ=.2 while correctly refusing
+   to certify aggregates; an operation-blind certificate cannot hold the risk target.
+   Propositions 3–4 show why sound exactness requires closure for aggregates and, absent
+   domain bounds, for order statistics; missingness-conditional conformal intervals hold
+   ≥.88 coverage at every deletion rate.
 3. AIRA, a regime-aware acquisition and answering policy with binding-preserving merge and
    calibrated interval output.
 4. Mechanism evidence that row-cell failures are binding failures, that unconditional
@@ -180,6 +185,32 @@ approximation that is empirically close at `r ≤ .35`. The law separates operat
 algebra: lookup/difference/compare are robust (`k=1–2`), sums/counts fragile (`k≈n`), order
 statistics intermediate (`k<2`).
 
+**Proposition 3 (aggregate closure is unavoidable for sound exactness).** Let the operation
+be sum, mean or count over a scope of `n` artifacts with values in an unbounded domain
+(nonnegative for sums). If any artifact is unobserved, the answer set contains at least two
+values; hence a sound exact certificate requires observing all `n`, and its coverage under
+independent deletion at rate `r` is `(1-r)^n`.
+
+*Proof.* For a sum, change the unobserved value by any `δ > 0`: the answer changes by `δ`;
+for a count, set the unobserved cell to 0 or 1. Both completions are feasible in an
+unbounded (or binary) domain, so `Y(O)` is not a singleton. ∎
+
+**Proposition 4 (order-statistic soundness).** For max or argmax over `n` artifacts with an
+unbounded domain, a sound exact certificate also requires observing all `n`: any unobserved
+artifact can be set above the observed maximum. With a known upper bound `U` on the domain,
+observing a value equal to `U` certifies the maximum without reading the rest; without such
+a bound, the only available certificate is probabilistic (risk control), not sound.
+
+*Proof.* If `a` is unobserved, choose `x_a > max(x_O)`; then the maximum is `x_a`, so the
+observed maximum is not the answer. If `U` is known and observed, no feasible value can
+exceed it. ∎
+
+**Corollary.** The sound coverage of aggregates and order statistics under random deletion is
+`(1-r)^n`, i.e. vanishing for large scopes. Useful coverage must come from domain/structural
+constraints (rare in general tables: E13), from calibrated risk (E1b), or from returning an
+interval (E5). This is precisely the empirical frontier: order statistics gain from risk
+control, aggregates do not, and algebraic constraints are domain-specific.
+
 ### 3.3 Identifiability regimes
 
 | regime | operations | influence identifiable? | action |
@@ -205,7 +236,11 @@ unbound evidence.
 and an acquisition adds a competing binding with a distinct answer. Then `|Y| ≥ 2` and a
 uniform selector over `Y` errs with probability at least `1/2`; the gold answer is retained,
 so the harm is ambiguity, not deletion. If the added artifact is uniquely named and does not
-match any role, `B(O)` is unchanged and the answer is unaffected. ∎
+match any role, `B(O)` is unchanged and the answer is unaffected.
+
+*Proof.* The competing binding contributes a second feasible answer; a uniform selector
+chooses it with probability `(|Y|-1)/|Y| ≥ 1/2`. A uniquely named artifact adds no binding
+consistent with the query, so the feasible set is unchanged. ∎
 
 The empirical version (E9) uses duplicate headers and row labels: harm 0.80–1.00; uniquely
 named controls 0.00.
