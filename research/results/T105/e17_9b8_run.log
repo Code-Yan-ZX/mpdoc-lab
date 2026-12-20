@@ -1,0 +1,20 @@
+questions 52
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/DataDisk2/yzx/doct/mpdoc-lab/src/t105/e17_sum_scale.py", line 268, in <module>
+    main()
+  File "/DataDisk2/yzx/doct/mpdoc-lab/src/t105/e17_sum_scale.py", line 219, in main
+    lm = AutoModelForImageTextToText.from_pretrained(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yzx/doct/artifacts/T061/env/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 374, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yzx/doct/artifacts/T061/env/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4037, in from_pretrained
+    hf_quantizer, config, device_map = get_hf_quantizer(
+                                       ^^^^^^^^^^^^^^^^^
+  File "/home/yzx/doct/artifacts/T061/env/lib/python3.12/site-packages/transformers/quantizers/auto.py", line 339, in get_hf_quantizer
+    hf_quantizer.validate_environment(
+  File "/home/yzx/doct/artifacts/T061/env/lib/python3.12/site-packages/transformers/quantizers/quantizer_bnb_8bit.py", line 60, in validate_environment
+    raise ImportError(
+ImportError: Using `bitsandbytes` 8-bit quantization requires bitsandbytes: `pip install -U bitsandbytes>=0.46.1`

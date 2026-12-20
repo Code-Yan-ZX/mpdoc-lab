@@ -625,6 +625,34 @@ artifact, not reader agreement.
 
 Command: `python -m src.t105.e14_answer_stability`. Output: `e14_answer_stability.json`.
 
+### E17 — full simple-sum family (boundary)
+
+T104's sum result used 40 questions. The clean simple-sum family — numeric answer, no
+condition, evidence pages available — has **52** questions (the 85 regex matches include
+conditional/ambiguous cases). Re-parsing all 52 with POTATR and selecting the named column
+with a heuristic plus a Qwen2.5-VL-3B fallback:
+
+| selector | n | answered | correct | precision |
+|---|---:|---:|---:|---:|
+| heuristic | 10 | 5 | 0 | .00 |
+| 3B LLM | 42 | 9 | 1 | .11 |
+| all | 52 | 14 | 1 | .07 |
+
+Raw full-family sums are not viable: 1/52 correct, 15 answered. The selector is not the
+confound — on the 11-question overlap with the T104 9B run, the 3B selects the same column
+in 9/11 — the bottleneck is grid value extraction and closure. This confirms the T104
+conclusion: for complete-column sums the correct output is a closure certificate (4/40 at
+100% precision) or an interval, not a raw sum. The full-family number also corrects the
+denominator: the clean simple-sum family is 52, not 85; T104's 40 covers 77% of it.
+
+Deviation: the 9B bf16 loader OOMs on the shared GPU and transformers 5.3 requires
+bitsandbytes ≥0.46.1 (installed: 0.45.5), so the fallback selector is Qwen2.5-VL-3B. The
+9/11 overlap agreement bounds the selector change; this is reported, not hidden.
+
+Command: `python -m src.t105.e17_sum_scale --parse` then
+`python -m src.t105.e17_sum_scale --force-llm`. Outputs: `e17_sum_scale.json`,
+`e17_sum_scale_summary.json`, grids in `research/results/T105/sum_grids/`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
@@ -634,7 +662,7 @@ documents) shows how much of each operation family the natural results cover:
 |---|---:|---:|---:|
 | order statistics (largest vs second) | 23 | 14 | 23 |
 | order range (largest vs smallest) | 8 | 8 | in the 30-question extremes file |
-| simple column sums | 85 | 51 | 30 of 85 (file has 40) |
+| simple column sums (regex) | 85 | 51 | 30 of 85 (file has 40); clean family 52 |
 | filtered/conditional sums | 85 | 52 | 2 of 85 (file has 40; different selection) |
 | row-cell difference/ratio | 49 | 30 | 38 of 49 (file has 46) |
 | mean/average | 107 | 41 | overlaps the filtered family |

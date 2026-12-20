@@ -81,8 +81,18 @@ def main():
             "family_docs": len({q["doc_id"] for q in family}),
             "in_file": sum(1 for q in family if q["qid"] in qids),
         }
+    pdf_dir = Path("/DataDisk2/yzx/doct/artifacts/T104/pubtables_pdfs")
+    clean = {}
+    for cat in counts:
+        sub = [q for q in questions if category(q) == cat
+               and (pdf_dir / (q["doc_id"] + ".pdf")).exists()
+               and re.fullmatch(r"-?\d+(?:\.\d+)?", str(q["answer"]).strip())
+               and not (cat == "simple_sum" and COND.search(q["question"].lower()))]
+        clean[cat] = {"questions": len(sub),
+                      "docs": len({q["doc_id"] for q in sub})}
     result = {
         "questions": len(questions),
+        "clean_with_pdf_and_numeric": clean,
         "documents": len({q["doc_id"] for q in questions}),
         "categories": dict(counts),
         "category_docs": docs,

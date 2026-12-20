@@ -26,8 +26,8 @@ returns calibrated intervals for aggregates, and merges evidence only into named
 Binding-preserving merge is necessary: adding duplicate headers or row labels makes a
 unique answer ambiguous in 80–100% of cases, while adding uniquely named evidence never
 does. On natural financial statements and PubTables-QA, the framework answers 24/25 ratio
-questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/4 closed
-column sums at 100% precision, while a content-free certificate raises order-statistic
+questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and closed
+column sums at 100% precision on the 4 of 40 that pass closure, while a content-free certificate raises order-statistic
 coverage from .26 to .71 at δ=.2. A sound exact certificate, by contrast, requires observing
 all cells for aggregates and (without a domain bound) for order statistics; the useful
 coverage therefore comes from calibrated risk, intervals, or domain constraints. Calibrated
@@ -70,8 +70,8 @@ natural benchmarks show.
 The second property is **identifiability**: can the system name *which* unobserved artifact
 is in the certificate-support? Support-local queries name it (the two cells of a
 difference). Order statistics do not: the cell that would change the maximum is only
-partially predictable from observed structure (AUC .65 within table, chance across
-tables). Mass-dependent queries spread influence over the whole scope, so no subset except
+partially predictable from observed structure (AUC .65 within table; raw cross-table
+features are at chance, .52). Mass-dependent queries spread influence over the whole scope, so no subset except
 closure suffices. The natural hierarchy follows from the sum of a **binding cost** (how many
 roles must be bound, and how ambiguous the document's vocabulary is) and a **certificate
 cost** (how much evidence must be observed before the answer is determined). Row-cell
@@ -117,7 +117,11 @@ acquisition (AFA) is the mature ML analogue—see the IJCAI 2026 survey (arXiv:2
 Aronsson et al.)—but it assumes features with known semantics and a learned predictive
 model. AIRA's features are
 typed document artifacts with provenance, and its answer is computed by an operation algebra
-that yields exact answers, intervals or abstentions.
+that yields exact answers, intervals or abstentions. Unlike AFA, acquisition in a document
+can add a *competing binding* for the same feature; more evidence can therefore increase
+the answer set. That structural difference, not a modeling choice, is why unconditional
+acquisition harms. The influence score is a value-of-information estimate (Howard, 1966)
+specialized to a deterministic operation over document artifacts.
 
 **Context sufficiency and abstention.** Sufficient Context (Joren et al., ICLR 2025)
 formalises answer-conditional sufficiency; RINSE (2026) detects an evidence gap before
@@ -411,6 +415,13 @@ with no accuracy change.
 questions have the same answer at k=1,2,3,6; stable answers are 30% correct, the same as
 unstable answers at k=2. Reader agreement is not a sufficiency certificate; the certificate
 needs a typed artifact.
+
+**Full simple-sum family (boundary).** The clean simple-sum family has 52 questions (the 85
+regex matches include conditional cases). Re-parsing all 52 gives 15 answered and 1 correct;
+the 3B column selector agrees with the 9B on 9/11 overlap questions, so the failure is grid
+value extraction/closure, not selection. For complete-column sums the correct output is a
+closure certificate (4/40 at 100% precision) or an interval, not a raw sum. T104's 40 covers
+77% of the clean family.
 
 **Paired natural comparisons.** On the same questions, with document-clustered intervals
 and exact McNemar tests: order statistics +.786 (95% CI [.556, .941], 22/0, p<1e-4),
