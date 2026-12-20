@@ -128,7 +128,11 @@ predicts correctness with leave-one-document-out AUC .8705 and reaches 84.6% at 
 coverage. Adding a higher-resolution 8B view (900 px) gives the best single reader (25/46,
 54.3%); 3-of-4 agreement answers 19/46 at 89.5% precision and 2-of-4 answers 36/46 at 72.2%.
 Evidence: `e24_consensus.json`, `e28_learned_certificate.json`,
-`e31_consensus4.json`. A sequential policy (two 3B views, then 8B-900 on disagreement, then
+`e31_consensus4.json`. Natural counterfactual deletion: masking the support cells changes
+the answer 20/20 and destroys accuracy, while control masking changes 8/20 and leaves 70%
+accuracy; two-view agreement abstains more under support deletion (75% vs 55%) but agrees
+wrongly in 5/20, so it is a heuristic, not a sound certificate. Evidence: `e33_8b.json`,
+`e33_3b.json`. A sequential policy (two 3B views, then 8B-900 on disagreement, then
 8B-700 if still split) matches the all-four plurality (78.3% coverage, 72.2% precision) with
 3.09 instead of 4 views. Evidence: `e32_sequential.json`. T104's 13/46 (28.3%) learned
 transfer is value accuracy through the parsed grid, not selection accuracy: on the 20

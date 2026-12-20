@@ -537,6 +537,14 @@ crop at 900 px) is the best single reader (**25/46, 54.3%**). A 3-of-4 majority 
 **19/46 (41.3% coverage) at 89.5% precision**; 2-of-4 plurality answers 36/46 (78.3%) at
 72.2%. Acquiring the higher-resolution view expands the coverage–precision frontier.
 
+**Counterfactual cell deletion (E33).** Masking the two support cells in the released
+images changes the 8B-900 answer in **20/20** cases and destroys accuracy (0/20 correct);
+masking two neighboring control cells changes it in 8/20 and leaves 70% accuracy. The
+two-view agreement certificate abstains more under support deletion (75% vs 55%) but agrees
+on a wrong answer in 5/20, so view agreement is a heuristic, not a sound certificate. A sound
+certificate needs the typed support (Propositions 3–4). This is the natural analogue of the
+controlled sensitivity law.
+
 **Sequential, cost-aware acquisition (E32).** Views are acquired in order and the policy
 stops at a unique majority: start with the two 3B views, add 8B-900 on disagreement, add
 8B-700 if still split. This matches the all-four-view plurality exactly (78.3% coverage,

@@ -282,7 +282,11 @@ A **two-view certificate** (full page vs table crop) answers 17/46 at 76.5% prec
 3B crop, 8B crop) answers 23/46 (50% coverage) at 82.6% precision; unanimous 3-of-3 answers
 12/46 at 83.3%. A fourth, higher-resolution view (8B crop at 900 px) is the best single reader (25/46,
 54.3%); a 3-of-4 majority answers 19/46 at 89.5% precision, and 2-of-4 answers 36/46 at
-72.2%. A sequential policy (two 3B views, then 8B-900 on disagreement, then 8B-700 if still split)
+72.2%. A counterfactual deletion test confirms the mechanism: masking the two support cells
+changes the answer in 20/20 cases and destroys accuracy, while masking neighboring control
+cells changes 8/20 and leaves 70% accuracy; two-view agreement abstains more under support
+deletion but can agree on a wrong answer, so it is a heuristic rather than a sound
+certificate. A sequential policy (two 3B views, then 8B-900 on disagreement, then 8B-700 if still split)
 matches the all-four plurality (78.3% coverage, 72.2% precision) with 3.09 instead of 4 views.
 A **learned sufficiency certificate** over the same agreement features
 (agreeing-view count, pairwise distances, spread, image count) predicts correctness with
