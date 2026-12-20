@@ -27,10 +27,11 @@ returns calibrated intervals for aggregates, and merges evidence only into named
 Binding-preserving merge is necessary: adding duplicate headers or row labels makes a
 unique answer ambiguous in 80–100% of cases, while adding uniquely named evidence never
 does. On natural financial statements and PubTables-QA, the framework answers 24/25 ratio
-questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), closed
-column sums at 100% precision on the 4 of 40 that pass closure, and — after correcting a
+questions (96% vs 7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), a closure
+certificate that answers 4 of 40 column sums at 100% precision, and — after correcting a
 benchmark-version mismatch — 18/46 row-cell questions (39.1% vs 7/46 for the parsed
-baseline), while a content-free certificate raises order-statistic
+baseline). On the gold table structures, simple all-value sums reach **17/29**, showing that
+the parsed 4/40 was extraction-limited, not a reasoning limit, while a content-free certificate raises order-statistic
 coverage from .26 to .71 at δ=.2. A sound exact certificate, by contrast, requires observing
 all cells for aggregates and (without a domain bound) for order statistics; the useful
 coverage therefore comes from calibrated risk, intervals, or domain constraints. Calibrated
@@ -107,9 +108,11 @@ Contributions:
    statistic is only partially identifiable, and that a learned role model reaches the
    gold-cell ceiling once given the gold cell annotation.
 5. Natural evidence on financial statements and PubTables-QA with document-clustered
-   intervals and a transparent family-denominator audit, including a benchmark-version
-   correction that turns the row-cell result from 7/46 to 18/46, plus negative boundaries on
-   general semantic missingness, answer-set stability, and algebraic constraints.
+   intervals and a transparent family-denominator audit, including two benchmark
+   corrections: the row-cell result rises from 7/46 to 18/46 once the released page images
+   are used, and simple all-value sums rise from 4/40 to 17/29 on the gold table structure.
+   Negative boundaries on general semantic missingness, answer-set stability, and algebraic
+   constraints are reported.
 
 ## 2. Related work
 
