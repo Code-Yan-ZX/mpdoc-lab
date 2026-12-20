@@ -573,13 +573,15 @@ and general-table sums still need closure or intervals.
   row-cell, 52 simple-sum) and their document-clustered intervals are wide.
 - *Natural results are framework instantiations.* The 24/25 financial and 23/30 order-stat
   results are OCTA/T104 pipelines; the AIRA-specific natural evidence is the binding policy
-  on 1,407 tables (E6), the QA-image row-cell pipeline (E21), and the capstone.
+  on 1,407 tables (E6), the QA-image row-cell pipeline (E21–E24), and the capstone. A
+  unified AIRA run over all families remains future work.
 - *PubTables-QA version.* The annotations and released page images share one pagination; the
-  PMC OA PDFs used by T104 share another. The row-cell correction (E21) is decisive. The
-  T104 order-stat and sum numbers also used the PMC PDFs and may be version-affected; both
-  the method and its VLM baseline are on the same version, so the paired comparison is
-  internally fair, but the absolute numbers should be re-evaluated on the released images.
-  This is future work.
+  PMC OA PDFs used by T104 share another. The row-cell correction (E21) is decisive. The gold
+  table structures (E23) resolve the order-stat and sum question: order statistics are 24/30
+  on gold grids (consistent with T104's 23/30), and simple all-value sums are 17/29 (T104's
+  parsed 4/40 was extraction-limited; subset/conditional sums are 0/11 because summing all
+  values is the wrong operation). A deployable parser on the released images for these
+  families remains future work; the gold grid is the ceiling.
 - *The row-cell interface.* The learned selection reaches the 15/46 gold-cell ceiling, but
   the POTATR grid interface yields 6/46; the remaining gap is cell extraction, not the role
   model. A scalar match score does not verify the interface.
