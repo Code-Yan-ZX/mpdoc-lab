@@ -726,6 +726,28 @@ Commands: `python -m src.t105.e21_vlm_images` (full page);
 `python -m src.t105.e21_vlm_images --crop-table`; `python -m src.t105.e21_analysis`.
 Outputs: `e21_vlm_fullpage.json`, `e21_vlm_crop.json`, `e21_analysis.json`.
 
+### E22 — two-view verification certificate
+
+The E21 pipeline can read the two values from two evidence views: the full page and the gold
+table crop. If the two computed answers agree, the system accepts; otherwise it abstains or
+acquires another view. This is AIRA's verify-before-accept rule with no gold answer.
+
+| policy | coverage | precision | 95% CI |
+|---|---:|---:|---|
+| answer when the two views agree | 17/46 (.370) | **.765** (13/17) | [.533, .944] |
+| always answer (full page) | 46/46 | .391 | — |
+| always answer (table crop) | 46/46 | .435 | — |
+
+The risk-coverage curve (sorted by the relative distance between the two views) is monotone:
+at 50% coverage precision is .652 (full) / .565 (crop); at 74% it is .471; at 100% it falls
+to .391/.435. The two-view agreement certificate therefore doubles precision at 37%
+coverage. It is a natural, content-free stopping rule: the system does not know the missing
+content, but disagreement between two evidence views signals insufficiency.
+
+![Two-view certificate](../paper/figures/fig6_two_view.png)
+
+Command: `python -m src.t105.e22_two_view`. Output: `e22_two_view.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

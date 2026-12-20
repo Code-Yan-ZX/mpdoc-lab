@@ -195,10 +195,38 @@ def fig_rowcell_versions():
     plt.close(fig)
 
 
+def fig_two_view():
+    data = load("e22_two_view.json")
+    curve = data["curve"]
+    x = [c["coverage"] for c in curve]
+    fig, ax = plt.subplots(figsize=(3.2, 2.0))
+    ax.plot(x, [c["full"] for c in curve], color=BLUE, marker="o", markersize=3,
+            linewidth=1.1, label="full page")
+    ax.plot(x, [c["crop"] for c in curve], color=ORANGE, marker="s", markersize=3,
+            linewidth=1.1, label="table crop")
+    agree = data["agreement"]
+    ax.plot([agree["coverage"]], [agree["full_precision"]], "o", color=AQUA,
+            markersize=6, markeredgecolor="white", markeredgewidth=1)
+    ax.annotate(f"agreement\n{agree['full_correct']}/{agree['n']}",
+                (agree["coverage"], agree["full_precision"]),
+                textcoords="offset points", xytext=(8, -12), fontsize=6, color=GRAY)
+    ax.set_xlabel("coverage")
+    ax.set_ylabel("precision")
+    ax.set_xlim(0.05, 1.02)
+    ax.set_ylim(0.3, 0.85)
+    ax.legend(frameon=False, loc="upper right")
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig6_two_view.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_law()
     fig_certificate()
     fig_paired()
     fig_interval()
     fig_rowcell_versions()
+    fig_two_view()
     print("wrote figures to", OUT)

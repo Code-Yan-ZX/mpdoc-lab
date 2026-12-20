@@ -505,6 +505,17 @@ supplies the arithmetic. This is AIRA's `R_support` instantiation on the correct
 The learned role model still selects 13/20 exactly and 15/20 tolerantly on clean targets; the
 fix is the correct evidence images, not more role training.
 
+**Two-view verification certificate (E22).** The E21 reader can be run on the full pages and
+on the table crop. When the two answers agree (17/46, 37% coverage), precision is **76.5%**
+[53.3, 94.4] versus 39.1% for always answering; at 50% coverage precision is 65.2%. The
+certificate trades coverage for precision and implements AIRA's verify-before-accept rule:
+disagreement between two evidence views signals insufficiency without knowing the content.
+
+![Two-view certificate](figures/fig6_two_view.png)
+
+*Figure 6. Risk–coverage of the two-view agreement certificate. Exact agreement (green)
+answers 17/46 at 76.5% precision; precision falls as the coverage threshold loosens.*
+
 ![Row-cell benchmark versions](figures/fig5_rowcell_versions.png)
 
 *Figure 5. Natural row-cell accuracy by evidence version. The PMC-PDF POTATR pipeline (7/46)

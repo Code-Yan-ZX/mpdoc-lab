@@ -115,11 +115,16 @@ named values and the operation is computed: **18/46 full page (39.1%, CI [25.5,5
 20/46 with the gold table crop; full page beats the parsed 7/46 by +23.9 points (14/3,
 p=.013) and exceeds the 15/46 gold-cell annotation ceiling. The gold-cell ceiling was
 annotation coverage, not a task limit. Evidence: `e21_analysis.json`,
-`e21_vlm_fullpage.json`, `e21_vlm_crop.json`. T104's 13/46 (28.3%) learned
+`e21_vlm_fullpage.json`, `e21_vlm_crop.json`.
+
+**Two-view certificate.** Running the reader on the full pages and the table crop, the two
+answers agree on 17/46; among agreeing answers precision is 76.5% [53.3,94.4] versus 39.1%
+for always answering. At 50% coverage precision is 65.2%. Evidence: `e22_two_view.json`. T104's 13/46 (28.3%) learned
 transfer is value accuracy through the parsed grid, not selection accuracy: on the 20
 questions with a clean gold operation the learned model selects all roles exactly in 13/20
 (65%) and tolerantly in 15/20 (75%), and with the gold cell interface it reaches the 15/46
-gold-cell ceiling. The interface, not the learned role model, is the bottleneck (E8c/E8d).
+gold-cell ceiling. The earlier interface diagnosis (E8c/E8d) was on the mismatched PMC PDFs; the fix is the
+benchmark's own page images (E21), not more role training.
 
 Paired comparisons with document-clustered intervals: order statistics +.786 [.556, .941]
 (22/0, p<1e-4), financial ratios +.867 [.600, 1.000] (13/0, p=.00024), row-cell +.353
