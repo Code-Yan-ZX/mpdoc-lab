@@ -507,9 +507,14 @@ contact-sheet reader, and a deletion-trained 3B localiser do not beat retrieval 
 localiser reaches 19.1% hit@3 versus 43.6% for the next-3 baseline). These questions are
 mostly semantic: the operation is not a typed numeric program, so `V` is not computable and
 the sound certificate route does not apply. The correct action is retrieval plus a
-sufficiency/abstention rule, not a claim of sound decision value. This is the boundary that
-motivates the typed scope of AIRA; extending decision value to semantic operations is the
-main open problem.
+sufficiency/abstention rule, not a claim of sound decision value. A page-level counterfactual
+on 20 questions makes the identifiability problem concrete: the 3B reader with gold pages is
+correct 8/20, and removing a gold page changes the answer in 16/20 drops, but 14 of those
+changes occur on questions the reader already answered wrong; the one base-correct two-page
+question changed under both drops. Page-level decision value cannot be measured when the base
+reader is unstable; a stronger reader is required. This is the boundary that motivates the
+typed scope of AIRA; extending decision value to semantic operations is the main open
+problem.
 
 ### 5.4 Figures
 

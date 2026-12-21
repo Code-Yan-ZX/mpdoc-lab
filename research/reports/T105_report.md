@@ -1333,6 +1333,31 @@ the image/text interface.
 Command: `python -m src.t105.e44_text_reader --device cuda:0`. Outputs:
 `e44_text_reader.json`, `e44_text_reader_summary.json`.
 
+### E47 — semantic page-level influence (pilot)
+
+E33 tested support/control cell deletion on table images. This pilot asks the same question
+at the page level on 20 MMLongBench-Doc questions with 1–2 annotated gold pages: run the
+reader with all gold pages, with each gold page removed (2-page questions), and with one
+non-gold page added.
+
+| condition | 3B result |
+|---|---|
+| base correctness with gold pages | 8/20 |
+| gold-page removals that change the answer | 16/20 drops |
+| … of those changes on base-correct questions | **2/16** |
+| non-gold page additions that change the answer | 7/20 |
+| … of those changes on base-correct questions | **1/7** |
+
+The raw change rate is high, but it is **confounded by base errors**: 14 of the 16 gold-page
+changes and 6 of the 7 non-gold changes occur on questions the reader already answered
+wrong. The only base-correct two-page question changed its answer under both drops, which is
+the one clean influence observation. The 3B reader's answers are not stable enough to
+measure page-level decision value; a stronger reader is required. An 8B (8-bit) run on the
+same 20 questions is the next test.
+
+Command: `python -m src.t105.e47_semantic_influence --n 20 --device cuda:0`. Outputs:
+`e47_semantic_influence.json`, `e47_semantic_influence_summary.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

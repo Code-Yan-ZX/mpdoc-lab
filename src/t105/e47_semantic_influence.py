@@ -23,7 +23,9 @@ from pathlib import Path
 
 import torch
 from PIL import Image
-from transformers import AutoModelForImageTextToText, AutoProcessor
+from transformers import (
+    AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig,
+)
 
 OUT = Path("research/results/T105")
 PAGES = Path("/home/yzx/doct/artifacts/pagecache/dpi150")
@@ -80,6 +82,7 @@ def main():
     parser.add_argument("--device", type=str, default="cuda:0")
     parser.add_argument("--max-width", type=int, default=900)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--load-bits", type=int, default=0)
     parser.add_argument("--out", type=str, default="e47_semantic_influence")
     args = parser.parse_args()
     samples = json.load(open(SAMPLES))
@@ -97,8 +100,13 @@ def main():
     rng.shuffle(two)
     rng.shuffle(one)
     chosen = two[: args.n // 2] + one[: args.n // 2]
-    model = AutoModelForImageTextToText.from_pretrained(
-        args.model, torch_dtype=torch.bfloat16, device_map=args.device)
+    kwargs = {"torch_dtype": torch.bfloat16, "device_map": args.device}
+    if args.load_bits == 8:
+        kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
+    elif args.load_bits == 4:
+        kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+    model = AutoModelForImageTextToText.from_pretrained(args.model, **kwargs)
     processor = AutoProcessor.from_pretrained(args.model)
 
     def run(pages, question):
