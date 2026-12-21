@@ -545,20 +545,27 @@ answer prompt stays near zero.*
 
 ## 6. Discussion and Limitations
 
-Sensitivity explains how much an answer could change; identifiability explains whether the
-system can act on it. The two are independent: row-cell operations are the least sensitive to
-value loss and the hardest in practice because binding is unidentifiable; sums are sensitive
-and unidentifiable, so only closure or intervals work.
+Sensitivity explains how much an answer could change; **decision value** explains whether a
+particular unobserved artifact can change it from the current state; **identifiability**
+explains whether the system can name that artifact. The three are independent. Order
+statistics are the sharp case: every cell is necessary, but only 3.8% are pivotal, and the
+sound predicate cannot prune top-k; row-cell operations are the least sensitive to value loss
+and the hardest in practice because binding is unidentifiable; sums are pivotal almost
+everywhere and unidentifiable, so only closure or intervals work. This is why the method has
+regime-specific actions rather than one acquisition score.
 
 Limitations. Controlled deletion is cell-level with a perfect executor; natural missingness
 is page-level and parser-corrupted. The natural panel is now larger but uneven: 83 10-K
 questions (49 answered), 30 order-statistic, 46 row-cell and 40 sum questions; the financial
-set is the only one with a full-denominator scale-up, and its precision is 79.6%, not the
-curated 96%. Sound decision value is uninformative for top-2 and sums; cross-column ranking
-is modest (AUC .688), and cell-level necessity selection loses to full-page reading even with
-a perfect reader. The general-reader baselines use a single answer prompt, not a multi-step
-agent; the matched-evidence financial result is 3B, though T104's 8B reader on gold pages is
-also low (9.5%). The evidence-space scaling at ten pages is not significant. The operation
+set is the only one with a full-denominator scale-up; its 79.6% is 96.0% on the
+pre-registered 25 questions and 62.5% on the 24 new ones. Sound decision value is
+uninformative for top-k and sums; cross-column ranking is modest (AUC .688; tie-aware reads
+.335 vs .422 random, with 50%-budget accuracy tied), and cell-level necessity selection loses
+to full-page reading even with a perfect reader. The general-reader baselines use a single
+answer prompt, not a multi-step agent; the matched-evidence financial result is 3B, though
+T104's 8B reader on gold pages is also low (9.5%). Evidence-space scaling is flat to ten
+pages and significant only at 18–26 pages; the threshold is empirical, and the hard-distractor
+arm is mixed. The operation
 router is keyword-based and scoped to numeric questions; the learned router reaches 42%
 held-out (E25), and free-form compilation is 8/21 (T104). The compiler's residual errors are
 role-definition binding, so a binding certificate that abstains on ambiguous roles is the
