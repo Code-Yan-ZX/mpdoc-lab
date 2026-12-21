@@ -338,6 +338,18 @@ Evidence: `e52_hybrid_router.json`; inputs `research/results/T049/judgments.json
 `e51_fin_doclens_style_judge_resolved.jsonl`, `fin_*_gpt6luna.jsonl`. Command: `python -m
 src.t105.e52_hybrid_router`.
 
+## Claim 21 — Constrained compiler layers are learnable
+
+**Claim.** On the 25 T104 financial questions, an 8B text-only selector given the closed
+template library (name + formula) matches the hand regex selection on **23/25 (92.0%)**;
+execution is the deterministic hand compiler (24/25). T104's free-form compiler, which must
+invent the formula and operands, is **8/21 (38.1%)**. Together with E46's 96.6% numeric
+operation router, this shows the constrained compiler layers (operation routing, template
+selection) are learnable; the open problem is unconstrained formula invention.
+
+Evidence: `e54_template_selector.json`. Command: `python -m
+src.t105.e54_template_selector --load-bits 8` (see report for model path).
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

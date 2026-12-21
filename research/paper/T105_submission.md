@@ -641,8 +641,10 @@ pages is 9.5%). Evidence-space scaling is flat to ten
 pages and significant only at 18–26 pages; the threshold is empirical, and the hard-distractor
 arm is mixed. The operation
 router is scoped to numeric questions; a learned document-disjoint router matches the keyword
-rules at 96.6% (E46), so numeric routing is not the bottleneck, while free-form compilation
-is 8/21 (T104) and the full 11-class router reaches 42% held-out (E25). The compiler's residual errors are
+rules at 96.6% (E46), and a closed-list template selector on the 25 financial questions
+matches the hand matcher on 23/25 (92.0%), so constrained routing/selection is learnable;
+free-form formula invention is 8/21 (T104) and the full 11-class router reaches 42% held-out
+(E25). The open compiler problem is unconstrained generation, not template routing. The compiler's residual errors are
 role-definition binding, so a binding certificate that abstains on ambiguous roles is the
 natural next step. General semantic missingness remains a boundary: page-level influence is measurable only when
 the base reader is stable (E49: 8/14 gold-page drops vs 1/12 non-gold additions at 12/28 base

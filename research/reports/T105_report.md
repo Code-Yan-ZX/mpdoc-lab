@@ -1538,6 +1538,27 @@ accuracy 19/58), not the concept, and the sample is now large enough for a signi
 Commands: `python -m src.t105.e53_semantic_large --load-bits 8 --device cuda:0`; judge with
 the standing evaluator. Outputs: `e53_semantic_large*.json`, `e53_semantic_large_judge.jsonl`.
 
+### E54 — closed-list learned template selection
+
+T104's free-form compiler is 8/21 (38.1%): the model must invent the formula and operands.
+This experiment separates template selection from generation: Qwen3-VL-8B (8-bit, text-only)
+is given the closed list of the hand library's templates (name + formula) and must choose
+one per question; execution is the same deterministic grounding/executor.
+
+| compiler layer (25 financial questions) | correct | accuracy |
+|---|---:|---:|
+| hand regex template selection | 25/25 | 1.000 |
+| **learned closed-list template selection, 8B** | **23/25** | **.920** |
+| free-form formula compilation (T104, 9B) | 8/21 | .381 |
+
+The learned selector matches the hand matcher on 23/25; with correct selection the executor
+is the same hand compiler (24/25). The constrained compiler layer is therefore learnable;
+the open problem is **unconstrained formula invention**, not template routing. This is the
+constructive counterpart to E46's 96.6% numeric operation router.
+
+Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
+src.t105.e54_template_selector --load-bits 8`. Outputs: `e54_template_selector*.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
