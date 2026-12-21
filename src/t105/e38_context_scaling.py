@@ -62,11 +62,20 @@ def document_pages(doc):
     return sorted(IMG.glob(f"{doc}/page_*.jpg"))
 
 
-def sample_distractors(doc, targets, k, rng, pool):
+def sample_distractors(doc, targets, k, rng, pool, hard_pages=None):
     target_set = {p.name for p in targets}
-    same = [p for p in document_pages(doc) if p.name not in target_set]
+    if hard_pages:
+        hard = [IMG / doc / f"page_{p}.jpg" for p in hard_pages
+                if (IMG / doc / f"page_{p}.jpg").exists()]
+        hard = [p for p in hard if p.name not in target_set]
+        rng.shuffle(hard)
+        chosen = hard[:k]
+    else:
+        chosen = []
+    same = [p for p in document_pages(doc) if p.name not in target_set
+            and p not in chosen]
     rng.shuffle(same)
-    chosen = same[:k]
+    chosen += same[: max(0, k - len(chosen))]
     if len(chosen) < k:
         others = [p for p in pool if p.parent.name != doc]
         rng.shuffle(others)
@@ -83,6 +92,8 @@ def main():
     parser.add_argument("--max-width", type=int, default=700)
     parser.add_argument("--out", type=str, default="e38_context_scaling")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--hard", action="store_true",
+                        help="sample distractors from the document's table/evidence pages")
     args = parser.parse_args()
     ks = [int(x) for x in args.ks.split(",") if x]
     rows = json.load(open(ROOT / "pubtables_cell_full.json"))
@@ -91,6 +102,16 @@ def main():
     qmap = {json.loads(line)["qid"]: json.loads(line)
             for line in open("/DataDisk2/yzx/doct/artifacts/T104/pubtables_qa_v3/data/test.jsonl")}
     pool = [p for p in IMG.glob("*/page_*.jpg")]
+    hard_pool = {}
+    if args.hard:
+        from collections import defaultdict
+        pages_by_doc = defaultdict(set)
+        for item in qmap.values():
+            for pid in item.get("evidence_pages") or []:
+                match = re.search(r"page_(\d+)$", pid)
+                if match:
+                    pages_by_doc[item["doc_id"]].add(int(match.group(1)))
+        hard_pool = {doc: sorted(pages) for doc, pages in pages_by_doc.items()}
     rng = random.Random(args.seed)
     model = AutoModelForImageTextToText.from_pretrained(
         args.model, torch_dtype=torch.bfloat16, device_map=args.device)
@@ -105,7 +126,9 @@ def main():
         if not targets:
             continue
         for k in ks:
-            distractors = sample_distractors(q["doc_id"], targets, k, rng, pool) if k else []
+            distractors = sample_distractors(
+                q["doc_id"], targets, k, rng, pool,
+                hard_pool.get(q["doc_id"]) if args.hard else None) if k else []
             paths = targets + distractors
             rng.shuffle(paths)
             images = []

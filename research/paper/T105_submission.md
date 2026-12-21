@@ -15,7 +15,7 @@ operation-typed. Support-local operations name their support and are acquisition
 mass-dependent operations are diffuse (`96.5%` of cells are pivotal) and require closure or
 calibrated intervals; order statistics are the sharp case: every cell is necessary, but only
 `3.8%` are pivotal, and a *sound* content-free test cannot prune them—even an oracle column
-bound keeps `86%` of cells for top-2. A content-free support predictor with a perfect reader
+bound keeps `86%` of order-statistic cells (`99–100%` for top-2). A content-free support predictor with a perfect reader
 answers `10/41` row-cell questions, below full-page reading (`18/46`), so per-cell
 "necessary evidence is learnable" does not imply an acquisition decision. Cross-column
 dependencies rank the extremum (AUC `.688`) but cannot certify it. The sensitivity law
@@ -26,7 +26,8 @@ table when binding is the bottleneck, and abstains otherwise. On natural tables,
 question-text router reaches `49/116` (`42.2%`) versus `5/116` (`4.3%`) for the same reader
 without a schema, at lower model cost. On 10-K annual reports, an obligation compiler
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
-the gain is composition, not page selection. Scaling to all 83 10-K questions gives `59%`
+a text-layer reader answers `8/49`, so the gain is composition, not page selection or
+modality. Scaling to all 83 10-K questions gives `59%`
 coverage at `80%` precision, with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
@@ -430,8 +431,12 @@ MinerU column plus exact operation for order/sums—scores **49/116 (42.2%)** ve
 questions (8 companies), a company-independent obligation library answers 49 (59.0%) and
 agrees exactly on 39/49 (79.6%; 40/49 within 4× rounding). On the same 49 questions and
 **exactly the statement pages the compiler used**, the general 3B reader answers 7/49
-(14.3%). The +65-point gap is the typed obligation, question-aware role grounding and
-programmatic composition, not page selection. The ten compiler misses are role-definition
+(14.3%). Giving the reader the **native text layer** of the same pages instead of images
+raises it only to 8/49 (16.3%), so the gap is not modality. The VLM also cannot replace the
+parser for column extraction: asked to list the column values itself, it lists any values on
+6/10 order questions and 3/10 sums and answers 0/10 in both, versus the parser's 21/30 and
+10/40. The +65-point gap is the typed obligation, question-aware role grounding and
+programmatic composition, not page selection or text access. The ten compiler misses are role-definition
 binding (five Costco debt questions whose benchmark definition is not the balance-sheet
 line, two Netflix advertising questions whose statement line is "Marketing", one Amazon DPO
 and one Adobe ROA rounding/average convention, one Costco buyback unit). Scaling exposes the

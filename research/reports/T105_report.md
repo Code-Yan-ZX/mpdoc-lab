@@ -1069,7 +1069,7 @@ extended to K=16 and 24 after the low-dose arm was non-significant.
 | K | images | correct / 46 | accuracy | document-clustered 95% CI | vs K=0 (win/loss; Δ, CI) |
 |---:|---:|---:|---:|---|---|
 | 0 | 2.1 | 16 | .348 | [.196, .514] | — |
-| 2 | 4.1 | 13 | .283 | [.130, .444] | 1/4; −.065 [−.196,.065] |
+| 2 | 4.1 | 13 | .283 | [.130, .444] | 1/4; −.065 [−.175,.021] |
 | 4 | 6.1 | 12 | .261 | [.125, .421] | 2/6; −.087 [−.220,.023] |
 | 8 | 10.1 | 12 | .261 | [.122, .409] | 1/5; −.087 [−.205,.000] |
 | **16** | **18.1** | **8** | **.174** | **[.041, .333]** | **0/8; −.174 [−.294,−.074]** |
@@ -1221,6 +1221,48 @@ router (E25/E26) was worse; a transparent keyword router is sufficient for this 
 scope and is the compiler's open problem for free-form questions.
 
 Command: `python -m src.t105.e42_regime_policy`. Output: `e42_regime_policy.json`.
+
+### E43 — the VLM cannot replace the parser for column extraction
+
+The parser arms use MinerU to extract the column. A fair objection is that the VLM was never
+asked to do the same extraction; E39 asks for the final answer directly. This experiment asks
+the same Qwen2.5-VL-3B to list every numeric value in the question's column; the operation is
+then executed programmatically. Subset: the first 10 order-statistic and first 10 sum
+questions.
+
+| family | n | listed any values | correct after execution |
+|---|---:|---:|---:|
+| order statistics | 10 | 6 | **0** |
+| sums | 10 | 3 | **0** |
+
+The VLM's value lists are incomplete or noisy (e.g., 25 listed values for a column whose
+max−second answer is 4, computed 19); on sums it often lists no values at all. The parser is
+doing real extraction work, not just duplicating the reader. This closes the "the VLM could
+have listed the column itself" objection; the remaining gap is the extraction interface, not
+the operation.
+
+Command: `python -m src.t105.e43_vlm_column --device cuda:1`. Output:
+`e43_vlm_column.json`, `e43_vlm_column_summary.json`.
+
+### E44 — text modality does not explain the financial gain
+
+E41 gave the VLM the compiler's page **images**. The compiler also has the native text layer,
+so a reviewer can ask whether the gain is modality rather than composition. This experiment
+gives the same Qwen2.5-VL-3B the **text layer of the same pages** and the same general
+question.
+
+| pipeline (same 49 questions, same page content) | correct | accuracy |
+|---|---:|---:|
+| obligation compiler | **39** | **.796** |
+| general reader, page images (E41) | 7 | .143 |
+| general reader, native page text | 8 | .163 |
+
+Text access does not close the gap: the compiler still gains +63 points over a text reader
+with the same evidence. The lever is the typed obligation and programmatic composition, not
+the image/text interface.
+
+Command: `python -m src.t105.e44_text_reader --device cuda:0`. Outputs:
+`e44_text_reader.json`, `e44_text_reader_summary.json`.
 
 ### Coverage of the natural families (validity)
 

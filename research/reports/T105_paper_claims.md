@@ -215,11 +215,17 @@ Evidence: `e40_fin_scale.json`. Command: `python -m src.t105.e40_fin_scale`.
 ## Claim 14 — Matched evidence: composition, not acquisition
 
 **Claim.** Giving the general 3B reader exactly the statement pages the compiler used, on
-the same 49 questions, yields 7/49 (14.3%) versus the compiler's 39/49 (79.6%). The +65
-point gap is the typed obligation, question-aware role grounding and programmatic
-composition, not page selection. This is the cleanest natural isolation of the mechanism.
+the same 49 questions, yields 7/49 (14.3%) versus the compiler's 39/49 (79.6%). Giving it
+the **native text layer** of the same pages instead of images yields 8/49 (16.3%), so the
+gap is not modality. The VLM also cannot replace the parser for column extraction: asked to
+list the column itself, it lists any values on 6/10 order and 3/10 sum questions and answers
+0/10 in both, versus the parser's 21/30 and 10/40. The +65 point gap is the typed obligation,
+question-aware role grounding and programmatic composition, not page selection or text
+access.
 
-Evidence: `e41_fin_vlm_summary.json`. Command: `python -m src.t105.e41_fin_vlm
+Evidence: `e41_fin_vlm_summary.json`, `e44_text_reader_summary.json`,
+`e43_vlm_column_summary.json`. Commands: `python -m src.t105.e41_fin_vlm --device cuda:1`;
+`python -m src.t105.e44_text_reader --device cuda:0`; `python -m src.t105.e43_vlm_column
 --device cuda:1`.
 
 ## Claim 15 — A regime-routed policy matches the best arm
