@@ -175,13 +175,16 @@ E35 measurement.
 ## Claim 10 — Cross-column dependencies rank, but do not certify
 
 **Claim.** Hiding the target column and using only the other columns of the same row,
-leave-one-document-out argmax AUC is .688 (position-only .599), and the first pivotal row is
-acquired after 33.5% of rows versus 50% random (top-2: 25.1%). The signal is real and useful
-for ordering, but it cannot prove an unread row is non-pivotal; the oracle rank fraction is
-2.7%.
+leave-one-document-out argmax AUC is .688 (position-only .599); the first pivotal row appears
+at rank fraction 33.5% (top-2: 25.1%). A tie-aware acquisition simulation (E45) gives mean
+reads .335 for argmax (random .422, position .633) and .516 for top-2 (random .638); the
+model is best at every budget, but 50%-budget argmax accuracy ties random (.68). The signal
+is real but modest, and it cannot prove an unread row is non-pivotal; the oracle rank
+fraction is 2.7%.
 
-Evidence: `e36_dependency_value.json` (25 questions / 1,318 rows). Command:
-`python -m src.t105.e36_dependency_value`.
+Evidence: `e36_dependency_value.json`, `e45_order_acquisition.json` (25 questions / 1,318
+rows). Commands: `python -m src.t105.e36_dependency_value`; `python -m
+src.t105.e45_order_acquisition`.
 
 ## Claim 11 — Cell-level necessity selection fails end-to-end
 

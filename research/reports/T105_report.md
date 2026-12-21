@@ -1051,6 +1051,26 @@ is non-pivotal. The residual gap to the oracle (1/n ≈ 2.7%) is large.
 
 Command: `python -m src.t105.e36_dependency_value`. Output: `e36_dependency_value.json`.
 
+**Reads-to-answer (E45).** The rank fraction is not the same as the acquisition benefit:
+multiple rows can tie the maximum, so a random order hits a maximum earlier than the unique-
+positive rank fraction suggests. Simulating acquisition in ranked order, answering with the
+observed maximum (or top-2), gives:
+
+| target | method | mean reads | acc@25% | acc@50% | acc@75% |
+|---|---|---:|---:|---:|---:|
+| argmax | dependency model | **.335** | **.52** | .68 | **.88** |
+| argmax | random | .422 | .48 | .68 | .84 |
+| argmax | position | .633 | .20 | .40 | .56 |
+| top-2 | dependency model | **.516** | **.32** | **.48** | .68 |
+| top-2 | random | .638 | .00 | .40 | .64 |
+| top-2 | position | .777 | .00 | .20 | .40 |
+
+The model is best at every budget, but the gain is modest and the 50%-budget accuracy ties
+random for the max. Cross-column dependency is a useful **ranking** prior, not a certificate;
+the honest claim is "rankable and somewhat cheaper," not "oracle-like."
+
+Command: `python -m src.t105.e45_order_acquisition`. Output: `e45_order_acquisition.json`.
+
 ### E37 — the end-to-end ceiling of content-free necessity selection
 
 E34's per-cell AUC .887 does not answer the decision question. On the 46 natural row-cell

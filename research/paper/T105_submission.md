@@ -276,8 +276,9 @@ it is a property of the operation and the domain.
 **Consequence.** Relevance, necessity and sufficiency are proxies for `V`, and a stop rule
 based on any of them can be wrong. Because sound `V` is uninformative for top-k and sums,
 the practical object is either (i) a ranked `V` under a dependency prior—cross-column
-features give argmax AUC .688 and find the extremum after 33.5% of rows versus 50% random,
-but cannot certify—or (ii) a risk-controlled certificate or conformal interval. This is why
+features give argmax AUC .688; in a tie-aware acquisition simulation the model reads 33.5%
+of rows versus 42.2% for random (50%-budget accuracy ties at .68), so the ranking is useful
+but modest and cannot certify—or (ii) a risk-controlled certificate or conformal interval. This is why
 the regime map in §3.4 has different actions rather than one acquisition score.
 
 ## 4. Method: AIRA
@@ -432,8 +433,10 @@ Every order-statistic cell is necessary; 3.8% are pivotal; an oracle column boun
 only 14% for top-2, and an empirical bound is unsound. `max−min` is the exception: its
 certificate-support is the two extremes, and a column bound prunes to 3.2% with no false
 negatives. Sums are irreducible. Cross-column row features rank the argmax at AUC .688
-(position-only .599) and find it after 33.5% of rows (top-2: 25.1%), but they do not
-certify.
+(position-only .599). In a tie-aware acquisition simulation the model reads 33.5% of rows
+to answer the max (random .422, position .633) and 51.6% for top-2 (random .638); the
+model is best at every budget but the 50%-budget max accuracy ties random (.68), so the
+ranking is useful, not oracle-like, and it does not certify.
 
 The end-to-end consequence is negative for cell-level selection: the E34 content-free
 predictor's top-2 cells, given a **perfect reader**, answer 10/41 row-cell questions
