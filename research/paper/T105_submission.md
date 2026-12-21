@@ -31,9 +31,9 @@ answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49`
 an 8B reader reaches `10/49` and a text-layer reader `8/49`, so the gain is composition, not
 page selection, scale or modality. On the 25 T104 financial questions, a DocLens-style
 sampler/adjudicator on the same pages answers `3/25` (`12.0%`) versus the compiler's
-`24/25` (`96.0%`). A doc+keyword router composing the two systems answers `135/185`
-(`73.0%`) on a mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style
-alone; the oracle router is `73.5%`. An exploratory scale-up to all 83 10-K
+`24/25` (`96.0%`). AIRA-H, a doc+keyword router composing the two systems, answers `135/185` (`73.0%`) on a
+mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style alone; the oracle
+router is `73.5%`. An exploratory scale-up to all 83 10-K
 questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
 on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
@@ -320,7 +320,27 @@ action (expected width reduction / cost).
 
 Outputs: exact with a support certificate; risk-controlled answer at `δ`; conformal interval
 at tolerance `tol`; abstention when binding is not identifiable or no action has positive
-influence. The method's novelty over OCTA is that the acquisition decision is derived from
+influence.
+
+### 4.1 AIRA-H: composition with a general navigator
+
+The typed layer is not a replacement for a general long-document system; it is a router
+target in front of one.
+
+```
+AIRA-H(q, D, O):
+  r ← route(q, D)        # typed if the document/question is a verifiable typed operation
+  if r = typed:  return AIRA_typed(q, D, O)   # compiler / regime arms
+  else:          return Navigator(q, D)       # e.g. DocLens
+```
+
+The router is a document + operation rule (10-K + ratio vocabulary) or the learned numeric
+router (E46). On a mixed 185-question set, AIRA-H answers **135/185 (73.0%)** versus
+**115/185 (62.2%)** for DocLens-style alone; the oracle router is 136/185 (73.5%). The typed
+arm is 24/25 (96.0%) on financial questions versus 3/25 (12.0%) for a DocLens-style
+sampler/adjudicator; the semantic arm is DocLens's 112/160 (70.0%) on general questions. The
+contribution is the composition and the typed decision layer, not a claim that the typed layer
+replaces the navigator. The method's novelty over OCTA is that the acquisition decision is derived from
 the operation algebra and identifiability. The financial obligation library is a domain
 instantiation of the compiler, not the decision rule; the numeric router is learned (E46),
 and free-form compilation remains open.
@@ -529,9 +549,9 @@ mostly semantic: the operation is not a typed numeric program, so `V` is not com
 the sound certificate route does not apply. The correct action is retrieval plus a
 sufficiency/abstention rule, not a claim of sound decision value.
 
-**Hybrid composition.** The two systems are complementary, and the composition is the
-deployment story. On a mixed 185-question set (160 general dev + 25 financial), a doc+keyword
-router (10-K + ratio vocabulary → compiler; everything else → DocLens) answers **135/185
+**AIRA-H on a mixed benchmark.** The two systems are complementary, and the composition is
+the deployment story. On a mixed 185-question set (160 general dev + 25 financial), a
+doc+keyword router (10-K + ratio vocabulary → compiler; everything else → DocLens) answers **135/185
 (73.0%)** versus **115/185 (62.2%)** for DocLens-style alone; the oracle router is 136/185
 (73.5%). The router sends **25/25 financial** questions to the compiler and only **2/160
 general** questions to it; the +10.8-point gain comes from the 21 financial questions the
