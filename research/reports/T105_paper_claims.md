@@ -296,9 +296,10 @@ gpt-6-luna judge.
 **Claim.** On exactly the 160 MMLongBench-Doc dev questions used by T049's adapted DocLens
 (Qwen3.5-9B, standing gpt-6-luna judge), DocLens answers **112/160 (70.0%)**. Our general
 ColPali-top-2/top-4 policy with a 3B reader answers **50/152 (32.9%)**; the agreement gate
-covers 63.2% at 45.8% precision; paired 4 wins / 66 losses, −38.7 pp [−50.0,−31.6]. The 8B
-arm was stopped at 100/160 (shared-GPU throughput) and is not reported. DocLens is the
-stronger general semantic system by a wide margin. The
+covers 63.2% at 45.8% precision; paired 4 wins / 66 losses, −38.7 pp [−50.0,−31.6]. On a
+40-question 8B subset, ours is 19/38 (50.0%) vs DocLens 25/38 (65.8%; −16.7 pp [−32.4, 0]);
+scale narrows but does not close the gap. The full 160-question 8B arm was stopped at
+100/160 (shared-GPU throughput). DocLens is the stronger general semantic system. The
 decision-value layer is therefore **not a general-QA replacement**; its contribution is scoped
 to typed questions (financial 10-K, tables) where the operation and obligation are
 verifiable. On semantic questions the correct action is to defer to DocLens or abstain.

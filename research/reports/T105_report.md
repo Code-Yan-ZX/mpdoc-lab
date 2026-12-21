@@ -1559,6 +1559,27 @@ constructive counterpart to E46's 96.6% numeric operation router.
 Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
 src.t105.e54_template_selector --load-bits 8`. Outputs: `e54_template_selector*.json`.
 
+### E55 — 8B head-to-head on a 40-question subset
+
+The full 160-question 8B arm was too slow on the shared GPU (stopped at 100/160). This
+subset runs the first 40 DocLens formal questions with Qwen3-VL-8B (8-bit), ColPali
+top-2/top-4 and the same judge.
+
+| arm (40-question subset, 38 matched) | correct | accuracy | agreement coverage / precision |
+|---|---:|---:|---|
+| DocLens (T049, 9B) | 25 | .658 | — |
+| our general policy, 8B | **19** | **.500** | .605 / .609 |
+| our general policy, 3B (full 160) | 50 | .329 | .632 / .458 |
+
+Paired delta 8B − DocLens: **−16.7 pp [−32.4, 0]**. Model scale narrows the general-QA gap
+(33% → 50%) but does not close it; DocLens remains the stronger general semantic system. The
+40-question subset is small, so this is a model-scale check, not a replacement for the full
+3B comparison.
+
+Command: `python -m src.t105.e50_doclens_compare --load-bits 8 --limit 40`; judge with the
+standing evaluator; analysis `python -m src.t105.e50_analysis --results
+e55_doclens_8b40.json --judge e55_doclens_8b40_judge.jsonl`. Outputs: `e55_doclens_8b40*`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

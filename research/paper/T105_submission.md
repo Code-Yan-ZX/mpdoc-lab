@@ -544,8 +544,10 @@ architecture: a typed compiler as a router target on top of a strong general nav
 T049's adapted DocLens was run (Qwen3.5-9B, same standing judge), DocLens answers
 **112/160 (70.0%)**. Our general ColPali-top-2/top-4 policy with a 3B reader answers
 **50/152 (32.9%)**; the agreement gate covers 63.2% at 45.8% precision; paired outcomes are
-4 wins / 66 losses (−38.7 pp [−50.0,−31.6]). The 8B arm was stopped at 100/160 because the
-shared GPU throughput fell to ~1 min/question; it is not reported. DocLens is the stronger general semantic system
+4 wins / 66 losses (−38.7 pp [−50.0,−31.6]). A 40-question 8B subset answers
+**19/38 (50.0%)** versus DocLens 25/38 (65.8%; −16.7 pp [−32.4, 0]), so scale narrows but
+does not close the general-QA gap; the full 160-question 8B arm was stopped at 100/160
+because shared-GPU throughput fell to ~1 min/question. DocLens is the stronger general semantic system
 by a wide margin. The decision-value layer is therefore **not a general-QA replacement**; it
 is a typed layer for questions whose operation and obligation are verifiable (financial
 10-K, tables), and on semantic questions the right action is to defer to a system like
