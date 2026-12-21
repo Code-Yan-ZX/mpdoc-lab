@@ -333,7 +333,7 @@ questions), a doc+keyword router (10-K + ratio vocabulary → compiler; else Doc
 2/160 general questions to it; the +10.8-point gain comes from the 21 financial questions the
 semantic arm misses. Caveat: the financial semantic arm is the DocLens-style
 sampler/adjudicator, not the full DocLens (local vLLM/GLIBC blocked a full run), so the gain
-is an upper bound under this proxy.
+is conditional on this proxy.
 
 Evidence: `e52_hybrid_router.json`; inputs `research/results/T049/judgments.jsonl`,
 `e51_fin_doclens_style_judge_resolved.jsonl`, `fin_*_gpt6luna.jsonl`. Command: `python -m

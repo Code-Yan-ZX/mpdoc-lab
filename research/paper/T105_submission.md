@@ -537,7 +537,7 @@ router (10-K + ratio vocabulary → compiler; everything else → DocLens) answe
 general** questions to it; the +10.8-point gain comes from the 21 financial questions the
 semantic arm misses. Caveat: the financial semantic arm is the DocLens-style
 sampler/adjudicator, not the full system (the local vLLM/GLIBC environment blocked a full
-run), so the gain is an upper bound under this proxy. The result still shows the right
+run), so the comparison is conditional on this proxy. The result still shows the right
 architecture: a typed compiler as a router target on top of a strong general navigator.
 
 **Head-to-head with DocLens.** On exactly the 160 MMLongBench-Doc dev questions where

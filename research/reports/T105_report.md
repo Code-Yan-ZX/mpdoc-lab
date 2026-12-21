@@ -1511,7 +1511,7 @@ The gain comes from the 21 financial questions the semantic arm misses.
 
 **Caveat.** The semantic arm on the financial 25 is the DocLens-style sampler/adjudicator
 (E51), not the full DocLens; full DocLens on those questions was blocked by the broken local
-vLLM/GLIBC environment. The hybrid gain is therefore an upper bound under this proxy. Even
+vLLM/GLIBC environment. The hybrid comparison is therefore conditional on this proxy. Even
 so, the composition is the deployment story: a typed compiler as a router target on top of a
 strong general navigator, not a replacement for it.
 

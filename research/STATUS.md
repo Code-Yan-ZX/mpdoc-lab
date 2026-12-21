@@ -6,7 +6,7 @@
 
 **T105 typed 公平对比 E51（2026-12-21）** 在 25 道 T104 金融题上，同一 statement 页、同一 gpt-6-luna，DocLens 式 **4-sample sampler + adjudicator**（Qwen3-VL-8B 8-bit，temperature .7，concise prompt）仅 **3/25（12.0%）**，compiler **24/25（96.0%）**；baseline 的 4 个候选常共享同一错误行/年份（Nike inventory 3.87 vs 3.46；receivables 1.87 vs 12.35），adjudicator 无法修复 grounding。结合 E50（DocLens 通用 QA 112/160 vs 我们 32.9%），结论是**互补**：DocLens 负责语义导航，typed compiler 负责可验证操作，而不是单一系统全面 SOTA。
 
-**T105 hybrid router E52（2026-12-21）** 混合 185 题（160 general + 25 financial）：semantic arm（DocLens 160 + DocLens-style 25）115/185（62.2%）；doc+keyword router（10-K + ratio 词表 → compiler，其余 → DocLens）**135/185（73.0%）**，oracle router 136/185（73.5%）；router 把 25/25 金融题送 compiler、仅 2/160 general 送错。增益 +10.8 pp 来自 semantic arm 漏掉的 21 道金融题。Caveat：金融 semantic arm 是 DocLens-style 而非完整 DocLens（本地 vLLM/GLIBC 限制），故为 proxy 上界；但组合架构成立：typed compiler 作为强通用 navigator 之上的路由目标。
+**T105 hybrid router E52（2026-12-21）** 混合 185 题（160 general + 25 financial）：semantic arm（DocLens 160 + DocLens-style 25）115/185（62.2%）；doc+keyword router（10-K + ratio 词表 → compiler，其余 → DocLens）**135/185（73.0%）**，oracle router 136/185（73.5%）；router 把 25/25 金融题送 compiler、仅 2/160 general 送错。增益 +10.8 pp 来自 semantic arm 漏掉的 21 道金融题。Caveat：金融 semantic arm 是 DocLens-style 而非完整 DocLens（本地 vLLM/GLIBC 限制），故为 proxy 条件下的比较；但组合架构成立：typed compiler 作为强通用 navigator 之上的路由目标。
 
 **T105 learned compiler E54（2026-12-21）** 在 25 道金融题上，8B（8-bit，text-only）给定 40 个 template 的闭集列表选择模板：**23/25（92.0%）** 与手写 regex 选择一致；执行器仍为同一 deterministic compiler（24/25）。对比 T104 free-form compiler **8/21（38.1%）**，说明约束式 compiler 层（operation routing E46 96.6% + template selection 92.0%）可学习，开放问题是**无约束公式发明**，不是模板路由。
 
