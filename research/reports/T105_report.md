@@ -1364,6 +1364,33 @@ src.t105.e47_semantic_influence --n 20 --device cuda:1 --model
 Qwen3-VL-8B-Instruct --load-bits 8 --out e47_semantic_influence_8b`. Outputs:
 `e47_semantic_influence*.json`.
 
+### E48 — semantic page influence on a strong-reader lookup sample
+
+E47's random sample was confounded because the base reader was only 35–40% correct. T104's 12
+dev lookup questions have a strong 8B base (9/12 judged correct on gold pages), so the same
+page counterfactual is cleaner. Base answers come from a same-model 8-bit run; the 8-bit base
+is 8/12 by normalized match (9/12 on the bf16 judge), so the analysis uses normalized
+correctness.
+
+| condition | count |
+|---|---:|
+| base correct (normalized) | 8/12 |
+| gold-page drops that change the answer | 4/7 |
+| … on base-correct questions | **2/5** |
+| non-gold page additions that change the answer | 2/12 |
+| … on base-correct questions | **0/8** |
+
+The direction is the one decision value predicts: removing a gold page changes a
+base-correct answer more often (2/5) than adding a non-gold page (0/8). The sample is small
+and the 2/5 vs 0/8 difference is not significant (Fisher p≈.13), so this is a **pilot**, not
+a headline. It does show that page-level decision value is measurable when the base reader is
+strong enough; E47's failure is a reader-capability boundary, not evidence against the
+concept.
+
+Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
+src.t105.e48_lookup_influence --device cuda:0 --model Qwen3-VL-8B-Instruct --load-bits 8`.
+Outputs: `e48_lookup_influence.json`, `e48_lookup_influence_summary.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

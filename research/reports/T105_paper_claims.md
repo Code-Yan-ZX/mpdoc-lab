@@ -269,6 +269,21 @@ src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; `--ks 16,24 --out
 e38_context_hi`; `--hard --ks 8,16 --out e38_hard`; `python -m src.t105.e38_trend`;
 `python -m src.t105.e38_hard_analysis`.
 
+## Claim 17 — Semantic page influence is a reader-capability boundary
+
+**Claim.** Page-level decision value is measurable on general documents only when the base
+reader is stable. On 20 random MMLongBench questions, the 3B/8B readers are 8/20 and 7/20
+correct; gold-page removal changes the answer 16/20 and 15/20 times, but 14/16 and 13/15 of
+those changes occur on base-wrong questions. On the 12 T104 lookup dev questions with a
+strong 8B base (9/12 judged correct), gold-page removal changes a **base-correct** answer
+2/5 times, while adding a non-gold page changes **0/8**. The direction matches decision value
+(gold pages pivotal, non-gold mostly inert), but the sample is small (Fisher p≈.13); this is
+a pilot, not a headline. The semantic boundary is reader capability, not the concept.
+
+Evidence: `e47_semantic_influence*.json`, `e48_lookup_influence*.json`. Commands:
+`python -m src.t105.e47_semantic_influence --n 20`; `python -m
+src.t105.e48_lookup_influence --load-bits 8` (see report for model paths).
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

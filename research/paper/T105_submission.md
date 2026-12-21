@@ -514,9 +514,13 @@ correct 8/20, and removing a gold page changes the answer in 16/20 drops, but 14
 changes occur on questions the reader already answered wrong; the one base-correct two-page
 question changed under both drops. An 8B reader does not fix this (base 7/20; 13 of its 15
 drop changes are on base-wrong questions). Page-level decision value cannot be measured when
-the base reader is unstable; a stronger reader is required. This is the boundary that motivates the
-typed scope of AIRA; extending decision value to semantic operations is the main open
-problem.
+the base reader is unstable. On the 12 T104 lookup dev questions, where the 8B base is 9/12
+judged correct, the signal appears: removing a gold page changes a base-correct answer 2/5
+times, while adding a non-gold page changes 0/8. The direction matches the typed prediction—
+gold pages are decision-relevant, non-gold pages mostly inert—but the sample is too small for
+a headline. The semantic boundary is therefore **reader capability**, not the concept: a
+strong enough reader makes page-level decision value measurable. Extending decision value to
+semantic operations is the main open problem.
 
 ### 5.4 Figures
 
