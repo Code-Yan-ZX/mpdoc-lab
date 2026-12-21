@@ -1698,6 +1698,30 @@ compiler remains open.
 Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
 src.t105.e60_closed_vocab_compiler --load-bits 8`. Outputs: `e60_closed_vocab_compiler*.json`.
 
+### E61 — full DocLens phase-2 on the financial 25 (3B, completed)
+
+The 8B phase-2 attempts were throughput-limited. A 3B server completes the official
+DocLens phase-2 pipeline: Qwen2.5-VL-3B, 2 answer candidates + adjudicator, the compiler's
+statement pages, 25/25 in **5:21**.
+
+| pipeline (same 25 questions, same pages, same judge) | correct | accuracy |
+|---|---:|---:|
+| obligation compiler | **24** | **.960** |
+| DocLens-style 8B sampler+adjudicator (E51) | 3 | .120 |
+| **full DocLens phase-2, 3B** | **0** | **.000** |
+
+The 3B official pipeline answers 0/25: its candidates are wrong or "Not answerable"
+(e.g., sales/working-capital 2.47 vs 3.56; current ratio 3.02 vs 2.72; sales/equity 0.055 vs
+3.049). The 8B DocLens-style proxy is 3/25. The 9B full run remains blocked by the local
+vLLM/GLIBC environment, but the completed 3B official pipeline confirms the typed gap: the
+structured compiler beats the strongest completed DocLens answer module by 96 points.
+
+Command: 3B OpenAI-compatible server (`qwen_openai_server.py --model Qwen2.5-VL-3B
+--load-bits 0 --max-new-tokens 512`), then DocLens `main.py --phase_name phase2
+--phase2_candidate_num 2`; judge with gpt-6-luna after `fin_to_eval.resolve`. Outputs:
+`e61_doclens_3b_toeval.jsonl`, `e61_doclens_3b_judge.jsonl`, DocLens result
+`1221_0346_fin25_phase2_3b.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

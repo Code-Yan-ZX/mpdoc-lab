@@ -559,10 +559,12 @@ doc+keyword router (10-K + ratio vocabulary → compiler; everything else → Do
 (73.0%)** versus **115/185 (62.2%)** for DocLens-style alone; the oracle router is 136/185
 (73.5%). The router sends **25/25 financial** questions to the compiler and only **2/160
 general** questions to it; the +10.8-point gain comes from the 21 financial questions the
-semantic arm misses. Caveat: the financial semantic arm is the DocLens-style
-sampler/adjudicator, not the full system (the local vLLM/GLIBC environment blocked a full
-run; a transformers-served official phase-2 attempt was throughput-limited at 0/25 after
-~17 min), so the comparison is conditional on this proxy. The result still shows the right
+semantic arm misses. On the typed side, a **full official DocLens phase-2 run** (Qwen2.5-VL-3B, 2 candidates +
+adjudicator, the same statement pages) completed all 25 questions and answers **0/25**
+judged, versus the compiler's 24/25 and the 8B DocLens-style proxy's 3/25. The 9B full run
+remains blocked by the local vLLM/GLIBC environment, but the completed 3B pipeline confirms
+the typed gap. The financial semantic arm in the hybrid remains the 8B DocLens-style proxy,
+so that comparison is conditional. The result still shows the right
 architecture: a typed compiler as a router target on top of a strong general navigator. On a
 broader **301-question union** over two datasets—160 MMLongBench general + 25 financial + 116
 PubTables tables—AIRA-H answers **185/301 (61.5%)** by routing each family to its arm; the

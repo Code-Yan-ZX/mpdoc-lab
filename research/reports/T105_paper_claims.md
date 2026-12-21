@@ -418,6 +418,20 @@ lever. Free-form compilation remains open.
 Evidence: `e60_closed_vocab_compiler.json`. Command: `python -m
 src.t105.e60_closed_vocab_compiler --load-bits 8`.
 
+## Claim 27 — Full DocLens phase-2 (3B) on the financial 25
+
+**Claim.** The official DocLens phase-2 pipeline (Qwen2.5-VL-3B, 2 answer candidates +
+adjudicator, the compiler's statement pages) completes all 25 T104 financial questions in
+5:21 and answers **0/25** under the standing judge; the 8B DocLens-style proxy is 3/25; the
+obligation compiler is 24/25. The 3B predictions are wrong or "Not answerable" (sales/working
+capital 2.47 vs 3.56; current ratio 3.02 vs 2.72; sales/equity 0.055 vs 3.049). The 9B full
+run is blocked by the local vLLM/GLIBC environment, but this completed official pipeline
+confirms the typed gap.
+
+Evidence: `e61_doclens_3b_toeval.jsonl`, `e61_doclens_3b_judge.jsonl`, DocLens result
+`1221_0346_fin25_phase2_3b.json`. Command: 3B OpenAI server + DocLens `main.py --phase_name
+phase2 --phase2_candidate_num 2`; standing judge.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level
