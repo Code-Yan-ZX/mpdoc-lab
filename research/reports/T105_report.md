@@ -1606,6 +1606,29 @@ of the decision-value account.
 Command: `python -m src.t105.e56_page_influence_predictor`. Output:
 `e56_page_influence_predictor.json`.
 
+### E57 — cheap VLM preview vs relevance for unread pages
+
+E56 used feature-based prediction; this experiment gives the VLM a **300-px preview** of one
+candidate unread page plus the provisional answer and asks whether the page could change the
+answer. Labels are the E49/E53 add-page counterfactuals (the non-gold page was added to the
+gold pages; did the answer change?).
+
+| predictor (54 add-page counterfactuals) | AUC |
+|---|---:|
+| VLM preview + provisional answer (8B) | **.552** |
+| ColPali rank alone | **.616** |
+| actual change rate / predicted change rate | .259 / .093 |
+
+The preview judgment is **worse than relevance** and conservative: it predicts change on only
+9.3% of pages while 25.9% actually change the answer. At this scale, the model cannot judge
+semantic page influence before reading better than a retrieval rank. This is the semantic
+counterpart of the typed result: in typed questions decision value is computable and sparse;
+in semantic questions the cheap pre-read signal is not there, and relevance is the best
+available proxy.
+
+Command: `python -m src.t105.e57_page_preview --load-bits 8 --width 300`. Output:
+`e57_page_preview.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

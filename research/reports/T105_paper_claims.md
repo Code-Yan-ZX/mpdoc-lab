@@ -364,6 +364,20 @@ This is the semantic boundary of the account.
 Evidence: `e56_page_influence_predictor.json`; inputs `e49_lookup_large.json`,
 `e53_semantic_large.json`. Command: `python -m src.t105.e56_page_influence_predictor`.
 
+## Claim 23 — A cheap page preview does not beat relevance before reading
+
+**Claim.** Given a 300-px preview of an unread page and the provisional answer, Qwen3-VL-8B
+predicts whether the page will change the answer at AUC **.552** on 54 add-page
+counterfactuals, below ColPali rank **.616**; it predicts change on 9.3% of pages while
+25.9% change the answer. At this scale, semantic page-level decision value is **not
+identifiable before reading** better than relevance. This is the semantic counterpart of
+the typed result: typed decision value is computable and sparse; semantic influence is not,
+and relevance is the best available proxy.
+
+Evidence: `e57_page_preview.json`; inputs `e49_lookup_large.json`,
+`e53_semantic_large.json`. Command: `python -m src.t105.e57_page_preview --load-bits 8
+--width 300`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level
