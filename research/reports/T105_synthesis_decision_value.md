@@ -52,8 +52,9 @@ per question versus 1.0 3B call.
 **Financial 10-K (E40/E41/E43/E44).** On all 83 questions, the obligation compiler answers
 49 (59.0%): **24/25 (96.0%) on the pre-registered T104 questions and 15/24 (62.5%) on the 24
 new ones**. On the same 49 answered questions and exactly the compiler's statement pages, the
-image VLM answers 7/49 (14.3%), the native-text VLM 8/49 (16.3%), and the VLM asked to list
-the column itself answers 0/10 order and 0/10 sum. The +65-point gap is composition
+3B image VLM answers 7/49 (14.3%), the 8B image VLM 10/49 (20.4%), the 3B native-text VLM
+8/49 (16.3%), and the VLM asked to list the column itself answers 0/10 order and 0/10 sum.
+The gap is neither model scale nor modality. The +65-point gap is composition
 (typed obligation + question-aware grounding + programmatic execution), not acquisition or
 modality. The ten compiler misses are role-definition binding (Costco debt definitions,
 Netflix advertising vs Marketing, rounding/average conventions).
@@ -80,8 +81,14 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 5. The matched-evidence composition result: +65 pp over image/text readers on identical
    pages, with the VLM unable to list the column.
 6. The evidence-space threshold between 10 and 18 unrelated pages.
-7. Negative boundaries: cell-level necessity selection loses to full-page reading; learned
-   operation routers are weak; general semantic missingness remains retrieval-limited.
+7. Negative boundaries: cell-level necessity selection loses to full-page reading; the full
+   11-class operation router is weak (the in-scope numeric router is learnable, E46); general
+   semantic missingness remains retrieval-limited.
+8. Semantic page-level influence is measurable only with a stable base reader: on 20 random
+   MMLongBench questions the 3B/8B base is 8/20 and 7/20 and most "changes" occur on
+   base-wrong answers (E47); on 12 lookup dev questions with a 9/12 8B base, gold-page
+   removal changes a base-correct answer 2/5 times while non-gold addition changes 0/8
+   (E48, pilot, Fisher p≈.13).
 
 ## What is not established / next
 
@@ -91,8 +98,9 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
   (T104 8/21; E25/E26 negative at the full 11-class scale); T104's synthetic role model
   remains the best learned component (89.2% in-distribution, 75% natural selection).
 - **Semantic decision value.** For general MMLongBench questions the operation is not a typed
-  numeric program; `V` is not computable. A semantic analogue (answer-set stability under
-  evidence perturbation) is untested at scale.
+  numeric program; `V` is not computable. E47/E48 are a reader-capability pilot; a larger
+  strong-reader lookup sample (30–40 questions, judged base answers) is the next test to turn
+  the 2/5 vs 0/8 signal into a significant result.
 - **Hard-distractor mechanism.** The mixed K=8/16 result suggests related pages carry useful
   context. A controlled experiment that separates “related and useful” from “related and
   distracting” would refine the threshold.
