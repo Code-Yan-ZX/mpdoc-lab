@@ -273,11 +273,11 @@ words (3,840 vs 60,704). The value is in **whether** to read, not **which** page
 **Negative for the stated hypothesis.** At equal one-page budget, interpretation-
 discriminating page selection does not beat the strongest relevance retrieval, adjacent
 reading, random reading or structured execution on either blind domain. It ties the deployed
-financial compiler (8/25) and the relevance/adjacent/random page arms (7/25 vs 7/25); the
-point estimates are +1/25 (financial, p=1.0, CI includes 0) and +1/112 (tables, p=1.0, CI
-includes 0) over the restricted baselines. The only larger signal (the T092 certificate,
-+3/112) comes from the read/stop decision and a much smaller read rate, not from page
-selection.
+financial compiler (8/25) and is only +1 over the relevance/adjacent/random arms (7/25); on
+tables it is exactly equal to those arms (106/112). The point estimates are +1/25
+(financial, p=1.0, CI includes 0) and +1/112 (tables, p=1.0, CI includes 0) over the
+restricted baselines. The only larger signal (the T092 certificate, +3/112) comes from the
+read/stop decision and a much smaller read rate, not from page selection.
 
 The residual causes are:
 
