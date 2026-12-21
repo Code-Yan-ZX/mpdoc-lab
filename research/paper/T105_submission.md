@@ -32,8 +32,9 @@ an 8B reader reaches `10/49` and a text-layer reader `8/49`, so the gain is comp
 page selection, scale or modality. On the 25 T104 financial questions, a DocLens-style
 sampler/adjudicator on the same pages answers `3/25` (`12.0%`) versus the compiler's
 `24/25` (`96.0%`). AIRA-H, a doc+keyword router composing the two systems, answers `135/185` (`73.0%`) on a
-mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style alone; the oracle
-router is `73.5%`. On the semantic arm, a leave-one-document-out certificate over
+mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style alone, and
+`185/301` (`61.5%`) on a three-family, two-dataset union versus `120/301` (`39.9%`) for the
+best single-system union; the oracle router is `73.5%` on the 185 set. On the semantic arm, a leave-one-document-out certificate over
 cross-system agreement and question group raises precision to `87.1%` at 20% coverage and
 `77.6%` at 50%, versus `73.2%` for always-DocLens on the 153 matched dev questions—a modest
 selective option, not a general-QA win. An exploratory scale-up to all 83 10-K
@@ -562,7 +563,12 @@ semantic arm misses. Caveat: the financial semantic arm is the DocLens-style
 sampler/adjudicator, not the full system (the local vLLM/GLIBC environment blocked a full
 run; a transformers-served official phase-2 attempt was throughput-limited at 0/25 after
 ~17 min), so the comparison is conditional on this proxy. The result still shows the right
-architecture: a typed compiler as a router target on top of a strong general navigator.
+architecture: a typed compiler as a router target on top of a strong general navigator. On a
+broader **301-question union** over two datasets—160 MMLongBench general + 25 financial + 116
+PubTables tables—AIRA-H answers **185/301 (61.5%)** by routing each family to its arm; the
+best single-system union answers 120/301 (39.9%). Each baseline is undefined on at least one
+family and is scored 0 there, so this is a coverage/composition result, not a like-for-like
+SOTA across families; the per-family head-to-heads are the fair comparisons.
 
 **Head-to-head with DocLens.** On exactly the 160 MMLongBench-Doc dev questions where
 T049's adapted DocLens was run (Qwen3.5-9B, same standing judge), DocLens answers

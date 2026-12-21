@@ -390,6 +390,20 @@ a risk–coverage option, but it does not close the general-QA gap.
 Evidence: `e58_selective_doclens.json`; inputs T049 DocLens judgments and
 `e50_doclens_compare_3b.json`. Command: `python -m src.t105.e58_selective_doclens`.
 
+## Claim 25 — AIRA-H covers three families / two datasets
+
+**Claim.** On a 301-question union (160 MMLongBench general + 25 financial 10-K + 116
+PubTables tables), AIRA-H routes each family to its arm and answers **185/301 (61.5%)**;
+the best single-system union answers **120/301 (39.9%)**, the general reader 55/301 (18.3%),
+and typed-only 73/301 (24.3%). Each baseline is undefined on at least one family and is
+scored 0 there, so this is a coverage/composition result, not a like-for-like SOTA; the
+per-family head-to-heads (70% general DocLens, 96% compiler, 42.2% regime) are the fair
+comparisons. AIRA-H is the only system that covers all three families.
+
+Evidence: `e59_three_family.json`; inputs T049 judgments, T104 financial judges,
+`e42_regime_policy.json`, `e39_general_reader.json`. Command: `python -m
+src.t105.e59_three_family`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

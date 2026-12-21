@@ -1652,6 +1652,29 @@ instead of always answering.
 
 Command: `python -m src.t105.e58_selective_doclens`. Output: `e58_selective_doclens.json`.
 
+### E59 — AIRA-H across three families (301 questions, two datasets)
+
+The mixed 185-question set is extended with the 116 PubTables-QA table questions, routed to
+the regime policy. The union is 301 questions over two datasets and three families.
+
+| family | n | arm | correct | accuracy |
+|---|---:|---|---:|---:|
+| MMLongBench general dev | 160 | DocLens | 112 | .700 |
+| MMLongBench financial 10-K | 25 | compiler | 24 | .960 |
+| PubTables-QA tables | 116 | regime policy | 49 | .422 |
+| **AIRA-H union** | **301** | routed | **185** | **.615** |
+| best single-system union | 301 | DocLens-style + general reader | 120 | .399 |
+| general reader all | 301 | — | 55 | .183 |
+| typed-only | 301 | — | 73 | .243 |
+
+Each baseline is undefined on at least one family and is scored 0 there; the per-family rows
+are the fair comparisons. AIRA-H is the only system that covers all three families, and the
+union result (61.5% vs 39.9% for the best single-system union) is a coverage/composition
+result, not a like-for-like SOTA across families. The 185-question subset and the per-family
+head-to-heads remain the primary evidence.
+
+Command: `python -m src.t105.e59_three_family`. Output: `e59_three_family.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
