@@ -93,6 +93,26 @@ robust to distractors at this scale and the evidence-space boundary is not demon
 - If E36's dependency signal is weak, the "evidence dependencies" route is demoted to a
   negative boundary; the method relies on typed support and closure/interval instead.
 
+## Results (2026-12-20)
+
+| experiment | result | gate |
+|---|---|---|
+| E35 sound decision value | order stats: 3.8% pivotal but 100% acquired without a bound; oracle bound prunes 14%; max−min prunes to 3.2% with a column bound; sums 96.5% pivotal, nothing prunes | HDV2 supported |
+| E36 cross-column dependency | argmax AUC .688 (position .599); first pivotal row after 33.5% of rows vs 50% random | HDV3 weakly supported |
+| E37 necessity selection ceiling | top-2 + perfect reader 10/41 (.244) < full-page 18/46 (.391); oracle-pool 12/41 | HDV4 supported |
+| E38 evidence-space scaling | 34.8% (K=0) → 26.1% (K=8); CIs overlap, McNemar p=.219 | HDV5 **not supported at 8 pages** |
+| E39 general reader | row-cell 4/46, order 1/30, sum 0/40 with the same 3B and pages | schema/executor is the lever |
+| E40 financial scale | 49/83 coverage, 39/49 exact (79.6%); errors are binding/definition, not arithmetic | scale boundary |
+| E41 matched-evidence financial | compiler 39/49 (.796) vs VLM on the same pages 7/49 (.143) | composition, not acquisition |
+
+The surviving claim is narrower and sharper than HDV1–HDV5 as first stated: **decision
+value is operation-typed, and the only regimes where it is soundly identifiable are
+support-local and closed mass (with a real domain bound); order statistics are rankable but
+not certifiable, and binding-limited operations are limited by role grounding, not value
+acquisition.** E38's null means the evidence-space law is not established for table QA up
+to 10 pages; the long-document case must be argued from the financial 10-K result (E40/E41)
+or tested at a larger scale.
+
 ## Novelty position after the scan
 
 Prior work decides *whether context is sufficient* (Sufficient Context, ICLR 2025; MARDoc;

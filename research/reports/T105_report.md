@@ -1060,6 +1060,125 @@ Commands: `python -m src.t105.e37_selection_ceiling`; `python -m
 src.t105.e34_necessary_cells`. Outputs: `e37_selection_ceiling.json`,
 `e34_necessary_cells.json`.
 
+### E38 — evidence-space scaling: a directional but non-significant drop
+
+The same 46 row-cell questions, the same Qwen2.5-VL-3B, the same prompt, and K same-document
+distractor pages (shuffled with the evidence pages). The targeted arm is K=0.
+
+| K | images | correct / 46 | accuracy | document-clustered 95% CI | vs K=0 (win/loss, McNemar p) |
+|---:|---:|---:|---:|---|---|
+| 0 | 2.1 | 16 | .348 | [.196, .514] | — |
+| 2 | 4.1 | 13 | .283 | [.130, .444] | 1/4, p=.375 |
+| 4 | 6.1 | 12 | .261 | [.125, .421] | 2/6, p=.289 |
+| 8 | 10.1 | 12 | .261 | [.122, .409] | 1/5, p=.219 |
+
+Adding up to 8 distractor pages reduces accuracy by 8.7 points and the paired direction is
+negative (1 win / 5 losses at K=8), but the document-clustered CIs overlap and the paired
+test is not significant. The pre-registered gate (≥10-point drop with non-overlapping CIs)
+is **not met**. At this evidence-space scale the 3B reader is relatively robust to
+same-document distractors, so targeted reading's advantage over reading the pages is not
+yet demonstrated. A higher-dose run (K=16, 24) is reported below.
+
+Command: `python -m src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; analysis
+`python -m src.t105.e38_analysis`. Outputs: `e38_context_scaling.json`,
+`e38_analysis.json`.
+
+### E39 — the general reader baseline: schema and execution are the lever
+
+The regime-specific arms in E21/E29/E30 give the reader a schema (extract two named values)
+or a parser (select the column, execute the operation). This experiment gives the **same
+Qwen2.5-VL-3B, the same page images, and a general answer prompt** on all three families;
+the model must locate the evidence and do the arithmetic itself.
+
+| family | n | general reader | schema/parser arm | gain |
+|---|---:|---:|---:|---:|
+| row-cell | 46 | **4** (.087) | 18 (E21 schema, .391) | +30.4 pp |
+| order statistics | 30 | **1** (.033) | 21 (MinerU, .700) | +66.7 pp |
+| simple sums | 40 | **0** (.000) | 10 (MinerU, .250) | +25.0 pp |
+
+Removing the operation schema and the programmatic executor drops the same reader by 25–67
+points. The model cannot reliably locate and execute multi-cell arithmetic from a general
+prompt; the schema/obligation plus the executor is the lever, not the reader. This is the
+natural analogue of E27's negative result (giving the learned schema to the VLM did not
+help): what matters is the **typed operation and its execution**, not a hint about roles.
+
+Caveat: this baseline is the "read everything and answer" policy, not a tool-using agent
+with a scratchpad. A stronger agentic baseline is future work; the comparison isolates the
+schema/executor contribution at fixed model and evidence.
+
+Command: `python -m src.t105.e39_general_reader --families rowcell,order,sum`. Output:
+`e39_general_reader.json`, `e39_general_reader_summary.json`.
+
+### E40 — scaling the obligation compiler to the full 10-K set
+
+T104's financial result is 25 questions on 8 companies. MMLongBench-Doc contains **83**
+questions on the same 8 10-K documents. The obligation library was extended with
+company-independent common obligations (line-item lookups; working-capital amount distinct
+from the sales ratio; ROA alias; interest coverage; debt/EBITDA; debt/assets;
+long-term-debt/liabilities; current-liabilities/liabilities; capex/revenue; operating margin
+before depreciation; DPO; cash conversion cycle), and role grounding was made
+question-aware with multiset token coverage. No per-question formula was added.
+
+| status | n |
+|---|---:|
+| answered | **49 / 83 (59.0%)** |
+| no template | 27 |
+| null operand | 3 |
+| unmatched role | 3 |
+| eval error | 1 |
+
+Numeric agreement on the 49 answered questions (deterministic unit- and rounding-aware
+scoring, not judge-scored): **39/49 exact (79.6%)**, 40/49 within 4× the requested rounding
+(81.6%). Per company: Nike 9/9, Best Buy 10/11, Amazon 5/6, Activision 2/2, 3M 1/1, Adobe
+1/2, Netflix 4/6, Costco 6/12.
+
+Error taxonomy (the 10 misses):
+
+- **5 Costco debt questions**: the benchmark's "long-term debt" (10,314) includes the
+  current portion and debt not on the balance sheet; the balance sheet reports 6,692
+  excluding current plus 799 current. "Total debt" (11,407) is likewise not the balance-sheet
+  sum. This is a benchmark-definition mismatch, not an arithmetic error.
+- **2 Netflix advertising questions**: the income statement line is "Marketing" (824,092
+  thousand); the gold answer (714.3) uses a different advertising definition. The role
+  binding is unambiguous but the benchmark's definition is not the statement label.
+- **1 Amazon DPO** (97.70 vs 97.75) and **1 Adobe ROA** (0.0537 vs 0.053): rounding/average
+  convention; the formula is structurally correct.
+- **1 Costco buyback** (496 vs 495): a one-unit definitional difference in the repurchase
+  line.
+
+Scaling therefore exposes **binding/definition ambiguity, not value or arithmetic**. The
+T104 96% was a curated 25-question subset; the full 10-K set gives 59% coverage at 80%
+precision, and the residual is exactly the `R_bind` regime. A binding certificate that
+abstains when the question's role definition does not match a unique statement line is the
+natural next step; it would trade coverage for precision.
+
+Command: `python -m src.t105.e40_fin_scale`. Output: `e40_fin_scale.json`.
+
+### E41 — matched-evidence comparison: compiler vs general VLM reader
+
+E40's compiler and a general VLM reader can differ for two reasons: they read different
+pages, or the compiler composes the answer differently. This experiment removes the first:
+the Qwen2.5-VL-3B reader sees **exactly the statement pages the compiler used**, with the
+same question and a general answer prompt.
+
+| pipeline (same 49 questions, same pages) | correct | accuracy |
+|---|---:|---:|
+| obligation compiler | **39** | **.796** |
+| general VLM reader, 3B | 7 | .143 |
+| general VLM reader, near (±4× rounding) | 8 | .163 |
+
+On identical evidence, the compiler's gain is +65 points. The advantage is therefore the
+typed obligation, question-aware role grounding and programmatic composition, **not page
+acquisition**. The VLM sees the right statement and still fails to select the operand and
+execute the formula. This is the cleanest natural evidence for the mechanism: the lever is
+the operation schema, not more context or a better retriever.
+
+Caveat: the reader is 3B. T104's 8B reader on gold pages was 2/21 (9.5%), so the gap is not
+a small-model artifact, but a same-8B matched-evidence run is the remaining check.
+
+Command: `python -m src.t105.e41_fin_vlm --device cuda:1`. Outputs: `e41_fin_vlm.json`,
+`e41_fin_vlm_summary.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
