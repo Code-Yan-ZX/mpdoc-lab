@@ -28,8 +28,8 @@ table when binding is the bottleneck, and abstains otherwise. On natural tables,
 question-text router reaches `49/116` (`42.2%`) versus `5/116` (`4.3%`) for the same reader
 without a schema, with fewer 3B calls per question. On 10-K annual reports, an obligation compiler
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
-a text-layer reader answers `8/49`, so the gain is composition, not page selection or
-modality. An exploratory scale-up to all 83 10-K
+an 8B reader reaches `10/49` and a text-layer reader `8/49`, so the gain is composition, not
+page selection, scale or modality. An exploratory scale-up to all 83 10-K
 questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
 on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
@@ -472,12 +472,13 @@ agrees exactly on 39/49 (79.6%; 40/49 within 4× rounding). The split is diagnos
 questions**; the confirmatory subset replicates and the new questions expose the binding
 boundary. On the same 49 questions and
 **exactly the statement pages the compiler used**, the general 3B reader answers 7/49
-(14.3%). Giving the reader the **native text layer** of the same pages instead of images
-raises it only to 8/49 (16.3%), so the gap is not modality. The VLM also cannot replace the
+(14.3%) and an 8B reader answers 10/49 (20.4%). Giving the reader the **native text layer**
+of the same pages instead of images raises the 3B reader only to 8/49 (16.3%), so the gap is
+neither model scale nor modality. The VLM also cannot replace the
 parser for column extraction: asked to list the column values itself, it lists any values on
 6/10 order questions and 3/10 sums and answers 0/10 in both, versus the parser's 21/30 and
-10/40. The +65-point gap is the typed obligation, question-aware role grounding and
-programmatic composition, not page selection or text access. The ten compiler misses are role-definition
+10/40. The +65-point 3B gap and +59-point 8B gap are the typed obligation, question-aware role
+grounding and programmatic composition, not page selection, scale or text access. The ten compiler misses are role-definition
 binding (five Costco debt questions whose benchmark definition is not the balance-sheet
 line, two Netflix advertising questions whose statement line is "Marketing", one Amazon DPO
 and one Adobe ROA rounding/average convention, one Costco buyback unit). Scaling exposes the
@@ -511,8 +512,9 @@ sufficiency/abstention rule, not a claim of sound decision value. A page-level c
 on 20 questions makes the identifiability problem concrete: the 3B reader with gold pages is
 correct 8/20, and removing a gold page changes the answer in 16/20 drops, but 14 of those
 changes occur on questions the reader already answered wrong; the one base-correct two-page
-question changed under both drops. Page-level decision value cannot be measured when the base
-reader is unstable; a stronger reader is required. This is the boundary that motivates the
+question changed under both drops. An 8B reader does not fix this (base 7/20; 13 of its 15
+drop changes are on base-wrong questions). Page-level decision value cannot be measured when
+the base reader is unstable; a stronger reader is required. This is the boundary that motivates the
 typed scope of AIRA; extending decision value to semantic operations is the main open
 problem.
 
@@ -585,8 +587,9 @@ pre-registered 25 questions and 62.5% on the 24 new ones. Sound decision value i
 uninformative for top-k and sums; cross-column ranking is modest (AUC .688; tie-aware reads
 .335 vs .422 random, with 50%-budget accuracy tied), and cell-level necessity selection loses
 to full-page reading even with a perfect reader. The general-reader baselines use a single
-answer prompt, not a multi-step agent; the matched-evidence financial result is 3B, though
-T104's 8B reader on gold pages is also low (9.5%). Evidence-space scaling is flat to ten
+answer prompt, not a multi-step agent; the matched-evidence financial result is 3B and
+8B (the 8B reader reaches only 10/49 on the compiler's pages, and T104's 8B reader on gold
+pages is 9.5%). Evidence-space scaling is flat to ten
 pages and significant only at 18–26 pages; the threshold is empirical, and the hard-distractor
 arm is mixed. The operation
 router is scoped to numeric questions; a learned document-disjoint router matches the keyword

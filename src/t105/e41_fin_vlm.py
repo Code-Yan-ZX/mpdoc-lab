@@ -23,7 +23,9 @@ from pathlib import Path
 
 import torch
 from PIL import Image
-from transformers import AutoModelForImageTextToText, AutoProcessor
+from transformers import (
+    AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig,
+)
 
 sys.path.insert(0, ".")
 from src.t105.e40_fin_scale import agrees, run_case  # noqa: E402
@@ -60,14 +62,20 @@ def main():
     parser.add_argument("--device", type=str, default="cuda:1")
     parser.add_argument("--max-width", type=int, default=900)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--load-bits", type=int, default=0)
     parser.add_argument("--out", type=str, default="e41_fin_vlm")
     args = parser.parse_args()
     rows = json.load(open(OUT / "e40_fin_scale.json"))["rows"]
     rows = [r for r in rows if r["status"] == "ok"]
     if args.limit:
         rows = rows[: args.limit]
-    model = AutoModelForImageTextToText.from_pretrained(
-        args.model, torch_dtype=torch.bfloat16, device_map=args.device)
+    kwargs = {"torch_dtype": torch.bfloat16, "device_map": args.device}
+    if args.load_bits == 8:
+        kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
+    elif args.load_bits == 4:
+        kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+    model = AutoModelForImageTextToText.from_pretrained(args.model, **kwargs)
     processor = AutoProcessor.from_pretrained(args.model)
     out = []
     started = time.time()

@@ -1240,9 +1240,11 @@ same question and a general answer prompt.
 |---|---:|---:|
 | obligation compiler | **39** | **.796** |
 | general VLM reader, 3B | 7 | .143 |
-| general VLM reader, near (±4× rounding) | 8 | .163 |
+| general VLM reader, 8B (8-bit) | 10 | .204 |
+| general VLM reader, 8B near (±4× rounding) | 12 | .245 |
 
-On identical evidence, the compiler's gain is +65 points. The advantage is therefore the
+On identical evidence, the compiler's gain is +65 points over 3B and +59 over 8B; the gap is
+not a small-model artifact. The advantage is therefore the
 typed obligation, question-aware role grounding and programmatic composition, **not page
 acquisition**. The VLM sees the right statement and still fails to select the operand and
 execute the formula. This is the cleanest natural evidence for the mechanism: the lever is
@@ -1340,23 +1342,27 @@ at the page level on 20 MMLongBench-Doc questions with 1–2 annotated gold page
 reader with all gold pages, with each gold page removed (2-page questions), and with one
 non-gold page added.
 
-| condition | 3B result |
-|---|---|
-| base correctness with gold pages | 8/20 |
-| gold-page removals that change the answer | 16/20 drops |
-| … of those changes on base-correct questions | **2/16** |
-| non-gold page additions that change the answer | 7/20 |
-| … of those changes on base-correct questions | **1/7** |
+| condition | 3B | 8B (8-bit) |
+|---|---:|---:|
+| base correctness with gold pages | 8/20 | 7/20 |
+| gold-page removals that change the answer | 16/20 drops | 15/20 drops |
+| … of those changes on base-correct questions | **2/16** | **2/15** |
+| non-gold page additions that change the answer | 7/20 | 6/20 |
+| … of those changes on base-correct questions | **1/7** | **0/6** |
 
 The raw change rate is high, but it is **confounded by base errors**: 14 of the 16 gold-page
 changes and 6 of the 7 non-gold changes occur on questions the reader already answered
 wrong. The only base-correct two-page question changed its answer under both drops, which is
-the one clean influence observation. The 3B reader's answers are not stable enough to
-measure page-level decision value; a stronger reader is required. An 8B (8-bit) run on the
-same 20 questions is the next test.
+the one clean influence observation. The 8B reader does not fix this: base accuracy is 7/20,
+and 13 of its 15 gold-page changes are on base-wrong questions. The semantic pilot therefore
+does not establish page-level decision value with either reader; the base answer is too
+unstable. An easier/easier-evidence sample or a substantially stronger reader is required.
 
-Command: `python -m src.t105.e47_semantic_influence --n 20 --device cuda:0`. Outputs:
-`e47_semantic_influence.json`, `e47_semantic_influence_summary.json`.
+Commands: `python -m src.t105.e47_semantic_influence --n 20 --device cuda:0`; 8B:
+`PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
+src.t105.e47_semantic_influence --n 20 --device cuda:1 --model
+Qwen3-VL-8B-Instruct --load-bits 8 --out e47_semantic_influence_8b`. Outputs:
+`e47_semantic_influence*.json`.
 
 ### Coverage of the natural families (validity)
 

@@ -225,9 +225,9 @@ Evidence: `e40_fin_scale.json`. Command: `python -m src.t105.e40_fin_scale`.
 ## Claim 14 — Matched evidence: composition, not acquisition
 
 **Claim.** Giving the general 3B reader exactly the statement pages the compiler used, on
-the same 49 questions, yields 7/49 (14.3%) versus the compiler's 39/49 (79.6%). Giving it
-the **native text layer** of the same pages instead of images yields 8/49 (16.3%), so the
-gap is not modality. The VLM also cannot replace the parser for column extraction: asked to
+the same 49 questions, yields 7/49 (14.3%) versus the compiler's 39/49 (79.6%). An 8B
+reader yields 10/49 (20.4%), and giving the 3B reader the **native text layer** of the same
+pages yields 8/49 (16.3%), so the gap is neither scale nor modality. The VLM also cannot replace the parser for column extraction: asked to
 list the column itself, it lists any values on 6/10 order and 3/10 sum questions and answers
 0/10 in both, versus the parser's 21/30 and 10/40. The +65 point gap is the typed obligation,
 question-aware role grounding and programmatic composition, not page selection or text
