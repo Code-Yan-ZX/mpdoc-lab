@@ -293,9 +293,9 @@ def run():
         out["folds"][target]["acquisition"] = {
             "questions": len(vals),
             "mean_rank_fraction": round(float(np.mean(vals)), 4) if vals else None,
-            "random_rank_fraction": round(float(np.mean([1 / r["n"] for r in ranks
-                                                         if r["n"] > 0])), 4)
-            if ranks else None,
+            "random_expected_rank_fraction": 0.5,
+            "random_first_draw_probability": round(float(np.mean(
+                [1 / r["n"] for r in ranks if r["n"] > 0])), 4) if ranks else None,
         }
     (OUT / "e36_dependency_value.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))

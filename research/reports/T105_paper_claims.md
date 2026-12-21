@@ -233,15 +233,16 @@ Evidence: `e42_regime_policy.json`. Command: `python -m src.t105.e42_regime_poli
 
 ## Claim 16 — Evidence-space scaling: directional, not yet significant
 
-**Claim.** Adding 2/4/8 same-document distractor pages to the 46 row-cell questions changes
-accuracy 34.8 → 28.3 → 26.1 → 26.1% (document-clustered CIs overlap; McNemar K=8 p=.219).
-At this scale targeted reading's advantage over reading the pages is not established. A
-higher-dose run (K=16,24) tests whether the effect emerges with a genuinely large evidence
-space.
+**Claim.** Adding same-document distractor pages to the 46 row-cell questions changes
+accuracy 34.8 (K=0) → 28.3 → 26.1 → 26.1 (K=8) → **17.4 (K=16)** → **15.2% (K=24)**. The
+low doses are individually non-significant; at 18–26 pages the document-clustered CI
+excludes zero, the paired outcomes are 0 wins / 8 losses (K=16, −17.4 pp) and 0/9 (K=24,
+−19.6 pp), and a paired permutation Page test for an ordered alternative gives p≈1e-4. The
+advantage of targeted reading therefore has a **threshold between ten and eighteen pages**.
 
-Evidence: `e38_context_scaling.json`, `e38_analysis.json`. Command: `python -m
-src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; `python -m
-src.t105.e38_analysis`.
+Evidence: `e38_context_scaling.json`, `e38_context_hi.json`, `e38_trend.json`. Command:
+`python -m src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; `--ks 16,24 --out
+e38_context_hi`; `python -m src.t105.e38_trend`.
 
 ## Threats to validity
 

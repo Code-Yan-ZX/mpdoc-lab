@@ -6,6 +6,7 @@ accuracy/cost frontier. McNemar's exact test is used for paired correctness.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -45,7 +46,11 @@ def cluster_ci(rows, draws=4000, seed=0):
 
 
 def main():
-    rows = json.load(open(OUT / "e38_context_scaling.json"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=str, default="e38_context_scaling.json")
+    parser.add_argument("--out", type=str, default="e38_analysis.json")
+    args = parser.parse_args()
+    rows = json.load(open(OUT / args.input))
     ks = sorted({r["k"] for r in rows})
     qids = defaultdict(set)
     for row in rows:
@@ -97,7 +102,7 @@ def main():
              for k, subset in sorted(by_k.items()) if subset}
         for op, by_k in by_op.items()
     }
-    (OUT / "e38_analysis.json").write_text(json.dumps(result, indent=2) + "\n")
+    (OUT / args.out).write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 
 

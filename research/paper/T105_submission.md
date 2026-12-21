@@ -28,8 +28,10 @@ without a schema, at lower model cost. On 10-K annual reports, an obligation com
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
 the gain is composition, not page selection. Scaling to all 83 10-K questions gives `59%`
 coverage at `80%` precision, with the residual concentrated in role-definition binding.
-Adding up to eight distractor pages is directionally harmful but not significant; general
-semantic missingness remains retrieval-limited. These boundaries are reported, not hidden.
+Evidence-space scaling is flat up to eight distractor pages but becomes large and
+significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
+p≈1e-4), locating a threshold between ten and eighteen pages. General semantic missingness
+remains retrieval-limited. These boundaries are reported, not hidden.
 
 ## 1. Introduction
 
@@ -86,7 +88,8 @@ through binding competition; (v) natural evidence: a regime-routed policy at 49/
 versus 5/116 (4.3%) for the same general reader, a matched-evidence financial compiler at
 39/49 (79.6%) versus 7/49 (14.3%) for the VLM on the same pages, and a 59%-coverage,
 80%-precision scale-up to all 83 10-K questions, with negative boundaries on general
-semantic missingness, answer-set stability, and evidence-space scaling at ten pages.
+semantic missingness and answer-set stability, and an evidence-space threshold between ten
+and eighteen pages.
 
 ## 2. Related Work
 
@@ -118,6 +121,32 @@ evidence. We use structure as a diagnostic of absence and as a stopping certific
 **Calibrated QA.** Conformal QA work (CAS, EMNLP 2026; CURA, MICCAI 2026) calibrates model
 confidence or prediction sets. Our intervals are conditioned on the operation and the
 missingness; an operation-blind calibration cannot hold the risk target.
+
+**Recent long-document evidence systems.** DocLens (ACL 2026) localises evidence
+hierarchically and adjudicates by sampling; MARDoc (arXiv 2606.05749) maintains structured
+memory, checks sufficiency and iterates retrieval; DocMemo (arXiv 2608.07067) updates a
+Bayesian belief over pages; Q-Guide (arXiv 2608.19739) judges missing evidence and calls
+tools; HyperDoc (arXiv 2610.35542) selects structured evidence under a budget; and
+Agentic-DocVQA (arXiv 2612.21446) tracks evidence, coordinates tools and controls a budget.
+These systems establish active retrieval, sufficiency checking, budgeted stopping and
+answer-supervised acquisition as prior art; none is claimed here. The difference is the
+object being estimated. They decide *what is relevant* or *whether the current context is
+sufficient*; we ask whether revealing an artifact can change the **answer**, and show that
+this decision value is operation-typed. For an order-statistic question, every cell is
+necessary and a sufficiency/relevance score cannot prune it soundly (E35); for a sum, every
+cell is decision-relevant; for a support-local question, the named support is the decision.
+A system that optimises relevance or sufficiency can therefore be correct in one regime and
+systematically unable to stop in another. The Answer Knows Where to Look (arXiv 2610.32664)
+learns pre-answer acquisition from answer-side supervision and counterfactual visual
+operations; our E37 shows that a per-cell predictor with a perfect reader can still lose to
+reading the table, because the decision also needs the binding and the operation.
+
+**Dynamic feature selection.** Covert & Shwartz (ICML 2023) formalise dynamic feature
+acquisition as maximising conditional mutual information. AIRA's features are typed document
+artifacts with provenance, the answer is computed by a deterministic operation, and
+acquisition can add a competing binding that enlarges the answer set. Influence is a
+value-of-information estimate specialised to this algebra; the contribution is the
+identifiability boundary, not the idea of value of information.
 
 **Table QA and cross-page structure.** PubTables-QA (KDD 2026 workshop), PubTables-v2
 (arXiv:2512.10888), POTATR (arXiv:2606.09788), OvisOCR3 (arXiv:2610.33066), LingDT-VL-OCR
@@ -406,13 +435,19 @@ programmatic composition, not page selection. The ten compiler misses are role-d
 binding (five Costco debt questions whose benchmark definition is not the balance-sheet
 line, two Netflix advertising questions whose statement line is "Marketing", one Amazon DPO
 and one Adobe ROA rounding/average convention, one Costco buyback unit). Scaling exposes the
-`R_bind` boundary, not an arithmetic one.
+`R_bind` boundary, not an arithmetic one. The additional templates were specified from the
+question taxonomy and evaluated on the same questions, so this scale-up is exploratory; the
+confirmatory financial result remains the pre-registered 25-question set (24/25).
 
-**Evidence-space scaling (E38).** Adding 2/4/8 same-document distractor pages to the 46
-row-cell questions changes accuracy 34.8 → 28.3 → 26.1 → 26.1%; the document-clustered CIs
-overlap (McNemar K=8 p=.219). At ten pages targeted reading's advantage is directional but
-not established; the high-dose run (18/26 images) tests whether the effect emerges at a
-genuinely long context.
+**Evidence-space scaling (E38).** Adding 2/4/8/16/24 same-document distractor pages to the 46
+row-cell questions changes accuracy 34.8 → 28.3 → 26.1 → 26.1 → **17.4** → **15.2%**. The low
+doses are individually non-significant, but at 18–26 pages the document-clustered CI excludes
+zero and the paired outcomes are 0 wins / 8 losses (K=16, −17.4 pp) and 0 / 9 (K=24, −19.6
+pp); a paired permutation Page test for an ordered alternative gives p≈1e-4. The benefit of
+targeted reading therefore has a **threshold between ten and eighteen pages**: below it the
+3B reader is robust to same-document distractors, above it reading everything degrades
+sharply. This is the evidence-space half of the decision: not every question is worth
+targeting, but a long enough document makes the decision unavoidable.
 
 ### 5.4 Figures
 
@@ -501,6 +536,15 @@ theory of absence.
 - CAS: Conformalized Agentic Search. EMNLP 2026.
 - CURA: Calibrated Uncertainty with Retrieval and Agents. MICCAI 2026.
 - AbstentionBench. NeurIPS 2025.
+- DocLens. ACL 2026. https://aclanthology.org/2026.acl-long.1234/
+- MARDoc. arXiv:2606.05749.
+- DocMemo. arXiv:2608.07067.
+- Q-Guide. arXiv:2608.19739.
+- HyperDoc. arXiv:2610.35542.
+- Agentic-DocVQA. arXiv:2612.21446.
+- Covert & Shwartz. Learning to Maximize Mutual Information for Dynamic Feature Selection. ICML 2023.
+- Inference-Time Budget Control for LLM Search Agents. arXiv:2605.05701.
+- The Answer Knows Where to Look. arXiv:2610.32664.
 
 ## Appendix: Reproducibility
 

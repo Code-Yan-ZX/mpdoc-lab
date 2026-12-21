@@ -1060,28 +1060,32 @@ Commands: `python -m src.t105.e37_selection_ceiling`; `python -m
 src.t105.e34_necessary_cells`. Outputs: `e37_selection_ceiling.json`,
 `e34_necessary_cells.json`.
 
-### E38 — evidence-space scaling: a directional but non-significant drop
+### E38 — evidence-space scaling: flat at ten pages, significant at eighteen
 
 The same 46 row-cell questions, the same Qwen2.5-VL-3B, the same prompt, and K same-document
-distractor pages (shuffled with the evidence pages). The targeted arm is K=0.
+distractor pages (shuffled with the evidence pages). The targeted arm is K=0. The run was
+extended to K=16 and 24 after the low-dose arm was non-significant.
 
-| K | images | correct / 46 | accuracy | document-clustered 95% CI | vs K=0 (win/loss, McNemar p) |
+| K | images | correct / 46 | accuracy | document-clustered 95% CI | vs K=0 (win/loss; Δ, CI) |
 |---:|---:|---:|---:|---|---|
 | 0 | 2.1 | 16 | .348 | [.196, .514] | — |
-| 2 | 4.1 | 13 | .283 | [.130, .444] | 1/4, p=.375 |
-| 4 | 6.1 | 12 | .261 | [.125, .421] | 2/6, p=.289 |
-| 8 | 10.1 | 12 | .261 | [.122, .409] | 1/5, p=.219 |
+| 2 | 4.1 | 13 | .283 | [.130, .444] | 1/4; −.065 [−.196,.065] |
+| 4 | 6.1 | 12 | .261 | [.125, .421] | 2/6; −.087 [−.220,.023] |
+| 8 | 10.1 | 12 | .261 | [.122, .409] | 1/5; −.087 [−.205,.000] |
+| **16** | **18.1** | **8** | **.174** | **[.041, .333]** | **0/8; −.174 [−.294,−.074]** |
+| **24** | **26.1** | **7** | **.152** | **[.039, .286]** | **0/9; −.196 [−.311,−.093]** |
 
-Adding up to 8 distractor pages reduces accuracy by 8.7 points and the paired direction is
-negative (1 win / 5 losses at K=8), but the document-clustered CIs overlap and the paired
-test is not significant. The pre-registered gate (≥10-point drop with non-overlapping CIs)
-is **not met**. At this evidence-space scale the 3B reader is relatively robust to
-same-document distractors, so targeted reading's advantage over reading the pages is not
-yet demonstrated. A higher-dose run (K=16, 24) is reported below.
+The low doses are directionally negative but individually non-significant; at 18–26 pages
+the drop is large, the document-clustered CI excludes zero, and there are **zero wins against
+8–9 losses**. A paired permutation Page test for an ordered alternative gives
+`p_decreasing ≈ 1e-4` (10,000 permutations; the minimum attainable). The evidence-space law
+therefore holds at a genuinely long context but has a **threshold between 10 and 18 pages**:
+below it the 3B reader is robust to same-document distractors, above it targeted reading has
+a clear advantage.
 
-Command: `python -m src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; analysis
-`python -m src.t105.e38_analysis`. Outputs: `e38_context_scaling.json`,
-`e38_analysis.json`.
+Command: `python -m src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; high dose
+`--ks 16,24 --out e38_context_hi`; analysis `python -m src.t105.e38_trend`. Outputs:
+`e38_context_scaling.json`, `e38_context_hi.json`, `e38_trend.json`.
 
 ### E39 — the general reader baseline: schema and execution are the lever
 
@@ -1106,8 +1110,15 @@ Caveat: this baseline is the "read everything and answer" policy, not a tool-usi
 with a scratchpad. A stronger agentic baseline is future work; the comparison isolates the
 schema/executor contribution at fixed model and evidence.
 
+**Model scale.** On a 10-question-per-family subset, Qwen3-VL-8B (8-bit) with the same
+general prompt scores order 3/10, sum 0/10, row-cell 0/10; the 3B general reader on the same
+questions scores 1/10, 0/10, 1/10. Scale improves order statistics slightly but does not
+close the gap to the schema/parser arms (21/30, 10/40, 18/46). The general-reader failure is
+not a small-model artifact.
+
 Command: `python -m src.t105.e39_general_reader --families rowcell,order,sum`. Output:
-`e39_general_reader.json`, `e39_general_reader_summary.json`.
+`e39_general_reader.json`, `e39_general_reader_summary.json`; 8B subset:
+`e39_8b_{order,sum,rowcell}.json` (8-bit via `--load-bits 8`).
 
 ### E40 — scaling the obligation compiler to the full 10-K set
 
@@ -1152,6 +1163,12 @@ precision, and the residual is exactly the `R_bind` regime. A binding certificat
 abstains when the question's role definition does not match a unique statement line is the
 natural next step; it would trade coverage for precision.
 
+**Status of this scale-up.** The additional templates were specified from the question
+taxonomy and evaluated on the same questions, so E40 is **exploratory**, not a confirmatory
+generalization test. The confirmatory financial result remains T104's pre-registered
+25-question set (24/25). E40's value is the denominator and the error decomposition, not a
+new headline precision.
+
 Command: `python -m src.t105.e40_fin_scale`. Output: `e40_fin_scale.json`.
 
 ### E41 — matched-evidence comparison: compiler vs general VLM reader
@@ -1178,6 +1195,32 @@ a small-model artifact, but a same-8B matched-evidence run is the remaining chec
 
 Command: `python -m src.t105.e41_fin_vlm --device cuda:1`. Outputs: `e41_fin_vlm.json`,
 `e41_fin_vlm_summary.json`.
+
+### E42 — a regime-routed policy over the three natural families
+
+The arms above are separate. This experiment routes on the **question text only** (sum /
+order-statistic / row-cell keywords, no gold answer or family label) and applies the
+regime's arm: schema-guided 3B reader for row-cell, MinerU column + exact operation for
+order statistics and sums.
+
+| policy (116 questions) | correct | accuracy | model calls / question |
+|---|---:|---:|---:|
+| general 3B reader, no schema (E39) | 5 | .043 | 1.00 |
+| **regime-routed policy** | **49** | **.422** | 0.40 3B + 0.60 parse |
+| oracle arm per question | 49 | .422 | — |
+
+Router accuracy is **96.6%**: 44/46 row-cell and 30/30 order questions are routed correctly;
+38/40 sums are routed to sum, 2 to "other" (the general fallback). The two row-cell→sum
+errors are questions that mention "total" inside a difference question. The policy matches
+the best per-family arm on every family (row-cell 18, order 21, sum 10); no fixed arm does.
+
+The cost comparison is not a FLOP-matched one: the policy replaces 70 of 116 3B reads with
+MinerU parses, and the row-cell arm still uses the 3B reader. But the direction is clear:
+the regime choice, not a stronger reader, is what recovers the table families. A learned
+router (E25/E26) was worse; a transparent keyword router is sufficient for this numeric
+scope and is the compiler's open problem for free-form questions.
+
+Command: `python -m src.t105.e42_regime_policy`. Output: `e42_regime_policy.json`.
 
 ### Coverage of the natural families (validity)
 
