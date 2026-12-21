@@ -1276,9 +1276,18 @@ Document-clustered statistics (48 documents): policy **42.2% [31.7, 52.8]**, gen
 
 The cost comparison is not a FLOP-matched one: the policy replaces 70 of 116 3B reads with
 MinerU parses, and the row-cell arm still uses the 3B reader. But the direction is clear:
-the regime choice, not a stronger reader, is what recovers the table families. A learned
-router (E25/E26) was worse; a transparent keyword router is sufficient for this numeric
-scope and is the compiler's open problem for free-form questions.
+the regime choice, not a stronger reader, is what recovers the table families.
+
+**The numeric router is learnable (E46).** A softmax classifier on hashed word
+unigrams/bigrams (1,343 features), trained and tested **leave-one-document-out** over the 48
+documents, reaches **96.6% (112/116)**, exactly matching the keyword router; the confusion is
+the same four row-cell→sum questions (difference questions that mention "total"). The
+majority-class baseline is 39.7%. Numeric operation routing is therefore not the compiler
+bottleneck; the open problem is free-form/semantic questions that do not compile to a typed
+operation. E25/E26's negative results were on the full 2,086-question, 11-class router with
+teacher labels, not this in-scope taxonomy.
+
+Command: `python -m src.t105.e46_learned_router`. Output: `e46_learned_router.json`.
 
 Command: `python -m src.t105.e42_regime_policy`. Output: `e42_regime_policy.json`.
 

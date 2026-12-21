@@ -452,7 +452,11 @@ MinerU column plus exact operation for order/sums—scores **49/116 (42.2%)** ve
 **5/116 (4.3%)** for the general reader, at 0.40 3B calls + 0.60 parses per question versus
 1.0 3B call. Over 48 documents the policy is 42.2% [31.7, 52.8] versus 4.3% [0.9, 8.8];
 the paired delta is +37.9 pp [26.1, 49.0] with 45 wins and 1 loss. The policy matches the
-best per-family arm on every family; no fixed arm does.
+best per-family arm on every family; no fixed arm does. The routing layer is learnable: a
+softmax classifier on hashed n-grams, trained leave-one-document-out, reaches **96.6%
+(112/116)**, exactly matching the keyword rules with the same four row-cell→sum confusions
+(majority baseline 39.7%). The compiler bottleneck is therefore free-form/semantic questions,
+not the numeric taxonomy.
 
 **Matched-evidence financial compiler (E40/E41).** On all 83 MMLongBench-Doc 10-K
 questions (8 companies), a company-independent obligation library answers 49 (59.0%) and
@@ -573,8 +577,9 @@ answer prompt, not a multi-step agent; the matched-evidence financial result is 
 T104's 8B reader on gold pages is also low (9.5%). Evidence-space scaling is flat to ten
 pages and significant only at 18–26 pages; the threshold is empirical, and the hard-distractor
 arm is mixed. The operation
-router is keyword-based and scoped to numeric questions; the learned router reaches 42%
-held-out (E25), and free-form compilation is 8/21 (T104). The compiler's residual errors are
+router is scoped to numeric questions; a learned document-disjoint router matches the keyword
+rules at 96.6% (E46), so numeric routing is not the bottleneck, while free-form compilation
+is 8/21 (T104) and the full 11-class router reaches 42% held-out (E25). The compiler's residual errors are
 role-definition binding, so a binding certificate that abstains on ambiguous roles is the
 natural next step. General semantic missingness remains a boundary: no tested device beats
 retrieval order, and answer-set stability fails.

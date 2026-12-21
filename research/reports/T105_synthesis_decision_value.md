@@ -75,7 +75,8 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 2. The operation-typed decision-value separation and the no-free-pruning impossibility.
 3. The regime map: support-local (exact), order (rankable, not certifiable), mass
    (irreducible), binding-limited (role grounding), support-uncertain (abstain).
-4. The natural regime policy: +37.9 pp over the same reader, at lower 3B cost.
+4. The natural regime policy: +37.9 pp over the same reader, at lower 3B cost; the numeric
+   routing layer is learnable (96.6%, document-disjoint, E46).
 5. The matched-evidence composition result: +65 pp over image/text readers on identical
    pages, with the VLM unable to list the column.
 6. The evidence-space threshold between 10 and 18 unrelated pages.
@@ -84,10 +85,11 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 
 ## What is not established / next
 
-- **A learned compiler.** The router is keyword-based. A constrained question-to-operation
-  compiler with execution feedback is the main method gap; E25/E26 are negative at the tested
-  scale, T104's synthetic role model is the best learned component (89.2% in-distribution,
-  75% natural selection).
+- **A learned compiler.** The numeric routing layer is learnable: a softmax router on hashed
+  n-grams, trained leave-one-document-out, matches the keyword rules at 96.6% (E46), so the
+  in-scope taxonomy is not the bottleneck. The open problem is free-form/semantic compilation
+  (T104 8/21; E25/E26 negative at the full 11-class scale); T104's synthetic role model
+  remains the best learned component (89.2% in-distribution, 75% natural selection).
 - **Semantic decision value.** For general MMLongBench questions the operation is not a typed
   numeric program; `V` is not computable. A semantic analogue (answer-set stability under
   evidence perturbation) is untested at scale.

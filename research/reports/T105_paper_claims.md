@@ -244,7 +244,9 @@ Evidence: `e41_fin_vlm_summary.json`, `e44_text_reader_summary.json`,
 regime's arm scores 49/116 (42.2%) versus 5/116 (4.3%) for the general reader, at 0.40 3B
 calls + 0.60 parses per question versus 1.0 3B call. Document-clustered (48 docs): policy
 [31.7, 52.8], general [0.9, 8.8], paired delta +37.9 pp [26.1, 49.0], 45 wins / 1 loss. It
-matches the best per-family arm on every family; no fixed arm does.
+matches the best per-family arm on every family; no fixed arm does. A softmax router on
+hashed n-grams, trained leave-one-document-out, also reaches 96.6% (112/116), so the numeric
+routing layer is learnable; the open problem is free-form/semantic compilation.
 
 Evidence: `e42_regime_policy.json`. Command: `python -m src.t105.e42_regime_policy`.
 
