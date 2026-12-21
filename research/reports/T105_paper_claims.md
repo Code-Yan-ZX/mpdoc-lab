@@ -321,6 +321,21 @@ Evidence: `e51_fin_doclens_style.json`, `e51_fin_doclens_style_judge_resolved.js
 Command: `python -m src.t105.e51_fin_doclens_style --load-bits 8 --samples 4
 --max-new-tokens 64` + standing judge after `fin_to_eval.resolve`.
 
+## Claim 20 — Hybrid composition improves a mixed benchmark
+
+**Claim.** On a mixed 185-question set (160 general MMLongBench-Doc dev + 25 financial T104
+questions), a doc+keyword router (10-K + ratio vocabulary → compiler; else DocLens) answers
+**135/185 (73.0%)** versus **115/185 (62.2%)** for DocLens-style alone; the oracle router is
+**136/185 (73.5%)**. The router sends 25/25 financial questions to the compiler and only
+2/160 general questions to it; the +10.8-point gain comes from the 21 financial questions the
+semantic arm misses. Caveat: the financial semantic arm is the DocLens-style
+sampler/adjudicator, not the full DocLens (local vLLM/GLIBC blocked a full run), so the gain
+is an upper bound under this proxy.
+
+Evidence: `e52_hybrid_router.json`; inputs `research/results/T049/judgments.jsonl`,
+`e51_fin_doclens_style_judge_resolved.jsonl`, `fin_*_gpt6luna.jsonl`. Command: `python -m
+src.t105.e52_hybrid_router`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

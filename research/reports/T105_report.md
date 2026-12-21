@@ -1489,6 +1489,34 @@ Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
 src.t105.e51_fin_doclens_style --load-bits 8 --samples 4 --max-new-tokens 64`; judge with
 the standing evaluator after `fin_to_eval.resolve`. Outputs: `e51_fin_doclens_style*.json`.
 
+### E52 — hybrid router on a mixed 185-question benchmark
+
+The fair comparisons are complementary: DocLens wins general semantic QA (112/160), the
+compiler wins financial 10-K (24/25 vs DocLens-style 3/25). This experiment builds the mixed
+set—160 general dev questions with DocLens scores and 25 financial questions with
+DocLens-style and compiler scores—and evaluates a router that sends typed financial
+questions to the compiler and everything else to the semantic arm.
+
+| policy (185 questions) | correct | accuracy |
+|---|---:|---:|
+| semantic arm on all | 115 | .622 |
+| compiler on all | 24 | .130 |
+| **oracle router** (subset membership) | **136** | **.735** |
+| **keyword router** (10-K + ratio vocabulary) | **135** | **.730** |
+
+The keyword router sends **25/25 financial** questions to the compiler and only **2/160
+general** questions to it (both wrong for the compiler). The hybrid−semantic improvement is
++10.8 pp; the document-clustered bootstrap for the oracle hybrid is +6.9 pp [3.1, 20.9].
+The gain comes from the 21 financial questions the semantic arm misses.
+
+**Caveat.** The semantic arm on the financial 25 is the DocLens-style sampler/adjudicator
+(E51), not the full DocLens; full DocLens on those questions was blocked by the broken local
+vLLM/GLIBC environment. The hybrid gain is therefore an upper bound under this proxy. Even
+so, the composition is the deployment story: a typed compiler as a router target on top of a
+strong general navigator, not a replacement for it.
+
+Command: `python -m src.t105.e52_hybrid_router`. Output: `e52_hybrid_router.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

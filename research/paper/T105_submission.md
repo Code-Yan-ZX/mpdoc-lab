@@ -31,7 +31,9 @@ answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49`
 an 8B reader reaches `10/49` and a text-layer reader `8/49`, so the gain is composition, not
 page selection, scale or modality. On the 25 T104 financial questions, a DocLens-style
 sampler/adjudicator on the same pages answers `3/25` (`12.0%`) versus the compiler's
-`24/25` (`96.0%`). An exploratory scale-up to all 83 10-K
+`24/25` (`96.0%`). A doc+keyword router composing the two systems answers `135/185`
+(`73.0%`) on a mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style
+alone; the oracle router is `73.5%`. An exploratory scale-up to all 83 10-K
 questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
 on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
@@ -526,6 +528,17 @@ localiser reaches 19.1% hit@3 versus 43.6% for the next-3 baseline). These quest
 mostly semantic: the operation is not a typed numeric program, so `V` is not computable and
 the sound certificate route does not apply. The correct action is retrieval plus a
 sufficiency/abstention rule, not a claim of sound decision value.
+
+**Hybrid composition.** The two systems are complementary, and the composition is the
+deployment story. On a mixed 185-question set (160 general dev + 25 financial), a doc+keyword
+router (10-K + ratio vocabulary → compiler; everything else → DocLens) answers **135/185
+(73.0%)** versus **115/185 (62.2%)** for DocLens-style alone; the oracle router is 136/185
+(73.5%). The router sends **25/25 financial** questions to the compiler and only **2/160
+general** questions to it; the +10.8-point gain comes from the 21 financial questions the
+semantic arm misses. Caveat: the financial semantic arm is the DocLens-style
+sampler/adjudicator, not the full system (the local vLLM/GLIBC environment blocked a full
+run), so the gain is an upper bound under this proxy. The result still shows the right
+architecture: a typed compiler as a router target on top of a strong general navigator.
 
 **Head-to-head with DocLens.** On exactly the 160 MMLongBench-Doc dev questions where
 T049's adapted DocLens was run (Qwen3.5-9B, same standing judge), DocLens answers
