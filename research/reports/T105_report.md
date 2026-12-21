@@ -1580,6 +1580,32 @@ Command: `python -m src.t105.e50_doclens_compare --load-bits 8 --limit 40`; judg
 standing evaluator; analysis `python -m src.t105.e50_analysis --results
 e55_doclens_8b40.json --judge e55_doclens_8b40_judge.jsonl`. Outputs: `e55_doclens_8b40*`.
 
+### E56 — page-level influence prediction versus relevance
+
+E49/E53 provide 151 counterfactual page operations on 54 questions / 40 documents (drop a
+gold page or add a nearby non-gold page; label = answer changed). This experiment asks
+whether features available before reading the page predict answer change better than
+ColPali rank alone. Features: inverse ColPali rank, page position/document length, operation
+type (drop/add), answer length/shape, task one-hot. Gold identity and base correctness are
+**not** features; the gold indicator is the non-deployable upper bound. Leave-one-document-out.
+
+| predictor | AUC |
+|---|---:|
+| learned (rank + position + op + task) | **.773** |
+| ColPali rank alone | .745 |
+| gold-page indicator (upper bound, not deployable) | .771 |
+| task only | .588 |
+
+By operation: drop AUC learned .656 vs rank .678; add .505 vs .602. The overall learned gain
+over rank is small and comes from mixing drop/add; **within** an operation type ColPali rank
+is as good or better. Page-level influence is therefore largely explained by retrieval
+relevance plus operation type: unlike the typed case, where necessity is universal and
+decision value sparse, semantic relevance is a strong proxy. This is the semantic boundary
+of the decision-value account.
+
+Command: `python -m src.t105.e56_page_influence_predictor`. Output:
+`e56_page_influence_predictor.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

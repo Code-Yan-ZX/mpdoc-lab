@@ -351,6 +351,19 @@ selection) are learnable; the open problem is unconstrained formula invention.
 Evidence: `e54_template_selector.json`. Command: `python -m
 src.t105.e54_template_selector --load-bits 8` (see report for model path).
 
+## Claim 22 — Semantic page influence is largely relevance
+
+**Claim.** On 151 counterfactual page operations (54 questions, 40 documents), a cheap
+pre-read predictor (ColPali rank, page position/document length, drop/add, answer shape, task)
+reaches AUC **.773** versus **.745** for ColPali rank alone; the gold-page indicator ceiling
+is .771. Within operation type, ColPali rank is as good or better (drop .678 vs .656; add
+.602 vs .505). Page-level semantic influence is largely explained by retrieval relevance plus
+operation type, unlike the typed case where necessity is universal and decision value sparse.
+This is the semantic boundary of the account.
+
+Evidence: `e56_page_influence_predictor.json`; inputs `e49_lookup_large.json`,
+`e53_semantic_large.json`. Command: `python -m src.t105.e56_page_influence_predictor`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

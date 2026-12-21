@@ -566,7 +566,14 @@ a **base-correct** answer **23/31** times (74.2%), while adding a non-gold page 
 **3/19** (15.8%; Fisher **p=.0001**). By task, derive 20/20, count 16/22, compare 6/10,
 enumerate 9/11. Gold pages are decision-relevant across task types, non-gold pages mostly
 inert. The semantic boundary is therefore **reader capability**, not the concept: base
-accuracy is 19/58, but the direction and significance now hold on a cross-task sample. Extending decision value to semantic operations is the main open problem.
+accuracy is 19/58, but the direction and significance now hold on a cross-task sample. A
+further test asks whether page-level influence can be predicted **before** reading: on 151
+counterfactual operations, a cheap predictor (ColPali rank, page position, op, task) reaches
+AUC .773 versus .745 for ColPali rank alone, and within drop/add the rank is as good or better
+(.678/.602 vs .656/.505). Semantic influence is largely explained by retrieval relevance plus
+operation type, unlike the typed case where necessity is universal and decision value sparse.
+This is the semantic boundary of the decision-value account, and the reason the typed layer
+is the contribution. Extending decision value to semantic operations is the main open problem.
 
 ### 5.4 Figures
 
