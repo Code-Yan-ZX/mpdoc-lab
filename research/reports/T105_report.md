@@ -101,8 +101,8 @@ Outputs: `research/results/T105/e1_summary.json`,
 | filtered count | 12.22 | .395/.396 | .595/.590 | .778/.778 | .894/.893 | .935/.938 |
 | filtered mean | 12.48 | .401/.404 | .596/.599 | .782/.787 | .896/.901 | .936/.946 |
 
-The law holds within ~1 point for every operation and rate. The deviations at high `r` for
-max/top-2 are joint-duplicate effects (two equal maxima; a third value entering the top-2);
+The law holds within ~1 point at `r≤.35` and within 2.5 points at `r=.5`. The deviations at
+high `r` for max/top-2 are joint-duplicate effects (two equal maxima; a third value entering the top-2);
 mass operations match because the per-instance prediction averages `(1-r)^{k_i}` rather
 than using the mean `k`. This is the quantitative version of "different operations differ
 under incomplete evidence": they differ because their influence cardinality differs by a

@@ -20,7 +20,8 @@ predictor with a perfect reader answers `10/41` row-cell questions that have a u
 pool, below full-page reading (`18/46`), so per-cell
 "necessary evidence is learnable" does not imply an acquisition decision. Cross-column
 dependencies rank the extremum (AUC `.688`) but cannot certify it. The sensitivity law
-`P(change)=1-(1-r)^k` holds within about one point across 5,397 columns and 12 operations.
+`P(change)=1-(1-r)^k` holds within about one point at `r≤.35` (2.5 points at `r=.5`)
+across 5,397 columns and 12 operations.
 AIRA turns the regime map into a policy that acquires named support, executes parsed columns
 with closure or intervals, ranks order-statistic blocks with a risk certificate, reads the
 table when binding is the bottleneck, and abstains otherwise. On natural tables, a
@@ -51,7 +52,7 @@ operator unconditionally fixes 16 documents and breaks 15; applying it only when
 certificate fires fixes the same 16 with no losses at ~5% of the read cost. On a natural page
 budget, k=2 beats k=3 and k=6. More evidence is not monotone.
 
-We argue that two independent properties decide whether an unobserved artifact can change the
+We argue that two independent properties describe how an unobserved artifact can change the
 answer. **Sensitivity** is the probability that deleting artifacts changes the answer;
 **identifiability** is whether the system can name which unobserved artifact matters.
 Support-local queries name their support; order statistics do not; mass-dependent queries
@@ -206,9 +207,10 @@ certifies the maximum.
 
 *Proof.* An unobserved artifact can be set above the observed maximum. ∎
 
-**Corollary.** Sound coverage of aggregates and order statistics under random deletion is
-`(1-r)^n`. Useful coverage must come from domain/structural constraints (rare in general
-tables: total identity 2.0%, percentage whole 0.2%), from calibrated risk, or from intervals.
+**Corollary.** For unbounded domains, sound coverage of aggregates and order statistics
+under random deletion is `(1-r)^n`. Useful coverage must come from domain/structural
+constraints (rare in general tables: total identity 2.0%, percentage whole 0.2%), from
+calibrated risk, or from intervals.
 
 ### 3.4 Influence-identifiability regimes
 
@@ -305,7 +307,9 @@ action (expected width reduction / cost).
 Outputs: exact with a support certificate; risk-controlled answer at `δ`; conformal interval
 at tolerance `tol`; abstention when binding is not identifiable or no action has positive
 influence. The method's novelty over OCTA is that the acquisition decision is derived from
-the operation algebra and identifiability, not a hand-written obligation library.
+the operation algebra and identifiability. The financial obligation library is a domain
+instantiation of the compiler, not the decision rule; the numeric router is learned (E46),
+and free-form compilation remains open.
 
 ## 5. Experiments
 
@@ -323,8 +327,8 @@ deletion rates .05–.5; five masks.
 | sum | 26.7 | .818/.819 | .942/.942 | .988/.988 |
 | count | 27.9 | .838/.838 | .960/.959 | 1.000/1.000 |
 
-The law holds within ~1 point. The max/top-2 deviations at high `r` are joint-duplicate
-effects.
+The law holds within about one point at `r≤.35` and within 2.5 points at `r=.5`; the
+max/top-2 deviations at high `r` are joint-duplicate effects.
 
 **Certificates.** A per-operation risk model on observed features, fit on document-disjoint
 dev and Platt-calibrated, raises coverage over the sound certificate at δ=.2: max
@@ -415,8 +419,10 @@ with no accuracy change.
 query planning, contact-sheet screening, per-page verification, a deletion-trained
 localiser, and full-text QA all fail. Answer-set stability across k=1,2,3,6 also fails
 (10/40 stable; stable and unstable answers are both 30% correct at k=2). A learned operation
-router distilled from 400 text-model labels reaches only 42% on held-out documents; the
-learned-compiler route needs stronger supervision.
+router over the full 2,086-question, 11-class taxonomy (distilled from 400 text-model labels)
+reaches only 42% on held-out documents, although the in-scope three-class numeric router is
+learnable (96.6%, E46); the open compiler problem is the free-form taxonomy, not numeric
+routing.
 
 ### 5.3 Decision value, natural scale, and matched evidence
 
@@ -431,7 +437,8 @@ all other cells observed:
 | sum | 28 | 2,029 | .965 | 1.000 | 1.000 | .000 |
 
 Every order-statistic cell is necessary; 3.8% are pivotal; an oracle column bound prunes
-only 14% for top-2, and an empirical bound is unsound. `max−min` is the exception: its
+only 14% across the order family (1–2% for top-2/max-second), and an empirical bound is
+unsound. `max−min` is the exception: its
 certificate-support is the two extremes, and a column bound prunes to 3.2% with no false
 negatives. Sums are irreducible. Cross-column row features rank the argmax at AUC .688
 (position-only .599). In a tie-aware acquisition simulation the model reads 33.5% of rows
@@ -597,9 +604,9 @@ columns with closure or intervals for order statistics and sums, full-table read
 binding is the bottleneck, and abstention when it is not identifiable. The natural results—
 49/116 under regime routing versus 5/116 for the same general reader, and 39/49 versus 7/49
 on matched financial pages—show the account is not only a diagnostic. The negative
-boundaries are equally part of the method: sound decision value cannot prune top-2, cell
-selection loses to reading the table, and general semantic missingness still needs a better
-theory of absence.
+boundaries are equally part of the method: sound decision value is constant for top-k and
+sums, cell selection loses to reading the table, and general semantic missingness still
+needs a better theory of absence.
 
 ## References
 
