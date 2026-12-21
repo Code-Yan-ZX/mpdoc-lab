@@ -607,8 +607,10 @@ router is scoped to numeric questions; a learned document-disjoint router matche
 rules at 96.6% (E46), so numeric routing is not the bottleneck, while free-form compilation
 is 8/21 (T104) and the full 11-class router reaches 42% held-out (E25). The compiler's residual errors are
 role-definition binding, so a binding certificate that abstains on ambiguous roles is the
-natural next step. General semantic missingness remains a boundary: no tested device beats
-retrieval order, and answer-set stability fails.
+natural next step. General semantic missingness remains a boundary: page-level influence is measurable only when
+the base reader is stable (E49: 8/14 gold-page drops vs 1/12 non-gold additions at 12/28 base
+accuracy), retrieval/localisation still fails on the general set, and answer-set stability
+fails.
 
 ## 7. Conclusion
 
@@ -625,7 +627,10 @@ binding is the bottleneck, and abstention when it is not identifiable. The natur
 on matched financial pages—show the account is not only a diagnostic. The negative
 boundaries are equally part of the method: sound decision value is constant for top-k and
 sums, cell selection loses to reading the table, and general semantic missingness still
-needs a better theory of absence.
+needs a better theory of absence. The page-level semantic result—gold-page removal changes
+8/14 base-correct answers versus 1/12 non-gold additions—shows the decision-value distinction
+extends beyond typed tables when the reader is strong enough; making the reader strong enough
+is the open problem.
 
 ## References
 
