@@ -109,7 +109,11 @@ AIRA's features are typed document artifacts; its answer is computed by an opera
 that yields exact answers, intervals or abstentions. Unlike AFA, acquisition in a document
 can add a competing binding for the same feature, so more evidence can increase the answer
 set. The influence score is a value-of-information estimate (Howard, 1966) specialized to a
-deterministic operation over document artifacts.
+deterministic operation over document artifacts. Budget-controlled search agents
+(arXiv 2605.05701) choose search actions by information value and stop on a budget; our stop
+is operation-typed, and for top-k and sums the sound predicate is constant, so a
+value-of-information score cannot license a stop—a different failure mode from budget
+exhaustion.
 
 **Context sufficiency and abstention.** Sufficient Context (Joren et al., ICLR 2025)
 formalises answer-conditional sufficiency; RINSE (2026) detects an evidence gap before
