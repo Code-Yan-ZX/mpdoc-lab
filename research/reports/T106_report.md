@@ -337,7 +337,24 @@ from the repo root. Gold is in `blind_fin_questions.json`; the arithmetic was in
 recomputed from the printed statement lines (see the report table and the `gold_definition`
 fields).
 
-## 8. One-line answer
+## 8. Limitations
+
+- The relevance arm is BM25 over page text, not ColPali. The frozen financial stack is a
+  text-layer parser; adding a vision retriever would change the modality and is outside the
+  frozen comparison. The table relevance arm uses BM25 over the exact role labels that the
+  binder consumes, which is the strongest text relevance signal available to it.
+- The financial blind set has five companies / twenty-five questions and only five
+  document clusters. The cluster intervals are wide; the negative is supported by the
+  point estimates, the oracle ceiling and the development audit, not by a powered
+  superiority test.
+- The table cohort is document-disjoint from T092's design but was used in T104's
+  certificate evaluation. A brand-new cohort could not be built at scale from the remaining
+  PubTables PDFs (2 admitted documents).
+- No model was called. A learned reader could, in principle, extract the note sentences or
+  the face labels that the frozen parser misses; that is a parser/model change, and the
+  user's question explicitly excludes it from the causal claim.
+
+## 9. One-line answer
 
 Reading the page that disambiguates competing interpretations does not beat relevance,
 adjacent or random reading at the same budget under the frozen stack; the residual is
