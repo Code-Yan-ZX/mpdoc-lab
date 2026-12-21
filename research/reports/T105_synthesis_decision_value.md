@@ -54,7 +54,11 @@ per question versus 1.0 3B call.
 new ones**. On the same 49 answered questions and exactly the compiler's statement pages, the
 3B image VLM answers 7/49 (14.3%), the 8B image VLM 10/49 (20.4%), the 3B native-text VLM
 8/49 (16.3%), and the VLM asked to list the column itself answers 0/10 order and 0/10 sum.
-The gap is neither model scale nor modality. The +65-point gap is composition
+The gap is neither model scale nor modality. The **same 9B backbone DocLens uses**, as a
+text reader on the same pages, answers 11/25 (44.0%); the **full official DocLens phase-2**
+with a 3B reader answers 0/25; the 8B DocLens-style proxy answers 3/25. The full end-to-end
+DocLens navigation attempt reached only 1/25 at 396 s/doc with page_recall 0 and was stopped;
+the 9B full run is blocked by the local vLLM/GLIBC environment. The +65-point gap is composition
 (typed obligation + question-aware grounding + programmatic execution), not acquisition or
 modality. The ten compiler misses are role-definition binding (Costco debt definitions,
 Netflix advertising vs Marketing, rounding/average conventions).
@@ -77,9 +81,14 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 3. The regime map: support-local (exact), order (rankable, not certifiable), mass
    (irreducible), binding-limited (role grounding), support-uncertain (abstain).
 4. The natural regime policy: +37.9 pp over the same reader, at lower 3B cost; the numeric
-   routing layer is learnable (96.6%, document-disjoint, E46).
-5. The matched-evidence composition result: +65 pp over image/text readers on identical
-   pages, with the VLM unable to list the column.
+   routing layer is learnable (96.6%, document-disjoint, E46), as is closed-list template
+   selection (92%, E54). Formula generation is not: a closed-vocabulary 8B compiler is 2/25
+   (8.0%), below free-form 8/21; the hand library's grounding is the lever.
+5. The matched-evidence composition result: +52 pp over the same 9B backbone, +96 pp over
+   the full official DocLens phase-2 (3B), and +65 pp over 3B image readers on identical
+   pages; the VLM cannot list the column itself (0/10 order, 0/10 sum).
+6. The composition result: AIRA-H 135/185 (73.0%) vs 115/185 (62.2%) on the mixed set, and
+   185/301 (61.5%) vs 120/301 (39.9%) on the three-family, two-dataset union.
 6. The evidence-space threshold between 10 and 18 unrelated pages.
 7. Negative boundaries: cell-level necessity selection loses to full-page reading; the full
    11-class operation router is weak (the in-scope numeric router is learnable, E46); general
@@ -95,11 +104,12 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 
 ## What is not established / next
 
-- **A learned compiler.** The numeric routing layer is learnable: a softmax router on hashed
-  n-grams, trained leave-one-document-out, matches the keyword rules at 96.6% (E46), so the
-  in-scope taxonomy is not the bottleneck. The open problem is free-form/semantic compilation
-  (T104 8/21; E25/E26 negative at the full 11-class scale); T104's synthetic role model
-  remains the best learned component (89.2% in-distribution, 75% natural selection).
+- **A learned compiler.** The constrained layers are learnable: a softmax router on hashed
+  n-grams matches the keyword rules at 96.6% (E46), and a closed-list template selector
+  matches the hand matcher at 92% (E54). Formula generation is not: a closed-vocabulary 8B
+  compiler given the page's own line items answers 2/25 (8.0%), below free-form 8/21 (T104).
+  The practical compiler is the hand library + learned selection; unconstrained formula
+  invention remains open.
 - **Semantic decision value.** For general MMLongBench questions the operation is not a typed
   numeric program; `V` is not computable. E47/E48 are a reader-capability pilot; a larger
   strong-reader lookup sample (30–40 questions, judged base answers) is the next test to turn
