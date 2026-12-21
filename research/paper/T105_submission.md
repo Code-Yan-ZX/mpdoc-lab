@@ -29,7 +29,9 @@ question-text router reaches `49/116` (`42.2%`) versus `5/116` (`4.3%`) for the 
 without a schema, with fewer 3B calls per question. On 10-K annual reports, an obligation compiler
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
 an 8B reader reaches `10/49` and a text-layer reader `8/49`, so the gain is composition, not
-page selection, scale or modality. An exploratory scale-up to all 83 10-K
+page selection, scale or modality. On the 25 T104 financial questions, a DocLens-style
+sampler/adjudicator on the same pages answers `3/25` (`12.0%`) versus the compiler's
+`24/25` (`96.0%`). An exploratory scale-up to all 83 10-K
 questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
 on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
@@ -488,7 +490,12 @@ neither model scale nor modality. The VLM also cannot replace the
 parser for column extraction: asked to list the column values itself, it lists any values on
 6/10 order questions and 3/10 sums and answers 0/10 in both, versus the parser's 21/30 and
 10/40. The +65-point 3B gap and +59-point 8B gap are the typed obligation, question-aware role
-grounding and programmatic composition, not page selection, scale or text access. The ten compiler misses are role-definition
+grounding and programmatic composition, not page selection, scale or text access. A
+**DocLens-style sampler/adjudicator** (4 samples at temperature .7, 8B, the same statement
+pages) answers **3/25 (12.0%)** versus the compiler's **24/25 (96%)** on the same 25 T104
+questions and judge; its candidates are often grounded on the wrong line or year (Nike
+inventory 3.87 vs 3.46; receivables 1.87 vs 12.35), and adjudication cannot repair a shared
+mis-grounding. The ten compiler misses are role-definition
 binding (five Costco debt questions whose benchmark definition is not the balance-sheet
 line, two Netflix advertising questions whose statement line is "Marketing", one Amazon DPO
 and one Adobe ROA rounding/average convention, one Costco buyback unit). Scaling exposes the

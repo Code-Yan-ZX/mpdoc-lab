@@ -1460,6 +1460,35 @@ judge with the standing evaluator; analysis `python -m src.t105.e50_analysis`.
 Outputs: `e50_doclens_compare*.json`, `e50_doclens_judge*.jsonl`,
 `e50_doclens_analysis*.json`.
 
+### E51 — DocLens-style baseline on the 25 financial questions
+
+The compiler's 24/25 needs a competitive typed baseline, not only a single-sample reader.
+This experiment runs the DocLens recipe on the same 25 T104 financial questions: a 4-sample
+answer sampler at temperature .7 with a concise prompt, followed by a temperature-0
+adjudicator, with Qwen3-VL-8B (8-bit) on **exactly the compiler's statement pages**. The
+adjudicated answers are judged by the standing gpt-6-luna evaluator.
+
+| pipeline (same 25 questions, same pages, same judge) | correct | accuracy |
+|---|---:|---:|
+| obligation compiler | **24** | **.960** |
+| DocLens-style sampler + adjudicator, 8B | **3** | **.120** |
+| single-sample 8B reader (E41 subset) | 10/49 overall; 25 subset lower | — |
+
+The baseline's failures are grounding, not arithmetic: Nike inventory turnover 3.87 vs 3.46,
+receivables turnover 1.87 vs 12.35, Activision fixed-asset turnover 0.244 vs 24.26; all four
+samples often share the same wrong line/year, so the adjudicator cannot repair them. The
+compiler's exact line-item grounding + programmatic composition wins by 84 points on the
+typed task. This is the fair head-to-head on the task where the method claims an advantage.
+
+Caveat: the baseline uses an 8B reader while the compiler uses native text; the baseline is
+given the same pages and four samples, which is generous on evidence acquisition. The result
+does not say a stronger multimodal system could not do ratios; it says the typed compiler is
+the right tool when the operation and obligation are verifiable.
+
+Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
+src.t105.e51_fin_doclens_style --load-bits 8 --samples 4 --max-new-tokens 64`; judge with
+the standing evaluator after `fin_to_eval.resolve`. Outputs: `e51_fin_doclens_style*.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

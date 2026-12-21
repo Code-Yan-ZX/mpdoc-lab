@@ -306,6 +306,21 @@ Evidence: `e50_doclens_compare_3b.json`, `e50_doclens_judge_3b.jsonl`,
 Commands: `python -m src.t105.e50_doclens_compare`; standing evaluator; `python -m
 src.t105.e50_analysis`.
 
+## Claim 19 — Typed head-to-head: compiler beats a DocLens-style sampler/adjudicator
+
+**Claim.** On the 25 T104 financial questions, with the compiler's statement pages and the
+standing judge, a DocLens-style pipeline (4 samples at temperature .7 + temperature-0
+adjudication, Qwen3-VL-8B 8-bit) answers **3/25 (12.0%)**, versus the compiler's **24/25
+(96.0%)**. The baseline's failures are grounding (wrong line/year/unit), not arithmetic;
+all four samples often share the same mis-grounding, so adjudication cannot repair it. This
+is the fair typed head-to-head; combined with E50 (DocLens wins general semantic QA,
+112/160 vs 32.9%), it shows the two systems are complementary: DocLens for semantic
+navigation, the typed compiler for verifiable operations.
+
+Evidence: `e51_fin_doclens_style.json`, `e51_fin_doclens_style_judge_resolved.jsonl`.
+Command: `python -m src.t105.e51_fin_doclens_style --load-bits 8 --samples 4
+--max-new-tokens 64` + standing judge after `fin_to_eval.resolve`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level
