@@ -29,7 +29,12 @@
 - 8-bit quantized 8B runs: bitsandbytes 0.46.1 is installed in
   `/home/yzx/doct/artifacts/T061/bnb046` and used via
   `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046`; the env's default bitsandbytes
-  0.45.5 is unchanged. 3B bf16 runs fit on one 4090; bf16 8B does not fit beside the
+  0.45.5 is unchanged.
+- DocLens phase-2 local run: `json_repair` and minimal `google.genai` / `anthropic` /
+  `google.auth` stubs are in `/home/yzx/doct/artifacts/T061/docdeps` (use
+  `PYTHONPATH=.:/home/yzx/doct/artifacts/T061/docdeps` from the DocLens root). The local
+  DocLens `utils/doclens_processor.py` has a phase-2 tuple-unpacking fix. The official
+  vLLM environment remains unusable (GLIBC 2.28). 3B bf16 runs fit on one 4090; bf16 8B does not fit beside the
   other users' ~6–13 GB allocations.
 - Model Qwen3.5-9B: all17 files/4 weight shards matched the original SHA inventory;
   verification receipt: `artifacts/T061/model_verification.json`.

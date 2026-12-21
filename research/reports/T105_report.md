@@ -1757,6 +1757,14 @@ blanket abstention.
 - E42's router is keyword-based and was specified from the question taxonomy; it is not a
   learned compiler. Its 96.6% accuracy is in-scope for the 116 numeric questions, not the
   full 2,086 PubTables-QA set.
+- **Full DocLens on the financial 25 (attempted, not reported).** The local vLLM environment
+  is broken by a GLIBC mismatch. A minimal transformers OpenAI-compatible server
+  (`src/t105/qwen_openai_server.py`) was built, and the official DocLens phase-2
+  sampler+adjudicator was run on the compiler's statement pages (`fin25_phase2.json`).
+  It was stopped at 0/25 after ~17 min: two candidates × 1024 tokens plus adjudication
+  serialize on the shared GPU, and no document completed. E51 remains the reported
+  DocLens-style proxy. The local DocLens copy also needed a phase-2 tuple-unpacking fix and
+  `google.genai`/`anthropic` import stubs; these are tooling changes, not method changes.
 
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
   and parser noise are tested next (E3/E6).
