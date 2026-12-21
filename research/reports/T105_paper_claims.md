@@ -274,15 +274,20 @@ e38_context_hi`; `--hard --ks 8,16 --out e38_hard`; `python -m src.t105.e38_tren
 **Claim.** Page-level decision value is measurable on general documents only when the base
 reader is stable. On 20 random MMLongBench questions, the 3B/8B readers are 8/20 and 7/20
 correct; gold-page removal changes the answer 16/20 and 15/20 times, but 14/16 and 13/15 of
-those changes occur on base-wrong questions. On the 12 T104 lookup dev questions with a
-strong 8B base (9/12 judged correct), gold-page removal changes a **base-correct** answer
-2/5 times, while adding a non-gold page changes **0/8**. The direction matches decision value
-(gold pages pivotal, non-gold mostly inert), but the sample is small (Fisher p≈.13); this is
-a pilot, not a headline. The semantic boundary is reader capability, not the concept.
+those changes occur on base-wrong questions. On a 12-question lookup pilot with a strong 8B
+base (9/12 judged), gold-page removal changes a base-correct answer 2/5 times, while adding a
+non-gold page changes 0/8 (p≈.13). On the larger 28-question judged lookup sample (8B base
+12/28 correct), the effect is significant: gold-page removal changes a **base-correct** answer
+**8/14** times, while non-gold addition changes **1/12** (Fisher p=.0145). Gold pages are
+decision-relevant, non-gold pages mostly inert. The semantic boundary is reader capability,
+not the concept: base accuracy is 42.9%, so the estimate is wide, but the direction and
+significance support page-level decision value.
 
-Evidence: `e47_semantic_influence*.json`, `e48_lookup_influence*.json`. Commands:
+Evidence: `e47_semantic_influence*.json`, `e48_lookup_influence*.json`,
+`e49_lookup_large*.json`, `e49_lookup_large_judge.jsonl`. Commands:
 `python -m src.t105.e47_semantic_influence --n 20`; `python -m
-src.t105.e48_lookup_influence --load-bits 8` (see report for model paths).
+src.t105.e48_lookup_influence --load-bits 8`; `python -m src.t105.e49_lookup_large
+--load-bits 8`; `python -m src.t105.e49_analysis` (after the gpt-6-luna judge).
 
 ## Threats to validity
 

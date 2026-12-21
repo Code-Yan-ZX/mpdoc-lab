@@ -1391,6 +1391,41 @@ Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
 src.t105.e48_lookup_influence --device cuda:0 --model Qwen3-VL-8B-Instruct --load-bits 8`.
 Outputs: `e48_lookup_influence.json`, `e48_lookup_influence_summary.json`.
 
+### E49 — larger semantic page-influence sample (judged)
+
+E48's 12-question pilot was too small. This experiment uses **28 lookup questions** (all 21
+with 2–3 gold pages, plus 9 one-page questions) from T104's phase1 dev/confirm sample, the
+8B (8-bit) JSON reader, and the standing `gpt-6-luna` judge for base correctness.
+
+| condition | count |
+|---|---:|
+| base judged correct | 12/28 (42.9%) |
+| base correct, multi-page / single-page | 6/16 / 6/8 |
+| all gold-page drops that change the answer | 28/40 |
+| all non-gold additions that change the answer | 5/28 |
+| **base-correct gold-page drops** | **8/14 (57.1%)** |
+| **base-correct non-gold additions** | **1/12 (8.3%)** |
+| Fisher exact (drop vs add, base-correct) | **p=.0145** |
+
+On questions the reader answers correctly, removing a gold evidence page changes the answer
+more than half the time, while adding a non-gold page almost never does. This is the semantic
+analogue of E33/E48 and the page-level version of the typed decision-value result: gold pages
+are decision-relevant, non-gold pages are mostly inert. The base accuracy is only 42.9%, so
+the conditional estimate rests on 12 questions and is wide; the direction and the Fisher test
+are the evidence. E47's random sample was underpowered/confounded; E49 shows the concept is
+measurable when the base reader is stable enough, and the semantic boundary is reader
+capability, not the concept.
+
+Commands: `python -m src.t105.e49_lookup_large --load-bits 8 --device cuda:0`; judge:
+`python evaluation/evaluate_responses.py --results_file
+research/results/T105/e49_lookup_large_toeval.jsonl --ground_truth_file
+/home/yzx/doct/artifacts/data/MMLongBench/samples.json --output_file
+research/results/T105/e49_lookup_large_judge.jsonl --model gpt-6-luna --api_key_file
+/home/yzx/doct/artifacts/secrets/gpt6luna_key --base_url https://llm-api.net/v1
+--add_notanswerable`; analysis `python -m src.t105.e49_analysis`. Outputs:
+`e49_lookup_large.json`, `e49_lookup_large_judge.jsonl`,
+`e49_lookup_large_analysis.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

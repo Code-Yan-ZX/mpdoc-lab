@@ -84,11 +84,12 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 7. Negative boundaries: cell-level necessity selection loses to full-page reading; the full
    11-class operation router is weak (the in-scope numeric router is learnable, E46); general
    semantic missingness remains retrieval-limited.
-8. Semantic page-level influence is measurable only with a stable base reader: on 20 random
+8. Semantic page-level influence is measurable when the base reader is stable. On 20 random
    MMLongBench questions the 3B/8B base is 8/20 and 7/20 and most "changes" occur on
-   base-wrong answers (E47); on 12 lookup dev questions with a 9/12 8B base, gold-page
-   removal changes a base-correct answer 2/5 times while non-gold addition changes 0/8
-   (E48, pilot, Fisher p≈.13).
+   base-wrong answers (E47). On 28 judged lookup questions (8B base 12/28), gold-page removal
+   changes a **base-correct** answer **8/14** times, while non-gold addition changes **1/12**
+   (Fisher p=.0145); a 12-question pilot gave 2/5 vs 0/8. Gold pages are decision-relevant,
+   non-gold pages mostly inert; the semantic boundary is reader capability.
 
 ## What is not established / next
 

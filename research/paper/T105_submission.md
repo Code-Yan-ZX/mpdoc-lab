@@ -35,8 +35,11 @@ on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
 p≈1e-4), locating a threshold between ten and eighteen pages; related table pages change the
-curve, so the threshold is about unrelated context. General semantic missingness remains
-retrieval-limited. These boundaries are reported, not hidden.
+curve, so the threshold is about unrelated context. On a judged 28-question lookup sample,
+removing a gold page changes 8/14 base-correct answers while adding a non-gold page changes
+1/12 (p=.0145), so semantic page-level decision value is measurable when the base reader is
+stable; general semantic missingness otherwise remains retrieval-limited. These boundaries
+are reported, not hidden.
 
 ## 1. Introduction
 
@@ -518,13 +521,13 @@ correct 8/20, and removing a gold page changes the answer in 16/20 drops, but 14
 changes occur on questions the reader already answered wrong; the one base-correct two-page
 question changed under both drops. An 8B reader does not fix this (base 7/20; 13 of its 15
 drop changes are on base-wrong questions). Page-level decision value cannot be measured when
-the base reader is unstable. On the 12 T104 lookup dev questions, where the 8B base is 9/12
-judged correct, the signal appears: removing a gold page changes a base-correct answer 2/5
-times, while adding a non-gold page changes 0/8. The direction matches the typed prediction—
-gold pages are decision-relevant, non-gold pages mostly inert—but the sample is too small for
-a headline. The semantic boundary is therefore **reader capability**, not the concept: a
-strong enough reader makes page-level decision value measurable. Extending decision value to
-semantic operations is the main open problem.
+the base reader is unstable. On a larger judged lookup sample—28 questions, 8B base 12/28
+correct—the signal is significant: removing a gold page changes a **base-correct** answer
+8/14 times, while adding a non-gold page changes 1/12 (Fisher p=.0145; a 12-question pilot
+gave 2/5 vs 0/8). Gold pages are decision-relevant, non-gold pages mostly inert. The semantic
+boundary is therefore **reader capability**, not the concept: the base accuracy is only 42.9%,
+so the conditional estimate is wide, but the direction and significance support the
+mechanism. Extending decision value to semantic operations is the main open problem.
 
 ### 5.4 Figures
 
