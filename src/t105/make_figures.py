@@ -294,6 +294,103 @@ def fig_consensus4():
     plt.close(fig)
 
 
+def fig_decision_value():
+    data = load("e35_decision_value.json")["summary"]["by_operation"]
+    order = [("range", "max−min"), ("top2", "top−2"), ("top2ratio", "max/second"),
+             ("sum", "sum")]
+    labels = [f"{title}\n({data[key]['cells']} cells)" for key, title in order]
+    pivotal = [data[key]["none"]["actual_change_rate"] for key, _ in order]
+    oracle = [data[key]["oracle"]["acquisition_rate"] for key, _ in order]
+    x = np.arange(len(order))
+    width = 0.36
+    fig, ax = plt.subplots(figsize=(3.5, 2.2))
+    ax.bar(x - width / 2, pivotal, width - 0.03, color=ORANGE, label="pivotal (decision value)")
+    ax.bar(x + width / 2, oracle, width - 0.03, color=BLUE,
+           label="acquired under an oracle bound")
+    ax.axhline(1.0, color=GRAY, linewidth=1.0, linestyle="--")
+    handles, legend_labels = ax.get_legend_handles_labels()
+    handles.append(plt.Line2D([0], [0], color=GRAY, linewidth=1.0, linestyle="--"))
+    legend_labels.append("necessary (typed support)")
+    for i, (p, o) in enumerate(zip(pivotal, oracle)):
+        ax.text(i - width / 2, p + 0.02, f"{p:.2f}", ha="center", va="bottom",
+                fontsize=6, color=TEXT)
+        ax.text(i + width / 2, o + 0.02, f"{o:.2f}", ha="center", va="bottom",
+                fontsize=6, color=TEXT)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("share of cells")
+    ax.set_title("Necessity is not decision value")
+    ax.legend(handles, legend_labels, frameon=False, loc="upper center", ncol=1,
+              bbox_to_anchor=(0.5, -0.38))
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig9_decision_value.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_context_scaling():
+    data = load("e38_trend.json")
+    ks = [int(k) for k in data["ks"]]
+    acc = [data["by_k"][str(k)]["accuracy"] for k in ks]
+    ci = [data["by_k"][str(k)]["ci95_clustered"] for k in ks]
+    lower = [a - c[0] for a, c in zip(acc, ci)]
+    upper = [c[1] - a for a, c in zip(acc, ci)]
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
+    ax.axvspan(10, 18, color="#f2f2f2", zorder=0)
+    ax.errorbar(ks, acc, yerr=[lower, upper], color=BLUE, linewidth=1.6,
+                marker="o", markersize=4, capsize=2.5, capthick=0.8,
+                elinewidth=0.9, label="row-cell accuracy (n=46)")
+    for k, a in zip(ks, acc):
+        if k in (0, 16, 24):
+            ax.annotate(f"{a:.3f}", (k, a), textcoords="offset points",
+                        xytext=(0, 8), ha="center", fontsize=6, color=TEXT)
+    ax.text(14, 0.30, "threshold\n10–18 pages", ha="center", va="center",
+            rotation=90, fontsize=6, color=GRAY)
+    ax.set_xlabel("distractor pages K")
+    ax.set_ylabel("accuracy")
+    ax.set_ylim(0, 0.60)
+    ax.set_xlim(-1, 25)
+    ax.set_title("Evidence-space threshold")
+    p = data["page_test"]["p_decreasing"]
+    ax.text(0.03, 0.95, f"Page L p={p:.0e}; 0 wins / 8–9 losses at K≥16",
+            transform=ax.transAxes, fontsize=6, color=GRAY, va="top")
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig10_context_scaling.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_regime_policy():
+    data = load("e42_regime_policy.json")["summary"]["by_family"]
+    families = [("rowcell", "row-cell"), ("order", "order stats"), ("sum", "sums")]
+    general = [data[key]["general_correct"] / data[key]["n"] for key, _ in families]
+    policy = [data[key]["policy_correct"] / data[key]["n"] for key, _ in families]
+    x = np.arange(len(families))
+    width = 0.36
+    fig, ax = plt.subplots(figsize=(3.2, 2.1))
+    ax.bar(x - width / 2, general, width - 0.03, color=GRAY, label="general reader")
+    ax.bar(x + width / 2, policy, width - 0.03, color=BLUE, label="regime-routed policy")
+    for i, (g, p) in enumerate(zip(general, policy)):
+        ax.text(i - width / 2, g + 0.015, f"{g:.2f}", ha="center", va="bottom",
+                fontsize=6, color=TEXT)
+        ax.text(i + width / 2, p + 0.015, f"{p:.2f}", ha="center", va="bottom",
+                fontsize=6, color=TEXT)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{title}\n(n={data[key]['n']})" for key, title in families])
+    ax.set_ylim(0, 0.82)
+    ax.set_ylabel("accuracy")
+    ax.set_title("Regime routing preserves the best arm")
+    ax.legend(frameon=False, loc="upper left")
+    style(ax)
+    fig.tight_layout(pad=0.3)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig11_regime_policy.{ext}", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_law()
     fig_certificate()
@@ -303,4 +400,7 @@ if __name__ == "__main__":
     fig_two_view()
     fig_consensus()
     fig_consensus4()
+    fig_decision_value()
+    fig_context_scaling()
+    fig_regime_policy()
     print("wrote figures to", OUT)

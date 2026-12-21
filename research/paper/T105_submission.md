@@ -480,6 +480,25 @@ ceiling.*
 
 *Figure 7. Coverage–precision frontier for single views and multi-view consensus.*
 
+![Decision value](figures/fig9_decision_value.png)
+
+*Figure 8. Necessity is not decision value. Every cell is necessary (dashed line at 1.0),
+but the pivotal share is 3–5% for order statistics and 96% for sums. An oracle column bound
+prunes max−min to its 3% pivotal set, but keeps 99–100% of top−2/max-second cells; sums are
+irreducible.*
+
+![Evidence-space threshold](figures/fig10_context_scaling.png)
+
+*Figure 9. Row-cell accuracy versus the number of same-document distractor pages (n=46;
+bars are document-clustered 95% CIs). The effect is flat to ten pages and becomes large and
+significant at 18–26 pages (Page's L p≈1e-4; zero wins against 8–9 losses).*
+
+![Regime policy](figures/fig11_regime_policy.png)
+
+*Figure 10. A question-text router selecting the regime's arm recovers the best per-family
+arm on row-cell, order-statistic and sum questions, while the same 3B reader with a general
+answer prompt stays near zero.*
+
 ## 6. Discussion and Limitations
 
 Sensitivity explains how much an answer could change; identifiability explains whether the
