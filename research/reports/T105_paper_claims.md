@@ -378,6 +378,18 @@ Evidence: `e57_page_preview.json`; inputs `e49_lookup_large.json`,
 `e53_semantic_large.json`. Command: `python -m src.t105.e57_page_preview --load-bits 8
 --width 300`.
 
+## Claim 24 — Selective semantic QA is possible but modest
+
+**Claim.** On 153 matched MMLongBench dev questions, a leave-one-document-out certificate
+over cross-system agreement (DocLens vs our reader), question group and answer shape reaches
+**87.1% precision at 20% coverage** and **77.6% at 50%**, versus **73.2%** for
+always-DocLens on the matched set. The gain is modest and concentrated in easy groups; the
+learned ordering matches DocLens correctness on this sample. It gives AIRA-H's semantic arm
+a risk–coverage option, but it does not close the general-QA gap.
+
+Evidence: `e58_selective_doclens.json`; inputs T049 DocLens judgments and
+`e50_doclens_compare_3b.json`. Command: `python -m src.t105.e58_selective_doclens`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

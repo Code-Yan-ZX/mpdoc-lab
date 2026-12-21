@@ -1629,6 +1629,29 @@ available proxy.
 Command: `python -m src.t105.e57_page_preview --load-bits 8 --width 300`. Output:
 `e57_page_preview.json`.
 
+### E58 — selective semantic QA with cross-system agreement
+
+DocLens answers 112/160 (70.0%) at full coverage. This experiment asks whether a certificate
+over **agreement between DocLens and our reader** can select a higher-precision subset.
+Features (available at inference): answer Jaccard/exact agreement, our top2/top4 agreement,
+answer lengths, not-answerable flag, question group. Label: DocLens correctness.
+Leave-one-document-out; 153 matched questions.
+
+| coverage | learned precision | always-DocLens precision on the same subset |
+|---:|---:|---:|
+| 20% | **.871** | .871 |
+| 30% | .826 | .826 |
+| 50% | **.776** | .776 |
+| 100% | .732 | .732 |
+
+The certificate reaches 87.1% at 20% coverage and 77.6% at 50%, versus 73.2% for
+always-DocLens on the matched set. The gain is modest and comes mostly from easy groups and
+cross-system agreement; the learned ordering matches DocLens correctness on this sample. It
+does not close the general-QA gap, but it gives AIRA-H's semantic arm a risk–coverage option
+instead of always answering.
+
+Command: `python -m src.t105.e58_selective_doclens`. Output: `e58_selective_doclens.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

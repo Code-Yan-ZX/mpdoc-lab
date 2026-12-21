@@ -33,7 +33,10 @@ page selection, scale or modality. On the 25 T104 financial questions, a DocLens
 sampler/adjudicator on the same pages answers `3/25` (`12.0%`) versus the compiler's
 `24/25` (`96.0%`). AIRA-H, a doc+keyword router composing the two systems, answers `135/185` (`73.0%`) on a
 mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style alone; the oracle
-router is `73.5%`. An exploratory scale-up to all 83 10-K
+router is `73.5%`. On the semantic arm, a leave-one-document-out certificate over
+cross-system agreement and question group raises precision to `87.1%` at 20% coverage and
+`77.6%` at 50%, versus `73.2%` for always-DocLens on the 153 matched dev questions—a modest
+selective option, not a general-QA win. An exploratory scale-up to all 83 10-K
 questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
 on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
