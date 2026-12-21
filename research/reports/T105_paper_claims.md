@@ -166,6 +166,12 @@ bound). An empirical bound prunes 15% but misses 16% of real changes.
 Evidence: `e35_decision_value.json` (27 order questions / 1,322 cells; 28 sum questions /
 2,029 cells). Command: `python -m src.t105.e35_decision_value`.
 
+**Proposition (no free pruning).** For top-k and unbounded sums, `V(a|O)=1` for every
+unobserved artifact whenever the answer is not already determined, so the sound predicate is
+constant and no content-free rule can prune. For max/min/range with a known bound and for
+support-local operations, `V` is computable and prunes. This is the theoretical form of the
+E35 measurement.
+
 ## Claim 10 — Cross-column dependencies rank, but do not certify
 
 **Claim.** Hiding the target column and using only the other columns of the same row,

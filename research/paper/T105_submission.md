@@ -15,8 +15,9 @@ operation-typed. Support-local operations name their support and are acquisition
 mass-dependent operations are diffuse (`96.5%` of cells are pivotal) and require closure or
 calibrated intervals; order statistics are the sharp case: every cell is necessary, but only
 `3.8%` are pivotal, and a *sound* content-free test cannot prune them—even an oracle column
-bound keeps `86%` of order-statistic cells (`99–100%` for top-2). A content-free support predictor with a perfect reader
-answers `10/41` row-cell questions, below full-page reading (`18/46`), so per-cell
+bound keeps `86%` of order-statistic cells (`99–100%` for top-2). A content-free support
+predictor with a perfect reader answers `10/41` row-cell questions that have a usable cell
+pool, below full-page reading (`18/46`), so per-cell
 "necessary evidence is learnable" does not imply an acquisition decision. Cross-column
 dependencies rank the extremum (AUC `.688`) but cannot certify it. The sensitivity law
 `P(change)=1-(1-r)^k` holds within about one point across 5,397 columns and 12 operations.
@@ -24,11 +25,12 @@ AIRA turns the regime map into a policy that acquires named support, executes pa
 with closure or intervals, ranks order-statistic blocks with a risk certificate, reads the
 table when binding is the bottleneck, and abstains otherwise. On natural tables, a
 question-text router reaches `49/116` (`42.2%`) versus `5/116` (`4.3%`) for the same reader
-without a schema, at lower model cost. On 10-K annual reports, an obligation compiler
+without a schema, with fewer 3B calls per question. On 10-K annual reports, an obligation compiler
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
 a text-layer reader answers `8/49`, so the gain is composition, not page selection or
-modality. Scaling to all 83 10-K questions gives `59%`
-coverage at `80%` precision, with the residual concentrated in role-definition binding.
+modality. An exploratory scale-up to all 83 10-K
+questions gives `59%` coverage at `80%` precision, with the residual concentrated in
+role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
 p≈1e-4), locating a threshold between ten and eighteen pages. General semantic missingness
@@ -80,8 +82,9 @@ Contributions: (i) the **necessity–decision-value separation**: every cell can
 while few are pivotal, and the sound test cannot prune order statistics; the sensitivity law
 `1-(1-r)^k` and the influence-identifiability regimes follow; (ii) the **soundness boundary**
 of content-free decision value (support-local and closed mass are certifiable; order
-statistics are rankable at AUC .688 but not certifiable; aggregates are diffuse), plus the
-certificate frontier; (iii) AIRA, a regime-routed policy with binding-preserving merge,
+statistics are rankable at AUC .688 but not certifiable; aggregates are diffuse), including
+the impossibility that for top-k and unbounded sums the sound predicate is constant, so no
+acquisition rule can prune; plus the certificate frontier; (iii) AIRA, a regime-routed policy with binding-preserving merge,
 parsed-column execution, calibrated intervals and abstention; (iv) mechanism evidence that
 row-cell failures are binding failures, that cell-level necessity selection loses to
 full-page reading even with a perfect reader, and that unconditional acquisition harms
@@ -252,8 +255,26 @@ pivotal and no bound prunes. The empirical bound (max of observed cells) prunes 
 misses 16% of real changes: it excludes exactly the hidden maximum. Sound pruning therefore
 needs a **domain constraint**, not an observed statistic.
 
+**Proposition 6 (no free pruning).** For top-k and for sum over an unbounded value domain,
+`V(a|O)=1` for every unobserved `a` whenever `O` does not already determine the answer.
+Hence the sound decision-value predicate is constant on the unobserved set, and no
+content-free acquisition rule can prune the necessary support. For max/min/range with a
+known bound, and for support-local operations, `V` is computable and can prune.
+
+*Proof.* For top-k, any unobserved artifact can be assigned a value above the k-th largest
+observed value, which changes the top-k set; the completion is feasible because the domain
+is unbounded. For sum, any nonzero assignment changes the sum. For max with upper bound `U`,
+an artifact whose feasible range lies at or below the observed maximum cannot change the
+answer, so `V=0`; a range/argmax test is analogous. For support-local operations only the
+named cells enter `f`. ∎
+
+The proposition explains the natural measurement: order-statistic necessity is universal
+(100%) while pivotal influence is 3.8%, but the sound predicate still flags 100%; sums are
+pivotal 96.5% and cannot be pruned. The impossibility is not a limitation of the estimator;
+it is a property of the operation and the domain.
+
 **Consequence.** Relevance, necessity and sufficiency are proxies for `V`, and a stop rule
-based on any of them can be wrong. Because sound `V` is uninformative for top-2 and sums,
+based on any of them can be wrong. Because sound `V` is uninformative for top-k and sums,
 the practical object is either (i) a ranked `V` under a dependency prior—cross-column
 features give argmax AUC .688 and find the extremum after 33.5% of rows versus 50% random,
 but cannot certify—or (ii) a risk-controlled certificate or conformal interval. This is why
@@ -440,7 +461,7 @@ programmatic composition, not page selection or text access. The ten compiler mi
 binding (five Costco debt questions whose benchmark definition is not the balance-sheet
 line, two Netflix advertising questions whose statement line is "Marketing", one Amazon DPO
 and one Adobe ROA rounding/average convention, one Costco buyback unit). Scaling exposes the
-`R_bind` boundary, not an arithmetic one. The additional templates were specified from the
+**binding-limited regime** (`R_bind`), not an arithmetic one. The additional templates were specified from the
 question taxonomy and evaluated on the same questions, so this scale-up is exploratory; the
 confirmatory financial result remains the pre-registered 25-question set (24/25).
 
@@ -576,5 +597,20 @@ All controlled and natural results are computed from committed per-instance outp
 sensitivity law, certificate frontier, binding audit, acquisition simulation, capstone,
 intervals, harm, constraints, QA-image pipeline, two-view/multi-view certificates, and
 gold-grid re-evaluation each have a dedicated script and aggregate JSON; per-instance outputs
-are committed or gzip-compressed. Numeric answers are scored deterministically with
-rounding-aware tolerance; judged numbers use the standing gpt-6-luna evaluator.
+are committed or gzip-compressed.
+
+The 2026-12-20 decision-value block: `e35_decision_value.py` (sound/empirical/oracle bounds
+on natural columns), `e36_dependency_value.py` (leave-one-document-out cross-column rank),
+`e37_selection_ceiling.py` (top-k + perfect reader), `e38_context_scaling.py` and
+`e38_trend.py` (K dose, clustered CIs, Page test), `e39_general_reader.py` (same-model
+general baseline; 8B subset via `--load-bits 8`), `e40_fin_scale.py` (83-question 10-K
+coverage), `e41_fin_vlm.py` (matched-evidence images), `e42_regime_policy.py` (question-text
+router), `e43_vlm_column.py` (VLM column listing), and `e44_text_reader.py` (matched-evidence
+native text). Commands are in the corresponding report sections.
+
+Numeric answers in E35–E44 are scored deterministically with unit- and rounding-aware
+tolerance; these are programmatic agreement rates, not judge scores. The confirmatory
+financial 25-question result (T104) and all QA numbers reported elsewhere use the standing
+`gpt-6-luna` evaluator with `--add_notanswerable`; historical judges are labelled separately.
+The exploratory 83-question scale-up (E40) is explicitly not a confirmatory judge-scored
+result.

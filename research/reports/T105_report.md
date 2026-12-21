@@ -1,8 +1,26 @@
 # T105 report — What would change the answer? Evidence influence, identifiability, and certificates
 
-2026-12-20. Interim report for the user-directed long-term Goal. Protocol:
-`research/protocols/T105_evidence_influence.md`. This report covers E0–E5; natural-grid
-validation and the unified acquisition policy are the next block.
+2026-12-20. Interim report for the user-directed long-term Goal. Protocols:
+`research/protocols/T105_evidence_influence.md` (E0–E34) and
+`research/protocols/T105_decision_value_amendment.md` (E35–E44). This report now covers the
+full block: controlled influence, natural grids, the decision-value boundary, natural scale,
+matched-evidence composition, and the regime policy.
+
+**Current findings.** Decision value is not necessity. On natural order-statistic columns
+every cell is necessary but only 3.8% are pivotal; a sound content-free test flags 100% and
+an oracle column bound still acquires 86% (99–100% for top-2); sums are 96.5% pivotal and
+cannot be pruned. This is an operation-level impossibility, not an estimator limitation
+(Proposition 6 in the paper). A content-free support predictor with a perfect reader answers
+10/41 row-cell questions, below full-page reading (18/46), so per-cell predictiveness does
+not imply a decision. Cross-column dependencies rank the extremum (AUC .688) but cannot
+certify. On natural tables, a question-text router applying the regime's arm reaches 49/116
+(42.2%) versus 5/116 (4.3%) for the same 3B reader without a schema; on 10-K financial
+statements, the obligation compiler answers 39/49 (79.6%) on exactly the pages where an
+image VLM answers 7/49 and a native-text VLM answers 8/49, so the gain is composition, not
+acquisition or modality. The VLM cannot list the column itself (0/10 order, 0/10 sum). The
+evidence-space threshold is real but only at 18–26 pages: accuracy is flat to ten pages and
+drops from 34.8% to 17.4/15.2% at 18–26 (0 wins / 8–9 losses, Page's L p≈1e-4). General
+semantic missingness remains a boundary.
 
 ## 1. Question
 
