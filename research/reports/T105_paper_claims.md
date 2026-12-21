@@ -153,6 +153,96 @@ Paired comparisons with document-clustered intervals: order statistics +.786 [.5
 row-cell questions, POTATR re-parse) is a pilot; it is not a headline until the parse and
 binding policy are validated.
 
+## Claim 9 — Necessity is not decision value
+
+**Claim.** On natural tables, belonging to the operation's typed support (necessity) does
+not mean that revealing the artifact can change the answer (decision value). For
+order-statistic columns every cell is necessary, but only **3.8%** are pivotal under
+single-cell deletion; for sums 96.5% are pivotal. A sound content-free test cannot exploit
+the difference: without a bound it flags 100% of necessary cells, and even an oracle column
+bound keeps 98.7–100% for top-2/ratio. Only max−min becomes sparse (3.2% with an oracle
+bound). An empirical bound prunes 15% but misses 16% of real changes.
+
+Evidence: `e35_decision_value.json` (27 order questions / 1,322 cells; 28 sum questions /
+2,029 cells). Command: `python -m src.t105.e35_decision_value`.
+
+## Claim 10 — Cross-column dependencies rank, but do not certify
+
+**Claim.** Hiding the target column and using only the other columns of the same row,
+leave-one-document-out argmax AUC is .688 (position-only .599), and the first pivotal row is
+acquired after 33.5% of rows versus 50% random (top-2: 25.1%). The signal is real and useful
+for ordering, but it cannot prove an unread row is non-pivotal; the oracle rank fraction is
+2.7%.
+
+Evidence: `e36_dependency_value.json` (25 questions / 1,318 rows). Command:
+`python -m src.t105.e36_dependency_value`.
+
+## Claim 11 — Cell-level necessity selection fails end-to-end
+
+**Claim.** The E34 content-free support predictor does not yield a viable acquisition
+decision on the 46 natural row-cell questions. Top-2 recovers both support cells in 15/41
+questions; with a **perfect reader** on the selected cells it answers 10/41 (24.4%), below
+the full-page reader's 18/46 (39.1%). The oracle selection inside the same annotation pool
+answers 12/41 (29.3%), so the interface, not only the ranker, limits the pipeline. Per-cell
+AUC does not imply top-k decision value.
+
+Evidence: `e37_selection_ceiling.json`. Command: `python -m
+src.t105.e37_selection_ceiling`.
+
+## Claim 12 — The general reader fails; schema and execution are the lever
+
+**Claim.** With the same Qwen2.5-VL-3B and the same page images, a general answer prompt
+(no schema, no executor) scores row-cell 4/46 (.087), order statistics 1/30 (.033), sums
+0/40 (.000). The schema-guided/parsed arms score 18/46, 21/30 and 10/40. Removing the typed
+operation drops the same reader by 25–67 points.
+
+Evidence: `e39_general_reader.json`; arms `e21_vlm_fullpage.json`,
+`e29_mineru_order.json`, `e30_mineru_sum.json`. Command: `python -m
+src.t105.e39_general_reader --families rowcell,order,sum`.
+
+## Claim 13 — The obligation compiler scales, with a binding boundary
+
+**Claim.** On all 83 MMLongBench-Doc 10-K questions (8 companies), a company-independent
+obligation library answers 49 (59.0%) and agrees exactly on 39/49 (79.6%; 40/49 within 4×
+rounding). The 10 misses are binding/definition ambiguity: 5 Costco debt questions use a
+benchmark definition not on the balance sheet, 2 Netflix advertising questions use a
+definition other than the "Marketing" line, 1 Amazon DPO and 1 Adobe ROA are rounding/
+average conventions, and 1 Costco buyback differs by one unit. The T104 96% was a curated
+25-question subset; the full set exposes the `R_bind` boundary.
+
+Evidence: `e40_fin_scale.json`. Command: `python -m src.t105.e40_fin_scale`.
+
+## Claim 14 — Matched evidence: composition, not acquisition
+
+**Claim.** Giving the general 3B reader exactly the statement pages the compiler used, on
+the same 49 questions, yields 7/49 (14.3%) versus the compiler's 39/49 (79.6%). The +65
+point gap is the typed obligation, question-aware role grounding and programmatic
+composition, not page selection. This is the cleanest natural isolation of the mechanism.
+
+Evidence: `e41_fin_vlm_summary.json`. Command: `python -m src.t105.e41_fin_vlm
+--device cuda:1`.
+
+## Claim 15 — A regime-routed policy matches the best arm
+
+**Claim.** A question-text router (96.6% on 116 numeric PubTables questions) selecting the
+regime's arm scores 49/116 (42.2%) versus 5/116 (4.3%) for the general reader, at 0.40 3B
+calls + 0.60 parses per question versus 1.0 3B call. It matches the best per-family arm on
+every family; no fixed arm does.
+
+Evidence: `e42_regime_policy.json`. Command: `python -m src.t105.e42_regime_policy`.
+
+## Claim 16 — Evidence-space scaling: directional, not yet significant
+
+**Claim.** Adding 2/4/8 same-document distractor pages to the 46 row-cell questions changes
+accuracy 34.8 → 28.3 → 26.1 → 26.1% (document-clustered CIs overlap; McNemar K=8 p=.219).
+At this scale targeted reading's advantage over reading the pages is not established. A
+higher-dose run (K=16,24) tests whether the effect emerges with a genuinely large evidence
+space.
+
+Evidence: `e38_context_scaling.json`, `e38_analysis.json`. Command: `python -m
+src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; `python -m
+src.t105.e38_analysis`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level
@@ -173,22 +263,33 @@ binding policy are validated.
 Long-Document Reasoning.
 
 **Contributions.**
-1. The answer-support / certificate-support distinction and the sensitivity law
-   `1-(1-r)^k`.
-2. The influence-identifiability regimes: support-local, order-statistic, mass-dependent,
-   support-uncertain, with a content-free certificate frontier.
-3. AIRA, a regime-aware acquisition and answering policy that outputs exact answers,
-   risk-controlled answers, calibrated intervals or abstentions, and a binding-preserving
-   merge.
-4. Mechanism evidence that row-cell failures are binding failures and that unconditional
-   acquisition harms through binding competition.
-5. Natural evidence on financial statements and PubTables-QA, plus the boundary on general
-   semantic missingness.
+1. The answer-support / certificate-support distinction, the sensitivity law
+   `1-(1-r)^k`, and the **necessity ≠ decision value** separation (E35): every cell can be
+   necessary while few are pivotal, and the sound test cannot prune order statistics.
+2. The influence-identifiability regimes and their **soundness boundary**: support-local and
+   closed-mass operations are certifiable; order statistics are rankable (cross-column
+   dependency AUC .688) but not certifiable; mass operations are diffuse; binding-limited
+   operations are limited by role grounding, not value acquisition.
+3. AIRA, a regime-aware acquisition and answering policy that routes a question to schema
+   acquisition, parsed-column execution with closure/interval, ranked acquisition with a
+   risk certificate, or abstention, and merges evidence only into named roles.
+4. Mechanism evidence that row-cell failures are binding failures, that cell-level necessity
+   selection loses to full-page reading even with a perfect reader (E37), and that
+   unconditional acquisition harms through binding competition.
+5. Natural evidence: a regime-routed policy at 49/116 (42.2%) vs 5/116 (4.3%) for the same
+   general reader (E42); a matched-evidence financial compiler at 39/49 (79.6%) vs 7/49
+   (14.3%) for the VLM on the same pages (E41); a 59%-coverage, 80%-precision scale-up to
+   all 83 10-K questions (E40); plus the boundary on general semantic missingness and the
+   non-significant evidence-space scaling at 10 pages (E38).
 
 **What is still missing for submission.**
-- E8 natural end-to-end row-cell result (or a stronger natural binding pilot).
-- Scale the order-statistic and sum results to all matching PubTables-QA questions with
-  document-clustered intervals.
-- A learned operation/obligation compiler (T104's open problem).
-- Fix the sum interval undercoverage.
-- A direct end-to-end AIRA run on a natural benchmark, not only controlled simulations.
+- The high-dose evidence-space result (K=16,24) to decide whether targeted reading's
+  advantage emerges at genuinely long contexts.
+- A learned operation/obligation compiler for free-form questions (T104's open problem);
+  the current router is keyword-based and scoped to numeric questions.
+- Fix the sum interval undercoverage at high missingness (E5) and report it as the
+  calibrated-output boundary.
+- A stronger agentic baseline with a scratchpad/tool loop; E39/E41 use a single general
+  answer prompt, not a multi-step agent.
+- General long-document QA (MMLongBench non-financial) remains a boundary: retrieval and
+  sufficiency heuristics, not a sound decision-value test.

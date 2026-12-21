@@ -7,29 +7,29 @@ Anonymous submission. Research manuscript, 2026.
 A long-document reader observes only part of a document. When decisive evidence is missing,
 systems often answer confidently and wrongly; yet adding more evidence can destroy answers
 that were already correct. We ask which unobserved evidence could change the answer, and
-whether a system can know that without seeing its content. Two properties of the query
-govern the answer. First, the **influence cardinality** `k`—the number of artifacts whose
-deletion changes the answer—predicts the answer-change probability as `1-(1-r)^k`; across
-5,397 table columns and 12 operations the law holds within about one point. Second,
-influence must be **identifiable**: support-local operations name their support and are
-acquisition-optimal; order statistics are only partially identifiable; mass-dependent
-operations have diffuse influence and require closure or calibrated intervals. The same
-distinction explains the natural operation hierarchy: row-cell operations have the smallest
-value-support but need three bindings, and on the correct benchmark images a schema-guided
-reader recovers 18/46, rising to 23/46 at 82.6% precision under a 2-of-3 view consensus; a
-learned certificate over view agreement predicts sufficiency with AUC .87. A parsed pipeline
-on a mismatched PDF version recovers 7/46. We introduce AIRA, a
-regime-aware policy that acquires the named support, ranks order-statistic blocks, returns
-calibrated intervals for aggregates, and merges evidence only into named roles.
-Binding-preserving merge is necessary: duplicate headers or row labels make a unique answer
-ambiguous in 80–100% of cases, while uniquely named evidence never does. On natural
-financial statements and PubTables-QA, the framework answers 24/25 ratio questions (96% vs
-7–13%), 23/30 order-statistic questions (76.7% vs 3.6%), and 4/40 column sums at 100%
-precision under closure; on gold table structures simple all-value sums reach 17/29, and a
-deployable MinerU parser on the released images reaches 10/29, showing that the parsed sum
-number was extraction-limited. When missingness is only semantic, no
-tested device beats retrieval order; answer-set stability also fails. These boundaries are
-reported, not hidden.
+whether a system can know that without seeing its content. The question is usually answered
+by **relevance** (retrieval) or **necessity** (typed support). We show that neither is the
+right target: the decision-relevant quantity is **decision value**—whether revealing an
+artifact can change the answer from the current observation. Decision value is
+operation-typed. Support-local operations name their support and are acquisition-optimal;
+mass-dependent operations are diffuse (`96.5%` of cells are pivotal) and require closure or
+calibrated intervals; order statistics are the sharp case: every cell is necessary, but only
+`3.8%` are pivotal, and a *sound* content-free test cannot prune them—even an oracle column
+bound keeps `86%` of cells for top-2. A content-free support predictor with a perfect reader
+answers `10/41` row-cell questions, below full-page reading (`18/46`), so per-cell
+"necessary evidence is learnable" does not imply an acquisition decision. Cross-column
+dependencies rank the extremum (AUC `.688`) but cannot certify it. The sensitivity law
+`P(change)=1-(1-r)^k` holds within about one point across 5,397 columns and 12 operations.
+AIRA turns the regime map into a policy that acquires named support, executes parsed columns
+with closure or intervals, ranks order-statistic blocks with a risk certificate, reads the
+table when binding is the bottleneck, and abstains otherwise. On natural tables, a
+question-text router reaches `49/116` (`42.2%`) versus `5/116` (`4.3%`) for the same reader
+without a schema, at lower model cost. On 10-K annual reports, an obligation compiler
+answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
+the gain is composition, not page selection. Scaling to all 83 10-K questions gives `59%`
+coverage at `80%` precision, with the residual concentrated in role-definition binding.
+Adding up to eight distractor pages is directionally harmful but not significant; general
+semantic missingness remains retrieval-limited. These boundaries are reported, not hidden.
 
 ## 1. Introduction
 
@@ -53,6 +53,18 @@ spread influence over the whole scope. The natural operation hierarchy follows f
 of a **binding cost** (how many roles must be bound, and how ambiguous the vocabulary is) and
 a **certificate cost** (how much evidence must be observed before the answer is determined).
 
+These properties are necessary but not sufficient for a decision. Active-retrieval and
+sufficiency methods score whether evidence is **relevant** or whether the current context is
+**sufficient**; typed systems test whether an artifact is **necessary**. None of these is
+the quantity an acquisition rule needs. We separate four objects: relevance `R(a)`,
+necessity `N(a)` (membership in the operation's support), sufficiency `Su(O)` (the observed
+set determines the answer), and **decision value** `V(a|O)` (revealing `a` can change the
+answer). `N(a)=1` does not imply `V(a|O)=1`: for a max question every cell is necessary, but
+only the cell that could exceed the observed maximum is decision-relevant. Decision value is
+computed from the operation algebra and the feasible value range, not from content. It is
+soundly identifiable only in some regimes, and the regime determines whether the right action
+is acquisition, closure, an interval, or abstention.
+
 We turn this account into AIRA (Acquisition under Influence-identifiability Regimes), which
 compiles a question into an operation over typed artifacts, enumerates consistent bindings,
 computes an answer set, and chooses among binding acquisition, support acquisition,
@@ -61,14 +73,20 @@ unbound evidence; acquisition may only extend a named role's candidate set. Addi
 duplicate header or row label makes a previously unique answer ambiguous in 80–100% of
 cases, while adding a uniquely named artifact never does.
 
-Contributions: (i) the answer-support / certificate-support distinction, the sensitivity law
-`1-(1-r)^k`, and the influence-identifiability regimes; (ii) a content-free certificate
-frontier and its soundness limits; (iii) AIRA with binding-preserving merge and calibrated
-interval output; (iv) mechanism evidence that row-cell failures are binding failures and that
-unconditional acquisition harms through binding competition; (v) natural evidence on
-financial statements and PubTables-QA, including two benchmark-version corrections, and
-negative boundaries on general semantic missingness, answer-set stability, and algebraic
-constraints.
+Contributions: (i) the **necessity–decision-value separation**: every cell can be necessary
+while few are pivotal, and the sound test cannot prune order statistics; the sensitivity law
+`1-(1-r)^k` and the influence-identifiability regimes follow; (ii) the **soundness boundary**
+of content-free decision value (support-local and closed mass are certifiable; order
+statistics are rankable at AUC .688 but not certifiable; aggregates are diffuse), plus the
+certificate frontier; (iii) AIRA, a regime-routed policy with binding-preserving merge,
+parsed-column execution, calibrated intervals and abstention; (iv) mechanism evidence that
+row-cell failures are binding failures, that cell-level necessity selection loses to
+full-page reading even with a perfect reader, and that unconditional acquisition harms
+through binding competition; (v) natural evidence: a regime-routed policy at 49/116 (42.2%)
+versus 5/116 (4.3%) for the same general reader, a matched-evidence financial compiler at
+39/49 (79.6%) versus 7/49 (14.3%) for the VLM on the same pages, and a 59%-coverage,
+80%-precision scale-up to all 83 10-K questions, with negative boundaries on general
+semantic missingness, answer-set stability, and evidence-space scaling at ten pages.
 
 ## 2. Related Work
 
@@ -178,6 +196,38 @@ selector errs with probability at least `1/2`; the gold answer is retained. A un
 artifact leaves `B(O)` unchanged.
 
 *Proof.* The competing binding contributes a second feasible answer. ∎
+
+### 3.6 Decision value is not necessity
+
+Let `O` be observed and `a∉O`. Necessity is support membership, `N(a)=1[a∈S]`. **Decision
+value** is the counterfactual:
+
+`V(a|O)=1` iff there is a feasible value of `a` for which the answer set `Y(O∪{a})` differs
+from `Y(O)`, holding the other unobserved artifacts at their feasible sets.
+
+**Proposition 5 (separation).** `N(a)=1` does not imply `V(a|O)=1`.
+
+*Proof.* For `max` with all other values observed at `M`, every cell is in the support
+(`N=1`); an unobserved cell with a feasible upper bound `u≤M` cannot change the maximum, so
+`V=0`. For `top-2` with an unbounded domain, any cell could exceed the second maximum, so
+`V=1` for every cell; with a known cap and two observed values at the cap, `V=0`. For `sum`
+over a scope with a nonzero feasible range, every cell has `V=1`. For support-local
+operations, only the named cells have `V=1`. ∎
+
+**Natural measurement (E35).** On 27 natural order-statistic columns (1,322 cells), every
+cell is necessary but only **3.8%** are pivotal under single-cell deletion. A sound
+content-free test flags 100% of cells; an oracle column bound still acquires 86%; only
+`max−min` becomes sparse (3.2% with the bound). On 28 sum columns (2,029 cells), 96.5% are
+pivotal and no bound prunes. The empirical bound (max of observed cells) prunes 15% but
+misses 16% of real changes: it excludes exactly the hidden maximum. Sound pruning therefore
+needs a **domain constraint**, not an observed statistic.
+
+**Consequence.** Relevance, necessity and sufficiency are proxies for `V`, and a stop rule
+based on any of them can be wrong. Because sound `V` is uninformative for top-2 and sums,
+the practical object is either (i) a ranked `V` under a dependency prior—cross-column
+features give argmax AUC .688 and find the extremum after 33.5% of rows versus 50% random,
+but cannot certify—or (ii) a risk-controlled certificate or conformal interval. This is why
+the regime map in §3.4 has different actions rather than one acquisition score.
 
 ## 4. Method: AIRA
 
@@ -315,7 +365,56 @@ localiser, and full-text QA all fail. Answer-set stability across k=1,2,3,6 also
 router distilled from 400 text-model labels reaches only 42% on held-out documents; the
 learned-compiler route needs stronger supervision.
 
-### 5.3 Figures
+### 5.3 Decision value, natural scale, and matched evidence
+
+**Necessity versus decision value (E35–E37).** Single-cell deletion on natural columns with
+all other cells observed:
+
+| operation | questions | cells | pivotal | sound acquisition | oracle-bound acquisition | empirical-bound FN |
+|---|---:|---:|---:|---:|---:|---:|
+| max−min | 4 | 185 | .032 | 1.000 | **.032** | **1.000** |
+| max−second | 12 | 695 | .033 | 1.000 | .987 | .043 |
+| max/second | 11 | 442 | .048 | 1.000 | 1.000 | .048 |
+| sum | 28 | 2,029 | .965 | 1.000 | 1.000 | .000 |
+
+Every order-statistic cell is necessary; 3.8% are pivotal; an oracle column bound prunes
+only 14% for top-2, and an empirical bound is unsound. `max−min` is the exception: its
+certificate-support is the two extremes, and a column bound prunes to 3.2% with no false
+negatives. Sums are irreducible. Cross-column row features rank the argmax at AUC .688
+(position-only .599) and find it after 33.5% of rows (top-2: 25.1%), but they do not
+certify.
+
+The end-to-end consequence is negative for cell-level selection: the E34 content-free
+predictor's top-2 cells, given a **perfect reader**, answer 10/41 row-cell questions
+(24.4%), below the full-page reader's 18/46 (39.1%); the oracle selection inside the same
+annotation pool answers 12/41. Per-cell AUC does not imply a decision.
+
+**The general reader and a regime-routed policy (E39/E42).** With the same Qwen2.5-VL-3B and
+the same pages, a general answer prompt (no schema or executor) scores 4/46 row-cell, 1/30
+order-statistic and 0/40 sum questions. Routing on the question text (96.6% accuracy over
+116 numeric questions) and applying the regime arm—schema-guided reader for row-cell,
+MinerU column plus exact operation for order/sums—scores **49/116 (42.2%)** versus
+**5/116 (4.3%)** for the general reader, at 0.40 3B calls + 0.60 parses per question versus
+1.0 3B call. The policy matches the best per-family arm on every family; no fixed arm does.
+
+**Matched-evidence financial compiler (E40/E41).** On all 83 MMLongBench-Doc 10-K
+questions (8 companies), a company-independent obligation library answers 49 (59.0%) and
+agrees exactly on 39/49 (79.6%; 40/49 within 4× rounding). On the same 49 questions and
+**exactly the statement pages the compiler used**, the general 3B reader answers 7/49
+(14.3%). The +65-point gap is the typed obligation, question-aware role grounding and
+programmatic composition, not page selection. The ten compiler misses are role-definition
+binding (five Costco debt questions whose benchmark definition is not the balance-sheet
+line, two Netflix advertising questions whose statement line is "Marketing", one Amazon DPO
+and one Adobe ROA rounding/average convention, one Costco buyback unit). Scaling exposes the
+`R_bind` boundary, not an arithmetic one.
+
+**Evidence-space scaling (E38).** Adding 2/4/8 same-document distractor pages to the 46
+row-cell questions changes accuracy 34.8 → 28.3 → 26.1 → 26.1%; the document-clustered CIs
+overlap (McNemar K=8 p=.219). At ten pages targeted reading's advantage is directional but
+not established; the high-dose run (18/26 images) tests whether the effect emerges at a
+genuinely long context.
+
+### 5.4 Figures
 
 ![Sensitivity law](figures/fig1_sensitivity_law.png)
 
@@ -354,27 +453,36 @@ value loss and the hardest in practice because binding is unidentifiable; sums a
 and unidentifiable, so only closure or intervals work.
 
 Limitations. Controlled deletion is cell-level with a perfect executor; natural missingness
-is page-level and parser-corrupted. Natural samples are modest (25 financial, 30
-order-statistic, 46 row-cell, 52 clean simple-sum) and their intervals are wide. The 24/25
-financial and 23/30 order-stat results are OCTA/T104 pipelines; the AIRA-specific natural
-evidence is the binding policy (E6), the QA-image row-cell pipeline (E21–E24), and the
-capstone. A deployable parser for order-stat/sum on the released images remains future work;
-the gold grid is the ceiling. The operation compiler is still template-based; free-form
-compilation is 8/21 in T104. A teacher-distilled operation router reaches 42% held-out; a
-rule-supervised router reaches 81.9% but is dominated by the `other` class; explicitly
-giving the learned role predictions to the reader is not better than the raw question
-(17/42 vs 21/42, p=.42). The learned-compiler route needs balanced operation supervision or
-execution feedback.
+is page-level and parser-corrupted. The natural panel is now larger but uneven: 83 10-K
+questions (49 answered), 30 order-statistic, 46 row-cell and 40 sum questions; the financial
+set is the only one with a full-denominator scale-up, and its precision is 79.6%, not the
+curated 96%. Sound decision value is uninformative for top-2 and sums; cross-column ranking
+is modest (AUC .688), and cell-level necessity selection loses to full-page reading even with
+a perfect reader. The general-reader baselines use a single answer prompt, not a multi-step
+agent; the matched-evidence financial result is 3B, though T104's 8B reader on gold pages is
+also low (9.5%). The evidence-space scaling at ten pages is not significant. The operation
+router is keyword-based and scoped to numeric questions; the learned router reaches 42%
+held-out (E25), and free-form compilation is 8/21 (T104). The compiler's residual errors are
+role-definition binding, so a binding certificate that abstains on ambiguous roles is the
+natural next step. General semantic missingness remains a boundary: no tested device beats
+retrieval order, and answer-set stability fails.
 
 ## 7. Conclusion
 
-Ask not whether more context is sufficient, but which unobserved artifact would change the
-answer and whether that artifact is identifiable. The sensitivity law, the certificate
-frontier, the binding/value decomposition, and the harm mechanism give a single account of
-when missing evidence is recoverable, when acquisition helps, and when the right output is
-calibrated uncertainty. AIRA turns that account into a policy, and the natural row-cell
-results—18/46, 23/46 at 82.6% precision under view consensus—show it is not only a
-diagnostic.
+Ask not whether more context is relevant or sufficient, but which unobserved artifact could
+change the answer, and whether that artifact is identifiable. Relevance and necessity are
+proxies; decision value is the quantity that licenses an acquisition or a stop. The
+sensitivity law, the necessity–decision-value separation, the certificate frontier, the
+binding/value decomposition and the harm mechanism give a single account of when missing
+evidence is recoverable and when the right output is calibrated uncertainty. AIRA turns that
+account into a regime-routed policy: schema acquisition for support-local questions, parsed
+columns with closure or intervals for order statistics and sums, full-table reading when
+binding is the bottleneck, and abstention when it is not identifiable. The natural results—
+49/116 under regime routing versus 5/116 for the same general reader, and 39/49 versus 7/49
+on matched financial pages—show the account is not only a diagnostic. The negative
+boundaries are equally part of the method: sound decision value cannot prune top-2, cell
+selection loses to reading the table, and general semantic missingness still needs a better
+theory of absence.
 
 ## References
 
