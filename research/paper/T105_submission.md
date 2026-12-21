@@ -516,7 +516,10 @@ neither model scale nor modality. The VLM also cannot replace the
 parser for column extraction: asked to list the column values itself, it lists any values on
 6/10 order questions and 3/10 sums and answers 0/10 in both, versus the parser's 21/30 and
 10/40. The +65-point 3B gap and +59-point 8B gap are the typed obligation, question-aware role
-grounding and programmatic composition, not page selection, scale or text access. A
+grounding and programmatic composition, not page selection, scale or text access. The
+**same 9B backbone DocLens uses**, run as a text reader on the same pages, answers
+**11/25 (44.0%)** versus the compiler's 24/25 (96%), so the typed gain is not a model-scale
+artifact either. A
 **DocLens-style sampler/adjudicator** (4 samples at temperature .7, 8B, the same statement
 pages) answers **3/25 (12.0%)** versus the compiler's **24/25 (96%)** on the same 25 T104
 questions and judge; its candidates are often grounded on the wrong line or year (Nike

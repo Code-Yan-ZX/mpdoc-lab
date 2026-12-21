@@ -446,6 +446,18 @@ Evidence: `e63_text_influence.json`; inputs `e49_lookup_large.json`,
 `e53_semantic_large.json`, `page_text.jsonl`. Command: `python -m
 src.t105.e63_text_influence`.
 
+## Claim 29 — Same-backbone 9B does not close the typed gap
+
+**Claim.** Qwen3.5-9B—the same backbone DocLens uses—run as a text reader on the compiler's
+statement pages answers **11/25 (44.0%)** on the T104 financial questions (6/6 single-page,
+7/19 multi-page), versus the compiler's **24/25 (96.0%)**. The 9B reader is stronger than the
+3B/8B readers but still 52 points below the compiler, so the typed gain is not a model-scale
+artifact: it is the obligation schema, question-aware grounding and programmatic composition.
+
+Evidence: `e64_9b_text_fin.json`, `e64_9b_text_fin_judge.jsonl`. Command: `python -m
+src.t105.e64_9b_text_fin --load-bits 8 --device cuda:1`; standing judge after
+`fin_to_eval.resolve`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

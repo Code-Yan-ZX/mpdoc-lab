@@ -1742,6 +1742,28 @@ page-level semantic decision value is not identifiable before reading at this sc
 
 Command: `python -m src.t105.e63_text_influence`. Output: `e63_text_influence.json`.
 
+### E64 — same-backbone 9B text reader on the financial 25
+
+DocLens uses Qwen3.5-9B; the compiler had only been compared to 3B/8B readers. This
+experiment runs the **same 9B backbone** as a text reader on the compiler's statement pages
+(thinking disabled, concise JSON prompt).
+
+| reader (same 25 questions, same pages) | correct | accuracy |
+|---|---:|---:|
+| obligation compiler | **24** | **.960** |
+| Qwen3.5-9B text reader | 11 | .440 |
+| Qwen3-VL-8B image reader (E41) | 10/49 overall | — |
+| DocLens phase-2 3B (E61) | 0 | .000 |
+
+The 9B text reader is much stronger than the 3B/8B readers (6/6 single-page, 7/19 multi-page)
+but still 52 points below the compiler. Because it is the **same backbone DocLens uses**, the
+typed gain is not a model-scale artifact: it is the obligation schema, question-aware
+grounding and programmatic composition.
+
+Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
+src.t105.e64_9b_text_fin --load-bits 8 --device cuda:1`; judge with gpt-6-luna after
+`fin_to_eval.resolve`. Outputs: `e64_9b_text_fin*.json`, `e64_9b_text_fin_judge.jsonl`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
