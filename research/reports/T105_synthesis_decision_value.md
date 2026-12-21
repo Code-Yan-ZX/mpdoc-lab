@@ -112,6 +112,18 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
 - **Interval calibration at high missingness.** E5b fixes coverage (.88–.95 per rate bin) at
   the cost of wider intervals; the paper should keep the boundary explicit.
 
+## The competitive baseline (E50)
+
+On exactly the 160 MMLongBench-Doc dev questions used by T049's adapted DocLens (Qwen3.5-9B,
+standing gpt-6-luna), DocLens answers **112/160 (70.0%)**. Our general ColPali-top-2/top-4
+policy with a 3B reader answers **50/152 (32.9%)**; the agreement gate covers 63.2% at 45.8%
+precision; paired 4 wins / 66 losses, −38.7 pp [−50.0,−31.6]. DocLens is much stronger on
+general semantic QA. The decision-value layer is **not a general-QA replacement**; it is a
+typed layer that wins where the operation and obligation are verifiable (financial 10-K:
+24/25 vs 7–13%; tables: 18/46, 21/30, 10/40). On semantic questions the right action is to
+defer to DocLens or abstain. This scopes the paper honestly and is the comparison the goal
+required.
+
 ## One-line story
 
 Relevance and necessity are cheap proxies; decision value is the quantity that licenses a

@@ -38,8 +38,11 @@ p≈1e-4), locating a threshold between ten and eighteen pages; related table pa
 curve, so the threshold is about unrelated context. On a judged 28-question lookup sample,
 removing a gold page changes 8/14 base-correct answers while adding a non-gold page changes
 1/12 (p=.0145), so semantic page-level decision value is measurable when the base reader is
-stable; general semantic missingness otherwise remains retrieval-limited. These boundaries
-are reported, not hidden.
+stable. The general-QA head-to-head is negative: adapted DocLens answers 112/160 (70.0%) on
+the same 160 dev questions where our 3B general policy answers 50/152 (32.9%). The
+contribution is the typed decision-value layer, not general-QA state of the art; on semantic
+questions the right action is to defer to DocLens or abstain. These boundaries are reported,
+not hidden.
 
 ## 1. Introduction
 
@@ -515,7 +518,20 @@ contact-sheet reader, and a deletion-trained 3B localiser do not beat retrieval 
 localiser reaches 19.1% hit@3 versus 43.6% for the next-3 baseline). These questions are
 mostly semantic: the operation is not a typed numeric program, so `V` is not computable and
 the sound certificate route does not apply. The correct action is retrieval plus a
-sufficiency/abstention rule, not a claim of sound decision value. A page-level counterfactual
+sufficiency/abstention rule, not a claim of sound decision value.
+
+**Head-to-head with DocLens.** On exactly the 160 MMLongBench-Doc dev questions where
+T049's adapted DocLens was run (Qwen3.5-9B, same standing judge), DocLens answers
+**112/160 (70.0%)**. Our general ColPali-top-2/top-4 policy with a 3B reader answers
+**50/152 (32.9%)**; the agreement gate covers 63.2% at 45.8% precision; paired outcomes are
+4 wins / 66 losses (−38.7 pp [−50.0,−31.6]). DocLens is the stronger general semantic system
+by a wide margin. The decision-value layer is therefore **not a general-QA replacement**; it
+is a typed layer for questions whose operation and obligation are verifiable (financial
+10-K, tables), and on semantic questions the right action is to defer to a system like
+DocLens or abstain. This scopes the contribution and is the honest comparison the problem
+requires.
+
+A page-level counterfactual
 on 20 questions makes the identifiability problem concrete: the 3B reader with gold pages is
 correct 8/20, and removing a gold page changes the answer in 16/20 drops, but 14 of those
 changes occur on questions the reader already answered wrong; the one base-correct two-page
@@ -610,7 +626,9 @@ role-definition binding, so a binding certificate that abstains on ambiguous rol
 natural next step. General semantic missingness remains a boundary: page-level influence is measurable only when
 the base reader is stable (E49: 8/14 gold-page drops vs 1/12 non-gold additions at 12/28 base
 accuracy), retrieval/localisation still fails on the general set, and answer-set stability
-fails.
+fails. The head-to-head is negative: adapted DocLens answers 112/160 (70.0%) versus 50/152
+(32.9%) for our 3B general policy on the same questions (the 8B arm is partial). The typed
+layer should defer to DocLens on semantic questions rather than claim general-QA parity.
 
 ## 7. Conclusion
 
@@ -629,8 +647,11 @@ boundaries are equally part of the method: sound decision value is constant for 
 sums, cell selection loses to reading the table, and general semantic missingness still
 needs a better theory of absence. The page-level semantic result—gold-page removal changes
 8/14 base-correct answers versus 1/12 non-gold additions—shows the decision-value distinction
-extends beyond typed tables when the reader is strong enough; making the reader strong enough
-is the open problem.
+extends beyond typed tables when the reader is strong enough. On general semantic QA,
+DocLens remains far stronger (112/160, 70.0%, versus our 32.9% on the same dev questions);
+the contribution is the typed decision-value layer, and the right general-QA action is to
+defer to a strong navigator/reader rather than claim parity. Making the general reader strong
+enough is the open problem.
 
 ## References
 
