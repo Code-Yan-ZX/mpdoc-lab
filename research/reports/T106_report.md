@@ -57,8 +57,11 @@ the frozen comparison and are a negative for the stated hypothesis.
 ## 1. What was checked from T105 first (avoiding rework)
 
 T105 already contains the typed compiler, the regime router, the AIRA-H composition, the
-DocLens comparisons, the semantic-influence results and the decision-value theory. T106 did
-not redo them. It re-read the committed outputs and corrected three evaluation problems:
+DocLens comparisons, the semantic-influence results and the decision-value theory. T106
+inspected the committed T105 outputs (E39–E64: general reader, regime policy, financial
+scale-up, DocLens head-to-heads, AIRA-H, closed-vocabulary compiler, semantic influence,
+selective QA) and did not rerun them. It re-read the committed outputs and corrected three
+evaluation problems:
 
 ### 1.1 E40 sample split — the scale-up is in-sample
 
@@ -177,10 +180,13 @@ authoritative audit and gives 0/17.
 
 `dev_audit_tables.json`: 49 correct, 28 wrong cell, 20 empty parse, 19 wrong value.
 
-The E29/E30 parser already spans the multi-page table; a zero `n_values` means the frozen
-parser failed on every page, not that an unread page holds the values. The residual is
-parser/extraction (and, for the row-cell arm, VLM cell reading), not a page-selection
-ambiguity. The fresh binding cohort in §4.2 gives the direct one-page test.
+All 116 questions have PubTables-v2 annotations that contain the gold values and the
+column/row identities; the 67 errors are the frozen parser's (or the row-cell VLM's)
+failure to extract them, not missing evidence. The E29/E30 parser already spans the
+multi-page table; a zero `n_values` means the frozen parser failed on every page, not that
+an unread page holds the values. The residual is parser/extraction (and, for the row-cell
+arm, VLM cell reading), not a page-selection ambiguity. The fresh binding cohort in §4.2
+gives the direct one-page test.
 
 ## 4. Blind paired tests
 
