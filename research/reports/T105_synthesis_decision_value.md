@@ -1,0 +1,111 @@
+# T105 synthesis — decision value, not necessity (2026-12-20)
+
+This memo consolidates the decision-value block (E35–E45) and states what is established,
+what is boundary, and what the next experiments should attack. Detailed commands and
+per-instance outputs are in `T105_report.md`; the claim map is `T105_paper_claims.md`; the
+pre-registered amendment is `protocols/T105_decision_value_amendment.md`.
+
+## The question, restated
+
+Can a system know, before reading an unobserved artifact, whether revealing it could change
+the answer, and use that to decide what to read and when to stop? The literature already
+contains active retrieval, sufficiency checking, budgeted stopping, and answer-supervised
+acquisition (DocLens, MARDoc, DocMemo, Q-Guide, HyperDoc, Agentic-DocVQA, AFA, budget-control
+agents, The Answer Knows Where to Look). None of those concepts is the contribution. The
+contribution is the object being estimated and its identifiability.
+
+## The answer
+
+Four quantities must be separated:
+
+| quantity | definition | what it licenses |
+|---|---|---|
+| relevance `R` | association with the question | a retrieval ranking |
+| necessity `N` | membership in the typed support | an upper bound on what can matter |
+| sufficiency `Su` | the observed set determines the answer | a (learned or sound) stop |
+| **decision value** `V` | revealing `a` can change `Y(O)` | an acquisition or a stop |
+
+`N=1` does not imply `V=1`. On 27 natural order-statistic columns, **100% of cells are
+necessary but only 3.8% are pivotal**; a sound content-free test flags 100%, and even an
+oracle column bound keeps 86% (99–100% for top-2). Sums are 96.5% pivotal and cannot be
+pruned. `max−min` is the exception: a column bound prunes to its 3.2% extreme set. This is
+**Proposition 6** in the paper: for top-k and unbounded sums, the sound predicate is constant
+on the unobserved set, so no content-free rule can prune. The impossibility is a property of
+the operation and the domain, not of the estimator.
+
+The practical object is therefore one of:
+- exact `V` for support-local operations (the question names the support);
+- a **predictive** ranking for order statistics (cross-column argmax AUC .688; tie-aware
+  reads .335 vs .422 random, but 50%-budget accuracy ties random .68); or
+- a risk-controlled certificate / conformal interval when `V` is not identifiable
+  (E1b/E5/E5b).
+
+## Natural evidence
+
+**Table families (E39/E42).** The same 3B reader with a general answer prompt scores 4/46
+row-cell, 1/30 order, 0/40 sum. A question-text router (96.6% over 116 numeric questions)
+applies the regime arm—schema reader for row-cell, MinerU column + exact operation for
+order/sums—and scores **49/116 (42.2%)** versus **5/116 (4.3%)**, document-clustered paired
+delta +37.9 pp [26.1, 49.0], 45 wins / 1 loss. The policy uses 0.40 3B calls + 0.60 parses
+per question versus 1.0 3B call.
+
+**Financial 10-K (E40/E41/E43/E44).** On all 83 questions, the obligation compiler answers
+49 (59.0%): **24/25 (96.0%) on the pre-registered T104 questions and 15/24 (62.5%) on the 24
+new ones**. On the same 49 answered questions and exactly the compiler's statement pages, the
+image VLM answers 7/49 (14.3%), the native-text VLM 8/49 (16.3%), and the VLM asked to list
+the column itself answers 0/10 order and 0/10 sum. The +65-point gap is composition
+(typed obligation + question-aware grounding + programmatic execution), not acquisition or
+modality. The ten compiler misses are role-definition binding (Costco debt definitions,
+Netflix advertising vs Marketing, rounding/average conventions).
+
+**Evidence space (E38).** Random same-document distractors: accuracy 34.8 (K=0) → 28.3 →
+26.1 → 26.1 (K=8) → 17.4 (K=16) → 15.2% (K=24). The low doses are not individually
+significant; at 18–26 pages the clustered CI excludes zero, paired outcomes are 0 wins /
+8–9 losses, and Page's L p≈1e-4. Hard distractors drawn from the document's table pages are
+mixed: worse at K=8 (.174 vs .261) but better at K=16 (.217 vs .174; 2/0). The threshold is
+about **unrelated** context, not page count alone.
+
+**Selection ceiling (E37).** The E34 content-free support predictor, given a perfect reader,
+answers 10/41 row-cell questions, below full-page 18/46; the oracle selection inside the same
+annotation pool answers 12/41. Per-cell AUC does not imply a decision.
+
+## What is established
+
+1. The sensitivity law `1-(1-r)^k` (5,397 columns, 12 operations, within ~1 point).
+2. The operation-typed decision-value separation and the no-free-pruning impossibility.
+3. The regime map: support-local (exact), order (rankable, not certifiable), mass
+   (irreducible), binding-limited (role grounding), support-uncertain (abstain).
+4. The natural regime policy: +37.9 pp over the same reader, at lower 3B cost.
+5. The matched-evidence composition result: +65 pp over image/text readers on identical
+   pages, with the VLM unable to list the column.
+6. The evidence-space threshold between 10 and 18 unrelated pages.
+7. Negative boundaries: cell-level necessity selection loses to full-page reading; learned
+   operation routers are weak; general semantic missingness remains retrieval-limited.
+
+## What is not established / next
+
+- **A learned compiler.** The router is keyword-based. A constrained question-to-operation
+  compiler with execution feedback is the main method gap; E25/E26 are negative at the tested
+  scale, T104's synthetic role model is the best learned component (89.2% in-distribution,
+  75% natural selection).
+- **Semantic decision value.** For general MMLongBench questions the operation is not a typed
+  numeric program; `V` is not computable. A semantic analogue (answer-set stability under
+  evidence perturbation) is untested at scale.
+- **Hard-distractor mechanism.** The mixed K=8/16 result suggests related pages carry useful
+  context. A controlled experiment that separates “related and useful” from “related and
+  distracting” would refine the threshold.
+- **A same-8B/9B matched-evidence financial run.** T104's 8B gold-page baseline is 2/21, but a
+  same-page 8B text/image run would remove the model-scale caveat.
+- **Full-family scale.** Row-cell 46/49, order 30/30, sum 40/85. The sum family is the least
+  covered; the simple-sum gold ceiling is 17/29, the deployable parser 10/29.
+- **Interval calibration at high missingness.** E5b fixes coverage (.88–.95 per rate bin) at
+  the cost of wider intervals; the paper should keep the boundary explicit.
+
+## One-line story
+
+Relevance and necessity are cheap proxies; decision value is the quantity that licenses a
+read or a stop. It is exactly identifiable only for support-local and bounded-extremum
+operations; for top-k and sums no sound content-free rule can prune, so the correct output is
+a predictive rank, a risk certificate, or an interval. The natural gains come from compiling
+the question into a typed obligation and executing it, not from reading more pages; page
+targeting matters only when the unrelated context is large.

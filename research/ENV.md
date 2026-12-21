@@ -26,6 +26,11 @@
 - T061 isolated Python: `/home/yzx/doct/artifacts/T061/env/bin/python`, Python3.12;
   Transformers5.3.0 and Torch2.5.1 CUDA12.1, single-GPU SDPA inference.
   Its finite owner binds GPU0/localhost8061; `src.t061.runtime status` reads ownership.
+- 8-bit quantized 8B runs: bitsandbytes 0.46.1 is installed in
+  `/home/yzx/doct/artifacts/T061/bnb046` and used via
+  `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046`; the env's default bitsandbytes
+  0.45.5 is unchanged. 3B bf16 runs fit on one 4090; bf16 8B does not fit beside the
+  other users' ~6–13 GB allocations.
 - Model Qwen3.5-9B: all17 files/4 weight shards matched the original SHA inventory;
   verification receipt: `artifacts/T061/model_verification.json`.
 - Root disk has only~4GB free. Place package cache, TMPDIR, environments and raw

@@ -29,8 +29,8 @@ without a schema, with fewer 3B calls per question. On 10-K annual reports, an o
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
 a text-layer reader answers `8/49`, so the gain is composition, not page selection or
 modality. An exploratory scale-up to all 83 10-K
-questions gives `59%` coverage at `80%` precision, with the residual concentrated in
-role-definition binding.
+questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
+on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
 p≈1e-4), locating a threshold between ten and eighteen pages; related table pages change the

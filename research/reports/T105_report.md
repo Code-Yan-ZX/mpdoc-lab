@@ -1437,6 +1437,22 @@ blanket abstention.
 
 ## 14. Limitations and deviations
 
+- E38 reports the K=0..24 run at seed 0. A second-seed K=16 replication was started but
+  stopped after 5/46 questions: the shared GPU was at 100% utility from another user and
+  throughput fell to ~2 min/call. It is not reported; the seed-0 paired Page test (p≈1e-4)
+  and 0 wins / 8–9 losses are the evidence.
+- The 8B general-reader subset (E39) uses 8-bit bitsandbytes quantization (0.46.1 installed
+  in a separate target directory) because bf16 8B does not fit the free GPU memory; the 3B
+  runs are bf16. The 8B subset is a model-scale check, not a headline number.
+- E40's 83-question scale-up is exploratory: the additional templates were specified from
+  the question taxonomy and evaluated on the same questions. The confirmatory financial
+  result remains T104's pre-registered 25 (24/25, judge-scored).
+- E41/E43/E44 use the same 3B model as the table arms; the financial comparison is not
+  replicated with the 8B/9B reader except T104's 2/21 gold-page baseline.
+- E42's router is keyword-based and was specified from the question taxonomy; it is not a
+  learned compiler. Its 96.6% accuracy is in-scope for the 116 numeric questions, not the
+  full 2,086 PubTables-QA set.
+
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
   and parser noise are tested next (E3/E6).
 - The executor is perfect; no reader or parser error. E1/E2/E4 isolate mechanism, not
