@@ -1898,9 +1898,12 @@ blanket abstention.
   sampler+adjudicator was run on the compiler's statement pages (`fin25_phase2.json`).
   It was stopped at 0/25 after ~17 min: two candidates × 1024 tokens plus adjudication
   serialize on the shared GPU, and no document completed. A second attempt with
-  `--phase2_candidate_num 1` and a 512-token server cap also produced 0/25 in ~15 min. E51
-  remains the reported DocLens-style proxy; the official pipeline is not runnable at usable
-  throughput on this shared GPU with the broken vLLM environment. The local DocLens copy also needed a phase-2 tuple-unpacking fix and
+  `--phase2_candidate_num 1` and a 512-token server cap also produced 0/25 in ~15 min. A
+  third attempt at the **full end-to-end** pipeline (3B page navigation + phase 2) reached
+  only 1/25 at 396 s/doc with `page_recall=0` on the first document (projected ~2.6 h) and
+  was stopped. E51 remains the reported DocLens-style proxy; the official phase-2 answer
+  module (3B) is the completed run (E61), and full navigation is not viable with the broken
+  vLLM environment on the shared GPU. The local DocLens copy also needed a phase-2 tuple-unpacking fix and
   `google.genai`/`anthropic` import stubs; these are tooling changes, not method changes.
 
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
