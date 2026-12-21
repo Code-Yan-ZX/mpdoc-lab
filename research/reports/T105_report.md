@@ -1808,8 +1808,10 @@ blanket abstention.
   (`src/t105/qwen_openai_server.py`) was built, and the official DocLens phase-2
   sampler+adjudicator was run on the compiler's statement pages (`fin25_phase2.json`).
   It was stopped at 0/25 after ~17 min: two candidates × 1024 tokens plus adjudication
-  serialize on the shared GPU, and no document completed. E51 remains the reported
-  DocLens-style proxy. The local DocLens copy also needed a phase-2 tuple-unpacking fix and
+  serialize on the shared GPU, and no document completed. A second attempt with
+  `--phase2_candidate_num 1` and a 512-token server cap also produced 0/25 in ~15 min. E51
+  remains the reported DocLens-style proxy; the official pipeline is not runnable at usable
+  throughput on this shared GPU with the broken vLLM environment. The local DocLens copy also needed a phase-2 tuple-unpacking fix and
   `google.genai`/`anthropic` import stubs; these are tooling changes, not method changes.
 
 - Deletion is uniform at the cell level, not natural page loss. Page/part-level deletion
