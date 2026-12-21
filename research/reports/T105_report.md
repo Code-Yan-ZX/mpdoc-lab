@@ -1227,6 +1227,15 @@ generalization test. The confirmatory financial result remains T104's pre-regist
 25-question set (24/25). E40's value is the denominator and the error decomposition, not a
 new headline precision.
 
+**T106 correction (2026-12-21).** A reanalysis splits the 83 questions into the 25
+pre-registered T104 questions and the 58 others. The original T104 library (no `EXTRA`, no
+question-aware `ground_best`) answers **2/58** of the others (1 correct); the extended
+library answers 24/58 (15 correct). The extra 22 answered / 14 correct therefore come from
+the newly added hand templates, not from generalisation of the original library. The only
+confirmatory financial number is **24/25 (96.0%)**; 49/83 and 15/24 are in-sample
+exploratory numbers and must not be presented as held-out scaling. Output:
+`research/results/T106/t105_reaudit.json`.
+
 Command: `python -m src.t105.e40_fin_scale`. Output: `e40_fin_scale.json`.
 
 ### E41 — matched-evidence comparison: compiler vs general VLM reader
@@ -1279,6 +1288,12 @@ Document-clustered statistics (48 documents): policy **42.2% [31.7, 52.8]**, gen
 The cost comparison is not a FLOP-matched one: the policy replaces 70 of 116 3B reads with
 MinerU parses, and the row-cell arm still uses the 3B reader. But the direction is clear:
 the regime choice, not a stronger reader, is what recovers the table families.
+
+**T106 routing-fallback audit (2026-12-21).** Every row is scored on the full 116-question
+denominator. The router sends 2 row-cell questions to `sum` and 2 sum questions to `other`;
+the policy falls back to the general reader for those 4. All 4 fallback answers are wrong,
+so the 49/116 is not inflated by excluding them; the oracle arm is also 49. Output:
+`research/results/T106/t105_reaudit.json`.
 
 **The numeric router is learnable (E46).** A softmax classifier on hashed word
 unigrams/bigrams (1,343 features), trained and tested **leave-one-document-out** over the 48
@@ -1515,6 +1530,13 @@ vLLM/GLIBC environment. The hybrid comparison is therefore conditional on this p
 so, the composition is the deployment story: a typed compiler as a router target on top of a
 strong general navigator, not a replacement for it.
 
+**T106 join/routing audit (2026-12-21).** The two input tables were re-joined on
+`(doc_id, question)` instead of list index; all 25 financial rows match (0 unmatched) and the
+recomputed totals are unchanged (semantic 115/185, keyword router 135/185, oracle 136/185).
+However, the keyword vocabulary was specified on the same 25 financial questions, so this is
+not a blind router test; the 2/160 general questions sent to the compiler are both wrong and
+are scored as such. Output: `research/results/T106/t105_reaudit.json`.
+
 Command: `python -m src.t105.e52_hybrid_router`. Output: `e52_hybrid_router.json`.
 
 ### E53 — cross-task semantic page influence (combined with E49)
@@ -1635,22 +1657,32 @@ DocLens answers 112/160 (70.0%) at full coverage. This experiment asks whether a
 over **agreement between DocLens and our reader** can select a higher-precision subset.
 Features (available at inference): answer Jaccard/exact agreement, our top2/top4 agreement,
 answer lengths, not-answerable flag, question group. Label: DocLens correctness.
-Leave-one-document-out; 153 matched questions.
+Leave-one-document-out.
 
-| coverage | learned precision | always-DocLens precision on the same subset |
-|---:|---:|---:|
-| 20% | **.871** | .871 |
-| 30% | .826 | .826 |
-| 50% | **.776** | .776 |
-| 100% | .732 | .732 |
+**T106 correction (2026-12-21).** The original run joined on `(doc_id, question)`, which
+collides on 7 duplicate question pairs and silently reduced the sample to 153. Joining on
+`sample_id` recovers all 160. The original “always-DocLens on the same subset” column was
+tautologically equal to the learned precision (both are the selected subset's DocLens base
+rate). Corrected full-denominator results:
 
-The certificate reaches 87.1% at 20% coverage and 77.6% at 50%, versus 73.2% for
-always-DocLens on the matched set. The gain is modest and comes mostly from easy groups and
-cross-system agreement; the learned ordering matches DocLens correctness on this sample. It
-does not close the general-QA gap, but it gives AIRA-H's semantic arm a risk–coverage option
-instead of always answering.
+| coverage | n | learned precision | random-subset 95% | document-cluster 95% |
+|---:|---:|---:|---:|---:|
+| 20% | 32 | **.906** | [.563, .844] | [.813, 1.000] |
+| 30% | 48 | .813 | [.583, .792] | [.708, .938] |
+| 40% | 64 | .813 | [.609, .781] | [.703, .906] |
+| 50% | 80 | .788 | [.625, .775] | [.688, .875] |
+| 100% | 160 | .700 | .700 | [.613, .787] |
 
-Command: `python -m src.t105.e58_selective_doclens`. Output: `e58_selective_doclens.json`.
+The learned ranking's AUC for DocLens correctness is .654. The certificate reaches 90.6% at
+20% coverage and 78.8% at 50%, versus 70.0% for always-DocLens on all 160. The 20% point is
+above the random-subset 95% interval; the 50% point is only marginally above it. The gain is
+modest and comes mostly from easy groups and cross-system agreement; it does not close the
+general-QA gap, but it gives AIRA-H's semantic arm a risk–coverage option instead of always
+answering. The 7 previously dropped questions were duplicate `(doc_id, question)` pairs, not
+missing data.
+
+Command: `python -m src.t105.e58_selective_doclens` (original);
+`python -m src.t106.e1_t105_reaudit` (corrected, `t105_reaudit.json`).
 
 ### E59 — AIRA-H across three families (301 questions, two datasets)
 
@@ -1672,6 +1704,11 @@ are the fair comparisons. AIRA-H is the only system that covers all three famili
 union result (61.5% vs 39.9% for the best single-system union) is a coverage/composition
 result, not a like-for-like SOTA across families. The 185-question subset and the per-family
 head-to-heads remain the primary evidence.
+
+**T106 labelling correction (2026-12-21).** The union table above treats an undefined family
+as a score of 0. That is a coverage convention, not a per-family accuracy; the report and
+paper must not read the 39.9% as a like-for-like cross-family score. The per-family rows and
+the 185-question subset are the only fair comparisons.
 
 Command: `python -m src.t105.e59_three_family`. Output: `e59_three_family.json`.
 

@@ -220,7 +220,14 @@ definition other than the "Marketing" line, 1 Amazon DPO and 1 Adobe ROA are rou
 average conventions, and 1 Costco buyback differs by one unit. The T104 96% was a curated
 25-question subset; the full set exposes the `R_bind` boundary.
 
-Evidence: `e40_fin_scale.json`. Command: `python -m src.t105.e40_fin_scale`.
+**T106 correction.** Only the 25 pre-registered questions are confirmatory (24/25). The 58
+other questions were used to specify the added templates, so 49/83 and 15/24 are in-sample.
+The original T104 library (no `EXTRA`, no question-aware grounding) answers only 2/58 of the
+others (1 correct); the added hand templates account for the rest. Do not present 59.0% or
+15/24 as held-out scaling.
+
+Evidence: `e40_fin_scale.json`; corrected split `research/results/T106/t105_reaudit.json`.
+Command: `python -m src.t105.e40_fin_scale`; `python -m src.t106.e1_t105_reaudit`.
 
 ## Claim 14 — Matched evidence: composition, not acquisition
 
@@ -380,15 +387,21 @@ Evidence: `e57_page_preview.json`; inputs `e49_lookup_large.json`,
 
 ## Claim 24 — Selective semantic QA is possible but modest
 
-**Claim.** On 153 matched MMLongBench dev questions, a leave-one-document-out certificate
+**Claim.** On all 160 MMLongBench dev questions, a leave-one-document-out certificate
 over cross-system agreement (DocLens vs our reader), question group and answer shape reaches
-**87.1% precision at 20% coverage** and **77.6% at 50%**, versus **73.2%** for
-always-DocLens on the matched set. The gain is modest and concentrated in easy groups; the
-learned ordering matches DocLens correctness on this sample. It gives AIRA-H's semantic arm
-a risk–coverage option, but it does not close the general-QA gap.
+**90.6% precision at 20% coverage** and **78.8% at 50%**, versus **70.0%** for
+always-DocLens. The gain is modest and concentrated in easy groups; the learned ranking's
+AUC is .654. It gives AIRA-H's semantic arm a risk–coverage option, but it does not close the
+general-QA gap.
 
-Evidence: `e58_selective_doclens.json`; inputs T049 DocLens judgments and
-`e50_doclens_compare_3b.json`. Command: `python -m src.t105.e58_selective_doclens`.
+**T106 correction.** The earlier 153-question sample was a `(doc_id, question)` join
+collision; `sample_id` recovers 160. The earlier “87.1% vs 73.2%” and the tautological
+“always-DocLens on the same subset” column are superseded by the full-denominator numbers
+above, with random-subset and document-clustered baselines.
+
+Evidence: `e58_selective_doclens.json`; corrected
+`research/results/T106/t105_reaudit.json`. Command: `python -m src.t105.e58_selective_doclens`;
+`python -m src.t106.e1_t105_reaudit`.
 
 ## Claim 25 — AIRA-H covers three families / two datasets
 

@@ -1,0 +1,311 @@
+{
+ "e40_split": {
+  "e40_groups": {
+   "pre_registered_25": {
+    "n": 25,
+    "status": {
+     "ok": 25
+    },
+    "answered": 25,
+    "coverage": 1.0,
+    "correct": 24,
+    "judged": 25,
+    "accuracy_on_answered": 0.96
+   },
+   "new_58": {
+    "n": 58,
+    "status": {
+     "eval": 1,
+     "null_operand": 3,
+     "no_template": 27,
+     "ok": 24,
+     "unmatched": 3
+    },
+    "answered": 24,
+    "coverage": 0.4138,
+    "correct": 15,
+    "judged": 24,
+    "accuracy_on_answered": 0.625
+   }
+  },
+  "original_library": {
+   "pre_registered_25": {
+    "n": 25,
+    "answered": 25,
+    "coverage": 1.0,
+    "correct": 24,
+    "judged": 25,
+    "accuracy_on_answered": 0.96
+   },
+   "new_58": {
+    "n": 58,
+    "answered": 2,
+    "coverage": 0.0345,
+    "correct": 1,
+    "judged": 2,
+    "accuracy_on_answered": 0.5
+   }
+  },
+  "delta_new58": {
+   "extra_library_answered": 24,
+   "extra_library_correct": 15,
+   "original_library_answered": 2,
+   "original_library_correct": 1
+  }
+ },
+ "e42_fallback": {
+  "n": 116,
+  "answered_or_scored": 116,
+  "policy_correct": 49,
+  "policy_accuracy": 0.4224,
+  "cross_family_fallbacks": 2,
+  "cross_family_fallback_correct": 0,
+  "cross_family_fallback_rows": [
+   {
+    "qid": "PMC10216448_v5_4cc56d9c",
+    "doc": "PMC10216448",
+    "true_family": "rowcell",
+    "routed_family": "sum",
+    "chosen_arm": "general",
+    "correct": false,
+    "value": 0.0,
+    "general_correct": false
+   },
+   {
+    "qid": "PMC10377367_manual_64957026",
+    "doc": "PMC10377367",
+    "true_family": "rowcell",
+    "routed_family": "sum",
+    "chosen_arm": "general",
+    "correct": false,
+    "value": 248.0,
+    "general_correct": false
+   }
+  ],
+  "other_routes": 2,
+  "other_rows": [
+   {
+    "qid": "PMC10443509__table3__trend_col9",
+    "doc": "PMC10443509",
+    "true_family": "sum",
+    "routed_family": "other",
+    "chosen_arm": "general",
+    "correct": false,
+    "value": 106.0,
+    "general_correct": false
+   },
+   {
+    "qid": "PMC10469896__table1__filtered_agg_col3",
+    "doc": "PMC10469896",
+    "true_family": "sum",
+    "routed_family": "other",
+    "chosen_arm": "general",
+    "correct": false,
+    "value": 305.0,
+    "general_correct": false
+   }
+  ],
+  "note": "Every row is scored on the full 116 denominator; fallback is the general reader, never an exclusion."
+ },
+ "e52_join": {
+  "n": 185,
+  "general": 160,
+  "financial": 25,
+  "unmatched": {
+   "doclens_only": 0,
+   "compiler_only": 0,
+   "matched": 25
+  },
+  "semantic_all_correct": 115,
+  "typed_all_correct": 24,
+  "oracle_router_correct": 136,
+  "keyword_router_correct": 135,
+  "keyword_typed_financial": 25,
+  "keyword_typed_general": 2,
+  "accuracies": {
+   "semantic_all": 0.6216,
+   "typed_all": 0.1297,
+   "oracle_router": 0.7351,
+   "keyword_router": 0.7297
+  }
+ },
+ "e58_corrected": {
+  "doclens_full_160": {
+   "n": 160,
+   "correct": 112,
+   "accuracy": 0.7
+  },
+  "matched_153": {
+   "n": 160,
+   "documents": 68,
+   "doclens_correct": 112,
+   "accuracy": 0.7
+  },
+  "missing_7": 0,
+  "join_key": "sample_id",
+  "key_collision_note": "The earlier 153-question matched sample came from joining on (doc_id, question), which collides on 7 duplicate pairs; sample_id recovers all 160 and removes the apparent 7 missing questions.",
+  "auc_learned_ranking": 0.6542,
+  "frontier_learned": {
+   "0.2": {
+    "k_matched": 32,
+    "k_full_denominator": 32,
+    "precision_matched": 0.9062,
+    "precision_full_denominator": 0.9062,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.5625,
+     0.8438
+    ],
+    "selective_cluster_ci95": [
+     0.8125,
+     1.0
+    ],
+    "oracle_precision": 1.0
+   },
+   "0.3": {
+    "k_matched": 48,
+    "k_full_denominator": 48,
+    "precision_matched": 0.8125,
+    "precision_full_denominator": 0.8125,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.5833,
+     0.7917
+    ],
+    "selective_cluster_ci95": [
+     0.7083,
+     0.9375
+    ],
+    "oracle_precision": 1.0
+   },
+   "0.4": {
+    "k_matched": 64,
+    "k_full_denominator": 64,
+    "precision_matched": 0.8125,
+    "precision_full_denominator": 0.8125,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.6094,
+     0.7812
+    ],
+    "selective_cluster_ci95": [
+     0.7031,
+     0.9062
+    ],
+    "oracle_precision": 1.0
+   },
+   "0.5": {
+    "k_matched": 80,
+    "k_full_denominator": 80,
+    "precision_matched": 0.7875,
+    "precision_full_denominator": 0.7875,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.625,
+     0.775
+    ],
+    "selective_cluster_ci95": [
+     0.6875,
+     0.875
+    ],
+    "oracle_precision": 1.0
+   },
+   "0.6": {
+    "k_matched": 96,
+    "k_full_denominator": 96,
+    "precision_matched": 0.8125,
+    "precision_full_denominator": 0.8125,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.6458,
+     0.7604
+    ],
+    "selective_cluster_ci95": [
+     0.7188,
+     0.875
+    ],
+    "oracle_precision": 1.0
+   },
+   "0.8": {
+    "k_matched": 128,
+    "k_full_denominator": 128,
+    "precision_matched": 0.7109,
+    "precision_full_denominator": 0.7109,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.6641,
+     0.7344
+    ],
+    "selective_cluster_ci95": [
+     0.6404,
+     0.8047
+    ],
+    "oracle_precision": 1.0
+   },
+   "1.0": {
+    "k_matched": 160,
+    "k_full_denominator": 160,
+    "precision_matched": 0.7,
+    "precision_full_denominator": 0.7,
+    "random_expected": 0.7,
+    "random_ci95": [
+     0.7,
+     0.7
+    ],
+    "selective_cluster_ci95": [
+     0.6125,
+     0.7871
+    ],
+    "oracle_precision": 1.0
+   }
+  },
+  "note": "The old 'doclens_precision' column equalled 'precision' by construction; it is replaced by full-denominator, random-subset and oracle baselines."
+ },
+ "e59_union": {
+  "n": 301,
+  "families": {
+   "general": 160,
+   "financial": 25,
+   "table": 116
+  },
+  "aira_h_correct": 185,
+  "aira_h_accuracy": 0.6146,
+  "by_family": {
+   "general": {
+    "n": 160,
+    "correct": 112,
+    "accuracy": 0.7,
+    "arm": "DocLens"
+   },
+   "financial": {
+    "n": 25,
+    "correct": 24,
+    "accuracy": 0.96,
+    "arm": "compiler"
+   },
+   "table": {
+    "n": 116,
+    "correct": 49,
+    "accuracy": 0.4224,
+    "arm": "regime policy"
+   }
+  },
+  "baselines": {
+   "doclens_style_plus_general_reader": {
+    "correct": 120,
+    "accuracy": 0.3987
+   },
+   "general_reader_all": {
+    "correct": 55,
+    "accuracy": 0.1827,
+    "note": "financial 25 treated as 0; general 50/152 matched"
+   },
+   "typed_only": {
+    "correct": 73,
+    "accuracy": 0.2425
+   }
+  },
+  "coverage_note": "Each baseline is undefined on at least one family and is scored 0 there; the per-family table is the fair comparison. AIRA-H is the only system that covers all three families.",
+  "baselines_undefined_rule": "Per-family rows are the fair comparison. Union baselines are coverage/composition statements: an undefined family is scored 0 only for the union total, not as a per-family accuracy."
+ }
+}

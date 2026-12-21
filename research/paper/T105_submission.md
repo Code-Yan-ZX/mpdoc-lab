@@ -36,11 +36,14 @@ reader answers `11/25` (`44.0%`), versus the compiler's `24/25` (`96.0%`). AIRA-
 mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style alone, and
 `185/301` (`61.5%`) on a three-family, two-dataset union versus `120/301` (`39.9%`) for the
 best single-system union; the oracle router is `73.5%` on the 185 set. On the semantic arm, a leave-one-document-out certificate over
-cross-system agreement and question group raises precision to `87.1%` at 20% coverage and
-`77.6%` at 50%, versus `73.2%` for always-DocLens on the 153 matched dev questions—a modest
-selective option, not a general-QA win. An exploratory scale-up to all 83 10-K
+cross-system agreement and question group raises precision to `90.6%` at 20% coverage and
+`78.8%` at 50%, versus `70.0%` for always-DocLens on all 160 dev questions (the earlier
+`87.1%`/`77.6%`/`73.2%` figures came from a 153-question `(doc_id, question)` join collision)—a
+modest selective option, not a general-QA win. An exploratory scale-up to all 83 10-K
 questions gives `59%` coverage at `80%` precision (`96%` on the pre-registered 25, `62.5%`
-on the 24 new), with the residual concentrated in role-definition binding.
+on the 24 new), with the residual concentrated in role-definition binding; the 58
+non-pre-registered questions were used to specify the added templates, so the scale-up is
+in-sample, and the original library answers only `2/58` of them.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
 p≈1e-4), locating a threshold between ten and eighteen pages; related table pages change the
