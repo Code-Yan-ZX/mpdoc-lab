@@ -404,6 +404,20 @@ Evidence: `e59_three_family.json`; inputs T049 judgments, T104 financial judges,
 `e42_regime_policy.json`, `e39_general_reader.json`. Command: `python -m
 src.t105.e59_three_family`.
 
+## Claim 26 — A closed vocabulary does not fix the learned compiler
+
+**Claim.** Giving Qwen3-VL-8B (8-bit, text-only) the statement's own line-item vocabulary and
+values, and asking it to choose operands and a formula, answers only **2/25 (8.0%)** on the
+T104 financial questions (14/25 executable, precision 14.3%), below T104's free-form 8/21
+(38.1%) and far below the hand library 24/25 (96.0%). The model still chooses wrong
+operands/formulas when labels cannot be invented (fixed-asset turnover 25.65 vs 24.26;
+gross-profit/assets 0.168 vs 0.627). The learnable compiler component is template
+**selection** (E54, 92%), not formula generation; the hand library's exact grounding is the
+lever. Free-form compilation remains open.
+
+Evidence: `e60_closed_vocab_compiler.json`. Command: `python -m
+src.t105.e60_closed_vocab_compiler --load-bits 8`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

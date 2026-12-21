@@ -685,9 +685,11 @@ pages and significant only at 18–26 pages; the threshold is empirical, and the
 arm is mixed. The operation
 router is scoped to numeric questions; a learned document-disjoint router matches the keyword
 rules at 96.6% (E46), and a closed-list template selector on the 25 financial questions
-matches the hand matcher on 23/25 (92.0%), so constrained routing/selection is learnable;
-free-form formula invention is 8/21 (T104) and the full 11-class router reaches 42% held-out
-(E25). The open compiler problem is unconstrained generation, not template routing. The compiler's residual errors are
+matches the hand matcher on 23/25 (92.0%), so constrained routing/selection is learnable.
+Formula generation is not: a closed-vocabulary 8B compiler given the statement's own line
+items answers only **2/25 (8.0%)**, below free-form 8/21 (T104) and far below the hand
+library 24/25; the full 11-class router reaches 42% held-out (E25). The practical compiler is
+the hand library with learned template selection; unconstrained generation remains open. The compiler's residual errors are
 role-definition binding, so a binding certificate that abstains on ambiguous roles is the
 natural next step. General semantic missingness remains a boundary: page-level influence is measurable only when
 the base reader is stable (E49: 8/14 gold-page drops vs 1/12 non-gold additions at 12/28 base

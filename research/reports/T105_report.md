@@ -1675,6 +1675,29 @@ head-to-heads remain the primary evidence.
 
 Command: `python -m src.t105.e59_three_family`. Output: `e59_three_family.json`.
 
+### E60 — closed-vocabulary learned compiler (negative)
+
+E54 showed closed-list **template selection** is learnable (23/25). This experiment asks
+whether a closed **line-item vocabulary** also makes free-form compilation work: the 8B
+(text-only) is given the statement pages' own line items and values, chooses operands and a
+Python formula, and the executor grounds the labels and evaluates.
+
+| compiler | correct | n | accuracy |
+|---|---:|---:|---:|
+| hand regex library + executor | 24 | 25 | .960 |
+| free-form compiler (T104, 9B) | 8 | 21 | .381 |
+| **closed-vocabulary learned compiler, 8B** | **2** | **25** | **.080** |
+
+Only 14/25 produced executable answers (precision 14.3%). The model still chooses wrong
+operands/formulas even when labels cannot be invented (e.g., fixed-asset turnover 25.65 vs
+24.26; gross-profit/assets 0.168 vs 0.627). Constraining the vocabulary does not make the
+learned compiler competitive: the hand library's exact grounding is the lever, and the
+learnable component is template **selection** (E54), not formula generation. The free-form
+compiler remains open.
+
+Command: `PYTHONPATH=/home/yzx/doct/artifacts/T061/bnb046 python -m
+src.t105.e60_closed_vocab_compiler --load-bits 8`. Outputs: `e60_closed_vocab_compiler*.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

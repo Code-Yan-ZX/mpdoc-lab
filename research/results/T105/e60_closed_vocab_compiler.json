@@ -1,0 +1,890 @@
+{
+ "summary": {
+  "n": 25,
+  "answered": 14,
+  "correct": 2,
+  "accuracy": 0.08,
+  "precision": 0.1429,
+  "hand_library": {
+   "correct": 24,
+   "n": 25,
+   "accuracy": 0.96
+  },
+  "free_form_reference": {
+   "correct": 8,
+   "n": 21,
+   "accuracy": 0.381
+  }
+ },
+ "rows": [
+  {
+   "doc_id": "NIKE_2021_10K.pdf",
+   "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+   "selected": "inventory_turnover",
+   "value": 23.99473954323839,
+   "env": {
+    "inv": 6854.0,
+    "inv_prior": 7367.0,
+    "cogs": 24576.0
+   },
+   "pages": [
+    59,
+    61
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "revenues": "44,538 $",
+     "average_inventory": "1,573.0"
+    },
+    "formula": "revenues / average_inventory"
+   },
+   "status": "ok",
+   "detail": {
+    "revenues": {
+     "label": "44,538 $",
+     "page": 59,
+     "value": 37403.0
+    },
+    "average_inventory": {
+     "label": "1,573.0",
+     "page": 59,
+     "value": 1558.8
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"revenues\": \"44,538 $\",\n    \"average_inventory\": \"1,573.0\"\n  },\n  \"formula\": \"revenues / average_inventory\"\n}"
+  },
+  {
+   "doc_id": "NIKE_2021_10K.pdf",
+   "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+   "selected": "receivables_turnover",
+   "value": 37403.0,
+   "env": {
+    "ar": 4463.0,
+    "ar_prior": 2749.0,
+    "revenue": 44538.0
+   },
+   "pages": [
+    59,
+    61
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "revenue_2021": "44,538 $"
+    },
+    "formula": "revenue_2021"
+   },
+   "status": "ok",
+   "detail": {
+    "revenue_2021": {
+     "label": "44,538 $",
+     "page": 59,
+     "value": 37403.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"revenue_2021\": \"44,538 $\"\n  },\n  \"formula\": \"revenue_2021\"\n}"
+  },
+  {
+   "doc_id": "NIKE_2021_10K.pdf",
+   "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+   "selected": "payables_turnover",
+   "value": 23.99473954323839,
+   "env": {
+    "cogs": 24576.0,
+    "ap_prior": 2248.0,
+    "ap": 2836.0
+   },
+   "pages": [
+    59,
+    61
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "revenues": "44,538 $",
+     "accounts_payable": "1,573.0"
+    },
+    "formula": "revenues / accounts_payable"
+   },
+   "status": "ok",
+   "detail": {
+    "revenues": {
+     "label": "44,538 $",
+     "page": 59,
+     "value": 37403.0
+    },
+    "accounts_payable": {
+     "label": "1,573.0",
+     "page": 59,
+     "value": 1558.8
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"revenues\": \"44,538 $\",\n    \"accounts_payable\": \"1,573.0\"\n  },\n  \"formula\": \"revenues / accounts_payable\"\n}"
+  },
+  {
+   "doc_id": "NIKE_2021_10K.pdf",
+   "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+   "selected": "cash_ratio",
+   "value": 1.3930121976431673,
+   "env": {
+    "cl": 9674.0,
+    "cash": 9889.0
+   },
+   "pages": [
+    61
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "cash_and_equivalents": "Cash and equivalents",
+     "short_term_investments": "Short-term investments",
+     "total_current_liabilities": "Total current liabilities"
+    },
+    "formula": "(cash_and_equivalents + short_term_investments) / total_current_liabilities"
+   },
+   "status": "ok",
+   "detail": {
+    "cash_and_equivalents": {
+     "label": "Cash and equivalents",
+     "page": 61,
+     "value": 9889.0
+    },
+    "short_term_investments": {
+     "label": "Short-term investments",
+     "page": 61,
+     "value": 3587.0
+    },
+    "total_current_liabilities": {
+     "label": "Total current liabilities",
+     "page": 61,
+     "value": 9674.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"cash_and_equivalents\": \"Cash and equivalents\",\n    \"short_term_investments\": \"Short-term investments\",\n    \"total_current_liabilities\": \"Total current liabilities\"\n  },\n  \"formula\": \"(cash_and_equivalents + short_term_investments) / total_current_liabilities\"\n}"
+  },
+  {
+   "doc_id": "NETFLIX_2015_10K.pdf",
+   "question": "What is sales to working capital ratio of Neflix in FY 2015?Round your answer to two decimal places.",
+   "selected": "working_capital",
+   "value": 1.352845850654202,
+   "env": {
+    "cl": 3529624.0,
+    "ca": 5431840.0,
+    "revenue": 6779511.0
+   },
+   "pages": [
+    40,
+    43
+   ],
+   "year": 2015,
+   "compiler": {
+    "operands": {
+     "revenues": "Revenues",
+     "current_assets": "Total current assets",
+     "current_liabilities": "425,889"
+    },
+    "formula": "revenues / (current_assets - current_liabilities)"
+   },
+   "status": "ok",
+   "detail": {
+    "revenues": {
+     "label": "Revenues",
+     "page": 40,
+     "value": 6779511.0
+    },
+    "current_assets": {
+     "label": "Total current assets",
+     "page": 43,
+     "value": 5431840.0
+    },
+    "current_liabilities": {
+     "label": "425,889",
+     "page": 40,
+     "value": 420544.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"revenues\": \"Revenues\",\n    \"current_assets\": \"Total current assets\",\n    \"current_liabilities\": \"425,889\"\n  },\n  \"formula\": \"revenues / (current_assets - current_liabilities)\"\n}"
+  },
+  {
+   "doc_id": "NETFLIX_2015_10K.pdf",
+   "question": "what is advertsing expense to sales ratio of Neflix in FY 2015? Round your answer to three decimal places.",
+   "selected": "advertising_to_sales",
+   "value": null,
+   "env": {
+    "mkt": 824092.0,
+    "revenue": 6779511.0
+   },
+   "pages": [
+    40
+   ],
+   "year": 2015,
+   "compiler": {
+    "operands": {
+     "advertising_expense": "Marketing",
+     "sales": "Revenues"
+    },
+    "formula": "advertising_expense[0] / sales[0]"
+   },
+   "status": "unsafe_formula",
+   "detail": {
+    "advertising_expense": {
+     "label": "Marketing",
+     "page": 40,
+     "value": 824092.0
+    },
+    "sales": {
+     "label": "Revenues",
+     "page": 40,
+     "value": 6779511.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"advertising_expense\": \"Marketing\",\n    \"sales\": \"Revenues\"\n  },\n  \"formula\": \"advertising_expense[0] / sales[0]\"\n}"
+  },
+  {
+   "doc_id": "NETFLIX_2015_10K.pdf",
+   "question": "what is sales to stockholder equity ratio  of Neflix in FY 2015? Round your answer to three decimal places.",
+   "selected": "equity_ratio",
+   "value": 16.12081256658043,
+   "env": {
+    "equity": 2223426.0,
+    "revenue": 6779511.0
+   },
+   "pages": [
+    40,
+    43
+   ],
+   "year": 2015,
+   "compiler": {
+    "operands": {
+     "revenues": "Revenues",
+     "stockholder_equity": "425,889"
+    },
+    "formula": "revenues / stockholder_equity"
+   },
+   "status": "ok",
+   "detail": {
+    "revenues": {
+     "label": "Revenues",
+     "page": 40,
+     "value": 6779511.0
+    },
+    "stockholder_equity": {
+     "label": "425,889",
+     "page": 40,
+     "value": 420544.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"revenues\": \"Revenues\",\n    \"stockholder_equity\": \"425,889\"\n  },\n  \"formula\": \"revenues / stockholder_equity\"\n}"
+  },
+  {
+   "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+   "question": "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
+   "selected": "fixed_asset_turnover",
+   "value": 25.64822134387352,
+   "env": {
+    "ppe": 253.0,
+    "ppe_prior": 282.0,
+    "revenue": 6489.0
+   },
+   "pages": [
+    69,
+    70
+   ],
+   "year": 2019,
+   "compiler": {
+    "operands": {
+     "net_revenues": "Total net revenues",
+     "average_fixed_assets": "Property and equipment, net"
+    },
+    "formula": "net_revenues / average_fixed_assets"
+   },
+   "status": "ok",
+   "detail": {
+    "net_revenues": {
+     "label": "Total net revenues",
+     "page": 70,
+     "value": 6489.0
+    },
+    "average_fixed_assets": {
+     "label": "Property and equipment, net",
+     "page": 69,
+     "value": 253.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"net_revenues\": \"Total net revenues\",\n    \"average_fixed_assets\": \"Property and equipment, net\"\n  },\n  \"formula\": \"net_revenues / average_fixed_assets\"\n}"
+  },
+  {
+   "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+   "question": "what is R&D to asset ratio for Activision Blizzard in FY 2019?",
+   "selected": "rnd_to_assets",
+   "value": null,
+   "env": {
+    "rnd": 998.0,
+    "assets": 19845.0
+   },
+   "pages": [
+    69,
+    70
+   ],
+   "year": 2019,
+   "compiler": {
+    "operands": {
+     "R&D": "Software development",
+     "Total Assets": "Total assets"
+    },
+    "formula": "R&D / Total Assets"
+   },
+   "status": "unsafe_formula",
+   "detail": {
+    "R&D": {
+     "label": "Software development",
+     "page": 69,
+     "value": 322.0
+    },
+    "Total Assets": {
+     "label": "Total assets",
+     "page": 69,
+     "value": 19845.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"R&D\": \"Software development\",\n    \"Total Assets\": \"Total assets\"\n  },\n  \"formula\": \"R&D / Total Assets\"\n}"
+  },
+  {
+   "doc_id": "NIKE_2021_10K.pdf",
+   "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+   "selected": "current_ratio",
+   "value": 2.4814099468855626,
+   "env": {
+    "cl": 9674.0,
+    "ca": 26291.0
+   },
+   "pages": [
+    61
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "total_current_assets": "26,291",
+     "total_current_liabilities": "9,674"
+    },
+    "formula": "total_current_assets / total_current_liabilities"
+   },
+   "status": "ok",
+   "detail": {
+    "total_current_assets": {
+     "label": "26,291",
+     "page": 61,
+     "value": 20556.0
+    },
+    "total_current_liabilities": {
+     "label": "9,674",
+     "page": 61,
+     "value": 8284.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"total_current_assets\": \"26,291\",\n    \"total_current_liabilities\": \"9,674\"\n  },\n  \"formula\": \"total_current_assets / total_current_liabilities\"\n}"
+  },
+  {
+   "doc_id": "NIKE_2021_10K.pdf",
+   "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.",
+   "selected": "quick_ratio",
+   "value": 1.854351870994418,
+   "env": {
+    "sti": 3587.0,
+    "cl": 9674.0,
+    "ar": 4463.0,
+    "cash": 9889.0
+   },
+   "pages": [
+    61
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "cash_and_equivalents": "Cash and equivalents",
+     "short_term_investments": "Short-term investments",
+     "accounts_receivable_net": "Accounts receivable, net",
+     "total_current_liabilities": "Total current liabilities"
+    },
+    "formula": "(cash_and_equivalents + short_term_investments + accounts_receivable_net) / total_current_liabilities"
+   },
+   "status": "ok",
+   "detail": {
+    "cash_and_equivalents": {
+     "label": "Cash and equivalents",
+     "page": 61,
+     "value": 9889.0
+    },
+    "short_term_investments": {
+     "label": "Short-term investments",
+     "page": 61,
+     "value": 3587.0
+    },
+    "accounts_receivable_net": {
+     "label": "Accounts receivable, net",
+     "page": 61,
+     "value": 4463.0
+    },
+    "total_current_liabilities": {
+     "label": "Total current liabilities",
+     "page": 61,
+     "value": 9674.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"cash_and_equivalents\": \"Cash and equivalents\",\n    \"short_term_investments\": \"Short-term investments\",\n    \"accounts_receivable_net\": \"Accounts receivable, net\",\n    \"total_current_liabilities\": \"Total current liabilities\"\n  },\n  \"formula\": \"(cash_and_equivalents + short_term_"
+  },
+  {
+   "doc_id": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 return on asset ? round your answer to three decimal",
+   "selected": "roa",
+   "value": null,
+   "env": {
+    "net_income": 3033.0,
+    "assets": 131310.0
+   },
+   "pages": [
+    38,
+    40
+   ],
+   "year": 2017,
+   "compiler": {
+    "operands": {
+     "net_income": "Net income",
+     "total_assets": "Total assets"
+    },
+    "formula": "net_income / total_assets"
+   },
+   "status": "label_not_in_vocab:total_assets",
+   "detail": {
+    "net_income": {
+     "label": "Net income",
+     "page": 38,
+     "value": 3033.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"net_income\": \"Net income\",\n    \"total_assets\": \"Total assets\"\n  },\n  \"formula\": \"net_income / total_assets\"\n}"
+  },
+  {
+   "doc_id": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 return on equity? round your answer to three decimal",
+   "selected": "roe",
+   "value": null,
+   "env": {
+    "net_income": 3033.0,
+    "equity": 27709.0
+   },
+   "pages": [
+    38,
+    40
+   ],
+   "year": 2017,
+   "compiler": {
+    "operands": {
+     "net_income": "Net income: 3033.0",
+     "average_shareholders_equity": "Basic earnings per share: 6.32"
+    },
+    "formula": "net_income / (average_shareholders_equity * 1000)"
+   },
+   "status": "label_not_in_vocab:net_income",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"net_income\": \"Net income: 3033.0\",\n    \"average_shareholders_equity\": \"Basic earnings per share: 6.32\"\n  },\n  \"formula\": \"net_income / (average_shareholders_equity * 1000)\"\n}"
+  },
+  {
+   "doc_id": "3M_2018_10K.pdf",
+   "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+   "selected": "capex",
+   "value": null,
+   "env": {
+    "capex": -1577.0
+   },
+   "pages": [
+    60
+   ],
+   "year": 2018,
+   "compiler": {
+    "operands": {
+     "net_cash_investing": "222.0",
+     "purchases_pp_e": "(1,577)",
+     "proceeds_sale_pp_e": "262.0"
+    },
+    "formula": "net_cash_investing + purchases_pp_e - proceeds_sale_pp_e"
+   },
+   "status": "label_not_in_vocab:net_cash_investing",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"net_cash_investing\": \"222.0\",\n    \"purchases_pp_e\": \"(1,577)\",\n    \"proceeds_sale_pp_e\": \"262.0\"\n  },\n  \"formula\": \"net_cash_investing + purchases_pp_e - proceeds_sale_pp_e\"\n}"
+  },
+  {
+   "doc_id": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 effective tax rate? round your answer to three decimal",
+   "selected": "effective_tax",
+   "value": null,
+   "env": {
+    "tax": -769.0,
+    "pretax": 3806.0
+   },
+   "pages": [
+    38
+   ],
+   "year": 2017,
+   "compiler": {
+    "operands": {
+     "income_before_income_taxes": "Income before income taxes: 3806.0",
+     "provision_for_income_taxes": "Provision for income taxes: -769.0"
+    },
+    "formula": "abs(provision_for_income_taxes) / income_before_income_taxes"
+   },
+   "status": "label_not_in_vocab:income_before_income_taxes",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"income_before_income_taxes\": \"Income before income taxes: 3806.0\",\n    \"provision_for_income_taxes\": \"Provision for income taxes: -769.0\"\n  },\n  \"formula\": \"abs(provision_for_income_taxes) / income_before_income_taxes\"\n}"
+  },
+  {
+   "doc_id": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal",
+   "selected": "cash_to_liabilities",
+   "value": 0.19808689105317517,
+   "env": {
+    "assets": 131310.0,
+    "equity": 27709.0,
+    "cash": 20522.0
+   },
+   "pages": [
+    40
+   ],
+   "year": 2017,
+   "compiler": {
+    "operands": {
+     "cash_balance": "Cash and cash equivalents",
+     "total_liabilities": "Total current liabilities",
+     "long_term_debt": "Long-term debt",
+     "other_long_term_liabilities": "Other long-term liabilities"
+    },
+    "formula": "cash_balance / (total_liabilities + long_term_debt + other_long_term_liabilities)"
+   },
+   "status": "ok",
+   "detail": {
+    "cash_balance": {
+     "label": "Cash and cash equivalents",
+     "page": 40,
+     "value": 20522.0
+    },
+    "total_liabilities": {
+     "label": "Total current liabilities",
+     "page": 40,
+     "value": 57883.0
+    },
+    "long_term_debt": {
+     "label": "Long-term debt",
+     "page": 40,
+     "value": 24743.0
+    },
+    "other_long_term_liabilities": {
+     "label": "Other long-term liabilities",
+     "page": 40,
+     "value": 20975.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"cash_balance\": \"Cash and cash equivalents\",\n    \"total_liabilities\": \"Total current liabilities\",\n    \"long_term_debt\": \"Long-term debt\",\n    \"other_long_term_liabilities\": \"Other long-term liabilities\"\n  },\n  \"formula\": \"cash_balance / (total_liabilities + long_term_debt + ot"
+  },
+  {
+   "doc_id": "COSTCO_2021_10K.pdf",
+   "question": "what is Operating cash flow to Current Liabilitiesfor COSTCO in FY2021? Round your answer to three decimal places.",
+   "selected": "ocf_ratio",
+   "value": null,
+   "env": {
+    "cl": 29441.0,
+    "cfo": 8958.0
+   },
+   "pages": [
+    38,
+    40
+   ],
+   "year": 2021,
+   "compiler": {
+    "operands": {
+     "Operating cash flow": "Operating cash flow",
+     "Current Liabilities": "Total current liabilities"
+    },
+    "formula": "Operating cash flow / Current Liabilities"
+   },
+   "status": "label_not_in_vocab:Operating cash flow",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"Operating cash flow\": \"Operating cash flow\",\n    \"Current Liabilities\": \"Total current liabilities\"\n  },\n  \"formula\": \"Operating cash flow / Current Liabilities\"\n}"
+  },
+  {
+   "doc_id": "BESTBUY_2023_10K.pdf",
+   "question": "What is effective tax ratio of Best Buy for for the fiscal year ending January 28, 2023?Answer in percentage t",
+   "selected": "effective_tax",
+   "value": 20.693512304250557,
+   "env": {
+    "tax": 370.0,
+    "pretax": 1788.0
+   },
+   "pages": [
+    40
+   ],
+   "year": 2023,
+   "compiler": {
+    "operands": {
+     "income_tax_expense": "Income tax expense",
+     "earnings_before_income_tax_expense_and_equity_in_income_of_affiliates": "Earnings before income tax expense and equity in income of affiliates"
+    },
+    "formula": "income_tax_expense / earnings_before_income_tax_expense_and_equity_in_income_of_affiliates * 100"
+   },
+   "status": "ok",
+   "detail": {
+    "income_tax_expense": {
+     "label": "Income tax expense",
+     "page": 40,
+     "value": 370.0
+    },
+    "earnings_before_income_tax_expense_and_equity_in_income_of_affiliates": {
+     "label": "Earnings before income tax expense and equity in income of affiliates",
+     "page": 40,
+     "value": 1788.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"income_tax_expense\": \"Income tax expense\",\n    \"earnings_before_income_tax_expense_and_equity_in_income_of_affiliates\": \"Earnings before income tax expense and equity in income of affiliates\"\n  },\n  \"formula\": \"income_tax_expense / earnings_before_income_tax_expense_and_equity"
+  },
+  {
+   "doc_id": "BESTBUY_2023_10K.pdf",
+   "question": "what is Gross Profit to Total Assets ratio for Best Buy for the fiscal year ending January 28, 2023? Round You",
+   "selected": "gross_profit_to_assets",
+   "value": 0.16773308957952468,
+   "env": {
+    "gross_profit": 9912.0,
+    "assets": 15803.0
+   },
+   "pages": [
+    39,
+    40
+   ],
+   "year": 2023,
+   "compiler": {
+    "operands": {
+     "gross_profit": "1,874",
+     "total_assets": "15,803"
+    },
+    "formula": "gross_profit / total_assets"
+   },
+   "status": "ok",
+   "detail": {
+    "gross_profit": {
+     "label": "1,874",
+     "page": 39,
+     "value": 2936.0
+    },
+    "total_assets": {
+     "label": "15,803",
+     "page": 39,
+     "value": 17504.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"gross_profit\": \"1,874\",\n    \"total_assets\": \"15,803\"\n  },\n  \"formula\": \"gross_profit / total_assets\"\n}"
+  },
+  {
+   "doc_id": "BESTBUY_2023_10K.pdf",
+   "question": "what is Return on Capital Employed for the fiscal year ending January 28, 2023? round your answer to three dec",
+   "selected": "roce",
+   "value": null,
+   "env": {
+    "cl": 8979.0,
+    "ebit": 1795.0,
+    "assets": 15803.0
+   },
+   "pages": [
+    39,
+    40
+   ],
+   "year": 2023,
+   "compiler": {
+    "operands": {
+     "EBIT": "EBIT",
+     "Total Capital Employed": "Total Capital Employed"
+    },
+    "formula": "EBIT / Total Capital Employed"
+   },
+   "status": "label_not_in_vocab:EBIT",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"EBIT\": \"EBIT\",\n    \"Total Capital Employed\": \"Total Capital Employed\"\n  },\n  \"formula\": \"EBIT / Total Capital Employed\"\n}"
+  },
+  {
+   "doc_id": "ADOBE_2015_10K.pdf",
+   "question": "what is the FY2015 operating cash flow ratio for Adobe?",
+   "selected": "ocf_ratio",
+   "value": null,
+   "env": {
+    "cl": 2213556.0,
+    "cfo": 1469502.0
+   },
+   "pages": [
+    59,
+    63
+   ],
+   "year": 2015,
+   "compiler": {
+    "operands": {
+     "net_income": "Net income",
+     "operating_cash_flow": "Net income"
+    },
+    "formula": "net_income / net_income"
+   },
+   "status": "label_not_in_vocab:net_income",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"net_income\": \"Net income\",\n    \"operating_cash_flow\": \"Net income\"\n  },\n  \"formula\": \"net_income / net_income\"\n}"
+  },
+  {
+   "doc_id": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 Interest Expense to Average Long-Term Debt Ratio?  round your answer to three decimal",
+   "kind": "interest_to_debt",
+   "values": {
+    "interest": -848.0,
+    "debt": 24743.0,
+    "debt_prior": 7694.0
+   },
+   "raw_ratio": -0.05228596972593026,
+   "pages": [
+    38,
+    40
+   ],
+   "year": 2017,
+   "compiler": {
+    "operands": {
+     "interest_expense": "Interest expense: -848.0",
+     "average_long_term_debt": "Average long-term debt: 10000.0"
+    },
+    "formula": "interest_expense / average_long_term_debt"
+   },
+   "value": null,
+   "status": "label_not_in_vocab:interest_expense",
+   "detail": {},
+   "raw": "{\n  \"operands\": {\n    \"interest_expense\": \"Interest expense: -848.0\",\n    \"average_long_term_debt\": \"Average long-term debt: 10000.0\"\n  },\n  \"formula\": \"interest_expense / average_long_term_debt\"\n}"
+  },
+  {
+   "doc_id": "BESTBUY_2023_10K.pdf",
+   "question": "what is After-tax Return on Average Equity  for the fiscal year ending January 28, 2023? round your answer to ",
+   "kind": "after_tax_roe",
+   "values": {
+    "ni": 1419.0,
+    "eq": 2795.0,
+    "eq_prior": 3020.0
+   },
+   "raw_ratio": 0.4880481513327601,
+   "pages": [
+    39,
+    40
+   ],
+   "year": 2023,
+   "compiler": {
+    "operands": {
+     "net_income": "2,430",
+     "average_equity": "2,795"
+    },
+    "formula": "net_income / average_equity"
+   },
+   "value": null,
+   "status": "label_not_in_vocab:average_equity",
+   "detail": {
+    "net_income": {
+     "label": "2,430",
+     "page": 39,
+     "value": 2668.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"net_income\": \"2,430\",\n    \"average_equity\": \"2,795\"\n  },\n  \"formula\": \"net_income / average_equity\"\n}"
+  },
+  {
+   "doc_id": "BESTBUY_2023_10K.pdf",
+   "question": "what is capitalization ratio for Best Buy for the fiscal year ending January 28, 2023? Answer in percentage te",
+   "kind": "capitalization",
+   "values": {
+    "cur": 16.0,
+    "ltd": 1160.0,
+    "eq": 2795.0
+   },
+   "raw_ratio": 0.29614706623016873,
+   "pages": [
+    39
+   ],
+   "year": 2023,
+   "compiler": {
+    "operands": {
+     "total_equity": "Total equity",
+     "total_assets": "Total assets"
+    },
+    "formula": "total_equity / total_assets * 100"
+   },
+   "value": 17.686515218629374,
+   "status": "ok",
+   "detail": {
+    "total_equity": {
+     "label": "Total equity",
+     "page": 39,
+     "value": 2795.0
+    },
+    "total_assets": {
+     "label": "Total assets",
+     "page": 39,
+     "value": 15803.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"total_equity\": \"Total equity\",\n    \"total_assets\": \"Total assets\"\n  },\n  \"formula\": \"total_equity / total_assets * 100\"\n}"
+  },
+  {
+   "doc_id": "NETFLIX_2015_10K.pdf",
+   "question": "what is the FY2015 unadjusted EBITDA % margin for Netflix?Answer in percentage term, round to one decimal plac",
+   "kind": "ebitda_margin",
+   "values": {
+    "ebit": 305826.0,
+    "da": 62283.0,
+    "rev": 6779511.0
+   },
+   "raw_ratio": 0.054297278963040256,
+   "pages": [
+    40,
+    42
+   ],
+   "year": 2015,
+   "compiler": {
+    "operands": {
+     "revenues": "Revenues",
+     "cost_of_revenues": "Cost of revenues",
+     "marketing": "Marketing",
+     "technology_and_development": "Technology and development",
+     "general_and_administrative": "General and administrative"
+    },
+    "formula": "((revenues - cost_of_revenues - marketing - technology_and_development - general_and_administrative) / revenues) * 100"
+   },
+   "value": 4.5110333178897415,
+   "status": "ok",
+   "detail": {
+    "revenues": {
+     "label": "Revenues",
+     "page": 40,
+     "value": 6779511.0
+    },
+    "cost_of_revenues": {
+     "label": "Cost of revenues",
+     "page": 40,
+     "value": 4591476.0
+    },
+    "marketing": {
+     "label": "Marketing",
+     "page": 40,
+     "value": 824092.0
+    },
+    "technology_and_development": {
+     "label": "Technology and development",
+     "page": 40,
+     "value": 650788.0
+    },
+    "general_and_administrative": {
+     "label": "General and administrative",
+     "page": 40,
+     "value": 407329.0
+    }
+   },
+   "raw": "{\n  \"operands\": {\n    \"revenues\": \"Revenues\",\n    \"cost_of_revenues\": \"Cost of revenues\",\n    \"marketing\": \"Marketing\",\n    \"technology_and_development\": \"Technology and development\",\n    \"general_and_administrative\": \"General and administrative\"\n  },\n  \"formula\": \"((revenues - cost_of_revenues - ma"
+  }
+ ]
+}
