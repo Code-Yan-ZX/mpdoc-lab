@@ -203,12 +203,12 @@ debt, inventory turnover (or ROA for Kroger), and advertising expense (or DPO fo
 |---|---:|---:|---:|---:|---:|---:|
 | deployed frozen compiler | 8 | .320 | — | — | its own fallback | — |
 | S0 structured (initial pages only) | 7 | .280 | — | — | 0 | <0.01 s |
-| REL (BM25 page) | 7 | .280 | 0 | 0 | 15,469 | 0.15 s |
-| ADJ (adjacent page) | 7 | .280 | 0 | 0 | 11,086 | 0.13 s |
-| RND (random page) | 7 | .280 | 0 | 0 | 11,916 | 0.13 s |
+| REL (BM25 page) | 7 | .280 | 0 | 0 | 15,469 | 0.14 s |
+| ADJ (adjacent page) | 7 | .280 | 0 | 0 | 11,086 | 0.12 s |
+| RND (random page) | 7 | .280 | 0 | 0 | 11,916 | 0.12 s |
 | **IDR (discrimination score)** | **8** | **.320** | **1** | **0** | 14,701 | 0.14 s |
 | IDR_SEL (trigger 56%) | 8 | .320 | 1 | 0 | 8,509 | 0.07 s |
-| ORACLE (gold page) | 9 | .360 | 2 | 0 | 7,545 | 0.18 s |
+| ORACLE (gold page) | 9 | .360 | 2 | 0 | 7,545 | 0.17 s |
 
 Paired statistics (`paired_stats.json`): IDR 1 win / 0 losses, McNemar exact p=1.0,
 company-cluster 95% CI [0.00, 0.12]; ORACLE 2/0, p=0.5, CI [0.00, 0.24]. Five clusters are
@@ -251,11 +251,11 @@ is searched (except EXP, which searches none).
 |---|---:|---:|---:|---:|---:|---:|---:|
 | S0 observed views | 105 | .938 | — | — | 0 | 0 | — |
 | EXP expansion only | 106 | .946 | 1 | 0 | 0% | 0 | 0.08 s |
-| REL BM25 page | 106 | .946 | 1 | 0 | 100% | 50,921 | 1.19 s |
-| ADJ adjacent page | 106 | .946 | 1 | 0 | 100% | 57,831 | 1.30 s |
-| RND random page | 106 | .946 | 1 | 0 | 100% | 65,107 | 1.51 s |
-| **IDR discrimination page** | **106** | **.946** | **1** | **0** | 100% | 60,704 | 1.42 s |
-| **TRIG1 T092 certificate, one page** | **108** | **.964** | **3** | **0** | **6.25%** | **3,840** | **0.16 s** |
+| REL BM25 page | 106 | .946 | 1 | 0 | 100% | 50,921 | 1.23 s |
+| ADJ adjacent page | 106 | .946 | 1 | 0 | 100% | 57,831 | 1.32 s |
+| RND random page | 106 | .946 | 1 | 0 | 100% | 65,107 | 1.53 s |
+| **IDR discrimination page** | **106** | **.946** | **1** | **0** | 100% | 60,704 | 1.44 s |
+| **TRIG1 T092 certificate, one page** | **108** | **.964** | **3** | **0** | **6.25%** | **3,840** | **0.15 s** |
 | ORACLE gold header page | 105 | .938 | 0 | 0 | 3.6% | 2,100 | 0.06 s |
 
 Paired statistics: IDR 1 win / 0 losses, McNemar p=1.0, cluster 95% CI [0.00, 0.0268];
