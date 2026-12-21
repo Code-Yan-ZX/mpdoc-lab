@@ -210,7 +210,8 @@ src.t105.e39_general_reader --families rowcell,order,sum`.
 
 **Claim.** On all 83 MMLongBench-Doc 10-K questions (8 companies), a company-independent
 obligation library answers 49 (59.0%) and agrees exactly on 39/49 (79.6%; 40/49 within 4×
-rounding). The 10 misses are binding/definition ambiguity: 5 Costco debt questions use a
+rounding). The split is 24/25 (96.0%) on the pre-registered T104 questions and 15/24 (62.5%)
+on the 24 new questions. The 10 misses are binding/definition ambiguity: 5 Costco debt questions use a
 benchmark definition not on the balance sheet, 2 Netflix advertising questions use a
 definition other than the "Marketing" line, 1 Amazon DPO and 1 Adobe ROA are rounding/
 average conventions, and 1 Costco buyback differs by one unit. The T104 96% was a curated

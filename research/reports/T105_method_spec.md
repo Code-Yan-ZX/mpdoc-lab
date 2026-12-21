@@ -1,7 +1,9 @@
 # T105 method specification — AIRA: Acquisition under Influence-identifiability Regimes
 
-2026-12-20. Working specification for the method supported by T105 E1–E7 and T104's
-natural results. This is a research specification, not a polished manuscript.
+2026-12-20. Working specification for the method supported by T105 E1–E44 and T104's
+natural results. This is a research specification, not a polished manuscript. The
+decision-value amendment (E35–E44) is in
+`research/protocols/T105_decision_value_amendment.md`.
 
 ## Problem
 
@@ -28,9 +30,16 @@ of unobserved artifacts.
   value set for unobserved artifacts (domain bounds, calibrated intervals).
 - **Answer-support** `S(b)`: artifacts `f` reads under binding `b`.
 - **Certificate-support** `K(b)`: artifacts whose values could change `f`.
+- **Decision value** `V(a|O)`: 1 iff some feasible value of unobserved `a` changes the
+  answer set `Y(O ∪ {a})` relative to `Y(O)`; this is the quantity an acquisition rule
+  needs. It is not necessity: every cell can be in the support while few are pivotal
+  (E35; Proposition 6). For top-k and unbounded sums the sound predicate is constant on the
+  unobserved set, so no content-free rule can prune; for max/min/range with a known bound and
+  for support-local operations it is computable.
 - **Influence** of action `a`: expected reduction in `|Y|` (or in interval width / decision
   entropy) per unit cost, where the expectation is over a prior on unobserved values
-  estimated from `O`. Content of `a` is never used.
+  estimated from `O`. Content of `a` is never used. `V` is the sound part; the expectation
+  is the predictive part when `V` is not identifiable.
 
 ## Regimes
 
@@ -103,6 +112,21 @@ header. This is the hypothesized mechanism behind T104's harm (16 fixes / 15 bre
 unbound evidence introduces competing bindings. E2 shows duplicate binding evidence raises
 the answer-set size; E4 shows value-only acquisition has zero harm. A direct harm experiment
 with distractor headers is the next test.
+
+## Natural instantiation (E39–E44)
+
+- **Table families.** A question-text router (96.6% over 116 numeric questions) selects the
+  regime: schema-guided 3B reader for row-cell (18/46), MinerU column + exact operation for
+  order statistics (21/30) and sums (10/40). Policy 49/116 (42.2%) versus 5/116 (4.3%) for
+  the same reader without a schema.
+- **Financial 10-K.** The obligation compiler answers 39/49 (79.6%) on the same pages where
+  an image VLM answers 7/49 and a native-text VLM 8/49; the VLM cannot list the column itself
+  (0/10 order, 0/10 sum). The gain is composition, not acquisition or modality. The
+  exploratory full-10-K scale-up covers 49/83 (59%) at 79.6% exact; the residual is
+  role-definition binding.
+- **Evidence space.** Targeted reading is flat to ten distractor pages and drops sharply at
+  18–26 pages (34.8% → 17.4/15.2%; 0 wins / 8–9 losses; Page's L p≈1e-4). The threshold is
+  between ten and eighteen pages.
 
 ## Instantiation
 

@@ -1158,8 +1158,10 @@ question-aware with multiset token coverage. No per-question formula was added.
 
 Numeric agreement on the 49 answered questions (deterministic unit- and rounding-aware
 scoring, not judge-scored): **39/49 exact (79.6%)**, 40/49 within 4× the requested rounding
-(81.6%). Per company: Nike 9/9, Best Buy 10/11, Amazon 5/6, Activision 2/2, 3M 1/1, Adobe
-1/2, Netflix 4/6, Costco 6/12.
+(81.6%). The split is diagnostic: **24/25 (96.0%) on the pre-registered T104 questions** and
+**15/24 (62.5%) on the 24 new questions**. The confirmatory set replicates; the new
+questions expose the binding/definition boundary below. Per company: Nike 9/9, Best Buy
+10/11, Amazon 5/6, Activision 2/2, 3M 1/1, Adobe 1/2, Netflix 4/6, Costco 6/12.
 
 Error taxonomy (the 10 misses):
 

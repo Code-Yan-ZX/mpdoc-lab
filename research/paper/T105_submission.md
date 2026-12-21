@@ -450,7 +450,10 @@ MinerU column plus exact operation for order/sums—scores **49/116 (42.2%)** ve
 
 **Matched-evidence financial compiler (E40/E41).** On all 83 MMLongBench-Doc 10-K
 questions (8 companies), a company-independent obligation library answers 49 (59.0%) and
-agrees exactly on 39/49 (79.6%; 40/49 within 4× rounding). On the same 49 questions and
+agrees exactly on 39/49 (79.6%; 40/49 within 4× rounding). The split is diagnostic:
+**24/25 (96.0%) on the pre-registered T104 questions and 15/24 (62.5%) on the 24 new
+questions**; the confirmatory subset replicates and the new questions expose the binding
+boundary. On the same 49 questions and
 **exactly the statement pages the compiler used**, the general 3B reader answers 7/49
 (14.3%). Giving the reader the **native text layer** of the same pages instead of images
 raises it only to 8/49 (16.3%), so the gap is not modality. The VLM also cannot replace the
@@ -474,6 +477,18 @@ targeted reading therefore has a **threshold between ten and eighteen pages**: b
 3B reader is robust to same-document distractors, above it reading everything degrades
 sharply. This is the evidence-space half of the decision: not every question is worth
 targeting, but a long enough document makes the decision unavoidable.
+
+**General long-document QA (boundary).** On 837 answerable MMLongBench-Doc questions,
+ColPali's top-3 contains all annotated evidence pages for 55.2%; accuracy is 54.9% when
+covered versus 14.0% when not. A page budget of k=2 beats k=3 and k=6, hybrid visual+text
+retrieval raises coverage but not end-to-end accuracy, and zero-shot page localisation, a
+contact-sheet reader, and a deletion-trained 3B localiser do not beat retrieval order (the
+localiser reaches 19.1% hit@3 versus 43.6% for the next-3 baseline). These questions are
+mostly semantic: the operation is not a typed numeric program, so `V` is not computable and
+the sound certificate route does not apply. The correct action is retrieval plus a
+sufficiency/abstention rule, not a claim of sound decision value. This is the boundary that
+motivates the typed scope of AIRA; extending decision value to semantic operations is the
+main open problem.
 
 ### 5.4 Figures
 
