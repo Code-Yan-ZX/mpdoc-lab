@@ -1722,6 +1722,26 @@ Command: 3B OpenAI-compatible server (`qwen_openai_server.py --model Qwen2.5-VL-
 `e61_doclens_3b_toeval.jsonl`, `e61_doclens_3b_judge.jsonl`, DocLens result
 `1221_0346_fin25_phase2_3b.json`.
 
+### E63 — cheap page-text features for influence prediction
+
+E56 used layout/retrieval features; E57 a VLM preview. This experiment adds **native page-text
+features**—question-page token overlap, page length, numeric/table words—available before a
+full high-resolution read. Same 151 counterfactual operations; leave-one-document-out.
+
+| predictor | AUC |
+|---|---:|
+| text-aware learned | **.777** |
+| ColPali rank alone | .745 |
+| by operation: drop text / rank | .693 / .678 |
+| by operation: add text / rank | .571 / .602 |
+
+Text features give a small overall gain (+.032 AUC), help the drop case slightly, and **hurt**
+the add case. The semantic boundary holds: cheap text does not materially beat relevance for
+pre-read page influence. Combined with E57 (VLM preview .552 < .616), the evidence is that
+page-level semantic decision value is not identifiable before reading at this scale.
+
+Command: `python -m src.t105.e63_text_influence`. Output: `e63_text_influence.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362

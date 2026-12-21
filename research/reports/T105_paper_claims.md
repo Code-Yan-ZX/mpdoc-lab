@@ -432,6 +432,20 @@ Evidence: `e61_doclens_3b_toeval.jsonl`, `e61_doclens_3b_judge.jsonl`, DocLens r
 `1221_0346_fin25_phase2_3b.json`. Command: 3B OpenAI server + DocLens `main.py --phase_name
 phase2 --phase2_candidate_num 2`; standing judge.
 
+## Claim 28 — Cheap page text adds little to pre-read influence
+
+**Claim.** Adding native page-text features (question-page token overlap, page length,
+numeric/table words) to the pre-read predictor gives AUC **.777** on 151 counterfactual
+operations versus **.745** for ColPali rank alone; it helps the drop case (.693 vs .678) but
+hurts the add case (.571 vs .602). The gain is marginal and does not change the conclusion:
+cheap text, like a VLM thumbnail preview (E57, .552 vs .616), does not materially beat
+relevance for pre-read page influence at this scale. Semantic page decision value is a
+reader-capability boundary.
+
+Evidence: `e63_text_influence.json`; inputs `e49_lookup_large.json`,
+`e53_semantic_large.json`, `page_text.jsonl`. Command: `python -m
+src.t105.e63_text_influence`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

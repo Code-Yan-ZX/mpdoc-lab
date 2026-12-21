@@ -604,10 +604,12 @@ counterfactual operations, a cheap predictor (ColPali rank, page position, op, t
 AUC .773 versus .745 for ColPali rank alone, and within drop/add the rank is as good or better
 (.678/.602 vs .656/.505). Semantic influence is largely explained by retrieval relevance plus
 operation type, unlike the typed case where necessity is universal and decision value sparse.
-A direct pre-read test makes the boundary sharper: given a 300-px preview of an unread page
-and the provisional answer, the 8B model predicts answer change at AUC **.552**, below
-ColPali rank **.616**, and predicts change on only 9.3% of pages while 25.9% change the
-answer. At this scale the model cannot judge semantic page influence before reading better
+Cheap page-text features (question-page overlap, page length, numeric/table words) add only
+.032 AUC overall (.777 vs .745 for ColPali rank), help the drop case (.693 vs .678) and hurt
+the add case (.571 vs .602). A direct pre-read test makes the boundary sharper: given a
+300-px preview of an unread page and the provisional answer, the 8B model predicts answer
+change at AUC **.552**, below ColPali rank **.616**, and predicts change on only 9.3% of
+pages while 25.9% change the answer. At this scale the model cannot judge semantic page influence before reading better
 than relevance. This is the semantic boundary of the decision-value account, and the reason
 the typed layer is the contribution. Extending decision value to semantic operations is the main open problem.
 
