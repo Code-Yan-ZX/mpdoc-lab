@@ -85,7 +85,7 @@ def main():
             expanded = study._expand(document, doc, 24)
             arms = {}
             for arm in ("EXP", "REL", "ADJ", "RND", "IDR"):
-                if not all_pages:
+                if arm == "EXP" or not all_pages:
                     page = None
                 elif arm == "REL":
                     page = max(all_pages, key=lambda p: (

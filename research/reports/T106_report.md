@@ -250,7 +250,7 @@ is searched (except EXP, which searches none).
 | arm | correct | accuracy | rescues | regressions | read rate | scanned words | time |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | S0 observed views | 105 | .938 | — | — | 0 | 0 | — |
-| EXP expansion only | 106 | .946 | 1 | 0 | 100% | 60,704 | 1.44 s |
+| EXP expansion only | 106 | .946 | 1 | 0 | 0% | 0 | 0.08 s |
 | REL BM25 page | 106 | .946 | 1 | 0 | 100% | 50,921 | 1.19 s |
 | ADJ adjacent page | 106 | .946 | 1 | 0 | 100% | 57,831 | 1.30 s |
 | RND random page | 106 | .946 | 1 | 0 | 100% | 65,107 | 1.51 s |
