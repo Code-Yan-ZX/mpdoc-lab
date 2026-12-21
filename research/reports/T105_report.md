@@ -1438,7 +1438,7 @@ top-2 at full coverage, and accept only when top-2 and top-4 agree (sufficiency 
 |---|---:|---:|---:|---:|---:|---|
 | DocLens (T049, 9B) | 160 | 112 | .700 | — | — | — |
 | our general policy, 3B | 152 | 50 | **.329** | .632 | .458 | 4 wins / 66 losses; −38.7 pp [−50.0,−31.6] |
-| our general policy, 8B | — | — | running | — | — | — |
+| our general policy, 8B | — | — | stopped at 100/160 | — | — | not reported |
 
 By group (3B): single 30/65 vs DocLens 54/70; multi 8/50 vs 33/52; NA 12/35 vs 23/36;
 unannotated 0/2 vs 2/2. The 3B reader is far below DocLens on every semantic group.
@@ -1451,8 +1451,12 @@ questions where the operation and obligation are verifiable (financial 10-K, tab
 the compiler/regime arms beat same-backbone readers by 59–65 points. On semantic questions
 the correct action is to defer to a system like DocLens, or abstain.
 
-Commands: `python -m src.t105.e50_doclens_compare --load-bits 8 --device cuda:0` (and the
-3B bf16 arm); judge with the standing evaluator; analysis `python -m src.t105.e50_analysis`.
+The 8B arm was stopped at 100/160 (~47 min) because the shared GPU was at 100% utility from
+another user and throughput fell to ~1 min/question; it is not reported. The 3B arm is the
+fair head-to-head; the 8B financial/table arms are separate and complete.
+
+Commands: `python -m src.t105.e50_doclens_compare --load-bits 0 --device cuda:1` (3B);
+judge with the standing evaluator; analysis `python -m src.t105.e50_analysis`.
 Outputs: `e50_doclens_compare*.json`, `e50_doclens_judge*.jsonl`,
 `e50_doclens_analysis*.json`.
 

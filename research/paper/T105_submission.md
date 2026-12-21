@@ -524,7 +524,8 @@ sufficiency/abstention rule, not a claim of sound decision value.
 T049's adapted DocLens was run (Qwen3.5-9B, same standing judge), DocLens answers
 **112/160 (70.0%)**. Our general ColPali-top-2/top-4 policy with a 3B reader answers
 **50/152 (32.9%)**; the agreement gate covers 63.2% at 45.8% precision; paired outcomes are
-4 wins / 66 losses (−38.7 pp [−50.0,−31.6]). DocLens is the stronger general semantic system
+4 wins / 66 losses (−38.7 pp [−50.0,−31.6]). The 8B arm was stopped at 100/160 because the
+shared GPU throughput fell to ~1 min/question; it is not reported. DocLens is the stronger general semantic system
 by a wide margin. The decision-value layer is therefore **not a general-QA replacement**; it
 is a typed layer for questions whose operation and obligation are verifiable (financial
 10-K, tables), and on semantic questions the right action is to defer to a system like
@@ -627,7 +628,7 @@ natural next step. General semantic missingness remains a boundary: page-level i
 the base reader is stable (E49: 8/14 gold-page drops vs 1/12 non-gold additions at 12/28 base
 accuracy), retrieval/localisation still fails on the general set, and answer-set stability
 fails. The head-to-head is negative: adapted DocLens answers 112/160 (70.0%) versus 50/152
-(32.9%) for our 3B general policy on the same questions (the 8B arm is partial). The typed
+(32.9%) for our 3B general policy on the same questions (the 8B arm was stopped at 100/160). The typed
 layer should defer to DocLens on semantic questions rather than claim general-QA parity.
 
 ## 7. Conclusion
