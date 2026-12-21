@@ -6,6 +6,7 @@ and the agreement-gated coverage/precision.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -14,9 +15,14 @@ OUT = Path("research/results/T105")
 
 
 def main():
-    data = json.load(open(OUT / "e50_doclens_compare.json"))["rows"]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results", type=str, default="e50_doclens_compare.json")
+    parser.add_argument("--judge", type=str, default="e50_doclens_judge.jsonl")
+    parser.add_argument("--out", type=str, default="e50_doclens_analysis.json")
+    args = parser.parse_args()
+    data = json.load(open(OUT / args.results))["rows"]
     judged = {}
-    for line in open(OUT / "e50_doclens_judge.jsonl"):
+    for line in open(OUT / args.judge):
         row = json.loads(line)
         judged[(row["doc_id"], row["question"])] = bool(row.get("score"))
     rows = []
@@ -67,7 +73,7 @@ def main():
     summary["paired_delta_ci95"] = [round(float(np.quantile(vals, .025)), 4),
                                     round(float(np.quantile(vals, .975)), 4)]
     summary["documents"] = len(docs)
-    (OUT / "e50_doclens_analysis.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (OUT / args.out).write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 
 

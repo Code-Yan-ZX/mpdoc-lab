@@ -289,6 +289,22 @@ Evidence: `e47_semantic_influence*.json`, `e48_lookup_influence*.json`,
 src.t105.e48_lookup_influence --load-bits 8`; `python -m src.t105.e49_lookup_large
 --load-bits 8`; `python -m src.t105.e49_analysis` (after the gpt-6-luna judge).
 
+## Claim 18 — DocLens is the stronger general semantic baseline
+
+**Claim.** On exactly the 160 MMLongBench-Doc dev questions used by T049's adapted DocLens
+(Qwen3.5-9B, standing gpt-6-luna judge), DocLens answers **112/160 (70.0%)**. Our general
+ColPali-top-2/top-4 policy with a 3B reader answers **50/152 (32.9%)**; the agreement gate
+covers 63.2% at 45.8% precision; paired 4 wins / 66 losses, −38.7 pp [−50.0,−31.6]. The 8B
+arm is running. DocLens is the stronger general semantic system by a wide margin. The
+decision-value layer is therefore **not a general-QA replacement**; its contribution is scoped
+to typed questions (financial 10-K, tables) where the operation and obligation are
+verifiable. On semantic questions the correct action is to defer to DocLens or abstain.
+
+Evidence: `e50_doclens_compare_3b.json`, `e50_doclens_judge_3b.jsonl`,
+`e50_doclens_analysis_3b.json`; DocLens labels `research/results/T049/judgments.jsonl`.
+Commands: `python -m src.t105.e50_doclens_compare`; standing evaluator; `python -m
+src.t105.e50_analysis`.
+
 ## Threats to validity
 
 - Controlled deletion is uniform at the cell level; natural missingness is page/part-level

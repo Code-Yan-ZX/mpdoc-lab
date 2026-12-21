@@ -1426,6 +1426,36 @@ research/results/T105/e49_lookup_large_judge.jsonl --model gpt-6-luna --api_key_
 `e49_lookup_large.json`, `e49_lookup_large_judge.jsonl`,
 `e49_lookup_large_analysis.json`.
 
+### E50 — head-to-head with DocLens on the 160 dev questions
+
+T049 ran an adapted DocLens (Qwen3.5-9B, standing gpt-6-luna judge) on 160 MMLongBench-Doc
+dev questions: **112/160 (70.0%)**. This experiment runs our general decision policy on
+**exactly those questions**: ColPali top-2/top-4 pages, a JSON answer prompt, answer from
+top-2 at full coverage, and accept only when top-2 and top-4 agree (sufficiency gate). The
+3B arm is complete; the 8B arm is running.
+
+| arm | n | correct | accuracy | agreement coverage | agreement precision | vs DocLens |
+|---|---:|---:|---:|---:|---:|---|
+| DocLens (T049, 9B) | 160 | 112 | .700 | — | — | — |
+| our general policy, 3B | 152 | 50 | **.329** | .632 | .458 | 4 wins / 66 losses; −38.7 pp [−50.0,−31.6] |
+| our general policy, 8B | — | — | running | — | — | — |
+
+By group (3B): single 30/65 vs DocLens 54/70; multi 8/50 vs 33/52; NA 12/35 vs 23/36;
+unannotated 0/2 vs 2/2. The 3B reader is far below DocLens on every semantic group.
+
+**Interpretation.** DocLens is the stronger general semantic system by a wide margin. A
+simple ColPali-top-2 + reader + agreement gate is not competitive on MMLongBench-Doc. This
+is the fair comparison the paper must report: the decision-value layer is **not a general-QA
+replacement** for a multi-agent navigator/reader. Its contribution is scoped to typed
+questions where the operation and obligation are verifiable (financial 10-K, tables); there
+the compiler/regime arms beat same-backbone readers by 59–65 points. On semantic questions
+the correct action is to defer to a system like DocLens, or abstain.
+
+Commands: `python -m src.t105.e50_doclens_compare --load-bits 8 --device cuda:0` (and the
+3B bf16 arm); judge with the standing evaluator; analysis `python -m src.t105.e50_analysis`.
+Outputs: `e50_doclens_compare*.json`, `e50_doclens_judge*.jsonl`,
+`e50_doclens_analysis*.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
