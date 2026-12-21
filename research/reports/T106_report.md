@@ -243,9 +243,9 @@ Cohort: `T104/controlled_acquire_fresh.json` (T093_fresh 39 + T094_val 73), PubT
 test PDFs not used by T083/T089/T090/T092. A further attempt to build a brand-new cohort
 from the ~287 remaining PubTables PDFs admitted only 2 documents, because the T090
 projection requires a verified target-row/table pair; the 112-document cohort is therefore
-the largest available document-disjoint set. One page scanned per arm; every arm also
-applies the same expansion region (`_expand`, delta 24) so the only difference is which page
-is searched (except EXP, which searches none).
+the largest available document-disjoint set. Each arm searches at most one page; every arm
+also applies the same expansion region (`_expand`, delta 24) so the only difference is which
+page is searched (EXP searches none).
 
 | arm | correct | accuracy | rescues | regressions | read rate | scanned words | time |
 |---|---:|---:|---:|---:|---:|---:|---:|
