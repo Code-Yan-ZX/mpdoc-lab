@@ -39,9 +39,9 @@ on the 24 new), with the residual concentrated in role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
 p≈1e-4), locating a threshold between ten and eighteen pages; related table pages change the
-curve, so the threshold is about unrelated context. On a judged 28-question lookup sample,
-removing a gold page changes 8/14 base-correct answers while adding a non-gold page changes
-1/12 (p=.0145), so semantic page-level decision value is measurable when the base reader is
+curve, so the threshold is about unrelated context. On a judged 58-question cross-task sample,
+removing a gold page changes 23/31 base-correct answers while adding a non-gold page changes
+3/19 (p=.0001), so semantic page-level decision value is measurable when the base reader is
 stable. The general-QA head-to-head is negative: adapted DocLens answers 112/160 (70.0%) on
 the same 160 dev questions where our 3B general policy answers 50/152 (32.9%). The
 contribution is the typed decision-value layer, not general-QA state of the art; on semantic
@@ -558,13 +558,13 @@ correct 8/20, and removing a gold page changes the answer in 16/20 drops, but 14
 changes occur on questions the reader already answered wrong; the one base-correct two-page
 question changed under both drops. An 8B reader does not fix this (base 7/20; 13 of its 15
 drop changes are on base-wrong questions). Page-level decision value cannot be measured when
-the base reader is unstable. On a larger judged lookup sample—28 questions, 8B base 12/28
-correct—the signal is significant: removing a gold page changes a **base-correct** answer
-8/14 times, while adding a non-gold page changes 1/12 (Fisher p=.0145; a 12-question pilot
-gave 2/5 vs 0/8). Gold pages are decision-relevant, non-gold pages mostly inert. The semantic
-boundary is therefore **reader capability**, not the concept: the base accuracy is only 42.9%,
-so the conditional estimate is wide, but the direction and significance support the
-mechanism. Extending decision value to semantic operations is the main open problem.
+the base reader is unstable. On a combined **58-question cross-task sample** (28 lookup + 30
+count/enumerate/compare/derive; 8B base 19/58 judged correct), removing a gold page changes
+a **base-correct** answer **23/31** times (74.2%), while adding a non-gold page changes
+**3/19** (15.8%; Fisher **p=.0001**). By task, derive 20/20, count 16/22, compare 6/10,
+enumerate 9/11. Gold pages are decision-relevant across task types, non-gold pages mostly
+inert. The semantic boundary is therefore **reader capability**, not the concept: base
+accuracy is 19/58, but the direction and significance now hold on a cross-task sample. Extending decision value to semantic operations is the main open problem.
 
 ### 5.4 Figures
 

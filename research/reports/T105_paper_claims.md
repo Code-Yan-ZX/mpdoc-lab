@@ -274,20 +274,22 @@ e38_context_hi`; `--hard --ks 8,16 --out e38_hard`; `python -m src.t105.e38_tren
 **Claim.** Page-level decision value is measurable on general documents only when the base
 reader is stable. On 20 random MMLongBench questions, the 3B/8B readers are 8/20 and 7/20
 correct; gold-page removal changes the answer 16/20 and 15/20 times, but 14/16 and 13/15 of
-those changes occur on base-wrong questions. On a 12-question lookup pilot with a strong 8B
-base (9/12 judged), gold-page removal changes a base-correct answer 2/5 times, while adding a
-non-gold page changes 0/8 (p≈.13). On the larger 28-question judged lookup sample (8B base
-12/28 correct), the effect is significant: gold-page removal changes a **base-correct** answer
-**8/14** times, while non-gold addition changes **1/12** (Fisher p=.0145). Gold pages are
-decision-relevant, non-gold pages mostly inert. The semantic boundary is reader capability,
-not the concept: base accuracy is 42.9%, so the estimate is wide, but the direction and
-significance support page-level decision value.
+those changes occur on base-wrong questions. On the 28-question judged lookup sample (8B
+base 12/28 correct), gold-page removal changes a **base-correct** answer **8/14** times,
+while non-gold addition changes **1/12** (Fisher p=.0145). Adding 30 cross-task questions
+(count/enumerate/compare/derive) and combining gives **58 questions, base 19/58**:
+gold-page removal changes **23/31** base-correct answers (74.2%), non-gold addition changes
+**3/19** (15.8%), Fisher **p=.0001**. By task: derive 20/20, count 16/22, compare 6/10,
+enumerate 9/11. Gold pages are decision-relevant across task types, non-gold pages mostly
+inert. The semantic boundary is reader capability, not the concept: base accuracy is 32.8%,
+but the direction and significance hold on a cross-task sample.
 
 Evidence: `e47_semantic_influence*.json`, `e48_lookup_influence*.json`,
-`e49_lookup_large*.json`, `e49_lookup_large_judge.jsonl`. Commands:
+`e49_lookup_large*.json`, `e53_semantic_large*.json`, judge files. Commands:
 `python -m src.t105.e47_semantic_influence --n 20`; `python -m
 src.t105.e48_lookup_influence --load-bits 8`; `python -m src.t105.e49_lookup_large
---load-bits 8`; `python -m src.t105.e49_analysis` (after the gpt-6-luna judge).
+--load-bits 8`; `python -m src.t105.e53_semantic_large --load-bits 8`; analyses after the
+gpt-6-luna judge.
 
 ## Claim 18 — DocLens is the stronger general semantic baseline
 

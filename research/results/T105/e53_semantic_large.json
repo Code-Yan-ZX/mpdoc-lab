@@ -1,0 +1,1509 @@
+{
+ "summary": {
+  "n": 30,
+  "drop_opportunities": 63,
+  "drop_changes": 51,
+  "add_opportunities": 30,
+  "add_changes": 9,
+  "by_task": {
+   "compare": {
+    "n": 5,
+    "drops": 10,
+    "drop_changes": 6,
+    "adds": 5,
+    "add_changes": 1
+   },
+   "count": {
+    "n": 10,
+    "drops": 22,
+    "drop_changes": 16,
+    "adds": 10,
+    "add_changes": 3
+   },
+   "derive": {
+    "n": 10,
+    "drops": 20,
+    "drop_changes": 20,
+    "adds": 10,
+    "add_changes": 3
+   },
+   "enumerate": {
+    "n": 5,
+    "drops": 11,
+    "drop_changes": 9,
+    "adds": 5,
+    "add_changes": 2
+   }
+  }
+ },
+ "rows": [
+  {
+   "doc": "PRE_2022.09.29_NSL-politics_REPORT.pdf",
+   "question": "Which Hispanic origin group in the United States is most likely to vote for Republican candidate for the U.S. House of Representatives in their district and to say Trump should run for president in 2024?",
+   "task": "compare",
+   "gold_pages": [
+    57,
+    66
+   ],
+   "fmt": "Str",
+   "base_answer": "Cuban",
+   "conditions": {
+    "base": {
+     "pages": [
+      57,
+      66
+     ],
+     "answer": "Cuban"
+    },
+    "drop_1": {
+     "pages": [
+      66
+     ],
+     "answer": "Cuban"
+    },
+    "drop_2": {
+     "pages": [
+      57
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      57,
+      66,
+      65
+     ],
+     "answer": "Cuban"
+    }
+   },
+   "drop_changes": [
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "tacl_a_00660.pdf",
+   "question": "For the papers that adopted the Self-Refine strategy in Table 2, how many of them are not mentioned in the \"Self-Correction\" section of page 9? Write the answer in int format.",
+   "task": "count",
+   "gold_pages": [
+    6,
+    9
+   ],
+   "fmt": "Int",
+   "base_answer": 0,
+   "conditions": {
+    "base": {
+     "pages": [
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    "drop_1": {
+     "pages": [
+      9
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      6
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      6,
+      9,
+      11
+     ],
+     "answer": 0
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+   "question": "In 2015, among all those that are considered as bigger threats to well-being of the United States compared to August 2014, which one has the biggest R-D difference? ",
+   "task": "derive",
+   "gold_pages": [
+    15,
+    16
+   ],
+   "fmt": "Str",
+   "base_answer": "Global climate change",
+   "conditions": {
+    "base": {
+     "pages": [
+      15,
+      16
+     ],
+     "answer": "Global climate change"
+    },
+    "drop_1": {
+     "pages": [
+      16
+     ],
+     "answer": "Iran's nuclear program"
+    },
+    "drop_2": {
+     "pages": [
+      15
+     ],
+     "answer": "The Islamic militant group in Iraq and Syria, known as ISIS"
+    },
+    "add_distractor": {
+     "pages": [
+      15,
+      16,
+      13
+     ],
+     "answer": "Global climate change"
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "NETFLIX_2015_10K.pdf",
+   "question": "what is sales to stockholder equity ratio  of Neflix in FY 2015? Round your answer to three decimal places.",
+   "task": "derive",
+   "gold_pages": [
+    40,
+    43
+   ],
+   "fmt": "Float",
+   "base_answer": 2.823,
+   "conditions": {
+    "base": {
+     "pages": [
+      40,
+      43
+     ],
+     "answer": 2.823
+    },
+    "drop_1": {
+     "pages": [
+      43
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      40
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      40,
+      43,
+      39
+     ],
+     "answer": 2.832
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "2310.05634v2.pdf",
+   "question": "How many tables include \"F1\" as a metric?",
+   "task": "count",
+   "gold_pages": [
+    7,
+    9
+   ],
+   "fmt": "Int",
+   "base_answer": 5,
+   "conditions": {
+    "base": {
+     "pages": [
+      7,
+      9
+     ],
+     "answer": 5
+    },
+    "drop_1": {
+     "pages": [
+      9
+     ],
+     "answer": "1"
+    },
+    "drop_2": {
+     "pages": [
+      7
+     ],
+     "answer": 3
+    },
+    "add_distractor": {
+     "pages": [
+      7,
+      9,
+      11
+     ],
+     "answer": 5
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "mi_phone.pdf",
+   "question": "How many icons can be found in Status Bar? ",
+   "task": "count",
+   "gold_pages": [
+    10,
+    11
+   ],
+   "fmt": "Int",
+   "base_answer": "Not answerable",
+   "conditions": {
+    "base": {
+     "pages": [
+      10,
+      11
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_1": {
+     "pages": [
+      11
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      10
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      10,
+      11,
+      9
+     ],
+     "answer": "Not answerable"
+    }
+   },
+   "drop_changes": [],
+   "add_changes": false
+  },
+  {
+   "doc": "f8d3a162ab9507e021d83dd109118b60.pdf",
+   "question": "How many quizzes are there in units 4, 5, and 6 combined?",
+   "task": "count",
+   "gold_pages": [
+    4,
+    5,
+    6
+   ],
+   "fmt": "Int",
+   "base_answer": 2,
+   "conditions": {
+    "base": {
+     "pages": [
+      4,
+      5,
+      6
+     ],
+     "answer": 2
+    },
+    "drop_1": {
+     "pages": [
+      5,
+      6
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      4,
+      6
+     ],
+     "answer": 2
+    },
+    "drop_3": {
+     "pages": [
+      4,
+      5
+     ],
+     "answer": "1"
+    },
+    "add_distractor": {
+     "pages": [
+      4,
+      5,
+      6,
+      3
+     ],
+     "answer": 3
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_3"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+   "question": "In the Leadership program section, how many male are there with glasses? Please write the answer in floqt format.",
+   "task": "count",
+   "gold_pages": [
+    11,
+    12
+   ],
+   "fmt": "Int",
+   "base_answer": 1,
+   "conditions": {
+    "base": {
+     "pages": [
+      11,
+      12
+     ],
+     "answer": 1
+    },
+    "drop_1": {
+     "pages": [
+      12
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      11
+     ],
+     "answer": 1
+    },
+    "add_distractor": {
+     "pages": [
+      11,
+      12,
+      10
+     ],
+     "answer": 1
+    }
+   },
+   "drop_changes": [
+    "drop_1"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "tacl_a_00660.pdf",
+   "question": "Among the three correction strategies: training-time correction, generation-time correction, and post-hoc correction, which one has the most representative papers in the survey? ",
+   "task": "compare",
+   "gold_pages": [
+    5,
+    6
+   ],
+   "fmt": "Str",
+   "base_answer": "training-time correction",
+   "conditions": {
+    "base": {
+     "pages": [
+      5,
+      6
+     ],
+     "answer": "training-time correction"
+    },
+    "drop_1": {
+     "pages": [
+      6
+     ],
+     "answer": "post-hoc correction"
+    },
+    "drop_2": {
+     "pages": [
+      5
+     ],
+     "answer": "training-time correction"
+    },
+    "add_distractor": {
+     "pages": [
+      5,
+      6,
+      8
+     ],
+     "answer": "training-time correction"
+    }
+   },
+   "drop_changes": [
+    "drop_1"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "Macbook_air.pdf",
+   "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+   "task": "enumerate",
+   "gold_pages": [
+    45,
+    49,
+    50
+   ],
+   "fmt": "List",
+   "base_answer": [
+    "Page 45",
+    "Page 49",
+    "Page 50"
+   ],
+   "conditions": {
+    "base": {
+     "pages": [
+      45,
+      49,
+      50
+     ],
+     "answer": [
+      "Page 45",
+      "Page 49",
+      "Page 50"
+     ]
+    },
+    "drop_1": {
+     "pages": [
+      49,
+      50
+     ],
+     "answer": [
+      "Page 49",
+      "Page 50"
+     ]
+    },
+    "drop_2": {
+     "pages": [
+      45,
+      50
+     ],
+     "answer": [
+      "Page 45"
+     ]
+    },
+    "drop_3": {
+     "pages": [
+      45,
+      49
+     ],
+     "answer": [
+      "Page 45",
+      "Page 49"
+     ]
+    },
+    "add_distractor": {
+     "pages": [
+      45,
+      49,
+      50,
+      43
+     ],
+     "answer": [
+      "Page 45",
+      "Page 49",
+      "Page 50"
+     ]
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2",
+    "drop_3"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "698bba535087fa9a7f9009e172a7f763.pdf",
+   "question": "how many tables are included in the document?",
+   "task": "count",
+   "gold_pages": [
+    12,
+    14,
+    17
+   ],
+   "fmt": "Int",
+   "base_answer": 3,
+   "conditions": {
+    "base": {
+     "pages": [
+      12,
+      14,
+      17
+     ],
+     "answer": 3
+    },
+    "drop_1": {
+     "pages": [
+      14,
+      17
+     ],
+     "answer": 1
+    },
+    "drop_2": {
+     "pages": [
+      12,
+      17
+     ],
+     "answer": 2
+    },
+    "drop_3": {
+     "pages": [
+      12,
+      14
+     ],
+     "answer": 2
+    },
+    "add_distractor": {
+     "pages": [
+      12,
+      14,
+      17,
+      10
+     ],
+     "answer": 3
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2",
+    "drop_3"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "owners-manual-2170416.pdf",
+   "question": "Which creation has more steps, To remove the drop-in trim piece or to remove the crisper?",
+   "task": "compare",
+   "gold_pages": [
+    10,
+    13
+   ],
+   "fmt": "Str",
+   "base_answer": "To remove the crisper",
+   "conditions": {
+    "base": {
+     "pages": [
+      10,
+      13
+     ],
+     "answer": "To remove the crisper"
+    },
+    "drop_1": {
+     "pages": [
+      13
+     ],
+     "answer": "To remove the crisper"
+    },
+    "drop_2": {
+     "pages": [
+      10
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      10,
+      13,
+      11
+     ],
+     "answer": "To remove the crisper"
+    }
+   },
+   "drop_changes": [
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "efd88e41c5f2606c57929cac6c1c0605.pdf",
+   "question": "How many chapter authors of this report come from Columbia University?\n",
+   "task": "count",
+   "gold_pages": [
+    14,
+    15
+   ],
+   "fmt": "Int",
+   "base_answer": 2,
+   "conditions": {
+    "base": {
+     "pages": [
+      14,
+      15
+     ],
+     "answer": 2
+    },
+    "drop_1": {
+     "pages": [
+      15
+     ],
+     "answer": 1
+    },
+    "drop_2": {
+     "pages": [
+      14
+     ],
+     "answer": 2
+    },
+    "add_distractor": {
+     "pages": [
+      14,
+      15,
+      17
+     ],
+     "answer": 2
+    }
+   },
+   "drop_changes": [
+    "drop_1"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal",
+   "task": "derive",
+   "gold_pages": [
+    40,
+    50
+   ],
+   "fmt": "Float",
+   "base_answer": 0.357,
+   "conditions": {
+    "base": {
+     "pages": [
+      40,
+      50
+     ],
+     "answer": 0.357
+    },
+    "drop_1": {
+     "pages": [
+      50
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      40
+     ],
+     "answer": 0.343
+    },
+    "add_distractor": {
+     "pages": [
+      40,
+      50,
+      39
+     ],
+     "answer": 0.152
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "mi_phone.pdf",
+   "question": "According to the overview section, list the buttons of Mi phones",
+   "task": "enumerate",
+   "gold_pages": [
+    4,
+    5
+   ],
+   "fmt": "List",
+   "base_answer": "Not answerable",
+   "conditions": {
+    "base": {
+     "pages": [
+      4,
+      5
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_1": {
+     "pages": [
+      5
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      4
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      4,
+      5,
+      6
+     ],
+     "answer": "Not answerable"
+    }
+   },
+   "drop_changes": [],
+   "add_changes": false
+  },
+  {
+   "doc": "e79deb02a0c0e87511080836c5d4347b.pdf",
+   "question": "How many people are there in total in the MQA Executive Leadership and the Prosecution Services Staff?",
+   "task": "derive",
+   "gold_pages": [
+    7,
+    9
+   ],
+   "fmt": "Int",
+   "base_answer": 10,
+   "conditions": {
+    "base": {
+     "pages": [
+      7,
+      9
+     ],
+     "answer": 10
+    },
+    "drop_1": {
+     "pages": [
+      9
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      7
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      7,
+      9,
+      11
+     ],
+     "answer": "10"
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "PG_2020.03.09_US-Germany_FINAL.pdf",
+   "question": "List all countries, except U.S. and German, that are mentioned in some illustrated surveys of this report. Note that we do not count EU as a single country.",
+   "task": "enumerate",
+   "gold_pages": [
+    11,
+    13
+   ],
+   "fmt": "List",
+   "base_answer": [
+    "United Kingdom",
+    "China",
+    "Canada",
+    "Israel",
+    "Mexico",
+    "France",
+    "Russia",
+    "Japan",
+    "Austria"
+   ],
+   "conditions": {
+    "base": {
+     "pages": [
+      11,
+      13
+     ],
+     "answer": [
+      "United Kingdom",
+      "China",
+      "Canada",
+      "Israel",
+      "Mexico",
+      "France",
+      "Russia",
+      "Japan",
+      "Austria"
+     ]
+    },
+    "drop_1": {
+     "pages": [
+      13
+     ],
+     "answer": [
+      "UK",
+      "France",
+      "Japan",
+      "Russia",
+      "China"
+     ]
+    },
+    "drop_2": {
+     "pages": [
+      11
+     ],
+     "answer": [
+      "United Kingdom",
+      "China",
+      "Canada",
+      "Israel",
+      "Mexico",
+      "France",
+      "Russia",
+      "Austria"
+     ]
+    },
+    "add_distractor": {
+     "pages": [
+      11,
+      13,
+      12
+     ],
+     "answer": [
+      "France",
+      "China",
+      "Canada",
+      "Israel",
+      "Mexico",
+      "Russia",
+      "UK",
+      "Austria"
+     ]
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "PIP_Seniors-and-Tech-Use_040314.pdf",
+   "question": "What is the gap between male 65+ age group who use internet and  broadband at home in the Pew Research Center\u2019s Internet Project July 18-September 30, 2013 tracking survey? Please write the answer into float format. ",
+   "task": "derive",
+   "gold_pages": [
+    16,
+    17
+   ],
+   "fmt": "Float",
+   "base_answer": 2.0,
+   "conditions": {
+    "base": {
+     "pages": [
+      16,
+      17
+     ],
+     "answer": 2.0
+    },
+    "drop_1": {
+     "pages": [
+      17
+     ],
+     "answer": 10.0
+    },
+    "drop_2": {
+     "pages": [
+      16
+     ],
+     "answer": 0.0
+    },
+    "add_distractor": {
+     "pages": [
+      16,
+      17,
+      14
+     ],
+     "answer": 2.0
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "SnapNTell.pdf",
+   "question": "How many years after The Chapel Bridge was The Acropolis Museum completed? Return me an integer.",
+   "task": "derive",
+   "gold_pages": [
+    19,
+    20
+   ],
+   "fmt": "Int",
+   "base_answer": "14",
+   "conditions": {
+    "base": {
+     "pages": [
+      19,
+      20
+     ],
+     "answer": "14"
+    },
+    "drop_1": {
+     "pages": [
+      20
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      19
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      19,
+      20,
+      18
+     ],
+     "answer": "10"
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+   "question": "In 2019, what is the percentage difference between those who are not too confident that Robert Mueller is conducting a fair investigation into Russian involvement in the 2016 election and those who were very confident in January 2018?",
+   "task": "derive",
+   "gold_pages": [
+    16,
+    17
+   ],
+   "fmt": "Float",
+   "base_answer": 26.0,
+   "conditions": {
+    "base": {
+     "pages": [
+      16,
+      17
+     ],
+     "answer": 26.0
+    },
+    "drop_1": {
+     "pages": [
+      17
+     ],
+     "answer": 21.0
+    },
+    "drop_2": {
+     "pages": [
+      16
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      16,
+      17,
+      15
+     ],
+     "answer": 26.0
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+   "question": "What is the FY2017 - FY2019 3 year average of capex to revenue ratio for Activision Blizzard?Answer in units of percents and round to one decimal place. ",
+   "task": "derive",
+   "gold_pages": [
+    70,
+    73
+   ],
+   "fmt": "Float",
+   "base_answer": 14.3,
+   "conditions": {
+    "base": {
+     "pages": [
+      70,
+      73
+     ],
+     "answer": 14.3
+    },
+    "drop_1": {
+     "pages": [
+      73
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      70
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      70,
+      73,
+      74
+     ],
+     "answer": 14.3
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "tacl_a_00660.pdf",
+   "question": "For all the papers that are listed in Table 1 and Table 2, how many of them are proposed in 2021?",
+   "task": "count",
+   "gold_pages": [
+    5,
+    6
+   ],
+   "fmt": "Int",
+   "base_answer": 0,
+   "conditions": {
+    "base": {
+     "pages": [
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    "drop_1": {
+     "pages": [
+      6
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      5
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      5,
+      6,
+      7
+     ],
+     "answer": 0
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "e639029d16094ea71d964e2fb953952b.pdf",
+   "question": "How many committee members from Texas are presented in the conference of improving the quality and efficiency of commodity distribution to federal child nutrition programs?",
+   "task": "count",
+   "gold_pages": [
+    2,
+    5
+   ],
+   "fmt": "Int",
+   "base_answer": "3",
+   "conditions": {
+    "base": {
+     "pages": [
+      2,
+      5
+     ],
+     "answer": "3"
+    },
+    "drop_1": {
+     "pages": [
+      5
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      2
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      2,
+      5,
+      6
+     ],
+     "answer": "4"
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "q1-2023-bilibili-inc-investor-presentation.pdf",
+   "question": "Compared with 22Q1, in 23Q1, how much higher is the increase rate of number of daily average active content creators than average daily video views?",
+   "task": "derive",
+   "gold_pages": [
+    10,
+    11
+   ],
+   "fmt": "Float",
+   "base_answer": 28.0,
+   "conditions": {
+    "base": {
+     "pages": [
+      10,
+      11
+     ],
+     "answer": 28.0
+    },
+    "drop_1": {
+     "pages": [
+      11
+     ],
+     "answer": 26.0
+    },
+    "drop_2": {
+     "pages": [
+      10
+     ],
+     "answer": "Not answerable"
+    },
+    "add_distractor": {
+     "pages": [
+      10,
+      11,
+      8
+     ],
+     "answer": 28.0
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "f86d073b0d735ac873a65d906ba82758.pdf",
+   "question": "Among all in-office board members,  how many other chairmanships the person who attended the least board meetings hold on the boards of other companies?",
+   "task": "derive",
+   "gold_pages": [
+    3,
+    5
+   ],
+   "fmt": "Int",
+   "base_answer": 4,
+   "conditions": {
+    "base": {
+     "pages": [
+      3,
+      5
+     ],
+     "answer": 4
+    },
+    "drop_1": {
+     "pages": [
+      5
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      3
+     ],
+     "answer": "0"
+    },
+    "add_distractor": {
+     "pages": [
+      3,
+      5,
+      7
+     ],
+     "answer": "4"
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "stereo_headset.pdf",
+   "question": "How many items are included in the package?",
+   "task": "count",
+   "gold_pages": [
+    9,
+    10
+   ],
+   "fmt": "Int",
+   "base_answer": 4,
+   "conditions": {
+    "base": {
+     "pages": [
+      9,
+      10
+     ],
+     "answer": 4
+    },
+    "drop_1": {
+     "pages": [
+      10
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      9
+     ],
+     "answer": 4
+    },
+    "add_distractor": {
+     "pages": [
+      9,
+      10,
+      12
+     ],
+     "answer": 5
+    }
+   },
+   "drop_changes": [
+    "drop_1"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "nova_y70.pdf",
+   "question": "What devices other than phone are introduced for setting device+?",
+   "task": "enumerate",
+   "gold_pages": [
+    11,
+    12
+   ],
+   "fmt": "List",
+   "base_answer": [
+    "Vision",
+    "Bluetooth device"
+   ],
+   "conditions": {
+    "base": {
+     "pages": [
+      11,
+      12
+     ],
+     "answer": [
+      "Vision",
+      "Bluetooth device"
+     ]
+    },
+    "drop_1": {
+     "pages": [
+      12
+     ],
+     "answer": [
+      "Bluetooth headsets",
+      "Vision",
+      "Bluetooth earphones"
+     ]
+    },
+    "drop_2": {
+     "pages": [
+      11
+     ],
+     "answer": [
+      "Vision"
+     ]
+    },
+    "add_distractor": {
+     "pages": [
+      11,
+      12,
+      13
+     ],
+     "answer": [
+      "Vision",
+      "Bluetooth device"
+     ]
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+   "question": "Among the tables in Appendix, how many columns does table has the largest layout contain? Write the answer in int format.",
+   "task": "compare",
+   "gold_pages": [
+    31,
+    32
+   ],
+   "fmt": "Int",
+   "base_answer": 4,
+   "conditions": {
+    "base": {
+     "pages": [
+      31,
+      32
+     ],
+     "answer": 4
+    },
+    "drop_1": {
+     "pages": [
+      32
+     ],
+     "answer": 3
+    },
+    "drop_2": {
+     "pages": [
+      31
+     ],
+     "answer": 3
+    },
+    "add_distractor": {
+     "pages": [
+      31,
+      32,
+      30
+     ],
+     "answer": 3
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  },
+  {
+   "doc": "PH_2016.06.08_Economy-Final.pdf",
+   "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+   "task": "compare",
+   "gold_pages": [
+    19,
+    20
+   ],
+   "fmt": "Str",
+   "base_answer": "Foreign born Latinos",
+   "conditions": {
+    "base": {
+     "pages": [
+      19,
+      20
+     ],
+     "answer": "Foreign born Latinos"
+    },
+    "drop_1": {
+     "pages": [
+      20
+     ],
+     "answer": "Not answerable"
+    },
+    "drop_2": {
+     "pages": [
+      19
+     ],
+     "answer": "Foreign born Latinos"
+    },
+    "add_distractor": {
+     "pages": [
+      19,
+      20,
+      21
+     ],
+     "answer": "Foreign born Latinos"
+    }
+   },
+   "drop_changes": [
+    "drop_1"
+   ],
+   "add_changes": false
+  },
+  {
+   "doc": "379f44022bb27aa53efd5d322c7b57bf.pdf",
+   "question": "List all pages on which the logo of CQC locates. The answer should be formatted as a list like ['Page 2', 'Page 4'].",
+   "task": "enumerate",
+   "gold_pages": [
+    1,
+    5
+   ],
+   "fmt": "List",
+   "base_answer": [
+    "Page 1",
+    "Page 2"
+   ],
+   "conditions": {
+    "base": {
+     "pages": [
+      1,
+      5
+     ],
+     "answer": [
+      "Page 1",
+      "Page 2"
+     ]
+    },
+    "drop_1": {
+     "pages": [
+      5
+     ],
+     "answer": [
+      "Page 1"
+     ]
+    },
+    "drop_2": {
+     "pages": [
+      1
+     ],
+     "answer": [
+      "Page 1"
+     ]
+    },
+    "add_distractor": {
+     "pages": [
+      1,
+      5,
+      3
+     ],
+     "answer": [
+      "Page 0",
+      "Page 1",
+      "Page 2"
+     ]
+    }
+   },
+   "drop_changes": [
+    "drop_1",
+    "drop_2"
+   ],
+   "add_changes": true
+  }
+ ]
+}

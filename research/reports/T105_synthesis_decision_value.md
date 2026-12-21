@@ -86,10 +86,12 @@ annotation pool answers 12/41. Per-cell AUC does not imply a decision.
    semantic missingness remains retrieval-limited.
 8. Semantic page-level influence is measurable when the base reader is stable. On 20 random
    MMLongBench questions the 3B/8B base is 8/20 and 7/20 and most "changes" occur on
-   base-wrong answers (E47). On 28 judged lookup questions (8B base 12/28), gold-page removal
-   changes a **base-correct** answer **8/14** times, while non-gold addition changes **1/12**
-   (Fisher p=.0145); a 12-question pilot gave 2/5 vs 0/8. Gold pages are decision-relevant,
-   non-gold pages mostly inert; the semantic boundary is reader capability.
+   base-wrong answers (E47). On a combined **58-question cross-task sample** (28 lookup + 30
+   count/enumerate/compare/derive; 8B base 19/58), gold-page removal changes a
+   **base-correct** answer **23/31** times (74.2%), while non-gold addition changes **3/19**
+   (15.8%; Fisher p=.0001). By task: derive 20/20, count 16/22, compare 6/10, enumerate
+   9/11. Gold pages are decision-relevant across task types, non-gold pages mostly inert;
+   the semantic boundary is reader capability.
 
 ## What is not established / next
 

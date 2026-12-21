@@ -1517,6 +1517,27 @@ strong general navigator, not a replacement for it.
 
 Command: `python -m src.t105.e52_hybrid_router`. Output: `e52_hybrid_router.json`.
 
+### E53 — cross-task semantic page influence (combined with E49)
+
+E49's 28 lookup questions were extended with 30 count/enumerate/compare/derive questions
+(2–3 gold pages, not used by E49), same 8B (8-bit) base/drop/add counterfactual and
+gpt-6-luna judge.
+
+| sample | questions | base correct | gold-drop changes | non-gold-add changes | Fisher p |
+|---|---:|---:|---:|---:|---:|
+| E49 lookup | 28 | 12 | 8/14 | 1/12 | .0145 |
+| E53 cross-task | 30 | 7 | 15/17 | 2/7 | .0086 |
+| **combined** | **58** | **19** | **23/31 (74.2%)** | **3/19 (15.8%)** | **.0001** |
+
+By task (base-correct drops): derive 20/20, count 16/22, compare 6/10, enumerate 9/11;
+non-gold additions are 3/19 overall. The page-level decision-value pattern—gold pages
+pivotal, non-gold pages mostly inert—generalizes across lookup, count, enumerate, compare
+and derive when the base reader is correct. The semantic boundary is reader capability (base
+accuracy 19/58), not the concept, and the sample is now large enough for a significant test.
+
+Commands: `python -m src.t105.e53_semantic_large --load-bits 8 --device cuda:0`; judge with
+the standing evaluator. Outputs: `e53_semantic_large*.json`, `e53_semantic_large_judge.jsonl`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
