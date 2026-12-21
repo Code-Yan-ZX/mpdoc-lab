@@ -967,6 +967,99 @@ cells are necessary, AUC .89) cover the two learned halves of the certificate.
 
 Command: `python -m src.t105.e34_necessary_cells`. Output: `e34_necessary_cells.json`.
 
+### E35 — decision value is not necessity on natural columns
+
+The literature scan (2026-12-20) makes relevance, necessity, sufficiency and decision value
+distinct objects. This experiment measures decision value on natural columns: with all other
+cells observed, reveal one missing cell and ask whether the operation's answer changes. The
+**sound possible-influence test** asks whether any feasible value in the cell's range would
+change the answer; it never reads the hidden value.
+
+Data: 27 natural order-statistic columns (17 documents; three of the 30 questions have no
+matching grid column) and 28 natural simple-sum columns (14 documents; 12 of 40 have no
+matching column). 1,322 order-stat cells and 2,029 sum cells. One deletion at a time.
+
+| operation | questions | cells | pivotal rate | sound acquisition | oracle-bound acquisition | empirical-bound acquisition | empirical FN |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| max−min (range) | 4 | 185 | .032 | 1.000 | **.032** | .000 | **1.000** |
+| max−second (top-2) | 12 | 695 | .033 | 1.000 | .987 | .986 | .043 |
+| max/second (ratio) | 11 | 442 | .048 | 1.000 | 1.000 | .998 | .048 |
+| sum | 28 | 2,029 | .965 | 1.000 | 1.000 | 1.000 | .000 |
+
+Key numbers:
+
+- **Necessity is universal, decision value is sparse.** For order statistics every cell is in
+  the typed support, but only **3.8%** are pivotal when revealed. The sound test flags 100%:
+  without a bound, any unobserved cell could be the extremum.
+- **An oracle column bound prunes only 14% for top-2/ratio** (98.7–100% still acquired).
+  The reason is algebraic: a cell can change a top-2 answer whenever it could exceed the
+  second maximum, and the true maximum is an upper bound for every cell.
+- **max−min is the exception.** Its certificate-support is the two extremes; an oracle column
+  range prunes to 3.2% with zero false negatives. An *empirical* bound (max of the observed
+  cells) prunes everything but misses 100% of the real changes — the hidden maximum is
+  exactly the cell the empirical bound excludes. Sound pruning needs a domain cap, not an
+  observed statistic.
+- **Sums are irreducible.** 96.5% of cells change the sum; no bound prunes anything. This is
+  the mass-dependent regime, and it is why the correct output is closure or an interval.
+- The domain-cap policy (percentage/year columns) prunes ~0.3% overall: natural columns
+  rarely have an observed value at the cap, so a codomain constraint alone is weak.
+
+Interpretation: a sound content-free decision-value test is useful only when the
+certificate-support is sparse (support-local, max−min with a real cap). For top-2 and sums
+it collapses to necessity. Existing relevance/sufficiency methods that claim to stop on
+order statistics are therefore either using a learned risk certificate (not sound) or
+acquiring the whole support.
+
+Command: `python -m src.t105.e35_decision_value`. Output: `e35_decision_value.json`.
+
+### E36 — cross-column dependencies give a modest non-sound ranking
+
+If the operation algebra cannot identify the pivotal cell, the table's dependency structure
+might: an unread target cell's magnitude is correlated with the other cells of the same row.
+For 25 natural order-statistic questions (16 documents, 1,318 rows), the target column is
+hidden and rows are ranked by features from the **other** columns only: row position,
+row-label/question overlap, and the mean/max/min/sum/std of the row's per-column z-scores.
+Leave-one-document-out logistic regression; no target value is a feature.
+
+| target | position AUC | dependency AUC | both AUC | first-pivotal rank fraction (both) | random |
+|---|---:|---:|---:|---:|---:|
+| argmax | .599 | .619 | **.688** | **.335** | .500 |
+| in top-2 | .557 | .550 | .612 | .251 | .500 |
+
+Cross-column dependency adds ~.02–.03 AUC over row position alone and reduces the reads to
+find the extremum by ~33% (argmax) / ~50% (top-2) versus random order. This is a real but
+modest signal, and it is **not a certificate**: it ranks, it cannot prove that an unread row
+is non-pivotal. The residual gap to the oracle (1/n ≈ 2.7%) is large.
+
+Command: `python -m src.t105.e36_dependency_value`. Output: `e36_dependency_value.json`.
+
+### E37 — the end-to-end ceiling of content-free necessity selection
+
+E34's per-cell AUC .887 does not answer the decision question. On the 46 natural row-cell
+questions, we score every annotated candidate cell with the E34 content-free model, take the
+top two, and execute the operation with a **perfect reader** (the selected cells' annotated
+values). Selection error cannot be repaired downstream, so this is an upper bound on any
+reader.
+
+| pipeline | correct | n | accuracy |
+|---|---:|---:|---:|
+| top-1 cell is a support cell | — | 41 | .610 |
+| top-2 recovers both support cells | 15 | 41 | .366 |
+| **top-2 + perfect reader** | **10** | **41** | **.244** |
+| oracle selection inside the same pool + perfect reader | 12 | 41 | .293 |
+| full-page VLM reader (E21) | 18 | 46 | .391 |
+
+Top-2 recovers both support cells in 15/41 questions (46.9% of the 32 questions where both
+support cells are in the candidate pool). Even with perfect values, the decision layer is
+**below the full-page reader**; the oracle-pool ceiling is also below it, so the annotation
+interface — not only the ranker — limits the pipeline. This is the negative boundary of
+cell-level acquisition on small evidence spaces: the reader's own grounding is stronger than
+a content-free selector, consistent with E27's learned-schema negative.
+
+Commands: `python -m src.t105.e37_selection_ceiling`; `python -m
+src.t105.e34_necessary_cells`. Outputs: `e37_selection_ceiling.json`,
+`e34_necessary_cells.json`.
+
 ### Coverage of the natural families (validity)
 
 A transparent regex taxonomy of the full PubTables-QA v3 set (2,086 questions, 362
