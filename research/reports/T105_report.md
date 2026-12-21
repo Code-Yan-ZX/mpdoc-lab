@@ -1125,6 +1125,24 @@ Command: `python -m src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; 
 `--ks 16,24 --out e38_context_hi`; analysis `python -m src.t105.e38_trend`. Outputs:
 `e38_context_scaling.json`, `e38_context_hi.json`, `e38_trend.json`.
 
+**Hard distractors (table/evidence pages).** The random distractors are arbitrary
+same-document pages. Sampling instead from the document's table/evidence pages (the pages
+other questions annotate) changes the curve:
+
+| K | hard | random | paired Δ (95% CI) | hard wins/losses |
+|---:|---:|---:|---|---|
+| 8 | **.174** | .261 | −.087 [−.182, .000] | 1/5 |
+| 16 | **.217** | .174 | +.043 [.000, .115] | 2/0 |
+
+Related table pages are not pure noise: at K=8 they hurt more than random pages, but at K=16
+they help. The evidence-space law is therefore about **unrelated context**, not page count
+alone; a real system should keep related pages and drop unrelated ones. This is consistent
+with the E36 finding that cross-column structure carries a usable, if modest, signal.
+
+Command: `python -m src.t105.e38_context_scaling --hard --ks 8,16 --device cuda:0 --out
+e38_hard`; analysis `python -m src.t105.e38_hard_analysis`. Outputs: `e38_hard.json`,
+`e38_hard_analysis.json`.
+
 ### E39 — the general reader baseline: schema and execution are the lever
 
 The regime-specific arms in E21/E29/E30 give the reader a schema (extract two named values)

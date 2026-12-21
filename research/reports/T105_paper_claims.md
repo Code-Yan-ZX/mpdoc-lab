@@ -256,9 +256,15 @@ excludes zero, the paired outcomes are 0 wins / 8 losses (K=16, −17.4 pp) and 
 −19.6 pp), and a paired permutation Page test for an ordered alternative gives p≈1e-4. The
 advantage of targeted reading therefore has a **threshold between ten and eighteen pages**.
 
-Evidence: `e38_context_scaling.json`, `e38_context_hi.json`, `e38_trend.json`. Command:
-`python -m src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; `--ks 16,24 --out
-e38_context_hi`; `python -m src.t105.e38_trend`.
+**Hard distractors.** Sampling from the document's table/evidence pages instead of random
+pages is mixed: at K=8 hard is worse (.174 vs .261; 1/5), at K=16 hard is better (.217 vs
+.174; 2/0). Related pages are not pure noise; the threshold is about unrelated context.
+
+Evidence: `e38_context_scaling.json`, `e38_context_hi.json`, `e38_trend.json`,
+`e38_hard.json`, `e38_hard_analysis.json`. Commands: `python -m
+src.t105.e38_context_scaling --ks 0,2,4,8 --device cuda:0`; `--ks 16,24 --out
+e38_context_hi`; `--hard --ks 8,16 --out e38_hard`; `python -m src.t105.e38_trend`;
+`python -m src.t105.e38_hard_analysis`.
 
 ## Threats to validity
 

@@ -33,8 +33,9 @@ questions gives `59%` coverage at `80%` precision, with the residual concentrate
 role-definition binding.
 Evidence-space scaling is flat up to eight distractor pages but becomes large and
 significant at 18–26 pages (34.8% → 17.4/15.2%; zero wins against 8–9 losses; Page's L
-p≈1e-4), locating a threshold between ten and eighteen pages. General semantic missingness
-remains retrieval-limited. These boundaries are reported, not hidden.
+p≈1e-4), locating a threshold between ten and eighteen pages; related table pages change the
+curve, so the threshold is about unrelated context. General semantic missingness remains
+retrieval-limited. These boundaries are reported, not hidden.
 
 ## 1. Introduction
 
@@ -478,8 +479,12 @@ zero and the paired outcomes are 0 wins / 8 losses (K=16, −17.4 pp) and 0 / 9 
 pp); a paired permutation Page test for an ordered alternative gives p≈1e-4. The benefit of
 targeted reading therefore has a **threshold between ten and eighteen pages**: below it the
 3B reader is robust to same-document distractors, above it reading everything degrades
-sharply. This is the evidence-space half of the decision: not every question is worth
-targeting, but a long enough document makes the decision unavoidable.
+sharply. Distractors drawn from the document's **table pages** are mixed: they are worse than
+random at K=8 (.174 vs .261) but better at K=16 (.217 vs .174; 2 wins / 0 losses), so related
+pages are not pure noise. The threshold is about **unrelated** context, not page count alone;
+a real system should keep related pages and drop unrelated ones. This is the evidence-space
+half of the decision: not every question is worth targeting, but a long enough document makes
+the decision unavoidable.
 
 **General long-document QA (boundary).** On 837 answerable MMLongBench-Doc questions,
 ColPali's top-3 contains all annotated evidence pages for 55.2%; accuracy is 54.9% when
