@@ -30,8 +30,9 @@ without a schema, with fewer 3B calls per question. On 10-K annual reports, an o
 answers `39/49` (`79.6%`) on the same statement pages where a VLM answers `7/49` (`14.3%`);
 an 8B reader reaches `10/49` and a text-layer reader `8/49`, so the gain is composition, not
 page selection, scale or modality. On the 25 T104 financial questions, a DocLens-style
-sampler/adjudicator on the same pages answers `3/25` (`12.0%`) versus the compiler's
-`24/25` (`96.0%`). AIRA-H, a doc+keyword router composing the two systems, answers `135/185` (`73.0%`) on a
+sampler/adjudicator on the same pages answers `3/25` (`12.0%`), the full official DocLens
+phase-2 with a 3B reader answers `0/25`, and the **same 9B backbone DocLens uses** as a text
+reader answers `11/25` (`44.0%`), versus the compiler's `24/25` (`96.0%`). AIRA-H, a doc+keyword router composing the two systems, answers `135/185` (`73.0%`) on a
 mixed 185-question benchmark versus `115/185` (`62.2%`) for DocLens-style alone, and
 `185/301` (`61.5%`) on a three-family, two-dataset union versus `120/301` (`39.9%`) for the
 best single-system union; the oracle router is `73.5%` on the 185 set. On the semantic arm, a leave-one-document-out certificate over
@@ -699,11 +700,16 @@ library 24/25; the full 11-class router reaches 42% held-out (E25). The practica
 the hand library with learned template selection; unconstrained generation remains open. The compiler's residual errors are
 role-definition binding, so a binding certificate that abstains on ambiguous roles is the
 natural next step. General semantic missingness remains a boundary: page-level influence is measurable only when
-the base reader is stable (E49: 8/14 gold-page drops vs 1/12 non-gold additions at 12/28 base
-accuracy), retrieval/localisation still fails on the general set, and answer-set stability
-fails. The head-to-head is negative: adapted DocLens answers 112/160 (70.0%) versus 50/152
-(32.9%) for our 3B general policy on the same questions (the 8B arm was stopped at 100/160). The typed
-layer should defer to DocLens on semantic questions rather than claim general-QA parity.
+the base reader is stable (E49/E53: 58 cross-task questions, 23/31 gold-page drops vs 3/19
+non-gold additions at 19/58 base accuracy), retrieval/localisation still fails on the general
+set, and answer-set stability fails. The head-to-head is negative: adapted DocLens answers 112/160 (70.0%) versus 50/152
+(32.9%) for our 3B general policy on the same questions (the 8B subset is 19/38; the full 8B
+arm was stopped at 100/160). The typed layer should defer to DocLens on semantic questions
+rather than claim general-QA parity. On the typed side the comparison is closed at three
+reader scales: the same 9B backbone 11/25, the full official DocLens phase-2 (3B) 0/25, and
+the DocLens-style 8B proxy 3/25, versus the compiler 24/25. Full end-to-end DocLens
+navigation was attempted but reached only 1/25 at 396 s/doc with page_recall 0 and was
+stopped; the 9B full run is blocked by the local vLLM/GLIBC environment.
 
 ## 7. Conclusion
 
@@ -721,12 +727,15 @@ on matched financial pages—show the account is not only a diagnostic. The nega
 boundaries are equally part of the method: sound decision value is constant for top-k and
 sums, cell selection loses to reading the table, and general semantic missingness still
 needs a better theory of absence. The page-level semantic result—gold-page removal changes
-8/14 base-correct answers versus 1/12 non-gold additions—shows the decision-value distinction
-extends beyond typed tables when the reader is strong enough. On general semantic QA,
-DocLens remains far stronger (112/160, 70.0%, versus our 32.9% on the same dev questions);
-the contribution is the typed decision-value layer, and the right general-QA action is to
-defer to a strong navigator/reader rather than claim parity. Making the general reader strong
-enough is the open problem.
+23/31 base-correct answers versus 3/19 non-gold additions on the 58-question cross-task
+sample—shows the decision-value distinction extends beyond typed tables. On general semantic
+QA, DocLens remains far stronger (112/160, 70.0%, versus our 32.9% on the same dev
+questions); the contribution is the typed decision-value layer, and the right general-QA
+action is to defer to a strong navigator/reader rather than claim parity. On the typed
+financial task, the same 9B backbone as a text reader reaches 11/25 and the full official
+DocLens phase-2 (3B) 0/25, versus the compiler's 24/25, so the typed gain is neither model
+scale nor a reader artifact. Making the general semantic reader strong enough—and the
+formula compiler learned—remains the open problem.
 
 ## References
 
