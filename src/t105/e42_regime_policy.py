@@ -23,7 +23,26 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import numpy as np
+
 OUT = Path("research/results/T105")
+
+
+def doc_of(qid):
+    match = re.match(r"(PMC\d+)", qid)
+    return match.group(1) if match else qid.split("__")[0]
+
+
+def cluster_ci(by_doc, draws=4000, seed=0):
+    docs = sorted(by_doc)
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(draws):
+        pick = rng.integers(0, len(docs), len(docs))
+        vals = np.concatenate([by_doc[docs[i]] for i in pick])
+        out.append(float(vals.mean()))
+    return [round(float(np.quantile(out, .025)), 4),
+            round(float(np.quantile(out, .975)), 4)]
 
 
 def correct(value, gold):
@@ -91,9 +110,10 @@ def main():
         if predicted in ("rowcell", "order", "sum") and predicted != meta["family"]:
             chosen = "general"
         value, ok, _ = arms[qid].get(chosen, (None, False, meta["gold"]))
-        rows.append({"qid": qid, "true_family": meta["family"],
+        rows.append({"qid": qid, "doc": doc_of(qid), "true_family": meta["family"],
                      "routed_family": predicted, "chosen_arm": chosen,
-                     "correct": bool(ok), "value": value})
+                     "correct": bool(ok), "value": value,
+                     "general_correct": bool(arms[qid]["general"][1])})
     router_acc = sum(r["true_family"] == r["routed_family"] for r in rows) / len(rows)
     summary = {
         "n": len(rows),
@@ -119,6 +139,21 @@ def main():
             "policy_correct": sum(r["correct"] for r in subset),
             "general_correct": sum(bool(arms[r["qid"]]["general"][1]) for r in subset),
         }
+    by_doc = defaultdict(list)
+    gen_by_doc = defaultdict(list)
+    delta_by_doc = defaultdict(list)
+    for row in rows:
+        by_doc[row["doc"]].append(int(row["correct"]))
+        gen_by_doc[row["doc"]].append(int(row["general_correct"]))
+        delta_by_doc[row["doc"]].append(int(row["correct"]) - int(row["general_correct"]))
+    summary["cluster_ci"] = {
+        "documents": len(by_doc),
+        "policy_ci": cluster_ci(by_doc),
+        "general_ci": cluster_ci(gen_by_doc),
+        "delta_ci": cluster_ci(delta_by_doc),
+        "policy_wins": sum(1 for r in rows if r["correct"] and not r["general_correct"]),
+        "general_wins": sum(1 for r in rows if r["general_correct"] and not r["correct"]),
+    }
     (OUT / "e42_regime_policy.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, indent=1) + "\n")
     print(json.dumps(summary, indent=2))

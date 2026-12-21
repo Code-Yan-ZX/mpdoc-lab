@@ -450,7 +450,9 @@ order-statistic and 0/40 sum questions. Routing on the question text (96.6% accu
 116 numeric questions) and applying the regime arm—schema-guided reader for row-cell,
 MinerU column plus exact operation for order/sums—scores **49/116 (42.2%)** versus
 **5/116 (4.3%)** for the general reader, at 0.40 3B calls + 0.60 parses per question versus
-1.0 3B call. The policy matches the best per-family arm on every family; no fixed arm does.
+1.0 3B call. Over 48 documents the policy is 42.2% [31.7, 52.8] versus 4.3% [0.9, 8.8];
+the paired delta is +37.9 pp [26.1, 49.0] with 45 wins and 1 loss. The policy matches the
+best per-family arm on every family; no fixed arm does.
 
 **Matched-evidence financial compiler (E40/E41).** On all 83 MMLongBench-Doc 10-K
 questions (8 companies), a company-independent obligation library answers 49 (59.0%) and

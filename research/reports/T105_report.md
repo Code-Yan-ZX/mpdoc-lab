@@ -1271,6 +1271,8 @@ Router accuracy is **96.6%**: 44/46 row-cell and 30/30 order questions are route
 38/40 sums are routed to sum, 2 to "other" (the general fallback). The two row-cell→sum
 errors are questions that mention "total" inside a difference question. The policy matches
 the best per-family arm on every family (row-cell 18, order 21, sum 10); no fixed arm does.
+Document-clustered statistics (48 documents): policy **42.2% [31.7, 52.8]**, general
+**4.3% [0.9, 8.8]**, paired delta **+37.9 pp [26.1, 49.0]**, 45 wins / 1 loss.
 
 The cost comparison is not a FLOP-matched one: the policy replaces 70 of 116 3B reads with
 MinerU parses, and the row-cell arm still uses the 3B reader. But the direction is clear:
