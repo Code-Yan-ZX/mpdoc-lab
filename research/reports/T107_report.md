@@ -96,11 +96,45 @@ explicit `[table,row,column]` indices; outputs evidence cells + answer.
 
 Run: `python -m src.t107.e1_rescore` (after `e1_llm_binding.py`).
 
-### E2 within-model independent vs joint on decoy pools (dev, running)
+### E2 within-model independent vs joint on decoy pools (dev, 7-row pilot)
 
-Same 9B, same decoy pool, two prompts: JOINT selects a consistent subset; INDEPENDENT rates
-each candidate 1–5 and takes top-n. Early rows show no consistent advantage for JOINT; the
-run is still in progress (`e2_decoy_llm.jsonl`).
+Same 9B, decoy pool (headers excluded; gold in pool 100%): JOINT selects a consistent
+subset; INDEPENDENT rates each candidate 1–5 and takes top-n. On the 7 paired rows (all
+from one document, so only a pilot): joint exact 5/7, independent exact 4/7 (one parse
+failure); 9B binding on these small pools (~4–15 cells) is much higher than on the full
+table (~31%), pointing to candidate retrieval/attention over long tables as the main
+bottleneck rather than joint reasoning. Full stratified rerun pending.
+
+### R1 learned structural cell retriever (dev-trained, held-out evaluated)
+
+ms-marco-MiniLM-L-6-v2 cross-encoder trained on 74 dev docs (gold cells positive;
+role-swapped decoys + BM25 hard negatives + random cells negative; 2 epochs, final loss
+0.244), evaluated on 76 document-disjoint held-out docs (558 questions, ~345k cells):
+
+| metric | BM25 (same 558) | learned CE |
+|---|---:|---:|
+| all gold cells in top-10 | 52 (9.3%) | **80 (14.3%)** |
+| all gold cells in top-50 | 210 (37.6%) | 214 (38.4%) |
+| independent top-n exact | 18 (3.2%) | 21 (3.8%) |
+| column-consistent joint exact | 13 (2.3%) | **28 (5.0%)** |
+
+Largest CE gains: multi_page_difference (contain@10 8→15, joint 3→9), multi_table_retrieval
+(0→8), table_text_joint_reasoning (3→7), multi_page_aggregation (independent 2→6, joint
+4→7); it loses on multi_table_computation (contain@10 13→10). Absolute recall is still low:
+candidate retrieval remains the dominant gap.
+
+### E3 typed program induction + deterministic execution (dev pilot)
+
+Same 9B + gold table, but outputs a JSON program over a fixed op vocabulary
+(`lookup/diff/ratio/sum/mean/max/min/count/filter_*/argmax*/argmin*`); `program_exec.execute`
+resolves columns/rows, applies numeric, text (`contains`) and dynamic column-aggregate
+(`value:"mean"`) filters, computes the value, and returns the exact evidence cells. On the
+first 12 rows: 10/12 executable, 4/12 answer-correct and evidence-exact; errors are
+program-induction errors (wrong op mean vs sum, hardcoded threshold, wrong row mapping) and
+unsupported operations (reference-range comparison, multi-hop text). The executor itself is
+exact: e.g. on PMC10920352 `filter_sum` with `value:"mean"` returns 3101.0, the gold answer,
+while the model emitted `filter_mean` with 42.5. An improved prompt with rules/examples is
+being rerun on the same sample.
 
 ### Literature check
 
@@ -122,6 +156,9 @@ construction is a candidate measurement instrument for that gap.
   produced truncated long cell lists; the two parse-error rows were dropped and rerun.
 - E1 was stopped at 29/148 rows to free the GPU for the program-compiler pilot; it is
   resumable (`e1_llm_binding.jsonl`).
+- The executor was extended during E3 (cell-ID `cN`/`rN` resolution, unit-tolerant number
+  parsing, text `contains` filters, dynamic `mean/max/min/median` thresholds, list-of-ops
+  execution); earlier E3 failures due to those gaps are not model failures.
 
 ## ANOMALIES
 

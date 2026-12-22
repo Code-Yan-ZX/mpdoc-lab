@@ -136,9 +136,19 @@ def main():
     rows = [json.loads(line) for line in open(T107 / "s1_binding_rows.jsonl")]
     rows = [r for r in rows if r.get("clean") and r["doc"] in docs and r["single_column"]
             and r["n_gold"] <= 8]
-    # deterministic order, then take limit
-    rows = sorted(rows, key=lambda r: r["qid"])
-    rows = [r for r in rows if r["qid"] not in done][: args.limit]
+    import random
+    rng = random.Random(20261222)
+    rows = [r for r in rows if r["qid"] not in done]
+    # stratify by case and spread across documents: shuffle within case, cap per case
+    by_case = {}
+    for row in rows:
+        by_case.setdefault(row["case_name"], []).append(row)
+    sample = []
+    for case, group in by_case.items():
+        rng.shuffle(group)
+        sample.extend(group[:max(3, args.limit // max(1, len(by_case)))])
+    rng.shuffle(sample)
+    rows = sample[: args.limit]
     print(f"todo {len(rows)} (done {len(done)})", flush=True)
     if not rows:
         return

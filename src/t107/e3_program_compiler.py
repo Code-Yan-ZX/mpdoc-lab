@@ -28,7 +28,7 @@ sys.path.insert(0, ".")
 from src.t105.common import parse_number  # noqa: E402
 from src.t107.e1_llm_binding import answer_ok, render_tables  # noqa: E402
 from src.t107.e1_rescore import revised_gold  # noqa: E402
-from src.t107.program_exec import execute, tables_for  # noqa: E402
+from src.t107.program_exec import execute_any, tables_for  # noqa: E402
 
 T107 = Path("research/results/T107")
 DEFAULT_MODEL = "/home/yzx/doct/artifacts/models/Qwen3.5-9B"
@@ -48,17 +48,37 @@ Write a JSON program for the computation. Use exactly ONE of these operation sch
 - {{"op":"argmax_value"|"argmin_value","table":T,"column":"<search header path>","return_column":"<value header path>","filters":[...]}}
 - {{"op":"argmax_row"|"argmin_row","table":T,"column":"<header path>","filters":[...]}}
 
-Return ONLY the JSON program, no explanation."""
+Rules:
+- A column may be its header path OR its index cN (e.g. "c3"); a row may be its label OR its index rN (e.g. "r14").
+- If a filter threshold is relative to the column (e.g. "at least the column average"), write value "mean" (or "max"/"min"/"median").
+- Use filter_sum for "total/sum", filter_mean for "average/mean", filter_count for "how many".
+- Prefer one JSON object with op/rows; a JSON array of program objects is also accepted for multi-step sums.
+- Return ONLY the JSON program, no explanation.
+
+Example 1: "What is the total of column Cov for rows whose Cov is at least the column average?"
+{{"op":"filter_sum","table":1,"column":"c6","filters":[{{"column":"c6","op":">=","value":"mean"}}]}}
+Example 2: "What is the difference between the Year for row A and row B?"
+{{"op":"diff","table":1,"column":"c1","row_a":"r4","row_b":"r9"}}
+Example 3: "Add the counts in column c3 for rows r5 and r8."
+{{"op":"sum","table":2,"column":"c3","rows":["r5","r8"]}}"""
 
 
 def parse_program(raw):
-    match = re.search(r"\{.*\}", raw, re.S)
-    if not match:
-        return None, "no_json"
-    try:
-        return json.loads(match.group(0)), "ok"
-    except Exception:
-        return None, "bad_json"
+    match = re.search(r"[\[{].*[\]}]", raw, re.S)
+    if match:
+        try:
+            return json.loads(match.group(0)), "ok"
+        except Exception:
+            pass
+    objs = []
+    for m in re.finditer(r"\{[^{}]*\}", raw):
+        try:
+            objs.append(json.loads(m.group(0)))
+        except Exception:
+            pass
+    if objs:
+        return objs, "recovered_objects"
+    return None, "bad_json"
 
 
 def select_rows(split, limit):
@@ -70,12 +90,27 @@ def select_rows(split, limit):
         "multi_page_filtered_aggregation", "multi_page_condition_then_lookup",
         "multi_page_rank_comparison", "document_level_aggregation",
         "document_level_difference", "single_table_multi_hop",
-        "multi_table_computation", "multi_table_retrieval",
     }
+    import random
+    rng = random.Random(20261222)
     rows = [r for r in rows if r.get("clean") and r["doc"] in docs
-            and r["case_name"] in keep_cases]
-    rows = sorted(rows, key=lambda r: r["qid"])
-    return rows[:limit] if limit else rows
+            and r["case_name"] in keep_cases
+            and ";" not in str(r.get("answer", ""))
+            and len(str(r.get("answer", ""))) <= 24]
+    by_case = {}
+    for row in rows:
+        by_case.setdefault(row["case_name"], []).append(row)
+    sample = []
+    caps = {"multi_page_difference": 12, "multi_page_ratio": 8,
+            "multi_page_aggregation": 12, "multi_page_filtered_aggregation": 12,
+            "multi_page_condition_then_lookup": 8, "multi_page_rank_comparison": 6,
+            "document_level_aggregation": 8, "document_level_difference": 6,
+            "single_table_multi_hop": 10}
+    for case, group in by_case.items():
+        rng.shuffle(group)
+        sample.extend(group[:caps.get(case, 8)])
+    rng.shuffle(sample)
+    return sample[:limit] if limit else sample
 
 
 def main():
@@ -85,7 +120,7 @@ def main():
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--out", default="e3_program_compiler")
-    parser.add_argument("--max-new", type=int, default=160)
+    parser.add_argument("--max-new", type=int, default=320)
     args = parser.parse_args()
 
     out_path = T107 / f"{args.out}.jsonl"
@@ -132,7 +167,7 @@ def main():
             program, pstatus = parse_program(raw)
             result = {"value": None, "evidence": [], "status": "no_program"}
             if program is not None:
-                result = execute(program, tables_for(row["doc"]))
+                result = execute_any(program, tables_for(row["doc"]), row["question"])
             gold_cells = gold_map.get(row["qid"], set())
             ev = {(c["t"], c["r"], c["c"]) for c in result.get("evidence", [])}
             inter = len(ev & gold_cells)
@@ -148,7 +183,7 @@ def main():
                 "evidence_exact": bool(ev) and ev == gold_cells,
                 "answer_ok": answer_ok(result.get("value"), row["answer"]),
                 "seconds": round(time.time() - t0, 1),
-                "raw": raw[:300],
+                "raw": raw[:1200],
             }
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()

@@ -45,6 +45,38 @@ def tokset(s):
     return set(toks(s))
 
 
+def parse_cell_number(value):
+    """Unit-tolerant cell number parser.
+
+    Strict parse_number first (ranges/CIs rejected there). Then accept a cell whose
+    numeric content is a leading number followed by unit words (e.g. '115 cadavers',
+    '5.3 ml'), a percentage, or a point estimate followed by a confidence interval
+    ('61.5 (54.5, 66.8)' -> 61.5). Reject pure counts of words with no leading number.
+    """
+    strict = parse_number(value)
+    if strict is not None:
+        return strict
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    text = text.replace("\u2212", "-").replace("\u2013", "-").replace("\u2014", "-")
+    text = text.replace(",", "").replace("$", "").replace("\u20ac", "").replace("\u00a3", "")
+    # leading number with unit text
+    m = re.match(r"^\(?\s*(-?\d+(?:\.\d+)?)\s*\)?\s*%?(?:\s+[A-Za-z].*)?$", text)
+    if m:
+        val = float(m.group(1))
+        if text.strip().startswith("(") and ")" in text:
+            val = -val
+        return val
+    # point estimate followed by parenthetical CI
+    m = re.match(r"^\s*(-?\d+(?:\.\d+)?)\s*\([^)]*\)\s*%?$", text)
+    if m:
+        return float(m.group(1))
+    return None
+
+
 def tables_for(doc):
     for split in ("test", "val"):
         path = f"{CORPUS}/{split}/tables/{doc}_tables.json"
@@ -66,6 +98,13 @@ def resolve_column(meta, name):
     grid, hrows, paths, first_data = meta
     if name is None:
         return None, 0.0
+    if isinstance(name, (int, float)):
+        c = int(name)
+        return (c, 3.0) if 0 <= c < len(paths) else (None, 0.0)
+    m = re.fullmatch(r"(?:c|col|column)\s*[\s:=_-]?\s*(\d+)", str(name).strip().lower())
+    if m:
+        c = int(m.group(1))
+        return (c, 3.0) if 0 <= c < len(paths) else (None, 0.0)
     name_n = norm(name)
     best = (0.0, None)
     for c, path in enumerate(paths):
@@ -95,9 +134,13 @@ def resolve_row(meta, label):
     if label is None:
         return None, 0.0
     if isinstance(label, int):
-        if first_data <= label < len(grid):
+        if 0 <= label < len(grid):
             return label, 3.0
         return None, 0.0
+    m = re.fullmatch(r"(?:r|row)\s*[\s:=_-]?\s*(\d+)", str(label).strip().lower())
+    if m:
+        r = int(m.group(1))
+        return (r, 3.0) if 0 <= r < len(grid) else (None, 0.0)
     lab = norm(label)
     best = (0.0, None)
     for r in range(first_data, len(grid)):
@@ -119,7 +162,22 @@ def resolve_row(meta, label):
 
 
 def _cmp(value, op, target):
-    op = str(op).strip()
+    op = str(op).strip().lower()
+    if op in ("contains", "substring", "has"):
+        return str(target).lower() in str(value).lower()
+    if op in ("startswith", "starts_with"):
+        return str(value).lower().startswith(str(target).lower())
+    if isinstance(value, str) or isinstance(target, str):
+        a, b = str(value).strip().lower(), str(target).strip().lower()
+        if op in ("==", "=", "eq", "equal"):
+            return a == b
+        if op in ("!=", "ne", "not_equal"):
+            return a != b
+        return False
+    try:
+        value, target = float(value), float(target)
+    except Exception:
+        return False
     if op in (">=", "ge", "greater_equal", "at_least", "gte"):
         return value >= target
     if op in (">", "gt", "greater", "greater_than"):
@@ -137,7 +195,7 @@ def _cmp(value, op, target):
 
 def filter_rows(meta, filters):
     grid, hrows, paths, first_data = meta
-    if filters is None:
+    if not filters:
         return list(range(first_data, len(grid))), [], None
     if isinstance(filters, dict):
         filters = [filters]
@@ -146,23 +204,48 @@ def filter_rows(meta, filters):
         c, score = resolve_column(meta, f.get("column"))
         if c is None:
             return None, [], f"unresolved_filter_column:{f.get('column')}"
+        op = str(f.get("op", "==")).strip().lower()
         target = f.get("value")
-        try:
-            target = float(target)
-        except Exception:
-            pass
-        resolved.append((c, f.get("op", "=="), target))
+        # Dynamic aggregate threshold ("at least the column average").
+        if isinstance(target, str) and target.strip().lower() in (
+                "mean", "average", "avg", "max", "min", "median"):
+            nums = [parse_cell_number(grid[r][c])
+                    for r in range(first_data, len(grid)) if c < len(grid[r])]
+            nums = [x for x in nums if x is not None]
+            if not nums:
+                return None, [], "empty_threshold_column"
+            key = target.strip().lower()
+            if key in ("mean", "average", "avg"):
+                target = sum(nums) / len(nums)
+            elif key == "max":
+                target = max(nums)
+            elif key == "min":
+                target = min(nums)
+            else:
+                nums.sort()
+                n = len(nums)
+                target = nums[n // 2] if n % 2 else (nums[n // 2 - 1] + nums[n // 2]) / 2
+        numeric = not isinstance(target, str)
+        if numeric:
+            try:
+                target = float(target)
+            except Exception:
+                numeric = False
+        resolved.append((c, op, target, numeric))
     rows = []
     for r in range(first_data, len(grid)):
         ok = True
-        for c, op, target in resolved:
-            v = parse_number(grid[r][c]) if c < len(grid[r]) else None
-            if v is None:
-                ok = False
-                break
-            if not isinstance(target, (int, float)) or not _cmp(v, op, target):
-                ok = False
-                break
+        for c, op, target, numeric in resolved:
+            raw = grid[r][c] if c < len(grid[r]) else ""
+            if numeric:
+                v = parse_cell_number(raw)
+                if v is None or not _cmp(v, op, target):
+                    ok = False
+                    break
+            else:
+                if not _cmp(raw, op, target):
+                    ok = False
+                    break
         if ok:
             rows.append(r)
     return rows, resolved, None
@@ -182,8 +265,13 @@ def resolve_rows_by_labels(meta, labels):
 
 def execute(program, tables):
     """Return dict(value, evidence, status)."""
+    raw_t = program.get("table", 1)
     try:
-        ti = int(program.get("table", 1))
+        if isinstance(raw_t, str):
+            m = re.search(r"\d+", raw_t)
+            ti = int(m.group(0)) if m else 1
+        else:
+            ti = int(raw_t)
     except Exception:
         return {"value": None, "evidence": [], "status": "bad_table"}
     if not (1 <= ti <= len(tables)):
@@ -200,7 +288,7 @@ def execute(program, tables):
         return {"value": None, "evidence": [], "status": f"unsupported_op:{op}"}
 
     def cell(r, c):
-        v = parse_number(grid[r][c]) if c < len(grid[r]) else None
+        v = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
         return {"t": ti, "r": r, "c": c, "value": v,
                 "raw": str(grid[r][c]) if c < len(grid[r]) else ""}
 
@@ -212,7 +300,7 @@ def execute(program, tables):
             r, _ = resolve_row(meta, program.get("row", program.get("row_a")))
             if r is None:
                 return {"value": None, "evidence": [], "status": "row_unresolved"}
-            a = parse_number(grid[r][c]) if c < len(grid[r]) else None
+            a = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
             if a is None:
                 return {"value": None, "evidence": [cell(r, c)], "status": "non_numeric"}
             return {"value": a, "evidence": [cell(r, c)], "status": "ok"}
@@ -220,8 +308,8 @@ def execute(program, tables):
         rb, _ = resolve_row(meta, program.get("row_b"))
         if ra is None or rb is None:
             return {"value": None, "evidence": [], "status": "row_unresolved"}
-        a = parse_number(grid[ra][c]) if c < len(grid[ra]) else None
-        b = parse_number(grid[rb][c]) if c < len(grid[rb]) else None
+        a = parse_cell_number(grid[ra][c]) if c < len(grid[ra]) else None
+        b = parse_cell_number(grid[rb][c]) if c < len(grid[rb]) else None
         if a is None or b is None:
             return {"value": None, "evidence": [cell(ra, c), cell(rb, c)], "status": "non_numeric"}
         if op == "diff":
@@ -284,7 +372,7 @@ def execute(program, tables):
             return {"value": None, "evidence": [], "status": err}
         best = None
         for r in rows:
-            v = parse_number(grid[r][c]) if c < len(grid[r]) else None
+            v = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
             if v is None:
                 continue
             if best is None or (v > best[0] if op.startswith("argmax") else v < best[0]):
@@ -300,11 +388,47 @@ def execute(program, tables):
         if rc is None:
             return {"value": None, "evidence": [cell(r_best, c)],
                     "status": "return_column_unresolved"}
-        value = parse_number(grid[r_best][rc]) if rc < len(grid[r_best]) else None
+        value = parse_cell_number(grid[r_best][rc]) if rc < len(grid[r_best]) else None
         return {"value": value, "evidence": [cell(r_best, c), cell(r_best, rc)],
                 "status": "ok"}
 
     return {"value": None, "evidence": [], "status": "unreachable"}
+
+
+def execute_any(program, tables, question=""):
+    """Execute a single program or a list of programs emitted by a model.
+
+    If the model emits a list containing an explicit aggregate/diff/ratio/rank op, execute
+    the last such op. If every element is a lookup, sum them when the question asks for a
+    total, otherwise return the last lookup.
+    """
+    if program is None:
+        return {"value": None, "evidence": [], "status": "no_program"}
+    if isinstance(program, list):
+        programs = [p for p in program if isinstance(p, dict)]
+        if not programs:
+            return {"value": None, "evidence": [], "status": "empty_program_list"}
+        non_lookup = [p for p in programs
+                      if str(p.get("op", "")).lower() not in ("lookup", "")]
+        if non_lookup:
+            return execute(non_lookup[-1], tables)
+        results = [execute(p, tables) for p in programs]
+        ok_results = [r for r in results if r["status"] == "ok" and r["value"] is not None]
+        if not ok_results:
+            return results[-1] if results else {"value": None, "evidence": [],
+                                                "status": "empty_program_list"}
+        q = question.lower()
+        if any(w in q for w in ("total", "sum", "combined", "add ", "added")):
+            vals = [r["value"] for r in ok_results]
+            ev = [c for r in ok_results for c in r["evidence"]]
+            return {"value": sum(vals), "evidence": ev, "status": "ok_list_sum"}
+        if any(w in q for w in ("difference", "how many more", "higher", "lower", "compare")):
+            if len(ok_results) >= 2:
+                vals = [r["value"] for r in ok_results]
+                ev = [c for r in ok_results for c in r["evidence"]]
+                return {"value": vals[0] - vals[1], "evidence": ev, "status": "ok_list_diff"}
+        return ok_results[-1]
+    return execute(program, tables)
 
 
 def smoke():

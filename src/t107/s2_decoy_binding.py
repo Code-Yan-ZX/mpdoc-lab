@@ -43,7 +43,7 @@ def cell_lookup(tables):
 
 
 def build_pool(row, tables, lookup, k_row=3, k_col=3, k_table=2):
-    gold = set(map(tuple, row["gold"]))
+    gold = set(map(tuple, row["gold"])) & set(lookup)
     gold_cols = {(t, c) for t, _, c in gold}
     gold_rows = {(t, r) for t, r, _ in gold}
     gold_tables = {t for t, _, _ in gold}
