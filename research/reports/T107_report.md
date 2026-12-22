@@ -303,12 +303,31 @@ of cost of sales in some filings; DPO formula wrong; ROA rounding/units).
 | method | n | answer-correct | evidence-exact |
 |---|---:|---:|---:|
 | E3 v2 program compiler + executor | 60 | **26 (43.3%)** | 26 (43.3%) |
+| E1 direct 9B (cells + answer) | 60 | 21 (35.0%) | 12 (20.0%) |
 | E4 Qwen3-VL-8B page images | 60 | 10 (16.7%) | — |
-| E1 direct 9B (cells + answer) | running | — | — |
 
-Paired E3 vs E4 (held-out): +26.7 pp, 20 wins / 4 losses, McNemar p=0.0015, doc-cluster CI
-[0.086, 0.45]. The dev→held-out gap for the program compiler is 31/60 (51.7%) → 26/60
-(43.3%).
+Paired E3 vs E4: +26.7 pp, 20 wins / 4 losses, McNemar p=0.0015, CI [0.086, 0.45]; E3 vs
+E1: +8.3 pp, 14/9, p=0.405, CI [-0.132, 0.308]. Dev→held-out gap for the program compiler:
+31/60 (51.7%) → 26/60 (43.3%).
+
+### Combined dev + held-out (120 questions, `combined_rescore.json`)
+
+| method | n | answer-correct | evidence-exact |
+|---|---:|---:|---:|
+| E3 v2 program compiler + executor | 120 | **57 (47.5%)** | **51 (42.5%)** |
+| E1 direct 9B cells + answer | 120 | 44 (36.7%) | 22 (18.3%) |
+| E4 Qwen3-VL-8B page images | 120 | 22 (18.3%) | — |
+
+Paired: E3 vs E4 +29.2 pp, 42 wins / 7 losses, McNemar p<0.0001, doc-cluster CI [0.168,
+0.413]; E3 vs E1 +10.8 pp, 28 wins / 15 losses, p=0.066, CI [-0.024, 0.240]; E1 vs E4
++18.3 pp, 29/7, p=0.0003, CI [0.083, 0.291].
+
+### Self-consistency over sampled programs (dev, 20 questions, E7)
+
+Sampling K=3 programs at temperature 0.7 and voting over executed answers gives 8/20
+correct vs 11/20 for greedy single pass; rows with sample agreement 1.0 are still only
+7/13 correct. Sampling degrades programs and agreement is not a sound certificate at this
+model scale (negative result).
 
 ### Table retrieval (held-out 60, all tables in the document)
 
