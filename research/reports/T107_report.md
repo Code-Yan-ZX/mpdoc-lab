@@ -393,12 +393,37 @@ The inducer learns the program interface in-domain (85.7% vs 0% zero-shot; it em
 typed programs, not placeholders) but does **not** transfer to biomedical PubTables, even on
 the op families it was trained on (0/6 ratio, 0/8 lookup). The 9B zero-shot program
 compiler remains the stronger cross-domain option (26/60 held-out). A short PubTables-dev
-adaptation on the 19 examples that fit the context was also run (E10, see results file).
+adaptation on the 19 examples that fit the context was also run: 5/60 (8.3%, 4
+evidence-exact) on held-out, still far below the 9B zero-shot program compiler. The
+learned inducer therefore demonstrates learnable in-domain program induction but not
+cross-domain transfer from 1.7k FinQA programs + tens of target examples.
 
 ## NEXT
 
-1. Complete E1/E3 on common dev; run paired E3 (+retriever hints) and a held-out 60 sample.
-2. Run E5: cross-domain 10-K program compiler on the 25 unseen-company blind questions.
-3. Train the learned program inducer / strengthen the retriever (role-swapped decoys);
-   evaluate held-out docs and cross-domain, with the execution-consistency certificate.
-4. Report full paired statistics and update the final report.
+1. Strengthen the learned program inducer with a compact table serializer / longer context
+   so all PubTables dev programs fit, and add synthetic in-domain programs covering
+   sum/filter/rank/join ops; evaluate whether a learned inducer can match the 9B zero-shot
+   program compiler on held-out documents and transfer to 10-K.
+2. Move from the gold-table interface oracle to a parsed-table pipeline (POTATR/MinerU or
+   VLM table extraction) and evaluate the program compiler end-to-end.
+3. Scale the held-out evaluation beyond 220 questions and add a second unseen-company
+   financial cohort; add human/LLM verification of the A-token cap definitions.
+4. Keep the execution-consistency certificate as an abstention/coverage mechanism and
+   measure its accuracy–coverage frontier on the held-out sets.
+
+## CONCLUSION (cycle 1–2)
+
+The user's hypothesis that independent per-role matching produces combinatorial errors is
+real but accounts for only a small part of recoverable error mass on public PubTables
+data (decoy joint rescue 4.9%; 9B mixed-column 1/29). The dominant gaps are candidate
+retrieval/semantic mapping and typed operation/program execution. An execution-grounded
+typed program compiler with deterministic execution and exact evidence-cell output beats
+the direct 9B reader on 220 questions (+10.5 pp, p=0.0117, doc-cluster CI [0.005, 0.208])
+and the VLM page-image baseline (+29.2 pp, p<0.0001), more than doubles evidence
+exactness (42.3% vs 17.3%), and transfers cross-domain to unseen-company 10-K filings
+(19/25 vs 8/25 frozen compiler and 16/25 direct 9B). The learned cross-encoder retriever
+improves candidate retrieval but does not help via prompt hints; the LoRA program inducer
+achieves 85.7% in-domain FinQA program induction but does not transfer to PubTables
+(5–8%). These results define a concrete ACL-style claim around faithful, executable
+evidence binding and identify the next bottlenecks (in-domain program supervision and
+parsed-table interfaces).

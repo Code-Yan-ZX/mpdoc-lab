@@ -61,6 +61,17 @@ def main():
         s = load("program_data_summary.json")
         out["program_data"] = {k: s[k] for k in (
             "n_clean", "derived", "exec_ok", "verified", "verified_by_split")}
+    for f in ("inducer_eval_finqa_dev_summary.json",):
+        if load(f):
+            out["inducer_finqa_dev"] = load(f)
+    if load("inducer_eval_finqa_dev_zeroshot_summary.json"):
+        out["inducer_finqa_dev_zeroshot"] = load("inducer_eval_finqa_dev_zeroshot_summary.json")
+    if load("inducer_eval_pubtables_held_summary.json"):
+        out["inducer_pubtables_held"] = load("inducer_eval_pubtables_held_summary.json")
+    if load("inducer_eval_pubtables_held_pt_summary.json"):
+        out["inducer_pubtables_held_adapted"] = load("inducer_eval_pubtables_held_pt_summary.json")
+    if load("extra_rescore.json"):
+        out["extra_and_combined_220"] = load("extra_rescore.json")
     (T107 / "final_summary.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
