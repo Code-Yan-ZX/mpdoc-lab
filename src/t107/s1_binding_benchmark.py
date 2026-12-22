@@ -83,6 +83,7 @@ def column_paths(grid, hrows, ncols):
 
 
 def cell_universe(tables):
+    """Every non-empty cell in the data rows (text and numeric)."""
     cells = []
     for ti, table in enumerate(tables, 1):
         grid = table.get("grid_con") or []
@@ -95,17 +96,19 @@ def cell_universe(tables):
         m = re.search(r"<caption>(.*?)</caption>", table.get("original_markup") or "", re.S)
         if m:
             caption = re.sub(r"<[^>]+>", " ", m.group(1))
-        for r in range(max(hrows) + 1, len(grid)):
+        for r in range(len(grid)):
             row = grid[r]
             row_key = " ".join(str(x) for x in row if parse_number(x) is None)
             for c in range(min(len(row), ncols)):
-                value = parse_number(row[c])
-                if value is None:
+                raw = str(row[c]).strip()
+                if not raw:
                     continue
+                value = parse_number(raw)
                 cells.append({
-                    "t": ti, "r": r, "c": c, "value": value,
+                    "t": ti, "r": r, "c": c, "value": value, "raw": raw,
+                    "is_header": r in hrows,
                     "row_key": row_key, "col_key": col_keys[c], "caption": caption,
-                    "text": f"{row_key} {col_keys[c]} {caption}",
+                    "text": f"{row_key} {col_keys[c]} {caption} {raw[:60]}",
                 })
     return cells
 
@@ -199,7 +202,7 @@ def main():
         question = qa[qid]["question"]
         value_cells = [
             c for c in (record["annotation"].get("cell_values") or [])
-            if c.get("role") in VALUE_ROLES and parse_number(c.get("value")) is not None
+            if c.get("role") in VALUE_ROLES
         ]
         if not value_cells:
             continue
@@ -225,6 +228,8 @@ def main():
             "case_name": qa[qid]["case_name"], "level": qa[qid]["level"],
             "category": qa[qid]["category"], "n_tables": len(tables),
             "n_value_cells": len(value_cells), "misaligned": misaligned,
+            "gold_value_numeric": sum(1 for c in value_cells
+                                      if parse_number(c.get("value")) is not None),
         }
         if misaligned or not gold:
             rows.append(base | {"clean": False})
@@ -249,7 +254,7 @@ def main():
             "oracle_column_exact": oracle_column_top_set(cells, gold_set) == gold_set,
             "top_cells": [
                 {"t": c["t"], "r": c["r"], "c": c["c"], "score": c["score"]}
-                for c in ordered(cells)[:max(20, n)]
+                for c in ordered(cells)[:min(50, max(20, n))]
             ],
         }
         rows.append(row)

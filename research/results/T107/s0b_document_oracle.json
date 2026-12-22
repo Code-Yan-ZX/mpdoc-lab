@@ -1,0 +1,311 @@
+{
+ "n": 17,
+ "literal_in_doc": 6,
+ "reachable_raw_numbers": 8,
+ "by_template": {
+  "capex_to_revenue_3y": {
+   "n": 1,
+   "reachable": 1
+  },
+  "interest_coverage": {
+   "n": 1,
+   "reachable": 0
+  },
+  "lookup_long_term_debt": {
+   "n": 1,
+   "reachable": 0
+  },
+  "lookup_total_debt": {
+   "n": 1,
+   "reachable": 0
+  },
+  "debt_to_ebitda": {
+   "n": 2,
+   "reachable": 1
+  },
+  "ltd_to_liabilities": {
+   "n": 1,
+   "reachable": 0
+  },
+  "total_debt_to_assets": {
+   "n": 1,
+   "reachable": 0
+  },
+  "buyback_spend": {
+   "n": 1,
+   "reachable": 1
+  },
+  "lookup_advertising": {
+   "n": 1,
+   "reachable": 1
+  },
+  "advertising_to_sales": {
+   "n": 1,
+   "reachable": 1
+  },
+  "lookup_rnd": {
+   "n": 1,
+   "reachable": 1
+  },
+  "lookup_op_lease": {
+   "n": 1,
+   "reachable": 1
+  },
+  "dpo": {
+   "n": 1,
+   "reachable": 0
+  },
+  "op_margin_before_dep": {
+   "n": 1,
+   "reachable": 0
+  },
+  "roa": {
+   "n": 1,
+   "reachable": 1
+  },
+  "ocf_to_debt": {
+   "n": 1,
+   "reachable": 0
+  }
+ },
+ "rows": [
+  {
+   "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+   "question": "What is the FY2017 - FY2019 3 year average of capex to revenue ratio for Activision Blizzard?Answer in units of percents and round to one decimal place. ",
+   "template": "capex_to_revenue_3y",
+   "gold": "1.9%",
+   "formula": "(abs(capex) / revenue + abs(capex_prior) / revenue_prior + abs(capex_prior2) / revenue_prior2) / 3",
+   "n_roles": 6,
+   "gold_literal_in_doc": true,
+   "gold_literal_pages": [
+    48,
+    109,
+    112
+   ],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+   "question": "what is Interest Coverage Ratio for Activsion Blizzard In F2019?",
+   "template": "interest_coverage",
+   "gold": "17.85",
+   "formula": "ebit / abs(interest)",
+   "n_roles": 2,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": true,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "COSTCO_2021_10K.pdf",
+   "question": "what is long-term debt of  Costco in FY 2021? Anwser in millions.",
+   "template": "lookup_long_term_debt",
+   "gold": "10314",
+   "formula": "ltd",
+   "n_roles": 1,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "COSTCO_2021_10K.pdf",
+   "question": "what is total debt of COSTCO in FY 2021?Answer in millions.",
+   "template": "lookup_total_debt",
+   "gold": "11407",
+   "formula": "ltd + cur_ltd",
+   "n_roles": 2,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": true,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "COSTCO_2021_10K.pdf",
+   "question": "what is total debt to EBITDA ratio of COSTCO in FY2021?round your answer to three decimal places.",
+   "template": "debt_to_ebitda",
+   "gold": "1.344",
+   "formula": "(ltd + cur_ltd) / (ebit + da)",
+   "n_roles": 4,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "COSTCO_2021_10K.pdf",
+   "question": "what is Long-term Debt to Total Liabilities for COSTCO in FY2021? Round your answer to two decimal places.",
+   "template": "ltd_to_liabilities",
+   "gold": "0.25",
+   "formula": "ltd / (assets - equity)",
+   "n_roles": 3,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "COSTCO_2021_10K.pdf",
+   "question": "what is total debt to total assets  for costco in FY 2021?\n\n",
+   "template": "total_debt_to_assets",
+   "gold": "0.192",
+   "formula": "(ltd + cur_ltd) / assets",
+   "n_roles": 3,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "COSTCO_2021_10K.pdf",
+   "question": "How much did COSTCO spend on repurchasing of common stock in FY2021?Answer in millions.\n",
+   "template": "buyback_spend",
+   "gold": "495.00",
+   "formula": "abs(buyback)",
+   "n_roles": 1,
+   "gold_literal_in_doc": true,
+   "gold_literal_pages": [
+    29,
+    39,
+    55
+   ],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "NETFLIX_2015_10K.pdf",
+   "question": "what is advertsing expense of Neflix in FY 2015? Answer in millions",
+   "template": "lookup_advertising",
+   "gold": "714.3",
+   "formula": "mkt",
+   "n_roles": 1,
+   "gold_literal_in_doc": true,
+   "gold_literal_pages": [
+    47
+   ],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "NETFLIX_2015_10K.pdf",
+   "question": "what is advertsing expense to sales ratio of Neflix in FY 2015? Round your answer to three decimal places.",
+   "template": "advertising_to_sales",
+   "gold": "0.105",
+   "formula": "mkt / revenue",
+   "n_roles": 2,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": true,
+   "pair_oracle_hits": 1,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "NETFLIX_2015_10K.pdf",
+   "question": "what is research and development expense of Neflix in FY 2015? Answer in thousands.",
+   "template": "lookup_rnd",
+   "gold": "650788.00",
+   "formula": "rnd",
+   "n_roles": 1,
+   "gold_literal_in_doc": true,
+   "gold_literal_pages": [
+    24,
+    40
+   ],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "NETFLIX_2015_10K.pdf",
+   "question": "what is operating leases occurred in FY 2015 for Netfilx?Answer in million.",
+   "template": "lookup_op_lease",
+   "gold": "34.7",
+   "formula": "op_lease",
+   "n_roles": 1,
+   "gold_literal_in_doc": true,
+   "gold_literal_pages": [
+    54
+   ],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "AMAZON_2017_10K.pdf",
+   "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+   "template": "dpo",
+   "gold": "97.75",
+   "formula": "(0.5 * (payables + payables_prior) / cogs) * 365",
+   "n_roles": 3,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+   "template": "op_margin_before_dep",
+   "gold": "0.073",
+   "formula": "(ebit + da) / revenue",
+   "n_roles": 3,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  },
+  {
+   "doc": "AMAZON_2017_10K.pdf",
+   "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+   "template": "debt_to_ebitda",
+   "gold": "1.93",
+   "formula": "(ltd + cur_ltd) / (ebit + da)",
+   "n_roles": 4,
+   "gold_literal_in_doc": true,
+   "gold_literal_pages": [
+    33
+   ],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "ADOBE_2015_10K.pdf",
+   "question": "what is roa for ADBE in FY2015?",
+   "template": "roa",
+   "gold": "0.053",
+   "formula": "net_income / assets",
+   "n_roles": 2,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": true,
+   "pair_oracle_hits": 1,
+   "reachable_raw_numbers": true
+  },
+  {
+   "doc": "ADOBE_2015_10K.pdf",
+   "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+   "template": "ocf_to_debt",
+   "gold": "0.77",
+   "formula": "cfo / (ltd + cur_ltd)",
+   "n_roles": 3,
+   "gold_literal_in_doc": false,
+   "gold_literal_pages": [],
+   "pair_oracle_checked": false,
+   "pair_oracle_hits": 0,
+   "reachable_raw_numbers": false
+  }
+ ]
+}

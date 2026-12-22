@@ -1,0 +1,153 @@
+# T107 report — where is recoverable error mass in semantic-role → document-evidence binding?
+
+- Status: **PARTIAL (Stage 0 done; Stage 1 method in progress)**
+- Date: 2026-12-22
+- Protocol: `research/protocols/T107_joint_evidence_binding.md`
+- Code: `src/t107/`
+- Results: `research/results/T107/`
+- Models/GPUs: Stage 0 uses no GPU. Pilot LLM runs use Qwen3.5-9B (8-bit) on GPU 2/3.
+
+## SUMMARY
+
+T107 re-opens the T106 negative with the three caveats the user flagged, then measures where
+recoverable error mass lies in role → evidence binding on a large public gold-grid
+benchmark. The three T106 caveats are confirmed, and even with an **untruncated** frozen
+oracle the financial residuals stay at 0/17 rescues (the residual is parser/definition, not
+binding). On 1,678 natural PubTables-QA questions whose gold evidence cells align exactly to
+the PubTables-v2 full tables:
+
+- candidate retrieval, not combination, dominates under a BM25 cell retriever: all gold
+  cells are in top-10 for 252 (15.0%) and top-50 for 811 (48.3%); independent top-n set
+  exact match is 55 (3.3%), oracle-column top-n is 240 (14.3%);
+- in a decoy-controlled pool with **100% gold recall**, independent selections are already
+  structurally consistent 73% of the time, and adding the column-consistency joint
+  constraint rescues only 13/267 (4.9%) of questions;
+- a zeros-shot Qwen3.5-9B given the gold table gets ~31% exact evidence binding and ~34%
+  answer accuracy on the 29-question dev pilot; its errors are dominated by wrong/extra
+  rows and columns, condition/aggregation errors, and multi-hop joins, with only 1/29
+  mixed-column (combination) error.
+
+So H1 (independent per-role matching producing jointly inconsistent combinations) is real
+but **minor** in this benchmark; H2/H3 (candidate retrieval, semantic mapping, row/column
+grounding) and H5 (condition/operation execution) dominate. Stage 1 therefore pivots from a
+pure joint binder to execution-grounded evidence binding: induce a typed program over the
+table schema, execute it deterministically to get exact evidence cells and answers, and
+verify consistency. Pilot E2/E3 are running.
+
+## STAGE 0 RESULTS
+
+### S0.1 T106 caveats (`s0_t106_audit.json`)
+
+| audit item | result |
+|---|---|
+| `ambiguous` flags, 25 unseen-company financial questions | S0: **0/25 true**; REL 2, IDR 5, IDR_SEL 1 (only after an extra read). The IDR_SEL trigger therefore fired on `status != ok`, never on interpretation ambiguity. |
+| frozen oracle with `limit=6` | 0/17 residual rescues (reproduces T106) |
+| frozen oracle with **no truncation** (`limit=None`) | **0/17** residual rescues; candidate counts per role were 0–32, so no residual was hidden by Top-6 |
+| TRIG1 page permission | 7/112 fired; all 7 pages equal `target_page-1`, and all 7 were **already-observed** pages (not in the unobserved-page pool used by REL/ADJ/RND/IDR). TRIG1's +2/−? gain is not a page-selection result. |
+| parser-free document oracle (`s0b_document_oracle.json`) | 6/17 residuals have the gold number literally somewhere in the document (several coincidental); 2/17 have a raw-number pair reproducing the ratio (8/17 reachable in total); 9/17 unreachable → definition/annotation/parser boundary |
+
+### S1 gold-binding benchmark (`s1_binding_summary.json`, `s1_binding_rows.jsonl`)
+
+Construction: PubTables-QA v3 test (2,086 questions, 362 documents) joined to PubTables-v2
+`grid_con`; gold evidence = annotated cells with roles `{operand, match, answer, lookup,
+condition}`; candidate universe = every non-empty cell of the question's gold table(s)
+(untruncated); BM25 over row text + hierarchical column path + caption + cell value.
+
+- clean (all gold cells align to grid): **1,678 / 2,086**; numeric gold answer: 893
+- single-column gold: 939; single-table: 1,268
+- all gold cells in top-k: k=1 5; k=3 44; k=5 101; k=10 **252**; k=20 453; k=50 **811**
+- independent top-n exact: **55 / 1,678 (3.3%)**
+- column-consistent joint top-n exact: **48** (hurts on multi-table/multi-column gold)
+- oracle-column top-n exact: **240 (14.3%)**
+
+Failure decomposition on the revised 1,678 (`s1b_decomposition.json`):
+A candidate not in top-10 **1,426 (85.0%)**; B column wrong 71 (4.2%); C rows recoverable
+given the right column 59 (3.5%); D solved independently 48 (2.9%); E rows not recoverable
+74 (4.4%). (C/D are approximate for n>10 because containment is checked at top-10.)
+
+An earlier first pass (committed in c8451c30's predecessor) filtered value roles to
+numeric cells only, dropping non-numeric `answer` cells (e.g. text labels and range strings);
+it is superseded by the revised construction above.
+
+### S2 decoy-controlled binding (`s2_decoy_summary.json`, dev, single-column, n≤12)
+
+Pool = gold cells + row/column/table decoys (content-matched to the question), header cells
+excluded unless gold. **Gold in pool: 267/267 (100%)**.
+
+| metric | n=267 |
+|---|---:|
+| independent top-n exact | 27 (10.1%) |
+| joint column-consistent top-n exact | 39 (14.6%) |
+| joint saves / hurts | 13 / 1 |
+| independent selection structurally inconsistent | 72 (27.0%) |
+
+Joint consistency helps (+4.5 pp) but the majority of errors are *consistent but wrong*
+(unary scoring / semantic mapping), not inconsistent combinations.
+
+### E1 zero-shot LLM binding, gold table (dev pilot, n=29 so far)
+
+Qwen3.5-9B (8-bit, thinking off) gets the question + the gold table(s) rendered with
+explicit `[table,row,column]` indices; outputs evidence cells + answer.
+
+- exact evidence set: **9/29**; answer correct: **10/29**
+- error classes: partial_mix 5, extra 4, column_wrong 4, parse_error 3, no_cells 2,
+  row_wrong 1, mixed_columns **1**
+- several answers are right despite wrong/missing cited cells (cell referencing errors)
+
+Run: `python -m src.t107.e1_rescore` (after `e1_llm_binding.py`).
+
+### E2 within-model independent vs joint on decoy pools (dev, running)
+
+Same 9B, same decoy pool, two prompts: JOINT selects a consistent subset; INDEPENDENT rates
+each candidate 1–5 and takes top-n. Early rows show no consistent advantage for JOINT; the
+run is still in progress (`e2_decoy_llm.jsonl`).
+
+### Literature check
+
+Verified closest works: TabAlign (NeurIPS 2026, arXiv 2605.14465; per-step cell masks +
+attention verifier, no global role consistency), LinkAlign (EMNLP 2025, arXiv 2503.18596;
+staged schema linking for multi-database Text-to-SQL), SGAM (Findings EMNLP 2025,
+arXiv 2506.04427; human-curated schema graph for multi-table QA), "When LLMs Read Tables
+Carelessly" (ACL 2026, arXiv 2606.32029; data referencing errors + critic), MMLongBench-Doc
+(NeurIPS 2024). No verified work binds typed roles jointly with global consistency or
+measures the "all gold candidates retrievable but combination wrong" subset; our S2 decoy
+construction is a candidate measurement instrument for that gap.
+
+## DEVIATIONS
+
+- Protocol Stage 0.2 said gold cells would be the annotated operative cells; the first pass
+  restricted them to numeric cells and was corrected after E1 exposed dropped text/range
+  answers. S1/S2 were recomputed; S0/S1b numbers from the first pass are superseded.
+- E1 prompt was tightened ("minimal set of cells actually used") after the first pilot
+  produced truncated long cell lists; the two parse-error rows were dropped and rerun.
+- E1 was stopped at 29/148 rows to free the GPU for the program-compiler pilot; it is
+  resumable (`e1_llm_binding.jsonl`).
+
+## ANOMALIES
+
+- Several 9B outputs are truncated JSON because the model lists many candidate cells; a
+  tolerant triple extractor recovers partial cells and marks `truncated_json`.
+- A few T106 blind-set arms inherit `ambiguous=true` only after an extra read (`REL` 2,
+  `IDR` 5), never at S0.
+
+## OWN ANALYSIS
+
+Under the BM25 interface and the gold-grid protocol, the user's combination-error hypothesis
+is a real but minority mechanism. The dominant recoverable term is that the right evidence
+cell is not retrieved/scored highly enough (A: not in top-10, 527/779 in the first-pass
+decomposition; containment top-10 is 15% on the revised benchmark), followed by
+row/column/period semantic mapping and condition/execution errors. The 9B pilot agrees:
+even with the gold table, it mis-cites rows/columns, includes extra or omits cells, and
+makes condition/aggregation errors more often than it produces jointly inconsistent
+multi-column tuples.
+
+## NEXT
+
+1. Finish E2 (within-model independent vs joint) and E3 (program induction + deterministic
+   execution vs direct binding) on the dev split.
+2. If program+execution beats direct binding, develop the typed program binder as the method:
+   schema linking + operation induction + deterministic execution + evidence verification,
+   with gold-cell supervision from PubTables-QA and role-swapped decoys as hard negatives.
+3. Evaluate on held-out documents and a cross-domain set (financial 10-K / unseen companies),
+   against strong baselines (9B direct, VLM page image, frozen compiler).
+4. Otherwise, pivot to a learned high-recall structural cell retriever for H2/H3.
