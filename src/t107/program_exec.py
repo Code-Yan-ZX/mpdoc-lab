@@ -284,7 +284,7 @@ def execute(program, tables):
         "lookup", "diff", "ratio", "sum", "mean", "max", "min", "count",
         "filter_count", "filter_sum", "filter_mean", "argmax_value", "argmin_value",
         "argmax_row", "argmin_row", "top2_ratio", "top2_diff", "header_of",
-        "row_of_value", "compare", "chain_join",
+        "row_of_value", "compare", "chain_join", "diff_row", "ratio_row",
     }:
         return {"value": None, "evidence": [], "status": f"unsupported_op:{op}"}
 
@@ -399,6 +399,26 @@ def execute(program, tables):
         return {"value": value, "evidence": [cell(r_best, c), cell(r_best, rc)],
                 "status": "ok"}
 
+
+
+    if op in ("diff_row", "ratio_row"):
+        r, _ = resolve_row(meta, program.get("row"))
+        if r is None:
+            return {"value": None, "evidence": [], "status": "row_unresolved"}
+        ca, _ = resolve_column(meta, program.get("column_a"))
+        cb, _ = resolve_column(meta, program.get("column_b"))
+        if ca is None or cb is None:
+            return {"value": None, "evidence": [], "status": "column_unresolved"}
+        a = parse_cell_number(grid[r][ca]) if ca < len(grid[r]) else None
+        b = parse_cell_number(grid[r][cb]) if cb < len(grid[r]) else None
+        if a is None or b is None:
+            return {"value": None, "evidence": [cell(r, ca), cell(r, cb)],
+                    "status": "non_numeric"}
+        if op == "diff_row":
+            value = a - b
+        else:
+            value = a / b if b != 0 else None
+        return {"value": value, "evidence": [cell(r, ca), cell(r, cb)], "status": "ok"}
 
     if op in ("top2_ratio", "top2_diff"):
         c, _ = resolve_column(meta, program.get("column"))
