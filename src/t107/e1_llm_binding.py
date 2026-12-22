@@ -187,6 +187,7 @@ def main():
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--out", default="e1_llm_binding")
     parser.add_argument("--max-new", type=int, default=256)
+    parser.add_argument("--qids-file", default=None)
     args = parser.parse_args()
 
     out_path = T107 / f"{args.out}.jsonl"
@@ -197,8 +198,12 @@ def main():
                 done.add(json.loads(line)["qid"])
             except Exception:
                 pass
-    sample = select_sample(args.split, args.limit)
-    sample = [r for r in sample if r["qid"] not in done]
+    if args.qids_file:
+        from src.t107.common_sample import rows_for_qids
+        sample = rows_for_qids(args.qids_file)
+    else:
+        sample = select_sample(args.split, 0)
+    sample = [r for r in sample if r["qid"] not in done][: args.limit]
     print(f"todo {len(sample)} (done {len(done)})", flush=True)
     if not sample:
         return

@@ -121,6 +121,8 @@ def main():
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--out", default="e3_program_compiler")
     parser.add_argument("--max-new", type=int, default=320)
+    parser.add_argument("--qids-file", default=None)
+    parser.add_argument("--hints-file", default=None)
     args = parser.parse_args()
 
     out_path = T107 / f"{args.out}.jsonl"
@@ -131,12 +133,18 @@ def main():
                 done.add(json.loads(line)["qid"])
             except Exception:
                 pass
-    rows = [r for r in select_rows(args.split, 0) if r["qid"] not in done][: args.limit]
+    if args.qids_file:
+        from src.t107.common_sample import rows_for_qids
+        all_rows = rows_for_qids(args.qids_file)
+    else:
+        all_rows = select_rows(args.split, 0)
+    rows = [r for r in all_rows if r["qid"] not in done][: args.limit]
     print(f"todo {len(rows)} (done {len(done)})", flush=True)
     if not rows:
         return
 
     gold_map = revised_gold()
+    hints_map = json.load(open(args.hints_file)) if args.hints_file else {}
     import torch
     from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
     kwargs = {"dtype": torch.bfloat16, "device_map": args.device}
@@ -153,7 +161,16 @@ def main():
                 fh.write(json.dumps({"qid": row["qid"], "skipped": "too_long"}) + "\n")
                 fh.flush()
                 continue
-            prompt = PROMPT.format(q=row["question"], tables=tables_text)
+            hints = ""
+            if hints_map.get(row["qid"]):
+                lines = []
+                for h in hints_map[row["qid"]][:15]:
+                    lines.append(
+                        f"[{h['t']},{h['r']},{h['c']}] value={h['raw']} | "
+                        f"row: {h['row_key'][:100]} | col: {h['col_key'][:80]}")
+                hints = ("\n\nRetriever hints (top candidate cells; not guaranteed correct):\n"
+                         + "\n".join(lines))
+            prompt = PROMPT.format(q=row["question"], tables=tables_text) + hints
             message = processor.apply_chat_template(
                 [{"role": "user", "content": [{"type": "text", "text": prompt}]}],
                 tokenize=False, add_generation_prompt=True, enable_thinking=False)
