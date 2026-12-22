@@ -7,7 +7,7 @@ sys.path.insert(0, ".")
 from src.t107.s1_binding_benchmark import column_paths, header_rows
 
 
-def render_grid_list(grids, max_chars=30000):
+def render_grid_list(grids, max_chars=30000, cell_chars=80):
     blocks = []
     for ti, table in enumerate(grids, 1):
         grid = table.get("grid_con") or []
@@ -21,7 +21,7 @@ def render_grid_list(grids, max_chars=30000):
         for r in range(max(hrows) + 1, len(grid)):
             row = grid[r]
             cells = " | ".join(
-                f"c{c}={str(row[c])[:80] if c < len(row) else ''}"
+                f"c{c}={str(row[c])[:cell_chars] if c < len(row) else ''}"
                 for c in range(min(len(row), ncols)))
             lines.append(f"r{r}: {cells}")
         blocks.append("\n".join(lines))

@@ -20,7 +20,8 @@ from src.t107.grid_render import render_grid_list
 from src.t107.program_exec import execute, execute_any, tables_for
 from src.t107.common_rescore import full_answer_ok
 from src.t107.e1_rescore import revised_gold
-from src.t107.train_program_inducer import INDUCER_PROMPT, MODEL, OUT_DIR, T107
+from src.t107.train_program_inducer import MODEL, OUT_DIR, T107
+from src.t107.inducer_prompts import get_prompt
 
 
 def load_model(model_path, adapter):
@@ -57,9 +58,12 @@ def main():
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--out", default=None)
+    parser.add_argument("--prompt", default="full", choices=["full", "compact"])
+    parser.add_argument("--cell-chars", type=int, default=80)
     args = parser.parse_args()
     out_name = args.out or f"inducer_eval_{args.split}"
     out_path = T107 / f"{out_name}.jsonl"
+    PROMPT_T = get_prompt(args.prompt)
     model, proc = load_model(args.model, args.adapter)
     print("loaded", flush=True)
     if args.split == "finqa_dev":
@@ -69,8 +73,9 @@ def main():
         with out_path.open("w") as fh:
             for i, rec in enumerate(records):
                 grid = {"grid_con": rec["grid"], "original_markup": ""}
-                prompt = INDUCER_PROMPT.format(
-                    q=rec["question"], tables=render_grid_list([grid]))
+                prompt = PROMPT_T.format(
+                    q=rec["question"],
+                    tables=render_grid_list([grid], cell_chars=args.cell_chars))
                 raw = generate(proc, model, prompt)
                 program, pstatus = parse_program(raw)
                 res = execute(program, [grid]) if program is not None else {
@@ -103,8 +108,9 @@ def main():
             grids = [{"grid_con": tables[t - 1]["grid_con"],
                       "original_markup": tables[t - 1].get("original_markup", "")}
                      for t in row["gold_tables"]]
-            prompt = INDUCER_PROMPT.format(q=row["question"],
-                                           tables=render_grid_list(grids))
+            prompt = PROMPT_T.format(
+                q=row["question"],
+                tables=render_grid_list(grids, cell_chars=args.cell_chars))
             raw = generate(proc, model, prompt)
             program, pstatus = parse_program(raw)
             res = execute_any(program, tables, row["question"]) if program is not None \

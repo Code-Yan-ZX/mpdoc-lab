@@ -17,32 +17,14 @@ from pathlib import Path
 sys.path.insert(0, ".")
 
 from src.t107.grid_render import render_grid_list
+from src.t107.inducer_prompts import FULL_PROMPT, get_prompt
 
 T107 = Path("research/results/T107")
 MODEL = "/home/yzx/doct/artifacts/models/Qwen2.5-VL-3B-Instruct"
 OUT_DIR = "/DataDisk1/yzx/doct/artifacts/T107/lora_program_inducer"
 MAXLEN = 2048
 
-INDUCER_PROMPT = """You are given a question and table(s) from a document. Tables list column headers and rows with explicit row indices (r0, r1, ...).
-
-Question: {q}
-
-{tables}
-
-Write a JSON program using ONE of these schemas:
-- {{"op":"lookup","table":T,"column":"cN","row":"rM"}}
-- {{"op":"diff","table":T,"column":"cN","row_a":"rM","row_b":"rK"}}
-- {{"op":"ratio","table":T,"column":"cN","row_a":"rM","row_b":"rK"}}
-- {{"op":"diff_row","table":T,"column_a":"cN","column_b":"cK","row":"rM"}}
-- {{"op":"ratio_row","table":T,"column_a":"cN","column_b":"cK","row":"rM"}}
-- {{"op":"sum"|"mean"|"max"|"min"|"count","table":T,"column":"cN","rows":["rM", ...]}}
-- {{"op":"filter_count"|"filter_sum"|"filter_mean","table":T,"column":"cN","filters":[{{"column":"cK","op":">=","value":<number or "mean">}}]}}
-- {{"op":"argmax_value"|"argmin_value","table":T,"column":"cN","return_column":"cK","filters":[...]}}
-- {{"op":"argmax_row"|"argmin_row","table":T,"column":"cN","filters":[...]}}
-- {{"op":"top2_ratio"|"top2_diff","table":T,"column":"cN"}}
-- {{"op":"chain_join","table_a":A,"column_a":"cN","agg_a":"argmin"|"argmax","entity_column_a":"c0","table_b":B,"entity_column_b":"c0","column_b":"cK"}}
-
-Return ONLY the JSON program, no explanation."""
+INDUCER_PROMPT = FULL_PROMPT
 
 
 class JSONLDataset:
@@ -85,7 +67,7 @@ class ProgramCollator:
                 "labels": labels}
 
 
-def build_pt_rows(repeat=4):
+def build_pt_rows(repeat=4, prompt_template=None, cell_chars=80):
     from src.t107.s1_binding_benchmark import tables_for
     from src.t107.program_exec import execute_any, tables_for as tf
     from src.t107.common_rescore import full_answer_ok
@@ -116,7 +98,8 @@ def build_pt_rows(repeat=4):
         grids = [{"grid_con": ts[t - 1]["grid_con"],
                   "original_markup": ts[t - 1].get("original_markup", "")}
                  for t in base["gold_tables"]]
-        prompt = INDUCER_PROMPT.format(q=question, tables=render_grid_list(grids))
+        prompt = (prompt_template or INDUCER_PROMPT).format(
+            q=question, tables=render_grid_list(grids, cell_chars=cell_chars))
         if len(prompt) > 6500:
             continue
         for _ in range(repeat):
@@ -125,17 +108,18 @@ def build_pt_rows(repeat=4):
     return rows
 
 
-def build_rows(only_pt=False):
+def build_rows(only_pt=False, prompt_template=None, cell_chars=80):
     if only_pt:
-        return build_pt_rows()
+        return build_pt_rows(prompt_template=prompt_template, cell_chars=cell_chars)
     rows = []
     # FinQA converted train
     for line in open(T107 / "finqa_convert_train.jsonl"):
         rec = json.loads(line)
         grid = {"grid_con": rec["grid"], "original_markup": ""}
-        tables = render_grid_list([grid])
+        tables = render_grid_list([grid], cell_chars=cell_chars)
         rows.append({
-            "prompt": INDUCER_PROMPT.format(q=rec["question"], tables=tables),
+            "prompt": (prompt_template or INDUCER_PROMPT).format(
+                q=rec["question"], tables=tables),
             "program": rec["program"], "source": "finqa", "qid": rec["qid"],
             "question": rec["question"], "answer": rec["answer"],
         })
@@ -155,8 +139,9 @@ def build_rows(only_pt=False):
             grids = [{"grid_con": tables_for(base["doc"])[t - 1]["grid_con"],
                       "original_markup": tables_for(base["doc"])[t - 1].get("original_markup", "")}
                      for t in base["gold_tables"]]
-            tables = render_grid_list(grids)
-            prompt = INDUCER_PROMPT.format(q=rec["question"], tables=tables)
+            tables = render_grid_list(grids, cell_chars=cell_chars)
+            prompt = (prompt_template or INDUCER_PROMPT).format(
+                q=rec["question"], tables=tables)
             if len(prompt) > 6500:
                 continue  # avoid truncating the target on very large tables
             for _ in range(3):
@@ -175,8 +160,13 @@ def main():
     parser.add_argument("--out", default=OUT_DIR)
     parser.add_argument("--only-pt", action="store_true")
     parser.add_argument("--init-adapter", default=None)
+    parser.add_argument("--prompt", default="full", choices=["full", "compact"])
+    parser.add_argument("--cell-chars", type=int, default=80)
+    parser.add_argument("--max-len", type=int, default=2048)
     args = parser.parse_args()
-    rows = build_rows(only_pt=args.only_pt)
+    prompt_template = get_prompt(args.prompt)
+    rows = build_rows(only_pt=args.only_pt, prompt_template=prompt_template,
+                      cell_chars=args.cell_chars)
     print("train examples", len(rows),
           "sources", {s: sum(1 for r in rows if r["source"] == s)
                       for s in {r["source"] for r in rows}}, flush=True)
@@ -189,7 +179,7 @@ def main():
     for r in rows:
         n = (len(proc.tokenizer(r["prompt"]).input_ids)
              + len(proc.tokenizer(json.dumps(r["program"])).input_ids))
-        if n <= 1950:
+        if n <= args.max_len - 100:
             keep.append(r)
     rows = keep
     print("after length filter", len(rows),
@@ -216,7 +206,7 @@ def main():
         save_strategy="no", bf16=True, gradient_checkpointing=True,
         report_to=[], remove_unused_columns=False, max_grad_norm=1.0)
     Trainer(model=model, args=training_args, train_dataset=JSONLDataset(rows),
-            data_collator=ProgramCollator(proc)).train()
+            data_collator=ProgramCollator(proc, maxlen=args.max_len)).train()
     Path(args.out).mkdir(parents=True, exist_ok=True)
     model.save_pretrained(args.out)
     proc.save_pretrained(args.out)
