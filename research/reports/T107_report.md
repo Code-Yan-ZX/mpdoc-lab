@@ -158,6 +158,60 @@ Carelessly" (ACL 2026, arXiv 2606.32029; data referencing errors + critic), MMLo
 measures the "all gold candidates retrievable but combination wrong" subset; our S2 decoy
 construction is a candidate measurement instrument for that gap.
 
+## METHOD — execution-grounded typed evidence binding (EGEB)
+
+Stage 0 rejected the narrow interpretation of H1 (independent per-role matching producing
+jointly inconsistent combinations) as the dominant failure: the combination-error headroom
+is small on both BM25 and the 9B gold-table runs. The recoverable mass is in (i) candidate
+retrieval/semantic mapping and (ii) operation/program induction and execution. The Stage-1
+method therefore separates these:
+
+1. **Structured table interface.** Each table is serialized with explicit row indices and
+   hierarchical column-header paths (`header_rows` + `column_paths`), row keys containing
+   group labels, and unit-tolerant numeric parsing (`parse_cell_number`). No candidate
+   truncation.
+2. **Typed program schema + deterministic executor** (`src/t107/program_exec.py`). Ops:
+   `lookup, diff, ratio, sum, mean, max, min, count, filter_count, filter_sum, filter_mean,
+   argmax_value, argmin_value, argmax_row, argmin_row, top2_ratio, top2_diff, header_of,
+   row_of_value, compare, chain_join`. Programs name columns/rows by header path or `cN`/`rN`;
+   filters support numeric comparisons, text `contains`, and dynamic column aggregates
+   (`value: "mean"|"max"|"min"|"median"`); multi-step lists are resolved by question intent
+   (multi-answer, mean/sum/difference/ratio/compare). Execution returns the exact evidence
+   cells used, so binding is exact whenever the program is right, and execution failures
+   are visible.
+3. **Learned structural cell retriever** (`retriever_train.py`): ms-marco-MiniLM-L-6-v2
+   cross-encoder trained on dev docs with gold cells positive and role-swapped decoys
+   (same column other rows, same row other columns, other tables), BM25 hard negatives and
+   random cells negative. Improves held-out containment@10 (9.3%→14.3%) and joint exact
+   (13→28/558), but prompt-hint integration and max-pooled table retrieval did not improve
+   over BM25 (negative results recorded).
+4. **Consistency/execution gate.** In the dev run, all 19 correct program-compiler answers
+   had structurally consistent evidence; 0/10 inconsistent-evidence rows were correct, and
+   17/20 rows whose evidence equalled the gold set were correct. This supports using
+   execution/evidence consistency as a certificate/abstention signal.
+5. **Cross-domain use.** The same operand+formula interface, with formula execution and
+   label-presence checks, is applied to 10-K statement pages (E5) without templates or
+   company-specific rules.
+
+## FALSIFICATION LEDGER
+
+- **H1 (combinatorial binding from independent matching): rejected as dominant.** With
+  100% gold recall in the decoy pool, independent BM25 selections are structurally
+  consistent 73% of the time; the column-consistency joint constraint rescues only 13/267
+  (4.9%). The 9B on the gold table made 1/29 mixed-column error. Joint consistency is real
+  but minority.
+- **H2/H3 (candidate retrieval / semantic mapping): supported.** Candidate-not-in-top-10
+  accounts for 85% of clean-question failures under BM25; the 9B binds ~71% exact on small
+  decoy pools vs ~31% on the full table; T106's untruncated oracle still gives 0/17
+  financial rescues (so the financial residual is parser/definition, not binding).
+- **H4 (definitional/annotation ceiling): measured.** 9/17 financial residuals have no
+  reachable raw-number answer; many `match` annotation sets include scanned candidates, so
+  evidence exactness is reported mainly on operand/answer cases.
+- **H5 (operation/program induction): dominant in the program compiler.** Remaining errors
+  are wrong op (mean vs sum), hardcoded vs dynamic thresholds, wrong column/row, missing
+  cross-table joins, and unsupported comparisons; the executor is exact given the right
+  program (e.g. `filter_sum` with `value:"mean"` → 3101 exact).
+
 ## DEVIATIONS
 
 - Protocol Stage 0.2 said gold cells would be the annotated operative cells; the first pass
