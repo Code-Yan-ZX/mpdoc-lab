@@ -47,11 +47,19 @@ Write a JSON program for the computation. Use exactly ONE of these operation sch
 - {{"op":"filter_count"|"filter_sum"|"filter_mean","table":T,"column":"<header path>","filters":[{{"column":"<header path>","op":">=","value":<number>}}]}}
 - {{"op":"argmax_value"|"argmin_value","table":T,"column":"<search header path>","return_column":"<value header path>","filters":[...]}}
 - {{"op":"argmax_row"|"argmin_row","table":T,"column":"<header path>","filters":[...]}}
+- {{"op":"top2_ratio"|"top2_diff","table":T,"column":"<header path>","filters":[...]}}  (largest vs second-largest value)
+- {{"op":"header_of","table":T,"row":"<row>","value":<number>}}  (column header under which the value appears)
+- {{"op":"row_of_value","table":T,"column":"<header path>","value":<number>,"label_column":"c0"}}
+- {{"op":"compare","table":T,"column":"<header path>","row_a":"<row>","row_b":"<row>","which":"higher"|"lower","label_column":"c0"}}
+- {{"op":"chain_join","table_a":A,"column_a":"<header path>","agg_a":"argmin"|"argmax","entity_column_a":"c0","table_b":B,"entity_column_b":"c0","column_b":"<header path>","filters":[...]}}
 
 Rules:
 - A column may be its header path OR its index cN (e.g. "c3"); a row may be its label OR its index rN (e.g. "r14").
 - If a filter threshold is relative to the column (e.g. "at least the column average"), write value "mean" (or "max"/"min"/"median").
-- Use filter_sum for "total/sum", filter_mean for "average/mean", filter_count for "how many".
+- Use filter_sum for "total/sum", filter_mean for "average/mean", filter_count for "how many"; mean for "average/mean" of listed rows.
+- Use top2_ratio/top2_diff for "largest to second-largest" / "second-largest".
+- Use header_of for "under which column header"; compare for "which row has a higher/lower value"; chain_join for "find the row with the highest/lowest X in Table A, then look up that entity's Y in Table B".
+- For a question asking for several items (e.g. "which X and which Y"), return a JSON array of programs.
 - Prefer one JSON object with op/rows; a JSON array of program objects is also accepted for multi-step sums.
 - Return ONLY the JSON program, no explanation.
 

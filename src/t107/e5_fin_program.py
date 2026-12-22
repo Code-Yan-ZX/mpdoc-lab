@@ -23,11 +23,22 @@ from pathlib import Path
 sys.path.insert(0, ".")
 
 from src.t105.e40_fin_scale import agrees  # noqa: E402
+from src.t107.common_rescore import full_answer_ok  # noqa: E402
+from src.t104.fin_statements import TEXT as FIN_TEXT  # noqa: E402
 
 T107 = Path("research/results/T107")
 T106 = Path("research/results/T106")
 PAGES = Path("/DataDisk1/yzx/doct/artifacts/T106/page_text")
 DEFAULT_MODEL = "/home/yzx/doct/artifacts/models/Qwen3.5-9B"
+
+DIRECT_PROMPT = """You are given pages from a 10-K annual report.
+
+{pages}
+
+Question: {q}
+
+Answer using only these pages. Return ONLY JSON:
+{{"answer": <number or string>}}"""
 
 PROMPT = """You are given pages from a 10-K annual report.
 
@@ -66,13 +77,16 @@ def main():
     parser.add_argument("--limit", type=int, default=25)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--out", default="e5_fin_program")
+    parser.add_argument("--out", default=None)
     parser.add_argument("--max-new", type=int, default=300)
+    parser.add_argument("--mode", default="program", choices=["program", "direct"])
     args = parser.parse_args()
 
     spec = json.load(open(T106 / "blind_fin_questions.json"))
     companies = spec["companies"]
     questions = spec["questions"][: args.limit]
+    if args.out is None:
+        args.out = "e5_fin_program" if args.mode == "program" else "e6_fin_direct"
     out_path = T107 / f"{args.out}.jsonl"
     done = set()
     if out_path.exists():
@@ -101,6 +115,7 @@ def main():
             doc = q["doc"]
             if doc not in cache:
                 cache[doc] = load_pages(doc)
+                FIN_TEXT[doc] = cache[doc]
             pages = cache[doc]
             comp = companies.get(doc, {})
             page_ids = [p for p in (comp.get("income_page"), comp.get("balance_page"),
@@ -108,7 +123,8 @@ def main():
                         if p in pages]
             page_ids = sorted(set(page_ids))
             text = "\n\n".join(f"[page {p}]\n{pages[p]}" for p in page_ids)[:14000]
-            prompt = PROMPT.format(pages=text, q=q["question"])
+            prompt = (PROMPT if args.mode == "program" else DIRECT_PROMPT).format(
+                pages=text, q=q["question"])
             message = processor.apply_chat_template(
                 [{"role": "user", "content": [{"type": "text", "text": prompt}]}],
                 tokenize=False, add_generation_prompt=True, enable_thinking=False)
@@ -121,6 +137,27 @@ def main():
                 generated[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
             parsed, status = parse_output(raw)
             value, formula, env, detail, labels_ok = None, None, {}, {}, {}
+            if args.mode == "direct":
+                if parsed and parsed.get("answer") is not None:
+                    value = parsed.get("answer")
+                    try:
+                        value = float(str(value).replace(",", "").replace("%", "").strip())
+                    except Exception:
+                        pass
+                    status = "ok_direct"
+                rec = {
+                    "id": q["id"], "doc": doc, "type": q.get("type"),
+                    "question": q["question"], "gold": q["gold"], "mode": "direct",
+                    "value": value, "status": status,
+                    "answer_ok": full_answer_ok(value, q["gold"])
+                    if value is not None else False,
+                    "seconds": round(time.time() - t0, 1), "raw": raw[:400],
+                }
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                fh.flush()
+                print(f"{i+1}/{len(questions)} {q['id']} direct ans_ok={rec['answer_ok']} "
+                      f"val={value} gold={q['gold']} {rec['seconds']}s", flush=True)
+                continue
             if parsed and isinstance(parsed.get("operands"), list) and parsed.get("formula"):
                 formula = str(parsed["formula"])
                 ok = True

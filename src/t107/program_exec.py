@@ -283,7 +283,8 @@ def execute(program, tables):
     if op not in {
         "lookup", "diff", "ratio", "sum", "mean", "max", "min", "count",
         "filter_count", "filter_sum", "filter_mean", "argmax_value", "argmin_value",
-        "argmax_row", "argmin_row",
+        "argmax_row", "argmin_row", "top2_ratio", "top2_diff", "header_of",
+        "row_of_value", "compare", "chain_join",
     }:
         return {"value": None, "evidence": [], "status": f"unsupported_op:{op}"}
 
@@ -398,6 +399,156 @@ def execute(program, tables):
         return {"value": value, "evidence": [cell(r_best, c), cell(r_best, rc)],
                 "status": "ok"}
 
+
+    if op in ("top2_ratio", "top2_diff"):
+        c, _ = resolve_column(meta, program.get("column"))
+        if c is None:
+            return {"value": None, "evidence": [], "status": "column_unresolved"}
+        labels = program.get("rows")
+        if labels:
+            rows, missing = resolve_rows_by_labels(meta, labels)
+            if missing:
+                return {"value": None, "evidence": [], "status": "rows_unresolved"}
+        else:
+            rows, _, err = filter_rows(meta, program.get("filters") or program.get("filter"))
+            if err:
+                return {"value": None, "evidence": [], "status": err}
+        vals = []
+        for r in rows:
+            v = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
+            if v is not None:
+                vals.append((v, r))
+        vals.sort(key=lambda x: -x[0])
+        if len(vals) < 2:
+            return {"value": None, "evidence": [], "status": "fewer_than_two_values"}
+        (v1, r1), (v2, r2) = vals[0], vals[1]
+        if op == "top2_diff":
+            value = v1 - v2
+        else:
+            value = v1 / v2 if v2 != 0 else None
+        return {"value": value, "evidence": [cell(r1, c), cell(r2, c)], "status": "ok"}
+
+    if op == "header_of":
+        val = program.get("value")
+        try:
+            val = float(val)
+        except Exception:
+            return {"value": None, "evidence": [], "status": "bad_value"}
+        label = program.get("row")
+        if label is not None:
+            r, _ = resolve_row(meta, label)
+            rows = [r] if r is not None else []
+        else:
+            rows = list(range(first_data, len(grid)))
+        hits = []
+        for r in rows:
+            for c in range(len(grid[r])):
+                v = parse_cell_number(grid[r][c])
+                if v is not None and abs(v - val) <= max(1e-6, 1e-4 * abs(val)):
+                    hits.append((r, c, paths[c] if c < len(paths) else str(grid[0][c])))
+        if not hits:
+            return {"value": None, "evidence": [], "status": "value_not_found"}
+        headers = list(dict.fromkeys(h[2] for h in hits if h[2]))
+        r0, c0, h0 = hits[0]
+        return {"value": headers[0] if headers else h0,
+                "evidence": [cell(r0, c0)], "status": "ok"}
+
+    if op == "row_of_value":
+        c, _ = resolve_column(meta, program.get("column"))
+        if c is None:
+            return {"value": None, "evidence": [], "status": "column_unresolved"}
+        val = program.get("value")
+        try:
+            val = float(val)
+        except Exception:
+            return {"value": None, "evidence": [], "status": "bad_value"}
+        lc, _ = resolve_column(meta, program.get("label_column", "c0"))
+        lc = lc if lc is not None else 0
+        for r in range(first_data, len(grid)):
+            v = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
+            if v is not None and abs(v - val) <= max(1e-6, 1e-4 * abs(val)):
+                return {"value": str(grid[r][lc]), "evidence": [cell(r, c)],
+                        "status": "ok"}
+        return {"value": None, "evidence": [], "status": "value_not_found"}
+
+    if op == "compare":
+        c, _ = resolve_column(meta, program.get("column"))
+        if c is None:
+            return {"value": None, "evidence": [], "status": "column_unresolved"}
+        ra, _ = resolve_row(meta, program.get("row_a"))
+        rb, _ = resolve_row(meta, program.get("row_b"))
+        if ra is None or rb is None:
+            return {"value": None, "evidence": [], "status": "row_unresolved"}
+        va = parse_cell_number(grid[ra][c]) if c < len(grid[ra]) else None
+        vb = parse_cell_number(grid[rb][c]) if c < len(grid[rb]) else None
+        if va is None or vb is None:
+            return {"value": None, "evidence": [cell(ra, c), cell(rb, c)],
+                    "status": "non_numeric"}
+        want = str(program.get("which", "higher")).lower()
+        pick = ra if ((want in ("higher", "larger", "more")) == (va >= vb)) else rb
+        lc, _ = resolve_column(meta, program.get("label_column", "c0"))
+        lc = lc if lc is not None else 0
+        return {"value": str(grid[pick][lc]),
+                "evidence": [cell(ra, c), cell(rb, c)], "status": "ok"}
+
+    if op == "chain_join":
+        try:
+            ta = int(program.get("table_a"))
+            tb = int(program.get("table_b"))
+        except Exception:
+            return {"value": None, "evidence": [], "status": "bad_table"}
+        if not (1 <= ta <= len(tables) and 1 <= tb <= len(tables)):
+            return {"value": None, "evidence": [], "status": "table_oob"}
+        meta_a = table_meta(tables[ta - 1])
+        meta_b = table_meta(tables[tb - 1])
+        ca, _ = resolve_column(meta_a, program.get("column_a"))
+        if ca is None:
+            return {"value": None, "evidence": [], "status": "column_unresolved"}
+        rows_a, _, err = filter_rows(meta_a, program.get("filters") or program.get("filter"))
+        if err:
+            return {"value": None, "evidence": [], "status": err}
+        best = None
+        for r in rows_a:
+            v = parse_cell_number(meta_a[0][r][ca]) if ca < len(meta_a[0][r]) else None
+            if v is None:
+                continue
+            if best is None or (v > best[0] if str(program.get("agg_a", "argmin")) == "argmax" else v < best[0]):
+                best = (v, r)
+        if best is None:
+            return {"value": None, "evidence": [], "status": "no_numeric_values"}
+        _, ra_best = best
+        eca, _ = resolve_column(meta_a, program.get("entity_column_a", "c0"))
+        eca = eca if eca is not None else 0
+        entity = norm(meta_a[0][ra_best][eca]) if eca < len(meta_a[0][ra_best]) else ""
+        ecb, _ = resolve_column(meta_b, program.get("entity_column_b", "c0"))
+        ecb = ecb if ecb is not None else 0
+        cb, _ = resolve_column(meta_b, program.get("column_b"))
+        if cb is None:
+            return {"value": None, "evidence": [], "status": "column_unresolved"}
+        match_row, best_score = None, 0.0
+        for r in range(meta_b[3], len(meta_b[0])):
+            cand = norm(meta_b[0][r][ecb]) if ecb < len(meta_b[0][r]) else ""
+            if not cand:
+                continue
+            if cand == entity:
+                best_score, match_row = 3.0, r
+                break
+            et, ct = tokset(entity), tokset(cand)
+            score = len(et & ct) / max(1, len(et)) if et and ct else 0.0
+            if score > best_score:
+                best_score, match_row = score, r
+        if match_row is None or best_score < 0.6:
+            return {"value": None, "evidence": [cell(ra_best, ca)],
+                    "status": "join_entity_unresolved"}
+        value = parse_cell_number(meta_b[0][match_row][cb]) if cb < len(meta_b[0][match_row]) else None
+        if value is None:
+            value = str(meta_b[0][match_row][cb]) if cb < len(meta_b[0][match_row]) else ""
+        return {"value": value,
+                "evidence": [cell(ra_best, ca),
+                             {"t": tb, "r": match_row, "c": cb,
+                              "value": value, "raw": str(meta_b[0][match_row][cb])}],
+                "status": "ok"}
+
     return {"value": None, "evidence": [], "status": "unreachable"}
 
 
@@ -427,12 +578,27 @@ def execute_any(program, tables, question=""):
         if any(w in q for w in ("total", "sum", "combined", "add ", "added")):
             vals = [r["value"] for r in ok_results]
             ev = [c for r in ok_results for c in r["evidence"]]
-            return {"value": sum(vals), "evidence": ev, "status": "ok_list_sum"}
+            if all(isinstance(v, (int, float)) for v in vals):
+                return {"value": sum(vals), "evidence": ev, "status": "ok_list_sum"}
+        if any(w in q for w in ("average", "mean")):
+            vals = [r["value"] for r in ok_results]
+            ev = [c for r in ok_results for c in r["evidence"]]
+            if vals and all(isinstance(v, (int, float)) for v in vals):
+                return {"value": sum(vals) / len(vals), "evidence": ev,
+                        "status": "ok_list_mean"}
         if any(w in q for w in ("difference", "how many more", "higher", "lower", "compare")):
             if len(ok_results) >= 2:
                 vals = [r["value"] for r in ok_results]
                 ev = [c for r in ok_results for c in r["evidence"]]
                 return {"value": vals[0] - vals[1], "evidence": ev, "status": "ok_list_diff"}
+        # Multi-answer question: if several results are distinct text labels, return all.
+        if len(ok_results) >= 2 and all(isinstance(r["value"], str) for r in ok_results):
+            q_words = q
+            if any(w in q_words for w in (" and ", "which", "list", "give")):
+                vals = list(dict.fromkeys(r["value"] for r in ok_results))
+                ev = [c for r in ok_results for c in r["evidence"]]
+                return {"value": ", ".join(vals), "evidence": ev,
+                        "status": "ok_multi"}
         return ok_results[-1]
     return execute(program, tables)
 

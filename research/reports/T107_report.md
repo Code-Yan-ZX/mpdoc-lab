@@ -27,11 +27,16 @@ the PubTables-v2 full tables:
   rows and columns, condition/aggregation errors, and multi-hop joins, with only 1/29
   mixed-column (combination) error;
 - on a fixed 60-question table-answerable dev sample, a typed program compiler +
-  deterministic executor reaches **23/50 answer-correct (46%) and 21/50 evidence-exact
-  (42%)**, vs direct 9B cells+answer 8/20 (40%) / 4/20 (20% evidence-exact) and a
-  Qwen3-VL-8B page-image baseline **12/60 (20%)**; paired program-compiler vs VLM is
-  **+30 pp, McNemar p=0.0026, doc-cluster CI [0.093, 0.520]**. Program-compiler evidence
-  consistency is a near-perfect gate (0/10 inconsistent-evidence rows correct).
+  deterministic executor reaches **26/60 answer-correct (43.3%) and 25/60 evidence-exact
+  (41.7%)**, vs direct 9B cells+answer **23/60 (38.3%) / 10/60 (16.7% evidence-exact)** and
+  a Qwen3-VL-8B page-image baseline **12/60 (20.0%)**. Paired program-compiler vs VLM is
+  **+23.3 pp, McNemar p=0.0094, doc-cluster CI [0.046, 0.444]**; vs direct 9B the answer
+  difference is +5.0 pp (10 wins / 7 losses, p=0.63) while evidence exactness is 25 vs 10
+  (paired 5 wins / 0 losses on an earlier 19-question slice, p=0.0625). Program-compiler
+  evidence consistency is a near-perfect gate (0/10 inconsistent-evidence rows correct);
+- cross-domain, on the 25 pre-registered unseen-company 10-K blind questions, the same
+  program-compiler interface reaches **19/25** vs the direct 9B reader **16/25**
+  (3 wins / 0 losses, p=0.25) and the frozen T104/T105 compiler **8/25** (T106 report).
 
 So H1 (independent per-role matching producing jointly inconsistent combinations) is real
 but **minor** in this benchmark; H2/H3 (candidate retrieval, semantic mapping, row/column
@@ -207,6 +212,25 @@ Executor/annotation ceiling (`program_data_summary.json`): gold-derived single-c
 programs execute to the gold answer for 229/1,678 clean questions (244 derived, 229
 verified; dev 129 / held-out 100); the remaining questions require multi-table joins,
 multi-hop reasoning, or text evidence.
+
+## CROSS-DOMAIN FINANCIAL PILOT (E5/E6, unseen companies)
+
+`e5_fin_program.jsonl` (program compiler, 25 blind questions), `e6_fin_direct.jsonl`
+(direct 9B on the same pages), `e5_e6_comparison.json`.
+
+| arm | correct | notes |
+|---|---:|---|
+| T106 frozen compiler | 8/25 | T106 report |
+| T106 S0 structured / gold-page oracle | 7/25 / 9/25 | T106 report |
+| E6 direct Qwen3.5-9B on statement pages | 16/25 | percent-normalised rescore |
+| **E5 9B program compiler + executor** | **19/25** | 3 wins / 0 losses vs E6, McNemar p=0.25 |
+
+By type (E5): current_ratio 5/5, long_term_debt 5/5, total_debt 5/5, advertising 3/3,
+inventory_turnover 1/4, DPO 0/2, ROA 0/1. The total-debt cases that the frozen parser could
+not bind (T106: 0/5 even on the gold page) are solved by induced sums over the statement
+line items (e.g. HD: short-term debt 316 + current installments 4,582 + long-term debt
+48,485). Remaining errors are formula/period errors (inventory turnover uses revenue instead
+of cost of sales in some filings; DPO formula wrong; ROA rounding/units).
 
 ## NEXT
 

@@ -46,7 +46,11 @@ def full_answer_ok(pred, gold):
         decimals = len(raw.split(".")[1].rstrip("%").strip()) if "." in raw else 0
         tol = (0.5001 * 10 ** (-decimals) + 1e-9) if abs(g) < 100 else max(
             0.5001 * 10 ** (-decimals), 1e-4 * abs(g))
-        return abs(p - g) <= tol
+        if abs(p - g) <= tol:
+            return True
+        if "%" in str(gold) and abs(p * 100.0 - g) <= tol:
+            return True
+        return False
     # text/unit gold: try a leading number in gold vs numeric prediction
     m = re.match(r"\s*(-?\d+(?:\.\d+)?)\s*[A-Za-z%/\u00b0]*", str(gold))
     if m:
