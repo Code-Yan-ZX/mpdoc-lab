@@ -1,0 +1,2246 @@
+{
+ "ambiguous": {
+  "n_questions": 25,
+  "per_arm_ambiguous_true": {
+   "REL": 2,
+   "IDR": 5,
+   "IDR_SEL": 1
+  },
+  "s0_ambiguous_true": 0,
+  "idr_sel_trigger_rule": "read only if S0.ambiguous or S0.status != 'ok'",
+  "note": "If every S0 ambiguous flag is false, IDR_SEL == IDR and the interpretation-disambiguation trigger never fires."
+ },
+ "oracle_limit6": {
+  "limit": 6,
+  "n_residuals_with_template": 17,
+  "oracle_rescues": 0,
+  "residuals": [
+   {
+    "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+    "question": "What is the FY2017 - FY2019 3 year average of capex to revenue ratio for Activision Blizzard?Answer in units of percents and round to one decimal place. ",
+    "gold": "1.9%",
+    "template": "capex_to_revenue_3y",
+    "formula": "(abs(capex) / revenue + abs(capex_prior) / revenue_prior + abs(capex_prior2) / revenue_prior2) / 3",
+    "roles": [
+     "capex",
+     "revenue",
+     "capex_prior",
+     "revenue_prior",
+     "capex_prior",
+     "revenue_prior"
+    ],
+    "candidate_counts": {
+     "capex": 1,
+     "revenue": 6,
+     "capex_prior": 1,
+     "revenue_prior": 6
+    },
+    "combos": 216,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "eval:NameError",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+    "question": "what is Interest Coverage Ratio for Activsion Blizzard In F2019?",
+    "gold": "17.85",
+    "template": "interest_coverage",
+    "formula": "ebit / abs(interest)",
+    "roles": [
+     "ebit",
+     "interest"
+    ],
+    "candidate_counts": {
+     "ebit": 6,
+     "interest": 0
+    },
+    "combos": 6,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "null_operand",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is long-term debt of  Costco in FY 2021? Anwser in millions.",
+    "gold": "10314",
+    "template": "lookup_long_term_debt",
+    "formula": "ltd",
+    "roles": [
+     "ltd"
+    ],
+    "candidate_counts": {
+     "ltd": 3
+    },
+    "combos": 3,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 6692.0,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is total debt of COSTCO in FY 2021?Answer in millions.",
+    "gold": "11407",
+    "template": "lookup_total_debt",
+    "formula": "ltd + cur_ltd",
+    "roles": [
+     "ltd",
+     "cur_ltd"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "cur_ltd": 3
+    },
+    "combos": 9,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 7491.0,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is total debt to EBITDA ratio of COSTCO in FY2021?round your answer to three decimal places.",
+    "gold": "1.344",
+    "template": "debt_to_ebitda",
+    "formula": "(ltd + cur_ltd) / (ebit + da)",
+    "roles": [
+     "ltd",
+     "cur_ltd",
+     "ebit",
+     "da"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "cur_ltd": 3,
+     "ebit": 2,
+     "da": 3
+    },
+    "combos": 54,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.8824360937684061,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is Long-term Debt to Total Liabilities for COSTCO in FY2021? Round your answer to two decimal places.",
+    "gold": "0.25",
+    "template": "ltd_to_liabilities",
+    "formula": "ltd / (assets - equity)",
+    "roles": [
+     "ltd",
+     "assets",
+     "equity"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "assets": 5,
+     "equity": 3
+    },
+    "combos": 45,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.16246661811119203,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is total debt to total assets  for costco in FY 2021?\n\n",
+    "gold": "0.192",
+    "template": "total_debt_to_assets",
+    "formula": "(ltd + cur_ltd) / assets",
+    "roles": [
+     "ltd",
+     "cur_ltd",
+     "assets"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "cur_ltd": 3,
+     "assets": 5
+    },
+    "combos": 45,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.12639198218262807,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "How much did COSTCO spend on repurchasing of common stock in FY2021?Answer in millions.\n",
+    "gold": "495.00",
+    "template": "buyback_spend",
+    "formula": "abs(buyback)",
+    "roles": [
+     "buyback"
+    ],
+    "candidate_counts": {
+     "buyback": 2
+    },
+    "combos": 2,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 496.0,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is advertsing expense of Neflix in FY 2015? Answer in millions",
+    "gold": "714.3",
+    "template": "lookup_advertising",
+    "formula": "mkt",
+    "roles": [
+     "mkt"
+    ],
+    "candidate_counts": {
+     "mkt": 5
+    },
+    "combos": 5,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 824092.0,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is advertsing expense to sales ratio of Neflix in FY 2015? Round your answer to three decimal places.",
+    "gold": "0.105",
+    "template": "advertising_to_sales",
+    "formula": "mkt / revenue",
+    "roles": [
+     "mkt",
+     "revenue"
+    ],
+    "candidate_counts": {
+     "mkt": 5,
+     "revenue": 6
+    },
+    "combos": 30,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.12155625973613732,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is research and development expense of Neflix in FY 2015? Answer in thousands.",
+    "gold": "650788.00",
+    "template": "lookup_rnd",
+    "formula": "rnd",
+    "roles": [
+     "rnd"
+    ],
+    "candidate_counts": {
+     "rnd": 0
+    },
+    "combos": 1,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "unmatched:rnd",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is operating leases occurred in FY 2015 for Netfilx?Answer in million.",
+    "gold": "34.7",
+    "template": "lookup_op_lease",
+    "formula": "op_lease",
+    "roles": [
+     "op_lease"
+    ],
+    "candidate_counts": {
+     "op_lease": 0
+    },
+    "combos": 1,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "unmatched:op_lease",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "AMAZON_2017_10K.pdf",
+    "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+    "gold": "97.75",
+    "template": "dpo",
+    "formula": "(0.5 * (payables + payables_prior) / cogs) * 365",
+    "roles": [
+     "payables",
+     "payables_prior",
+     "cogs"
+    ],
+    "candidate_counts": {
+     "payables": 2,
+     "payables_prior": 2,
+     "cogs": 3
+    },
+    "combos": 12,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 97.70322243464898,
+    "missing_role": []
+   },
+   {
+    "doc": "AMAZON_2017_10K.pdf",
+    "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+    "gold": "0.073",
+    "template": "op_margin_before_dep",
+    "formula": "(ebit + da) / revenue",
+    "roles": [
+     "ebit",
+     "da",
+     "revenue"
+    ],
+    "candidate_counts": {
+     "ebit": 6,
+     "da": 4,
+     "revenue": 6
+    },
+    "combos": 144,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "null_operand",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "AMAZON_2017_10K.pdf",
+    "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+    "gold": "1.93",
+    "template": "debt_to_ebitda",
+    "formula": "(ltd + cur_ltd) / (ebit + da)",
+    "roles": [
+     "ltd",
+     "cur_ltd",
+     "ebit",
+     "da"
+    ],
+    "candidate_counts": {
+     "ltd": 4,
+     "cur_ltd": 1,
+     "ebit": 6,
+     "da": 4
+    },
+    "combos": 96,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "null_operand",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "ADOBE_2015_10K.pdf",
+    "question": "what is roa for ADBE in FY2015?",
+    "gold": "0.053",
+    "template": "roa",
+    "formula": "net_income / assets",
+    "roles": [
+     "net_income",
+     "assets"
+    ],
+    "candidate_counts": {
+     "net_income": 6,
+     "assets": 6
+    },
+    "combos": 36,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.05368630906209472,
+    "missing_role": []
+   },
+   {
+    "doc": "ADOBE_2015_10K.pdf",
+    "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+    "gold": "0.77",
+    "template": "ocf_to_debt",
+    "formula": "cfo / (ltd + cur_ltd)",
+    "roles": [
+     "cfo",
+     "ltd",
+     "cur_ltd"
+    ],
+    "candidate_counts": {
+     "cfo": 3,
+     "ltd": 0,
+     "cur_ltd": 0
+    },
+    "combos": 3,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "unmatched:cur_ltd",
+    "actual_value": null,
+    "missing_role": []
+   }
+  ],
+  "by_missing_role": {},
+  "note": "limit=None enumerates every frozen-parser candidate per role, so a negative here rules out rescues inside the untruncated frozen pool."
+ },
+ "oracle_full": {
+  "limit": null,
+  "n_residuals_with_template": 17,
+  "oracle_rescues": 0,
+  "residuals": [
+   {
+    "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+    "question": "What is the FY2017 - FY2019 3 year average of capex to revenue ratio for Activision Blizzard?Answer in units of percents and round to one decimal place. ",
+    "gold": "1.9%",
+    "template": "capex_to_revenue_3y",
+    "formula": "(abs(capex) / revenue + abs(capex_prior) / revenue_prior + abs(capex_prior2) / revenue_prior2) / 3",
+    "roles": [
+     "capex",
+     "revenue",
+     "capex_prior",
+     "revenue_prior",
+     "capex_prior",
+     "revenue_prior"
+    ],
+    "candidate_counts": {
+     "capex": 1,
+     "revenue": 32,
+     "capex_prior": 1,
+     "revenue_prior": 32
+    },
+    "combos": 32768,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "eval:NameError",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+    "question": "what is Interest Coverage Ratio for Activsion Blizzard In F2019?",
+    "gold": "17.85",
+    "template": "interest_coverage",
+    "formula": "ebit / abs(interest)",
+    "roles": [
+     "ebit",
+     "interest"
+    ],
+    "candidate_counts": {
+     "ebit": 9,
+     "interest": 0
+    },
+    "combos": 9,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "null_operand",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is long-term debt of  Costco in FY 2021? Anwser in millions.",
+    "gold": "10314",
+    "template": "lookup_long_term_debt",
+    "formula": "ltd",
+    "roles": [
+     "ltd"
+    ],
+    "candidate_counts": {
+     "ltd": 3
+    },
+    "combos": 3,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 6692.0,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is total debt of COSTCO in FY 2021?Answer in millions.",
+    "gold": "11407",
+    "template": "lookup_total_debt",
+    "formula": "ltd + cur_ltd",
+    "roles": [
+     "ltd",
+     "cur_ltd"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "cur_ltd": 3
+    },
+    "combos": 9,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 7491.0,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is total debt to EBITDA ratio of COSTCO in FY2021?round your answer to three decimal places.",
+    "gold": "1.344",
+    "template": "debt_to_ebitda",
+    "formula": "(ltd + cur_ltd) / (ebit + da)",
+    "roles": [
+     "ltd",
+     "cur_ltd",
+     "ebit",
+     "da"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "cur_ltd": 3,
+     "ebit": 2,
+     "da": 3
+    },
+    "combos": 54,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.8824360937684061,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is Long-term Debt to Total Liabilities for COSTCO in FY2021? Round your answer to two decimal places.",
+    "gold": "0.25",
+    "template": "ltd_to_liabilities",
+    "formula": "ltd / (assets - equity)",
+    "roles": [
+     "ltd",
+     "assets",
+     "equity"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "assets": 5,
+     "equity": 3
+    },
+    "combos": 45,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.16246661811119203,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "what is total debt to total assets  for costco in FY 2021?\n\n",
+    "gold": "0.192",
+    "template": "total_debt_to_assets",
+    "formula": "(ltd + cur_ltd) / assets",
+    "roles": [
+     "ltd",
+     "cur_ltd",
+     "assets"
+    ],
+    "candidate_counts": {
+     "ltd": 3,
+     "cur_ltd": 3,
+     "assets": 5
+    },
+    "combos": 45,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.12639198218262807,
+    "missing_role": []
+   },
+   {
+    "doc": "COSTCO_2021_10K.pdf",
+    "question": "How much did COSTCO spend on repurchasing of common stock in FY2021?Answer in millions.\n",
+    "gold": "495.00",
+    "template": "buyback_spend",
+    "formula": "abs(buyback)",
+    "roles": [
+     "buyback"
+    ],
+    "candidate_counts": {
+     "buyback": 2
+    },
+    "combos": 2,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 496.0,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is advertsing expense of Neflix in FY 2015? Answer in millions",
+    "gold": "714.3",
+    "template": "lookup_advertising",
+    "formula": "mkt",
+    "roles": [
+     "mkt"
+    ],
+    "candidate_counts": {
+     "mkt": 5
+    },
+    "combos": 5,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 824092.0,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is advertsing expense to sales ratio of Neflix in FY 2015? Round your answer to three decimal places.",
+    "gold": "0.105",
+    "template": "advertising_to_sales",
+    "formula": "mkt / revenue",
+    "roles": [
+     "mkt",
+     "revenue"
+    ],
+    "candidate_counts": {
+     "mkt": 5,
+     "revenue": 11
+    },
+    "combos": 55,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.12155625973613732,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is research and development expense of Neflix in FY 2015? Answer in thousands.",
+    "gold": "650788.00",
+    "template": "lookup_rnd",
+    "formula": "rnd",
+    "roles": [
+     "rnd"
+    ],
+    "candidate_counts": {
+     "rnd": 0
+    },
+    "combos": 1,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "unmatched:rnd",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "NETFLIX_2015_10K.pdf",
+    "question": "what is operating leases occurred in FY 2015 for Netfilx?Answer in million.",
+    "gold": "34.7",
+    "template": "lookup_op_lease",
+    "formula": "op_lease",
+    "roles": [
+     "op_lease"
+    ],
+    "candidate_counts": {
+     "op_lease": 0
+    },
+    "combos": 1,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "unmatched:op_lease",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "AMAZON_2017_10K.pdf",
+    "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+    "gold": "97.75",
+    "template": "dpo",
+    "formula": "(0.5 * (payables + payables_prior) / cogs) * 365",
+    "roles": [
+     "payables",
+     "payables_prior",
+     "cogs"
+    ],
+    "candidate_counts": {
+     "payables": 2,
+     "payables_prior": 2,
+     "cogs": 3
+    },
+    "combos": 12,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 97.70322243464898,
+    "missing_role": []
+   },
+   {
+    "doc": "AMAZON_2017_10K.pdf",
+    "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+    "gold": "0.073",
+    "template": "op_margin_before_dep",
+    "formula": "(ebit + da) / revenue",
+    "roles": [
+     "ebit",
+     "da",
+     "revenue"
+    ],
+    "candidate_counts": {
+     "ebit": 6,
+     "da": 4,
+     "revenue": 11
+    },
+    "combos": 264,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "null_operand",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "AMAZON_2017_10K.pdf",
+    "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+    "gold": "1.93",
+    "template": "debt_to_ebitda",
+    "formula": "(ltd + cur_ltd) / (ebit + da)",
+    "roles": [
+     "ltd",
+     "cur_ltd",
+     "ebit",
+     "da"
+    ],
+    "candidate_counts": {
+     "ltd": 4,
+     "cur_ltd": 1,
+     "ebit": 6,
+     "da": 4
+    },
+    "combos": 96,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "null_operand",
+    "actual_value": null,
+    "missing_role": []
+   },
+   {
+    "doc": "ADOBE_2015_10K.pdf",
+    "question": "what is roa for ADBE in FY2015?",
+    "gold": "0.053",
+    "template": "roa",
+    "formula": "net_income / assets",
+    "roles": [
+     "net_income",
+     "assets"
+    ],
+    "candidate_counts": {
+     "net_income": 6,
+     "assets": 6
+    },
+    "combos": 36,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "ok",
+    "actual_value": 0.05368630906209472,
+    "missing_role": []
+   },
+   {
+    "doc": "ADOBE_2015_10K.pdf",
+    "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+    "gold": "0.77",
+    "template": "ocf_to_debt",
+    "formula": "cfo / (ltd + cur_ltd)",
+    "roles": [
+     "cfo",
+     "ltd",
+     "cur_ltd"
+    ],
+    "candidate_counts": {
+     "cfo": 3,
+     "ltd": 0,
+     "cur_ltd": 0
+    },
+    "combos": 3,
+    "oracle_rescue": false,
+    "oracle_solution": null,
+    "actual_status": "unmatched:cur_ltd",
+    "actual_value": null,
+    "missing_role": []
+   }
+  ],
+  "by_missing_role": {},
+  "note": "limit=None enumerates every frozen-parser candidate per role, so a negative here rules out rescues inside the untruncated frozen pool."
+ },
+ "trig1": {
+  "stats": {
+   "n": 112,
+   "trig_fired": 7,
+   "trig_in_unobserved_pool": 0,
+   "trig_equals_target_minus_1": 7,
+   "trig_page_is_observed": 7
+  },
+  "paired_trig1_vs_base_eligible": {
+   "n": 0,
+   "wins": 0,
+   "losses": 0
+  },
+  "per_row": [
+   {
+    "id": "PMC10178809",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 9,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10256816",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 7,
+     "RND": 15,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC10353428",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 2,
+     "RND": 2,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC10379174",
+    "target_page": 10,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 11,
+     "ADJ": 8,
+     "RND": 3,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC10398984",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 17,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC10463571",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 6,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10512758",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 2,
+     "RND": 8,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC10515019",
+    "target_page": 13,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 14,
+     "ADJ": 11,
+     "RND": 4,
+     "IDR": 11
+    }
+   },
+   {
+    "id": "PMC10532500",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 1,
+     "RND": 15,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC10558802",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 1,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10648707",
+    "target_page": 11,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 12,
+     "ADJ": 8,
+     "RND": 2,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC10755022",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 4,
+     "RND": 11,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC10768938",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 2,
+     "RND": 1,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10915227",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 1,
+     "RND": 8,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC10920352",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 14,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10973766",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 7,
+     "RND": 4,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC10980852",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 1,
+     "RND": 7,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC11049266",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 14,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11119127",
+    "target_page": 6,
+    "trig_page": 5,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 6,
+     "RND": 11,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11140013",
+    "target_page": 4,
+    "trig_page": 3,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 2,
+     "ADJ": 2,
+     "RND": 2,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC11203518",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 7,
+     "RND": 5,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC11275359",
+    "target_page": 11,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 9,
+     "RND": 9,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11279894",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 5,
+     "RND": 10,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC11370813",
+    "target_page": 5,
+    "trig_page": 4,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 3,
+     "ADJ": 3,
+     "RND": 3,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC11373402",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 6,
+     "RND": 5,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11430146",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 6,
+     "RND": 4,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11547884",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 5,
+     "RND": 10,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC11565214",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 10,
+     "IDR": 12
+    }
+   },
+   {
+    "id": "PMC11585863",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 9,
+     "IDR": 9
+    }
+   },
+   {
+    "id": "PMC11669389",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 3,
+     "ADJ": 3,
+     "RND": 3,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC11688167",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 2,
+     "ADJ": 2,
+     "RND": 1,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11779529",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 3,
+     "RND": 1,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC11851446",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 7,
+     "RND": 12,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC11884926",
+    "target_page": 7,
+    "trig_page": 6,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 11,
+     "ADJ": 5,
+     "RND": 15,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC11908699",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 8,
+     "RND": 5,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC11933514",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 5,
+     "RND": 12,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC12085832",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 3,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC12178665",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 1,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC12274183",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 4,
+     "RND": 1,
+     "IDR": 9
+    }
+   },
+   {
+    "id": "PMC10298125",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 7,
+     "RND": 6,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC10299706",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 1,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC10337866",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 5,
+     "RND": 9,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC10362445",
+    "target_page": 12,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 12,
+     "ADJ": 10,
+     "RND": 9,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC10371454",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 1,
+     "RND": 1,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC10405419",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 4,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC10425605",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 9,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC10487630",
+    "target_page": 10,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 11,
+     "ADJ": 7,
+     "RND": 2,
+     "IDR": 13
+    }
+   },
+   {
+    "id": "PMC10494381",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 17,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10503534",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 1,
+     "ADJ": 1,
+     "RND": 1,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC10536001",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 4,
+     "RND": 2,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10652790",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 2,
+     "RND": 7,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC10686315",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 3,
+     "ADJ": 3,
+     "RND": 3,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10716266",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 1,
+     "ADJ": 1,
+     "RND": 7,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC10728649",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 4,
+     "RND": 2,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10801101",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 4,
+     "RND": 4,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10818630",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 9,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10825886",
+    "target_page": 3,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 3,
+     "ADJ": 1,
+     "RND": 8,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10856071",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 11,
+     "IDR": 13
+    }
+   },
+   {
+    "id": "PMC10887165",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 9,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10887986",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 6,
+     "RND": 12,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC10913131",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 1,
+     "RND": 9,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC10948832",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 2,
+     "RND": 2,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10961381",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 4,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC10970686",
+    "target_page": 10,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 11,
+     "ADJ": 8,
+     "RND": 16,
+     "IDR": 11
+    }
+   },
+   {
+    "id": "PMC10974395",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 10,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC10997767",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 3,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC10999297",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 1,
+     "RND": 9,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC11008875",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 1,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC11097292",
+    "target_page": 9,
+    "trig_page": 8,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 9,
+     "RND": 3,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11124801",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 2,
+     "RND": 1,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC11142543",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 6,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC11202218",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 3,
+     "ADJ": 3,
+     "RND": 2,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC11254639",
+    "target_page": 12,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 12,
+     "ADJ": 12,
+     "RND": 3,
+     "IDR": 12
+    }
+   },
+   {
+    "id": "PMC11295785",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 2,
+     "RND": 10,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC11299663",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 2,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC11318933",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 2,
+     "RND": 11,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC11336511",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 2,
+     "RND": 1,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11377320",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 3,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11385811",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 6,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11395389",
+    "target_page": 12,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 10,
+     "RND": 5,
+     "IDR": 10
+    }
+   },
+   {
+    "id": "PMC11456164",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 14,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC11464356",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 8,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11490276",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 6,
+     "RND": 14,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC11563051",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 4,
+     "RND": 1,
+     "IDR": 8
+    }
+   },
+   {
+    "id": "PMC11568795",
+    "target_page": 4,
+    "trig_page": 3,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 5,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11588686",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 7,
+     "RND": 10,
+     "IDR": 9
+    }
+   },
+   {
+    "id": "PMC11620380",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 7,
+     "RND": 24,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC11644882",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 2,
+     "RND": 2,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC11669392",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 1,
+     "RND": 12,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC11673264",
+    "target_page": 13,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 15,
+     "ADJ": 10,
+     "RND": 9,
+     "IDR": 10
+    }
+   },
+   {
+    "id": "PMC11695376",
+    "target_page": 15,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 16,
+     "ADJ": 13,
+     "RND": 4,
+     "IDR": 13
+    }
+   },
+   {
+    "id": "PMC11710879",
+    "target_page": 4,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 2,
+     "ADJ": 2,
+     "RND": 2,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC11735256",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 4,
+     "RND": 14,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11742732",
+    "target_page": 12,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 10,
+     "RND": 5,
+     "IDR": 12
+    }
+   },
+   {
+    "id": "PMC11743573",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 1,
+     "ADJ": 4,
+     "RND": 3,
+     "IDR": 1
+    }
+   },
+   {
+    "id": "PMC11743794",
+    "target_page": 15,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 13,
+     "ADJ": 13,
+     "RND": 10,
+     "IDR": 13
+    }
+   },
+   {
+    "id": "PMC11750694",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 4,
+     "RND": 7,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11789329",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 6,
+     "ADJ": 3,
+     "RND": 26,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC11842331",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 5,
+     "RND": 1,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC11875676",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 4,
+     "ADJ": 4,
+     "RND": 8,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC11941635",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 7,
+     "RND": 5,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC12028054",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 7,
+     "RND": 13,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC12081341",
+    "target_page": 8,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 3,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC12108381",
+    "target_page": 2,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 2,
+     "ADJ": 2,
+     "RND": 3,
+     "IDR": 2
+    }
+   },
+   {
+    "id": "PMC12115201",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 7,
+     "RND": 14,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC12153652",
+    "target_page": 5,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 3,
+     "ADJ": 3,
+     "RND": 19,
+     "IDR": 3
+    }
+   },
+   {
+    "id": "PMC12169585",
+    "target_page": 8,
+    "trig_page": 7,
+    "trig_in_unobserved_pool": false,
+    "trig_equals_target_minus_1": true,
+    "other_pages": {
+     "REL": 9,
+     "ADJ": 6,
+     "RND": 5,
+     "IDR": 6
+    }
+   },
+   {
+    "id": "PMC12205224",
+    "target_page": 6,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 7,
+     "ADJ": 4,
+     "RND": 2,
+     "IDR": 4
+    }
+   },
+   {
+    "id": "PMC12248766",
+    "target_page": 9,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 10,
+     "ADJ": 7,
+     "RND": 7,
+     "IDR": 7
+    }
+   },
+   {
+    "id": "PMC12249070",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 5,
+     "RND": 4,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC12298226",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 5,
+     "ADJ": 5,
+     "RND": 18,
+     "IDR": 5
+    }
+   },
+   {
+    "id": "PMC12319874",
+    "target_page": 7,
+    "trig_page": null,
+    "trig_in_unobserved_pool": null,
+    "trig_equals_target_minus_1": null,
+    "other_pages": {
+     "REL": 8,
+     "ADJ": 5,
+     "RND": 1,
+     "IDR": 5
+    }
+   }
+  ],
+  "note": "TRIG1's page is conditioned on the gold target_page (target_page-1) or on the model's selected header pages; it is not sampled from the same unobserved-page pool as REL/ADJ/RND/IDR. Permission membership and conditioning are reported separately."
+ }
+}
