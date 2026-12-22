@@ -35,10 +35,13 @@ max-pooled table retrieval did not beat BM25). On 60 table-answerable dev questi
 program compiler reaches **31/60 (51.7%)** vs direct 9B cells+answer **23/60 (38.3%)** and a
 Qwen3-VL-8B page-image baseline **12/60 (20.0%)**; on 60 document-disjoint held-out questions
 it reaches **26/60 (43.3%)** vs direct 9B **21/60 (35.0%)** and VLM **10/60 (16.7%)**.
-Combined (120 questions): **57/120 (47.5%)** vs direct 9B **44/120 (36.7%)** (+10.8 pp,
-28 wins / 15 losses, McNemar p=0.066, doc-cluster CI [-0.024, 0.240]) and VLM **22/120
-(18.3%)** (+29.2 pp, p<0.0001, CI [0.168, 0.413]); evidence exactness is **51/120 (42.5%)**
-vs 22/120 (18.3%). Cross-domain, on the 25 pre-registered unseen-company 10-K blind
+Combined dev+held (120 questions): **57/120 (47.5%)** vs direct 9B **44/120 (36.7%)**
+(+10.8 pp, 28 wins / 15 losses, McNemar p=0.066, doc-cluster CI [-0.024, 0.240]) and VLM
+**22/120 (18.3%)** (+29.2 pp, p<0.0001, CI [0.168, 0.413]); evidence exactness **51/120
+(42.5%)** vs 22/120 (18.3%). Adding a second stratified batch of 100 questions (dev+held
+pool, excluding the first 120): **105/220 (47.7%)** vs direct 9B **82/220 (37.3%)**,
+**+10.5 pp, 50 wins / 27 losses, McNemar p=0.0117, doc-cluster CI [0.0049, 0.208]**;
+evidence exact **93/220 (42.3%)** vs 38/220 (17.3%). Cross-domain, on the 25 pre-registered unseen-company 10-K blind
 questions, the same operand+formula compiler reaches **19/25 (76%)** vs the direct 9B
 reader 16/25 (3 wins / 0 losses, p=0.25) and the frozen T104/T105 compiler 8/25 (T106).
 Negative results: program-compiler hints (10 vs 11/20), self-consistency over sampled
@@ -250,7 +253,7 @@ even with the gold table, it mis-cites rows/columns, includes extra or omits cel
 makes condition/aggregation errors more often than it produces jointly inconsistent
 multi-column tuples.
 
-## STAGE 1 COMMON-SAMPLE RESULTS (dev, in progress)
+## STAGE 1 COMMON-SAMPLE RESULTS (dev)
 
 Common dev sample: 60 table-answerable single-answer questions (stratified by case, doc
 split dev; `common_dev_60.json`). Rescore (`python -m src.t107.common_rescore`) handles
@@ -357,6 +360,21 @@ Appending the trained cross-encoder's top-15 cell hints to the program compiler 
 10/20 correct (8 evidence-exact) vs 11/20 (9 evidence-exact) without hints (0 wins / 1 loss,
 p=1.0): the naive hint integration does not help; the retriever improves candidate ranking
 (R1) but the full-table program compiler already sees the table.
+
+## EXTRA BATCH AND COMBINED 220-QUESTION EVALUATION (`extra_rescore.json`)
+
+Second stratified batch of 100 table-answerable questions (`extra_120.json`, drawn from the
+remaining dev+held pool excluding the first 120), same prompts/executor/scoring:
+
+| batch | E3 program | E1 direct | E4 VLM | paired E3 vs E1 |
+|---|---:|---:|---:|---|
+| extra 100 | 48 (48.0%) | 38 (38.0%) | — | +10.0 pp, 22/12, p=0.121, CI [-0.023, 0.212] |
+| dev+held 120 | 57 (47.5%) | 44 (36.7%) | 22 (18.3%) | +10.8 pp, 28/15, p=0.066, CI [-0.024, 0.240] |
+| **combined 220** | **105 (47.7%)** | **82 (37.3%)** | 22/120 (18.3%) | **+10.5 pp, 50/27, p=0.0117, CI [0.005, 0.208]** |
+
+Combined evidence exactness: E3 93/220 (42.3%) vs E1 38/220 (17.3%). The 220-question
+comparison is the powered headline result for the program compiler vs the direct 9B reader;
+VLM comparison remains the 120-question dev+held slice (+29.2 pp, p<0.0001).
 
 ## NEXT
 

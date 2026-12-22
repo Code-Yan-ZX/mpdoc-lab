@@ -114,11 +114,15 @@ def build_rows():
                       "original_markup": tables_for(base["doc"])[t - 1].get("original_markup", "")}
                      for t in base["gold_tables"]]
             tables = render_grid_list(grids)
-            rows.append({
-                "prompt": INDUCER_PROMPT.format(q=rec["question"], tables=tables),
-                "program": rec["program"], "source": "pubtables", "qid": rec["qid"],
-                "question": rec["question"], "answer": rec["gold_answer"],
-            })
+            prompt = INDUCER_PROMPT.format(q=rec["question"], tables=tables)
+            if len(prompt) > 6500:
+                continue  # avoid truncating the target on very large tables
+            for _ in range(3):
+                rows.append({
+                    "prompt": prompt,
+                    "program": rec["program"], "source": "pubtables", "qid": rec["qid"],
+                    "question": rec["question"], "answer": rec["gold_answer"],
+                })
     return rows
 
 
@@ -137,6 +141,16 @@ def main():
     from transformers import AutoProcessor, AutoModelForImageTextToText, Trainer, TrainingArguments
     from peft import LoraConfig, get_peft_model
     proc = AutoProcessor.from_pretrained(args.model)
+    keep = []
+    for r in rows:
+        n = (len(proc.tokenizer(r["prompt"]).input_ids)
+             + len(proc.tokenizer(json.dumps(r["program"])).input_ids))
+        if n <= 1950:
+            keep.append(r)
+    rows = keep
+    print("after length filter", len(rows),
+          {s: sum(1 for r in rows if r["source"] == s)
+           for s in {r["source"] for r in rows}}, flush=True)
     model = AutoModelForImageTextToText.from_pretrained(
         args.model, torch_dtype=torch.bfloat16, device_map="cuda:0")
     model.gradient_checkpointing_enable()

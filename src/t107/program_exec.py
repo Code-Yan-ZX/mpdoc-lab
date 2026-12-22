@@ -263,7 +263,7 @@ def resolve_rows_by_labels(meta, labels):
     return rows, missing
 
 
-def execute(program, tables):
+def _execute_impl(program, tables):
     """Return dict(value, evidence, status)."""
     raw_t = program.get("table", 1)
     try:
@@ -289,9 +289,10 @@ def execute(program, tables):
         return {"value": None, "evidence": [], "status": f"unsupported_op:{op}"}
 
     def cell(r, c):
-        v = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
+        ok = 0 <= r < len(grid) and 0 <= c < len(grid[r])
+        v = parse_cell_number(grid[r][c]) if ok else None
         return {"t": ti, "r": r, "c": c, "value": v,
-                "raw": str(grid[r][c]) if c < len(grid[r]) else ""}
+                "raw": str(grid[r][c]) if ok else ""}
 
     if op in ("diff", "ratio", "lookup"):
         c, _ = resolve_column(meta, program.get("column"))
@@ -487,8 +488,8 @@ def execute(program, tables):
         for r in range(first_data, len(grid)):
             v = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
             if v is not None and abs(v - val) <= max(1e-6, 1e-4 * abs(val)):
-                return {"value": str(grid[r][lc]), "evidence": [cell(r, c)],
-                        "status": "ok"}
+                label = str(grid[r][lc]) if lc < len(grid[r]) else str(grid[r][0])
+                return {"value": label, "evidence": [cell(r, c)], "status": "ok"}
         return {"value": None, "evidence": [], "status": "value_not_found"}
 
     if op == "compare":
@@ -508,7 +509,8 @@ def execute(program, tables):
         pick = ra if ((want in ("higher", "larger", "more")) == (va >= vb)) else rb
         lc, _ = resolve_column(meta, program.get("label_column", "c0"))
         lc = lc if lc is not None else 0
-        return {"value": str(grid[pick][lc]),
+        label = str(grid[pick][lc]) if lc < len(grid[pick]) else str(grid[pick][0])
+        return {"value": label,
                 "evidence": [cell(ra, c), cell(rb, c)], "status": "ok"}
 
     if op == "chain_join":
@@ -570,6 +572,15 @@ def execute(program, tables):
                 "status": "ok"}
 
     return {"value": None, "evidence": [], "status": "unreachable"}
+
+
+def execute(program, tables):
+    """Exception-safe wrapper around the deterministic executor."""
+    try:
+        return _execute_impl(program, tables)
+    except Exception as exc:  # ragged tables / malformed programs must not crash a run
+        return {"value": None, "evidence": [],
+                "status": f"exec_exception:{type(exc).__name__}"}
 
 
 def execute_any(program, tables, question=""):
