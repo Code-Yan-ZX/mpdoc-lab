@@ -398,6 +398,24 @@ evidence-exact) on held-out, still far below the 9B zero-shot program compiler. 
 learned inducer therefore demonstrates learnable in-domain program induction but not
 cross-domain transfer from 1.7k FinQA programs + tens of target examples.
 
+## EXECUTION / CONSISTENCY CERTIFICATE FRONTIER (220 questions)
+
+`certificate_220.json` evaluates the program compiler's checkable signals on all 220
+questions:
+
+| tier | coverage | n | accuracy | correct |
+|---|---:|---:|---:|---:|
+| all questions | 100.0% | 220 | 47.7% | 105 |
+| executed (`ok/ok_text/ok_multi/...`) | 76.4% | 168 | 62.5% | 105 |
+| executed + structurally consistent evidence | 66.4% | 146 | 65.8% | 96 |
+| + evidence set size ≤ 6 | 53.6% | 118 | 68.6% | 81 |
+| oracle evidence set = gold | 42.3% | 93 | 94.6% | 88 |
+
+All correct answers are inside the executable subset (100% recall); execution failure is a
+sound rejection signal but not a precision certificate. Evidence consistency and compact
+evidence sets raise precision modestly; gold-evidence equality is highly precise (94.6%)
+and the remaining exact-evidence errors are operation/formula errors.
+
 ## NEXT
 
 1. Strengthen the learned program inducer with a compact table serializer / longer context
