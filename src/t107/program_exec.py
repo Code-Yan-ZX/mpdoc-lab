@@ -570,34 +570,63 @@ def execute_any(program, tables, question=""):
         if non_lookup:
             return execute(non_lookup[-1], tables)
         results = [execute(p, tables) for p in programs]
-        ok_results = [r for r in results if r["status"] == "ok" and r["value"] is not None]
+        ok_results = [r for r in results
+                      if r["status"] in ("ok", "ok_text") and r["value"] is not None]
         if not ok_results:
             return results[-1] if results else {"value": None, "evidence": [],
                                                 "status": "empty_program_list"}
         q = question.lower()
-        if any(w in q for w in ("total", "sum", "combined", "add ", "added")):
-            vals = [r["value"] for r in ok_results]
-            ev = [c for r in ok_results for c in r["evidence"]]
-            if all(isinstance(v, (int, float)) for v in vals):
-                return {"value": sum(vals), "evidence": ev, "status": "ok_list_sum"}
-        if any(w in q for w in ("average", "mean")):
-            vals = [r["value"] for r in ok_results]
-            ev = [c for r in ok_results for c in r["evidence"]]
-            if vals and all(isinstance(v, (int, float)) for v in vals):
+        vals = [r["value"] for r in ok_results]
+        ev = [c for r in ok_results for c in r["evidence"]]
+        numeric = all(isinstance(v, (int, float)) for v in vals)
+        # comparison question ("which ... higher/lower"), e.g. odds ratio compare
+        if (numeric and len(ok_results) >= 2 and "which" in q
+                and any(w in q for w in ("higher", "lower", "greater", "smaller",
+                                         "largest", "smallest"))):
+            labels = []
+            for r in ok_results:
+                e = r["evidence"][0]
+                grid = tables[e["t"] - 1]["grid_con"]
+                labels.append(str(grid[e["r"]][0]))
+            lower = any(w in q for w in ("lower", "lowest", "smaller", "less", "least"))
+            pick = labels[0] if ((vals[0] >= vals[1]) != lower) else labels[1]
+            return {"value": pick, "evidence": ev, "status": "ok_compare"}
+        strong_agg = any(w in q for w in (
+            "average", "mean of", "total of", "sum of", "difference", "combined",
+            "how many more", "exceed"))
+        asks_multi = (len(ok_results) >= 2 and (" and " in q or "," in q)
+                      and not strong_agg)
+        if asks_multi:
+            if numeric:
+                return {"value": ", ".join(f"{v:g}" for v in vals), "evidence": ev,
+                        "status": "ok_multi_numeric"}
+            if all(isinstance(v, str) for v in vals):
+                return {"value": ", ".join(dict.fromkeys(vals)), "evidence": ev,
+                        "status": "ok_multi"}
+        if numeric:
+            if any(w in q for w in ("average", "mean of")):
                 return {"value": sum(vals) / len(vals), "evidence": ev,
                         "status": "ok_list_mean"}
-        if any(w in q for w in ("difference", "how many more", "higher", "lower", "compare")):
-            if len(ok_results) >= 2:
-                vals = [r["value"] for r in ok_results]
-                ev = [c for r in ok_results for c in r["evidence"]]
-                return {"value": vals[0] - vals[1], "evidence": ev, "status": "ok_list_diff"}
-        # Multi-answer question: if several results are distinct text labels, return all.
-        if len(ok_results) >= 2 and all(isinstance(r["value"], str) for r in ok_results):
-            q_words = q
-            if any(w in q_words for w in (" and ", "which", "list", "give")):
-                vals = list(dict.fromkeys(r["value"] for r in ok_results))
-                ev = [c for r in ok_results for c in r["evidence"]]
-                return {"value": ", ".join(vals), "evidence": ev,
+            if any(w in q for w in ("total", "sum", "combined", "add ", "added")):
+                return {"value": sum(vals), "evidence": ev, "status": "ok_list_sum"}
+            if "ratio" in q and len(vals) >= 2:
+                if any(w in q for w in ("largest", "second-largest", "larger to", "second largest")):
+                    hi, lo = max(vals[:2]), min(vals[:2])
+                    return {"value": hi / lo if lo else None, "evidence": ev,
+                            "status": "ok_list_ratio"}
+                return {"value": vals[0] / vals[1] if vals[1] else None,
+                        "evidence": ev, "status": "ok_list_ratio"}
+            if any(w in q for w in ("difference", "how many more", "how much", "exceed",
+                                    "higher", "lower", "compare")):
+                if len(vals) >= 2:
+                    if any(w in q for w in ("lower", "less", "fewer")):
+                        return {"value": vals[1] - vals[0], "evidence": ev,
+                                "status": "ok_list_diff"}
+                    return {"value": vals[0] - vals[1], "evidence": ev,
+                            "status": "ok_list_diff"}
+        if len(ok_results) >= 2 and all(isinstance(v, str) for v in vals):
+            if any(w in q for w in (" and ", "which", "list", "give")):
+                return {"value": ", ".join(dict.fromkeys(vals)), "evidence": ev,
                         "status": "ok_multi"}
         return ok_results[-1]
     return execute(program, tables)

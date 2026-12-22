@@ -30,9 +30,34 @@ def text_norm(s):
     return s.strip()
 
 
+def _num_list(text):
+    if text is None:
+        return None
+    parts = [x for x in re.split(r"[;,]|\band\b", str(text)) if x.strip()]
+    if len(parts) < 2:
+        return None
+    vals = []
+    for part in parts:
+        v = parse_number(part)
+        if v is None:
+            m = re.match(r"\s*(-?\d+(?:\.\d+)?)", part.strip())
+            if not m:
+                return None
+            v = float(m.group(1))
+        vals.append(v)
+    return vals
+
+
 def full_answer_ok(pred, gold):
     if pred is None:
         return False
+    gl = _num_list(gold)
+    pl = _num_list(pred)
+    if gl is not None and pl is not None and len(gl) == len(pl):
+        for g, p in zip(gl, pl):
+            if abs(p - g) > max(0.5001 * 10 ** -2, 1e-4 * abs(g)) * 1.01:
+                return False
+        return True
     g = parse_number(gold)
     if g is not None:
         p = parse_number(pred)

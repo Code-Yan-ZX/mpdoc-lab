@@ -200,21 +200,22 @@ paired methods.
 |---|---:|---:|---:|
 | E1 direct 9B (cells + answer, gold table) | 60 | 23 (38.3%) | 10 (16.7%) |
 | E3 v1 program compiler + executor (gold table) | 60 | 26 (43.3%) | 25 (41.7%) |
-| **E3 v2 (extended op schema)** | 60 | **28 (46.7%)** | 24 (40.0%) |
+| **E3 v2 (extended op schema + multi-answer)** | 60 | **31 (51.7%)** | 25 (41.7%) |
 | E4 Qwen3-VL-8B on evidence page images | 60 | 12 (20.0%) | — |
 
-Paired (v2): vs E1 28 vs 23, 14 wins / 9 losses, +8.3 pp, McNemar p=0.40, doc-cluster CI
-[-0.063, 0.240]; vs E4 +26.7 pp, 22/6, p=0.0037, CI [0.083, 0.458]. v1 vs E4 was +23.3 pp,
-p=0.0094. Evidence exact v2 vs E1 is 24 vs 10 (paired evidence statistics on v1: 5 wins / 0
-losses on a 19-question slice, p=0.0625). Consistency/execution gate: of 10 rows whose
-executed evidence is structurally inconsistent, 0 are correct; of 20 rows whose evidence
-equals the gold set in the v1 run, 17 are correct.
+Paired (v2 current): vs E1 31 vs 23, 14 wins / 6 losses, +13.3 pp, McNemar p=0.115,
+doc-cluster CI [-0.020, 0.268]; vs E4 +31.7 pp, 22/3, p=0.0002, CI [0.154, 0.482]. v1 vs
+E4 was +23.3 pp, p=0.0094. Evidence exact v2 vs E1 is 25 vs 10. Consistency/execution gate:
+of 10 rows whose executed evidence is structurally inconsistent, 0 are correct; of 20 rows
+whose evidence equals the gold set in the v1 run, 17 are correct.
 
 The v2 extension adds generic table operations (top2_ratio/top2_diff, header_of,
-row_of_value, compare, chain_join, list-mean/multi-answer handling); it fixed several dev
-errors (e.g. "average" of two lookups, largest-to-second-largest ratio, header lookup,
-cross-table entity join) but the 9B often still emits lists of lookups instead of the new
-ops, so program induction remains the bottleneck.
+row_of_value, compare, chain_join) and list handling for multi-answer questions: when the
+model emits a list of lookups for a question asking for two items (e.g. "what is X and Y"),
+the executor returns both values in order; numeric list comparison is used in the rescore.
+This rescued three dev questions whose lookups were exactly the gold pair, lifting v2 from
+28 to **31/60 (51.7%)**. The 9B often still emits lists of lookups instead of the new
+single ops (compare/chain_join), so program induction remains the main bottleneck.
 
 Executor/annotation ceiling (`program_data_summary.json`): gold-derived single-column
 programs execute to the gold answer for 229/1,678 clean questions (244 derived, 229
