@@ -85,7 +85,49 @@ class ProgramCollator:
                 "labels": labels}
 
 
-def build_rows():
+def build_pt_rows(repeat=4):
+    from src.t107.s1_binding_benchmark import tables_for
+    from src.t107.program_exec import execute_any, tables_for as tf
+    from src.t107.common_rescore import full_answer_ok
+    s1 = {json.loads(l)["qid"]: json.loads(l)
+          for l in open(T107 / "s1_binding_rows.jsonl")}
+    items = {}
+    if (T107 / "program_data.jsonl").exists():
+        for line in open(T107 / "program_data.jsonl"):
+            rec = json.loads(line)
+            if rec.get("split") != "dev":
+                continue
+            items[rec["qid"]] = (rec["question"], rec["program"], rec["gold_answer"])
+    # add verified zero-shot 9B dev programs (dict programs only)
+    if (T107 / "e3_program_compiler_v2.jsonl").exists():
+        for line in open(T107 / "e3_program_compiler_v2.jsonl"):
+            rec = json.loads(line)
+            qid = rec.get("qid")
+            if qid in items or qid not in s1 or not isinstance(rec.get("program"), dict):
+                continue
+            base = s1[qid]
+            res = execute_any(rec["program"], tf(base["doc"]), base["question"])
+            if full_answer_ok(res.get("value"), base["answer"]):
+                items[qid] = (base["question"], rec["program"], base["answer"])
+    rows = []
+    for qid, (question, program, answer) in items.items():
+        base = s1[qid]
+        ts = tables_for(base["doc"])
+        grids = [{"grid_con": ts[t - 1]["grid_con"],
+                  "original_markup": ts[t - 1].get("original_markup", "")}
+                 for t in base["gold_tables"]]
+        prompt = INDUCER_PROMPT.format(q=question, tables=render_grid_list(grids))
+        if len(prompt) > 6500:
+            continue
+        for _ in range(repeat):
+            rows.append({"prompt": prompt, "program": program, "source": "pubtables",
+                         "qid": qid, "question": question, "answer": answer})
+    return rows
+
+
+def build_rows(only_pt=False):
+    if only_pt:
+        return build_pt_rows()
     rows = []
     # FinQA converted train
     for line in open(T107 / "finqa_convert_train.jsonl"):
@@ -131,8 +173,10 @@ def main():
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--out", default=OUT_DIR)
+    parser.add_argument("--only-pt", action="store_true")
+    parser.add_argument("--init-adapter", default=None)
     args = parser.parse_args()
-    rows = build_rows()
+    rows = build_rows(only_pt=args.only_pt)
     print("train examples", len(rows),
           "sources", {s: sum(1 for r in rows if r["source"] == s)
                       for s in {r["source"] for r in rows}}, flush=True)
@@ -159,7 +203,11 @@ def main():
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                                      "gate_proj", "up_proj", "down_proj"],
                      task_type="CAUSAL_LM")
-    model = get_peft_model(model, cfg)
+    if args.init_adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+    else:
+        model = get_peft_model(model, cfg)
     model.print_trainable_parameters()
     training_args = TrainingArguments(
         output_dir=args.out, per_device_train_batch_size=2,

@@ -376,6 +376,25 @@ Combined evidence exactness: E3 93/220 (42.3%) vs E1 38/220 (17.3%). The 220-que
 comparison is the powered headline result for the program compiler vs the direct 9B reader;
 VLM comparison remains the 120-question dev+held slice (+29.2 pp, p<0.0001).
 
+## LEARNED PROGRAM INDUCER (LoRA, FinQA → PubTables)
+
+To test the "learnable binding/induction" requirement, FinQA single-op programs were
+converted to the typed schema (1,763 train / 266 dev verified; same-column ratio/diff and
+same-row ratio_row/diff_row, adding the row-wise ops to the executor). Qwen2.5-VL-3B was
+LoRA-fine-tuned (r=16, 2 epochs, 1,396 s, final loss 0.033; 1,763 FinQA + 54 PubTables dev
+examples after the length filter) and evaluated with the same deterministic executor:
+
+| split | zero-shot 3B | fine-tuned 3B |
+|---|---:|---:|
+| FinQA dev (266) | 0/266 | **228/266 (85.7%)**, 265/266 executable |
+| PubTables held-out (60) | — | **3/60 (5.0%)**, 4 evidence-exact |
+
+The inducer learns the program interface in-domain (85.7% vs 0% zero-shot; it emits valid
+typed programs, not placeholders) but does **not** transfer to biomedical PubTables, even on
+the op families it was trained on (0/6 ratio, 0/8 lookup). The 9B zero-shot program
+compiler remains the stronger cross-domain option (26/60 held-out). A short PubTables-dev
+adaptation on the 19 examples that fit the context was also run (E10, see results file).
+
 ## NEXT
 
 1. Complete E1/E3 on common dev; run paired E3 (+retriever hints) and a held-out 60 sample.
