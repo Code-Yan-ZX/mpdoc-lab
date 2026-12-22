@@ -175,13 +175,21 @@ def cluster_ci(rows, n_boot=5000, seed=0):
 
 
 def main():
-    common = json.load(open(T107 / "common_dev_60.json"))["qids"]
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sample", default="common_dev_60.json")
+    parser.add_argument("--e1", default="e1_llm_binding.jsonl")
+    parser.add_argument("--e3", default="e3_program_compiler_v2.jsonl")
+    parser.add_argument("--e4", default="e4_vlm_baseline.jsonl")
+    parser.add_argument("--out", default="common_rescore.json")
+    args = parser.parse_args()
+    common = json.load(open(T107 / args.sample))["qids"]
     from src.t107.e1_rescore import revised_gold
     gold_map = revised_gold()
     methods = {
-        "e1_direct": load_e1(T107 / "e1_llm_binding.jsonl", gold_map),
-        "e3_program": load_e3(T107 / "e3_program_compiler.jsonl", gold_map),
-        "e4_vlm": load_method(T107 / "e4_vlm_baseline.jsonl"),
+        "e1_direct": load_e1(T107 / args.e1, gold_map),
+        "e3_program": load_e3(T107 / args.e3, gold_map),
+        "e4_vlm": load_method(T107 / args.e4),
     }
     summary = {"common_n": len(common), "methods": {}, "paired": {}}
     for name, res in methods.items():
@@ -211,7 +219,7 @@ def main():
             "mcnemar_p": round(mcnemar_exact(wins, losses), 4),
             "doc_cluster_ci": cluster_ci(rows),
         }
-    (T107 / "common_rescore.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (T107 / args.out).write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 
 

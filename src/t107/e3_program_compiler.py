@@ -60,6 +60,7 @@ Rules:
 - Use top2_ratio/top2_diff for "largest to second-largest" / "second-largest".
 - Use header_of for "under which column header"; compare for "which row has a higher/lower value"; chain_join for "find the row with the highest/lowest X in Table A, then look up that entity's Y in Table B".
 - For a question asking for several items (e.g. "which X and which Y"), return a JSON array of programs.
+- Do not answer a comparison with two bare lookups; use compare. Do not answer a cross-table lookup with bare lookups; use chain_join.
 - Prefer one JSON object with op/rows; a JSON array of program objects is also accepted for multi-step sums.
 - Return ONLY the JSON program, no explanation.
 
@@ -68,7 +69,13 @@ Example 1: "What is the total of column Cov for rows whose Cov is at least the c
 Example 2: "What is the difference between the Year for row A and row B?"
 {{"op":"diff","table":1,"column":"c1","row_a":"r4","row_b":"r9"}}
 Example 3: "Add the counts in column c3 for rows r5 and r8."
-{{"op":"sum","table":2,"column":"c3","rows":["r5","r8"]}}"""
+{{"op":"sum","table":2,"column":"c3","rows":["r5","r8"]}}
+Example 4: "What is the ratio of the largest to the second-largest value in column c4?"
+{{"op":"top2_ratio","table":1,"column":"c4"}}
+Example 5: "Which prefecture has the lowest MMT in Table 2, and what is its value in Table 3?"
+{{"op":"chain_join","table_a":2,"column_a":"c2","agg_a":"argmin","entity_column_a":"c0","table_b":3,"entity_column_b":"c0","column_b":"c3"}}
+Example 6: "Which cohort, r3 or r23, has the higher odds ratio in column c7?"
+{{"op":"compare","table":2,"column":"c7","row_a":"r3","row_b":"r23","which":"higher","label_column":"c0"}}"""
 
 
 def parse_program(raw):

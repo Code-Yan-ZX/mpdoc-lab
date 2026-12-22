@@ -196,17 +196,25 @@ split dev; `common_dev_60.json`). Rescore (`python -m src.t107.common_rescore`) 
 numeric and text gold, re-executes E3 saved programs with the current executor, and compares
 paired methods.
 
-| method | n present | answer-correct (full denominator) | evidence-exact |
+| method | n | answer-correct (full denominator) | evidence-exact |
 |---|---:|---:|---:|
-| E1 direct 9B (cells + answer, gold table) | 20 | 8 (40.0%) | 4/20 (20.0%) |
-| E3 program compiler + executor (gold table) | 50 | 23 (46.0%) | 21/50 (42.0%) |
+| E1 direct 9B (cells + answer, gold table) | 60 | 23 (38.3%) | 10 (16.7%) |
+| E3 v1 program compiler + executor (gold table) | 60 | 26 (43.3%) | 25 (41.7%) |
+| **E3 v2 (extended op schema)** | 60 | **28 (46.7%)** | 24 (40.0%) |
 | E4 Qwen3-VL-8B on evidence page images | 60 | 12 (20.0%) | — |
 
-Paired comparisons so far: E3 vs E4 (n=50) +30.0 pp, wins/losses 19/4, McNemar p=0.0026,
-doc-cluster CI [0.093, 0.520]; E3 vs E1 (n=18) answers tied 9 vs 8 (p=1.0), evidence exact
-9 vs 4 (5 wins / 0 losses, p=0.0625). Consistency/execution gate on E3: of 10 rows whose
+Paired (v2): vs E1 28 vs 23, 14 wins / 9 losses, +8.3 pp, McNemar p=0.40, doc-cluster CI
+[-0.063, 0.240]; vs E4 +26.7 pp, 22/6, p=0.0037, CI [0.083, 0.458]. v1 vs E4 was +23.3 pp,
+p=0.0094. Evidence exact v2 vs E1 is 24 vs 10 (paired evidence statistics on v1: 5 wins / 0
+losses on a 19-question slice, p=0.0625). Consistency/execution gate: of 10 rows whose
 executed evidence is structurally inconsistent, 0 are correct; of 20 rows whose evidence
-equals the gold set, 17 are correct.
+equals the gold set in the v1 run, 17 are correct.
+
+The v2 extension adds generic table operations (top2_ratio/top2_diff, header_of,
+row_of_value, compare, chain_join, list-mean/multi-answer handling); it fixed several dev
+errors (e.g. "average" of two lookups, largest-to-second-largest ratio, header lookup,
+cross-table entity join) but the 9B often still emits lists of lookups instead of the new
+ops, so program induction remains the bottleneck.
 
 Executor/annotation ceiling (`program_data_summary.json`): gold-derived single-column
 programs execute to the gold answer for 229/1,678 clean questions (244 derived, 229
