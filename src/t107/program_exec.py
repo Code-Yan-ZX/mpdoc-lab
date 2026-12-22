@@ -302,6 +302,9 @@ def execute(program, tables):
                 return {"value": None, "evidence": [], "status": "row_unresolved"}
             a = parse_cell_number(grid[r][c]) if c < len(grid[r]) else None
             if a is None:
+                raw = str(grid[r][c]) if c < len(grid[r]) else ""
+                if raw.strip():
+                    return {"value": raw.strip(), "evidence": [cell(r, c)], "status": "ok_text"}
                 return {"value": None, "evidence": [cell(r, c)], "status": "non_numeric"}
             return {"value": a, "evidence": [cell(r, c)], "status": "ok"}
         ra, _ = resolve_row(meta, program.get("row_a"))
@@ -389,6 +392,9 @@ def execute(program, tables):
             return {"value": None, "evidence": [cell(r_best, c)],
                     "status": "return_column_unresolved"}
         value = parse_cell_number(grid[r_best][rc]) if rc < len(grid[r_best]) else None
+        if value is None and rc < len(grid[r_best]) and str(grid[r_best][rc]).strip():
+            return {"value": str(grid[r_best][rc]).strip(),
+                    "evidence": [cell(r_best, c), cell(r_best, rc)], "status": "ok_text"}
         return {"value": value, "evidence": [cell(r_best, c), cell(r_best, rc)],
                 "status": "ok"}
 

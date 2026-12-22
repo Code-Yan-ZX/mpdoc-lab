@@ -25,7 +25,13 @@ the PubTables-v2 full tables:
 - a zeros-shot Qwen3.5-9B given the gold table gets ~31% exact evidence binding and ~34%
   answer accuracy on the 29-question dev pilot; its errors are dominated by wrong/extra
   rows and columns, condition/aggregation errors, and multi-hop joins, with only 1/29
-  mixed-column (combination) error.
+  mixed-column (combination) error;
+- on a fixed 60-question table-answerable dev sample, a typed program compiler +
+  deterministic executor reaches **23/50 answer-correct (46%) and 21/50 evidence-exact
+  (42%)**, vs direct 9B cells+answer 8/20 (40%) / 4/20 (20% evidence-exact) and a
+  Qwen3-VL-8B page-image baseline **12/60 (20%)**; paired program-compiler vs VLM is
+  **+30 pp, McNemar p=0.0026, doc-cluster CI [0.093, 0.520]**. Program-compiler evidence
+  consistency is a near-perfect gate (0/10 inconsistent-evidence rows correct).
 
 So H1 (independent per-role matching producing jointly inconsistent combinations) is real
 but **minor** in this benchmark; H2/H3 (candidate retrieval, semantic mapping, row/column
@@ -178,13 +184,34 @@ even with the gold table, it mis-cites rows/columns, includes extra or omits cel
 makes condition/aggregation errors more often than it produces jointly inconsistent
 multi-column tuples.
 
+## STAGE 1 COMMON-SAMPLE RESULTS (dev, in progress)
+
+Common dev sample: 60 table-answerable single-answer questions (stratified by case, doc
+split dev; `common_dev_60.json`). Rescore (`python -m src.t107.common_rescore`) handles
+numeric and text gold, re-executes E3 saved programs with the current executor, and compares
+paired methods.
+
+| method | n present | answer-correct (full denominator) | evidence-exact |
+|---|---:|---:|---:|
+| E1 direct 9B (cells + answer, gold table) | 20 | 8 (40.0%) | 4/20 (20.0%) |
+| E3 program compiler + executor (gold table) | 50 | 23 (46.0%) | 21/50 (42.0%) |
+| E4 Qwen3-VL-8B on evidence page images | 60 | 12 (20.0%) | — |
+
+Paired comparisons so far: E3 vs E4 (n=50) +30.0 pp, wins/losses 19/4, McNemar p=0.0026,
+doc-cluster CI [0.093, 0.520]; E3 vs E1 (n=18) answers tied 9 vs 8 (p=1.0), evidence exact
+9 vs 4 (5 wins / 0 losses, p=0.0625). Consistency/execution gate on E3: of 10 rows whose
+executed evidence is structurally inconsistent, 0 are correct; of 20 rows whose evidence
+equals the gold set, 17 are correct.
+
+Executor/annotation ceiling (`program_data_summary.json`): gold-derived single-column
+programs execute to the gold answer for 229/1,678 clean questions (244 derived, 229
+verified; dev 129 / held-out 100); the remaining questions require multi-table joins,
+multi-hop reasoning, or text evidence.
+
 ## NEXT
 
-1. Finish E2 (within-model independent vs joint) and E3 (program induction + deterministic
-   execution vs direct binding) on the dev split.
-2. If program+execution beats direct binding, develop the typed program binder as the method:
-   schema linking + operation induction + deterministic execution + evidence verification,
-   with gold-cell supervision from PubTables-QA and role-swapped decoys as hard negatives.
-3. Evaluate on held-out documents and a cross-domain set (financial 10-K / unseen companies),
-   against strong baselines (9B direct, VLM page image, frozen compiler).
-4. Otherwise, pivot to a learned high-recall structural cell retriever for H2/H3.
+1. Complete E1/E3 on common dev; run paired E3 (+retriever hints) and a held-out 60 sample.
+2. Run E5: cross-domain 10-K program compiler on the 25 unseen-company blind questions.
+3. Train the learned program inducer / strengthen the retriever (role-swapped decoys);
+   evaluate held-out docs and cross-domain, with the execution-consistency certificate.
+4. Report full paired statistics and update the final report.

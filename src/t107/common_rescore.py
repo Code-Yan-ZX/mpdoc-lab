@@ -59,7 +59,64 @@ def full_answer_ok(pred, gold):
     a, b = text_norm(pred), text_norm(gold)
     if not b:
         return False
-    return a == b or b in a or a in b
+    if a == b or b in a:
+        return True
+    # require every gold content token to be present in the prediction (no partial answers)
+    gold_tokens = set(re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]", b))
+    pred_tokens = set(re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]", a))
+    return bool(gold_tokens) and gold_tokens <= pred_tokens
+
+
+def load_e3(path, gold_map):
+    from src.t107.program_exec import execute_any, tables_for
+    out = {}
+    for line in open(path):
+        try:
+            row = json.loads(line)
+        except Exception:
+            continue
+        qid = row.get("qid")
+        if not qid or "answer_ok" not in row:
+            continue
+        prog = row.get("program")
+        if prog is None and row.get("raw"):
+            from src.t107.e3_program_compiler import parse_program
+            prog, _ = parse_program(row["raw"])
+        pred, ev = row.get("value"), set()
+        status = row.get("exec_status")
+        if prog is not None:
+            res = execute_any(prog, tables_for(row["doc"]), row["question"])
+            pred = res.get("value")
+            status = res.get("status")
+            ev = {(c["t"], c["r"], c["c"]) for c in res.get("evidence", [])}
+        out[qid] = {
+            "doc": row.get("doc"), "pred": pred, "gold": row.get("gold_answer"),
+            "case_name": row.get("case_name"),
+            "ok": full_answer_ok(pred, row.get("gold_answer")),
+            "ev_exact": bool(ev) and ev == gold_map.get(qid, set()) if ev else False,
+            "status": status,
+        }
+    return out
+
+
+def load_e1(path, gold_map):
+    out = {}
+    for line in open(path):
+        try:
+            row = json.loads(line)
+        except Exception:
+            continue
+        qid = row.get("qid")
+        if not qid or "answer_ok" not in row:
+            continue
+        ev = {tuple(x) for x in (row.get("pred_cells") or [])}
+        out[qid] = {
+            "doc": row.get("doc"), "pred": row.get("pred_answer"),
+            "gold": row.get("gold_answer"), "case_name": row.get("case_name"),
+            "ok": full_answer_ok(row.get("pred_answer"), row.get("gold_answer")),
+            "ev_exact": bool(ev) and ev == gold_map.get(qid, set()) if ev else False,
+        }
+    return out
 
 
 def load_method(path):
@@ -115,9 +172,11 @@ def cluster_ci(rows, n_boot=5000, seed=0):
 
 def main():
     common = json.load(open(T107 / "common_dev_60.json"))["qids"]
+    from src.t107.e1_rescore import revised_gold
+    gold_map = revised_gold()
     methods = {
-        "e1_direct": load_method(T107 / "e1_llm_binding.jsonl"),
-        "e3_program": load_method(T107 / "e3_program_compiler.jsonl"),
+        "e1_direct": load_e1(T107 / "e1_llm_binding.jsonl", gold_map),
+        "e3_program": load_e3(T107 / "e3_program_compiler.jsonl", gold_map),
         "e4_vlm": load_method(T107 / "e4_vlm_baseline.jsonl"),
     }
     summary = {"common_n": len(common), "methods": {}, "paired": {}}
