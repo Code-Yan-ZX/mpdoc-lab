@@ -256,6 +256,14 @@ Paired E3 vs E4 (held-out): +26.7 pp, 20 wins / 4 losses, McNemar p=0.0015, doc-
 [0.086, 0.45]. The dev→held-out gap for the program compiler is 31/60 (51.7%) → 26/60
 (43.3%).
 
+### Table retrieval (held-out 60, all tables in the document)
+
+Aggregating cell scores to table scores by max cell score: CE retrieves all gold tables at
+top-1 for 39/60 (65.0%) and top-3 for 58/60 (96.7%); BM25 gets 40/60 (66.7%) and 55/60
+(91.7%). Any-gold coverage is 53/60 top-1 for both, 59/60 (CE) vs 58/60 (BM25) top-3. The
+learned cell retriever's gains do not transfer to max-pooled table ranking; top-3 table
+recall is high enough to support an end-to-end top-3-table program compiler.
+
 ### Retriever-hints ablation (dev, 20 questions)
 
 Appending the trained cross-encoder's top-15 cell hints to the program compiler prompt gave
