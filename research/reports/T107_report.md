@@ -241,6 +241,28 @@ line items (e.g. HD: short-term debt 316 + current installments 4,582 + long-ter
 48,485). Remaining errors are formula/period errors (inventory turnover uses revenue instead
 of cost of sales in some filings; DPO formula wrong; ROA rounding/units).
 
+## HELD-OUT DOCUMENT EVALUATION (common_held_60)
+
+60 table-answerable questions from 76 document-disjoint held-out documents
+(`common_held_60.json`), same scoring as dev (full denominator, numeric + text gold):
+
+| method | n | answer-correct | evidence-exact |
+|---|---:|---:|---:|
+| E3 v2 program compiler + executor | 60 | **26 (43.3%)** | 26 (43.3%) |
+| E4 Qwen3-VL-8B page images | 60 | 10 (16.7%) | — |
+| E1 direct 9B (cells + answer) | running | — | — |
+
+Paired E3 vs E4 (held-out): +26.7 pp, 20 wins / 4 losses, McNemar p=0.0015, doc-cluster CI
+[0.086, 0.45]. The dev→held-out gap for the program compiler is 31/60 (51.7%) → 26/60
+(43.3%).
+
+### Retriever-hints ablation (dev, 20 questions)
+
+Appending the trained cross-encoder's top-15 cell hints to the program compiler prompt gave
+10/20 correct (8 evidence-exact) vs 11/20 (9 evidence-exact) without hints (0 wins / 1 loss,
+p=1.0): the naive hint integration does not help; the retriever improves candidate ranking
+(R1) but the full-table program compiler already sees the table.
+
 ## NEXT
 
 1. Complete E1/E3 on common dev; run paired E3 (+retriever hints) and a held-out 60 sample.
