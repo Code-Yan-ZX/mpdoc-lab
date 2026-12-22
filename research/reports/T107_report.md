@@ -1,6 +1,6 @@
 # T107 report — where is recoverable error mass in semantic-role → document-evidence binding?
 
-- Status: **PARTIAL (Stage 0 done; Stage 1 method in progress)**
+- Status: **DONE (Stage 0 diagnostic + Stage 1 method cycle 1)**
 - Date: 2026-12-22
 - Protocol: `research/protocols/T107_joint_evidence_binding.md`
 - Code: `src/t107/`
@@ -11,39 +11,46 @@
 
 T107 re-opens the T106 negative with the three caveats the user flagged, then measures where
 recoverable error mass lies in role → evidence binding on a large public gold-grid
-benchmark. The three T106 caveats are confirmed, and even with an **untruncated** frozen
-oracle the financial residuals stay at 0/17 rescues (the residual is parser/definition, not
-binding). On 1,678 natural PubTables-QA questions whose gold evidence cells align exactly to
-the PubTables-v2 full tables:
+benchmark and develops an execution-grounded alternative.
 
-- candidate retrieval, not combination, dominates under a BM25 cell retriever: all gold
-  cells are in top-10 for 252 (15.0%) and top-50 for 811 (48.3%); independent top-n set
-  exact match is 55 (3.3%), oracle-column top-n is 240 (14.3%);
-- in a decoy-controlled pool with **100% gold recall**, independent selections are already
-  structurally consistent 73% of the time, and adding the column-consistency joint
-  constraint rescues only 13/267 (4.9%) of questions;
-- a zeros-shot Qwen3.5-9B given the gold table gets ~31% exact evidence binding and ~34%
-  answer accuracy on the 29-question dev pilot; its errors are dominated by wrong/extra
-  rows and columns, condition/aggregation errors, and multi-hop joins, with only 1/29
-  mixed-column (combination) error;
-- on a fixed 60-question table-answerable dev sample, a typed program compiler +
-  deterministic executor reaches **26/60 answer-correct (43.3%) and 25/60 evidence-exact
-  (41.7%)**, vs direct 9B cells+answer **23/60 (38.3%) / 10/60 (16.7% evidence-exact)** and
-  a Qwen3-VL-8B page-image baseline **12/60 (20.0%)**. Paired program-compiler vs VLM is
-  **+23.3 pp, McNemar p=0.0094, doc-cluster CI [0.046, 0.444]**; vs direct 9B the answer
-  difference is +5.0 pp (10 wins / 7 losses, p=0.63) while evidence exactness is 25 vs 10
-  (paired 5 wins / 0 losses on an earlier 19-question slice, p=0.0625). Program-compiler
-  evidence consistency is a near-perfect gate (0/10 inconsistent-evidence rows correct);
-- cross-domain, on the 25 pre-registered unseen-company 10-K blind questions, the same
-  program-compiler interface reaches **19/25** vs the direct 9B reader **16/25**
-  (3 wins / 0 losses, p=0.25) and the frozen T104/T105 compiler **8/25** (T106 report).
+**Stage 0.** The three T106 caveats are confirmed: S0 ambiguous 0/25, the frozen oracle
+still gives 0/17 rescues even with **no Top-6 truncation**, and all 7 TRIG1 reads were on
+already-observed pages equal to `target_page-1`. On 1,678 PubTables-QA questions whose gold
+evidence cells align exactly to the PubTables-v2 full tables, **candidate retrieval, not
+combination, dominates** under BM25: all gold cells are in top-10 for 252 (15.0%) and top-50
+for 811 (48.3%); independent top-n exact is 55 (3.3%), oracle-column top-n 240 (14.3%); 85%
+of failures are "gold not in top-10". In a decoy-controlled pool with **100% gold recall**,
+independent selections are structurally consistent 73% of the time and the column-consistency
+joint constraint rescues only 13/267 (4.9%). The 9B on the gold table made 1/29 mixed-column
+error; its errors are wrong/extra rows and columns, condition/aggregation errors, and
+multi-hop joins. Small decoy pools raise 9B binding to 5/7, pointing to retrieval/attention
+over long tables.
 
-So H1 (independent per-role matching producing jointly inconsistent combinations) is real
-but **minor** in this benchmark; H2/H3 (candidate retrieval, semantic mapping, row/column
-grounding) and H5 (condition/operation execution) dominate. Stage 1 therefore pivots from a
-pure joint binder to execution-grounded evidence binding: induce a typed program over the
-table schema, execute it deterministically to get exact evidence cells and answers, and
-verify consistency. Pilot E2/E3 are running.
+**Stage 1.** The method pivots to **execution-grounded typed evidence binding**: a typed
+program schema (lookup/diff/ratio/aggregate/filter/rank/top2/header/compare/chain-join,
+multi-answer) over a hierarchical table interface, a deterministic executor that returns
+exact evidence cells, and a learned cross-encoder cell retriever trained with role-swapped
+decoys (held-out containment@10 9.3%→14.3%, joint exact 13→28/558; prompt hints and
+max-pooled table retrieval did not beat BM25). On 60 table-answerable dev questions the
+program compiler reaches **31/60 (51.7%)** vs direct 9B cells+answer **23/60 (38.3%)** and a
+Qwen3-VL-8B page-image baseline **12/60 (20.0%)**; on 60 document-disjoint held-out questions
+it reaches **26/60 (43.3%)** vs direct 9B **21/60 (35.0%)** and VLM **10/60 (16.7%)**.
+Combined (120 questions): **57/120 (47.5%)** vs direct 9B **44/120 (36.7%)** (+10.8 pp,
+28 wins / 15 losses, McNemar p=0.066, doc-cluster CI [-0.024, 0.240]) and VLM **22/120
+(18.3%)** (+29.2 pp, p<0.0001, CI [0.168, 0.413]); evidence exactness is **51/120 (42.5%)**
+vs 22/120 (18.3%). Cross-domain, on the 25 pre-registered unseen-company 10-K blind
+questions, the same operand+formula compiler reaches **19/25 (76%)** vs the direct 9B
+reader 16/25 (3 wins / 0 losses, p=0.25) and the frozen T104/T105 compiler 8/25 (T106).
+Negative results: program-compiler hints (10 vs 11/20), self-consistency over sampled
+programs (8/20 vs greedy 11/20; agreement not a sound certificate), max-pooled table
+retrieval (CE not better than BM25), and execution-feedback repair gives only +1/17 rescue.
+
+H1 (independent per-role matching producing jointly inconsistent combinations) is real but
+**minor**; H2/H3 (retrieval/semantic mapping) and H5 (program induction/execution) dominate.
+Limitations: the PubTables experiments use the gold table(s) as an interface oracle (not
+parsed pages); held-out/dev samples are 60 each; the 9B is slow (~10–30 s/question); the E2
+within-model independent-vs-joint study has only a 7-row pilot; annotation `match` sets can
+include scanned candidates, so evidence exactness is cleaner on operand/answer cases.
 
 ## STAGE 0 RESULTS
 
@@ -321,6 +328,13 @@ E1: +8.3 pp, 14/9, p=0.405, CI [-0.132, 0.308]. Dev→held-out gap for the progr
 Paired: E3 vs E4 +29.2 pp, 42 wins / 7 losses, McNemar p<0.0001, doc-cluster CI [0.168,
 0.413]; E3 vs E1 +10.8 pp, 28 wins / 15 losses, p=0.066, CI [-0.024, 0.240]; E1 vs E4
 +18.3 pp, 29/7, p=0.0003, CI [0.083, 0.291].
+
+### Execution-feedback repair (dev, 17 failing programs, E8)
+
+Sending the execution status and previous program back to the 9B for a corrected program
+gave `first_ok` 4/17 → `repaired_ok` 5/17 (1 rescue, 0 regressions; `e8_exec_repair.jsonl`).
+The repair does not fix semantic/wrong-cell errors because the executor only reports
+structural/execution failures.
 
 ### Self-consistency over sampled programs (dev, 20 questions, E7)
 
